@@ -18,7 +18,7 @@ TOP = [('/wards/', 'Your ward'), ('/news/', 'News'), ('/learn/', 'Learn')]
 
 # pages that sit under another item: they light up that item
 ALIAS = {'/community/': '/plans/', '/tracker/': '/progress/homes/', '/progress/room/': '/progress/zoning/',
-         '/history/': '/learn/'}
+         '/history/': '/learn/', '/housing/math/': '/housing/'}
 CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>'
 
 def current(path):
