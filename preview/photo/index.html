@@ -65,13 +65,13 @@ html,body{margin:0;height:100%;background:#dfe5ea;font-family:var(--sc-font);col
   <p id="st" role="status"></p>
   <details id="more"><summary>About this test</summary>
     <p class="f">The city is Google's photos. The new buildings are Shape Chicago's: size and place come from a sample plan, looks are made up.</p>
-    <div class="l"><a id="sv" target="_blank" rel="noopener">Same corner in Street View</a><button type="button" id="shape">Show plain blocks</button><button type="button" id="chk">Buildings still plain? Run a check</button><button type="button" id="rekey">Change the key</button></div>
+    <div class="l"><a id="sv" target="_blank" rel="noopener">Today's real street photos</a><button type="button" id="shape">Show plain blocks</button><button type="button" id="chk">Buildings still plain? Run a check</button><button type="button" id="rekey">Change the key</button></div>
   </details>
   <p class="sc-fanline" style="display:block;margin:6px 0 0">Not affiliated with the City of Chicago.</p>
 </div>
 <script>
 "use strict";
-const $ = id => document.getElementById(id), GROUND = 182;   // meters above sea level around North and Milwaukee
+const $ = id => document.getElementById(id), EYE = 5, GROUND = 182;   // meters above sea level around North and Milwaukee
 let B, map, lib, plain = false, year = 2041, cam = "above", items = [], bad = 0;
 const store = {get(){ try { return localStorage.getItem("sc-gkey") || ""; } catch (e){ return this.v || ""; } }, set(v){ this.v = v; try { v ? localStorage.setItem("sc-gkey", v) : localStorage.removeItem("sc-gkey"); } catch (e){} }};
 const say = t => { $("st").textContent = t || ""; };
@@ -84,12 +84,20 @@ function spot(k){ const b = B.new[3], c = B.center, d = b.face * Math.PI / 180;
   if (k === "check") return {center:{lat:c[1], lng:c[0], altitude:GROUND + 80}, range:230, tilt:70, heading:0};
   if (k === "above") return {center:{lat:c[1] + .0004, lng:c[0] + .0004, altitude:GROUND + 10}, range:850, tilt:58, heading:20};
   if (k === "roof") return {center:LL(b.front, GROUND + 14), range:190, tilt:68, heading:b.face - 38};
-  return {center:LL([b.front[0] - Math.sin(d) * 4 / 82900, b.front[1] - Math.cos(d) * 4 / 111320], GROUND + 7), range:32, tilt:83, heading:b.face - 68}; }   // from the middle of the street, looking along the block
+  const h = (b.face - 62) * Math.PI / 180, back = 24, m = [-Math.sin(d) * 10 - Math.sin(h) * back, -Math.cos(d) * 10 - Math.cos(h) * back];   // stand in the middle of the street, 24 m back, looking along the block
+  m[0] += Math.sin(d) * back * Math.cos(62 * Math.PI / 180); m[1] += Math.cos(d) * back * Math.cos(62 * Math.PI / 180);
+  return {cameraPosition:LL([b.front[0] + m[0] / 82900, b.front[1] + m[1] / 111320], GROUND + EYE), range:30, tilt:87, heading:(b.face - 62 + 360) % 360, fov:60}; }
 let camT = 0;
-function jump(v){ map.center = v.center; map.range = v.range; map.tilt = v.tilt; map.heading = (v.heading + 360) % 360; }
-function go(k, fly = true){ cam = k; const v = spot(k); clearTimeout(camT); document.querySelectorAll("#cams button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === k));
+function jump(v){ try { map.stopCameraAnimation && map.stopCameraAnimation(); } catch (e){}
+  if (v.cameraPosition){ map.fov = v.fov; map.range = v.range; map.tilt = v.tilt; map.heading = v.heading; map.roll = 0; map.cameraPosition = v.cameraPosition; return; }
+  map.fov = 35; map.center = v.center; map.range = v.range; map.tilt = v.tilt; map.heading = (v.heading + 360) % 360; }
+const eye = () => { const p = map.cameraPosition; return p && p.altitude != null ? Math.round(p.altitude - GROUND) : null; };
+function go(k, fly = true){ cam = k; const v = spot(k); clearTimeout(camT); say(""); document.querySelectorAll("#cams button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === k));
+  if (k === "street"){ jump(v); let n = 0; const look = () => { if (cam !== "street") return; const h = eye();   // go straight there, then make sure it worked
+      if (h !== null && h > 40 && n < 4){ n++; if (n % 2) try { map.flyCameraTo({endCamera:v, durationMillis:0}); } catch (e){} else jump(v); camT = setTimeout(look, 900); return; }
+      say(h === null ? "Street level. This browser doesn't report the camera's height." : h > 40 ? "The camera wouldn't go down. It's " + h + " meters up." : "Camera is " + h + " meters above the street."); }; camT = setTimeout(look, 900); return; }
   if (!fly || !map.flyCameraTo || matchMedia("(prefers-reduced-motion: reduce)").matches) return jump(v);
-  try { map.stopCameraAnimation && map.stopCameraAnimation(); map.flyCameraTo({endCamera:v, durationMillis:2200}); } catch (e){ return jump(v); }
+  try { map.fov = 35; map.flyCameraTo({endCamera:v, durationMillis:2200}); } catch (e){ return jump(v); }
   camT = setTimeout(() => { if (!(Math.abs(map.range - v.range) < v.range * .25)) jump(v); }, 2700); }   // the flight didn't get there: go straight to it
 document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#map")) clearTimeout(camT); }, true);
 const url = n => new URL("/preview/photo/b/" + n + ".glb", location.href).href;
