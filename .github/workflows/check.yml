@@ -1,0 +1,13 @@
+name: Link check
+on: {push: {branches: [link-check], paths: ['links.txt','check.py']}}
+permissions: {contents: write}
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results.json; git commit -m "Link check results"; git push
