@@ -63,6 +63,24 @@
 if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|anthropic|usercontent/.test(location.hostname)){
   addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });
 }
+/* The left rail on long pages: <nav class="toc"></nav> left empty is filled from the headings of the cards in .sc-body,
+   follows the section being read, and becomes a "Jump to" menu on phones (styles in shape.css, "ONE CARD, ONE TEXT SCALE, ONE RAIL") */
+addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector("main.sc-rail > nav.toc"); if (!nav || nav.children.length) return;
+  const secs = [...document.querySelectorAll("main.sc-rail .sc-body > section[id]")].filter(s => s.querySelector("h2")); if (secs.length < 3){ nav.remove(); return; }
+  const ul = document.createElement("ul"), wrap = document.createElement("div"), sel = document.createElement("select"), lab = document.createElement("label");
+  wrap.className = "tocsel"; sel.id = "tocSel"; lab.htmlFor = "tocSel"; lab.textContent = "Jump to"; wrap.append(lab, sel);
+  const by = {};
+  for (const s of secs){ const t = s.querySelector("h2").textContent.trim(), li = document.createElement("li"), a = document.createElement("a"), o = document.createElement("option");
+    a.href = "#" + s.id; a.textContent = t; o.value = s.id; o.textContent = t; li.append(a); ul.append(li); sel.append(o); by[s.id] = a; }
+  nav.append(ul); nav.after(wrap);
+  const mark = id => { for (const k in by){ by[k].classList.toggle("on", k === id); if (k === id) by[k].setAttribute("aria-current", "true"); else by[k].removeAttribute("aria-current"); } sel.value = id; };
+  sel.onchange = () => { document.getElementById(sel.value).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); history.replaceState(null, "", "#" + sel.value); };
+  mark(secs[0].id);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(scrollY < 60 ? secs[0].id : e.target.id); }), {rootMargin: "-25% 0px -65% 0px"}); secs.forEach(s => io.observe(s));
+  addEventListener("scroll", () => { if (scrollY < 60) mark(secs[0].id); }, {passive: true});
+});
+
 /* Sticky top bar: on every page that scrolls (not the map tools, whose header sits over a full-screen map) */
 (function(){
   const MAPS = /^\/(housing|transit|bears|lot|history)\//;
@@ -465,7 +483,7 @@ window.scMap = {
     document.querySelectorAll(".sc-head").forEach(h => {
       const b = h.querySelector(".sc-brand span"), r = h.querySelector(".sc-r"); if (!b || !r) return;
       h.classList.remove("sc-tight");
-      if (b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6) h.classList.add("sc-tight");
+      if (r.offsetWidth && b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6) h.classList.add("sc-tight");
     });
   }
   const go = () => { fit(); setTimeout(fit, 400); };

@@ -34,10 +34,10 @@ T = {
     'When did your block go up?': ('¿Cuándo se construyó tu cuadra?', '你的街区是什么时候建的？', 'Kiedy powstał twój kwartał?'),
     'Why rents keep rising, and how far Chicago is from building enough.': ('Por qué las rentas siguen subiendo y qué tan lejos está Chicago de construir lo suficiente.', '房租为何不断上涨，芝加哥离建够房子还差多远。', 'Dlaczego czynsze rosną i jak daleko Chicago jest od budowania wystarczająco dużo.'),
     'How fast does Chicago need to build?': ('¿Qué tan rápido necesita construir Chicago?', '芝加哥需要建多快？', 'Jak szybko Chicago musi budować?'),
-    'Chicago is about 54,141 homes short today, and the gap grows unless the city builds more than about 6,778 homes a year. Set the pace:':
-        ('A Chicago le faltan hoy unas 54,141 viviendas, y la brecha crece a menos que la ciudad construya más de unas 6,778 al año. Elige el ritmo:',
-         '芝加哥目前缺约 54,141 套住房；除非每年建造超过约 6,778 套，缺口还会扩大。设定建造速度：',
-         'Chicago brakuje dziś około 54 141 mieszkań, a luka rośnie, jeśli miasto nie buduje więcej niż około 6778 rocznie. Ustaw tempo:'),
+    'Chicago is about 54,141 homes short today, and the gap grows unless the city builds more than about 6,800 homes a year. Set the pace:':
+        ('A Chicago le faltan hoy unas 54,141 viviendas, y la brecha crece a menos que la ciudad construya más de unas 6,800 al año. Elige el ritmo:',
+         '芝加哥目前缺约 54,141 套住房；除非每年建造超过约 6,800 套，缺口还会扩大。设定建造速度：',
+         'Chicago brakuje dziś około 54 141 mieszkań, a luka rośnie, jeśli miasto nie buduje więcej niż około 6800 rocznie. Ustaw tempo:'),
     "Up for Growth estimates the Chicago metro was 165,687 homes short. Chicago's share, by its share of the region's homes, is 32.7%: 54,141 homes. Chicago permitted 3,916 new homes in 2025.":
         ('Up for Growth calcula que al área metropolitana de Chicago le faltaban 165,687 viviendas. La parte de Chicago, según su parte de las viviendas de la región, es 32.7 %: 54,141 viviendas. Chicago aprobó permisos para 3,916 viviendas nuevas en 2025.',
          'Up for Growth 估计芝加哥都市区缺 165,687 套住房。按芝加哥在全区住房中的占比（32.7%），芝加哥的份额是 54,141 套。2025 年芝加哥批准了 3,916 套新住房的许可。',
@@ -225,7 +225,7 @@ R = [
     ['^At ([\\d,]+) a year the gap grows by ([\\d,]+) a year\\.(.*)$', 'A $1 al año, la brecha crece $2 al año.[[$3]]', '每年 $1 套，缺口每年扩大 $2 套。[[$3]]', 'Przy $1 rocznie luka rośnie o $2 rocznie.[[$3]]'],
     ['^At ([\\d,]+) a year the gap holds steady\\.(.*)$', 'A $1 al año, la brecha se mantiene.[[$2]]', '每年 $1 套，缺口保持不变。[[$2]]', 'Przy $1 rocznie luka stoi w miejscu.[[$2]]'],
     ['^At ([\\d,]+) homes a year, the gap shrinks by ([\\d,]+) a year\\.$', 'A $1 viviendas al año, la brecha se reduce $2 al año.', '每年 $1 套，缺口每年缩小 $2 套。', 'Przy $1 mieszkaniach rocznie luka maleje o $2 rocznie.'],
-    ['^Shrinking, but not closed by 2041\\. Closing it by then takes about 10,387 a year\\.$', 'Se reduce, pero no se cierra para 2041. Cerrarla para entonces requiere unas 10,387 al año.', '在缩小，但 2041 年前补不齐。要在那之前补齐，每年约需 10,387 套。', 'Maleje, ale nie zamknie się do 2041. Zamknięcie jej do tego czasu wymaga około 10 387 rocznie.'],
+    ['^Shrinking, but not closed by 2041\\. Closing it by then takes about 10,400 a year\\.$', 'Se reduce, pero no se cierra para 2041. Cerrarla para entonces requiere unas 10,400 al año.', '在缩小，但 2041 年前补不齐。要在那之前补齐，每年约需 10,400 套。', 'Maleje, ale nie zamknie się do 2041. Zamknięcie jej do tego czasu wymaga około 10 400 rocznie.'],
     ['^\\+([\\d,]+)$', '+$1', '+$1', '+$1'],
     ['^\\$([\\d,]+)–\\$([\\d,]+) less a month$', '$$$1–$$$2 menos al mes', '每月少 $$$1–$$$2', 'o $$$1–$$$2 mniej miesięcznie'],
     ['^than rent would be without them: \\$([\\d,]+) cautious, \\$([\\d,]+) strong\\.$', 'que la renta sin ellas: $$$1 en la estimación prudente, $$$2 en la fuerte.', '与没有这些新房相比：保守估计 $$$1，乐观估计 $$$2。', 'niż czynsz bez nich: $$$1 w wariancie ostrożnym, $$$2 w mocnym.'],
@@ -250,7 +250,7 @@ R = [
     ['^([\\d,]+) fewer rides a weekday$', '$1 viajes menos por día laborable', '每个工作日少 $1 人次', 'o $1 przejazdów mniej w dzień roboczy'],
     ['^out of about 1\\.12 million today, if every bus and train ran (\\d+)% as often\\.$', 'de cerca de 1.12 millones hoy, si cada autobús y tren pasara con $1 % de la frecuencia.', '（今天约 112 万人次），前提是每辆公交和列车的班次只剩 $1%。', 'z około 1,12 mln dziś, gdyby każdy autobus i pociąg kursował w $1% tak często.'],
     ['^The Red Line Extension adds about$', 'La extensión de la Línea Roja suma unos', '红线延伸每个工作日新增约', 'Przedłużenie Czerwonej Linii dodaje około'],
-    ['^new transit trips a weekday\\. The line beside the Blue Line adds about$', 'viajes nuevos en transporte por día laborable. La línea junto a la Línea Azul suma unos', '人次新的公共交通出行。蓝线旁边的那条线只新增约', 'nowych przejazdów komunikacją w dzień roboczy. Linia obok Niebieskiej dodaje około'],
+    ['^new transit trips a weekday\\. The line beside the Blue Line adds$', 'viajes nuevos en transporte por día laborable. La línea junto a la Línea Azul suma', '人次新的公共交通出行。蓝线旁边的那条线只新增', 'nowych przejazdów komunikacją w dzień roboczy. Linia obok Niebieskiej dodaje'],
     [': it gets almost nobody anywhere faster than the Blue Line already does, so its riders would mostly just switch lines\\.$', ': casi no lleva a nadie más rápido de lo que ya lo hace la Línea Azul, así que sus pasajeros casi solo cambiarían de línea.', '人次：它几乎没让任何人比坐蓝线更快到达，所以乘客大多只是换了条线。', ': prawie nikogo nie dowozi szybciej niż Niebieska Linia, więc jej pasażerowie głównie by się przesiedli.'],
     ['^(\\$[\\d.,]+[MB])$', '$1', '$1', '$1'],
 ]

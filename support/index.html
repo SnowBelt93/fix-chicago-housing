@@ -55,6 +55,9 @@ textarea{min-height:110px}
 #kofiframe{display:block;border:0;width:400px;height:712px;background:transparent;transform:scale(var(--k));transform-origin:0 0}
 .kofialt{font-size:14px;text-align:center;color:var(--sc-mute)}
 @media (max-width:640px){ .hero{grid-template-columns:1fr} .hero img{max-width:260px} .cards{grid-template-columns:1fr} }
+.sc-two{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){ .sc-two{grid-template-columns:minmax(0,1fr)} }
+.kofi{margin:0}
 </style>
 </head>
 <body>
@@ -63,8 +66,9 @@ textarea{min-height:110px}
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
-<main class="sc-main sc-narrow">
+<main class="sc-main">
 <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Support</p><h1>Support Shape Chicago</h1><p class="sc-lede">Shape Chicago is free, has no accounts and never will. If it helped you understand your city, you can chip in to keep it running.</p></div><img class="sc-pgart" src="/shape/art/support.webp" width="600" height="420" alt=""></div>
+<div class="sc-two">
 <section class="kofi" aria-label="Chip in on Ko-fi">
 <div class="kofiwrap" id="kofiwrap"><iframe id="kofiframe" src="https://ko-fi.com/shapechicago/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" title="Chip in to Shape Chicago on Ko-fi" width="400" height="712" loading="lazy"></iframe></div>
 <script>
@@ -79,13 +83,15 @@ textarea{min-height:110px}
 <p class="kofialt">Panel not showing? <a href="https://ko-fi.com/shapechicago" target="_blank" rel="noopener">Chip in on Ko-fi</a>.</p>
 </section>
 
+<section class="sc-card">
 <h2>What it pays for</h2>
 <ul>
 <li><b>Hosting and the domain</b> for the maps, data files and plan gallery.</li>
 <li><b>Keeping the data fresh.</b> The permit tracker, ward records and news list rebuild themselves every day.</li>
 <li><b>New tools.</b> More of the city's big questions.</li>
 </ul>
-
+</section>
+</div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 </body>
