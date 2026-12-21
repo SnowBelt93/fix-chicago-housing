@@ -912,7 +912,7 @@ def overview():
     lead = (f'<a class="card lead" href="/progress/homes/"><div class="l"><span class="lab">Homes permitted in 2026</span><div class="n"><b>{f(ytd["homes"])}</b>{PACE}</div>'
             f'<p class="sub">Chicago needed <b>{f(ytd["needed_so_far"])}</b> by {THRU} to stay on pace to end its share of the housing shortage by 2041.</p>'
             f'<div class="m">{meter(pct)}<p class="fine"><span><b>{pct}%</b> of the pace</span><span>{f(ytd["needed_so_far"])} needed by now</span></p></div>'
-            f'<div class="mini"><div><b>{"▼" if vs < 0 else "▲"} {abs(vs)}%</b><span>vs. this date last year ({f(ytd["prev"])})</span></div><div><b>About {f(net26)}</b><span>net gain after homes torn down</span></div></div>'
+            f'<div class="mini"><div><b>{"About even" if vs == 0 else ("▼" if vs < 0 else "▲") + f" {abs(vs)}%"}</b><span>vs. this date last year ({f(ytd["prev"])})</span></div><div><b>About {f(net26)}</b><span>net gain after homes torn down</span></div></div>'
             f'<span class="go">Homes added ›</span></div><div class="r"><span class="cap">Homes permitted each year</span>{yearchart(False, 190)}</div></a>')
     up = sorted([D for D in DECISIONS if dopen(D)], key=lambda D: D['vote'] or '9999')
     decs = ('<section class="blk"><h2>Decisions coming up <a class="more" href="/progress/decisions/">All ›</a></h2><div class="strip c2">'

@@ -1,6 +1,7 @@
 # Dec. 21, 2026: decision pages, ratings, the Bears law, the street-level walk (housing/walk.js) and the scene menu (shape/scene.js)
 from i18n_re import P, Q
 T = {
+ 'About even': ('Casi igual', '基本持平', 'Prawie bez zmian'),
  # walk
  'Walk your block': ('Camina por tu cuadra', '走走你的街区', 'Przejdź się po swojej ulicy'),
  'Walk your block in 2041': ('Camina por tu cuadra en 2041', '走走 2041 年的街区', 'Przejdź się po swojej ulicy w 2041'),

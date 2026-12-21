@@ -483,7 +483,7 @@ window.scMap = {
     document.querySelectorAll(".sc-head").forEach(h => {
       const b = h.querySelector(".sc-brand span"), r = h.querySelector(".sc-r"); if (!b || !r) return;
       h.classList.remove("sc-tight");
-      if (b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6) h.classList.add("sc-tight");
+      if (r.offsetWidth && b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6) h.classList.add("sc-tight");
     });
   }
   const go = () => { fit(); setTimeout(fit, 400); };
