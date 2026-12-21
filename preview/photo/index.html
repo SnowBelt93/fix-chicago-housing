@@ -33,7 +33,8 @@ html,body{margin:0;height:100%;background:#dfe5ea;font-family:var(--sc-font);col
 #ctl .f{font-size:12.5px;line-height:1.4;color:var(--sc-ink2);margin:0 0 6px}
 #ctl .l{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px}
 #ctl .l a,#ctl .l button{color:var(--sc-navy);background:none;border:0;padding:6px 0;font:600 13.5px var(--sc-font);text-decoration:none;cursor:pointer}
-#st{font-size:13px;color:#b3102a;margin:0 0 6px}#st:empty{display:none}
+#st{font-size:13.5px;line-height:1.4;color:var(--sc-ink2);margin:0 0 6px}
+#more summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--sc-navy);padding:4px 0}#more .f{margin-top:4px}#st:empty{display:none}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -58,13 +59,15 @@ html,body{margin:0;height:100%;background:#dfe5ea;font-family:var(--sc-font);col
   <p class="sc-fanline" style="display:block">Not affiliated with the City of Chicago or Google.</p>
 </div>
 <div class="box" id="ctl" hidden>
-  <p id="st" role="status"></p>
   <div class="t"><b id="yr">2041</b><span class="n" id="cnt"></span></div>
   <input type="range" id="sl" min="2026" max="2041" value="2041" step="1" aria-label="Year">
   <div class="sc-seg" id="cams" role="group" aria-label="Where to look from"><button type="button" data-c="above" aria-pressed="true">Above</button><button type="button" data-c="roof" aria-pressed="false">Rooftops</button><button type="button" data-c="street" aria-pressed="false">Street</button></div>
-  <p class="f">The city is Google's photos. The new buildings are Shape Chicago's models: size and place come from the plan, looks are made up.</p>
-  <div class="l"><a id="sv" target="_blank" rel="noopener">Same corner in Street View</a><button type="button" id="shape">Show plain shapes</button><button type="button" id="rekey">Change the key</button></div>
-  <p class="sc-fanline" style="display:block;margin-top:4px">Not affiliated with the City of Chicago.</p>
+  <p id="st" role="status"></p>
+  <details id="more"><summary>About this test</summary>
+    <p class="f">The city is Google's photos. The new buildings are Shape Chicago's: size and place come from a sample plan, looks are made up.</p>
+    <div class="l"><a id="sv" target="_blank" rel="noopener">Same corner in Street View</a><button type="button" id="shape">Show plain blocks</button><button type="button" id="chk">Buildings still plain? Run a check</button><button type="button" id="rekey">Change the key</button></div>
+  </details>
+  <p class="sc-fanline" style="display:block;margin:6px 0 0">Not affiliated with the City of Chicago.</p>
 </div>
 <script>
 "use strict";
@@ -78,34 +81,53 @@ function load(key){ return new Promise((ok, no) => { window.__gm = ok; const s =
 const LL = (p, a = 0) => ({lat:p[1], lng:p[0], altitude:a});
 /* camera spots: center, distance, tilt and compass heading */
 function spot(k){ const b = B.new[3], c = B.center, d = b.face * Math.PI / 180;
+  if (k === "check") return {center:{lat:c[1], lng:c[0], altitude:GROUND + 80}, range:230, tilt:70, heading:0};
   if (k === "above") return {center:{lat:c[1] + .0004, lng:c[0] + .0004, altitude:GROUND + 10}, range:850, tilt:58, heading:20};
   if (k === "roof") return {center:LL(b.front, GROUND + 14), range:190, tilt:68, heading:b.face - 38};
   return {center:LL([b.front[0] - Math.sin(d) * 4 / 82900, b.front[1] - Math.cos(d) * 4 / 111320], GROUND + 7), range:32, tilt:83, heading:b.face - 68}; }   // from the middle of the street, looking along the block
-function go(k, fly = true){ cam = k; const v = spot(k); document.querySelectorAll("#cams button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === k)); if (fly && map.flyCameraTo) map.flyCameraTo({endCamera:v, durationMillis:matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2200}); else Object.assign(map, v); }
+let camT = 0;
+function jump(v){ map.center = v.center; map.range = v.range; map.tilt = v.tilt; map.heading = (v.heading + 360) % 360; }
+function go(k, fly = true){ cam = k; const v = spot(k); clearTimeout(camT); document.querySelectorAll("#cams button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === k));
+  if (!fly || !map.flyCameraTo || matchMedia("(prefers-reduced-motion: reduce)").matches) return jump(v);
+  try { map.stopCameraAnimation && map.stopCameraAnimation(); map.flyCameraTo({endCamera:v, durationMillis:2200}); } catch (e){ return jump(v); }
+  camT = setTimeout(() => { if (!(Math.abs(map.range - v.range) < v.range * .25)) jump(v); }, 2700); }   // the flight didn't get there: go straight to it
+document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#map")) clearTimeout(camT); }, true);
+const url = n => new URL("/preview/photo/b/" + n + ".glb", location.href).href;
+function shape(p, h, o){ const e = new lib.Polygon3DElement({altitudeMode:"RELATIVE_TO_GROUND", extruded:true, fillColor:"#c9b8a4", strokeColor:"#6d6258", strokeWidth:2, drawsOccludedSegments:false, ...o}); const path = p.concat([p[0]]).map(q => LL(q, h)); try { e.path = path; } catch (x){} if (!e.path) try { e.outerCoordinates = path; } catch (x){} return e; }
+const model = (n, at, alt, tilt) => new lib.Model3DElement({src:url(n), position:LL(at, alt), altitudeMode:"RELATIVE_TO_GROUND", orientation:{heading:0, tilt, roll:0}, scale:1});
 function make(b){
-  const it = {b, on:false, clear:b.clear.map(r => { const f = document.createElement("gmp-flattener"); f.setAttribute("path", r.map(p => p[1] + "," + p[0] + ",500").join(" ")); return f; })};
-  it.model = new lib.Model3DElement({src:new URL("/preview/photo/b/" + b.i + ".glb?v=1", location.href).href, position:LL(b.at), altitudeMode:"CLAMP_TO_GROUND", orientation:{heading:0, tilt:270, roll:0}, scale:1});
-  const path = b.p.concat([b.p[0]]).map(p => LL(p, b.h)); it.poly = new lib.Polygon3DElement({altitudeMode:"RELATIVE_TO_GROUND", extruded:true, fillColor:"#c9b8a4", strokeColor:"#6d6258", strokeWidth:2, drawsOccludedSegments:false}); try { it.poly.path = path; } catch (e){} if (!it.poly.path) try { it.poly.outerCoordinates = path; } catch (e){}
-  it.model.addEventListener("gmp-error", () => { bad++; if (!plain){ plain = true; draw(); say("The detailed models didn't load here, so these are plain shapes."); } });
+  const it = {b, ready:false, clear:b.clear.map(r => { const f = document.createElement("gmp-flattener"); f.setAttribute("path", r.map(p => p[1] + "," + p[0] + ",500").join(" ")); return f; })};
+  it.pave = b.clear.map(r => shape(r, 0, {altitudeMode:"CLAMP_TO_GROUND", extruded:false, fillColor:"#a39f98", strokeColor:"#a39f98", strokeWidth:0}));
+  it.model = model(b.i, b.at, .1, 0); it.poly = shape(b.p, b.h);
+  it.core = shape(b.core, b.h - .6, {fillColor:"#8d8278", strokeColor:"#8d8278", strokeWidth:0});   // stays inside the detailed building, so there is never a hole if it doesn't draw
   return it; }
-function draw(){ let n = 0, homes = 0, was = 0;
+/* fetch the detailed buildings one at a time, so the wait shows */
+async function fill(){ let n = 0; const all = items.length, order = [...items].sort((a, b) => (a.b.i === 3 ? -1 : 0) - (b.b.i === 3 ? -1 : 0));
+  const one = async it => { try { const r = await fetch(url(it.b.i)); if (!r.ok) throw 0; await r.arrayBuffer(); it.ready = true; } catch (e){ bad++; } n++; say(n < all ? "Loading detailed buildings: " + n + " of " + all : bad ? bad + " of " + all + " detailed buildings didn't load. Those stay plain." : ""); draw(); };
+  say("Loading detailed buildings: 0 of " + all); const q = order.slice(); await Promise.all([0, 1, 2].map(async () => { while (q.length) await one(q.shift()); })); }
+function draw(){ let n = 0, homes = 0, was = 0; const put = (e, w) => { if (w !== e.isConnected) w ? map.append(e) : e.remove(); };
   for (const it of items){ const on = it.b.y <= year; if (on){ n++; homes += it.b.homes; was += it.b.was; }
-    for (const f of it.clear) if (on !== f.isConnected) on ? map.append(f) : f.remove();
-    for (const [e, w] of [[it.model, on && !plain], [it.poly, on && plain]]) if (w !== e.isConnected) w ? map.append(e) : e.remove(); }
-  $("yr").textContent = year === 2026 ? "Today" : year; $("cnt").textContent = n ? n + " new building" + (n > 1 ? "s" : "") + ", " + homes + " homes (" + was + " today)" : "Nothing new yet"; $("shape").textContent = plain ? "Show detailed buildings" : "Show plain shapes"; }
+    it.clear.forEach(f => put(f, on)); it.pave.forEach(f => put(f, on)); const d = on && !plain && it.ready; put(it.model, d); put(it.core, d); put(it.poly, on && !d); }
+  $("yr").textContent = year === 2026 ? "Today" : year; $("cnt").textContent = n ? n + " new building" + (n > 1 ? "s" : "") + ", " + homes + " homes" : "Nothing new yet"; $("shape").textContent = plain ? "Show detailed buildings" : "Show plain blocks"; }
+/* the check: one building loaded four different ways, floating in a row with a number over each */
+let checked = false;
+function check(){ $("more").open = false; if (!checked){ checked = true; const c = B.center;
+    ["c1", "c2", "c3", "c4"].forEach((n, i) => { const at = [c[0] + (i - 1.5) * 42 / 82900, c[1]]; map.append(model(n, at, 60, i === 3 ? 270 : 0)); try { map.append(new lib.Marker3DElement({position:LL(at, 90), altitudeMode:"RELATIVE_TO_GROUND", label:String(i + 1), drawsWhenOccluded:true})); } catch (e){} }); }
+  go("check"); say("Four numbered buildings should float in a row. Send a screenshot of whichever ones show up."); }
 async function start(key){
   $("key").hidden = true;
-  try { [B] = await Promise.all([B || fetch("/preview/photo/block.json").then(r => r.json()), window.google && google.maps ? 0 : load(key)]); lib = await google.maps.importLibrary("maps3d"); }
+  try { [B] = await Promise.all([B || fetch("/preview/photo/block.json?v=2").then(r => r.json()), window.google && google.maps ? 0 : load(key)]); lib = await google.maps.importLibrary("maps3d"); }
   catch (e){ askKey(e.message || "Google's map didn't load."); return; }
   store.set(key); if (!$("key").hidden) return;
-  map = new lib.Map3DElement({...spot("above"), mode:"SATELLITE", defaultUIHidden:false, gestureHandling:"GREEDY"}); $("map").replaceChildren(map); $("ctl").hidden = false;
+  map = new lib.Map3DElement({...spot("above"), mode:"SATELLITE", defaultUIHidden:true, gestureHandling:"GREEDY"}); $("map").replaceChildren(map); $("ctl").hidden = false;
   map.addEventListener("gmp-error", () => say("Google's 3D map can't run in this browser."));
-  items = B.new.map(make); draw(); go("above", false);
+  items = B.new.map(make); draw(); go("above", false); fill();
   const f = B.new[3], a = f.face * Math.PI / 180; $("sv").href = "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + (f.front[1] - Math.cos(a) * 12 / 111320).toFixed(6) + "," + (f.front[0] - Math.sin(a) * 12 / 82900).toFixed(6) + "&heading=" + f.face + "&pitch=8"; }
 $("kf").addEventListener("submit", e => { e.preventDefault(); const k = $("kv").value.trim(); if (!/^[\w-]{30,60}$/.test(k)) return askKey("That doesn't look like a Google key. It's about 39 letters and numbers and usually starts with AIza."); if (window.google && google.maps){ store.set(k); location.reload(); } else start(k); });
 $("sl").addEventListener("input", e => { year = +e.target.value; draw(); });
 $("cams").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.c); });
 $("shape").addEventListener("click", () => { plain = !plain; say(""); draw(); });
+$("chk").addEventListener("click", check);
 $("rekey").addEventListener("click", () => { store.set(""); location.reload(); });
 const k0 = store.get(); k0 ? start(k0) : askKey();
 </script>

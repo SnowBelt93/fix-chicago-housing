@@ -2,7 +2,8 @@
 Input: one walkData() extract from the housing simulator (footprints, heights, homes, year built).
 Output: preview/photo/b/<n>.glb + preview/photo/block.json. The shapes come from the plan; materials and window layouts are ours, not
 copied or traced from any photo or map imagery.   Run: python3 tools/photo/build.py .walk_el.json
-Model axes: x east, y up, z south, origin at the footprint's center on the ground, meters."""
+Model axes: x east, y north, z up (Google's 3D map doesn't turn glTF's y-up around: its own working samples are z-up at tilt 0), origin at the footprint's
+center on the ground, meters. No normal maps and small textures, so a phone can load all of them."""
 import json, math, struct, sys, os, random
 import numpy as np, cv2
 from shapely.geometry import Polygon, LineString, Point
@@ -63,9 +64,9 @@ def rail():   # steel balcony railing with see-through gaps, 1 m wide by 1.07 m 
     return a
 def png(a): return cv2.imencode('.png', cv2.cvtColor(a, cv2.COLOR_RGBA2BGRA if a.shape[2] == 4 else cv2.COLOR_RGB2BGR))[1].tobytes()
 def jpg(a, q=84): return cv2.imencode('.jpg', cv2.cvtColor(a, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, q])[1].tobytes()
-TEX = {'glass': (jpg(glass(), 82), 'image/jpeg'), 'shop': (jpg(shop(), 82), 'image/jpeg'), 'rail': (png(rail()), 'image/png'),
+TEX = {'glass': (jpg(cv2.resize(glass(), (512, 512), interpolation=cv2.INTER_AREA), 80), 'image/jpeg'), 'shop': (jpg(cv2.resize(shop(), (512, 256), interpolation=cv2.INTER_AREA), 80), 'image/jpeg'), 'rail': (png(rail()), 'image/png'),
        'stone': (jpg(plain((186, 180, 168), .22, seed=2)), 'image/jpeg'), 'panel': (jpg(plain((74, 78, 82), .12, seed=3, lines=4)), 'image/jpeg'), 'panelw': (jpg(plain((150, 118, 84), .3, seed=8, lines=8)), 'image/jpeg'), 'roof': (jpg(plain((176, 174, 168), .34, seed=4)), 'image/jpeg'), 'deck': (jpg(plain((138, 112, 86), .3, seed=6, lines=8)), 'image/jpeg')}
-for k in BR: a, b = brick(k); TEX['b_' + k] = (jpg(a), 'image/jpeg'); TEX['n_' + k] = (jpg(b, 88), 'image/jpeg')
+for k in BR: a, b = brick(k); TEX['b_' + k] = (jpg(cv2.resize(a, (256, 256), interpolation=cv2.INTER_AREA), 82), 'image/jpeg')
 MAT = {'glass': dict(t='glass', r=.12), 'shop': dict(t='shop', r=.12), 'rail': dict(t='rail', r=.6, a='MASK', d=1), 'stone': dict(t='stone', r=.85), 'panel': dict(t='panel', r=.5), 'panelw': dict(t='panelw', r=.7), 'roof': dict(t='roof', r=.95), 'deck': dict(t='deck', r=.85),
        'metal': dict(c=(.028, .030, .033), r=.45), 'white': dict(c=(.62, .62, .60), r=.6), 'unit': dict(c=(.42, .43, .43), r=.55), 'green': dict(c=(.045, .085, .025), r=.95)}
 for k in BR: MAT['b_' + k] = dict(t='b_' + k, n='n_' + k, r=.92)
@@ -191,15 +192,16 @@ def building(nb, streets, others, idx):
             c = T * s * (lw.L * .32)
             if rbox('deck', c[0], c[1], lw.L * .1, 3., H + .05, H + .2): [rbox('green', *(c + T * k * lw.L * .1 * .9 + N * 2.7 * j), .5, .3, H + .2, H + .95) for k in (-1, 0, 1) for j in (1, -1)]; break
     return m, C, dict(kind=kind, skin=skin, floors=floors, face=round(math.degrees(math.atan2(-fr.n[0], -fr.n[1])) % 360), mid=[C.x + float((fr.P + fr.t * fr.L / 2)[0]), C.y + float((fr.P + fr.t * fr.L / 2)[1])], w=round(fr.L, 1))
-def glb(m):
-    J = dict(asset=dict(version='2.0', generator='Shape Chicago'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0)], meshes=[dict(primitives=[])], materials=[], textures=[], images=[], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], accessors=[], bufferViews=[], buffers=[]); B = bytearray(); tx = {}
+ZUP = True
+def glb(m, png_=False):
+    J = dict(asset=dict(version='2.0', generator='Shape Chicago'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name='building')], meshes=[dict(name='building', primitives=[])], materials=[], textures=[], images=[], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], accessors=[], bufferViews=[], buffers=[]); B = bytearray(); tx = {}
     def view(b, target=None):
         while len(B) % 4: B.append(0)
         v = dict(buffer=0, byteOffset=len(B), byteLength=len(b)); B.extend(b); 
         if target: v['target'] = target
         J['bufferViews'].append(v); return len(J['bufferViews']) - 1
     def tex(k):
-        if k not in tx: J['images'].append(dict(bufferView=view(TEX[k][0]), mimeType=TEX[k][1])); J['textures'].append(dict(source=len(J['images']) - 1, sampler=0)); tx[k] = len(J['textures']) - 1
+        if k not in tx: b, t = TEX[k]; b, t = (cv2.imencode('.png', cv2.imdecode(np.frombuffer(b, np.uint8), cv2.IMREAD_UNCHANGED))[1].tobytes(), 'image/png') if png_ else (b, t); J['images'].append(dict(bufferView=view(b), mimeType=t)); J['textures'].append(dict(source=len(J['images']) - 1, sampler=0)); tx[k] = len(J['textures']) - 1
         return tx[k]
     tri = 0
     for k, qs in m.v.items():
@@ -207,10 +209,9 @@ def glb(m):
         if 't' in d: pbr['baseColorTexture'] = dict(index=tex(d['t']))
         else: pbr['baseColorFactor'] = [*d['c'], 1]
         mt = dict(name=k, pbrMetallicRoughness=pbr)
-        if 'n' in d: mt['normalTexture'] = dict(index=tex(d['n']), scale=.8)
         if 'a' in d: mt.update(alphaMode='MASK', alphaCutoff=.45)
-        if 'd' in d: mt['doubleSided'] = True
-        J['materials'].append(mt); n = len(qs); p = np.concatenate([q[0] for q in qs]); p = np.stack([p[:, 0], p[:, 2], -p[:, 1]], 1).astype('<f4'); nn = np.repeat(np.array([q[1] for q in qs]), 4, 0); nn = np.stack([nn[:, 0], nn[:, 2], -nn[:, 1]], 1).astype('<f4'); uv = np.concatenate([q[2] for q in qs]).astype('<f4')
+        mt['doubleSided'] = True
+        J['materials'].append(mt); n = len(qs); p = np.concatenate([q[0] for q in qs]); p = (p if ZUP else np.stack([p[:, 0], p[:, 2], -p[:, 1]], 1)).astype('<f4'); nn = np.repeat(np.array([q[1] for q in qs]), 4, 0); nn = (nn if ZUP else np.stack([nn[:, 0], nn[:, 2], -nn[:, 1]], 1)).astype('<f4'); uv = np.concatenate([q[2] for q in qs]).astype('<f4')
         ix = (np.arange(n)[:, None] * 4 + np.array([0, 1, 2, 0, 2, 3])).ravel(); big = n * 4 > 65535; ix = ix.astype('<u4' if big else '<u2'); A = J['accessors']; o = len(A); tri += n * 2
         A += [dict(bufferView=view(p.tobytes(), 34962), componentType=5126, count=len(p), type='VEC3', min=p.min(0).tolist(), max=p.max(0).tolist()), dict(bufferView=view(nn.tobytes(), 34962), componentType=5126, count=len(p), type='VEC3'), dict(bufferView=view(uv.tobytes(), 34962), componentType=5126, count=len(p), type='VEC2'), dict(bufferView=view(ix.tobytes(), 34963), componentType=5125 if big else 5123, count=len(ix), type='SCALAR')]
         J['meshes'][0]['primitives'].append(dict(attributes=dict(POSITION=o, NORMAL=o + 1, TEXCOORD_0=o + 2), indices=o + 3, material=len(J['materials']) - 1))
@@ -225,5 +226,7 @@ if __name__ == '__main__':
     for i, nb in enumerate(D['nw']):
         m, C, info = building(nb, streets, [k for k in keep if k.distance(news[i]) < 5] + [o for j, o in enumerate(news) if j != i and o.distance(news[i]) < 5], i); b, tri = glb(m); open(f'{OUT}/b/{i}.glb', 'wb').write(b)
         clear = unary_union([news[i].buffer(1.2, join_style=2)] + [p.buffer(1.2, join_style=2) for p, y, u in old if y == nb['on'] and p.distance(news[i]) < 14]).buffer(2).buffer(-2).difference(unary_union([k.buffer(.6) for k in keep if k.distance(news[i]) < 40] or [Polygon()]))
-        gs = [q for q in (clear.geoms if hasattr(clear, 'geoms') else [clear]) if q.area > 25]; o = dict(i=i, at=LL(C.x, C.y), h=round(nb['h'], 1), y=2026 + nb['on'], homes=nb.get('homes', 0), was=nb.get('was', 0), name=nb['name'], face=info['face'], front=LL(*info['mid']), w=info['w'], p=[LL(*q) for q in nb['p']], clear=[[LL(*q) for q in g.simplify(.4).exterior.coords[:-1]] for g in gs]); out.append(o); print(i, info, f"{len(b)//1024} KB", tri, 'tris', nb['name'], round(nb['h']), 'm,', o['homes'], 'homes', o['y'], len(gs), 'clear')
+        gs = [q for q in (clear.geoms if hasattr(clear, 'geoms') else [clear]) if q.area > 25]; o = dict(i=i, at=LL(C.x, C.y), h=round(nb['h'], 1), y=2026 + nb['on'], homes=nb.get('homes', 0), was=nb.get('was', 0), name=nb['name'], core=[LL(*q) for q in max([news[i].buffer(-1.1, join_style=2)], key=lambda g: g.area).exterior.coords[:-1]], face=info['face'], front=LL(*info['mid']), w=info['w'], p=[LL(*q) for q in nb['p']], clear=[[LL(*q) for q in g.simplify(.4).exterior.coords[:-1]] for g in gs]); out.append(o); print(i, info, f"{len(b)//1024} KB", tri, 'tris', nb['name'], round(nb['h']), 'm,', o['homes'], 'homes', o['y'], len(gs), 'clear')
+    ZUP = True; m, *_ = building(D['nw'][3], streets, [], 3); open(OUT + '/b/c2.glb', 'wb').write(glb(m)[0]); open(OUT + '/b/c3.glb', 'wb').write(glb(m, True)[0])
+    flat = M(); flat.v = {k: v for k, v in [('white', [q for qs in m.v.values() for q in qs])]}; open(OUT + '/b/c1.glb', 'wb').write(glb(flat)[0]); ZUP = False; open(OUT + '/b/c4.glb', 'wb').write(glb(m)[0])
     json.dump(dict(place='Milwaukee, North and Damen, Wicker Park', center=[D['lon'], D['lat']], new=out), open(OUT + '/block.json', 'w'), separators=(',', ':'))
