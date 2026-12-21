@@ -4319,13 +4319,14 @@ $("resCompare").addEventListener("click", () => hideModal("result", () => {
 }));
 
 // ---------------- walk your block (housing/walk.js): the city around one spot, as plain data ----------------
-let WALK = null, walkMod = null, YEARB = null, ELS = null, walkLast = null;
+let WALK = null, walkMod = null, YEARB = null, WALLB = null, ELS = null, walkLast = null;
 async function walkFiles(lon, lat){
   const ix = Math.floor((lon + 88) * 100), iy = Math.floor((lat - 41) * 100), J = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!YEARB) YEARB = fetch("../b/year.wasm").then(r => r.arrayBuffer()).then(buf => { const dv = new DataView(buf), M = {}; let o = 4; for (let a = dv.getUint32(0, true); a > 0; a--){ const n = dv.getUint32(o, true), N = dv.getUint32(o + 4, true); M[n] = new Uint16Array(buf, o + 8, N); o += 8 + 2 * N; o += (4 - o % 4) % 4; } return M; }).catch(() => ({}));
+  if (!WALLB) WALLB = fetch("../b/walls.wasm").then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(buf => { const dv = new DataView(buf), M = {}; let o = 4; for (let a = dv.getUint32(0, true); a > 0; a--){ const n = dv.getUint32(o, true), N = dv.getUint32(o + 4, true); M[n] = [new Uint8Array(buf, o + 8, N), new Uint8Array(buf, o + 8 + N, N)]; o += 8 + 2 * N; o += (4 - o % 4) % 4; } return M; }).catch(() => ({}));   // the Assessor's wall material, house type and roof (tools/prep_walls.py)
   if (!ELS) ELS = J("../b/el.json");
   const T = await Promise.all([-1, 0, 1].flatMap(a => [-1, 0, 1].map(b => J("/lot/data/t/" + (ix + a) + "_" + (iy + b) + ".json").then(t => t && Object.assign(t, {x0:(ix + a) / 100 - 88, y0:(iy + b) / 100 + 41})))));
-  return {Y: await YEARB, E: (await ELS) || [], T: T.filter(Boolean)};
+  return {Y: await YEARB, W: await WALLB, E: (await ELS) || [], T: T.filter(Boolean)};
 }
 async function walkData(lon, lat, R){
   const F = await walkFiles(lon, lat), kx = 111319.49 * Math.cos(lat * Math.PI / 180), ky = 111319.49, D = {lon, lat, R, year, b:[], nw:[], streets:[], far:[], el:[]};
@@ -4335,14 +4336,14 @@ async function walkData(lon, lat, R){
   const inP = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   const clsIn = P => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; P.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
     for (let i = Math.floor(x0 / 25); i <= Math.floor(x1 / 25); i++) for (let j = Math.floor(y0 / 25); j <= Math.floor(y1 / 25); j++) for (const k of cells.get(i + "," + j) || []) if (inP(addr[k][0], addr[k][1], P)) return addr[k][2]; return ""; };
-  for (const k in AREAS){ const A = AREAS[k], ak = 111319.49 * Math.cos(A.origin[1] * Math.PI / 180), r = kx / ak, ox = (A.origin[0] - lon) * kx, oy = (A.origin[1] - lat) * ky, pos = A.data.attributes.getPolygon.value, st = A.data.startIndices, Y = F.Y[A.num];
+  for (const k in AREAS){ const A = AREAS[k], ak = 111319.49 * Math.cos(A.origin[1] * Math.PI / 180), r = kx / ak, ox = (A.origin[0] - lon) * kx, oy = (A.origin[1] - lat) * ky, pos = A.data.attributes.getPolygon.value, st = A.data.startIndices, Y = F.Y[A.num], WA = F.W[A.num];
     const near = Math.abs((A.lon - lon) * kx) < 9000 && Math.abs((A.lat - lat) * ky) < 9000, off = new Map();
     if (near) A.projects.forEach((pr, j) => { const m0 = pr.members[0]; let was = 0; for (const m of pr.members){ off.set(m, pr.yb); if (m < A.n) was += A.un[m]; } pr.was = was; });
     const mega = plan.p.mega && MEGA_LAND && MEGA_LAND[A.num];
     for (let i = 0; i < A.n; i++){ if (A.ext && (A.ext[i] & 64)) continue; const v0 = st[i], v1 = st[i + 1], x = ox + pos[2 * v0] * r, y = oy + pos[2 * v0 + 1], d = Math.hypot(x, y), s = A.st[i] || 1;
       if (d > R + 40){ if (s >= 22 && d < 16000 || s >= 9 && d < 1500 || d < R * 2.6 && (A.un[i] || s > 1 || A.fp[i] * 2 > 1500)){ const p = []; for (let v = v0; v < v1; v++) p.push([ox + pos[2 * v] * r, oy + pos[2 * v + 1]]); D.far.push({p, h:s * FLOOR_M, id:i * 7 + A.num, u:A.un[i], y:Y ? Y[i] : 0}); } continue; }
       const p = []; for (let v = v0; v < v1; v++) p.push([ox + pos[2 * v] * r, oy + pos[2 * v + 1]]); if (p.length > 1 && Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < .05) p.pop(); if (p.length < 3) continue;
-      const cls = clsIn(p), o = {p, id:i * 7 + A.num, h:s * FLOOR_M, u:A.un[i], y:Y ? Y[i] : 0, shed:!A.un[i] && s <= 1 && A.fp[i] * 2 < 900 && !(cls[0] === "5"), shop:cls[0] === "5" && cls !== "550" && cls !== "593" && cls !== "583" || cls === "212" || (cls[0] === "3" && (A.fl[i] & 16) > 0) };
+      const cls = clsIn(p), o = {p, id:i * 7 + A.num, h:s * FLOOR_M, u:A.un[i], y:Y ? Y[i] : 0, shed:!A.un[i] && s <= 1 && A.fp[i] * 2 < 900 && !(cls[0] === "5"), shop:cls[0] === "5" && cls !== "550" && cls !== "593" && cls !== "583" || cls === "212" || (cls[0] === "3" && (A.fl[i] & 16) > 0) }; if (WA && WA[0][i]){ const w = WA[0][i]; o.w = w & 7; o.ty = w >> 3 & 7; o.rf = w >> 6; o.po = WA[1][i]; }
       const b = off.get(i); if (b) o.off = b; else if (mega && mega.has(i)) o.off = 1; D.b.push(o); }
     if (near) A.proj.forEach((sh, j) => { const pr = A.projects[A.projOf[j]], p = sh.p.map(q => [ox + q[0] * r, oy + q[1]]); if (Math.hypot(p[0][0], p[0][1]) > R) return;
       D.nw.push({p, id:j * 13 + A.num, h:sh.full, on:pr.yb, homes:sh.pod ? 0 : pr.gross, was:sh.pod ? 0 : pr.was, pod:sh.pod, fresh:1, c:"rgb(" + tierColor(sh.c) + ")", name:"New " + TIERS[pr.t].name.toLowerCase(), shop:pr.t >= 3, u:pr.gross}); });
@@ -4367,7 +4368,7 @@ function walkBest(){ const C = new Map(); let best = null; for (const k in AREAS
 async function startWalk(lon, lat, o = {}){
   if (WALK || loaded < 77 || !dataReady){ if (!WALK) toast("Still loading the city…"); return; }
   if (playing) stopPlay(); walkLast = [lon, lat]; $("walkLoad").hidden = false;
-  try { const [m, D] = await Promise.all([walkMod || (walkMod = import("./walk.js?v=1")), walkData(lon, lat, isWide() ? 330 : 260)]); D.label = o.label || D.label; const sc = window.scScene ? scScene.now() : {};
+  try { const [m, D] = await Promise.all([walkMod || (walkMod = import("./walk.js?v=2")), walkData(lon, lat, isWide() ? 330 : 260)]); D.label = o.label || D.label; const sc = window.scScene ? scScene.now() : {};
     WALK = m.openWalk(D, {time:sc.walk || "day", snow:sc.snow, sound:window.scSound || null, reveal:o.reveal !== false && D.nw.some(b => Math.hypot(b.p[0][0], b.p[0][1]) < 140), fail:() => toast("This browser can't draw the street view."), closed:() => { WALK = null; }, move:() => askWalk(), jump:() => { const b = walkBest(); b ? startWalk(b.lon, b.lat) : toast("Your plan doesn't build anything yet. Rezone something first."); }});
   } catch (e){ console.warn("walk", e); walkMod = null; toast("The street view didn't load. Try again."); }
   $("walkLoad").hidden = true;
