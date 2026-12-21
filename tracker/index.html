@@ -332,7 +332,7 @@ function render(D){
   </div></section>
   ${D.zoning && D.zoning.recent && D.zoning.recent.length ? `<section id="zoning"><div class="wrap">
     <h2>Recent zoning approvals with homes</h2>
-    <p class="lede">Zoning changes City Council passed whose application states how many homes are planned, and whether a building permit has followed at that address yet. Many applications are scanned images, so the tracker reads them with text recognition${D.accuracy && D.accuracy.zoning ? `; in a hand check of ${D.accuracy.zoning.n} random approvals it matched ${D.accuracy.zoning.exact} and found ${fmt(D.accuracy.zoning.parser_homes)} of ${fmt(D.accuracy.zoning.hand_homes)} homes (that sample was also used to fix the reader)` : ''}. Applications from before 2021 aren't read yet.</p>
+    <p class="lede">Zoning changes City Council passed whose application states how many homes are planned, and whether a building permit has followed at that address yet. Many applications are scanned images, so the tracker reads them with text recognition${D.accuracy && D.accuracy.zoning ? `; when AI tools re-read ${D.accuracy.zoning.n} random approvals one by one, it matched ${D.accuracy.zoning.exact} and found ${fmt(D.accuracy.zoning.parser_homes)} of ${fmt(D.accuracy.zoning.hand_homes)} homes (that sample was also used to fix the reader)` : ''}. Applications from before 2021 aren't read yet.</p>
     <div class="scroll" id="zoneTable"></div>
   </div></section>` : ''}
   <section id="method"><div class="wrap">
@@ -499,7 +499,7 @@ function accuracy(D){
   return `<div class="facts">
     <div class="fact"><b>${c.ratio ? (c.ratio * 100).toFixed(0) + '%' : '–'}</b><span>of the Census Bureau's permit total for Chicago, ${esc(c.years || '')}. The Census survey is the official yearly count of homes authorized by permits.</span></div>
     <div class="fact"><b>±${c.median_abs_year_error != null ? Math.round(c.median_abs_year_error * 100) + '%' : '–'}</b><span>difference from the Census in a typical year (median). Single years differ more, mostly because big buildings get dated to different permits.</span></div>
-    <div class="fact"><b>${h ? h.exact + ' of ' + h.n : '–'}</b><span>randomly picked permits matched a blind hand count exactly${h ? `; total homes ${fmt(h.parser_homes)} vs. ${fmt(h.hand_homes)} by hand` : ''}. This sample wasn't used to tune the reader.</span></div>
+    <div class="fact"><b>${h ? h.exact + ' of ' + h.n : '–'}</b><span>randomly picked permits matched exactly when AI tools re-read each one separately${h ? `; total homes ${fmt(h.parser_homes)} vs. ${fmt(h.hand_homes)} in that check` : ''}. This sample wasn't used to tune the reader.</span></div>
   </div>
   <div class="card">${svg}<div class="legend"><span><i style="background:none;border-top:2.5px solid var(--nav);height:0"></i>This tracker</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Census Building Permits Survey</span></div></div>`;
 }
