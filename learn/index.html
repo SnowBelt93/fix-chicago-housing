@@ -132,7 +132,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <div class="part" id="part-why"><h2 class="sc-h">Housing: the problem</h2><p>Why rents keep rising, and how far Chicago is from building enough.</p></div>
 <section class="topic" id="shortage"><h2>How fast does Chicago need to build?</h2><img class="art" src="/shape/art/learn/shortage.webp" width="1671" height="720" alt="" loading="lazy" decoding="async">
 <div class="play" id="pShort">
-  <p class="q">Chicago is about 54,141 homes short today, and the gap grows unless the city builds more than about 6,778 homes a year. Set the pace:</p>
+  <p class="q">Chicago is about 54,141 homes short today, and the gap grows unless the city builds more than about 6,800 homes a year. Set the pace:</p>
   <label class="slide"><input type="range" id="shPace" min="2000" max="16000" step="100" value="3916"><span id="shVal"></span></label>
   <div class="out" id="shOut"></div>
 </div>
@@ -293,7 +293,7 @@ $("ilCards").querySelectorAll("button").forEach(b => b.onclick = () => {
 // the shortage at a given pace (6,778 a year only holds it level; Permit Tracker's goal math)
 function shortage(){ const P = +$("shPace").value, hold = 6778, gap = 54141; $("shVal").textContent = fmt(P) + "/yr";
   const net = P - hold;
-  $("shOut").innerHTML = net > 0 ? (gap / net <= 15 ? `<span class="big good">Closed by ${2026 + Math.ceil(gap / net)}</span>At ${fmt(P)} homes a year, the gap shrinks by ${fmt(net)} a year.` : `<span class="big">${fmt(gap - net * 15)} short in 2041</span>Shrinking, but not closed by 2041. Closing it by then takes about 10,387 a year.`)
+  $("shOut").innerHTML = net > 0 ? (gap / net <= 15 ? `<span class="big good">Closed by ${2026 + Math.ceil(gap / net)}</span>At ${fmt(P)} homes a year, the gap shrinks by ${fmt(net)} a year.` : `<span class="big">${fmt(gap - net * 15)} short in 2041</span>Shrinking, but not closed by 2041. Closing it by then takes about 10,400 a year.`)
     : `<span class="big bad">${fmt(gap - net * 15)} short in 2041</span>At ${fmt(P)} a year the gap ${net < 0 ? "grows by " + fmt(-net) + " a year" : "holds steady"}.${P === 3916 ? " That's 2025's pace." : ""}`; }
 $("shPace").oninput = shortage; shortage();
 // rents: rent × (1 + homes / 1,282,248)^(−e), e = 0.19 (Mense 2025) to 2.0 (stock-based, Lauster & von Bergmann)
@@ -337,7 +337,7 @@ function nita(){ const s = +$("ntS").value / 100, lost = 1.12e6 * (1 - Math.sqrt
 $("ntS").oninput = nita; nita();
 // riders guess
 document.querySelectorAll("#pRid .cards2 button").forEach(b => b.onclick = () => { document.querySelectorAll("#pRid .cards2 button").forEach(x => { x.classList.add(x.dataset.r === "b" ? "right" : "wrong"); x.classList.toggle("mine", x === b); });
-  $("ridOut").innerHTML = `${b.dataset.r === "b" ? '<b class="good">Right.</b>' : '<b class="bad">Not quite.</b>'} The Red Line Extension adds about <b>1,400</b> new transit trips a weekday. The line beside the Blue Line adds about <b>40</b>: it gets almost nobody anywhere faster than the Blue Line already does, so its riders would mostly just switch lines.`; });
+  $("ridOut").innerHTML = `${b.dataset.r === "b" ? '<b class="good">Right.</b>' : '<b class="bad">Not quite.</b>'} The Red Line Extension adds about <b>1,500</b> new transit trips a weekday. The line beside the Blue Line adds <b>fewer than 50</b>: it gets almost nobody anywhere faster than the Blue Line already does, so its riders would mostly just switch lines.`; });
 // highlight the topic you're reading
 const links = [...document.querySelectorAll(".toc a")], byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
 // phones: the same list as one menu, grouped by chapter

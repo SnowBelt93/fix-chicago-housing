@@ -480,6 +480,7 @@ def affordable():
             w = ward_at(lo, la) if la else None
             if w: W[w] += h
         AFF_WARD = W
+    LIVE['affordable'] = (tot, sen, upd)
     h1 = f'The city’s list shows {f(tot)} affordable rental homes in {f(nb)} buildings. It was last updated {upd}.'
     st = tiles([(f(tot), 'homes on the list, which the city says is not complete'), (f'About 1 in {round(tot / sen)}' if sen else '–', f'are for seniors ({f(sen)} homes)'), (f'{f(aro_b)} buildings', f'with {f(aro_h)} homes are there because the city requires affordable homes in bigger new buildings (the ARO)'), ('Not counted', 'public housing (CHA) and rent vouchers')])
     BIN = [(2000, SEQ[4], '2,000 or more'), (1000, SEQ[3], '1,000–2,000'), (250, SEQ[2], '250–1,000'), (1, SEQ[1], 'Under 250'), (0, '#eceef1', 'None')]
@@ -513,6 +514,7 @@ def affordable():
     return page('affordable', 'Affordable', h1, top('affordable', 'Affordable', h1, f'City list last updated {upd} · federal count through 2025 · checked {day(TODAY, True) if AFF else SNAP}') + st + c1 + c2 + g
                 + bottom('affordable', note, 'City of Chicago Department of Housing, Affordable Rental Housing Developments (Chicago Data Portal, updated ' + upd + '); 2023 ward boundaries; Housing and Economic Development Bond Book (July 2024); U.S. Department of Housing and Urban Development, Picture of Subsidized Households, 2014–2025.'))
 
+LIVE = {}   # each section leaves its newest headline figures here, so the overview can't fall behind the section pages (Dec. 21, 2026)
 def SALE_ROWS(SL):
     rows = []
     for k, lab in (('house', 'House'), ('condo', 'Condo'), ('flats', '2- to 6-flat')):
@@ -530,6 +532,7 @@ def rents():
     if RN and RN.get('sales'): SL = RN['sales']
     latm = f'{MON[int(lat[5:]) - 1]} {lat[:4]}'
     h1 = f'The typical asking rent is ${f(latv)}' + (f', {"up" if yoy >= 0 else "down"} {abs(yoy)}% in a year.' if yoy is not None else '.')
+    LIVE['rents'] = (latv, latm, yoy, [R[y] for y in range(2019, 2027) if y in R])
     ys = [y for y in range(2019, 2027) if y in R]; real = {y: R[y] * CPI[2026] / CPI[y] for y in ys}
     up = round(100 * (R[2026] / R[2019] - 1)); upr = round(100 * (real[2026] / real[2019] - 1))
     money = lambda v: f'${f(v)}'
@@ -603,6 +606,7 @@ def transit():
                     + f'<h3 style="margin-top:16px">CTA rides each month of {yr}, millions</h3>'
                     + bars([round((se['cta_bus'].get(m, 0) + se['cta_rail'].get(m, 0)) / 1e6, 1) for m in mons], [MON[int(m[5:]) - 1].rstrip('.')[:3] for m in mons], fmt=lambda v: f'{v:.1f}', short=lambda v: f'{v:.0f}', h=150,
                            aria=f'CTA rides each month of {yr} in millions, {MON[0]} through {MON[mo - 1]}.'))
+        LIVE['transit'] = (pc, yr)
         thru_live = f'federal monthly count through {MON[mo - 1]} {yr}, checked every morning'
     ys = list(range(2015, 2026))
     c1 = card('Rides on CTA, Metra and Pace, millions a year', 'Every year is counted the old way, so the years compare fairly.',
@@ -635,6 +639,7 @@ def streets():
     dys = [y for y in sorted(de['years']) if y >= '2019']; sys_ = [y for y in sorted(se['years']) if y >= '2019']
     up = lambda a, b: 'up from' if a > b else ('down from' if a < b else 'the same as')
     h1 = f'{f(de["ytd"])} people have died in traffic this year through {day(dthru)}, {up(de["ytd"], de["ytd_prev"])} {f(de["ytd_prev"])} by that date in {int(yr) - 1}.'
+    LIVE['streets'] = (de['ytd'], day(dthru), de['ytd_prev'], [de['years'][y] for y in dys], yr)
     c1 = card('Traffic deaths each year', 'The city’s official count.', bars([de['years'][y] for y in dys], [f'’{y[2:]}' for y in dys], partial=True, plabel=f'to {day(dthru)}', h=170,
               aria=f'Traffic deaths each year: {de["years"]["2019"]} in 2019, {de["years"].get("2021", 0)} in 2021, {de["years"].get(full, 0)} in {full} and {de["ytd"]} through {day(dthru, True)}.'), emb='streets-deaths')
     c2 = card('People seriously hurt in crashes each year', 'From police crash reports.', bars([se['years'][y] for y in sys_], [f'’{y[2:]}' for y in sys_], partial=True, plabel=f'to {day(sthru)}', short=lambda v: f'{v / 1000:.1f}k', h=170,
@@ -892,11 +897,12 @@ def overview():
     zsec = (('zoning', f'{zfull[-1]["s12"][0]}%', f'of {zfull[-1]["y"]}’s zoning changes for new homes had a building permit within a year', spark([r['s12'][0] for r in zfull], rng=(f'Passed {zfull[0]["y"]}', str(zfull[-1]["y"]))),
              ('The highest' if zfull[-1]['s12'][0] >= max(r['s12'][0] for r in zfull) else 'The best year was ' + str(max(zfull, key=lambda r: r['s12'][0])['y'])) + ' since 2021')
             if zfull else ('zoning', '3 in 10', 'zoning changes for a new building get a permit within a year', spark([31, 20, 12, 35, 45], rng=('Passed 2021', '2025')), '45% for 2025’s votes, the most in five years'))
+    aT, aS, aU = LIVE['affordable']; rV, rM, rY, rS = LIVE['rents']; tP, tY = LIVE.get('transit', (2.6, 2026)); sD, sT, sP, sS, sY = LIVE['streets']
     SECS = [zsec,
-            ('affordable', '29,550', 'homes on the city’s affordable rental list', minisplit([(10759, NAVY), (18791, '#d9e4f4')], 'For seniors · everyone else'), 'About 1 in 3 are for seniors · list dated Dec. 2024'),
-            ('rents', '$2,311', 'typical asking rent, Sept. 2026', spark([RENT[y] for y in range(2019, 2027)], rng=('2019', '2026')), '▲ Up 5.7% in a year'),
-            ('transit', '70%', 'of 2019’s CTA rides in 2025, counted the same way', spark([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], rng=('2015', '2025')), '▲ Up 2.6% in 2026 · 7 big projects tracked'),
-            ('streets', '82 deaths', 'in traffic this year through Sept. 27', spark([120, 153, 186, 160, 136, 130, 100, 82], partial=True, rng=('2019', '2026 so far')), 'The city’s goal for 2026 was zero'),
+            ('affordable', f(aT), 'homes on the city’s affordable rental list', minisplit([(aS, NAVY), (aT - aS, '#d9e4f4')], 'For seniors · everyone else'), f'About 1 in {round(aT / aS)} are for seniors · list dated {aU}'),
+            ('rents', f'${f(rV)}', f'typical asking rent, {rM}', spark(rS, rng=('2019', str(2018 + len(rS)))), (f'{"▲ Up" if rY >= 0 else "▼ Down"} {abs(rY)}% in a year' if rY is not None else 'Zillow’s index')),
+            ('transit', '70%', 'of 2019’s CTA rides in 2025, counted the same way', spark([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], rng=('2015', '2025')), f'{"▲ Up" if tP >= 0 else "▼ Down"} {abs(tP):.1f}% in {tY} so far · {len(CTA_PROJ)} big projects tracked'),
+            ('streets', f'{f(sD)} deaths', f'in traffic this year through {sT}', spark(sS, partial=True, rng=('2019', f'{sY} so far')), f'{f(sP)} by that date last year · the city’s goal for 2026 was zero'),
             ('projects', f'{f(built)} of {f(tot)}', 'homes built in six big projects', minisplit([(built, NAVY), (tot - built, '#d9e4f4')], 'Built · planned'), '3 of the 6 have broken ground'),
             ('springfield', *spr_card()),
             ('capital', '$18.1B', 'in the city’s five-year building plan, 2025–2029', minisplit([(5980, NAVY), (3673 + 1893, '#7fa3d1'), (3034 + 1447, '#b3c9e6'), (2024, '#d9e4f4')], 'Airports · water and sewers · streets · the rest'), 'Plus $1.5M a year per ward for street projects')]
@@ -913,7 +919,7 @@ def overview():
             + ''.join(map(dcard, up[:2])) + '</div></section>') if up else ''
     cards = ''.join(f'<a class="card sec" href="/progress/{k}/"><span class="t">{name[k]}<span aria-hidden="true">›</span></span><span class="n{" sm" if len(n) > 9 else ""}">{n}</span><span class="d">{d}</span>{g}<span class="ch">{c}</span></a>' for k, n, d, g, c in SECS)
     grid = f'<section class="blk"><h2>Everything else we count</h2><div class="grid4">{cards}</div></section>'
-    foot = '<p class="fine src">Each section lists its own sources and shows the date its data runs through. Homes permitted updates every morning; the other sections were last checked ' + SNAP + '.</p>'
+    foot = '<p class="fine src">Each section lists its own sources and shows the date its data runs through. Homes permitted updates every morning; the other sections show their own dates.' + '</p>'
     return page('', 'Progress', 'What Chicago built, rezoned and ran, and where its big projects stand, counted from public records.', head + week() + lead + decs + grid + foot)
 
 def week():
@@ -1300,7 +1306,7 @@ document.querySelectorAll("[data-code]").forEach(b => b.addEventListener("click"
     os.makedirs(os.path.join(ROOT, 'press'), exist_ok=True); open(os.path.join(ROOT, 'press', 'index.html'), 'w').write(doc)
 
 def main():
-    pages = {'decisions': decisions_index(), **{'decisions/' + D['slug']: decision(D) for D in DECISIONS}, '': overview(), 'homes': homes(), 'zoning': zoning(), 'room': MOVED_ROOM, 'lost': MOVED, 'affordable': affordable(), 'rents': rents(), 'transit': transit(), 'streets': streets(), 'projects': projects(), 'capital': capital(), 'springfield': springfield(), 'preview': preview()}
+    pages = {'decisions': decisions_index(), **{'decisions/' + D['slug']: decision(D) for D in DECISIONS}, 'homes': homes(), 'zoning': zoning(), 'room': MOVED_ROOM, 'lost': MOVED, 'affordable': affordable(), 'rents': rents(), 'transit': transit(), 'streets': streets(), 'projects': projects(), 'capital': capital(), 'springfield': springfield(), 'preview': preview()}; pages[''] = overview()
     for slug, html in pages.items():
         d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(html)
