@@ -3,7 +3,7 @@
 // line, window.__ev, that evaluates code inside it, and turns three constants into vars so the sensitivity runs can change them.
 // Needs: a local server for the repo on :8765 (any static server works), and deck.gl's bundle from npm
 // (npm pack deck.gl@9.3.11 && tar xzf deck.gl-9.3.11.tgz; set DECK to the extracted package/dist.min.js).
-// Run: DECK=/path/to/dist.min.js node tools/housing/methods_run.js
+// Run: DECK=/path/to/dist.min.js node tools/housing/methods_run.cjs
 const {chromium} = require('playwright'); const fs = require('fs');
 const path = require('path'), HERE = __dirname, ROOT = path.resolve(HERE, '../..'), DECK = process.env.DECK;
 (async () => {

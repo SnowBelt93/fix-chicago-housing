@@ -1,11 +1,11 @@
 """Writes housing/math/index.html: "How the housing numbers work".
 
-Every model number on the page comes from tools/housing/methods_model.json, which tools/housing/methods_run.js
+Every model number on the page comes from tools/housing/methods_model.json, which tools/housing/methods_run.cjs
 makes by loading the real housing simulator in a headless browser and running each scenario through its own code
 (tools/housing/methods_scen.js). Constants, policy text and sources are read straight from housing/index.html,
 so the page can't drift from the simulator. After changing the model:
 
-    node tools/housing/methods_run.js      # needs the local test server and deck.gl from npm, see that file
+    node tools/housing/methods_run.cjs      # needs the local test server and deck.gl from npm, see that file
     python3 tools/housing/methods.py
 """
 import json, os, re, subprocess, html, datetime
