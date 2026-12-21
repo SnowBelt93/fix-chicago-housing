@@ -30,7 +30,7 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 .chip[aria-pressed="true"]{background:var(--sc-navy);border-color:var(--sc-navy);color:#fff}
 .bar input{font:inherit;font-size:14px;padding:7px 12px;border-radius:14px;border:1px solid var(--sc-line2);margin-left:auto;min-width:180px}
 .day{font-size:13px;font-weight:600;color:var(--sc-mute);margin:20px 4px 6px}
-.item{display:grid;grid-template-columns:148px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border-radius:16px;box-shadow:var(--sc-shadow1, 0 1px 2px rgba(0,0,0,.06));padding:12px;margin-bottom:10px;text-decoration:none;color:var(--sc-ink);transition:transform .15s,box-shadow .15s}
+.item{border:1px solid var(--sc-line);display:grid;grid-template-columns:148px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border-radius:16px;box-shadow:var(--sc-shadow1, 0 1px 2px rgba(0,0,0,.06));padding:12px;margin-bottom:10px;text-decoration:none;color:var(--sc-ink);transition:transform .15s,box-shadow .15s}
 .item .ph{width:148px;height:100px;border-radius:10px;overflow:hidden;background:var(--sc-seg);display:flex;align-items:center;justify-content:center}
 .item .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .item .ph img.logo{width:44px;height:44px;object-fit:contain}
@@ -61,6 +61,12 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 .ctl select,.ctl input{font:inherit;font-size:14px;min-height:38px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink);min-width:0;width:100%}
 .ctl .topicsel{display:none}
 @media (max-width:700px){ .item .sm{font-size:13.5px;-webkit-line-clamp:3} .item{grid-template-columns:96px minmax(0,1fr);gap:12px} .item .ph{width:96px;height:72px} .item b{font-size:15px} .item.lead b{font-size:19px} .top{grid-template-columns:1fr} .top img{display:none} main{padding:16px 12px 40px} .chiprow{display:none} .ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .ctl .topicsel{display:block} .ctl input{grid-column:1/-1} .sc-fan{display:none} }
+/* the filters are the page's left rail on wide screens */
+@media (min-width:861px){ .filters.sc-side{border:0;padding:0;margin:0;gap:16px} .sc-side .chiprow{flex-direction:column;gap:2px}
+  html body #chips .chiprow > button.chip{justify-content:flex-start;text-align:left;border:0 !important;background:transparent !important;border-radius:10px !important;font-weight:500 !important;padding:0 12px !important}
+  html body #chips .chiprow > button.chip:not([aria-pressed="true"]):hover{background:#fff !important}
+  html body #chips .chiprow > button.chip[aria-pressed="true"]{background:var(--sc-navy) !important;font-weight:600 !important}
+  .sc-side .ctl{grid-template-columns:minmax(0,1fr)} .day:first-child{margin-top:0} }
 /* Nov 8: one hover rule for everything you can open (see shape.css) */
 @media (hover:hover){ .item{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background-color .15s ease} .item:hover{transform:translateY(-2px);border-color:var(--sc-navy,#2b5da0) !important;box-shadow:0 6px 16px rgba(43,93,160,.14) !important} }
 @media (prefers-reduced-motion:reduce){ .item:hover{transform:none} }
@@ -72,14 +78,14 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/" aria-current="page">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
-<main class="sc-main sc-listw">
+<main class="sc-main sc-rail">
   <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › News</p><h1>Chicago planning news</h1>
     <p class="sc-lede">Every new story about Chicago housing, development, zoning, transit and the city budget, from local newsrooms, in one list. Headlines link straight to the outlet.</p><p class="sc-updated" id="upd"></p>
     <div class="follow"><button type="button" class="tlink" id="newOnly" aria-pressed="false">New since my last visit</button><a class="tlink" href="/news/feed.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="1.6" fill="currentColor"/><path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5M2 2.5A11.5 11.5 0 0 1 13.5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>RSS feed</a></div></div>
     <img class="sc-pgart" src="/shape/art/news.webp" width="1000" height="437" alt="" decoding="async"></div>
-  <div class="filters" id="chips"></div>
-  <div id="list"><p class="empty">Loading…</p></div>
-  <p class="fine" id="srcs"></p>
+  <div class="filters sc-side" id="chips"></div>
+  <div class="sc-body" style="display:block"><div id="list"><p class="empty">Loading…</p></div>
+  <p class="fine" id="srcs"></p></div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script>

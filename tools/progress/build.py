@@ -573,7 +573,7 @@ CTA_PROJ = [('Red Line Extension', '$5.75 billion', 'Under way', 'go', '5.5 mile
             ('Tap-to-pay fare system upgrade (Ventra)', '$127.2 million', 'Under way', 'go', 'The behind-the-scenes move to new systems was 90% done in June', 'December 2027', 'NITA oversight report', 'June 2026', PMO)]
 NITA_SUM = 'https://nita.illinois.gov/uploads/files/general/NITA-Act-Summary-June-2026-Update.pdf'
 NITA_DATES = [('2026-06-01', 'June 1, 2026', 'The law takes effect. The regional board approves a quarter-point sales tax increase'), ('2026-09-01', 'Sept. 1, 2026', 'New boards are seated at the regional agency (NITA), CTA, Metra and Pace'),
-              ('2026-12-31', 'Dec. 31, 2026', 'The first regional budget under the new law must pass'), ('2027-07-01', 'July 1, 2027', 'Transit ambassadors start work on the system'),
+              ('2026-12-10', 'Dec. 10, 2026', 'The first regional budget under the new law, due by Dec. 31, was approved'), ('2027-07-01', 'July 1, 2027', 'Transit ambassadors start work on the system'),
               ('2027-12-31', 'Dec. 31, 2027', 'Service standards for buses and trains adopted'), ('2028-06-01', 'Mid-2028', 'Fare capping and income-based fares in place'),
               ('2030-02-01', 'Feb. 1, 2030', 'One fare system across CTA, Metra and Pace')]
 def transit():
@@ -727,6 +727,7 @@ def capital():
 # property taxes (topic rules in tools/bills/fetch.py on main). WATCH gives a few bills a plain name; each was checked
 # against the bill's own synopsis. Shell bills ("makes a technical change") are left out by the fetcher.
 WATCH = {
+    'HB881': 'The stadium law: a Cook County town of 70,000 or more (Chicago or Arlington Heights) can set up an authority to own a stadium for a team such as the Bears',
     'SB2111': 'Became the 2025 transit law: the new regional transit agency and its funding, plus the People Over Parking Act',
     'HB5626': 'The BUILD Act: up to 4–8 homes on single-family lots by lot size, coach houses everywhere, single-stair buildings, no parking minimums for small homes',
     'HB1814': 'Middle housing (two- to four-flats and similar) allowed on residential lots over 5,000 sq ft in cities of 25,000 or more',
@@ -821,49 +822,53 @@ FOX_BUDGET = 'https://www.fox32chicago.com/news/chicago-city-council-draws-budge
 NITA_BUDGET = 'https://nita.illinois.gov/about-rta/press-releases/northern-illinois-transit-authoritys-first-regional-budget-proposal-expands-service-creates-jobs-and-improves-safety-across-six-counties'
 NITA_COMMENT = 'https://nita.illinois.gov/transit-funding/2027-regional-transit-budget'
 DECISIONS = [
-  {'slug': 'city-budget-2027', 'vote': '2026-12-31', 'what': 'Deadline', 'mon': 'DEC', 'd': '31', 'checked': 'Nov. 12, 2026',
-   'name': 'The 2027 city budget', 'card': '$882 million gap to close · the Council must pass a budget by year’s end',
-   'h1': 'The City Council has until the end of the year to pass a 2027 budget that closes an $882 million gap.',
+  {'slug': 'city-budget-2027', 'vote': '2026-12-31', 'what': 'Deadline', 'mon': 'DEC', 'd': '31', 'checked': 'Dec. 21, 2026',
+   'name': 'The 2027 city budget', 'card': 'Two rival plans, no deal yet · the Council must pass a budget by Dec. 31',
+   'h1': 'The City Council has until Dec. 31 to pass a 2027 budget. The Mayor and a majority of alderpeople each have a plan, and neither has the 26 votes yet.',
    'who': 'The Mayor proposes the budget and the City Council passes it. It takes 26 of the 50 alderpeople’s votes.',
-   'tiles': [('$882M', 'gap in the $17.6 billion 2027 budget, between what the city expects to collect and to spend'), ('26 votes', 'needed in the City Council to pass a budget'), ('28', 'alderpeople signed a letter on Nov. 10 calling the Mayor’s plan a “non-starter”')],
-   'sides': [('The Mayor’s plan', ['A new tax on big employers: $25 a month per worker at companies with 125 or more full-time workers, about $114 million a year', 'Raise the tax on leased equipment and cloud software from 15% to 20%, about $234 million a year', 'Put $75 million from the parking meter deal toward 2027 pension payments', 'Savings, one-time money and other fees for the rest (each one is in the budget simulator)']),
-             ('What the 28 alderpeople wrote', ['No more than $300 million in new or higher taxes', 'No head tax and no lease tax increase (the lease tax went from 11% to 15% in the 2026 budget)', 'Collect more of the money people and businesses already owe the city', 'Close less of the gap with one-time money and borrowing (the plan counts on $480 million in police settlement borrowing)', 'The Council voted 44–6 to spend the $75 million on an extra pension payment this year instead'])],
-   'dates': [('2026-10-31', 'October', 'The Mayor sends his 2027 budget to the City Council'), ('2026-11-10', 'Nov. 10', 'Department hearings end; 28 alderpeople send their letter; the Mayor writes back that he is open to changing the lease tax increase'),
-             ('2026-12-09', 'Dec. 8–9', 'Next full City Council meetings (a final vote may come later)'), ('2026-12-31', 'Dec. 31', 'Deadline to pass a 2027 budget. Last year’s passed on Dec. 20')],
+   'tiles': [('$882M', 'gap in the city’s $17.6 billion 2027 budget when the Mayor proposed it in October'), ('22–12', 'the Dec. 21 finance committee vote to set aside the Mayor’s latest version'), ('Dec. 29', 'the last Council meeting on the calendar before the year ends')],
+   'sides': [('The Mayor’s revised plan', ['Drops the $25-a-month tax on big employers (Dec. 11)', 'Raises the tax on leased equipment and cloud software from 15% to 20%, about $214 million a year, with breaks for city-permitted events and for businesses under $2 million in sales', 'Raises the city’s tax on Uber and Lyft trips from $1.13 to $1.55', 'Borrows $351 million for police settlements, down from $481 million', 'Cuts 159 positions to save about $10 million']),
+             ('The Council majority’s plan', ['No lease tax increase, and no higher tax on most Uber and Lyft trips; the airport surcharge goes from $5 to $7', '$113.9 million in spending cuts, including $29.9 million from 304 long-empty positions, $15 million from phone lines and office leases, and $7.5 million from skipped raises', '$149.2 million in added revenue', 'Automated parking tickets (Smart Streets) citywide from Jan. 1', 'Puts back 13 Fire Department positions the Mayor’s plan cut'])],
+   'dates': [('2026-10-31', 'October', 'The Mayor sends his 2027 budget to the City Council'), ('2026-11-10', 'Nov. 10', '28 alderpeople write that they won’t vote for the plan'), ('2026-12-07', 'Dec. 7', 'Fitch cuts the city’s credit rating two steps to BBB-, one above junk, citing the budget standoff'),
+             ('2026-12-11', 'Dec. 11', 'The Mayor drops the employer tax'), ('2026-12-21', 'Dec. 21', 'The Council majority presents its own plan; the finance committee sets the Mayor’s aside, 22–12'), ('2026-12-29', 'Dec. 22–29', 'Council meetings on Dec. 22, 23, 24, 28 and 29'), ('2026-12-31', 'Dec. 31', 'Deadline to pass a 2027 budget. Last year’s passed on Dec. 20')],
    'weigh': [('Email your alderperson', '/wards/', 'Find your ward, how to reach its office and the Council meetings coming up'), ('Try closing the gap yourself', '/budget/', 'Every tax, cut and one-time option, with what it costs you'), ('Follow the news', '/news/', 'Headlines on the budget from Chicago outlets, updated every few hours')],
-   'sources': [src('CBS Chicago, Nov. 11, 2026', CBS_BUDGET), src('ABC7 Chicago, Nov. 10, 2026', 'https://abc7chicago.com/post/chicago-budget-news-city-council-coalition-says-mayor-brandon-johnsons-plan-corporate-head-tax-lacks-votes-pass/20031112/'), src('Chicago Sun-Times, Nov. 10, 2026', 'https://chicago.suntimes.com/city-hall/2026/11/10/city-council-aldermanic-opposition-letter-mayor-brandon-johnson-proposed-budget-revamp-demand'), src('City of Chicago, 2027 Budget Overview', OV27), src('FOX 32, Sept. 28, 2026', FOX_BUDGET)],
-   'note': 'The gap, the head tax figure and the $17.6 billion total are from the city’s 2027 Budget Overview; CBS Chicago reported a newer Mayor’s office estimate of about $101 million for the head tax. The lease tax figure is the Mayor’s $46.8 million per point, as in the budget simulator.'},
-  {'slug': 'transit-budget-2027', 'vote': '2026-12-10', 'what': 'Board vote', 'mon': 'DEC', 'd': '10', 'checked': 'Nov. 12, 2026',
-   'name': 'The first regional transit budget', 'card': '$5.04 billion for CTA, Metra and Pace · comments close Dec. 4',
-   'h1': 'The new regional transit agency votes Dec. 10 on its first budget: $5.04 billion to run CTA, Metra and Pace in 2027.',
-   'who': 'The Northern Illinois Transit Authority (NITA), set up by the 2025 state transit law, writes one budget for CTA, Metra and Pace. Its board votes on it.',
+   'sources': [src('Chicago Sun-Times, Dec. 21, 2026', 'https://chicago.suntimes.com/city-hall/2026/12/21/city-council-2027-budget-proposal-mayor-brandon-johnson'), src('Block Club Chicago, Dec. 21, 2026', 'https://blockclubchicago.org/2026/12/21/alders-propose-rival-budget-as-last-resort-in-another-rebuke-of-mayor/'), src('WTTW, Dec. 16, 2026', 'https://news.wttw.com/2026/12/16/how-mayor-brandon-johnson-and-his-foes-lost-control-debate-over-chicago-s-2027-budget'), src('Fitch downgrade, Dec. 7, 2026', 'https://sg.finance.yahoo.com/news/fitch-cuts-chicago-credit-rating-223421219.html'), src('CBS Chicago, Nov. 11, 2026', CBS_BUDGET), src('City of Chicago, 2027 Budget Overview', OV27)],
+   'note': 'Both plans can change before a vote. Dollar figures are the ones each side or the outlets above gave; the Council majority hasn’t published a line-by-line version. The budget simulator’s “Mayor’s plan” is the one he proposed in October.'},
+  {'slug': 'transit-budget-2027', 'vote': '2026-12-10', 'done': 'Approved Dec. 10', 'what': 'Board vote', 'mon': 'DEC', 'd': '10', 'checked': 'Dec. 21, 2026',
+   'name': 'The first regional transit budget', 'card': 'Approved: $5.04 billion for CTA, Metra and Pace, and no fare increase in 2027',
+   'h1': 'The new regional transit agency approved its first budget on Dec. 10: $5.04 billion to run CTA, Metra and Pace in 2027, with no fare increase.',
+   'who': 'The Northern Illinois Transit Authority (NITA), set up by the 2025 state transit law, writes one budget for CTA, Metra and Pace. Its board voted on it Dec. 10.',
    'tiles': [('$5.04B', 'to run CTA, Metra and Pace in 2027'), ('$1.3B', 'of that is new money from the 2025 transit law'), ('$9.73B', 'for repairs and new projects, 2027–2031'), ('No increase', 'in fares in 2027')],
-   'sides': [('What the new money would add', ['More CTA routes in the Frequent Bus Network, and six more CTA bus routes running all night', 'Sunday service on some Pace routes', 'More Rock Island trains on Metra', 'Free transfers between CTA and Pace; reduced fares and student fares made permanent', 'Transit ambassadors (summer 2027) and a fare gate pilot']),
-             ('Repairs and projects, 2027–2031', ['$3.29 billion for the Red Line Extension', 'More than 200 electric or hybrid buses for CTA and Pace', '$483 million for Metra rail cars', '$218 million for Pace buses', '$990 million of the five-year total is new money from the law'])],
-   'dates': [('2026-11-02', 'Nov. 2', 'Proposed budget released'), ('2026-11-12', 'Nov. 12', 'Public hearing at the board meeting (comments from about 4 p.m. to 6 p.m.), 175 W. Jackson Blvd. and on Zoom; the six county boards also hear it in November'),
-             ('2026-12-04', 'Dec. 4', 'Written comments close'), ('2026-12-10', 'Dec. 10', 'Board votes, 9 a.m.'), ('2026-12-31', 'Dec. 31', 'The law’s deadline for the first regional budget')],
-   'weigh': [('Comment on the budget', NITA_COMMENT, 'NITA’s page with the full proposal and how to comment'), ('See what new service does', '/transit/', 'Switch on proposals and see riders, cost and trip times'), ('What the 2025 law changed', '/learn/#nita', 'One minute on the new agency and its money')],
-   'sources': [src('NITA press release, Nov. 2026', NITA_BUDGET), src('NITA: 2027 regional transit budget', NITA_COMMENT)],
-   'note': 'All figures are from NITA’s proposal. The board can change it before the vote.'},
-  {'slug': 'bears-stadium', 'vote': '2026-12-03', 'what': 'Veto session ends', 'mon': 'DEC', 'd': '3', 'checked': 'Nov. 14, 2026',
-   'name': 'Where the Bears build', 'card': 'Arlington Heights or Hammond · Illinois lawmakers could vote by Dec. 3',
-   'h1': 'Illinois lawmakers could vote on a Bears stadium bill in the veto session, which ends Dec. 3. Indiana already passed its law.',
-   'who': 'The Bears pick the site. Illinois needs a new law to set up a stadium authority; Indiana passed its version in February 2026. The Bears say Arlington Park and Hammond are their only two options.',
-   'tiles': [('2', 'sites the Bears call their options: Arlington Park and Hammond'), ('Dec. 3', 'last day of the Illinois veto session'), ('$197.2M', 'what the Bears paid for Arlington Park in 2023'), ('$2B', 'private money the Bears say they’d put into a Hammond stadium')],
-   'sides': [('Illinois: Arlington Heights', ['A bill would let a town set up a stadium authority that owns the stadium, so it would pay no property taxes', 'The Bears would pay to build it; public money would cover roads and infrastructure', 'The Bears bought the 326-acre Arlington Park site in 2023', 'Developers have also pitched South Works and the Michael Reese site in Chicago; both would need the same law']),
-             ('Indiana: Hammond', ['Senate Bill 27 (signed Feb. 26, 2026) created a Northwest Indiana Stadium Authority', 'It would be paid for by food and beverage, hotel and admissions taxes and toll road fees', 'The Bears are checking two sites near Wolf Lake', 'On Nov. 7 Indiana’s governor urged the Bears to “fully commit”'])],
-   'dates': [('2026-02-26', 'Feb. 26', 'Indiana’s governor signs the stadium authority law'), ('2026-11-04', 'Nov. 4', 'Bears leaders and the NFL commissioner meet Illinois lawmakers'), ('2026-11-07', 'Nov. 7', 'Indiana’s governor urges the Bears to fully commit to Hammond'),
-             ('2026-11-12', 'Nov. 12', 'Developers pitch a stadium at the Michael Reese site'), ('2026-11-19', 'Nov. 17–19', 'Illinois veto session, first week'), ('2026-12-03', 'Dec. 1–3', 'Veto session, second week: the last chance this year for the Illinois bill')],
-   'weigh': [('Compare the sites', '/bears/', 'Trains, parking, hotels and neighbors, measured the same way at every site'), ('Contact your state lawmakers', 'https://www.ilga.gov/', 'The Illinois General Assembly’s site lists your senator and representative'), ('Follow the bills', '/progress/springfield/', 'Every Chicago bill in Springfield, updated daily')],
-   'sources': [src('CBS Chicago, Oct. 29, 2026', 'https://www.cbsnews.com/chicago/news/chicago-bears-stadium-deal-springfield-vote-november-veto-session/'), src('FOX 32, Nov. 6, 2026', 'https://www.fox32chicago.com/news/chicago-bears-weigh-illinois-stadium-options-indiana-seeks-commitment'), src('WTTW, Nov. 6, 2026', 'https://news.wttw.com/2026/11/06/pritzker-says-chicago-bears-stadium-legislation-could-be-voted-fall-veto-session'), src('Chicago Sun-Times, Feb. 26, 2026', 'https://chicago.suntimes.com/bears/2026/02/26/bears-stadium-hammond-indiana-hammong-senate-passes-bill-27-arlington-heights-george-mccaaskey-kevin-warren-nfl'), src('Chicago Sun-Times, Nov. 12, 2026', 'https://chicago.suntimes.com/bears-stadium/2026/11/12/michael-reese-hospital-developers-10-billion-stadium-bears')],
-   'note': 'No vote had happened when this was checked. The Illinois bill’s details could change before a vote.'},
+   'sides': [('What riders get in 2027', ['280,000 more hours of CTA bus service, a 24-route Frequent Bus Network and six more all-night CTA routes', 'Sunday service on some Pace routes', 'More Rock Island trains on Metra', 'Free transfers between CTA and Pace; reduced fares and 75-cent student fares made permanent', 'Transit ambassadors (summer 2027) and a fare gate pilot']),
+             ('Repairs and projects, 2027–2031', ['$3.29 billion for the Red Line Extension', 'More than 200 electric or hybrid buses for CTA and Pace (whether hybrids fit the agency’s own electric-bus rule is still being argued)', '$483 million for Metra rail cars', '$218 million for Pace buses', '$990 million of the five-year total is new money from the law'])],
+   'dates': [('2026-11-02', 'Nov. 2', 'Proposed budget released'), ('2026-11-12', 'Nov. 12', 'Public hearing'), ('2026-12-04', 'Dec. 4', 'Written comments closed'), ('2026-12-10', 'Dec. 10', 'The board approved it'), ('2027-01-01', 'Jan. 1, 2027', 'The budget takes effect')],
+   'weigh': [('See what new service does', '/transit/', 'Switch on proposals and see riders, cost and trip times'), ('Track transit', '/progress/transit/', 'Rides by month, big projects and the transit law’s deadlines'), ('What the 2025 law changed', '/learn/#nita', 'One minute on the new agency and its money')],
+   'sources': [src('Streetsblog Chicago, Dec. 10, 2026', 'https://chi.streetsblog.org/2026/12/10/nita-approves-first-regional-transit-budget-promising-more-service-and-no-fare-hikes-in-2027'), src('WTTW, Dec. 10, 2026', 'https://news.wttw.com/2026/12/10/new-safety-chief-transit-budgets-ok-d-nita-board-directors'), src('Railway Age, Dec. 11, 2026', 'https://www.railwayage.com/passenger/nita-proposes-2027-regional-transit-operating-budget-5-year-capital-program/'), src('NITA press release, Nov. 2026', NITA_BUDGET), src('NITA: 2027 regional transit budget', NITA_COMMENT)],
+   'note': 'Project amounts are from NITA’s November proposal, which the board approved.'},
+  {'slug': 'bears-stadium', 'vote': None, 'what': 'The Bears’ choice', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 21, 2026',
+   'name': 'Where the Bears build', 'card': 'Illinois passed its stadium law on Dec. 15 · now the Bears choose',
+   'h1': 'Illinois now has a stadium law, signed Dec. 15. Arlington Heights, Chicago and Hammond can each make an offer, and the Bears choose. They haven’t set a date.',
+   'who': 'The Bears pick the site. Under the new Illinois law, a town of 70,000 or more in Cook County can set up a stadium authority, once it has an agreement with a team. Indiana set up its own authority in February 2026.',
+   'tiles': [('38–18', 'the Illinois Senate vote on Dec. 3; the House passed it 80–26'), ('70,000', 'residents a Cook County town needs to set up a stadium authority'), ('$197.2M', 'what the Bears paid for Arlington Park in 2023'), ('$1B', 'in public money Indiana has offered toward a Hammond stadium')],
+   'sides': [('Illinois: Arlington Heights or Chicago', ['House Bill 881 (Public Act 104-0855) lets Arlington Heights or Chicago set up an authority that owns the stadium, so it pays no property taxes', 'The team would pay to build it', 'Arlington Heights has started making its case; the Bears own the 326-acre Arlington Park site there', 'Developers have pitched South Works and the Michael Reese site in Chicago']),
+             ('Indiana: Hammond', ['Senate Bill 27 (signed Feb. 26, 2026) created a Northwest Indiana Stadium Authority', 'It would be paid for by food and beverage, hotel and admissions taxes and toll road fees', 'The Bears have been checking two sites near Wolf Lake', 'On Nov. 7 Indiana’s governor urged the Bears to “fully commit”'])],
+   'dates': [('2026-02-26', 'Feb. 26', 'Indiana’s governor signs the stadium authority law'), ('2026-11-12', 'Nov. 12', 'Developers pitch a stadium at the Michael Reese site'), ('2026-12-03', 'Dec. 3', 'Illinois lawmakers pass House Bill 881'), ('2026-12-15', 'Dec. 15', 'Illinois’ governor signs it'),
+             ('2027-01-01', '2027–2029', 'The window for an Illinois town to tell the state it has an authority and a deal with a team')],
+   'weigh': [('Compare the sites', '/bears/', 'Trains, parking, hotels and neighbors, measured the same way at every site'), ('Email your alderperson', '/wards/', 'A Chicago stadium authority would go through the City Council'), ('Follow the bills', '/progress/springfield/', 'Every Chicago bill in Springfield, updated daily')],
+   'sources': [src('ESPN, Dec. 15, 2026', 'https://www.espn.com/nfl/story/_/id/50790548/illinois-governor-signs-act-aimed-keep-bears-illinois'), src('WTTW, Dec. 15, 2026', 'https://news.wttw.com/2026/12/15/after-years-negotiations-pritzker-signs-stadium-bill-supported-bears'), src('WTTW, Dec. 16, 2026', 'https://news.wttw.com/2026/12/16/after-stadium-bill-signed-arlington-heights-moves-forward-push-land-bears'), src('Chicago Sun-Times, Dec. 15, 2026', 'https://chicago.suntimes.com/bears-stadium/2026/12/15/gov-jb-pritzker-chicago-bears-stadium-bill-signed-into-law'), src('Illinois General Assembly, House Bill 881', 'https://www.ilga.gov/ftp/legislation/104/BillStatus/HTML/10400HB0881.html'), src('Chicago Sun-Times, Feb. 26, 2026', 'https://chicago.suntimes.com/bears/2026/02/26/bears-stadium-hammond-indiana-hammong-senate-passes-bill-27-arlington-heights-george-mccaaskey-kevin-warren-nfl'), src('Chicago Sun-Times, Nov. 12, 2026', 'https://chicago.suntimes.com/bears-stadium/2026/11/12/michael-reese-hospital-developers-10-billion-stadium-bears')],
+   'note': 'No site had been chosen when this was checked.'},
 ]
+def dopen(D): return not D.get('done') and (D['vote'] is None or D['vote'] >= TODAY)
+def dgo(D):   # the right-hand label: days to go, "Approved Dec. 10", or no date
+    if D.get('done'): return f'<span class="go">{D["done"]}</span>'
+    return f'<span class="go" data-until="{D["vote"]}"></span>' if D['vote'] else '<span class="go">No date set</span>'
+def dcard(D): return (f'<a class="card dec" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]}</b><span>{D["card"]}</span></span>{dgo(D)}</a>')
 def decision(D):
     li = ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in D['dates'])
     sides = ''.join(f'<section class="card pad"><h2>{t}</h2><ul class="dot">' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></section>' for t, L in D['sides'])
     weigh = ''.join(f'<a class="card wy" href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'><b>{t} ›</b><span>{x}</span></a>' for t, u, x in D['weigh'])
     body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/decisions/">Decisions coming up</a></p><h1>{D["name"]}</h1>'
-            f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: <span data-until="{D["vote"]}"></span> · checked {D["checked"]}</p></div>{art("decisions")}</div>'
+            f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: {D["done"] if D.get("done") else ('<span data-until="' + D["vote"] + '"></span>') if D["vote"] else "no date set"} · checked {D["checked"]}</p></div>{art("decisions")}</div>'
             + tiles(D['tiles'], cols=len(D['tiles']))
             + card('Who decides', '', f'<p class="sub">{D["who"]}</p>')
             + f'<div class="strip c2">{sides}</div>'
@@ -872,10 +877,12 @@ def decision(D):
             + f'<p class="fine note">{D["note"]}</p><p class="fine src"><b>Sources:</b> {" · ".join(D["sources"])}</p>')
     return page('decisions/' + D['slug'], D['name'], D['h1'], body)
 def decisions_index():
-    cards = ''.join(f'<a class="card dec" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]}</b><span>{D["card"]}</span></span><span class="go" data-until="{D["vote"]}"></span></a>' for D in sorted(DECISIONS, key=lambda D: D['vote']))
+    key = lambda D: D['vote'] or '9999'
+    opn = sorted([D for D in DECISIONS if dopen(D)], key=key); shut = sorted([D for D in DECISIONS if not dopen(D)], key=key, reverse=True)
+    cards = '<div class="strip c2">' + ''.join(map(dcard, opn)) + '</div>' + ('<section class="blk"><h2>Decided</h2><div class="strip c2">' + ''.join(map(dcard, shut)) + '</div></section>' if shut else '')
     h1 = 'Votes coming up on Chicago’s money, homes and transit.'
     body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › Decisions coming up</p><h1>Decisions coming up</h1><p class="sc-lede">{h1} Each page says what’s on the table, who decides, the dates and how to weigh in.</p></div>{art("decisions")}</div>'
-            f'<div class="strip c2">{cards}</div><p class="fine note">Bills in Springfield have their own page: <a href="/progress/springfield/">In Springfield ›</a></p>')
+            f'{cards}<p class="fine note">Bills in Springfield have their own page: <a href="/progress/springfield/">In Springfield ›</a></p>')
     return page('decisions', 'Decisions coming up', h1, body)
 
 # ---------------------------------------------------------------- overview
@@ -901,11 +908,9 @@ def overview():
             f'<div class="m">{meter(pct)}<p class="fine"><span><b>{pct}%</b> of the pace</span><span>{f(ytd["needed_so_far"])} needed by now</span></p></div>'
             f'<div class="mini"><div><b>{"▼" if vs < 0 else "▲"} {abs(vs)}%</b><span>vs. this date last year ({f(ytd["prev"])})</span></div><div><b>About {f(net26)}</b><span>net gain after homes torn down</span></div></div>'
             f'<span class="go">Homes added ›</span></div><div class="r"><span class="cap">Homes permitted each year</span>{yearchart(False, 190)}</div></a>')
-    def dec(href, mon, d, iso, title, what):
-        return (f'<a class="card dec" href="{href}"><span class="dt"><span>{mon}</span><b>{d}</b></span><span class="tx"><b>{title}</b><span>{what}</span></span><span class="go" data-until="{iso}"></span></a>')
-    up = sorted([D for D in DECISIONS if D['vote'] >= TODAY], key=lambda D: D['vote'])
+    up = sorted([D for D in DECISIONS if dopen(D)], key=lambda D: D['vote'] or '9999')
     decs = ('<section class="blk"><h2>Decisions coming up <a class="more" href="/progress/decisions/">All ›</a></h2><div class="strip c2">'
-            + ''.join(dec(f'/progress/decisions/{D["slug"]}/', D['mon'], D['d'], D['vote'], D['name'], D['card']) for D in up[:2]) + '</div></section>') if up else ''
+            + ''.join(map(dcard, up[:2])) + '</div></section>') if up else ''
     cards = ''.join(f'<a class="card sec" href="/progress/{k}/"><span class="t">{name[k]}<span aria-hidden="true">›</span></span><span class="n{" sm" if len(n) > 9 else ""}">{n}</span><span class="d">{d}</span>{g}<span class="ch">{c}</span></a>' for k, n, d, g, c in SECS)
     grid = f'<section class="blk"><h2>Everything else we count</h2><div class="grid4">{cards}</div></section>'
     foot = '<p class="fine src">Each section lists its own sources and shows the date its data runs through. Homes permitted updates every morning; the other sections were last checked ' + SNAP + '.</p>'
@@ -1258,29 +1263,31 @@ def press(rows):
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shape/shape.css"><link rel="stylesheet" href="/progress/progress.css">
 <style>
-.pg main{{max-width:880px}}
-.pr ul{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}}
-.pr li{{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--sc-line)}}.pr li:first-child{{border-top:0}}
-.pr li div{{display:flex;flex-direction:column;gap:2px;min-width:0}}.pr li b{{font-size:15px;font-weight:600}}.pr li div span{{font-size:13px;color:var(--sc-mute)}}
+.pr .sc-body ul{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}}
+.pr .sc-body li{{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--sc-line)}}.pr .sc-body li:first-child{{border-top:0}}
+.pr .sc-body li div{{display:flex;flex-direction:column;gap:2px;min-width:0}}.pr .sc-body li b{{font-size:15px;font-weight:600}}.pr .sc-body li div span{{font-size:13px;color:var(--sc-mute)}}
 .pr .acts{{display:flex;gap:8px;flex:none}}
-@media (max-width:620px){{ .pr li{{flex-direction:column;align-items:flex-start}} }}
+@media (max-width:620px){{ .pr .sc-body li{{flex-direction:column;align-items:flex-start}} }}
 .pr code{{font:13px ui-monospace,Menlo,monospace;background:#f3f5f7;border-radius:6px;padding:2px 6px}}
 .pr pre{{margin:0;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:#f3f5f7;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all}}
 </style>
 </head>
 <body class="pg">
 {hd}
-<main class="pr sc-main sc-listw">
+<main class="pr sc-main sc-rail">
 <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › For media</p><h1>For media</h1><p class="sc-lede">Every chart below can go in your story. Each one updates itself when the city or the federal government publishes new numbers, and each lists its sources.</p></div><img class="sc-pgart" src="/shape/art/press.webp" width="900" height="420" alt="" decoding="async"></div>
-<section class="card pad"><div class="hd"><h2>Using our charts and numbers</h2></div>
+<nav class="toc" aria-label="On this page"></nav>
+<div class="sc-body">
+<section class="card pad" id="credit"><div class="hd"><h2>Using our charts and numbers</h2></div>
 <p class="sub">Our charts, tables and the figures we calculate are free to use, quote and embed. Please credit <b>Shape Chicago</b> and link to the page the number came from. The underlying data belongs to the agencies that publish it; each chart names them.</p>
 <p class="sub">Shape Chicago is a fan-made project. It is not affiliated with the City of Chicago, CTA, Metra or Pace, and it takes no side in elections. Estimates are labeled as estimates, and each section ends with how we count.</p>
 <p class="sub">Spotted something wrong? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Send a correction</a>. We fix errors and say what changed.</p></section>
-<section class="card pad"><div class="hd"><h2>Charts you can embed</h2><p class="cap">Paste the code into your story’s HTML. Every chart page on Progress also has an Embed button.</p></div><ul>{rows}</ul></section>
-<section class="card pad"><div class="hd"><h2>Optional: let the chart set its own height</h2><p class="cap">Add this once to the page, after the iframes, if your site allows scripts.</p></div>
+<section class="card pad" id="charts"><div class="hd"><h2>Charts you can embed</h2><p class="cap">Paste the code into your story’s HTML. Every chart page on Progress also has an Embed button.</p></div><ul>{rows}</ul></section>
+<section class="card pad" id="height"><div class="hd"><h2>Optional: let the chart set its own height</h2><p class="cap">Add this once to the page, after the iframes, if your site allows scripts.</p></div>
 <pre>&lt;script&gt;addEventListener("message", e =&gt; {{ if (!e.data || !e.data.scEmbed) return; document.querySelectorAll('iframe[src*="/embed/' + e.data.scEmbed + '/"]').forEach(f =&gt; f.style.height = e.data.h + "px"); }});&lt;/script&gt;</pre></section>
-<section class="card pad"><div class="hd"><h2>How the simulators work</h2></div>
+<section class="card pad" id="simulators"><div class="hd"><h2>How the simulators work</h2></div>
 <p class="sub">The housing, transit, budget and pensions simulators are estimates, not forecasts. Each lists its sources and every assumption it makes: open <b>Sources</b> in the header of any simulator. Plans that people share are on <a href="/plans/">Plans people made</a>, with a summary of the most common choices on <a href="/community/">What people picked</a>.</p></section>
+</div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script src="/shape/shape.js"></script>

@@ -25,19 +25,11 @@ body{font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antia
 a{color:var(--sc-navy)}
 :focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px}
 .sc-head{position:relative;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-.wrap{max-width:var(--sc-w-wide);margin:0 auto;padding:44px max(24px,env(safe-area-inset-left)) 72px;display:grid;grid-template-columns:240px minmax(0,680px);gap:56px}
-.intro{grid-column:1 / -1}
+.intro{grid-column:1 / -1;margin-bottom:28px}
 h1{font-size:var(--sc-h1);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
 .intro p{font-size:18px;line-height:1.55;color:var(--sc-ink2);margin:0;max-width:36em}
-nav.toc{position:sticky;top:calc(var(--sc-head) + 20px);align-self:start}
-.toc h3{font-size:13px;font-weight:600;color:var(--sc-mute);margin:0 0 6px}
-.toc ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:2px}
-.toc a{display:block;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--sc-ink2);font-size:14px;line-height:1.3}
-.toc a:hover{background:var(--sc-seg);color:var(--sc-ink)}
-.toc a.on{background:var(--sc-seg);color:var(--sc-ink);font-weight:600}
-.topic{padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--sc-line)}
-.topic:last-child{border-bottom:0}
-.part{margin:6px 0 26px;padding:16px 20px;border-radius:16px;background:var(--sc-navy);color:#fff;scroll-margin-top:calc(var(--sc-head) + 20px)}.part h2{margin:0;font-size:21px;font-weight:600;letter-spacing:-.01em}.part p{margin:4px 0 0;font-size:15px;line-height:1.4;opacity:.9}
+.topic > :last-child{margin-bottom:0 !important}
+.part{margin:20px 0 0;scroll-margin-top:calc(var(--sc-head) + 20px)}.part:first-child{margin-top:0}.part p{margin:0;font-size:15px;line-height:1.5;color:var(--sc-mute)}
 .topic h2{font-size:26px;letter-spacing:-.02em;font-weight:600;margin:0 0 10px}
 .topic .art{width:100%;height:auto;display:block;margin:2px 0 14px;border-radius:18px;background:linear-gradient(180deg,#f6f8f5,#e8ede7)}
 .topic .lead{font-size:19px;line-height:1.45;color:var(--sc-ink);font-weight:500}
@@ -115,11 +107,6 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 @media (max-width:860px){ .involve{grid-template-columns:1fr 1fr} .lotview{grid-template-columns:1fr} .cards3{grid-template-columns:1fr} .cards2{grid-template-columns:1fr} .bar{grid-template-columns:100px minmax(0,1fr) 8ch} }
 @media (prefers-reduced-motion:reduce){ .bar i{transition:none} }
 /* Nov 8: selected = solid navy */
-.toc a.on{background:var(--sc-navy) !important;color:#fff !important}
-/* phones: one "Jump to a topic" menu instead of a row of pills (sticky under the header) */
-.tocsel{display:none;position:sticky;top:var(--sc-head);z-index:5;align-items:center;gap:10px;margin:0 -16px;padding:10px 16px;background:var(--sc-page,#f3f5f7);border-bottom:1px solid var(--sc-line)}
-.tocsel label{font-size:13px;font-weight:600;color:var(--sc-ink2);white-space:nowrap}
-.tocsel select{flex:1;min-width:0;font:500 15px var(--sc-font);color:var(--sc-ink);background:#fff;border:1px solid var(--sc-line);border-radius:10px;padding:0 12px;min-height:42px}
 /* Nov 8: one hover rule for everything you can open (see shape.css) */
 @media (hover:hover){ .involve a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background-color .15s ease} .involve a:hover{transform:translateY(-2px);border-color:var(--sc-navy,#2b5da0) !important;box-shadow:0 6px 16px rgba(43,93,160,.14) !important} }
 @media (prefers-reduced-motion:reduce){ .involve a:hover{transform:none} }
@@ -131,7 +118,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/" aria-current="page">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
-<main class="wrap sc-main">
+<main class="sc-main sc-rail">
   <div class="intro"><div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Learn</p><h1>Learn by playing with it</h1><p class="sc-lede">Thirteen short questions in six chapters, from why Chicago is short on homes to who pays for a new train line. Guess first, then move the sliders. Every number comes from a source you can check.</p></div><img class="sc-pgart" src="/shape/art/learn_head.webp" width="900" height="360" alt="" decoding="async"></div>
     <div class="involve">
       <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener"><b>Find your alderperson</b><span>They decide most zoning changes in your ward</span></a>
@@ -141,8 +128,8 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
     </div>
   </div>
   <nav class="toc" aria-label="Topics"><h3>Housing: the problem</h3><ul><li><a href="#shortage">How fast do we need to build?</a></li><li><a href="#rents">Does building lower rent?</a></li></ul><h3>Housing: the rules</h3><ul><li><a href="#zoning">How many homes fit on a lot?</a></li><li><a href="#illegal">Legal or illegal?</a></li></ul><h3>Housing: who decides, and who pays</h3><ul><li><a href="#prerogative">Who really decides?</a></li><li><a href="#aro">How much should be affordable?</a></li><li><a href="#deal">Who pays for an affordable building?</a></li><li><a href="#megaprojects">How do megaprojects get paid for?</a></li></ul><h3>Transit: what it costs and who pays</h3><ul><li><a href="#modes">What can $2 billion buy?</a></li><li><a href="#funding">Who pays for a new line?</a></li></ul><h3>Transit: who runs it, and who rides</h3><ul><li><a href="#nita">What did NITA prevent?</a></li><li><a href="#riders">Which line gets riders?</a></li></ul><h3>How Chicago got built</h3><ul><li><a href="#history">When did your block go up?</a></li></ul></nav>
-  <div>
-<div class="part" id="part-why"><h2>Housing: the problem</h2><p>Why rents keep rising, and how far Chicago is from building enough.</p></div>
+  <div class="sc-body">
+<div class="part" id="part-why"><h2 class="sc-h">Housing: the problem</h2><p>Why rents keep rising, and how far Chicago is from building enough.</p></div>
 <section class="topic" id="shortage"><h2>How fast does Chicago need to build?</h2><img class="art" src="/shape/art/learn/shortage.webp" width="1671" height="720" alt="" loading="lazy" decoding="async">
 <div class="play" id="pShort">
   <p class="q">Chicago is about 54,141 homes short today, and the gap grows unless the city builds more than about 6,778 homes a year. Set the pace:</p>
@@ -162,7 +149,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p><b>There is a limit.</b> Builders only build when rents cover what a building costs to put up. As rents fall, fewer projects make sense and construction slows on its own, so the far end of this slider would not happen without subsidy. Building more can stop rents from racing ahead of pay and bring them down some; it cannot push them far below the cost of building.</p>
 <p class="try"><a href="/housing/">Try it with a real plan</a><span>Fix Chicago Housing shows the same range.</span></p>
 <p class="src">Sources: <a href="https://ternercenter.berkeley.edu/wp-content/uploads/2023/12/Making-It-Pencil-December-2023.pdf" target="_blank" rel="noopener">Terner Center, Making It Pencil (2023)</a> · <a href="https://www.upjohn.org/research-highlights/new-apartment-buildings-low-income-areas-decrease-nearby-rents" target="_blank" rel="noopener">Asquith, Mast & Reed (Upjohn)</a> · <a href="https://eprints.lse.ac.uk/127192/" target="_blank" rel="noopener">Mense, 2025</a> · <a href="https://doodles.mountainmath.ca/posts/2024-04-11-what-if-recent-apartment-buildings-in-vancouver-were-20-taller/" target="_blank" rel="noopener">Lauster & von Bergmann, 2024</a></p></section>
-<div class="part" id="part-rules"><h2>Housing: the rules</h2><p>What the zoning map lets anyone build, lot by lot.</p></div>
+<div class="part" id="part-rules"><h2 class="sc-h">Housing: the rules</h2><p>What the zoning map lets anyone build, lot by lot.</p></div>
 <section class="topic" id="zoning"><h2>How many homes fit on a Chicago lot?</h2><img class="art" src="/shape/art/learn/zoning.webp" width="1800" height="670" alt="" loading="lazy" decoding="async">
 <div class="play" id="pZoning">
   <p class="q">A typical Chicago lot is 25 by 125 feet. Pick its zoning:</p>
@@ -186,7 +173,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 
 <div data-ad="learn"></div>
 
-<div class="part" id="part-decides"><h2>Housing: who decides, and who pays</h2><p>How a project gets approved, what the city asks of it, and where the money comes from.</p></div>
+<div class="part" id="part-decides"><h2 class="sc-h">Housing: who decides, and who pays</h2><p>How a project gets approved, what the city asks of it, and where the money comes from.</p></div>
 <section class="topic" id="prerogative"><h2>Who really decides what gets built on your block?</h2><img class="art" src="/shape/art/learn/prerogative.webp" width="1800" height="642" alt="" loading="lazy" decoding="async">
 <div class="play" id="pPrer">
   <p class="q">A developer wants to build 40 apartments next to an L station in your ward. How many of the 50 alderpeople usually decide?</p>
@@ -228,7 +215,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>A large site gets a planned development: zoning written for that site alone. The 1901 Project's zoning, for example, allows up to 9,463 homes around the United Center. After 23 years the growth goes back to the schools, the city and the other taxing bodies.</p>
 <p class="try"><a href="/housing/">Vote on the megaprojects</a><span>“Get the megaprojects built” in Policies.</span></p>
 <p class="src">Sources: <a href="https://codelibrary.amlegal.com/codes/chicago/latest/chicagozoning_il/0-0-0-49197" target="_blank" rel="noopener">Chicago Zoning Ordinance</a> · <a href="https://chicagoyimby.com/2025/01/plan-commission-approves-united-center-redevelopment-the-1901-project.html" target="_blank" rel="noopener">Chicago YIMBY, 1901 Project</a> · <a href="https://chicago.gov/city/en/depts/dcd/supp_info/tax_increment_financingprogram.html" target="_blank" rel="noopener">City of Chicago, TIF</a> · <a href="https://chicago.suntimes.com/city-hall/2026/09/22/foundry-park-mega-project-tif-subsidy-finance-committee-approval" target="_blank" rel="noopener">Chicago Sun-Times, Sept. 2026</a></p></section>
-<div class="part" id="part-getaround"><h2>Transit: what it costs and who pays</h2><p>What a dollar of transit buys, and who puts up the dollars.</p></div>
+<div class="part" id="part-getaround"><h2 class="sc-h">Transit: what it costs and who pays</h2><p>What a dollar of transit buys, and who puts up the dollars.</p></div>
 <section class="topic" id="modes"><h2>What can $2 billion of transit buy?</h2><img class="art" src="/shape/art/learn/modes.webp" width="1800" height="689" alt="" loading="lazy" decoding="async">
 <div class="play" id="pModes">
   <p class="q">Set a budget and see how many miles of each you could build, at today's prices:</p>
@@ -247,7 +234,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>The federal Capital Investment Grants program pays part of new lines. Big projects (New Starts) usually get up to 60%; projects under $400 million (Small Starts) up to 80%, capped at $150 million. The rest is state and local money, now planned through NITA. The Red Line Extension has a signed federal grant.</p>
 <p class="try"><a href="/transit/">See your plan's split</a><span>“Who pays, and when” in the Learn tab.</span></p>
 <p class="src">Sources: <a href="https://transit.dot.gov/sites/fta.dot.gov/files/2022-01/Fact-Sheet-Capital-Investment-Grants-Program.pdf" target="_blank" rel="noopener">FTA, Capital Investment Grants fact sheet</a> · <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/2025-01/IL-Chicago-Red-Line-Extension-FFGA-Profile-FY26-01-16-2025_0.pdf" target="_blank" rel="noopener">FTA, Red Line Extension grant profile</a></p></section>
-<div class="part" id="part-runs"><h2>Transit: who runs it, and who rides</h2><p>The new regional agency, and what makes a line worth building.</p></div>
+<div class="part" id="part-runs"><h2 class="sc-h">Transit: who runs it, and who rides</h2><p>The new regional agency, and what makes a line worth building.</p></div>
 <section class="topic" id="nita"><h2>What did NITA prevent?</h2><img class="art" src="/shape/art/learn/nita.webp" width="1800" height="535" alt="" loading="lazy" decoding="async">
 <div class="play" id="pNita">
   <p class="q">In March 2025 the agencies warned of about 40% less service without new money. Drag service down and see what riders lose:</p>
@@ -266,7 +253,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>The tool asks one question: whose trip does the line make faster? It looks at where people near the line commute and where the people who work there live (Census commute data), times each trip by transit today, with the line, and by car, and uses how people actually get to work in each neighborhood to estimate how many switch.</p>
 <p class="try"><a href="/transit/">Draw your own line</a><span>Or start from scratch with no L at all.</span></p>
 <p class="src">Sources: <a href="https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f" target="_blank" rel="noopener">CTA ridership data</a> · <a href="/transit/" target="_blank" rel="noopener">Expand Chicago Transit: Sources</a></p></section>
-<div class="part" id="part-built"><h2>How Chicago got built</h2><p>Why the city looks the way it does, block by block.</p></div>
+<div class="part" id="part-built"><h2 class="sc-h">How Chicago got built</h2><p>Why the city looks the way it does, block by block.</p></div>
 <section class="topic" id="history"><h2>When did your block go up?</h2><img class="art" src="/shape/art/learn/history.webp" width="1800" height="715" alt="" loading="lazy" decoding="async">
 <div class="play"><p class="q">Every building standing today, colored by the decade it went up, with the city's population from 1870 to now. Press play and watch Chicago grow, then tap your neighborhood.</p>
 <p><a class="sc-btn primary" href="/history/">Open Chicago then and now</a></p></div>

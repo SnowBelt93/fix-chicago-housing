@@ -538,3 +538,72 @@ html body footer.sc-foot .sc-fextra{font-size:13px !important}
 @media (max-width:860px){ html body footer.sc-foot .sc-foot-in{grid-template-columns:1fr !important} }
 @media (max-width:560px){ html body footer.sc-foot .sc-foot-in{padding:26px 16px 22px !important} html body footer.sc-foot nav{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:18px 16px !important} }
 @media (pointer:coarse){ html body footer.sc-foot nav a{min-height:44px;display:flex !important;align-items:center} }
+
+/* ======================================================================================================
+   ONE CARD, ONE TEXT SCALE, ONE RAIL (Dec. 21, 2026). Every reading and data page is laid out the same way:
+
+     page top (.sc-pghead)      trail, name, one or two sentences, "updated", clay picture
+     left rail (long pages)     <main class="sc-main sc-rail"> … <nav class="toc"> … <div class="sc-body">
+                                the rail lists the page's sections (shape.js builds it from the cards' headings);
+                                on phones it becomes the "Jump to" menu
+     white cards                .card (or .sc-card): heading, then one line of explanation, then the content,
+                                then the small print (sources, caveats) last
+
+   Sizes      section heading on the gray page 24   card heading 20   heading inside a card 16
+              body 16   explanation under a heading 14.5 gray   tables 14   small print 13   nothing under 12
+   Pages kept their own class names, so this maps them; "main" keeps it off the housing and transit panels,
+   and .emb (charts embedded on other sites) and .paper (the newspaper) keep their own look.
+   ====================================================================================================== */
+:root{--sc-card-r:18px}
+html body:not(.emb) main :is(section.card,form.card,div.card.pad,.sc-card,.topic,.kofi,.ywcard):not(.tile):not(.sec):not(.dec):not(.lead){background:#fff;border:1px solid var(--sc-line) !important;border-radius:var(--sc-card-r) !important;box-shadow:0 1px 2px rgba(20,30,50,.04) !important}
+html body:not(.emb) main :is(section.card,div.card.pad,.sc-card,.topic,.kofi):not(.tile):not(.sec):not(.dec):not(.lead){padding:22px 24px !important;box-sizing:border-box;min-width:0}
+html body:not(.emb) main .panel{border:1px solid var(--sc-line) !important;box-shadow:0 1px 2px rgba(20,30,50,.04) !important}
+
+/* headings */
+html body:not(.emb) main :is(.card,.sc-card,.topic,.kofi) h2:not(.paper h2){font:600 20px/1.3 var(--sc-font) !important;letter-spacing:-.015em !important;color:var(--sc-ink) !important;margin:0 0 4px !important}
+html body:not(.emb) main :is(.card.pad,.sc-card.pad) .hd h2{margin:0 !important}
+html body:not(.emb) main :is(.card,.sc-card,.topic) h3:not(.lv h3):not(.paper h3):not(.tile h3){font:600 16px/1.35 var(--sc-font) !important;letter-spacing:-.005em !important;color:var(--sc-ink) !important}
+html body:not(.emb) main :is(h2.sc-h,.blk > h2,.sh > h2){font:600 24px/1.25 var(--sc-font) !important;letter-spacing:-.02em !important;color:var(--sc-ink) !important;margin:0 0 4px !important}
+/* the line under a heading */
+html body:not(.emb) main :is(.card,.sc-card,.topic) :is(h2 + .sub,h2 + .cap,h2 + .lede,.hd > .cap){font:400 14.5px/1.5 var(--sc-font) !important;color:var(--sc-mute) !important;margin:0 0 14px !important;max-width:86ch !important}
+html body:not(.emb) main :is(.card.pad,.sc-card.pad) .hd > .cap{margin-bottom:0 !important}
+/* running text */
+html body:not(.emb) main .sc-card > :is(p,ul,ol):not(.fine):not(.src):not(.sub):not(.cap):not(.kofialt){font:400 16px/1.6 var(--sc-font) !important;color:var(--sc-ink2) !important;max-width:76ch;margin-top:0}
+html body:not(.emb) main .sc-card > :is(ul,ol) li{margin:0 0 8px;font-size:inherit !important;line-height:inherit !important;color:inherit !important}
+html body:not(.emb) main .sc-card > :last-child{margin-bottom:0}
+html body:not(.emb) main .sc-card > h2 + :is(p,ul,ol):not(.sub):not(.cap){margin-top:8px}
+/* small print and tables */
+html body:not(.emb) main :is(p,span,div).fine:not(.paper .fine),html body:not(.emb) main p.src,html body:not(.emb) main p.note:not(.lv .note){font-size:13px !important;line-height:1.5 !important;color:var(--sc-mute) !important}
+html body:not(.emb) main table:not(.paper table):not(.rc) td{font-size:14px;line-height:1.45}
+html body:not(.emb) main table:not(.paper table):not(.rc) th{font-size:13px;font-weight:600;color:var(--sc-mute);line-height:1.35}
+
+/* page top: the trail and the name sit at the same height on every page, whatever the picture's shape */
+html body .sc-pghead{align-items:start !important}
+html body .sc-pghead .sc-pgart{height:176px !important;object-position:100% 50% !important}
+@media (max-width:760px){ html body .sc-pghead .sc-pgart{height:128px !important;width:100% !important;object-position:0 50% !important} }
+
+/* the rail */
+@media (min-width:861px){
+  html body main.sc-rail{display:grid !important;grid-template-columns:232px minmax(0,1fr) !important;column-gap:32px !important;row-gap:0 !important;align-items:start !important}
+  html body main.sc-rail > *{grid-column:2;max-width:none !important;min-width:0}
+  html body main.sc-rail > :is(.sc-pghead,.sc-full,.intro){grid-column:1/-1}
+  html body main.sc-rail > :is(nav.toc,.sc-side){grid-column:1;grid-row:2;position:sticky;top:calc(var(--sc-head) + 16px);align-self:start;max-height:calc(100vh - var(--sc-head) - 32px);overflow:auto;scrollbar-width:thin}
+  html body main.sc-rail > .sc-body{grid-row:2}
+}
+.pg main nav.toc a{color:var(--sc-ink2)}
+nav.toc h3{font:600 13px/1.4 var(--sc-font);color:var(--sc-mute);margin:0 0 6px}
+nav.toc ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.toc a{display:block;padding:7px 12px;border-radius:10px;text-decoration:none;color:var(--sc-ink2);font:500 14px/1.35 var(--sc-font)}
+nav.toc a:hover{background:rgba(255,255,255,.9);color:var(--sc-ink)}
+nav.toc a.on{background:var(--sc-navy) !important;color:#fff !important}
+.tocsel{display:none;position:sticky;top:var(--sc-head);z-index:5;align-items:center;gap:10px;margin:0 -16px 12px;padding:10px 16px;background:var(--sc-page,#f3f5f7);border-bottom:1px solid var(--sc-line)}
+.tocsel label{font:600 13px/1.3 var(--sc-font);color:var(--sc-ink2);white-space:nowrap}
+.tocsel select{flex:1;min-width:0}
+@media (max-width:860px){ main.sc-rail > nav.toc{display:none !important} .tocsel{display:flex} main.sc-rail .sc-body > section{scroll-margin-top:calc(var(--sc-head) + 68px)} }
+main.sc-rail .sc-body{display:flex;flex-direction:column;gap:16px}
+main.sc-rail .sc-body > section{scroll-margin-top:calc(var(--sc-head) + 16px);margin:0 !important}
+@media (max-width:640px){
+  html body:not(.emb) main :is(section.card,div.card.pad,.sc-card,.topic,.kofi):not(.tile):not(.sec):not(.dec):not(.lead){padding:18px 16px !important}
+  html body:not(.emb) main :is(h2.sc-h,.blk > h2,.sh > h2){font-size:22px !important}
+}
+@media print{ html body main.sc-rail{display:block !important} nav.toc,.tocsel{display:none !important} }

@@ -90,7 +90,7 @@ sec('goal', 'What the headline number means', f'''
 <tr><td>Chicago's share</td><td>{pct(SHARE, 1)}</td><td>The city's 1,282,248 homes ÷ the metro's 3,924,020. No study estimates the city's own shortage, so we split the metro figure by where the homes are (that split is our assumption).</td><td>{a('Census ACS 2024', 'https://censusreporter.org/profiles/31000US16980-chicago-naperville-elgin-il-in/')}</td><td>{mea()} {ass()}</td></tr>
 <tr><td>Chicago's shortage today</td><td>{n(NOW)}</td><td>165,687 × {pct(SHARE, 1)}</td><td></td><td></td></tr>
 <tr><td>Growth a year</td><td>{n(GROWC)}</td><td>The region's gap grew {n(GROW)} from 2023 to 2024; × {pct(SHARE, 1)}. Held flat for 15 years (our assumption).</td><td>{a('Zillow via Mann Report', 'https://www.mannpublications.com/mannreport/2026/07/15/americas-housing-deficit-held-steady-at-4-7-million-units-for-the-first-time-in-years/')}</td><td>{mea()} {ass()}</td></tr>
-<tr><td>Built anyway</td><td>{n(PACE)} a year</td><td>Homes Chicago permitted in 2025. This is the baseline, so it doesn't count toward the goal. Our own permit tracker counts the same total from city permits.</td><td>{a('Census Building Permits Survey', 'https://www.census.gov/construction/bps/')}</td><td>{mea()}</td></tr>
+<tr><td>Built anyway</td><td>{n(PACE)} a year</td><td>Homes Chicago permitted in 2025. This is the baseline, so it doesn't count toward the goal. Our own permit tracker, which reads the city's permits one by one, comes within 1% of it.</td><td>{a('Census Building Permits Survey', 'https://www.census.gov/construction/bps/')}</td><td>{mea()}</td></tr>
 </tbody></table>
 <p><b>Hard mode</b> asks the city to close the whole region's shortage (165,687 + 15 × {n(GROW)} = 297,087), as if the suburbs kept building at today's pace. Two other regional estimates are offered: Zillow's 115,282 homes for families doubled up, and Housing Action Illinois and NLIHC's 224,445 affordable homes missing for extremely low-income renters ({a('The Real Deal', 'https://therealdeal.com/chicago/2026/03/09/chicago-lacks-more-than-220k-affordable-homes')}). <b>Every ward</b> mode uses the normal goal but also asks each of the 50 wards to allow its share, set by half its share of the city's homes and half its share of land within ½ mile of the L or Metra ({ass()}).</p>
 <p>The headline total is three parts added together:</p>
@@ -283,7 +283,7 @@ sec('other', 'Rent, affordable homes, jobs and taxes', f'''
 sec('checks', 'How we check it', f'''
 <ul>
 <li><b>Rebuild rates</b> come from matching 2013–2025 permits to real buildings; the match finds 87% of known teardown-rebuilds, and the rates are corrected for the rest.</li>
-<li><b>The "built anyway" pace</b> ({n(PACE)} a year) matches our own <a href="/progress/homes/">permit tracker</a>, which reads every city new-construction permit since 2006. Its 2010–2025 total is 99% of the Census Building Permits Survey, and a blind hand check of 120 permits it had never seen got 115 exactly right.</li>
+<li><b>The "built anyway" pace</b> ({n(PACE)} a year) is within 1% of our own <a href="/progress/homes/">permit tracker</a>, which reads every city new-construction permit since 2006. Its 2010–2025 total is 99% of the Census Building Permits Survey, and a blind hand check of 120 permits it had never seen got 115 exactly right.</li>
 <li><b>"Illegal to build today"</b> flags were checked against Cook County Assessor lot sizes and apartment counts. Of the flags we could check against a real lot, 21% turned out legal and were cleared, and 13% of unflagged buildings turned out illegal and were added.</li>
 <li><b>Drawn buildings</b> match the homes counted: floor area is within 1–2% of homes × 1,026 sq ft at every level.</li>
 <li><b>Independent reviews.</b> Separate reviewers re-checked the sources, constants and code in October and November 2026. Fixes from those reviews are in the code's history, and errors that changed a number are listed on the <a href="/about/">About page</a>.</li>
@@ -343,7 +343,7 @@ header = re.search(r'<header class="sc-head">.*?</header>', about, re.S).group(0
 import sys; sys.path.insert(0, f'{ROOT}/tools/site'); from nav import nav_for, NAV_RE
 header = NAV_RE.sub(lambda m: nav_for('/housing/math/'), header, count=1)
 toc = ''.join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t, _ in S)
-body = ''.join(f'<section id="{i}"><h2>{esc(t)}</h2>{b}</section>\n' for i, t, b in S)
+body = ''.join(f'<section class="sc-card" id="{i}"><h2>{esc(t)}</h2>{b}</section>\n' for i, t, b in S)
 def labels(m):
     t = m.group(0); hs = [re.sub(r'<[^>]+>', '', h) for h in re.findall(r'<th>(.*?)</th>', t)]
     def row(r):
@@ -368,10 +368,6 @@ a{color:var(--sc-navy)}
 main.mth{max-width:920px;margin:0 auto;padding:40px max(24px,env(safe-area-inset-left)) 64px}
 .mth h1{font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:0 0 10px}
 .mth .acts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
-.toc{background:#fff;border:1px solid var(--sc-line);border-radius:16px;padding:16px 20px;margin:28px 0 8px}
-.toc b{font-size:14px;display:block;margin-bottom:6px}
-.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:15px;line-height:1.7}
-.mth section{background:#fff;border:1px solid var(--sc-line);border-radius:18px;padding:22px 26px 14px;margin:16px 0;scroll-margin-top:calc(var(--sc-head,64px) + 12px)}
 .mth h2{font-size:24px;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
 .mth h3{font-size:17px;font-weight:600;margin:22px 0 8px}
 .mth p,.mth li{font-size:16px;line-height:1.6;color:var(--sc-ink2)}
@@ -402,8 +398,6 @@ details.more{margin:4px 0 14px} details.more summary{cursor:pointer;font-weight:
 .srcline{font-size:13px !important;color:var(--sc-mute) !important}.srcline a{color:var(--sc-mute)}
 @media screen and (max-width:720px){
   main.mth{padding:28px 12px 48px} .mth h1{font-size:32px}
-  .mth section{padding:18px 14px 10px;border-radius:14px} .mth h2{font-size:21px}
-  .toc ol{columns:1}
   .mth table{font-size:13.5px} .mth th,.mth td{padding:7px 6px}
   .mth table.pol thead{display:none} .mth table.pol tr{display:block;border-bottom:1px solid var(--sc-line);padding:8px 0}
   .mth table.pol td{display:block;border:0;padding:3px 4px;text-align:left !important;white-space:normal !important}
@@ -444,14 +438,15 @@ page = f'''<!doctype html>
 </head>
 <body>
 {header}
-<main class="sc-main mth">
+<main class="sc-main sc-rail mth">
 <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/housing/">Housing simulator</a> › How the numbers work</p><h1>How the housing numbers work</h1>
 <p class="sc-lede">Every calculation in the housing simulator, in order, with where each number comes from. Inputs taken from data are marked {mea()}, rules from the zoning code {law()}, and judgment calls {ass()}.</p>
 <p class="sc-updated">Numbers produced from the simulator's code on {MON} {upd.day}, {upd.year}.</p>
 <p class="printurl">shapechicago.city/housing/math/ · Not affiliated with the City of Chicago.</p>
-<div class="acts"><a class="sc-btn primary" href="/housing/">Open the housing simulator</a><a class="sc-btn" href="/housing/math/how-the-housing-numbers-work.pdf" download>Download as PDF</a></div></div></div>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol>{toc}</ol></nav>
-{body}
+<div class="acts"><a class="sc-btn primary" href="/housing/">Open the housing simulator</a><a class="sc-btn" href="/housing/math/how-the-housing-numbers-work.pdf" download>Download as PDF</a></div></div><img class="sc-pgart" src="/shape/art/housing.webp" alt="" decoding="async"></div>
+<nav class="toc" aria-label="On this page"></nav>
+<div class="sc-body">
+{body}</div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 </body>

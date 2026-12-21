@@ -94,6 +94,12 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .follow .sc-btn{min-height:36px}
 .hero{background:transparent !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
 .hero .sc-trail{font:500 13.5px/1.4 var(--sc-font);color:var(--sc-mute);margin:0 0 10px}.hero .sc-trail a{color:var(--sc-mute);text-decoration:underline;text-decoration-color:var(--sc-line2);text-underline-offset:3px}
+/* Dec 21: same page top as every other page; the ward map takes the picture's place */
+html body .hero.sc-pghead{margin-bottom:8px !important}
+.hero .find{margin-top:16px}
+.hero #map{justify-self:end;width:100%;display:flex;justify-content:flex-end}
+.hero #map svg{width:auto;max-width:100%;height:300px}
+@media (max-width:900px){ .hero #map{justify-content:flex-start} .hero #map svg{height:240px} }
 </style>
 </head>
 <body>
@@ -103,12 +109,12 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main class="sc-main">
-  <section class="hero">
+  <section class="hero sc-pghead">
     <div>
       <p class="sc-trail"><a href="/">Home</a> › Your ward</p>
       <img id="hPhoto" class="aphoto" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true">
       <h1 id="hTitle">Your ward's housing record</h1>
-      <p class="ald" id="hAld">How your alderperson voted on housing, what got rezoned, and what got built.</p>
+      <p class="ald sc-lede" id="hAld">How your alderperson voted on housing, what got rezoned, and what got built.</p>
       <div class="find">
         <select id="wSel" aria-label="Pick a ward"></select>
         <input id="addr" type="search" placeholder="Or type your address" autocomplete="street-address" aria-label="Your address">
