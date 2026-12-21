@@ -20,7 +20,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="walk.css">
 <script src="/shape/shape.js" defer></script>
+<script src="/shape/scene.js" defer></script>
 <script src="/shape/plans.js" defer></script>
 <style>
 /* Layout: full-bleed 3D model of the city; civic goal meter on top, tool sheet at the bottom on phones / left rail on desktop.
@@ -1422,8 +1425,8 @@ body.playing #sky{opacity:1}
 .tool.folded{padding-bottom:12px !important}
 .tool.locked .foldbtn{display:none}
 
-/* v51 narrow desktops and iPads in landscape (860–1180px): the metrics bar keeps Simulate in view */
-@media (min-width:860px) and (max-width:1180px){
+/* v51 narrow desktops and iPads in landscape: the metrics bar keeps Run in view (up to 1279px since Dec. 21, 2026) */
+@media (min-width:860px) and (max-width:1279px){
   .sc-bar .ml{display:none}
   .sc-bar .hpace,.sc-bar #affLine,.sc-bar .hsep{display:none !important}
   .sc-bar{gap:14px !important;padding:0 14px !important}
@@ -1432,7 +1435,7 @@ body.playing #sky{opacity:1}
 }
 @media (min-width:860px) and (max-width:1000px){ .sc-bar .hrent{display:none !important} }
 /* 860–1240px: the long rent label ("$20–$203 below no change") ran over the goal; keep the number with a short label */
-@media (min-width:860px) and (max-width:1240px){ .sc-bar .hrent #rentLbl{display:none} .sc-bar .hrent::before{content:"rent in 2041";font-size:12px;color:var(--sc-mute);white-space:nowrap}
+@media (min-width:860px) and (max-width:1440px){ .sc-bar .hrent #rentLbl{display:none} .sc-bar .hrent::before{content:"rent in 2041";font-size:12px;color:var(--sc-mute);white-space:nowrap}
   .sc-bar .hscore{overflow:hidden} .sc-bar .hscore .hl1{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis} }
 @media (min-width:860px) and (max-width:1100px){ .sc-bar #homesLbl{display:none} }
 .learnmore{margin-top:14px !important;font-size:14px !important}
@@ -1566,7 +1569,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
           <div class="wlist" id="wardsList"></div>
           <div class="tinfo" id="wardsWhy">
             <p>Every ward splits the city's goal into 50 floors, one per ward. Half of each floor follows the ward's share of the city's homes today, and half follows its share of the land within a 10-minute walk (½ mile) of an L or Metra station, so wards on the train lines carry more (our assumption; homes and lots from the city's building data).</p>
-            <p>A ward meets its floor when your zoning allows at least that many new homes there, beyond what today's zoning already allows. That's how fair-share housing laws work: <a href="https://www.hcd.ca.gov/planning-and-community-development/regional-housing-needs-allocation" target="_blank" rel="noopener">California</a> gives every city a number and makes it zone for it, and <a href="https://fairsharehousing.org/mount-laurel-doctrine/" target="_blank" rel="noopener">New Jersey's Mount Laurel rules</a> do the same for affordable homes.</p>
+            <p>A ward meets its floor when your zoning allows at least that many new homes there, beyond what today's zoning already allows. That's how fair-share housing laws work: <a href="https://www.hcd.ca.gov/planning-and-community-development/regional-housing-needs-allocation" target="_blank" rel="noopener">California</a> gives every city a number and makes it zone for it, and <a href="https://www.nj.gov/state/historical/assets/pdf/2024-historical-briefing-affordable-housing.pdf" target="_blank" rel="noopener">New Jersey's Mount Laurel rules</a> do the same for affordable homes.</p>
             <p>Zoning isn't building. Tap a ward to see how many of its allowed homes are likely to go up by 2041; in soft markets it's a small share.</p>
           </div>
         </div>
@@ -1821,7 +1824,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
           <details class="mfold"><summary>If nothing changes</summary><div class="mbody">Chicago keeps permitting about 3,916 homes a year, its 2025 total in the <a href="https://www.census.gov/construction/bps/" target="_blank" rel="noopener">Census Building Permits Survey</a> (the <a href="../tracker/" target="_blank" rel="noopener">Chicago Permit Tracker</a> counts within 1% of that from city permits; The Real Deal's count of approvals was ~4,900), but the regional shortage keeps growing about 8,760 homes a year, Zillow's 2023→2024 change (<a href="https://www.mannpublications.com/mannreport/2026/07/15/americas-housing-deficit-held-steady-at-4-7-million-units-for-the-first-time-in-years/" target="_blank" rel="noopener">Mann Report</a>). Rents rise 3.4% a year, Chicago's 2025 asking-rent growth (<a href="https://www.matthews.com/market_insights/chicago-il-multifamily-market-report-q4-2025" target="_blank" rel="noopener">CoStar via Matthews</a>). Both trends are held flat for 15 years.</div></details>
           <details class="mfold"><summary>Rent effect</summary><div class="mbody">Each 1% added to Chicago's 1,282,248 homes (<a href="https://data.census.gov/table/ACSDT1Y2024.B25002?g=160XX00US1714000" target="_blank" rel="noopener">Census ACS 2024</a>) lowers rents compared with where they'd otherwise be. Estimates differ by a factor of ten, so the simulation shows a range. The cautious end is 0.19% per 1% (<a href="https://eprints.lse.ac.uk/127192/" target="_blank" rel="noopener">Mense, 2025</a>), but that study measures a 1% rise in the year's new homes, not in all homes, so it understates the effect of adding to the stock. The strong end is 2% per 1%, from stock-based estimates that put the demand elasticity around −0.4 to −0.5 (<a href="https://doodles.mountainmath.ca/posts/2024-04-11-what-if-recent-apartment-buildings-in-vancouver-were-20-taller/" target="_blank" rel="noopener">Lauster &amp; von Bergmann, 2024</a>, summarizing Canadian and Australian government studies). Both use a constant-elasticity curve, so very large plans level off instead of driving rent to zero. Median gross rent $1,440 (<a href="https://www.census.gov/quickfacts/fact/table/chicagocityillinois/PST120223" target="_blank" rel="noopener">Census ACS 2020–24</a>); typical 1-bedroom $1,745 (<a href="https://www.apartmentlist.com/rent-report/il/chicago" target="_blank" rel="noopener">Apartment List, Oct 2026</a>).</div></details>
           <details class="mfold"><summary>Shortage estimates</summary><div class="mbody">165,687 homes underproduced, Chicago metro, 2022 (<a href="https://upforgrowth.org/wp-content/uploads/2024/10/2024_Housing-Underproduction-in-the-U.S.-Report_Final-c-1.pdf" target="_blank" rel="noopener">Up for Growth, 2024</a>). 115,282 home deficit, 2024 (<a href="https://www.mannpublications.com/mannreport/2026/07/15/americas-housing-deficit-held-steady-at-4-7-million-units-for-the-first-time-in-years/" target="_blank" rel="noopener">Zillow via Mann Report</a>). 224,445 affordable homes missing for extremely low-income renters (<a href="https://therealdeal.com/chicago/2026/03/09/chicago-lacks-more-than-220k-affordable-homes" target="_blank" rel="noopener">Housing Action Illinois & NLIHC via The Real Deal</a>). City only (normal mode, the default): no study estimates Chicago's own shortage, so the simulation takes the city's share of the metro figure, 32.7%, because the city holds 1,282,248 of the metro's 3,924,020 homes (<a href="https://censusreporter.org/profiles/31000US16980-chicago-naperville-elgin-il-in/" target="_blank" rel="noopener">Census ACS 2024 via Census Reporter</a>): 54,141 missing today, growing 2,862 a year, a goal of 97,078 by 2041. 41% of Chicago is zoned for single-family homes or two-flats only (<a href="https://archive.metroplanning.org/news/10453/Data-Points-A-deep-dive-into-Chicagos-zoning-map-and-major-zoning-changes-in-the-last-two-decades" target="_blank" rel="noopener">Metropolitan Planning Council, 2023</a>).</div></details>
-          <details class="mfold"><summary>Affordable requirement (ARO)</summary><div class="mbody">Chicago requires 10–20% affordable homes in projects of 10+ units that need a zoning change, city land or city money (<a href="https://www.chicago.gov/city/en/sites/affordable-requirements-ordinance/home/for-developers.html" target="_blank" rel="noopener">City of Chicago</a>). Since 2021 those units are priced for households at 60% of area median income on average. The simulation applies the dial to new buildings of 10+ homes using a middle estimate (a model assumption): no requirement means about 20% more of those buildings get built, 10% about 10% more, 30% about 5% fewer. The evidence brackets it. <a href="https://ternercenter.berkeley.edu/wp-content/uploads/2024/04/Inclusionary-Zoning-Paper-April-2024-Final.pdf" target="_blank" rel="noopener">Terner Center modeling for Los Angeles</a> simulates every parcel with a developer pro forma and finds about 38% more homes with no requirement than under LA's current rule (398,800 vs. 289,000 over 10 years), though its affordable units are for households at 30% of median income, a deeper discount than Chicago's. Studies of what actually happened mostly find little or no drop in total building: California cities (<a href="https://www.huduser.gov/periodicals/cityscpe/vol11num2/ch1.pdf" target="_blank" rel="noopener">Bento et al., 2009</a>), the Bay Area and Boston's suburbs (<a href="https://www.minneapolisfed.org/-/media/files/community/2019-housing-event-series/200903_schuetz_meltzer_been_paper.pdf" target="_blank" rel="noopener">Schuetz, Meltzer &amp; Been</a>; Boston's drop was not conclusive), Los Angeles and Orange counties (<a href="https://planning.org/knowledgebase/resource/9162767/" target="_blank" rel="noopener">Regus, Slovin &amp; Mukhija, 2010</a>) and Baltimore–Washington (<a href="https://www.huduser.gov/PORTAL/periodicals/cityscpe/vol23num1/ch6.pdf" target="_blank" rel="noopener">Hamilton, 2021</a>); one California study found 5–8% fewer homes (<a href="https://pdp.sjsu.edu/economics/docs/econ-ws/BMR.Mandates.2012.01.pdf" target="_blank" rel="noopener">Means &amp; Stringham</a>). Portland's apartment permits fell sharply after its 2017 rule (<a href="https://upforgrowth.org/news_insights/the-cautionary-tale-of-portlands-inclusionary-housing-policy/" target="_blank" rel="noopener">Up for Growth, 2019</a>), but that isn't a controlled study. None of these measure Chicago. ARO in-lieu fees pay into the city's Affordable Housing Opportunity Fund, half for building and preserving affordable homes and half for rent help through the Low Income Housing Trust Fund (<a href="https://chicago.gov/city/en/depts/doh/provdrs/developers/svcs/ahof.html" target="_blank" rel="noopener">City of Chicago</a>); the simulation doesn't model that money.</div></details>
+          <details class="mfold"><summary>Affordable requirement (ARO)</summary><div class="mbody">Chicago requires 10–20% affordable homes in projects of 10+ units that need a zoning change, city land or city money (<a href="https://www.chicago.gov/city/en/sites/affordable-requirements-ordinance/home/for-developers.html" target="_blank" rel="noopener">City of Chicago</a>). Since 2021 those units are priced for households at 60% of area median income on average. The simulation applies the dial to new buildings of 10+ homes using a middle estimate (a model assumption): no requirement means about 20% more of those buildings get built, 10% about 10% more, 30% about 5% fewer. The evidence brackets it. <a href="https://ternercenter.berkeley.edu/wp-content/uploads/2024/04/Inclusionary-Zoning-Paper-April-2024-Final.pdf" target="_blank" rel="noopener">Terner Center modeling for Los Angeles</a> simulates every parcel with a developer pro forma and finds about 38% more homes with no requirement than under LA's current rule (398,800 vs. 289,000 over 10 years), though its affordable units are for households at 30% of median income, a deeper discount than Chicago's. Studies of what actually happened mostly find little or no drop in total building: California cities (<a href="https://scholarworks.boisestate.edu/econ_facpubs/5" target="_blank" rel="noopener">Bento et al., 2009</a>), the Bay Area and Boston's suburbs (<a href="https://www.minneapolisfed.org/-/media/files/community/2019-housing-event-series/200903_schuetz_meltzer_been_paper.pdf" target="_blank" rel="noopener">Schuetz, Meltzer &amp; Been</a>; Boston's drop was not conclusive), Los Angeles and Orange counties (<a href="https://planning.org/knowledgebase/resource/9162767/" target="_blank" rel="noopener">Regus, Slovin &amp; Mukhija, 2010</a>) and Baltimore–Washington (<a href="https://www.mercatus.org/research/working-papers/inclusionary-zoning-and-housing-market-outcomes" target="_blank" rel="noopener">Hamilton, 2021</a>); one California study found 5–8% fewer homes (<a href="https://www.sjsu.edu/economics/docs/econ-ws/BMR.Mandates.2012.01.pdf" target="_blank" rel="noopener">Means &amp; Stringham</a>). Portland's apartment permits fell sharply after its 2017 rule (<a href="https://upforgrowth.org/news_insights/the-cautionary-tale-of-portlands-inclusionary-housing-policy/" target="_blank" rel="noopener">Up for Growth, 2019</a>), but that isn't a controlled study. None of these measure Chicago. ARO in-lieu fees pay into the city's Affordable Housing Opportunity Fund, half for building and preserving affordable homes and half for rent help through the Low Income Housing Trust Fund (<a href="https://chicago.gov/city/en/depts/doh/provdrs/developers/svcs/ahof.html" target="_blank" rel="noopener">City of Chicago</a>); the simulation doesn't model that money.</div></details>
           <details class="mfold"><summary>Office conversions</summary><div class="mbody">Downtown has 141.9M sq ft of office space and 27.2% vacancy (<a href="https://content.cushmanwakefield.com/api/public/content/afebd680503f4418a7c6cb0b53fb9c03" target="_blank" rel="noopener">Cushman & Wakefield, Q2 2026</a>). Chicago's 2026 conversions turn about 4M sq ft into 3,900+ homes (<a href="https://chicago.suntimes.com/other-views/2026/08/03/building-housing-affordable-requirements-ordinance-regulations-development-lylena-estabine" target="_blank" rel="noopener">Sun-Times op-ed</a>), about 1,026 sq ft per home. Nearly 27% of office stock has conversion potential (<a href="https://www.wbez.org/real-estate-development/2025/04/25/office-residential-conversions-apartments-housing-downtown" target="_blank" rel="noopener">CommercialCafe via WBEZ</a>), about 38M sq ft; developers disagree on whether that's too high or too low, and conversions cost about as much as building new. The simulation's levels convert 10%, 25% or half of that convertible space by 2041: about 3,700, 9,300 or 18,700 homes. Today's ~4M sq ft pipeline is about 10% of it, so even the top level means repeating that effort five times.</div></details>
           <details class="mfold"><summary>Jobs and taxes</summary><div class="mbody">Per 100 new apartments: 161 local jobs and $2.2M local revenue the first year, then 44 jobs and $503K a year (2015 dollars) (<a href="https://www.nahb.org/-/media/NAHB/news-and-economics/docs/housing-economics/economic-impact/economic-impact-local-area-2015.pdf" target="_blank" rel="noopener">NAHB, 2015</a>).</div></details>
           <details class="mfold"><summary>Policies that cut supply</summary><div class="mbody">Downzoning: from 1990 to 2010, downzoned North Side and downtown areas grew housing 1.8% vs 9.6% elsewhere (<a href="https://findingspress.org/article/147490-downzoning-chicago-how-local-land-use-policy-has-reduced-housing-construction-and-reinforced-segregation" target="_blank" rel="noopener">Freemark & Kisiel, 2025</a>). Parking: garage parking adds about $1,700 a year, 17% of rent (<a href="https://accessmagazine.org/spring-2017/the-hidden-cost-of-bundled-parking/" target="_blank" rel="noopener">Gabbe & Pierce, 2017</a>). Rent control: covered San Francisco tenants were nearly 20% more likely to stay, landlords cut rental supply 15%, citywide rents rose 5.1% (<a href="https://nber.org/papers/w24181" target="_blank" rel="noopener">Diamond, McQuade & Qian</a>); St. Paul permits fell from 2,000+ a year to about 1,200 in 2022–23 after its 2021 cap (<a href="https://www.minneapolisfed.org/article/2026/housing-policies-in-saint-paul-yield-mixed-results-data-and-developers-say" target="_blank" rel="noopener">Minneapolis Fed, 2026</a>). Transfer tax: LA apartment permits fell 18% in Measure ULA's first year (<a href="https://therealdeal.com/la/2025/04/21/multifamily-permitting-falls-18-percent-in-la" target="_blank" rel="noopener">UCLA Lewis Center via The Real Deal</a>). The simulation subtracts what each policy would cost from the ~3,900 homes a year Chicago builds anyway, so your total can go below zero.</div></details>
@@ -1893,11 +1896,16 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
     <button type="button" data-cam="left" aria-label="Spin left" title="Spin left (or right-click drag / two-finger twist)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8a6 6 0 1 1 0 5"/><path d="M3 4v4h4"/></svg></button>
     <button type="button" data-cam="right" aria-label="Spin right" title="Spin right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 8a6 6 0 1 0 0 5"/><path d="M17 4v4h-4"/></svg></button>
     <button type="button" data-cam="tilt" aria-label="Toggle 2D / 3D" title="Flat map / 3D">2D</button>
+    <button type="button" id="walkBtn" aria-label="Walk your block" title="Walk your block"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10.6" cy="3.6" r="1.7"/><path d="M10 7.2l-1 5 2.6 2.2.7 3.8M9 12.2l-1.4 6M10 7.4L6.8 9.2l-.6 2.6M10.2 7.6l2.3 2.6 2 .6"/></svg></button>
     <button type="button" data-cam="home" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3"/><circle cx="10" cy="10" r="1.4" class="dot"/></svg></button>
   </div>
   <div class="tip" id="tip" role="dialog" aria-live="polite" hidden><span class="step" id="tipStep"></span><b id="tipT"></b><p id="tipB"></p><div class="row"><button type="button" class="btn quiet" id="tipSkip">Skip</button><button type="button" class="btn primary" id="tipNext">Next</button></div></div>
   <div class="comment" id="comment" aria-live="polite" hidden></div>
   <div class="toast" id="toast" role="status"></div>
+  <div class="walkload" id="walkLoad" role="status" hidden>Building your block…</div>
+  <dialog class="sc-info walkdlg" id="walkDlg" aria-labelledby="walkH"><form method="dialog"><button class="sc-x" aria-label="Close">×</button></form><div class="sc-ibody"><h2 id="walkH">Walk your block</h2><p>Stand on a real Chicago street, then switch between today and 2041 with your plan built.</p>
+    <div class="wq"><input id="walkQ" type="search" placeholder="An address, like 2150 N Milwaukee" autocomplete="off" aria-label="Chicago address" aria-controls="walkList"><div id="walkList" class="wlist" role="listbox" hidden></div></div><p class="whintp" id="walkHint" role="status"></p>
+    <div class="wopts"><button type="button" class="sc-btn sc-primary" id="walkBestBtn">The block my plan changes most</button><button type="button" class="sc-btn" id="walkHere">Where the map is centered</button><button type="button" class="sc-btn" id="walkLoc">Use my location</button></div></div></dialog>
   <dialog class="sc-info" id="infoDlg"><div class="sc-ibody" id="infoBody"></div></dialog>
   <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -1986,7 +1994,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
             <p class="small" id="resTaxLbl"></p>
           </section>
           <p class="lede" id="resLede"></p>
-          <div class="row pbtns"><button class="btn primary" id="resImage" type="button">Share this front page</button><button class="btn" id="resCompare" type="button">See 2026 vs. 2041</button></div>
+          <div class="row pbtns"><button class="btn primary" id="resImage" type="button">Share this front page</button><button class="btn" id="resCompare" type="button">See 2026 vs. 2041</button><button class="btn" id="resWalk" type="button">Walk your block in 2041</button></div>
         </div>
       </div>
       <section class="rsec">
@@ -2141,7 +2149,7 @@ const PERSONAS = [
   {name:"Priya", job:"ER nurse", wage:100490},
   {name:"Luis", job:"Electrician", wage:102350},
 ];
-const EXIST = [248,249,251];
+const EXIST = [248,249,251], EXIST_SNOW = [222,226,233];
 const PLAYFUL = {lake:[88,196,232], land:[214,240,196], tiers:[null,[255,210,63],[255,159,28],[255,94,91],[123,92,255]], office:[0,166,166],
   pastels:[[255,214,224],[204,232,255],[255,241,196],[220,210,255],[206,245,226]]};
 let look = "model";
@@ -2797,7 +2805,7 @@ const POLICIES = [
     what:"Projects of 10+ homes that need a zoning change, city land or city money must rent 10–20% of units below market, priced for households at 60% of area median income on average. The rest of the building pays for those units, so a higher requirement means more affordable homes in each building, but some buildings stop making financial sense and never get built. Dropping it builds more homes but none of them affordable, and ends the in-lieu fees that fund affordable housing and rent help.",
     model:"Applies to new buildings of 10+ homes, using a middle estimate (assumption): no requirement means about 20% more of those buildings, 10% about 10% more, 30% about 5% fewer. Terner Center's Los Angeles model shows about twice that (398,800 vs. 289,000 homes with no requirement vs. LA's current rule). Studies of real cities mostly find little or no drop in total building (California, the Bay Area, LA and Orange counties, Baltimore–Washington), with 5–8% fewer homes in one California study; Portland's permits fell sharply after its 2017 rule, but that isn't a controlled study. Dropping it builds more homes but none affordable, and ends the in-lieu fees, which go half to building affordable homes and half to rent help.",
     levels:["None","Lower: 10%","Today: 20%","Higher: 30%"], vals:[3, 0, 1, 2],
-    src:[["City of Chicago","https://www.chicago.gov/city/en/sites/affordable-requirements-ordinance/home/for-developers.html"],["Terner Center","https://ternercenter.berkeley.edu/wp-content/uploads/2024/04/Inclusionary-Zoning-Paper-April-2024-Final.pdf"],["Schuetz, Meltzer & Been","https://www.minneapolisfed.org/-/media/files/community/2019-housing-event-series/200903_schuetz_meltzer_been_paper.pdf"],["Hamilton, 2021 (Cityscape)","https://www.huduser.gov/PORTAL/periodicals/cityscpe/vol23num1/ch6.pdf"],["Bento et al., 2009","https://www.huduser.gov/periodicals/cityscpe/vol11num2/ch1.pdf"],["Regus, Slovin & Mukhija, 2010","https://planning.org/knowledgebase/resource/9162767/"],["Means & Stringham","https://pdp.sjsu.edu/economics/docs/econ-ws/BMR.Mandates.2012.01.pdf"],["Portland (Up for Growth, 2019)","https://upforgrowth.org/news_insights/the-cautionary-tale-of-portlands-inclusionary-housing-policy/"],["Affordable Housing Opportunity Fund","https://chicago.gov/city/en/depts/doh/provdrs/developers/svcs/ahof.html"]]},
+    src:[["City of Chicago","https://www.chicago.gov/city/en/sites/affordable-requirements-ordinance/home/for-developers.html"],["Terner Center","https://ternercenter.berkeley.edu/wp-content/uploads/2024/04/Inclusionary-Zoning-Paper-April-2024-Final.pdf"],["Schuetz, Meltzer & Been","https://www.minneapolisfed.org/-/media/files/community/2019-housing-event-series/200903_schuetz_meltzer_been_paper.pdf"],["Hamilton, 2021 (Cityscape)","https://www.mercatus.org/research/working-papers/inclusionary-zoning-and-housing-market-outcomes"],["Bento et al., 2009","https://scholarworks.boisestate.edu/econ_facpubs/5"],["Regus, Slovin & Mukhija, 2010","https://planning.org/knowledgebase/resource/9162767/"],["Means & Stringham","https://www.sjsu.edu/economics/docs/econ-ws/BMR.Mandates.2012.01.pdf"],["Portland (Up for Growth, 2019)","https://upforgrowth.org/news_insights/the-cautionary-tale-of-portlands-inclusionary-housing-policy/"],["Affordable Housing Opportunity Fund","https://chicago.gov/city/en/depts/doh/provdrs/developers/svcs/ahof.html"]]},
   {key:"permits", title:"Faster permits: Cut the Tape", status:["part","Mostly underway, 2025"],
     what:"Mayor Johnson's 2024 report had 107 fixes to Chicago's approval process; the city says 96 were underway or done by May 2025. Zoning changes averaged 116 days to approve in 2017 (Chicago Cityscape).",
     model:"Assumption: 10% more projects get built and they arrive about 7 months sooner (20% of a roughly three-year approval and build). Research finds 20–25% fewer permits in slow-approval metros.",
@@ -3081,7 +3089,7 @@ const MYTHS = {
     s:[["Pew on Minneapolis, 2024","https://www.pew.org/en/research-and-analysis/articles/2024/01/04/minneapolis-land-use-reforms-offer-a-blueprint-for-housing-affordability"],["Pew on Austin, 2026","https://www.pew.org/en/research-and-analysis/articles/2026/03/18/austins-surge-of-new-housing-construction-drove-down-rents"],["Greenaway-McGrevy, 2023 (working paper)","https://cdn.auckland.ac.nz/assets/business/about/our-research/research-institutes-and-centres/Economic-Policy-Centre--EPC-/WP016.pdf"]]},
   aro:{t:"“Just make every new building include more affordable units.”", a:"Up to a point. Push too hard and fewer buildings get built at all.",
     b:"Chicago's Affordable Requirements Ordinance (ARO) makes many new buildings rent 10–20% of their units below market. The rest of the building pays for those units, so a higher requirement means fewer projects make financial sense. Modeling for Los Angeles, where the affordable units serve households at 30% of median income, found total construction fell about 30% when the requirement rose from 11% to 25%, and affordable output topped out around 25%. Past that, both kinds of homes drop. Studies of real cities mostly find much smaller effects, from no clear drop to 5–8% fewer homes, so the exact tipping point is uncertain.",
-    s:[["Terner Center, 2024","https://ternercenter.berkeley.edu/wp-content/uploads/2024/04/Inclusionary-Zoning-Paper-April-2024-Final.pdf"],["Bento et al., 2009","https://www.huduser.gov/periodicals/cityscpe/vol11num2/ch1.pdf"],["Hamilton, 2021","https://www.huduser.gov/PORTAL/periodicals/cityscpe/vol23num1/ch6.pdf"]]},
+    s:[["Terner Center, 2024","https://ternercenter.berkeley.edu/wp-content/uploads/2024/04/Inclusionary-Zoning-Paper-April-2024-Final.pdf"],["Bento et al., 2009","https://scholarworks.boisestate.edu/econ_facpubs/5"],["Hamilton, 2021","https://www.mercatus.org/research/working-papers/inclusionary-zoning-and-housing-market-outcomes"]]},
 };
 let seenMyths = new Set(lsGet("fch-myths", []));
 let mythQueue = [];
@@ -3615,13 +3623,13 @@ function captureMap(){
   });
 }
 function styleBasemap(){
-  const water = "#8cc4e8", green = "#cfe4c3";
+  const water = window.scMap ? scMap.water : "#8cc4e8", green = window.scMap ? scMap.green : "#cfe4c3", land = window.scMap ? scMap.land : "#eef1f4";
   (bmap.getStyle().layers || []).forEach(l => {
     const id = l.id;
     try {
       if (/building/.test(id)) bmap.setLayoutProperty(id, "visibility", "none");                     // the game draws its own 3D buildings
       else if (l.type === "symbol"){ if (/place|city|town|village/.test(id)) bmap.setLayerZoomRange(id, 0, 11.6); else bmap.setLayoutProperty(id, "visibility", "none"); }  // labels drew under the 3D city
-      else if (l.type === "background") bmap.setPaintProperty(id, "background-color", "#eef1f4");
+      else if (l.type === "background") bmap.setPaintProperty(id, "background-color", land);
       else if (l.type === "fill" && /water/.test(id)) bmap.setPaintProperty(id, "fill-color", water);
       else if (l.type === "line" && /waterway|river|canal/.test(id)) bmap.setPaintProperty(id, "line-color", water);
       else if (l.type === "fill" && /park|wood|forest|grass|cemetery|golf|pitch|landcover/.test(id)) bmap.setPaintProperty(id, "fill-color", green);
@@ -3637,7 +3645,7 @@ function loadBasemap(){
       bmap = new maplibregl.Map({container:"basemap", style:"https://tiles.openfreemap.org/styles/positron", interactive:false, attributionControl:false, pixelRatio: Math.min(2, window.devicePixelRatio || 1),
         center:[viewState.longitude, viewState.latitude], zoom:viewState.zoom, pitch:viewState.pitch, bearing:viewState.bearing, maxPitch:85, fadeDuration:0});
       bmap.on("load", () => {
-        styleBasemap(); USING_BASEMAP = true; $("map").classList.add("overlay");
+        if (SCN){ SCN.map = bmap; SCN.style = {noBuildings:true}; scScene.refresh(); } styleBasemap(); USING_BASEMAP = true; $("map").classList.add("overlay");
         document.querySelector(".credit").innerHTML = '© <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · City of Chicago';
         syncBasemap(); scheduleRender();
       });
@@ -3768,15 +3776,16 @@ function layers(){
       id:"b" + A.num, data:A.data, extruded:true,
       coordinateSystem: deck.COORDINATE_SYSTEM.METER_OFFSETS, coordinateOrigin:A.origin,
       getElevation:(_, {index}) => A.elev[index],
-      getFillColor:(_, {index}) => { const c = A.col[index]; return c === 8 ? [0,0,0,0] : c === 6 ? [214,74,86] : c ? tierColor(c) : (P ? PLAYFUL.pastels[(index * 7 + A.num) % 5] : EXIST); },
-      updateTriggers:{getElevation:A.version, getFillColor:A.version + look},
+      getFillColor:(_, {index}) => { const c = A.col[index]; return c === 8 ? [0,0,0,0] : c === 6 ? [214,74,86] : c ? tierColor(c) : (P ? PLAYFUL.pastels[(index * 7 + A.num) % 5] : SNOW ? EXIST_SNOW : EXIST); },
+      extensions:SNOW ? snowExt().old : [],
+      updateTriggers:{getElevation:A.version, getFillColor:A.version + look + SNOW},
       material: P ? {ambient:0.55, diffuse:0.55, shininess:8, specularColor:[30,30,30]} : {ambient:0.42, diffuse:0.62, shininess:18, specularColor:[50,50,50]},
       transitions: reduceMotion ? {} : {getElevation:{duration: playing ? YEAR_MS - 40 : 750, easing: playing ? (t => t) : (t => 1 - Math.pow(1 - t, 3))}},
     }));
     if (A.proj && A.proj.length) L.push(new deck.SolidPolygonLayer({   // new buildings, drawn over their assembled sites
       id:"p" + A.num, data:A.proj, extruded:true,
       coordinateSystem: deck.COORDINATE_SYSTEM.METER_OFFSETS, coordinateOrigin:A.origin,
-      getPolygon:d => d.p, getElevation:d => d.h, getFillColor:d => tierColor(d.c),
+      getPolygon:d => d.p, getElevation:d => d.h, getFillColor:d => tierColor(d.c), extensions:SNOW ? snowExt().neu : [],
       updateTriggers:{getElevation:A.version, getFillColor:A.version + look},
       material: P ? {ambient:0.55, diffuse:0.55, shininess:8, specularColor:[30,30,30]} : {ambient:0.42, diffuse:0.62, shininess:18, specularColor:[50,50,50]},
       transitions: reduceMotion ? {} : {getElevation:{duration: playing ? YEAR_MS - 40 : 750, easing: playing ? (t => t) : (t => 1 - Math.pow(1 - t, 3))}},
@@ -3840,6 +3849,10 @@ function fitTowers(){
     towerScale = next; for (const k in AREAS) compute(AREAS[k]);
   }
 }
+// light, snow and sound (shape/scene.js): snow whitens roofs and the ground; new buildings keep most of their zoning color
+let SCN = null, SNOW = false, SNOW_X = null;
+function snowExt(){ if (!SNOW_X){ const mk = a => { class SnowRoof extends deck.LayerExtension { getShaders(){ return {inject:{"vs:DECKGL_FILTER_COLOR":"if (geometry.normal.z > .9) color.rgb = mix(color.rgb, vec3(1.), " + a + ");"}}; } } SnowRoof.extensionName = "SnowRoof" + a.replace(".", ""); return new SnowRoof(); }; SNOW_X = {old:[mk("1.")], neu:[mk(".45")]}; } return SNOW_X; }
+document.addEventListener("DOMContentLoaded", () => { if (!window.scScene) return; SCN = scScene.attach({host:$("app"), before:$("loading"), mapctl:$("mapctl"), sound:true, onChange:n => { if (n.snow !== SNOW){ SNOW = n.snow; scheduleRender(); } }}); });
 const PERF_LOG = /[?&]perf\b/.test(location.search);   // ?perf logs how long each recompute takes (console "[fch]")
 function recompute(nums){
   const t0 = PERF_LOG ? performance.now() : 0;
@@ -4271,6 +4284,7 @@ $("playBtn").addEventListener("click", () => {
   headlines = reduceMotion ? [] : planHeadlines();
   recompute();
   if (!reduceMotion){ cinema(); skyStart(); }
+  if (window.scScene){ scScene.flakes(true); if (scScene.now().sound) scSound.start("build"); }
   playTimer = setInterval(() => {
     year++; skyTick = performance.now(); reduceMotion ? recompute() : recomputeWave();
     const h = headlines.find(h => h.y === year); if (h) showHeadline(h);
@@ -4303,6 +4317,68 @@ $("resCompare").addEventListener("click", () => hideModal("result", () => {
   setTimeout(() => { scrubTo(0); toast("2026: " + (m ? m.name + " today" : "the city today")); }, wait);
   setTimeout(() => { scrubTo(YEARS); toast("2041 with your plan. Drag the timeline to see any year."); }, wait + 2400);
 }));
+
+// ---------------- walk your block (housing/walk.js): the city around one spot, as plain data ----------------
+let WALK = null, walkMod = null, YEARB = null, ELS = null, walkLast = null;
+async function walkFiles(lon, lat){
+  const ix = Math.floor((lon + 88) * 100), iy = Math.floor((lat - 41) * 100), J = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!YEARB) YEARB = fetch("../b/year.wasm").then(r => r.arrayBuffer()).then(buf => { const dv = new DataView(buf), M = {}; let o = 4; for (let a = dv.getUint32(0, true); a > 0; a--){ const n = dv.getUint32(o, true), N = dv.getUint32(o + 4, true); M[n] = new Uint16Array(buf, o + 8, N); o += 8 + 2 * N; o += (4 - o % 4) % 4; } return M; }).catch(() => ({}));
+  if (!ELS) ELS = J("../b/el.json");
+  const T = await Promise.all([-1, 0, 1].flatMap(a => [-1, 0, 1].map(b => J("/lot/data/t/" + (ix + a) + "_" + (iy + b) + ".json").then(t => t && Object.assign(t, {x0:(ix + a) / 100 - 88, y0:(iy + b) / 100 + 41})))));
+  return {Y: await YEARB, E: (await ELS) || [], T: T.filter(Boolean)};
+}
+async function walkData(lon, lat, R){
+  const F = await walkFiles(lon, lat), kx = 111319.49 * Math.cos(lat * Math.PI / 180), ky = 111319.49, D = {lon, lat, R, year, b:[], nw:[], streets:[], far:[], el:[]};
+  const addr = [];   // Assessor parcels near here: address, class, apartments
+  for (const T of F.T) for (const p of T.p){ const x = (T.x0 + p[1] / 1e6 - lon) * kx, y = (T.y0 + p[2] / 1e6 - lat) * ky; if (Math.abs(x) < R && Math.abs(y) < R) addr.push([x, y, String(p[3] || ""), p[12] || ""]); }
+  const cells = new Map(); addr.forEach((a, i) => { const k = Math.floor(a[0] / 25) + "," + Math.floor(a[1] / 25); (cells.get(k) || cells.set(k, []).get(k)).push(i); });
+  const inP = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const clsIn = P => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; P.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+    for (let i = Math.floor(x0 / 25); i <= Math.floor(x1 / 25); i++) for (let j = Math.floor(y0 / 25); j <= Math.floor(y1 / 25); j++) for (const k of cells.get(i + "," + j) || []) if (inP(addr[k][0], addr[k][1], P)) return addr[k][2]; return ""; };
+  for (const k in AREAS){ const A = AREAS[k], ak = 111319.49 * Math.cos(A.origin[1] * Math.PI / 180), r = kx / ak, ox = (A.origin[0] - lon) * kx, oy = (A.origin[1] - lat) * ky, pos = A.data.attributes.getPolygon.value, st = A.data.startIndices, Y = F.Y[A.num];
+    const near = Math.abs((A.lon - lon) * kx) < 9000 && Math.abs((A.lat - lat) * ky) < 9000, off = new Map();
+    if (near) A.projects.forEach((pr, j) => { const m0 = pr.members[0]; let was = 0; for (const m of pr.members){ off.set(m, pr.yb); if (m < A.n) was += A.un[m]; } pr.was = was; });
+    const mega = plan.p.mega && MEGA_LAND && MEGA_LAND[A.num];
+    for (let i = 0; i < A.n; i++){ if (A.ext && (A.ext[i] & 64)) continue; const v0 = st[i], v1 = st[i + 1], x = ox + pos[2 * v0] * r, y = oy + pos[2 * v0 + 1], d = Math.hypot(x, y), s = A.st[i] || 1;
+      if (d > R + 40){ if (s >= 22 && d < 16000 || s >= 9 && d < 1500 || d < R * 2.6 && (A.un[i] || s > 1 || A.fp[i] * 2 > 1500)){ const p = []; for (let v = v0; v < v1; v++) p.push([ox + pos[2 * v] * r, oy + pos[2 * v + 1]]); D.far.push({p, h:s * FLOOR_M, id:i * 7 + A.num, u:A.un[i], y:Y ? Y[i] : 0}); } continue; }
+      const p = []; for (let v = v0; v < v1; v++) p.push([ox + pos[2 * v] * r, oy + pos[2 * v + 1]]); if (p.length > 1 && Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < .05) p.pop(); if (p.length < 3) continue;
+      const cls = clsIn(p), o = {p, id:i * 7 + A.num, h:s * FLOOR_M, u:A.un[i], y:Y ? Y[i] : 0, shed:!A.un[i] && s <= 1 && A.fp[i] * 2 < 900 && !(cls[0] === "5"), shop:cls[0] === "5" && cls !== "550" && cls !== "593" && cls !== "583" || cls === "212" || (cls[0] === "3" && (A.fl[i] & 16) > 0) };
+      const b = off.get(i); if (b) o.off = b; else if (mega && mega.has(i)) o.off = 1; D.b.push(o); }
+    if (near) A.proj.forEach((sh, j) => { const pr = A.projects[A.projOf[j]], p = sh.p.map(q => [ox + q[0] * r, oy + q[1]]); if (Math.hypot(p[0][0], p[0][1]) > R) return;
+      D.nw.push({p, id:j * 13 + A.num, h:sh.full, on:pr.yb, homes:sh.pod ? 0 : pr.gross, was:sh.pod ? 0 : pr.was, pod:sh.pod, fresh:1, c:"rgb(" + tierColor(sh.c) + ")", name:"New " + TIERS[pr.t].name.toLowerCase(), shop:pr.t >= 3, u:pr.gross}); });
+  }
+  const P2 = q => [(q[0] - lon) * kx, (q[1] - lat) * ky], near = p => Math.hypot(p[0][0], p[0][1]) < R;
+  if (plan.p.mega && MEGA_BLD) MEGA_BLD.forEach((d, i) => { const ring = typeof d.p[0][0] === "number" ? d.p : d.p[0], p = ring.map(P2); if (!near(p)) return; let on = 1; if (d.built) on = 0; else if (d.anchor) on = 2; else while (on < YEARS && !(d.at < rampFrac(on))) on++; D.nw.push({p, id:i * 5 + 3, h:d.full, on, homes:0, fresh:1, c:"rgb(118,92,170)", name:MEGA[d.site].n, u:9}); });
+  if ((plan.p.vland || plan.p.lots) && lotBuildings()) (plan.p.lots ? LOTB.city : []).concat(plan.p.vland ? LOTB.priv : []).forEach((d, i) => { const p = d.p.map(P2); if (!near(p)) return; let on = 1; while (on < YEARS && !(d.r < rampFrac(on))) on++; D.nw.push({p, id:i * 3 + 1, h:3 * FLOOR_M, on, homes:LOT_HOMES, was:0, fresh:1, c:d.kind ? "rgb(111,154,58)" : "rgb(122,79,179)", name:"Two-flat on an empty lot", u:2}); });
+  if (STREETS && STREETS.raw){ const S = STREETS.raw, [sx, sy] = STREETS.origin, sk = 111319.49 * Math.cos(sy * Math.PI / 180), r = kx / sk, ox = (sx - lon) * kx, oy = (sy - lat) * ky, lim = R * 2.2;
+    for (let i = 0; i < S.P; i++){ let run = []; const flush = () => { if (run.length > 1) D.streets.push({c:S.cls[i] || 4, p:run}); run = []; };
+      for (let v = S.starts[i] + 1; v < S.starts[i + 1]; v++){ const x0 = ox + S.xy[2 * v - 2] * 2 * r, y0 = oy + S.xy[2 * v - 1] * 2, dx = ox + S.xy[2 * v] * 2 * r - x0, dy = oy + S.xy[2 * v + 1] * 2 - y0, L2 = dx * dx + dy * dy || 1;   // the part of this piece inside the circle
+        const m = -(x0 * dx + y0 * dy) / L2, h = lim * lim - ((x0 + dx * m) ** 2 + (y0 + dy * m) ** 2); if (h <= 0){ flush(); continue; } const w = Math.sqrt(h / L2), t0 = Math.max(0, m - w), t1 = Math.min(1, m + w); if (t1 <= t0){ flush(); continue; }
+        if (!run.length || t0 > 0){ flush(); run.push([x0 + dx * t0, y0 + dy * t0]); } run.push([x0 + dx * t1, y0 + dy * t1]); if (t1 < 1) flush(); }
+      flush(); } }
+  for (const l of F.E){ let run = []; for (const q of l){ const p = P2(q); if (Math.hypot(p[0], p[1]) < R + 120) run.push(p); else { if (run.length > 1) D.el.push(run); run = []; } } if (run.length > 1) D.el.push(run); }
+  const T = s => s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (m, a, b) => a + b.toLowerCase()), a0 = addr.filter(a => a[3]).sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]))[0];
+  D.label = a0 ? T(a0[3]) : ""; const hood = META.areas.find(m => m.num === areaAtPt(lon, lat)); D.area = hood ? hood.name : "";
+  return D;
+}
+function areaAtPt(x, y){ for (const f of META.outlines.features) for (const r of (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates)){ const P = r[0]; let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } if (c) return f.properties.num; } return 0; }
+/* the block your plan changes most: the 60 m cell with the most new homes around it */
+function walkBest(){ const C = new Map(); let best = null; for (const k in AREAS){ const A = AREAS[k], ak = 111319.49 * Math.cos(A.origin[1] * Math.PI / 180); (A.proj || []).forEach((sh, j) => { const pr = A.projects[A.projOf[j]]; if (sh.pod) return; const lon = A.origin[0] + sh.p[0][0] / ak, lat = A.origin[1] + sh.p[0][1] / 111319.49, key = Math.round(lon * 700) + "," + Math.round(lat * 900); const c = C.get(key) || {n:0, h:0, lon, lat}; c.n++; c.h += Math.min(40, pr.gross); C.set(key, c); if (!best || c.n * 12 + c.h > best.n * 12 + best.h) best = c; }); } return best; }
+async function startWalk(lon, lat, o = {}){
+  if (WALK || loaded < 77 || !dataReady){ if (!WALK) toast("Still loading the city…"); return; }
+  if (playing) stopPlay(); walkLast = [lon, lat]; $("walkLoad").hidden = false;
+  try { const [m, D] = await Promise.all([walkMod || (walkMod = import("./walk.js?v=1")), walkData(lon, lat, isWide() ? 330 : 260)]); D.label = o.label || D.label; const sc = window.scScene ? scScene.now() : {};
+    WALK = m.openWalk(D, {time:sc.walk || "day", snow:sc.snow, sound:window.scSound || null, reveal:o.reveal !== false && D.nw.some(b => Math.hypot(b.p[0][0], b.p[0][1]) < 140), fail:() => toast("This browser can't draw the street view."), closed:() => { WALK = null; }, move:() => askWalk(), jump:() => { const b = walkBest(); b ? startWalk(b.lon, b.lat) : toast("Your plan doesn't build anything yet. Rezone something first."); }});
+  } catch (e){ console.warn("walk", e); walkMod = null; toast("The street view didn't load. Try again."); }
+  $("walkLoad").hidden = true;
+}
+function askWalk(){ $("walkDlg").showModal(); const b = $("walkBestBtn"); b.disabled = !Object.values(AREAS).some(A => A.proj && A.proj.length); }
+$("walkBtn").addEventListener("click", askWalk);
+$("resWalk").addEventListener("click", () => hideModal("result", askWalk));
+$("walkHere").addEventListener("click", () => { $("walkDlg").close(); startWalk(viewState.longitude, viewState.latitude); });
+$("walkBestBtn").addEventListener("click", () => { const b = walkBest(); $("walkDlg").close(); if (b) startWalk(b.lon, b.lat); });
+$("walkLoc").addEventListener("click", () => { if (!navigator.geolocation) return; $("walkHint").textContent = "Finding you…"; navigator.geolocation.getCurrentPosition(p => { const {longitude:x, latitude:y} = p.coords; if (!areaAtPt(x, y)){ $("walkHint").textContent = "You're outside Chicago, and the map stops at the city limits."; return; } $("walkHint").textContent = ""; $("walkDlg").close(); startWalk(x, y); }, () => $("walkHint").textContent = "Couldn't get your location. Type an address instead."); });
+{ let wired = false; $("walkDlg").addEventListener("focusin", () => { if (wired) return; wired = true; const go = () => SCAddr.attach($("walkQ"), $("walkList"), P => { $("walkDlg").close(); if (window.scSetAddr) scSetAddr(P.label); startWalk(P.lon, P.lat, {label:P.label}); }, t => $("walkHint").textContent = t || ""); if (window.SCAddr) go(); else { const s = document.createElement("script"); s.src = "/shape/addr.js"; s.onload = go; document.head.appendChild(s); } }); }
 // ---------------- simulation headlines (all numbers come from the model) ----------------
 const HL_QUIPS = ["Cranes spotted.","The taquería line gets longer.","Neighbors argue about it online.","The corner store adds a second register.","Somebody's dog is very into the construction site.","Parking discourse reaches new heights.","The new coffee shop already has a line."];
 const HL_WORSE = {down:"downzoning", pmin:"parking mandates", mora:"the building moratorium", rentc:"rent control", xfer:"the mansion tax"};
@@ -4364,6 +4440,7 @@ function fadeTo(el, show){
   else { if (el.hidden || el._fading) return; el._fading = true; el.animate([{opacity:1}, {opacity:0, transform:"translateY(4px)"}], {duration:260, easing:"ease-in", fill:"both"}).onfinish = () => { if (el._fading){ el.hidden = true; el._fading = false; } }; }
 }
 function stopPlay(finished){
+  if (window.scScene){ scScene.flakes(false); scSound.stop(); }
   clearInterval(playTimer); cancelAnimationFrame(camRaf); camRaf = 0; playing = false; hideHeadline(); document.body.classList.remove("playing"); fadeTo($("cineCap"), false);
   if (cineSheet){ sheetState(cineSheet === "peek" ? "peek" : "menu"); cineSheet = false; }
   $("playBtn").querySelector("span").textContent = "Run to 2041";
@@ -4964,7 +5041,7 @@ document.querySelectorAll("#pane-missions > .group, #pane-impact > .group, #pane
   }); }
 
 
-if (/[?&]qa/.test(location.search)) window.__fch = {selectArea, showTab, showMyth, showComment, showTown, setMode, render, plan, openInfo, sheetState, flyTo, scrubTo, deckgl, AREAS, lotBuildings};   // test hooks
+if (/[?&]qa/.test(location.search)) window.__fch = {recompute, startWalk, walkBest, walkData, walkNow:() => WALK, areas:() => AREAS, ready:() => dataReady, selectArea, showTab, showMyth, showComment, showTown, setMode, render, plan, openInfo, sheetState, flyTo, scrubTo, deckgl, AREAS, lotBuildings};   // test hooks
 boot().catch(e => { console.error(e); $("loading").textContent = "Couldn't load the map data. Reload to try again."; });
 })();
 

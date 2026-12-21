@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
+<script src="/shape/scene.js" defer></script>
 <style>
 html,body{margin:0;height:100%;background:var(--sc-map);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 #map{position:fixed;inset:var(--sc-head) 0 0 0}
@@ -416,6 +417,7 @@ async function initMap(){
   if (ownDomain()) try { style = await fetch("https://tiles.openfreemap.org/styles/positron").then(r => r.json()); } catch (e) {}
   map = new maplibregl.Map({container:"map", style, center:[-87.78, 41.86], zoom:phone() ? 8.6 : 9.3, minZoom:8, maxZoom:18, maxPitch:65, attributionControl:{compact:true}});
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), "top-right");
+  (function scene(){ window.scScene ? scScene.attach({host:map.getContainer(), map, before:map.getContainer().querySelector(".maplibregl-control-container"), pos:"top-right"}) : setTimeout(scene, 100); })();   // light and snow (shape/scene.js)
   await new Promise(r => map.on("load", r));
   (function look(){ window.scMap ? scMap.style(map) : setTimeout(look, 150); })();   // the shared map colors (shape.js)
   if (!ownDomain() && NET){

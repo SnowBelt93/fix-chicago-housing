@@ -462,7 +462,7 @@ function nearYou(D){
       <div class="hn"><b>${fmt(w.last12)}</b><span>in the last 12 months</span></div>${close}
     </div>
     ${list.length ? `<div class="scroll" style="max-height:none"><table><thead><tr><th>Permitted</th><th>Address</th><th class="num">Homes</th><th>Status</th></tr></thead><tbody>${list.map(p => `<tr><td>${dstr(p.date)}</td><td translate="no">${esc(p.addr)}</td><td class="num">${fmt(p.homes)}</td><td>${STAGE[p.stage] || ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="lede">No buildings of 5+ homes permitted here since ' + y0 + '.</p>'}
-    <div class="doit"><b>Want more homes here?</b> Zoning changes in your ward go through your alderperson and City Council's zoning committee. <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener">Find your alderperson</a>, see what's on the <a href="https://chicityclerkelms.chicago.gov/Search/Meeting" target="_blank" rel="noopener">zoning committee agenda</a>, or <a href="/housing/">try rezoning your neighborhood</a>.</div>`;
+    <div class="doit"><b>Want more homes here?</b> Zoning changes in your ward go through your alderperson and City Council's zoning committee. <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener">Find your alderperson</a>, see what's on the <a href="/wards/">zoning committee agenda</a>, or <a href="/housing/">try rezoning your neighborhood</a>.</div>`;
   };
   $('#nearWard').onchange = e => { $('#nearQ').value = ''; showWard(e.target.value); };
   $('#nearQ').oninput = e => {

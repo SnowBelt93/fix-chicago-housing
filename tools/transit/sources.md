@@ -45,7 +45,7 @@ Rail hours are car-hours: multiply by cars per train.
 
 ## Riders who used to drive, trips, emissions
 
-- LA Expo Line Ph 2 survey: 70% new riders, 44% of them used to drive (~31% of all riders). https://www.masstransitmag.com/rail/press-release/12257690/
+- LA Expo Line Ph 2 survey: 70% new riders, 44% of them used to drive (~31% of all riders). https://www.masstransitmag.com/rail/press-release/12257690/los-angeles-county-metropolitan-transportation-authority-metro-seventy-percent-of-passengers-on-the-metro-expo-line-are-new-riders
 - CTA Orange Line (TRR 1503, 1995): ~25% of boardings new to transit with a car available. https://trid.trb.org/View/453012
 - LA Metro Rapid (BRT-lite): 17% previously made no trip or used a non-transit mode. https://onlinepubs.trb.org/onlinepubs/tcrp/tcrp90v1_cs/LosAngeles.pdf
 - Assumption for the tool: 15–30% of riders diverted from driving (low for bus, high for new rail).
@@ -56,7 +56,7 @@ Rail hours are car-hours: multiply by cars per train.
 
 ## Riders vs. how often service runs
 
-- TCRP Report 95, Ch. 9 (Transit Scheduling and Frequency, 2004): average response "approximates an elasticity of +0.5" in service quantity (p. 9-4); recent observations group near +0.3 or +1.0 (p. 9-5). Headway elasticity by prior headway (Table 9-2, p. 9-8): −0.22 under 10 min, −0.46 for 10–50 min, −0.58 over 50 min; less response where service was already frequent (p. 9-11). https://libraryarchives.metro.net/DPGTL/2026-heavrin/2004-TCRP-system-changes-handbook-ch-09.pdf (also https://www.trb.org/publications/tcrp/tcrp_rpt_95c9.pdf)
+- TCRP Report 95, Ch. 9 (Transit Scheduling and Frequency, 2004): average response "approximates an elasticity of +0.5" in service quantity (p. 9-4); recent observations group near +0.3 or +1.0 (p. 9-5). Headway elasticity by prior headway (Table 9-2, p. 9-8): −0.22 under 10 min, −0.46 for 10–50 min, −0.58 over 50 min; less response where service was already frequent (p. 9-11). https://doi.org/10.17226/23433 (also https://www.trb.org/publications/tcrp/tcrp_rpt_95c9.pdf)
 - Tool: the model removes service with a fixed +0.5 (TCRP average). For a new line's frequency slider use the Table 9-2 headway values by headway band.
 
 ## Time to build (approval to opening)

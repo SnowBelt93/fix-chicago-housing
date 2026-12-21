@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
+<script src="/shape/scene.js" defer></script>
 <style>
 html,body{margin:0;height:100%;background:var(--sc-map);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 #map{position:fixed;inset:var(--sc-head) 0 0 0}
@@ -291,6 +292,7 @@ async function initMap(){
   map = new maplibregl.Map({container:"map", style, center:[-87.68, 41.89], zoom:phone ? 10.2 : 11, minZoom:9, maxZoom:19,
     maxBounds:[[-88.3, 41.5], [-87.2, 42.2]], attributionControl:{compact:true, customAttribution:credit}, maxPitch:70, fadeDuration:0});
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), "bottom-right");
+  (function scene(){ window.scScene ? scScene.attach({host:map.getContainer(), map, before:map.getContainer().querySelector(".maplibregl-control-container"), pos:"bottom-right"}) : setTimeout(scene, 100); })();   // light and snow (shape/scene.js)
   await new Promise(r => map.on("load", r));
   (function look(){ window.scMap ? scMap.style(map) : setTimeout(look, 150); })();   // the shared map colors (shape.js)
   const first = map.getStyle().layers.find(l => l.type === "symbol");

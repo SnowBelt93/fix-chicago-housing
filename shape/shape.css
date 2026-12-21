@@ -607,3 +607,19 @@ main.sc-rail .sc-body > section{scroll-margin-top:calc(var(--sc-head) + 16px);ma
   html body:not(.emb) main :is(h2.sc-h,.blk > h2,.sh > h2){font-size:22px !important}
 }
 @media print{ html body main.sc-rail{display:block !important} nav.toc,.tocsel{display:none !important} }
+
+/* ===== A CITY THAT FEELS ALIVE (Dec. 21, 2026): light, snow and the scene menu (shape/scene.js) ===== */
+.sc-sky{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.4s,background 1.4s;mix-blend-mode:multiply;z-index:1}
+.sc-sky[data-p="eve"]{opacity:.62;background:linear-gradient(200deg,rgba(255,214,170,.6),rgba(240,200,190,.42) 60%,rgba(196,198,228,.5))}
+.sc-sky[data-p="night"]{opacity:1;background:linear-gradient(180deg,#a3afd2,#b7c1de)}
+.sc-flakes{position:absolute;inset:0;pointer-events:none;z-index:1}
+.sc-sceneb{display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--sc-ink)}
+.maplibregl-ctrl-group .sc-sceneb{width:36px !important;height:36px !important}
+.sc-scenei{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sc-scene{position:fixed;z-index:80;background:#fff;border:1px solid var(--sc-line);border-radius:18px;box-shadow:var(--sc-shadow);padding:16px 16px 14px;font-family:var(--sc-font);color:var(--sc-ink);box-sizing:border-box;animation:scPop .2s cubic-bezier(.2,.8,.2,1)}
+.sc-scene b{display:block;font-size:14.5px;font-weight:600;margin:0 0 6px}
+.sc-scene .sc-seg{display:flex;margin-bottom:12px}
+.sc-scene .sc-seg button{flex:1 1 auto;padding-left:8px !important;padding-right:8px !important;white-space:nowrap}
+.sc-scsnd{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--sc-line);padding-top:12px}
+.sc-scsnd b{margin:0}.sc-scsnd small{font-size:13px;color:var(--sc-ink2)}
+@media (prefers-reduced-motion:reduce){.sc-sky{transition:none}.sc-scene{animation:none}}
