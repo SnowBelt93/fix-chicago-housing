@@ -4,7 +4,7 @@
 // Needs: a local server for the repo on :8765 (any static server works), and deck.gl's bundle from npm
 // (npm pack deck.gl@9.3.11 && tar xzf deck.gl-9.3.11.tgz; set DECK to the extracted package/dist.min.js).
 // Run: DECK=/path/to/dist.min.js node tools/housing/methods_run.cjs
-const {chromium} = require('playwright'); const fs = require('fs');
+const {chromium} = require(process.env.PW || 'playwright'); const fs = require('fs');
 const path = require('path'), HERE = __dirname, ROOT = path.resolve(HERE, '../..'), DECK = process.env.DECK;
 (async () => {
   const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
@@ -21,6 +21,10 @@ const path = require('path'), HERE = __dirname, ROOT = path.resolve(HERE, '../..
   await p.goto('http://localhost:8765/housing/?qa=1');
   await p.waitForFunction(() => window.__ev && window.__ev('dataReady'), null, {timeout: 600000, polling: 2000});
   console.log('ready');
+  if (process.env.CHECKS){   // the extra checks only (methods_checks.js)
+    const ck = await p.evaluate(code => window.__ev(code), fs.readFileSync(HERE + '/methods_checks.js', 'utf8'));
+    fs.writeFileSync(HERE + '/methods_checks.json', JSON.stringify(ck)); console.log(JSON.stringify(ck)); await b.close(); return;
+  }
   const out = await p.evaluate(code => window.__ev(code), fs.readFileSync(HERE + '/methods_scen.js', 'utf8'));
   out.date = new Date().toISOString().slice(0, 10); fs.writeFileSync(HERE + '/methods_model.json', JSON.stringify(out, null, 0));
   console.log('done');

@@ -5,6 +5,7 @@ makes by loading the real housing simulator in a headless browser and running ea
 (tools/housing/methods_scen.js). Constants, policy text and sources are read straight from housing/index.html,
 so the page can't drift from the simulator. After changing the model:
 
+    CHECKS=1 node tools/housing/methods_run.cjs   # the extra checks (methods_checks.js)
     node tools/housing/methods_run.cjs      # needs the local test server and deck.gl from npm, see that file
     python3 tools/housing/methods.py
 """
@@ -47,6 +48,12 @@ def ass(): return '<span class="tag as">Our assumption</span>'
 def mea(): return '<span class="tag me">Measured</span>'
 def law(): return '<span class="tag lw">Code or law</span>'
 
+CK = json.load(open(f'{HERE}/methods_checks.json'))   # methods_checks.js: other random draws, narrower rules, building sizes
+DH = [x[0] for x in CK['draws']]; DR = [x[1] for x in CK['draws']]
+assert CK['base']['hr'] == M['hr']['total'] and CK['base']['ref'] == M['ref']['total'], 'rerun methods_run.cjs with CHECKS=1'
+TR = json.load(open(f'{ROOT}/tracker/data.json'))
+TY = {y['year']: y['homes'] for y in TR['years'] if 2019 <= y['year'] <= 2025}
+TB = {y: sum(1 for p in TR['points'] if p[3] == y and p[2] >= 10) for y in range(2019, 2026)}
 B = M['blank']; REF = M['ref']; HR = M['hr']
 META = M['meta']
 LIFT = const('UPZONE_LIFT'); PACE = const('CITY_PACE'); GROW = const('GAP_GROWTH')
@@ -81,7 +88,7 @@ sec('short', 'The short version', f'''
 <p>The simulator runs these rules over every building, one lot at a time, and adds up the result. Nothing on this page is typed in by hand: the numbers come from running the simulator's own code, and the code is <a href="#code">public</a>.</p>''')
 
 sec('goal', 'What the headline number means', f'''
-<p>The big number in the simulator is <b>new homes by 2041</b>: homes your plan adds in the 15 years from 2026 to 2041, <b>on top of</b> what Chicago would build anyway. It is not zoning capacity (how many homes the rules would allow if every lot were rebuilt). It's an estimate of how many would actually get built.</p>
+<p>The big number in the simulator is <b>new homes by 2041</b>: homes your plan adds in the 15 years from 2026 to 2041, <b>on top of</b> what Chicago would build anyway. It is not zoning capacity (how many homes the rules would allow if every lot were rebuilt). It's an estimate of how many would get built if rezoned lots are rebuilt the way similar Chicago lots were in 2013–2025, plus a boost for the new zoning. For the biggest plans it's a high-end estimate (<a href="#realistic">why</a>).</p>
 <div class="eq"><span><b>{n(NOW)}</b>homes Chicago is short today</span><i>+</i><span><b>{n(GROWC * 15)}</b>{n(GROWC)} a year as the gap keeps growing, for 15 years</span><i>=</i><span><b>{n(GOAL)}</b>the 2041 goal (normal mode)</span></div>
 <table class="pol">
 <thead><tr><th>Piece</th><th>Number</th><th>How we get it</th><th>Source</th><th>Kind</th></tr></thead>
@@ -153,7 +160,13 @@ sec('odds', 'How likely a lot is to be rebuilt', f'''
 <p>Between those points the rate is interpolated; outside them it stays flat. The chance for any one project is capped at 60%.</p>
 <p><b>Why × {LIFT:g}?</b> This is our assumption, and it's the single biggest one in the model. Two findings support a boost: in Chicago, within the same demand band, lots whose zoning allowed more homes were rebuilt 1.5–2.2× as often as lots that didn't (except in the hottest areas, where teardowns are common either way); and in Auckland, permits in upzoned areas went from about 3,000 a year in 2016 to about 14,500 in 2021, an estimated 21,800 more homes than the trend ({a('Greenaway-McGrevy & Phillips, 2023', 'https://cowles.yale.edu/sites/default/files/2024-02/p1863.pdf')}). We used the low end. See <a href="#assumptions">what happens if it's wrong</a>.</p>
 <p>Two other findings from the same permit data: rebuilds ran faster in 2013–19 than in 2020–25, and the rate rises with demand but not with how many extra homes a lot allows. One limit: the zoning map is today's, so lots rezoned for a specific project during 2013–2025 count as "already allowed."</p>
-<p>Policies that make projects easier multiply this chance (next sections). Policies that make them harder divide it.</p>''')
+<p>Policies that make projects easier raise this chance (next sections). Policies that make them harder lower it.</p>
+<p><b>Three limits of this measure.</b></p>
+<ul>
+<li><b>It counts every rebuild, not only the ones that added homes.</b> About four in ten replaced the old building with the same number of homes or fewer, or their permit gave no count. We use the full rate because a rezoned lot gives that owner a reason to build more {ass()}. Counting only rebuilds that added homes would cut totals by about {abs(round((CK['net']['hr'] / CK['base']['hr'] - 1) * 100))}%.</li>
+<li><b>It was measured on buildings with 1–4 homes,</b> and the simulator uses the same odds for older buildings with 5 or more homes and for small shops {ass()}. Leaving out the 5+ home buildings would cut high-rise near the L by {abs(round((CK['only4']['hr'] / CK['base']['hr'] - 1) * 100))}% and the reference plan by {abs(round((CK['only4']['ref'] / CK['base']['ref'] - 1) * 100))}%.</li>
+<li><b>The odds don't depend on what gets built.</b> A lot zoned for a high-rise is as likely to start as one zoned for a three-flat, even though a high-rise is much harder to finance {ass()}. That matters most for the taller levels; see <a href="#realistic">how the totals compare with what Chicago builds</a>.</li>
+</ul>''')
 
 sec('sites', 'Bigger buildings need bigger sites', f'''
 <p>A mid-rise or high-rise doesn't fit on one 25-ft lot, so the simulator assembles land {ass()}:</p>
@@ -283,10 +296,10 @@ sec('other', 'Rent, affordable homes, jobs and taxes', f'''
 sec('checks', 'How we check it', f'''
 <ul>
 <li><b>Rebuild rates</b> come from matching 2013–2025 permits to real buildings; the match finds 87% of known teardown-rebuilds, and the rates are corrected for the rest.</li>
-<li><b>The "built anyway" pace</b> ({n(PACE)} a year) is within 1% of our own <a href="/progress/homes/">permit tracker</a>, which reads every city new-construction permit since 2006. Its 2010–2025 total is 99% of the Census Building Permits Survey, and a blind hand check of 120 permits it had never seen got 115 exactly right.</li>
+<li><b>The "built anyway" pace</b> ({n(PACE)} a year) is within 1% of our own <a href="/progress/homes/">permit tracker</a>, which reads every city new-construction permit since 2006. Its 2010–2025 total is 99% of the Census Building Permits Survey, and when 120 permits it had never been tuned on were read one by one, it had 115 exactly right.</li>
 <li><b>"Illegal to build today"</b> flags were checked against Cook County Assessor lot sizes and apartment counts. Of the flags we could check against a real lot, 21% turned out legal and were cleared, and 13% of unflagged buildings turned out illegal and were added.</li>
 <li><b>Drawn buildings</b> match the homes counted: floor area is within 1–2% of homes × 1,026 sq ft at every level.</li>
-<li><b>Independent reviews.</b> Separate reviewers re-checked the sources, constants and code in October and November 2026. Fixes from those reviews are in the code's history, and errors that changed a number are listed on the <a href="/about/">About page</a>.</li>
+<li><b>Our own re-checks.</b> We went back through the sources, constants and code in October, November and December 2026, using AI tools for much of the reading and recalculating. Fixes are in the code's history. No outside expert or agency has reviewed the model yet, and we'd welcome one.</li>
 <li><b>The numbers on this page</b> are produced by loading the simulator itself and running each scenario through its code, not by a separate spreadsheet.</li>
 </ul>''')
 
@@ -294,12 +307,15 @@ sec('checks', 'How we check it', f'''
 SENS = [('lift1', 'Rezoning doesn\'t raise the odds at all (× 1 instead of × 1.5)'), ('lift2', 'Rezoning doubles the odds (× 2)'),
         ('nolift_low', 'Chicago\'s measured rebuild rates are 25% lower'), ('flatdemand', 'Every neighborhood gets the average-demand rebuild rate (no hot or soft markets)'),
         ('lot15', 'Lots are 1.5× the footprint instead of 2×'), ('nolegal', 'Credit every rebuilt home, even ones already allowed today'),
+        ('net', 'Only rebuilds that added homes count toward the measured rate'), ('only4', 'Buildings with 5 or more homes are never rebuilt'),
         ('ease1', 'Empty lots are no more likely to be built than occupied ones'), ('noassembly', 'No land assembly: every lot builds on its own')]
 def ch(x, base): v = round((x / base - 1) * 100); return f'{n(x)} <span class="d">({"+" if v > 0 else "−" if v < 0 else ""}{abs(v)}%)</span>'
+for k_ in ('net', 'only4'): M['sens'][k_] = {'hr': {'total': CK[k_]['hr']}, 'ref': {'total': CK[k_]['ref']}}
 sr = ''.join(f'<tr><td>{esc(t)}</td><td class="r">{ch(M["sens"][k]["hr"]["total"], HR["total"])}</td><td class="r">{ch(M["sens"][k]["ref"]["total"], REF["total"])}</td></tr>' for k, t in SENS)
 sec('assumptions', 'Our assumptions, and what happens if they\'re wrong', f'''
 <p>These are the judgment calls. Each is labeled wherever it's used in the simulator. The table shows how the totals move if the biggest ones are off, for two plans: high-rise near the L ({n(HR['total'])} homes) and the reference plan from above ({n(REF['total'])}).</p>
 <table class="num"><thead><tr><th>If instead…</th><th>High-rise near the L</th><th>Reference plan</th></tr></thead><tbody>{sr}</tbody></table>
+<p><b>Luck of the draw.</b> Which lots rebuild comes from one fixed set of random numbers. We reran both plans with {len(CK['draws'])} other sets: high-rise near the L came out between {n(min(DH))} and {n(max(DH))} (the simulator's {n(HR['total'])} is at the high end, about {round((HR['total'] / (sum(DH) / len(DH)) - 1) * 100)}% above their average), and the reference plan between {n(min(DR))} and {n(max(DR))}. Read any total as good to within a few percent at best, before the bigger uncertainties above.</p>
 <p>The full list:</p>
 <ul class="tight">
 <li>Rezoning raises a lot's measured rebuild odds by half (× {LIFT:g}).</li>
@@ -314,11 +330,21 @@ sec('assumptions', 'Our assumptions, and what happens if they\'re wrong', f'''
 <li>Trends are held flat for 15 years: the "built anyway" pace, rent growth (3.4%) and wage growth (3.2%).</li>
 </ul>''')
 
+sec('realistic', 'How the totals compare with what Chicago builds', f'''
+<p>Two plans, spread evenly over 15 years, next to the city's own permits. Plan homes come on top of the ~3,916 a year built anyway.</p>
+<table class="num"><thead><tr><th></th><th>Homes a year</th><th>New buildings with 10+ homes a year</th></tr></thead><tbody>
+<tr><td>Chicago permits, 2019–2025 (our tracker)</td><td>{n(min(TY.values()))} to {n(max(TY.values()))}</td><td>{min(TB.values())} to {max(TB.values())}</td></tr>
+<tr><td>High-rise near the L</td><td>+{n(HR['total'] / 15)}</td><td>+{round(CK['sizes']['hr']['big10'] / 15)}</td></tr>
+<tr><td>Reference plan</td><td>+{n(REF['total'] / 15)}</td><td>+{round(CK['sizes']['ref']['big10'] / 15)}</td></tr>
+</tbody></table>
+<p>So these plans assume Chicago would start roughly {round(CK['sizes']['hr']['big10'] / 15 / (sum(TB.values()) / len(TB)))} to {round(CK['sizes']['ref']['big10'] / 15 / (sum(TB.values()) / len(TB)))} times as many bigger buildings as it does now, on top of today's. The builders, lenders and tenants for that aren't guaranteed, and the simulator doesn't test for them. Treat the mid-rise and taller totals as high-end estimates, not forecasts.</p>''')
+
 sec('notmodeled', 'What it leaves out', '''
 <ul>
 <li><b>Construction costs and interest rates.</b> Zoning makes a building legal; it doesn't make it pencil. The rebuild odds come from 2013–2025, so they reflect that period's costs and rates, not a future with cheaper or dearer money.</li>
 <li><b>Where demand goes.</b> Each neighborhood's demand is fixed. In reality, building a lot in one area could pull demand from another, and new transit could raise demand nearby.</li>
 <li><b>Limits on absorption.</b> Apart from the downtown tower cap, the simulator doesn't limit how fast the market could fill new homes.</li>
+<li><b>Landmarks.</b> Parks, museums and named non-residential landmarks are left alone, but homes in landmark buildings and landmark districts can be rebuilt in the simulation. In reality the city's landmarks commission would review them.</li>
 <li><b>Height, floor-area, setback and parking rules</b> beyond what's described above; the zoning levels use homes per lot only.</li>
 <li><b>Schools, transit and water capacity, traffic,</b> and displacement beyond the homes directly torn down.</li>
 <li><b>Homes in buildings built after 2013,</b> and the details of planned developments (PDs), which are counted as allowing no homes by right.</li>
