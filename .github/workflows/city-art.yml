@@ -6,8 +6,8 @@ on:
 jobs:
   ref:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art"}
-      - run: python3 tools/art/ref_photos.py "Adler Planetarium Chicago" "Adler Planetarium dome" "Buckingham Fountain Chicago" "Clarence Buckingham Memorial Fountain" "Art Institute of Chicago Building" "Art Institute of Chicago lions" "Art Institute Chicago Modern Wing" "Shedd Aquarium entrance" "Shedd Aquarium from Willis Tower" "Grant Park Chicago from above"
+      - run: python3 tools/art/ref_photos.py "Willis Tower Chicago" "311 South Wacker Drive" "Chicago Board of Trade Building" "Chicago City Hall building exterior" "Chase Tower Chicago" "Harold Washington Library exterior" "Chicago Theatre facade" "Chicago Cultural Center exterior" "Carbide and Carbon Building" "Crain Communications Building Chicago" "CNA Center Chicago red" "Jay Pritzker Pavilion" "Aon Center Chicago" "Two Prudential Plaza" "Aqua Tower Chicago" "St. Regis Chicago tower" "333 Wacker Drive" "Merchandise Mart Chicago" "Marina City Chicago" "Wrigley Building Chicago" "Tribune Tower Chicago" "Chicago Water Tower" "John Hancock Center Chicago" "Trump Tower Chicago" "NEMA Chicago" "Holy Name Cathedral Chicago" "Drake Hotel Chicago" "860-880 Lake Shore Drive" "Lake Point Tower" "Navy Pier aerial Chicago" "Centennial Wheel Navy Pier" "Union Station Chicago exterior" "Old Chicago Main Post Office" "One Chicago Square tower" "Franklin Center Chicago" "Navy Pier headhouse"
