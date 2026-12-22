@@ -450,19 +450,38 @@ def more(rnd):
     BP = (-38.5, 62.5); HX, HY = -55.8, 10.0; SPOT["housing"] = (HX, HY, 7)
     keep = DRY.buffer(-1.0).difference(unary_union([KENN.buffer(3.0), MILW.buffer(1.7), LineString([(x0, 19.5), (-90, 19.5)]).buffer(2.0), Point(*BP).buffer(11), sbox(HX - 5, HY - 6.5, HX + 5, HY + 6), sbox(-42, -52.4, 120, 110), sbox(27, -110, 120, 0), MICH.buffer(1.9), STATE.buffer(1.6), LineString([(6.4, -90), (6.4, -20)]).buffer(1.9), LineString([(-31.6, -60), (-31.6, -50)]).buffer(1.3)] + [LineString([(x, -110), (x, 110)]).buffer(1.5) for x in GX]))
     mix = {0: ("two", "three", "cot2", "two2", "three2", "bun", "six"), 1: ("bun", "bun2", "two", "cot", "bun", "two2", "bun2", "cot2")}
-    WD = {"six": 13, "cot": 6, "cot2": 6}
+    TAKEN = []; WD = {"six": 13, "cot": 6, "cot2": 6}
     for r, y in enumerate(GY):
         ord_ = mix[1 if y < -36 else 0]; x, k = -90.0, r * 3
         while x < 27:
             for n in (ord_[k % len(ord_)], "cot" if k % 2 else "bun"):                      # a narrow house where a wide one won't fit
                 w = (WD.get(n, 6.4) + .9) * .6; dy = 8.0 if n in ("bun", "bun2", "cot", "cot2") else 9.4
-                if keep.contains(sbox(x + .15, y + 1.5, x + w - .15, y + dy)): stamp(n, x + w / 2, y + 2.9); x += w; k += 1; break
+                if keep.contains(sbox(x + .15, y + 1.5, x + w - .15, y + dy)): stamp(n, x + w / 2, y + 2.9); TAKEN.append(sbox(x, y + 1.3, x + w, y + dy)); x += w; k += 1; break
             else: x += .4
         for q in range(-90, 27, 3):
             for yy, s0 in ((y + 1.55, .34), (y + 10.6, .5)):
                 px, py = q + rnd.random() * 1.5, yy + (rnd.random() * .5 if yy > y + 5 else 0)
                 if keep.contains(Point(px, py)): tree(px, py, s0 + .15 * rnd.random(), z=.1)
         if y > -90: [person(px, y + 1.35, h=.8, z=.2) for px in [rnd.uniform(-88, 26) for _ in range(14)] if keep.buffer(.4).contains(Point(px, y + 1.5))]
+    # what the rows leave open: smaller houses, brick workshops along the river, then trees
+    ew = unary_union([LineString([(-110, y), (110, y)]).buffer(1.35) for y in GY]).intersection(DRY.difference(sbox(-42, -52, 120, 110))); free = keep.buffer(.45).difference(ew).difference(unary_union(TAKEN) if TAKEN else Point(0, 0).buffer(.01))
+    for n, w, d, sz in (("two2", 4.3, 7.6, .6), ("cot2", 4.0, 7.0, .6), ("bun2", 3.7, 6.4, .5), ("cot", 3.2, 5.6, .47)):
+        y, k = -92.0, 0
+        while y < 82:
+            x = -80.0
+            while x < 27:
+                q = sbox(x, y, x + w, y + d)
+                if free.contains(q): stamp(n if k % 3 else {"two2": "two", "cot2": "cot", "bun2": "bun", "cot": "cot2"}[n], x + w / 2, y + 1.3, sz); free = free.difference(q.buffer(.25)); x += w; k += 1
+                else: x += .5
+            y += .8
+    for w, d in ((3.0, 7.0), (2.4, 4.6)):
+        for yy in range(-60, 70):
+            for xx in range(-60, -38):
+                q = sbox(xx, yy, xx + w, yy + d)
+                if free.contains(q): office(xx + w / 2, yy + d / 2, w - .5, d - .6, 3 + (yy % 3), ("#a65a42", "#b98a6e", "#c9a58c")[yy % 3], cw=.95, ch=1.2, crown="stone"); free = free.difference(q.buffer(.4))
+    for _ in range(900):
+        px, py = rnd.uniform(-80, 27), rnd.uniform(-92, 80)
+        if free.buffer(-.5).contains(Point(px, py)): tree(px, py, .36 + .16 * rnd.random(), z=.1); free = free.difference(Point(px, py).buffer(1.5))
     small(lambda: frame_up(0, -5, 11, 10, 6, done=3, col="#d7dadd"), HX, HY, .66)
     small(lambda: ballpark(0, 0), *BP, .72)
     crowd(47, 50.4, 53.5, 64.5, 22, h=.95, seed=8, z=-.1)
@@ -526,7 +545,7 @@ def span(L):
 CAMERA = dict(target=(0, 0, 8), elev=42, azim=-42)
 def frame(cam, aspect, margin=1.012):
     """Fill the picture with the board's rim and the tallest roofs."""
-    inv = cam.matrix_world.inverted(); P = [(CX + (RAD + 2.3) * math.cos(a / 60 * math.pi), CY + (RAD + 2.3) * math.sin(a / 60 * math.pi), z) for a in range(120) for z in (-5.2, -1.2)] + [(20.6, 67, 44), (-28, -8.6, 46), (-38, 70, 9)]
+    inv = cam.matrix_world.inverted(); P = [(CX + (RAD + 2.3) * math.cos(a / 60 * math.pi), CY + (RAD + 2.3) * math.sin(a / 60 * math.pi), z) for a in range(120) for z in (-5.2, -1.2)] + [(20.6, 67, 44), (-28, -8.6, 46), (-38, 70, 15)]
     q = [inv @ V(p) for p in P]; xs, ys = [v.x for v in q], [v.y for v in q]; W = max(max(xs) - min(xs), (max(ys) - min(ys)) * aspect) * margin
     cam.data.ortho_scale = W; cam.data.shift_x = (max(xs) + min(xs)) / 2 / W; cam.data.shift_y = (max(ys) + min(ys)) / 2 / W; print("aspect that fits", round((max(xs) - min(xs)) / (max(ys) - min(ys)), 3), flush=True)
 def night_windows(on):
