@@ -300,81 +300,63 @@ html body a.bigbtn:hover{background:var(--sc-navy2) !important}
 @media (hover:hover){ .also a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease} .also a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)} }
 @media (max-width:640px){ .lpa2 .art{aspect-ratio:auto;height:200px;width:auto} .lpa2 .art img{object-fit:cover;object-position:50% 40%} .lpa2 h1{font-size:32px} .lpa2 .lede{font-size:16px} .also a{font-size:12.5px;padding:5px 5px 7px} .also small{display:none} }
 
-/* E: the living city. One colored band (it takes the season and hour), the city, five problems. */
-.city{position:relative;overflow:hidden;--bg:#e9efe9;--fg:var(--sc-ink);--fg2:var(--sc-ink2);background:var(--bg);color:var(--fg);transition:background-color .6s,color .4s}
-.city[data-look=snow]{--bg:#e6ecf2}
-.city[data-look=night]{--bg:#26375a;--fg:#fff;--fg2:#d5deee}
-.city[data-look=snownight]{--bg:#22314f;--fg:#fff;--fg2:#d5deee}
+/* The home city: a toy Chicago that fills the screen and takes the real season and hour. */
+.city{position:relative;overflow:hidden;height:clamp(560px,calc(100svh - 62px),900px);--fg:var(--sc-ink);--fg2:#39424d;--sc:188,208,220;--on:var(--sc-navy);background:rgb(var(--sc));color:var(--fg);isolation:isolate}
+.city[data-look$=gold]{--fg:#fff;--fg2:#ece9f5;--sc:52,54,96;--on:#fff}
+.city[data-look$=night]{--fg:#fff;--fg2:#d9e2f2;--sc:16,32,68;--on:#fff}
 .city [hidden]{display:none !important}
-#flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.cin{position:relative;margin-left:max(0px,calc((100% - 1200px) / 2));max-width:1330px;box-sizing:border-box;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:minmax(min-content,.8fr) minmax(min-content,1fr);column-gap:20px;min-height:min(780px,calc(100svh - 62px))}
-.ch{grid-column:1;grid-row:1;align-self:end;padding-top:28px;z-index:2;min-height:206px;display:flex;flex-direction:column;justify-content:flex-end}
-.cp{grid-column:1;grid-row:2;padding:22px 0 36px;z-index:2}
-.pic{grid-column:2;grid-row:1 / 3;position:relative;overflow:hidden;min-height:480px}
-.city h1{margin:0 0 12px;font-size:64px;line-height:1;letter-spacing:-.04em;font-weight:600;text-wrap:balance}
-.city .lede{margin:0;font-size:19px;line-height:1.45;color:var(--fg2);max-width:24em;text-wrap:balance}
-.hh{animation:hhin .5s cubic-bezier(.2,.8,.2,1)}
-.big{margin:0;font-size:72px;line-height:1;letter-spacing:-.045em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lab{margin:10px 0 0;font-size:20px;line-height:1.3;color:var(--fg2)}
-@keyframes hhin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.cam{position:absolute;inset:0;transform-origin:0 0;transition:transform .8s cubic-bezier(.5,0,.15,1),opacity .4s}
-.fit{position:absolute}
-.fit img,.fit video{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fit::after{content:"";position:absolute;inset:-1px;box-shadow:inset 0 0 6px 2px var(--bg);pointer-events:none;transition:box-shadow .6s}
-.fit video{opacity:0;transition:opacity .3s} .fit video.on{opacity:1}
-.pic::after{content:"";position:absolute;inset:-2px;box-shadow:inset 0 0 26px 18px var(--bg);pointer-events:none;opacity:0;transition:opacity .4s} .city.zoom .pic::after{opacity:1} .city.clip .pic::after{opacity:0}
-#act{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:100%;max-height:100%;aspect-ratio:3/2;opacity:0;pointer-events:none;transition:opacity .35s;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.city.clip #act{opacity:1} .city.clip .cam{opacity:0}
-.spot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer;transition:opacity .2s}
-.spot i{position:absolute;inset:14px;border-radius:50%;background:#fff;border:4px solid #e4002b;box-shadow:0 2px 6px rgba(10,20,40,.4);transition:transform .2s}
-.spot::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#e4002b;animation:spot 2.6s ease-out infinite}
+.pic{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab} .city.zoom .pic{cursor:default}
+.cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.55,0,.12,1);will-change:transform}
+.fit{position:absolute} .fit img,.fit video,.fit canvas{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none} .fit canvas{pointer-events:none}
+.fit video{opacity:0;transition:opacity .5s} .fit video.on{opacity:1}
+#flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 470px at 200px 100%,rgba(var(--sc),.94) 30%,rgba(var(--sc),.6) 62%,rgba(var(--sc),0));transition:opacity .5s}
+.cin{position:absolute;left:max(24px,calc((100% - 1200px) / 2),env(safe-area-inset-left));bottom:40px;width:min(480px,calc(100% - 48px))}
+.city h1{margin:0 0 12px;font-size:64px;line-height:1;letter-spacing:-.04em;font-weight:600;white-space:nowrap}
+.city .lede{margin:0;font-size:19px;line-height:1.45;color:var(--fg2)}
+.hh{animation:hhin .6s .15s cubic-bezier(.2,.8,.2,1) both} @keyframes hhin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.big{margin:0;font-size:76px;line-height:1;letter-spacing:-.045em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap} .lab{margin:8px 0 0;font-size:20px;line-height:1.3;color:var(--fg2)}
+.spot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer;transition:opacity .3s}
+.spot i{position:absolute;inset:13px;border-radius:50%;background:#fff;border:5px solid #e4002b;box-shadow:0 2px 8px rgba(10,20,40,.45);transition:transform .2s}
+.spot::before{content:"";position:absolute;inset:13px;border-radius:50%;background:#e4002b;animation:spot 2.8s ease-out infinite}
 .spot:nth-of-type(2)::before{animation-delay:.5s}.spot:nth-of-type(3)::before{animation-delay:1s}.spot:nth-of-type(4)::before{animation-delay:1.5s}.spot:nth-of-type(5)::before{animation-delay:2s}
-@keyframes spot{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(2.7)}}
-.spot span{position:absolute;left:50%;bottom:36px;transform:translate(-50%,4px);background:#fff;color:var(--sc-ink);font-size:13.5px;font-weight:600;border-radius:10px;padding:4px 10px;box-shadow:0 2px 8px rgba(10,20,40,.22);opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;white-space:nowrap}
+@keyframes spot{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(3)}}
+.spot span{position:absolute;left:50%;bottom:36px;transform:translate(-50%,4px);background:#fff;color:var(--sc-ink);font-size:14px;font-weight:600;border-radius:10px;padding:5px 11px;box-shadow:0 2px 10px rgba(10,20,40,.28);opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;white-space:nowrap}
 .spot:focus-visible span,.spot.hot span{opacity:1;transform:translate(-50%,0)} .spot.hot i{transform:scale(1.25)}
 @media (hover:hover){ .spot:hover span{opacity:1;transform:translate(-50%,0)} .spot:hover i{transform:scale(1.25)} }
 .city.zoom .spot{opacity:0;pointer-events:none}
-html body .whole{align-self:flex-start;margin:0 0 20px;display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:22px;background:#fff;color:var(--sc-ink);font:600 14.5px var(--sc-font);padding:0 17px 0 13px;box-shadow:0 2px 10px rgba(10,20,40,.18);cursor:pointer}
-.whole svg{width:16px;height:16px}
-.looks{position:absolute;right:4px;bottom:20px;z-index:3;display:flex;gap:8px}
-.looks button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--sc-ink2);box-shadow:0 2px 10px rgba(10,20,40,.16);display:grid;place-items:center;cursor:pointer;padding:0}
-.looks svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.pk{font:inherit;font-size:13.5px;font-weight:600;color:var(--sc-ink);background:#fff;border:2px solid transparent;border-radius:16px;padding:7px 0 9px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:0;box-shadow:0 1px 3px rgba(10,20,40,.08);transition:border-color .15s,box-shadow .15s,transform .2s cubic-bezier(.3,1.5,.5,1)}
-.pk img{width:56px;height:56px;object-fit:contain;display:block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.pk[aria-pressed=true]{border-color:var(--sc-navy);color:var(--sc-navy2,#1d4580)} .city[data-look$=night] .pk[aria-pressed=true]{border-color:#41b6e6}
-.pk[aria-pressed=true] img{transform:scale(1.1)}
-@media (hover:hover){ .pk:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(10,20,40,.16)} }
-.pis{margin-top:18px;min-height:150px}
-.pi{animation:hhin .45s .08s cubic-bezier(.2,.8,.2,1) both}
-.pi p{margin:0 0 16px;font-size:17px;line-height:1.45;color:var(--fg2);max-width:28em}
-.pi label{display:block;font-size:15px;color:var(--fg2)}
-.city[data-look$=night] .pi a.bigbtn{background:#fff !important;color:var(--sc-navy2,#1d4580) !important;border-color:#fff !important}
-.city .free{margin:0;font-size:14px;color:var(--fg2)} .city.zoom .free{display:none} .city:not(.zoom) .pis{display:none} .city:not(.zoom) .free{margin-top:18px}
-#gapR{-webkit-appearance:none;appearance:none;width:100%;height:46px;margin:2px 0 10px;background:none;touch-action:pan-y;--t:rgba(120,140,170,.38);--f:var(--sc-navy)}
-.city[data-look$=night] #gapR{--t:rgba(255,255,255,.28);--f:#41b6e6}
-#gapR::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--t) var(--p,0%))}
-#gapR::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--t) var(--p,0%))}
-#gapR::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:#fff;border:5px solid var(--sc-navy);box-shadow:0 2px 8px rgba(10,20,40,.3)}
-#gapR::-moz-range-thumb{width:27px;height:27px;border-radius:50%;background:#fff;border:5px solid var(--sc-navy)}
+.eg{position:absolute;z-index:1;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.egg{position:absolute;left:50%;top:22px;transform:translateX(-50%);margin:0;background:#fff;color:var(--sc-ink);border-radius:14px;padding:9px 16px;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(10,20,40,.3);z-index:5;animation:eggin .35s cubic-bezier(.3,1.5,.5,1);max-width:calc(100% - 40px);text-align:center} .egg small{display:block;font-weight:500;font-size:13px;color:var(--sc-ink2)}
+@keyframes eggin{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+html body .whole{margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:22px;background:#fff;color:var(--sc-ink);font:600 14.5px var(--sc-font);padding:0 17px 0 13px;box-shadow:0 2px 10px rgba(10,20,40,.18);cursor:pointer} .whole svg{width:16px;height:16px}
+.looks{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:24px;z-index:3;display:flex;gap:8px}
+.looks button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--sc-ink2);box-shadow:0 2px 10px rgba(10,20,40,.22);display:grid;place-items:center;cursor:pointer;padding:0}
+.looks svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
+.pk{font:inherit;font-size:13.5px;font-weight:600;color:var(--sc-ink);background:#fff;border:2px solid transparent;border-radius:16px;padding:6px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:0;box-shadow:0 2px 10px rgba(10,20,40,.16);transition:border-color .15s,box-shadow .15s,transform .2s cubic-bezier(.3,1.5,.5,1)}
+.pk img{width:56px;height:56px;object-fit:contain;display:block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)} .pk[aria-pressed=true]{border-color:#41b6e6;color:var(--sc-navy2,#1d4580)} .pk[aria-pressed=true] img{transform:scale(1.1)}
+@media (hover:hover){ .pk:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(10,20,40,.26)} }
+.pis{margin-top:16px} .city:not(.zoom) .pis{display:none} .pi{animation:hhin .5s .25s cubic-bezier(.2,.8,.2,1) both}
+.pi p{margin:0 0 14px;font-size:17px;line-height:1.45;color:var(--fg2)} .pi label{display:block;font-size:15px;color:var(--fg2)}
+.city:not([data-look$=day]) .pi a.bigbtn{background:#fff !important;color:var(--sc-navy2,#1d4580) !important;border-color:#fff !important}
+.free{margin:0;padding:14px 24px 0;text-align:center;font-size:14px;color:var(--sc-ink2)}
+#gapR{-webkit-appearance:none;appearance:none;width:100%;height:46px;margin:2px 0 8px;background:none;touch-action:pan-y;--t:rgba(90,110,140,.4);--f:var(--sc-navy)} .city:not([data-look$=day]) #gapR{--t:rgba(255,255,255,.3);--f:#41b6e6}
+#gapR::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--t) var(--p,0%))} #gapR::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--t) var(--p,0%))}
+#gapR::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:#fff;border:5px solid var(--sc-navy);box-shadow:0 2px 8px rgba(10,20,40,.3)} #gapR::-moz-range-thumb{width:27px;height:27px;border-radius:50%;background:#fff;border:5px solid var(--sc-navy)}
 .city :focus-visible{outline:3px solid #41b6e6;outline-offset:2px}
-@media (max-width:1100px){ .city h1{font-size:52px} .big{font-size:58px} .cin{grid-template-columns:minmax(0,380px) minmax(0,1fr)} .pk img{width:46px;height:46px} .pk{font-size:12.5px} }
-@media (max-width:860px){
-  .cin{display:flex;flex-direction:column;min-height:0;padding-bottom:4px}
-  .ch{padding-top:18px;min-height:98px;justify-content:flex-start;align-self:stretch}
-  .pic{order:2;height:min(62vw,430px);min-height:0;margin:0 calc(-1 * max(24px,env(safe-area-inset-left)));flex:none} .cp{order:3;padding:6px 0 22px}
-  .city h1{font-size:44px;margin-bottom:6px} .big{font-size:50px} .lab{margin-top:4px;font-size:17px}
-  .pis{min-height:0} .ch{position:relative} html body .whole{position:absolute;right:0;top:16px;margin:0;width:48px;height:48px;border-radius:50%;padding:0;justify-content:center} .whole span{display:none} .looks{right:14px;bottom:8px}
-}
+@media (max-width:1100px){ .city h1{font-size:54px} .big{font-size:60px} .cin{width:min(440px,calc(100% - 48px));bottom:28px} }
 @media (max-width:640px){
-  .cin{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))} .pic{height:264px;margin-inline:-16px}
-  .ch{padding-top:14px;min-height:96px} .city h1{font-size:37px;letter-spacing:-.035em} .city .lede{font-size:16px} .big{font-size:44px} .lab{font-size:16px}
-  .pks{gap:6px} .pk{font-size:12.5px;border-radius:14px;padding:4px 0 6px;gap:1px} .pk img{width:44px;height:44px}
-  .pis{margin-top:12px} .pi p{font-size:15.5px;margin-bottom:12px} .city .free{text-align:center;font-size:13.5px}
-  .looks button{width:40px;height:40px}
+  .city{height:clamp(540px,calc(100svh - 62px),760px)}
+  .scrim{background:linear-gradient(0deg,rgb(var(--sc)) 24%,rgba(var(--sc),.86) 36%,rgba(var(--sc),0) 58%)} .city.zoom .scrim{background:linear-gradient(0deg,rgb(var(--sc)) 46%,rgba(var(--sc),.86) 56%,rgba(var(--sc),0) 72%)}
+  .cin{left:16px;right:16px;width:auto;bottom:16px} .city h1{font-size:37px;letter-spacing:-.035em;margin-bottom:6px} .city .lede{font-size:16px} .big{font-size:48px} .lab{font-size:16px;margin-top:4px}
+  html body .whole{position:absolute;right:0;top:-4px;margin:0;width:46px;height:46px;border-radius:50%;padding:0;justify-content:center;z-index:2} .whole span{display:none}
+  .looks{top:14px;right:14px;bottom:auto} .looks button{width:40px;height:40px}
+  .pks{gap:6px;margin-top:14px} .pk{font-size:12.5px;border-radius:14px;padding:4px 0 6px} .pk img{width:46px;height:46px} .pis{margin-top:12px} .pi p{font-size:15.5px;margin-bottom:12px} .pi a.bigbtn{width:100%;justify-content:center} .egg{top:66px}
 }
-@media (max-width:360px){ .city h1{font-size:31px} .big{font-size:38px} .pk{font-size:11px} .pic{height:226px} }
-@media (prefers-reduced-motion:reduce){ .cam,#act,.hh,.pi,.pk,.pk img,.spot::before,.city{transition:none;animation:none} }
+@media (max-width:480px){ html[lang=es] .pk{font-size:11px;letter-spacing:-.02em} }
+@media (max-width:360px){ .city h1{font-size:31px} .big{font-size:40px} .pk{font-size:11px} .pk img{width:40px;height:40px} }
+@media (max-height:520px) and (min-width:641px){ .pk img{display:none} .city h1{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ .cam,.hh,.pi,.pk,.pk img,.spot::before,.egg{transition:none;animation:none} }
 .look .addrrow{margin:0 0 14px}
 .more.six{grid-template-columns:repeat(3,minmax(0,1fr))}
 .more.six img{aspect-ratio:1200/500;padding:8px 10px 0;box-sizing:border-box}
@@ -389,35 +371,24 @@ html body .whole{align-self:flex-start;margin:0 0 20px;display:inline-flex;align
 </header>
 <main>
   <section class="city" id="city" aria-label="Pick a problem">
-    <script>
-    /* Season and hour in Chicago, set before the first paint so the right city shows at once. */
-    (function(){ const c = document.getElementById("city"), q = new URLSearchParams(location.search).get("look"), d = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Chicago"})), m = d.getMonth(), h = d.getHours() + d.getMinutes() / 60;
-      const cold = m === 11 || m < 2, set = [16.6, 17.2, 19, 19.5, 20, 20.4, 20.3, 19.7, 18.8, 18, 16.5, 16.3][m], rise = [7.2, 6.7, 7, 6.3, 5.6, 5.3, 5.6, 6, 6.5, 7, 6.7, 7.1][m], dark = h < rise || h > set;
-      c.dataset.look = ["day", "night", "snow", "snownight"].includes(q) ? q : cold ? (dark ? "snownight" : "snow") : dark ? "night" : "day"; })();
-    </script>
+    <div class="pic" id="pic"><div class="cam" id="cam"><div class="fit" id="fit"><img id="still" alt="A toy Chicago seen from over the lake: Soldier Field, Grant Park, the towers of the Loop, the L, the river, Navy Pier and blocks of flats running to the horizon." width="2280" height="1200"><video id="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="fx" aria-hidden="true"></canvas><button type="button" class="spot" data-k="housing" style="left:81.8%;top:51.9%"><i></i><span>Housing</span></button><button type="button" class="spot" data-k="transit" style="left:46.9%;top:46.3%"><i></i><span>Transit</span></button><button type="button" class="spot" data-k="budget" style="left:61.2%;top:37.7%"><i></i><span>Budget</span></button><button type="button" class="spot" data-k="pensions" style="left:46.4%;top:27.3%"><i></i><span>Pensions</span></button><button type="button" class="spot" data-k="bears" style="left:7.4%;top:37.9%"><i></i><span>Bears</span></button><button type="button" class="eg" data-e="wheel" aria-label="Navy Pier" style="left:54.2%;top:90.4%"></button><button type="button" class="eg" data-e="willis" aria-label="Willis Tower" style="left:54.2%;top:4.0%"></button><button type="button" class="eg" data-e="park" aria-label="The ballpark" style="left:88.0%;top:45.8%"></button><button type="button" class="eg" data-e="light" aria-label="The lighthouse" style="left:39.4%;top:93.2%"></button><button type="button" class="eg" data-e="train" aria-label="The L" style="left:51.6%;top:48.1%"></button></div></div></div>
+    <script src="/preview/home-e/when.js"></script>
     <canvas id="flakes" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
     <div class="cin">
-      <div class="ch">
-        <button type="button" class="whole" id="whole" aria-label="Back to the whole city" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M8 4L4 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Whole city</span></button>
-        <div class="hh" data-k="all"><h1>Can you fix Chicago?</h1><p class="lede">Pick a problem and try your own fix, using real city data.</p></div>
-        <div class="hh" data-k="housing" hidden><p class="big">97,000</p><p class="lab">homes Chicago needs to add by 2041</p></div><div class="hh" data-k="transit" hidden><p class="big">1.1 million</p><p class="lab">rides a weekday on the L, buses and Metra</p></div><div class="hh" data-k="budget" hidden><p class="big" id=gapN>$919M</p><p class="lab" id=gapT>short in the 2027 city budget</p></div><div class="hh" data-k="pensions" hidden><p class="big">$36 billion</p><p class="lab">owed to the four city pension funds</p></div><div class="hh" data-k="bears" hidden><p class="big">6 sites</p><p class="lab">where the Bears could play</p></div>
-      </div>
-      <div class="pic" id="pic">
-        <div class="cam" id="cam"><div class="fit" id="fit"><img id="still" alt="A small clay Chicago: flats, a building going up under a crane, the L, City Hall, four pension towers, a stadium and the lake." width="1200" height="800"><video id="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="spot" data-k="housing" style="left:43.3%;top:61.0%"><i></i><span>Housing</span></button><button type="button" class="spot" data-k="transit" style="left:41.9%;top:42.4%"><i></i><span>Transit</span></button><button type="button" class="spot" data-k="budget" style="left:56.8%;top:33.7%"><i></i><span>Budget</span></button><button type="button" class="spot" data-k="pensions" style="left:68.0%;top:43.5%"><i></i><span>Pensions</span></button><button type="button" class="spot" data-k="bears" style="left:36.7%;top:21.0%"><i></i><span>Bears</span></button></div></div>
-        <canvas id="act" width="720" height="480" aria-hidden="true"></canvas>
-        <div class="looks"><button type="button" id="lkS" aria-label="Switch between summer and winter"></button><button type="button" id="lkH" aria-label="Switch between day and night"></button></div>
-      </div>
-      <script>document.getElementById("still").src = "/shape/art/home/city-" + document.getElementById("city").dataset.look + ".webp";</script>
-      <div class="cp">
-        <div class="pks" role="group" aria-label="Pick a problem"><button type="button" class="pk" aria-pressed="false" data-k="housing"><img src="/shape/art/icons/build.webp" alt="" width="56" height="56">Housing</button><button type="button" class="pk" aria-pressed="false" data-k="transit"><img src="/shape/art/icons/train.webp" alt="" width="56" height="56">Transit</button><button type="button" class="pk" aria-pressed="false" data-k="budget"><img src="/shape/art/icons/b_savings.webp" alt="" width="56" height="56">Budget</button><button type="button" class="pk" aria-pressed="false" data-k="pensions"><img src="/shape/art/icons/p_pay.webp" alt="" width="56" height="56">Pensions</button><button type="button" class="pk" aria-pressed="false" data-k="bears"><img src="/shape/art/icons/stadium.webp" alt="" width="56" height="56">Bears</button></div>
-        <div class="pis" aria-live="polite"><div class="pi" data-k="housing" hidden><p>Change what can be built on a 3D map of the city, then watch 15 years go by.</p><a class="sc-btn primary bigbtn" href="/housing/"><span>Fix the housing shortage</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="transit" hidden><p>Draw your own train or bus line, or switch on real proposals. See riders and cost.</p><a class="sc-btn primary bigbtn" href="/transit/"><span>Draw a new line</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="budget" hidden><label for="gapR">Drag to raise taxes or cut costs</label><input type="range" id="gapR" min="0" max="919" value="0"><a class="sc-btn primary bigbtn" href="/budget/"><span>Balance the budget</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="pensions" hidden><p>Decide how much the city pays each year. See when the funds catch up.</p><a class="sc-btn primary bigbtn" href="/pensions/"><span>Pay down the pensions</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="bears" hidden><p>Compare every site the same way or drop your own pin, then run a game day.</p><a class="sc-btn primary bigbtn" href="/bears/"><span>Pick a stadium site</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-        <p class="free">Free, no sign-up. Every number has a source.</p>
-      </div>
+      <button type="button" class="whole" id="whole" aria-label="Back to the whole city" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M8 4L4 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Whole city</span></button>
+      <div class="hh" data-k="all"><h1>Can you fix Chicago?</h1><p class="lede">Pick a problem and try your own fix, using real city data.</p></div>
+      <div class="hh" data-k="housing" hidden><p class="big">97,000</p><p class="lab">homes Chicago needs to add by 2041</p></div><div class="hh" data-k="transit" hidden><p class="big">1.1 million</p><p class="lab">rides a weekday on the L, buses and Metra</p></div><div class="hh" data-k="budget" hidden><p class="big" id=gapN>$919M</p><p class="lab" id=gapT>short in the 2027 city budget</p></div><div class="hh" data-k="pensions" hidden><p class="big">$36 billion</p><p class="lab">owed to the four city pension funds</p></div><div class="hh" data-k="bears" hidden><p class="big">6 sites</p><p class="lab">where the Bears could play</p></div>
+      <div class="pks" role="group" aria-label="Pick a problem"><button type="button" class="pk" aria-pressed="false" data-k="housing"><img src="/shape/art/icons/build.webp" alt="" width="56" height="56">Housing</button><button type="button" class="pk" aria-pressed="false" data-k="transit"><img src="/shape/art/icons/train.webp" alt="" width="56" height="56">Transit</button><button type="button" class="pk" aria-pressed="false" data-k="budget"><img src="/shape/art/icons/b_savings.webp" alt="" width="56" height="56">Budget</button><button type="button" class="pk" aria-pressed="false" data-k="pensions"><img src="/shape/art/icons/p_pay.webp" alt="" width="56" height="56">Pensions</button><button type="button" class="pk" aria-pressed="false" data-k="bears"><img src="/shape/art/icons/stadium.webp" alt="" width="56" height="56">Bears</button></div>
+      <div class="pis" aria-live="polite"><div class="pi" data-k="housing" hidden><p>Change what can be built on a 3D map of the city, then watch 15 years go by.</p><a class="sc-btn primary bigbtn" href="/housing/"><span>Fix the housing shortage</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="transit" hidden><p>Draw your own train or bus line, or switch on real proposals. See riders and cost.</p><a class="sc-btn primary bigbtn" href="/transit/"><span>Draw a new line</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="budget" hidden><label for="gapR">Drag to raise taxes or cut costs</label><input type="range" id="gapR" min="0" max="919" value="0"><a class="sc-btn primary bigbtn" href="/budget/"><span>Balance the budget</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="pensions" hidden><p>Decide how much the city pays each year. See when the funds catch up.</p><a class="sc-btn primary bigbtn" href="/pensions/"><span>Pay down the pensions</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="bears" hidden><p>Compare every site the same way or drop your own pin, then run a game day.</p><a class="sc-btn primary bigbtn" href="/bears/"><span>Pick a stadium site</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
     </div>
+    <div class="looks"><button type="button" id="lkS" aria-label="Change the season"></button><button type="button" id="lkH" aria-label="Change the time of day"></button></div>
+    <p class="egg" id="egg" role="status" hidden></p>
   </section>
+  <p class="free">Free, no sign-up. Every number has a source.</p>
   <script src="/preview/home-e/city.js"></script>
   <section class="band look" aria-labelledby="lookH"><div class="wrap">
-    <div class="sh"><h2 id="lookH">Or look something up</h2></div>
+    <div class="sh"><h2 id="lookH">Find out what’s happening near you</h2></div>
     <div class="addrrow"><div><b>Look up your address</b><br><span>What the zoning allows, permits nearby and who your alderperson is.</span></div>
 <form action="/lot/" method="get" role="search"><label class="sr" for="homeQ" style="position:absolute;left:-9999px">Your address</label><input id="homeQ" name="q" type="search" placeholder="Like 2150 N Milwaukee" autocomplete="street-address" required><button type="submit" class="sc-btn">Look it up</button></form></div>
     <div class="more six" data-popin><a href="/wards/"><img src="/shape/art/wards.webp" alt="" loading="lazy"><span><b>Your ward</b>How your alderperson votes, and what is getting built</span></a><a href="/news/"><img src="/shape/art/news.webp" alt="" loading="lazy"><span><b>News</b>Every new story on how the city is changing</span></a><a href="/progress/"><img src="/shape/art/progress.webp" alt="" loading="lazy"><span><b>Progress</b>Homes, rents, transit and streets, counted from public records</span></a><a href="/grants/"><img src="/shape/art/grants.webp" alt="" loading="lazy"><span><b>Grants and help</b>Money for repairs, rent, a down payment or a shop</span></a><a href="/learn/"><img src="/shape/art/learn_head.webp" alt="" loading="lazy"><span><b>Learn</b>Zoning, rent and transit in plain English</span></a><a href="/plans/"><img src="/shape/art/plans.webp" alt="" loading="lazy"><span><b>Plans people made</b>See what your neighbors would do</span></a></div>

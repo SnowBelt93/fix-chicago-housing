@@ -1,105 +1,116 @@
-/* The living city on the home page. A looping clip of the clay city in four looks (season x hour); picking a problem flies
-   in and plays that problem's fix from a frame sheet (22 frames, 4 across, 720x480); Budget's sheet follows the slider.
-   Art: tools/art/home_motion.py -> shape/art/home/. Everything holds still for people who turn motion off or save data. */
+/* The living city on the home page: one looping clip of a toy Chicago in the season and hour it is right now (when.js picks it).
+   The view drifts slowly and can be dragged; picking a problem flies the camera in while the city keeps moving. A few things
+   answer a tap. Art: tools/art/chicago.py + home_pack.py -> shape/art/home/. Everything holds still for people who turn motion off. */
 (function(){
-  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), cam = $("cam"), fit = $("fit"), still = $("still"), loop = $("loop"), cv = $("act"), cx = cv.getContext("2d");
+  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), cam = $("cam"), fit = $("fit"), still = $("still"), loop = $("loop");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, LITE = RM || !!(navigator.connection && navigator.connection.saveData);
-  const DIR = "/shape/art/home/", COLS = 4, N = 22, FW = 720, FH = 480, SHEET = {};
-  let at = null, turn = 0, seen = true;
-  const look = () => city.dataset.look;
+  const DIR = "/shape/art/home/", ASPECT = 2280 / 1200, clamp = (a, v, b) => Math.max(a, Math.min(b, v));
+  let at = null, turn = 0, seen = true, W = 1, H = 1, w = 1, h = 1, pan = .12, drag = null, drift = !RM;
+  const look = () => city.dataset.look, part = i => look().split("-")[i];
 
-  /* frame sheets */
-  function sheet(k){ const key = k + "-" + look(); return SHEET[key] || (SHEET[key] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete SHEET[key]; no(); }; i.src = DIR + key + ".webp"; })); }
-  function frame(img, f){
-    const a = Math.min(N - 1, Math.floor(f)), m = f - a, put = q => cx.drawImage(img, (q % COLS) * FW, Math.floor(q / COLS) * FH, FW, FH, 0, 0, FW, FH);
-    cx.globalAlpha = 1; put(a); if (m > .02 && a < N - 1){ cx.globalAlpha = m; put(a + 1); cx.globalAlpha = 1; }
-  }
-  function play(img, id, ms){
-    if (RM) return frame(img, N - 1);
-    const t0 = performance.now();
-    (function step(now){ if (id !== turn) return; const t = Math.min(1, Math.max(0, now - t0) / ms); frame(img, t * (N - 1)); if (t < 1) requestAnimationFrame(step); })(t0);
-  }
-
-  /* camera: the whole picture fits its box; flying in centers one spot */
+  /* camera: the picture always covers the screen */
   function lay(){
-    const W = pic.clientWidth, H = pic.clientHeight, w = Math.min(W, H * 1.5), h = w / 1.5;
-    fit.style.cssText = `width:${w}px;height:${h}px;left:${(W - w) / 2}px;top:${(H - h) / 2}px`;
-    cv.style.width = w + "px"; aim();
+    W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; fit.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`;
+    const d = Math.min(2, devicePixelRatio || 1), c = $("fx"); c.width = Math.min(2280, w * d); c.height = c.width / ASPECT; aim();
   }
   function aim(){
-    if (!at){ cam.style.transform = "none"; return; }
-    const s = fit.querySelector(`.spot[data-k=${at}]`), z = 2.4, x = fit.offsetLeft + parseFloat(s.style.left) / 100 * fit.offsetWidth, y = fit.offsetTop + parseFloat(s.style.top) / 100 * fit.offsetHeight;
-    cam.style.transform = `translate(${pic.clientWidth / 2 - x * z}px,${pic.clientHeight / 2 - y * z}px) scale(${z})`;
+    if (!at){ cam.style.transform = `translate(${-(w - W) * pan}px,${-Math.max(0, h - H) * pan}px)`; return; }
+    const s = fit.querySelector(`.spot[data-k=${at}]`), sx = parseFloat(s.style.left) / 100, sy = parseFloat(s.style.top) / 100, ph = W <= 640, left = !ph && sx < .3, z = ph ? 1.75 : left ? 2.3 : 2.1, tx = ph ? .5 : .66, ty = ph ? .24 : left ? .2 : .46;
+    cam.style.transform = `translate(${clamp(W - w * z, W * tx - sx * w * z, 0)}px,${clamp(H - h * z, H * ty - sy * h * z, 0)}px) scale(${z})`;
   }
+  let gliding = false;
+  function glide(){
+    if (gliding || !drift || at || !seen || document.hidden || w <= W) return; gliding = true; const p0 = Math.asin(clamp(-1, (pan - .5) / .46, 1)), t0 = performance.now(), T_ = W <= 640 ? 15000 : 11000;
+    (function s(now){ if (!drift || at || !seen || document.hidden){ gliding = false; cam.style.transition = ""; return; } if (now - t0 > 1200){ cam.style.transition = "none"; pan = .5 + .46 * Math.sin(p0 + (now - t0 - 1200) / T_); aim(); } requestAnimationFrame(s); })(t0);
+  }
+  let rest = 0;
+  pic.addEventListener("pointerdown", e => { if (!at) drag = {x: e.clientX, pan, on: false}; });
+  addEventListener("pointermove", e => { if (!drag) return; const d = e.clientX - drag.x; if (!drag.on && Math.abs(d) < 7) return; if (!drag.on){ drag.on = true; drift = false; clearTimeout(rest); cam.style.transition = "none"; } pan = clamp(0, drag.pan - d / Math.max(1, w - W), 1); aim(); });
+  ["pointerup", "pointercancel"].forEach(n => addEventListener(n, () => { if (drag && drag.on){ cam.style.transition = ""; pic.dataset.dragged = 1; setTimeout(() => delete pic.dataset.dragged, 60); rest = setTimeout(() => { drift = !RM; glide(); }, 9000); } drag = null; }));
 
-  function pick(k, quiet){
-    const id = ++turn; at = k; city.classList.toggle("zoom", !!k); city.classList.remove("clip"); $("whole").hidden = !k;
+  function pick(k){
+    const id = ++turn; at = k; city.classList.toggle("zoom", !!k); $("whole").hidden = !k; cam.style.transition = "";
     city.querySelectorAll(".hh").forEach(e => e.hidden = e.dataset.k !== (k || "all")); city.querySelectorAll(".pi").forEach(e => e.hidden = e.dataset.k !== k);
     city.querySelectorAll(".pk").forEach(e => e.setAttribute("aria-pressed", e.dataset.k === k));
-    aim(); run();
-    if (!k) return;
-    sheet(k).then(img => setTimeout(() => {
-      if (id !== turn) return;
-      if (k === "budget"){ have = want; frame(img, have); } else frame(img, RM ? N - 1 : 0);
-      city.classList.add("clip"); setTimeout(() => id === turn && run(), 400);
-      if (k !== "budget") play(img, id, quiet ? 1 : 2300); else if (!touched && !RM) nudge(id);
-    }, RM || quiet ? 0 : 700)).catch(() => {});
+    void cam.offsetWidth; aim(); run(); if (!k) return glide();
+    if (k === "budget" && !touched && !RM) setTimeout(() => id === turn && nudge(id), 900);
   }
 
-  /* the looping city: only the look on screen is downloaded, and it rests when nobody can see it */
+  /* the loop: only the look on screen is downloaded, and it rests when nobody can see it */
   function run(){
-    if (LITE) return;
-    const want = seen && !document.hidden && !city.classList.contains("clip");
-    if (!want) return loop.pause();
-    const src = DIR + "city-" + look() + ".mp4";
+    if (LITE) return; if (!seen || document.hidden) return loop.pause();
+    const src = DIR + "city-" + look() + (innerWidth * (devicePixelRatio || 1) < 1100 && innerWidth > 640 ? "-s" : "") + ".mp4";
     if (loop.dataset.src !== src){ loop.classList.remove("on"); loop.dataset.src = src; loop.src = src; }
     const p = loop.play(); if (p) p.catch(() => {});
   }
-  loop.addEventListener("playing", () => loop.classList.add("on"));
-  addEventListener("pointerdown", () => { if (loop.paused) run(); }, {once: true});          // Low Power Mode blocks autoplay until a touch
-  document.addEventListener("visibilitychange", () => { run(); fall(); });
-  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); fall(); }).observe(pic);
+  loop.addEventListener("playing", () => loop.classList.add("on")); addEventListener("pointerdown", () => { if (loop.paused) run(); }, {once: true});       // Low Power Mode blocks autoplay until a touch
+  document.addEventListener("visibilitychange", () => { run(); fall(); glide(); });
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); fall(); glide(); }).observe(pic);
 
   /* budget slider */
-  const rng = $("gapR"); let want = 0, have = 0, busy = false, touched = false;
-  function show(v){
-    const left = 919 - v; rng.style.setProperty("--p", v / 9.19 + "%"); want = v / 919 * (N - 1);
-    const n = left ? "$" + left + "M" : "Balanced", t = left ? "short in the 2027 city budget" : "That was the easy part. Now choose who pays."; if ($("gapN").textContent !== n) $("gapN").textContent = n; if ($("gapT").textContent !== t) $("gapT").textContent = t;
-  }
-  function follow(){ if (busy || at !== "budget") return; busy = true; sheet("budget").then(img => (function s(){ if (at !== "budget"){ busy = false; return; } have += (want - have) * (RM ? 1 : .3); if (Math.abs(want - have) < .02) have = want; frame(img, have); if (have !== want) requestAnimationFrame(s); else busy = false; })()).catch(() => busy = false); }
-  function nudge(id){ const t0 = performance.now(); (function s(now){ if (id !== turn || touched) return; const t = Math.min(1, Math.max(0, now - t0) / 1500), v = Math.round(190 * Math.sin(Math.PI * t)); rng.value = v; show(v); follow(); if (t < 1) requestAnimationFrame(s); })(t0); }   // shows once that it moves
-  let shut = false;
-  rng.addEventListener("input", () => { touched = true; show(+rng.value); follow(); const done = +rng.value >= 919; if (done && !shut && window.scBurst) scBurst($("gapN")); shut = done; });
+  const rng = $("gapR"); let touched = false, shut = false;
+  function show(v){ const left = 919 - v, n = left ? "$" + left + "M" : "Balanced", t = left ? "short in the 2027 city budget" : "That was the easy part. Now choose who pays."; rng.style.setProperty("--p", v / 9.19 + "%"); if ($("gapN").textContent !== n) $("gapN").textContent = n; if ($("gapT").textContent !== t) $("gapT").textContent = t; }
+  function nudge(id){ const t0 = performance.now(); (function s(now){ if (id !== turn || touched) return; const t = clamp(0, (now - t0) / 1500, 1), v = Math.round(190 * Math.sin(Math.PI * t)); rng.value = v; show(v); if (t < 1) requestAnimationFrame(s); })(t0); }      // shows once that it moves
+  rng.addEventListener("input", () => { touched = true; show(+rng.value); const done = +rng.value >= 919; if (done && !shut && window.scBurst) scBurst($("gapN")); shut = done; });
 
-  /* season and hour */
-  const IC = {sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>', moon: '<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>',
-    snow: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4l2.4 2.3L14.4 4M9.6 20l2.4-2.3 2.4 2.3"/>', leaf: '<path d="M5 19C4 10 9 4.5 20 4c.4 10-4.6 16-13 14.6M5 21c.6-4.4 3.4-8 8-10"/>'}, svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-  const cold = () => look().startsWith("snow"), dark = () => look().endsWith("night");
-  function icons(){ $("lkS").innerHTML = svg(cold() ? "leaf" : "snow"); $("lkH").innerHTML = svg(dark() ? "sun" : "moon"); }
-  function wear(c, d){
-    const l = c ? (d ? "snownight" : "snow") : d ? "night" : "day", im = new Image();
-    im.onload = () => { city.dataset.look = l; still.src = im.src; loop.classList.remove("on"); icons(); fall(); run(); if (at){ const id = turn; sheet(at).then(img => id === turn && frame(img, at === "budget" ? have : N - 1)).catch(() => {}); } };
-    im.src = DIR + "city-" + l + ".webp";
-  }
-  $("lkS").onclick = () => wear(!cold(), dark()); $("lkH").onclick = () => wear(cold(), !dark());
+  /* season and hour buttons */
+  const IC = {day: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>', night: '<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>', gold: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 5.5v3M4.8 9.8l2 2M19.2 9.8l-2 2M7 21.5h10"/>',
+    winter: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4l2.4 2.3L14.4 4M9.6 20l2.4-2.3 2.4 2.3"/>', fall: '<path d="M5 19C4 10 9 4.5 20 4c.4 10-4.6 16-13 14.6M5 21c.6-4.4 3.4-8 8-10"/>', spring: '<circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-3-1.600-2.400-6 0-6s3 4.400 0 6zM14.300 11.200c.700-3.400 5-4 5.700-1.800s-2.900 4.300-5.700 1.800zM13.400 14c3.400.400 5.200 4.300 3.400 5.700s-4.700-1.900-3.400-5.700zM10.600 14c1.300 3.800-1.600 7.100-3.400 5.700s0-5.300 3.400-5.700zM9.700 11.200c-2.800 2.500-6.400.400-5.700-1.800s5-1.600 5.700 1.800z"/>', summer: '<path d="M4 13a8 8 0 0 1 16 0zM12 5V3.500M12 13v6a2 2 0 0 0 4 0"/>', holiday: '<path d="M12 3l4.500 6H14l4 5h-3l3.500 4.500h-13L9 14H6l4-5H7.500zM12 18.500V21.500"/>'};
+  const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`, ORDER = {spring: "summer", green: "summer", summer: "fall", fall: "winter", winter: "spring", holiday: "spring"}, HOURS = {day: "gold", gold: "night", night: "day"};
+  const nextS = () => part(0) === "fall" && SCWhen.season(new Date()) === "holiday" ? "holiday" : ORDER[part(0)];
+  function icons(){ $("lkS").innerHTML = svg(nextS()); $("lkH").innerHTML = svg(HOURS[part(1)]); }
+  function wear(l){ const im = new Image(); im.onload = () => { const g = still.cloneNode(); g.removeAttribute("id"); g.alt = ""; still.after(g); g.animate([{opacity: 1}, {opacity: 0}], RM ? 1 : 700).onfinish = () => g.remove(); city.dataset.look = l; still.src = im.src; loop.classList.remove("on"); icons(); F = []; fall(); run(); }; im.src = DIR + "city-" + l + ".webp"; }
+  $("lkS").onclick = () => wear(SCWhen.fix(nextS(), part(1))); $("lkH").onclick = () => wear(SCWhen.fix(part(0) === "green" ? "spring" : part(0), HOURS[part(1)]));
 
-  /* snow, on the whole band */
-  const sn = $("flakes"), sc = sn.getContext("2d"); let F = [], falling = false;
+  /* what is in the air: snow, petals, leaves */
+  const sn = $("flakes"), sc = sn.getContext("2d"), AIR = {winter: [1, 14, "#fff"], holiday: [1, 14, "#fff"], fall: [.16, 24, "#d9822f", "#c1452b", "#e6b13c"], spring: [.16, 15, "#f7c9d5", "#fbe1e8"], green: [.16, 15, "#f7c9d5", "#fbe1e8"]}; let F = [], falling = false;
   function fall(){
-    if (falling || RM || !cold()) return; falling = true; let last = performance.now();
+    if (falling || RM || !AIR[part(0)]) return sc.clearRect(0, 0, sn.width, sn.height); falling = true; let last = performance.now();
     (function s(now){
-      if (!cold() || !seen || document.hidden){ falling = false; if (!cold()) { F = []; sc.clearRect(0, 0, sn.width, sn.height); } return; }
-      const W = city.clientWidth, H = city.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (sn.width !== Math.round(W * d) || sn.height !== Math.round(H * d)){ sn.width = Math.round(W * d); sn.height = Math.round(H * d); }
-      sc.setTransform(d, 0, 0, d, 0, 0); sc.clearRect(0, 0, W, H); const dt = Math.min(50, now - last) / 1000; last = now;
-      const n = Math.min(130, Math.round(W * H / 5200)); while (F.length < n) F.push({x: Math.random(), y: Math.random(), r: .8 + Math.random() * 1.8, p: Math.random() * 6});
-      sc.fillStyle = dark() ? "rgba(255,255,255,.8)" : "#fff"; sc.beginPath();
-      for (const f of F){ f.y += (13 + f.r * 13) * dt / H; if (f.y > 1.01){ f.y = -.01; f.x = Math.random(); } const x = f.x * W + Math.sin(now / 1100 + f.p) * 8, y = f.y * H; sc.moveTo(x + f.r, y); sc.arc(x, y, f.r, 0, 7); }
-      sc.fill(); requestAnimationFrame(s); })(last);
+      const A = AIR[part(0)], D = Math.min(2, devicePixelRatio || 1); if (!A || !seen || document.hidden){ falling = false; sc.clearRect(0, 0, sn.width, sn.height); return; }
+      if (sn.width !== Math.round(W * D) || sn.height !== Math.round(H * D)){ sn.width = Math.round(W * D); sn.height = Math.round(H * D); }
+      sc.setTransform(D, 0, 0, D, 0, 0); sc.clearRect(0, 0, W, H); const dt = Math.min(50, now - last) / 1000, snow = A[0] === 1, n = Math.round(Math.min(120, W * H / 7500) * A[0]); last = now;
+      while (F.length < n) F.push({x: Math.random(), y: Math.random(), r: snow ? .8 + Math.random() * 1.9 : 2.2 + Math.random() * 1.8, p: Math.random() * 6, c: A[2 + Math.floor(Math.random() * (A.length - 2))]});
+      F.forEach(f => { f.y += (A[1] + f.r * 11) * dt / H; f.x += (snow ? 0 : 16) * dt / W; if (f.y > 1.02){ f.y = -.02; f.x = Math.random(); } const x = (f.x % 1) * W + Math.sin(now / 1100 + f.p) * (snow ? 8 : 16), y = f.y * H; sc.fillStyle = f.c; sc.globalAlpha = snow ? .85 : .9; sc.beginPath(); snow ? sc.arc(x, y, f.r, 0, 7) : sc.ellipse(x, y, f.r * 1.5, f.r * (.35 + .5 * Math.abs(Math.sin(now / 500 + f.p))), now / 900 + f.p, 0, 7); sc.fill(); });
+      requestAnimationFrame(s); })(last);
   }
 
-  city.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b && b.matches(".pk,.spot")) pick(at === b.dataset.k && b.matches(".pk") ? null : b.dataset.k); });
-  $("whole").onclick = () => { pick(null); };
-  addEventListener("keydown", e => { if (e.key === "Escape" && at) pick(null); });
-  city.querySelectorAll(".pk").forEach(b => { const s = fit.querySelector(`.spot[data-k=${b.dataset.k}]`); b.onpointerenter = e => { if (e.pointerType === "mouse"){ s.classList.add("hot"); sheet(b.dataset.k).catch(() => {}); } }; b.onpointerleave = () => s.classList.remove("hot"); });
-  new ResizeObserver(lay).observe(pic); icons(); lay(); fall(); show(0);
+  /* things to find: fireworks off the pier, lightning on the tall tower, a home run, the lighthouse beam, the train's bell */
+  const fx = $("fx"), g = fx.getContext("2d"); let acts = [], playing = false;
+  function act(f, ms){ acts.push({f, ms, t0: performance.now()}); if (!playing){ playing = true; requestAnimationFrame(step); } }
+  function step(now){ g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, fx.width, fx.height); const S = fx.width / 1000; g.setTransform(S, 0, 0, S, 0, 0); acts = acts.filter(a => { const t = (now - a.t0) / a.ms; if (t >= 1) return false; if (t >= 0) a.f(t); return true; }); if (acts.length) requestAnimationFrame(step); else { playing = false; g.clearRect(0, 0, fx.width, fx.height); } }      // drawn on a 1000-wide picture
+  const spot = e => { const b = fit.querySelector(`.eg[data-e=${e}]`); return [parseFloat(b.style.left) * 10, parseFloat(b.style.top) / 100 * 1000 / ASPECT]; };
+  const glow = (x, y, r, c, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c); q.addColorStop(1, "rgba(0,0,0,0)"); g.globalAlpha = a; g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
+  function shell(x, y, x1, y1, c, wait, big){
+    const P = Array.from({length: 84}, (_, i) => [i / 84 * 6.283 + Math.random() * .12, big * (i % 3 ? .82 + Math.random() * .22 : .42 + Math.random() * .2)]);
+    setTimeout(() => act(t => {
+      g.globalCompositeOperation = "lighter";
+      if (t < .26){ const u = t / .26, X = x + (x1 - x) * u, Y = y + (y1 - y) * (1 - (1 - u) ** 2); glow(X, Y, 5, "#ffdf9e", 1); }
+      else { const u = (t - .26) / .74, e = 1 - (1 - u) ** 3.2, e0 = Math.max(0, 1 - (1 - Math.max(0, u - .09)) ** 3.2), f = u < .55 ? 1 : 1 - (u - .55) / .45; if (u < .16) glow(x1, y1, big * 1.7, c, .85 * (1 - u / .16)); g.lineCap = "round"; g.lineWidth = 1.9;
+        P.forEach(([a, r], i) => { const C = Math.cos(a), S = Math.sin(a), d = 26 * u * u; g.globalAlpha = f * (u > .6 && i % 2 ? .4 + .6 * Math.random() : 1); g.strokeStyle = i % 3 ? c : "#fff3d6"; g.beginPath(); g.moveTo(x1 + C * r * e0, y1 + S * r * e0 + d * .8); g.lineTo(x1 + C * r * e, y1 + S * r * e + d); g.stroke(); }); }
+      g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }, 2600), wait);
+  }
+  function fireworks(n){
+    const [x, y] = spot("wheel"), C = ["#ff4d5a", "#ffc233", "#41b6e6", "#a98bff", "#4fd67c", "#ff8a3d"], ms = n * 420 + 2600;
+    act(t => { g.fillStyle = `rgba(6,12,38,${.5 * Math.min(1, t * 9, (1 - t) * 6)})`; g.fillRect(0, 0, 1000, 1000 / ASPECT); }, ms);      // the city dims while they go off
+    for (let i = 0; i < n; i++) shell(x, y - 8, x - 120 + ((i * 97) % 260), y - 130 - ((i * 61) % 150), C[i % 6], i * 420, 52 + (i * 29) % 40);
+  }
+  const EGGS = {
+    wheel: ["Fireworks off Navy Pier", () => fireworks(9)],
+    willis: ["Willis Tower gets hit by lightning every year", () => { const [x, y] = spot("willis"), B = [[x, y - 14]]; while (B[B.length - 1][1] > -10){ const [a, b] = B[B.length - 1]; B.push([a + (Math.random() - .5) * 13, b - 7 - Math.random() * 7]); } act(t => { const k = t < .12 || (t > .2 && t < .3) || (t > .38 && t < .62) ? 1 - t * .7 : 0; if (!k) return; g.fillStyle = `rgba(225,235,255,${.3 * k})`; g.fillRect(0, 0, 1000, 1000 / ASPECT); g.strokeStyle = `rgba(255,255,255,${k})`; g.lineJoin = "round"; [[5, .25], [1.6, 1]].forEach(([l, o]) => { g.globalAlpha = o; g.lineWidth = l; g.beginPath(); B.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); }); g.globalAlpha = 1; }, 900); }],
+    park: ["Home run!", () => { const [x, y] = spot("park"); act(t => { for (let i = 0; i < 26; i++){ const u = t - i * .009; if (u < 0) continue; g.globalAlpha = i ? .5 * (1 - i / 26) : 1; g.fillStyle = "#fff"; g.beginPath(); g.arc(x - 8 + 110 * u, y + 6 - 520 * u * (1 - u) + 34 * u, i ? 2.6 - i * .07 : 4.2, 0, 7); g.fill(); } g.globalAlpha = 1; }, 1900); }],
+    light: ["Built in 1893. Still shining.", () => { const [x, y] = spot("light"); act(t => { const a = -2.6 + t * 9, k = Math.sin(Math.PI * t), L = 330; [a, a + Math.PI].forEach(q => { const X = x + Math.cos(q) * L, Y = y + Math.sin(q) * L * .6, r = g.createLinearGradient(x, y, X, Y); r.addColorStop(0, `rgba(255,240,190,${.85 * k})`); r.addColorStop(1, "rgba(255,240,190,0)"); g.fillStyle = r; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(q - .11) * L, y + Math.sin(q - .11) * L * .6); g.lineTo(x + Math.cos(q + .11) * L, y + Math.sin(q + .11) * L * .6); g.fill(); }); }, 4200); }],
+    train: ["Ding dong. Doors closing.", () => { const [x, y] = spot("train"); [0, 260].forEach(d => setTimeout(() => act(t => { g.strokeStyle = `rgba(65,182,230,${1 - t})`; g.lineWidth = 2.4; g.beginPath(); g.arc(x, y, 5 + 26 * t, 0, 7); g.stroke(); }, 900), d)); }]};
+  let found; try { found = new Set(JSON.parse(localStorage.getItem("sc-home-found") || "[]")); } catch(_) { found = new Set(); }
+  let hush = 0;
+  function egg(k){
+    const [t, f] = EGGS[k]; if (!RM) f(); const fresh = !found.has(k); found.add(k); try { localStorage.setItem("sc-home-found", JSON.stringify([...found])); } catch(_) {}
+    const e = $("egg"), n = Object.keys(EGGS).length; e.hidden = true; e.textContent = t; if (fresh){ const s = document.createElement("small"); s.textContent = found.size === n ? "You found all " + n + " surprises" : "Surprise " + found.size + " of " + n; e.append(s); } void e.offsetWidth; e.hidden = false; clearTimeout(hush); hush = setTimeout(() => e.hidden = true, 3600);
+  }
+  { const d = SCWhen.chi(new Date()), m = d.getMonth(), hr = d.getHours(); if (!RM && ((m === 6 && d.getDate() === 4 && hr >= 21) || (m === 0 && d.getDate() === 1 && hr === 0) || (part(0) === "summer" && [3, 6].includes(d.getDay()) && hr === 21))) setTimeout(() => fireworks(14), 2500); }      // summer Wednesdays and Saturdays, the Fourth, New Year
+
+  city.addEventListener("click", e => { if (pic.dataset.dragged) return; const g_ = e.target.closest(".eg"); if (g_) return egg(g_.dataset.e); const b = e.target.closest(".pk,.spot"); if (b) pick(at === b.dataset.k && b.matches(".pk") ? null : b.dataset.k); });
+  $("whole").onclick = () => pick(null); addEventListener("keydown", e => { if (e.key === "Escape" && at) pick(null); });
+  city.querySelectorAll(".pk").forEach(b => { const s = fit.querySelector(`.spot[data-k=${b.dataset.k}]`); b.onpointerenter = e => { if (e.pointerType === "mouse") s.classList.add("hot"); }; b.onpointerleave = () => s.classList.remove("hot"); });
+  new ResizeObserver(lay).observe(pic); icons(); lay(); fall(); show(0); glide(); setInterval(() => { if (!at && SCWhen.look === look()){ const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } } }, 6e4);
 })();

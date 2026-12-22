@@ -26,9 +26,9 @@ T = {
     'Pick a stadium site': ('Elige un sitio para el estadio', '选一个体育场地点', 'Wybierz miejsce na stadion'),
     'Drag to raise taxes or cut costs': ('Arrastra para subir impuestos o recortar gastos', '拖动来加税或削减开支', 'Przeciągnij, by podnieść podatki lub ciąć koszty'),
     'Free, no sign-up. Every number has a source.': ('Gratis y sin registro. Cada cifra tiene su fuente.', '免费，无需注册。每个数字都有来源。', 'Za darmo, bez rejestracji. Każda liczba ma źródło.'),
-    'Switch between summer and winter': ('Cambiar entre verano e invierno', '切换夏天和冬天', 'Przełącz lato i zimę'),
-    'Switch between day and night': ('Cambiar entre día y noche', '切换白天和夜晚', 'Przełącz dzień i noc'),
-    'Or look something up': ('O consulta algo', '或者查点什么', 'Albo sprawdź coś'),
+    'Change the season': ('Cambiar la estación', '换季节', 'Zmień porę roku'),
+    'Change the time of day': ('Cambiar la hora del día', '换时间', 'Zmień porę dnia'),
+    'Find out what’s happening near you': ('Entérate de lo que pasa cerca de ti', '看看你身边正在发生什么', 'Zobacz, co dzieje się w okolicy'),
     'Look up your address': ('Busca tu dirección', '查询你的地址', 'Sprawdź swój adres'),
     'What the zoning allows, permits nearby and who your alderperson is.': ('Lo que permite la zonificación, los permisos cercanos y quién es tu concejal.', '分区允许建什么、附近的许可证，以及你的市议员是谁。', 'Na co pozwala strefa, pozwolenia w okolicy i kto jest twoim radnym.'),
     'Like 2150 N Milwaukee': ('Como 2150 N Milwaukee', '例如 2150 N Milwaukee', 'Np. 2150 N Milwaukee'),
@@ -41,6 +41,13 @@ T = {
     'Loading plans…': ('Cargando planes…', '正在加载方案…', 'Wczytywanie planów…'),
     'Who decides what gets built?': ('¿Quién decide qué se construye?', '谁决定建什么？', 'Kto decyduje, co powstanie?'),
     'Alderpeople, the Council and you': ('Los concejales, el Concejo y tú', '市议员、市议会和你', 'Radni, Rada Miasta i ty'),
-    'A small clay Chicago: flats, a building going up under a crane, the L, City Hall, four pension towers, a stadium and the lake.': ('Un pequeño Chicago de arcilla: edificios, una obra con grúa, el L, el Ayuntamiento, cuatro torres de pensiones, un estadio y el lago.', '一座黏土做的小芝加哥：公寓楼、塔吊下的在建楼房、L线、市政厅、四座养老金塔、体育场和湖。', 'Małe Chicago z gliny: kamienice, budowa pod dźwigiem, kolej L, Ratusz, cztery wieże emerytalne, stadion i jezioro.'),
+    'A toy Chicago seen from over the lake: Soldier Field, Grant Park, the towers of the Loop, the L, the river, Navy Pier and blocks of flats running to the horizon.': ('Un Chicago de juguete visto desde el lago: Soldier Field, Grant Park, las torres del Loop, el L, el río, Navy Pier y cuadras de edificios hasta el horizonte.', '从湖面上看到的玩具芝加哥：军人球场、格兰特公园、卢普区高楼、L线、河流、海军码头，以及一直延伸到天边的公寓街区。', 'Zabawkowe Chicago widziane znad jeziora: Soldier Field, Grant Park, wieżowce Loop, kolej L, rzeka, Navy Pier i kwartały kamienic aż po horyzont.'),
+    'Fireworks off Navy Pier': ('Fuegos artificiales en Navy Pier', '海军码头的烟花', 'Fajerwerki przy Navy Pier'),
+    'Willis Tower gets hit by lightning every year': ('A la Willis Tower le caen rayos todos los años', '威利斯大厦每年都会被闪电击中', 'W Willis Tower co roku uderza piorun'),
+    'Home run!': ('¡Jonrón!', '全垒打！', 'Home run!'),
+    'Built in 1893. Still shining.': ('Construido en 1893. Sigue brillando.', '建于1893年，至今仍在发光。', 'Zbudowana w 1893 r. Wciąż świeci.'),
+    'Ding dong. Doors closing.': ('Din don. Se cierran las puertas.', '叮咚，车门即将关闭。', 'Ding dong. Drzwi się zamykają.'),
+    'You found all 5 surprises': ('Encontraste las 5 sorpresas', '你找到了全部5个惊喜', 'Masz wszystkie 5 niespodzianek'),
+    'The ballpark': ('El estadio de béisbol', '棒球场', 'Stadion baseballowy'), 'The lighthouse': ('El faro', '灯塔', 'Latarnia morska'), 'The L': ('El L', 'L线', 'Kolej L'),
 }
-R = []
+R = [P('Surprise 1 of 5', 'Sorpresa #1 de #2', '第#1个惊喜，共#2个', 'Niespodzianka #1 z #2')]
