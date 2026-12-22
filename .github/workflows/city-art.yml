@@ -2,12 +2,16 @@ name: Clay city data
 on:
   push:
     branches: [city-art]
-    paths: ['.github/workflows/city-art.yml']
+    paths: ['tools/art/fetch_osm2.py']
+permissions: {contents: write}
 jobs:
-  ref:
+  osm:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art"}
-      - run: python3 tools/art/ref_photos.py "Willis Tower Chicago" "311 South Wacker Drive" "Chicago Board of Trade Building" "Chicago City Hall building exterior" "Chase Tower Chicago" "Harold Washington Library exterior" "Chicago Theatre facade" "Chicago Cultural Center exterior" "Carbide and Carbon Building" "Crain Communications Building Chicago" "CNA Center Chicago red" "Jay Pritzker Pavilion" "Aon Center Chicago" "Two Prudential Plaza" "Aqua Tower Chicago" "St. Regis Chicago tower" "333 Wacker Drive" "Merchandise Mart Chicago" "Marina City Chicago" "Wrigley Building Chicago" "Tribune Tower Chicago" "Chicago Water Tower" "John Hancock Center Chicago" "Trump Tower Chicago" "NEMA Chicago" "Holy Name Cathedral Chicago" "Drake Hotel Chicago" "860-880 Lake Shore Drive" "Lake Point Tower" "Navy Pier aerial Chicago" "Centennial Wheel Navy Pier" "Union Station Chicago exterior" "Old Chicago Main Post Office" "One Chicago Square tower" "Franklin Center Chicago" "Navy Pier headhouse"
+      - run: python3 tools/art/fetch_osm2.py
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse tools/art && git commit -qm "Downtown streets from OpenStreetMap [skip ci]" && git pull -q --rebase origin city-art && git push -q origin HEAD:city-art
