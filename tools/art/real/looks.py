@@ -1,9 +1,9 @@
 """Seasons and hours for the downtown model. LOOK=fall-dusk etc. The city is built once; this changes light, windows, leaves, snow, ice and the river."""
 import os,bpy,math,random
 LOOK=os.environ.get('LOOK','summer-day'); SEASON,HOUR=LOOK.split('-'); HOLI=SEASON=='holiday'; GREEN=SEASON=='green'; SNOW=SEASON in('winter','holiday'); LEAF={'green':'spring','holiday':'winter'}.get(SEASON,SEASON)
-LIT={'dawn':(.07,.9),'day':(0,0),'dusk':(.24,1.05),'night':(.3,1.35)}[HOUR]                    # share of windows lit, how bright
+LIT={'dawn':(.07,.9),'day':(0,0),'dusk':(.24,1.05),'night':(.3,1.9)}[HOUR]                    # share of windows lit, how bright
 # sun direction in degrees counterclockwise from east, height, strength, color; sky color and strength
-SUN={'dawn':((2,14),3.7,(1,.66,.42),(.56,.64,.90),.46),'day':((-50,44),3.0,(1,.95,.87),(.80,.88,1),.6),'dusk':((142,13),5.0,(1,.50,.27),(.68,.56,.66),.60),'night':((-60,48),.24,(.62,.74,1),(.10,.17,.42),.36)}[HOUR]
+SUN={'dawn':((2,15),4.4,(1,.68,.44),(.62,.70,.98),.62),'day':((-50,44),3.0,(1,.95,.87),(.80,.88,1),.6),'dusk':((142,14),6.0,(1,.50,.26),(.70,.66,.80),.74),'night':((-60,48),.30,(.60,.72,1),(.10,.18,.48),.42)}[HOUR]
 if HOUR=='day' and SNOW: SUN=((-58,30),2.7,(1,.93,.84),(.78,.87,1),.62)
 if HOUR=='day' and SEASON=='fall': SUN=((-54,36),3.0,(1,.90,.76),(.78,.87,1),.6)
 lin=lambda c:[(lambda v:v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4)(int(c.lstrip('#')[i:i+2],16)/255) for i in(0,2,4)]+[1]
@@ -13,7 +13,7 @@ def windows(m,N,L,b,mask,cell):
     w=N.new('ShaderNodeTexWhiteNoise'); w.noise_dimensions='4D'; w.inputs['W'].default_value=7.3; L.new(cell,w.inputs[0]); lt=N.new('ShaderNodeMath'); lt.operation='LESS_THAN'; L.new(w.outputs[0],lt.inputs[0]); lt.inputs[1].default_value=LIT[0]
     mu=N.new('ShaderNodeMath'); mu.operation='MULTIPLY'; L.new(lt.outputs[0],mu.inputs[0]); L.new(mask,mu.inputs[1]); s=N.new('ShaderNodeSeparateColor'); L.new(w.outputs[1],s.inputs[0]); va=N.new('ShaderNodeMapRange'); va.inputs[3].default_value=.35*LIT[1]; va.inputs[4].default_value=1.25*LIT[1]; L.new(s.outputs[1],va.inputs[0])
     st=N.new('ShaderNodeMath'); st.operation='MULTIPLY'; L.new(mu.outputs[0],st.inputs[0]); L.new(va.outputs[0],st.inputs[1]); L.new(st.outputs[0],b.inputs['Emission Strength'])
-    c=N.new('ShaderNodeMix'); c.data_type='RGBA'; c.inputs[6].default_value=lin('#ffb765'); c.inputs[7].default_value=lin('#fff0d2'); L.new(s.outputs[2],c.inputs[0]); L.new(c.outputs[2],b.inputs['Emission Color'])
+    c=N.new('ShaderNodeMix'); c.data_type='RGBA'; c.inputs[6].default_value=lin('#ffa64a'); c.inputs[7].default_value=lin('#ffe0a4'); L.new(s.outputs[2],c.inputs[0]); L.new(c.outputs[2],b.inputs['Emission Color'])
 def base(m):
     b=m.node_tree.nodes.get('Principled BSDF') if m.use_nodes else None; return b
 SKIP=('hull','paintwork','metal','glow')
@@ -35,8 +35,8 @@ def water(m):
     """the lake by season and hour; ice in winter; the river dyed green for St. Patrick's Day"""
     b=base(m); N=m.node_tree.nodes; L=m.node_tree.links; col=[n for n in N if n.bl_idname=='ShaderNodeMix'][0]
     A,B={'winter':('#5d8797','#7ea6b1'),'holiday':('#4f8096','#6f9fb0'),'fall':('#4c86a6','#6ea6bd'),'spring':('#5a9bb6','#7dbac8'),'green':('#5a9bb6','#7dbac8')}.get(SEASON,('#5b98b9','#7db6cd')); col.inputs[6].default_value=lin(A); col.inputs[7].default_value=lin(B)
-    if HOUR=='dusk': A,B=('#6c86a6','#b59ea6')
-    if HOUR=='dawn': A,B=('#6d93ad','#b9a9a6')
+    if HOUR=='dusk': A,B=('#6a83b2','#cf9a98')
+    if HOUR=='dawn': A,B=('#7ea6c8','#e2bda8')
     col.inputs[6].default_value=lin(A); col.inputs[7].default_value=lin(B)
     g=N.new('ShaderNodeNewGeometry'); out=col.outputs[2]
     def add(fac,c):
@@ -87,7 +87,7 @@ def apply(ST,lanes):
                 while s<d: P.append((a[0]+(b[0]-a[0])*s/d,a[1]+(b[1]-a[1])*s/d,9)); s+=88
                 s-=d
         dots([p for p in P if rn.random()<.6],1.0,'#ffc07a',5*k,'lamps')
-        lamp(916,-2180,75,2.2e6*k,(.92,.96,1),20); lamp(731,-694,45,(1.3e5 if SEASON in('summer','fall') else 0)*k,(1,.62,.72),12)               # the stadium's lights and the fountain
+        lamp(916,-2180,75,2.6e5*k,(.92,.96,1),20); lamp(731,-694,45,(1.3e5 if SEASON in('summer','fall') else 0)*k,(1,.62,.72),12)               # the stadium's lights and the fountain
         dots([(-672.2,-351.6,z) for z in(498,512,526)]+[(-698.6,-351.8,z) for z in(496,508,519)],2.2,'#ffffff',9*k)
     if HOLI:                                                                                     # the season's lights: trees on Michigan and State, the city tree, green and red crowns
         W,Q=[],[]
