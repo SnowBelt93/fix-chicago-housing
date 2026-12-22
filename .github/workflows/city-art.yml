@@ -1,32 +1,17 @@
-name: Clay city loops
-# Renders the home page's clay city in every season and hour. Runs only on the city-art branch; results are committed there.
+name: Clay city data
 on:
   push:
     branches: [city-art]
-    paths: ['tools/art/**', '.github/workflows/city-art.yml']
-permissions:
-  contents: write
-concurrency: {group: city-art, cancel-in-progress: true}
+    paths: ['tools/art/fetch_osm.py']
+permissions: {contents: write}
 jobs:
-  loop:
+  osm:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
-    strategy:
-      fail-fast: false
-      matrix:
-        look: [spring-day, spring-gold, spring-night, summer-day, summer-gold, summer-night, fall-day, fall-gold, fall-night, winter-day, winter-gold, winter-night, holiday-day, holiday-gold, holiday-night, green-day]
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art\nshape/art/home"}
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.11'}
+        with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art"}
+      - run: python3 tools/art/fetch_osm.py
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxfixes3 libxxf86vm1
-          pip install -q bpy==5.0.1 numpy shapely pillow
-      - run: python tools/art/chicago.py ${{ matrix.look }} frames 96 2280 1200 4 2>&1 | grep -v "CUEW" | tail -60
-      - run: python tools/art/home_pack.py ${{ matrix.look }} frames out
-      - run: |
-          mkdir -p shape/art/home && cp out/city-* shape/art/home/ && cp out/spots.json shape/art/home/spots.json
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse shape/art/home && git commit -qm "City loop: ${{ matrix.look }} [skip ci]"
-          for i in $(seq 1 12); do git pull -q --rebase -X theirs origin city-art && git push -q origin HEAD:city-art && exit 0; sleep $((RANDOM % 20 + 5)); done; exit 1
+          git add --sparse tools/art && git commit -qm "Downtown shapes from OpenStreetMap [skip ci]" && git pull -q --rebase origin city-art && git push -q origin HEAD:city-art
