@@ -4,7 +4,7 @@ UA = {"User-Agent": "shape-chicago reference (hello@shapechicago.city)"}
 api = lambda **k: json.loads(urllib.request.urlopen(urllib.request.Request("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"format": "json", "action": "query", **k}), headers=UA), timeout=60).read())
 seen = set()
 for q in sys.argv[1:]:
-    d = api(generator="search", gsrsearch="filetype:bitmap " + q, gsrnamespace=6, gsrlimit=10, prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=960)
+    d = api(generator="search", gsrsearch="filetype:bitmap " + q, gsrnamespace=6, gsrlimit=8, prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=960)
     for p in sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p["index"]):
         i = p["imageinfo"][0]
         if p["title"] in seen or i["width"] < 900: continue
