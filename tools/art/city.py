@@ -548,10 +548,10 @@ def frame(cam, aspect, margin=1.012):
     inv = cam.matrix_world.inverted(); P = [(CX + (RAD + 2.3) * math.cos(a / 60 * math.pi), CY + (RAD + 2.3) * math.sin(a / 60 * math.pi), z) for a in range(120) for z in (-5.2, -1.2)] + [(20.6, 67, 44), (-28, -8.6, 46), (-38, 70, 15)]
     q = [inv @ V(p) for p in P]; xs, ys = [v.x for v in q], [v.y for v in q]; W = max(max(xs) - min(xs), (max(ys) - min(ys)) * aspect) * margin
     cam.data.ortho_scale = W; cam.data.shift_x = (max(xs) + min(xs)) / 2 / W; cam.data.shift_y = (max(ys) + min(ys)) / 2 / W; print("aspect that fits", round((max(xs) - min(xs)) / (max(ys) - min(ys)), 3), flush=True)
-def night_windows(on):
+def night_windows(on, share=.5, power=2.4):
     if not on: return
     m = winmat(); nt = m.node_tree; b = nt.nodes["Principled BSDF"]; g = [n for n in nt.nodes if n.type == "NEW_GEOMETRY"][0]
-    r = nt.nodes.new("ShaderNodeMath"); r.operation = "GREATER_THAN"; r.inputs[1].default_value = .5; k = nt.nodes.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.inputs[1].default_value = 2.4
+    r = nt.nodes.new("ShaderNodeMath"); r.operation = "GREATER_THAN"; r.inputs[1].default_value = share; k = nt.nodes.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.inputs[1].default_value = power
     nt.links.new(g.outputs["Random Per Island"], r.inputs[0]); nt.links.new(r.outputs[0], k.inputs[0]); nt.links.new(k.outputs[0], b.inputs["Emission Strength"]); b.inputs["Emission Color"].default_value = hexrgb("#ffc870")
 
 def weld(M):

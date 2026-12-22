@@ -34,7 +34,7 @@ WET = unary_union([RIVER.buffer(2.9, cap_style=2), SOUTH.buffer(2.7), NORTH.buff
 LOOPL = M((6.4, -26)) + M((-23.6, 19.5))                                                          # the elevated Loop: Van Buren, Wabash, Lake, Wells
 LSD = ln((43.5, -140), (43.5, -80), (42.6, -66), (42.4, 20), (45, 28), (45, 46), (44.4, 64), (34, 72.5), (27, 82), (24.5, 100), (23, 140)); MICH = ln((12.6, -140), (12.6, 26), (13.6, 33), (13.6, 70), (17, 77), (18, 140)); KENN = ln((-62, -140), (-62, 14), (-64, 30), (-73, 45), (-88, 62), (-120, 90))
 NS = [(-23.6, -140, 140), (-12, -140, 25), (-12, 40.5, 140), (-1, -140, 140), (6.4, -140, 23), (-44.6, -140, 24), (-53, -140, 30), (-34, 62.5, 140), (6.2, 40.5, 140), (24.6, 32, 68), (35, 40.5, 60), (27, 10.6, 24)]            # east, from north, to north
-EW = [(-127, -62, 28), (-102, -62, 28), (-77, -62, 28), (-64.5, -62, 28), (-52, -62, 43), (-39, -62, 43), (-26, -62, 12.6), (-14, -62, 43), (1.4, -62, 12.6), (10.6, -53, 43), (19.5, -62, 13), (40.5, -46, 45), (51.5, -54, 45), (62.5, -61, 44), (75, -66, 18), (87.5, -70, 18), (100, -74, 18), (112, -78, 18)]  # north, from east, to east
+EW = [(-127, -62, 18.6), (-102, -62, 18.6), (-77, -62, 18.6), (-64.5, -62, 18.6), (-52, -62, 43), (-39, -62, 43), (-26, -62, 12.6), (-14, -62, 43), (1.4, -62, 12.6), (10.6, -53, 43), (19.5, -62, 13), (40.5, -46, 45), (51.5, -54, 45), (62.5, -61, 44), (75, -66, 18), (87.5, -70, 18), (100, -74, 18), (112, -78, 18)]  # north, from east, to east
 WESTN, WESTE = (-127, -102, -77, -52, -26, 1.4, 19.5, 40.5, 62.5, 87.5, 112), (-76, -89, -102, -115, -128)
 SUPER = [rc(-45, 52.8, -24.9, 68.5)]                                                         # the ballpark's own block
 def lines():
@@ -45,7 +45,7 @@ def lines():
     o += [(g, 1.6 if n == 19.5 else .9) for n in WESTN for g in [ln((-62, n), (-190, n)).intersection(W)]] + [(g, .85) for e in WESTE for g in [ln((e, -140), (e, 140)).intersection(W)]]
     return o
 STREETS = lines(); ROAD = unary_union([l.buffer(w, cap_style=2) for l, w in STREETS]).difference(unary_union(SUPER)).union(KENN.buffer(2.2))
-PARK = unary_union([rc(14.5, -51.4, 40.4, 9.9), pg((14, -60), (40, -60), (40, -52), (14, -52)), pg((44, -56), (44, -48), (52, -48), (67, -56), (67, -61), (60, -59)), rc(27.4, -140, 54, -61), pg((14.6, 71.5), (32, 71.5), (32, 76), (26, 84), (24, 140), (14.6, 140))]).difference(rc(44, -51, 60, 40)).intersection(DRY)
+PARK = unary_union([rc(14.5, -51.4, 40.4, 9.9), pg((14, -60), (40, -60), (40, -52), (14, -52)), pg((44, -56), (44, -48), (52, -48), (67, -56), (67, -61), (60, -59)), rc(19, -140, 54, -61), pg((14.6, 71.5), (32, 71.5), (32, 76), (26, 84), (24, 140), (14.6, 140))]).difference(rc(44, -51, 60, 40)).intersection(DRY)
 BEACH = [pg((46.4, 52), (50.6, 52), (50.6, 66.5), (46.4, 66.5)), pg((38, 71), (34.5, 79.5), (31, 88), (28.4, 87), (31.5, 78), (36, 72))]
 SIDE = .55                                                                                    # sidewalk between a street and the building line
 BLOCKS = DRY.buffer(-1.0).difference(ROAD.buffer(SIDE)).difference(PARK.buffer(.4)).difference(LSD.buffer(3.4)).difference(rc(41.2, -140, 80, 140)).difference(rc(-39, 24.6, 41, 26.6))
@@ -108,6 +108,52 @@ def lakepoint(H=27):
     pts = []
     for k in range(72): a = 2 * math.pi * k / 72; r = 2.5 + 1.75 * max(0, math.cos(1.5 * (((a + math.pi / 3) % (2 * math.pi / 3)) - math.pi / 3))) ** 1.6; pts.append((r * math.cos(a + .5), r * math.sin(a + .5)))
     prism([(x * 1.35, y * 1.35) for x, y in pts], 0, 1.8, mat("#8b8579", rough=.8), bevel=.03); curved(pts, H, "#3a3632", cw=.55, ch=.85, rough=.2, fu=.8, fv=.62); cyl(0, 0, H, 1.7, 1.2, mat("#3a3632", rough=.4), verts=24, bevel=.02)
+def soldier():
+    """Soldier Field, long side north-south (x): the 1924 limestone walls and double colonnades, with the 2003 steel-and-glass
+    seating bowl rising out of them, higher on the west. No team marks."""
+    st, st2, dk = mat("#eae2d0", rough=.8), mat("#d9cfb9", rough=.85), mat("#8b8374", rough=.9); steel, sil = mat("#aeb7c0", rough=.35, metal=.3), mat("#dfe4e8", rough=.35, metal=.2); L, D = 25.0, 17.4
+    box(0, 0, 0, L + 1.6, D + 2.2, .35, st2, bevel=.04); box(0, 0, .3, L, D, .5, st, bevel=.04)
+    W = Win()
+    for s in (-1, 1):
+        y = s * (D / 2 - 1.3); box(0, y, .8, 18.4, 2.3, 2.3, st, bevel=.04); box(0, y, 3.1, 18.8, 2.7, .28, st, bevel=.03)
+        for k in range(15): box(-8.4 + k * 1.2, y + s * 1.16, .9, .66, .06, 1.55, dk, bevel=0); o = cyl(0, 0, 0, .33, .06, dk, verts=16, bevel=0); o.location = (-8.4 + k * 1.2, y + s * 1.16, 2.45); o.rotation_euler = (math.pi / 2, 0, 0)
+        for k in range(16): [cyl(-9.0 + k * 1.2, y + q, 3.38, .25, 2.7, st, verts=12, bevel=0, r2=.21) for q in (-.85, .85)]
+        for k in range(16): [box(-9.0 + k * 1.2, y + q, 6.06, .62, .62, .16, st, bevel=0) for q in (-.85, .85)]
+        box(0, y, 6.2, 18.9, 2.5, .62, st, bevel=.03); box(0, y, 6.8, 19.3, 2.9, .22, st, bevel=.03)
+        for e in (-1, 1):                                                                    # the little temples at each end
+            x = e * 10.7; box(x, y, .8, 2.7, 3.1, 5.9, st, bevel=.05); box(x, y, 6.7, 3.0, 3.4, .32, st, bevel=.03); box(x, y, 7.0, 2.3, 2.7, .55, st, bevel=.03); box(x, y + s * 1.58, 3.3, .9, .05, 2.5, dk, bevel=0); box(x + e * 1.38, y, 3.3, .05, .9, 2.5, dk, bevel=0); [cyl(x + q, y + s * 1.75, 3.2, .17, 2.9, st, verts=10, bevel=0) for q in (-.8, .8)]
+    for e in (-1, 1):                                                                        # north and south walls
+        box(e * (L / 2 - .7), 0, .8, 1.2, D - 5.6, 2.6, st, bevel=.04); [box(e * (L / 2 - .08), -4.6 + k * 1.32, .9, .06, .7, 1.7, dk, bevel=0) for k in range(8)]
+    fld = mat("#67a857", rough=.95); box(0, 0, .8, 14.2, 6.6, .12, fld, bevel=0)
+    for k in range(5): box(-4.6 + k * 2.3, 0, .9, 1.15, 5.4, .03, mat("#78b866", rough=.95), bevel=0)
+    for k in range(11): box(-5.75 + k * 1.15, 0, .93, .07, 5.4, .02, "white", bevel=0)
+    for e in (-1, 1): box(e * 6.3, 0, .92, 1.0, 5.4, .03, mat("#2f4d78", rough=.9), bevel=0); box(0, e * 2.75, .93, 13.7, .09, .02, "white", bevel=0); y_ = mat("#f0c832", rough=.5); box(e * 7.0, 0, .9, .1, .1, .9, y_, bevel=0); box(e * 7.0, 0, 1.75, .09, 1.2, .09, y_, bevel=0); [box(e * 7.0, q, 1.8, .08, .08, 1.3, y_, bevel=0) for q in (-.6, .6)]
+    # the bowl: rows of seats on a rounded rectangle, tall along the sides, open at the ends
+    N, ROWS = 96, 15
+    def at(a, t, out=0):
+        c, sn = math.cos(a), math.sin(a); p = 2.6; q = (abs(c) ** p + abs(sn) ** p) ** (-1 / p); rx, ry = 7.6 + 2.9 * t + out, 3.6 + 3.4 * t + out; side = abs(sn * q) ** 3.0; H = 1.7 + side * (8.4 if sn > 0 else 6.2); return V((rx * c * q, ry * sn * q, 1.0 + H * t ** 1.25))
+    seats = [mat("#3d5f8f", rough=.8), mat("#5a7ba8", rough=.8), mat("#c3cbd3", rough=.7)]; layers = [([], []) for _ in range(3)]
+    for k in range(N):
+        a0, a1 = 2 * math.pi * k / N, 2 * math.pi * (k + 1) / N
+        for q in range(ROWS):
+            v, f = layers[2 if q in (5, 10) or k % 8 == 0 else (0 if q < 10 else 1)]; t0, t1 = q / ROWS, (q + 1) / ROWS; A, B, C, E = at(a0, t0), at(a1, t0), at(a1, t1), at(a0, t1); up = V((0, 0, 1)); hh = max(0, C.z - B.z)
+            i = len(v); v += [A, B, B + up * hh, A + up * hh, C, E]; f += [(i + 1, i, i + 3, i + 2), (i + 2, i + 3, i + 5, i + 4)]
+    for (v, f), m in zip(layers, seats): me = bpy.data.meshes.new("seats"); me.from_pydata(v, [], f); me.update(); o = bpy.data.objects.new("seats", me); bpy.context.scene.collection.objects.link(o); o.data.materials.append(m)
+    v, f = [], []
+    for k in range(N): v += [at(2 * math.pi * k / N, 1), at(2 * math.pi * k / N, 1, .28) + V((0, 0, .12)), (lambda p: V((p.x, p.y, max(.8, p.z * .34))))(at(2 * math.pi * k / N, .8, .25))]
+    for k in range(N): i, j = k * 3, (k + 1) % N * 3; f += [(i, i + 1, j + 1, j), (i + 1, i + 2, j + 2, j + 1)]
+    me = bpy.data.meshes.new("shell"); me.from_pydata(v, [], f); me.update(); o = bpy.data.objects.new("shell", me); bpy.context.scene.collection.objects.link(o); o.data.materials.append(steel); [setattr(p, "use_smooth", True) for p in me.polygons]
+    for k in range(N):                                                                       # glass bands on the outside of the shell
+        p0, p1, l0, l1 = v[k * 3 + 1], v[(k + 1) % N * 3 + 1], v[k * 3 + 2], v[(k + 1) % N * 3 + 2]
+        if p0.z < 5: continue
+        for t in (.12, .3, .48, .66): a, b, c, d = p0.lerp(l0, t), p1.lerp(l1, t), p1.lerp(l1, t + .11), p0.lerp(l0, t + .11); n = (b - a).cross(c - a).normalized(); n = n if n.dot(V((a.x, a.y, 0))) > 0 else -n; i = len(W.v); W.v += [q + n * .05 for q in (d.lerp(c, .06), c.lerp(d, .06), b.lerp(a, .06), a.lerp(b, .06))]; W.f.append((i, i + 1, i + 2, i + 3))
+    W.done()
+    for k in range(18): a = math.pi * (.16 + .68 * k / 17); p = at(a, 1, .1); box(p.x, p.y - .5, p.z + .55, .92, 1.5, .1, sil, bevel=0); box(p.x, p.y, p.z, .09, .09, .6, sil, bevel=0)      # west canopy
+    for s in (-1, 1):
+        for q in (.3, .42, .58, .7): p = at(s * math.pi * q, 1, .1); box(p.x, p.y, p.z, .1, .1, 1.9, "steel", bevel=0); box(p.x, p.y, p.z + 1.8, 1.5, .16, .6, mat("#fff4d6", rough=.3, emit=.8), bevel=0)
+    for e in (-1, 1): box(e * 11.0, 0, 2.6, .35, 5.6, 3.0, "steel", bevel=.03); box(e * 11.0 - e * .2, 0, 2.8, .06, 5.2, 2.6, mat("#5b87b8", rough=.3, emit=.5), bevel=0); [box(e * 11.0, q, .8, .22, .22, 2, "steel", bevel=0) for q in (-2.2, 2.2)]
+    r_ = random.Random(3)
+    for k in range(20): person(-11 + 22 * r_.random(), -D / 2 - .5 - .5 * r_.random(), h=.8, z=.35)
 def cultural():
     s = mat("#d9d0bc", rough=.8); box(0, 0, 0, 13, 5.4, 5.4, s, bevel=.05); box(0, 0, 5.4, 13.5, 5.9, .5, s, bevel=.04); W = Win(); W.box(0, 0, .8, 13, 5.4, 4.0, 1.25, 4.0, fu=.42, fv=.84); W.done(); sphere(-3.4, 0, 5.8, 1.5, mat("#8fb3c4", rough=.2, spec=.6), sub=3, sz=.55); sphere(3.4, 0, 5.8, 1.3, mat("#8fb3c4", rough=.2, spec=.6), sub=3, sz=.55)
 def drake():
@@ -260,7 +306,7 @@ def bridges():
             c = g.interpolate(.5, True); (x0, y0), (x1, y1) = g.coords[0], g.coords[-1]
             if seen(c.x, c.y, .05): bridge(c.x, c.y, g.length + 1.8, w * 2 + .5, "x" if abs(x1 - x0) > abs(y1 - y0) else "y", houses=l is MICH)
 def city(look="day"):
-    random.seed(7); r = random.Random(5); snow = "snow" in look; clay.PS[0] = .95; ground(snow); P = PFREE
+    random.seed(7); r = random.Random(5); season = look.split("-")[0]; snow = season in ("winter", "holiday"); warm = season == "summer"; clay.PS[0] = .95; ground(snow); P = PFREE
     # the elevated lines sit over their streets, so blocks along them are already set back
     x0, y0, x1, y1 = LOOPL; w = 2.9; z = 4.4; elev([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], z=z, w=w); elev([(x1, y1 + 1.4), (x1, 120)], z=z, w=w); elev([(x1 + 1.4, y1), (120, y1)], z=z, w=w); elev([(x0 - 1.4, y0), (-150, y0)], z=z, w=w)
     for x, y, a in ((x1, 6.5, "y"), (-3, y0, "x"), (x0, 6.5, "y"), (-3, y1, "x"), (46, y1, "x"), (-45.5, y0, "x"), (x1, 49, "y")): station(x, y, L=7.4, z=z, along=a)
@@ -278,8 +324,9 @@ def city(look="day"):
     FREE[0] = FREE[0].difference(SUPER[0]); B = [SUPER[0].difference(ln((-23.6, -140), (-23.6, 140)).buffer(2.0))]; place("ballpark", lambda: ballpark(0, 0), -35.2, 60.5, .62, where=B)
     # parks
     place("Art Institute", lambda: institute(0, 0), 18.6, -8.6, .62, where=P); place("fountain", lambda: fountain(0, 0), 29.0, -27.0, .84, where=P, spot=None); place("bandshell", pavilion, 21.4, 3.4, .56, where=P); place("skating ribbon", icerink, 35, 1.4, .72, where=P)
-    place("Field Museum", lambda: fieldmuseum(0, 0), 34.4, -57.6, .8, rot=90, where=[rc(27, -66, 41, -52.9).difference(ROAD.buffer(.3))]); place("Soldier Field", lambda: bowl(0, 0), 34.8, -76, .74, rot=90, where=[rc(27, -92, 41.4, -63).difference(ROAD.buffer(.3))], spot="bears"); CP = [DRY.buffer(-.4).difference(ROAD.buffer(.4)).difference(LSD.buffer(3))]; place("Shedd", lambda: shedd(0, 0), 49.6, -52.4, .62, where=CP); place("Adler", lambda: adler(0, 0), 64.4, -58.6, .72, where=CP)
+    place("Field Museum", lambda: fieldmuseum(0, 0), 34.4, -57.6, .8, rot=90, where=[rc(24, -63, 41, -52.9).difference(ROAD.buffer(.3))]); place("Soldier Field", soldier, 31, -77.5, .8, where=[rc(19.4, -96, 41.4, -63.4).difference(ROAD.buffer(.3))], spot="bears"); CP = [DRY.buffer(-.4).difference(ROAD.buffer(.4)).difference(LSD.buffer(3))]; place("Shedd", lambda: shedd(0, 0), 49.6, -52.4, .62, where=CP); place("Adler", lambda: adler(0, 0), 64.4, -58.6, .72, where=CP)
     place("conservatory", conservatory, 20.6, 88, .6, where=P)
+    if season == "holiday": place("tree", lambda: cyl(0, 0, 0, 2.4, 1, "curb"), 17.6, 4.5, 1, where=P)
     F = place("beach house", boathouse, 33.0, 80.4, .5, where=[BEACH[1].buffer(1.6).difference(ROAD.buffer(.3))], rot=20)
     g = group(lambda: (pier(0, 0), wheel_legs(13.2, -2.4, 8.2, 6.6))); g.location = M((53.6, 41.6)) + (0,); g.rotation_euler = (0, 0, -math.pi / 2); g.scale = (.68, -.68, .68); small(lambda: lighthouse(0, 0), *M((80, 22)), .85).rotation_euler = (0, 0, -math.pi / 2)
     print("offices", fill(r), flush=True); print("homes", homes(r), flush=True)
@@ -293,19 +340,22 @@ def city(look="day"):
         for _k in range(int(b.area / 11)):
             px, py = r.uniform(x0, x1), r.uniform(y0, y1)
             if seen(px, py) and far.contains(Point(px, py)): tree(px, py, .42 + .16 * r.random(), z=.1) if r.random() < .62 else person(px, py, h=.9, z=.12)
-    for e0, e1, n0, n1, k, s in ((23, 35, -34, -20.6, 30, 6), (16, 27, -3.6, 1.6, 26, 7), (13.9, 14.3, -36, 9, 20, 11), (-35, 40, 24.8, 25.7, 46, 5), (47, 50.4, 53.5, 65, 20, 8)): crowd(M((0, n0))[0], M((0, n1))[0], M((e1, 0))[1], M((e0, 0))[1], k, h=.9, seed=s, z=.12)
-    for k in range(9): tx, ty = M((47.6 + (k % 2) * 1.7, 53.4 + k * 1.35)); cyl(tx, ty, -.1, .05, 1.2, "steel", verts=6, bevel=0); cyl(tx, ty, .95, .8, .4, mat(("star", "flag", "gold")[k % 3], rough=.6), verts=8, bevel=0, r2=.04)
-    for k in range(18): b = group(lambda: boat(0, 0, "white" if k % 3 else "navy")); b.location = M((51.5 + (k % 3) * 4.0 + .8 * (k // 3 % 2), -34 + (k // 3) * 6.4)) + (-.75,); b.rotation_euler = (0, 0, -.2); b.scale = (.5,) * 3
+    for e0, e1, n0, n1, k, s in ((23, 35, -34, -20.6, 30, 6), (16, 27, -3.6, 1.6, 26, 7), (13.9, 14.3, -36, 9, 20, 11), (-35, 40, 24.8, 25.7, 46, 5), (47, 50.4, 53.5, 65, 20 if warm else 4, 8)) + (((-35, 40, 24.8, 25.7, 120, 15), (-34, 40, 32.4, 33.0, 90, 16)) if season == "green" else ()): crowd(M((0, n0))[0], M((0, n1))[0], M((e1, 0))[1], M((e0, 0))[1], k, h=.9, seed=s, z=.12)
+    for k in range(9 if warm else 0): tx, ty = M((47.6 + (k % 2) * 1.7, 53.4 + k * 1.35)); cyl(tx, ty, -.1, .05, 1.2, "steel", verts=6, bevel=0); cyl(tx, ty, .95, .8, .4, mat(("star", "flag", "gold")[k % 3], rough=.6), verts=8, bevel=0, r2=.04)
+    for k in range({"summer": 18, "fall": 9, "spring": 7, "green": 4}.get(season, 0)): b = group(lambda: boat(0, 0, "white" if k % 3 else "navy")); b.location = M((51.5 + (k % 3) * 4.0 + .8 * (k // 3 % 2), -34 + (k // 3) * 6.4)) + (-.75,); b.rotation_euler = (0, 0, -.2); b.scale = (.5,) * 3
     for k in range(9): box(*M((62.5 + math.sin(k * .7), -38 + k * 5.2)), -1.2, 4.4, 1.3, .75, mat("#aaa59b", rough=.95), bevel=.2)
-    audit(); return movers()
+    if snow: winter_lake(r)
+    if season == "holiday": lights(r)
+    if season == "green": green_river()
+    audit(); return movers(season)
 def audit():
     """Anything standing on a street? Offices and landmarks are checked by their real outlines."""
     bad = [(n, round(q.intersection(ROAD).area, 2)) for n, q in TAKEN if q.intersection(ROAD).area > .05]; cross = [(a[0], b[0]) for i, a in enumerate(TAKEN) for b in TAKEN[i + 1:] if a[0] != "block" and a[1].intersection(b[1]).area > .05]; print("on a street:", bad, "| touching:", cross, flush=True)
 
 # ---------- everything that moves ----------
 RING, SC = rounded(LOOPL), .42
-def movers():
-    Q = {}
+def movers(season):
+    Q = {}; cold = season in ("winter", "holiday")
     def cars_(n, stripe):
         out = []
         for _ in range(n): e = group(lambda: lcar(0, 0, 0, stripe)); e.scale = (SC, .5, .52); out.append(e)
@@ -313,11 +363,11 @@ def movers():
     Q["loop"], Q["loop2"] = cars_(4, "#8a5a36"), cars_(4, "#e07a3f"); Q["lake"], Q["brown"], Q["south"] = cars_(3, "#2e9d57"), cars_(3, "#8a5a36"), cars_(3, "star")
     hx, hy, _z = SPOT.get("housing", (6, 57, 0)); Q["crane"] = group(lambda: (hm.crane_top(0, 0, 27, jib=15), box(0, 0, 0, 1.1, 1.1, 27, mat("star", rough=.45), bevel=.04))); Q["crane"].location = (hx + 4.0, hy + .5, 0); Q["crane"].scale = (.62,) * 3
     cx, cy = M((53.6, 41.6)); Q["wheel"] = group(lambda: wheel(6.6)); Q["wheel"].location = (cx + 2.4 * .68, cy - 13.2 * .68, 8.2 * .68); Q["wheel"].scale = (.68,) * 3
-    Q["sail"] = [(group(lambda c=c: boat(0, 0, c)), *M((e, n)), s) for c, e, n, s in (("white", 72, -28, .85), ("navy", 80, -6, .9), ("white", 74, 8, .85), ("navy", 62, 66, .8), ("white", 74, 56, .8), ("white", 88, -34, .8), ("navy", 92, 12, .7), ("white", 62, 88, .75))]
+    Q["sail"] = [(group(lambda c=c: boat(0, 0, c)), *M((e, n)), s) for c, e, n, s in (("white", 72, -28, .85), ("navy", 80, -6, .9), ("white", 74, 8, .85), ("navy", 62, 66, .8), ("white", 74, 56, .8), ("white", 88, -34, .8), ("navy", 92, 12, .7), ("white", 62, 88, .75))[:{"summer": 8, "fall": 5, "spring": 3, "green": 2}.get(season, 0)]]
     def tour():
         prism([(-4.2, -1.0), (3.2, -1.0), (4.6, 0), (3.2, 1.0), (-4.2, 1.0)], 0, .8, mat("#f4f6f8", rough=.4), bevel=.08); box(-.8, 0, .8, 5.6, 1.7, .75, mat("navy", rough=.5), bevel=.06); box(-.8, 0, 1.55, 6.0, 1.9, .12, "white", bevel=.02)
         for k in range(9): person(-3.0 + k * .55, -.4 + .8 * (k % 2), h=.55, z=1.65)
-    Q["tour"] = [group(tour), group(tour)]; f = [q for n, q in TAKEN if n == "fountain"]; c = f[0].centroid if f else Point(-27, -29); Q["jets"] = group(lambda: jets(0, 0)); Q["jets"].location = (c.x, c.y, .1)
+    Q["tour"] = [] if cold else [group(tour), group(tour)]; f = [q for n, q in TAKEN if n == "fountain"]; c = f[0].centroid if f else Point(-27, -29); Q["jets"] = group(lambda: jets(0, 0)); Q["jets"].location = (c.x, c.y, .1)
     cc = ("#d7a13b", "#2b5da0", "#c9ced3", "#8f3b34", "#5f7d8c", "#6b8f71", "#e8e4d8", "#3d434b"); mk = lambda k: group(lambda: car(0, 0, cc[k % 8], z=0))
     route = [(LSD, 16, .85, .5), (KENN, 14, 1.0, .5), (MICH, 12, .65, .45), (ln((-1, -70), (-1, 90)), 8, .45, .4), (ln((-52, -14), (42, -14)), 6, .42, .42), (ln((-52, 10.6), (42, 10.6)), 6, .42, .42), (ln((-40, 40.5), (44, 40.5)), 6, .42, .42), (ln((-40, 51.5), (44, 51.5)), 5, .42, .42), (ln((-12, -60), (-12, 90)), 6, .42, .4)]
     Q["cars"] = [(mk(k), L, lane, k % 2, (k * .137 + j * .31) % 1, sc) for j, (L, n, lane, sc) in enumerate(route) for k in range(n)]
@@ -342,16 +392,63 @@ def pose(Q, t):
         u = (t + o) % 1; u = 1 - u if flip else u; a, b = SPAN.setdefault(id(L), span(L)); s = a + (b - a) * u; k = sc * max(.001, min(1, 24 * u, 24 * (1 - u))); p = L.interpolate(s); up = smooth(1 - WET.distance(p) / 2.0) * .95
         put(e, L, s, lane, .15 + up, .6, False, bool(flip)); e.scale = (k,) * 3
 
+# ---------- season, hour and the calendar: <spring|summer|fall|winter|holiday|green>-<day|gold|night> ----------
+def tint(names, cols):
+    """Recolor leaves or grass; each clump of leaves gets its own color."""
+    for m in bpy.data.materials:
+        if not any(n in m.name for n in names): continue
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        if len(cols) == 1: b.inputs["Base Color"].default_value = hexrgb(cols[0]); continue
+        g = nt.nodes.new("ShaderNodeNewGeometry"); k = nt.nodes.new("ShaderNodeValToRGB"); k.color_ramp.interpolation = "CONSTANT"
+        while len(k.color_ramp.elements) < len(cols): k.color_ramp.elements.new(1)
+        for i, c in enumerate(cols): k.color_ramp.elements[i].position = i / len(cols); k.color_ramp.elements[i].color = hexrgb(c)
+        nt.links.new(g.outputs["Random Per Island"], k.inputs[0]); nt.links.new(k.outputs[0], b.inputs["Base Color"])
+LEAF = ("#7fa36b", "#6b9159", "#8db27a")
+def dress(look):
+    season, hour = look.split("-"); cold = season in ("winter", "holiday")
+    if season in ("spring", "green"): tint(LEAF, ("#a7cc82", "#f4bccb", "#b8d793", "#f9d7df", "#9cc476")); tint(("#a5c78b", GRASS), ("#b4d68f",))
+    if season == "fall": tint(LEAF, ("#d9822f", "#c1452b", "#e6b13c", "#a9a24a", "#e0993a", "#b5542c")); tint(("#a5c78b", GRASS), ("#b9bd84",))
+    if cold or hour == "night": looks(("snow" if cold else "") + ("night" if hour == "night" else ""))
+    night_windows(hour == "night")
+    if hour == "gold":                                                                       # the last half hour before sunset, lights coming on
+        L = bpy.data.objects["sun"]; L.data.energy = 4.2; L.data.color = (1, .60, .30); L.rotation_euler = (math.radians(90 - 17), 0, math.radians(-58 + 90)); w = bpy.context.scene.world.node_tree.nodes["Background"]; w.inputs[0].default_value = hexrgb("#c3b4d8"); w.inputs[1].default_value = .62; night_windows(True, .74, 1.5)
+        for m in bpy.data.materials:
+            if WATER in m.name: m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = hexrgb("#86a9cf")
+def winter_lake(r):
+    """Pancake ice along the shore."""
+    sh = LAND.buffer(17).intersection(VIEW).difference(LAND.buffer(.5)); near = LAND.buffer(8); x0, y0, x1, y1 = sh.bounds; ice = mat("#eef5fa", rough=.4); used = []
+    for _k in range(5200):
+        px, py = r.uniform(x0, x1), r.uniform(y0, y1); q = Point(px, py); d = LAND.distance(q); rad = r.uniform(.5, 2.3) * (1.15 - d / 22)
+        if d > 16 or r.random() < (d / 17) ** 1.2 or not sh.contains(q) or not seen(px, py) or any((px - a) ** 2 + (py - b) ** 2 < (rad + c + .12) ** 2 for a, b, c in used): continue
+        used.append((px, py, rad)); n = r.randint(6, 9); a0 = r.random() * 6; prism([(px + rad * r.uniform(.82, 1.05) * math.cos(a0 + 2 * math.pi * k / n), py + rad * r.uniform(.82, 1.05) * math.sin(a0 + 2 * math.pi * k / n)) for k in range(n)], -.76, .17, ice, bevel=0)
+def lights(r):
+    """Michigan Avenue's trees wrapped in white lights, and the big tree in the park."""
+    b = [mat("#fff1c4", rough=.4, emit=3.2), mat("#ffd9a0", rough=.4, emit=3.0)]
+    for side in (-1, 1):
+        L = MICH.parallel_offset(1.95, "left" if side > 0 else "right")
+        for k in range(int(L.length / 2.1)):
+            p = L.interpolate(k * 2.1)
+            if not seen(p.x, p.y) or ROAD.buffer(.25).contains(p) or WET.distance(p) < 1.5: continue
+            cyl(p.x, p.y, .1, .07, 1.1, "trunk", verts=6, bevel=0); sphere(p.x, p.y, 1.6, .62, mat("#6d6258", rough=.9), sub=1)
+            for q in range(15): a, h = q * 2.4, -1 + 2 * (q + .5) / 15; c = math.sqrt(1 - h * h); sphere(p.x + .68 * c * math.cos(a), p.y + .68 * c * math.sin(a), 1.6 + .68 * h, .085, b[q % 2], sub=1)
+    x, y = [(q.centroid.x, q.centroid.y) for n, q in TAKEN if n == "tree"][0]
+    for k in range(5): cyl(x, y, .4 + k * 1.15, 2.2 - k * .4, 1.9, mat("#3f6b4a", rough=.9), verts=18, bevel=0, r2=.25)
+    cc = [mat(c, rough=.4, emit=2.6) for c in ("#ffe9a8", "#ff5a4a", "#6fc3ff", "#ffe9a8", "#8be08b")]
+    for k in range(120): t = (k + .5) / 120; a = k * 2.4; R = 2.15 * (1 - t) + .15; sphere(x + R * math.cos(a), y + R * math.sin(a), .7 + 6.0 * t, .13, cc[k % 5], sub=1)
+    star(x, y, 7.0, r=.6, m=mat("#ffe9a8", rough=.3, emit=3))
+def green_river(): poly(unary_union([RIVER.buffer(2.9, cap_style=2)]).intersection(VIEW).difference(rc(50, 0, 160, 60)), -1.2, .56, mat("#3fbf4d", rough=.2, spec=.6, emit=.12))
+
 if __name__ == "__main__":
     look, out, n, w, h, sm = sys.argv[1], sys.argv[2], *(int(a) for a in sys.argv[3:7]); only = [int(a) for a in sys.argv[7].split(",")] if len(sys.argv) > 7 else None
     T0 = time.time(); tick = lambda q: print(q, round(time.time() - T0, 1), flush=True)
     os.makedirs(out, exist_ok=True); reset(); sc = bpy.context.scene; Q = city(look); tick("built")
     c = rig(WIDE, target=(CU * RX + CT * DX, CU * RY + CT * DY, 0), elev=math.degrees(EL), azim=math.degrees(AZ), dist=400, sun=(42, -28), sun_e=3.3, world="#eef3f8", world_e=.6); c.data.clip_end = 2000; pose(Q, 0); bpy.context.view_layer.update()
-    if look != "day": looks(look)
-    night_windows("night" in look); island_lights(); moving = weld(Q); tick("welded")
+    dress(look); island_lights(); moving = weld(Q); tick("welded")
     for m in bpy.data.materials: m.cycles.emission_sampling = "NONE"
     sc.render.engine = "CYCLES"; sc.render.use_persistent_data = True; sc.cycles.seed = 3; sc.cycles.denoising_prefilter = "FAST"; sc.cycles.denoising_quality = "FAST"; sc.cycles.transparent_max_bounces = 4; sc.render.resolution_x, sc.render.resolution_y = w, h; bpy.context.view_layer.update()
     json.dump({k: [round(v, 4) for v in (lambda p: (p.x, 1 - p.y))(world_to_camera_view(sc, c, V(p)))] for k, p in SPOT.items()}, open(os.path.join(out, "spots.json"), "w")); print("faces", sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"), flush=True)
+    if os.environ.get("CLOSE"):
+        nm, wd = os.environ["CLOSE"].split(","); q = [q for n_, q in TAKEN if n_ == nm][0].centroid; c.data.ortho_scale = float(wd); d_ = c.matrix_world.to_quaternion() @ V((0, 0, 1)); c.location = V((q.x, q.y, 3)) + d_ * 400
     if only == [-1]: pose(Q, .1); render(os.path.abspath(os.path.join(out, "still.png")), w, h, samples=sm, transparent=False); sys.exit()
     base = os.path.join(out, "base.png")
     if not os.path.exists(base):
