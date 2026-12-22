@@ -1,24 +1,21 @@
-"""frames -> shape/art/home/: city-<look>.webp (first frame), city-<look>.mp4 (loop), <topic>-<look>.webp (22-frame sheets)"""
-import sys,os,subprocess
+"""frames from city.py -> the home page's loop:  python3 tools/art/home_pack.py <look> <framesdir> <outdir>
+Writes city-<look>.webp (first frame) and city-<look>.mp4 (8 seconds, 24 a second, seamless)."""
+import sys, os, json, subprocess
 import numpy as np
-from PIL import Image
-W='/home/claude/work/';O='/home/claude/fix-chicago-housing/shape/art/home/';BG={'day':'#e9efe9','night':'#26375a','snow':'#e6ecf2','snownight':'#22314f'}
-def flat(f,c):
-    i=Image.open(f).convert('RGBA'); a=np.asarray(i.getchannel('A')).astype(np.float32)
-    b=float(np.median(np.concatenate([a[0],a[-1],a[:,0],a[:,-1]]))); b=min(b+3,40)      # the ground haze at the frame's edge goes to zero, so no box shows on the page
-    i.putalpha(Image.fromarray(np.clip((a-b)*255/(255-b),0,255).astype(np.uint8)))
-    o=Image.new('RGB',i.size,c);o.paste(i,(0,0),i);return o
-for L in sys.argv[1:]:
-    c=BG[L];D=W+('f' if L=='day' else 'f_'+L)+'/'
-    cf=lambda n:(D+f'city_{n//2:02d}.png' if n%2==0 else W+f'f96/city_{n:02d}.png') if L=='day' else D+f'city_{n:02d}.png'
-    for k in ('housing','transit','budget','pensions','bears'):
-        if not os.path.exists(D+k+'_21.png'): continue
-        s=Image.new('RGB',(2880,2880),c)
-        for n in range(22): s.paste(flat(D+f'{k}_{n:02d}.png',c),(n%4*720,n//4*480))
-        s.save(O+f'{k}-{L}.webp',quality=78,method=5)
-    if all(os.path.exists(cf(n)) for n in range(96)):
-        v=W+'v_'+L;os.makedirs(v,exist_ok=True)
-        for n in range(96): flat(cf(n),c).save(f'{v}/{n:02d}.png',compress_level=1)
-        subprocess.run(f'ffmpeg -y -loglevel error -stream_loop 2 -framerate 12 -i {v}/%02d.png -vf "scale=in_range=pc:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p,setparams=colorspace=bt709:range=tv,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1,trim=start=8:end=16,setpts=PTS-STARTPTS" -c:v libx264 -crf 22 -preset slow -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -an {O}city-{L}.mp4',shell=True,check=True)
-        Image.open(f'{v}/00.png').save(O+f'city-{L}.webp',quality=86,method=5)
-for f in sorted(os.listdir(O)): print(f,os.path.getsize(O+f)//1024)
+from PIL import Image, ImageDraw, ImageFilter
+L, D, O = sys.argv[1], sys.argv[2].rstrip("/") + "/", sys.argv[3].rstrip("/") + "/"
+BG = {"day": "#e9efe9", "night": "#26375a", "snow": "#e6ecf2", "snownight": "#22314f"}[L]; SH = {"day": 70, "snow": 62, "night": 120, "snownight": 120}[L]
+base = Image.open(D + "base.png").convert("RGBA"); w, h = base.size; W, H = w // 2 * 2, h // 2 * 2
+a = np.asarray(base.getchannel("A")).astype(np.float32); ys, xs = np.where(a > 128); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+# the board's soft shadow on the page: its own outline, pushed down and left and blurred
+sh = Image.fromarray(a.astype(np.uint8)).resize((w // 4, h // 4)); s2 = Image.new("L", sh.size, 0); s2.paste(sh, (-6, 8)); s2 = s2.filter(ImageFilter.GaussianBlur(9)).resize((w, h)); edge = np.ones((h, w), np.float32); r = 26
+for k in range(r): edge[k] = np.minimum(edge[k], k / r); edge[-1 - k] = np.minimum(edge[-1 - k], k / r); edge[:, k] = np.minimum(edge[:, k], k / r); edge[:, -1 - k] = np.minimum(edge[:, -1 - k], k / r)
+page = Image.new("RGB", (w, h), BG); page.paste(Image.new("RGB", (w, h), "#1a2433" if "night" not in L else "#0a1122"), (0, 0), Image.fromarray((np.asarray(s2).astype(np.float32) * edge * SH / 255).astype(np.uint8)))
+def flat(i): o = page.copy(); o.paste(i, (0, 0), i); return o
+still = flat(base); v = D + "v/"; os.makedirs(v, exist_ok=True); n = len([f for f in os.listdir(D) if f.startswith("city_") and f.endswith(".png")])
+for k in range(n):
+    f = flat(Image.open(D + f"city_{k:03d}.png").convert("RGBA")); m = Image.new("L", (w, h), 0); d = ImageDraw.Draw(m)
+    for q in json.load(open(D + f"city_{k:03d}.json")): d.rectangle(q, fill=255)
+    o = still.copy(); o.paste(f, (0, 0), m.filter(ImageFilter.GaussianBlur(1.6))); o.crop((0, 0, W, H)).save(v + f"{k:03d}.png", compress_level=1)
+subprocess.run(f'ffmpeg -y -loglevel error -stream_loop 2 -framerate {n / 8} -i {v}%03d.png -vf "scale=in_range=pc:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p,setparams=colorspace=bt709:range=tv,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1,trim=start=8:end=16,setpts=PTS-STARTPTS" -c:v libx264 -crf 23 -preset slow -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -an {O}city-{L}.mp4', shell=True, check=True)
+Image.open(v + "000.png").save(O + f"city-{L}.webp", quality=84, method=5); print({f: os.path.getsize(O + f) // 1024 for f in (f"city-{L}.mp4", f"city-{L}.webp")}, (W, H))
