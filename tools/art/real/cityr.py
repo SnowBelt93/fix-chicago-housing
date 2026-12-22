@@ -78,7 +78,7 @@ def town(T,skip=lambda p:False):
     if top: detail.cars(top); print('roof cars',len(top))
     return G.make('town')
 def cam(out,az,el,wd,cx,cy,w,h,sm,sun=(-50,44)):
-    scene(None,(cx,cy,0),az,el,wd,w,h,out,sm,looks.SUN)
+    S=looks.SUN; scene(None,(cx,cy,0),az,el,wd,w,h,out,sm,((S[0][0]+az-32,S[0][1]),*S[1:]))                 # the sun turns with the camera, so every picture is lit from the same side
 if __name__=='__main__':
     out,az,el,wd,cx,cy,w,h,sm=sys.argv[1],*map(float,sys.argv[2:7]),*map(int,sys.argv[7:10]); D=json.load(open('city.json')); SD=json.load(open('streets.json'))
     if wd<2600:                                                                                    # leave out what is far outside the picture

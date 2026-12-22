@@ -5,7 +5,7 @@ import random
 from shapely.geometry import Polygon,Point,LineString,box
 CON,CO2,NET,YL,DK,DIRT,RED=('#c4c0b6',.9),('#aeaaa0',.9),('#e07a2e',.8),('#f0b429',.5,.4),('#4a4e52',.8),('#b59f7f',.97),('#8d3f31',.7)
 R_=lambda x0,x1,y0,y1:[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
-GONE=[(-529,-1393,12),(-355,-1893,20),(-2081,745,14),(-2054,790,12)]                                 # map outlines these drawings replace
+GONE=[(-529,-1393,12),(-355,-1893,20),(-2081,745,14),(-2054,790,12),(-327,347,6)]                                 # map outlines these drawings replace
 def gone(P): return P.area>150 and any(abs(P.centroid.x-x)<r and abs(P.centroid.y-y)<r for x,y,r in GONE)
 def crane(G,c,H,deg,R=58,load=.7,drop=30):
     """a hammerhead tower crane: mast to H meters, jib R meters long pointing to compass-free angle deg"""
@@ -77,5 +77,12 @@ def others(G):
     con=mat(*CON); frame(G,(-1211,-1163,-578,-560),5,11,3.3,8,[(-1204,-569,8,8,5)]); frame(G,(-1211,-1192,-560,-524),5,11,3.3,8,[(-1201,-532,7,7,4)]); G.box(con,(-1187,-551),(1,0),48,54,0,5)
     G.tower(skin('brick'),[R_(-2115,-2042,722,800)],0,18,mat('#a9b48b',.95)); G.tower(skin('sky',wall='#d8d4ca',glass='#7d9fb0'),[R_(-2094,-2063,730,792)],18,104,con,mech=5)
     s=box(-2668,776,-2604,836); G.flat(mat(*DIRT),s,.62); yard(G,s,5,18); frame(G,(-2660,-2620,786,824),.6,4,3.6,0,[(-2640,805,10,9,7)],nets=2); crane(G,(-2614,818),92,205,58,.7,40)
+def thompson(G):
+    """the Thompson Center in its new clear glass skin (Google, 2025-26), with the sliced glass drum over the atrium"""
+    import json
+    r=next(t[0] for t in json.load(open('town.json')) if gone(Polygon(t[0][0])) and abs(Polygon(t[0][0]).centroid.x+327)<6); sk=skin('sky',wall='#dbe6ea',glass='#8fb9ca',bay=1.8,floor=4.2)
+    G.tower(sk,r,0,74,mat('#c3c6c6',.9),para=1.2); c=(-318,338); n=28; gl=mat('#a9cbd8',.25,.6); P=[(c[0]+25*math.cos(2*math.pi*k/n),c[1]+25*math.sin(2*math.pi*k/n)) for k in range(n)]; z=lambda p:91+(p[0]-c[0]-(p[1]-c[1]))*-.16
+    G.add(gl,[(x,y,74) for x,y in P]+[(x,y,z((x,y))) for x,y in P],[(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)]+[tuple(range(n,2*n))]); w=mat('#eef2f2',.5)
+    for k in range(n): a,b=P[k],P[(k+1)%n]; G.bar(w,(*a,z(a)),(*b,z(b)),.3,4); G.bar(w,(*a,74),(*a,z(a)),.18,4)
 def all_():
-    G=Sk(); [f(G) for f in(stadium,wells,others)]; G.make('works')
+    G=Sk(); [f(G) for f in(stadium,wells,others,thompson)]; G.make('works')
