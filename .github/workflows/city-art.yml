@@ -10,7 +10,7 @@ jobs:
     outputs: {jobs: "${{ steps.j.outputs.jobs }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art/real"}
+        with: {fetch-depth: 1, sparse-checkout: "tools/art/real"}
       - id: j
         run: echo "jobs=$(tr -d '\n' < tools/art/real/jobs.json)" >> "$GITHUB_OUTPUT"
   draw:
@@ -20,7 +20,7 @@ jobs:
     strategy: {fail-fast: false, max-parallel: 20, matrix: {job: "${{ fromJson(needs.list.outputs.jobs) }}"}}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art/real"}
+        with: {fetch-depth: 1, sparse-checkout: "tools/art/real"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 && pip install -q bpy==5.0.1 --extra-index-url https://download.blender.org/pypi/ && pip install -q shapely mapbox_earcut pillow OpenEXR opencv-python-headless "numpy<3"
