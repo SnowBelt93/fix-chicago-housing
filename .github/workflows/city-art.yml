@@ -23,7 +23,7 @@ jobs:
         with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art/real"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 && pip install -q bpy==5.0.1 --extra-index-url https://download.blender.org/pypi/ && pip install -q shapely mapbox_earcut pillow "numpy<3"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 && pip install -q bpy==5.0.1 --extra-index-url https://download.blender.org/pypi/ && pip install -q shapely mapbox_earcut pillow OpenEXR opencv-python-headless "numpy<3"
       - working-directory: tools/art/real
         env: {LIVE: "1", ICO: "1", LOOK: "${{ matrix.job.look }}", NAME: "${{ matrix.job.name }}", VIEW: "${{ matrix.job.view }}"}
         run: |
@@ -33,7 +33,8 @@ jobs:
           python -c "
           from PIL import Image; import os
           n=os.environ['NAME']; i=Image.open(f'/tmp/o/{n}.png').convert('RGB'); i.save(f'/tmp/o/{n}.webp',quality=84,method=6); s=i.resize((960,round(960*i.height/i.width)),Image.LANCZOS); n.startswith('city-') and s.save(f'/tmp/o/{n}-s.webp',quality=74,method=6)"
-          rm /tmp/o/$NAME.png; ls -la /tmp/o
+          case $NAME in city-*) for c in budget pensions; do CUT=$c python cityr.py /tmp/o/cut-$LOOK-$c $VIEW > /tmp/c.txt 2>&1 || tail -20 /tmp/c.txt; done;; esac
+          rm -f /tmp/o/*.png; ls -la /tmp/o
       - uses: actions/upload-artifact@v4
         with: {name: "${{ matrix.job.name }}", path: /tmp/o, retention-days: 3}
   keep:
