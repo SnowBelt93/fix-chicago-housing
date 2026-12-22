@@ -1,17 +1,50 @@
-name: Clay city data
+name: Downtown pictures
 on:
   push:
     branches: [city-art]
-    paths: ['tools/art/fetch_osm2.py']
+    paths: ['tools/art/real/jobs.json']
 permissions: {contents: write}
 jobs:
-  osm:
+  list:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    outputs: {jobs: "${{ steps.j.outputs.jobs }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art"}
-      - run: pip install osmium && curl -sSfL -o /tmp/il.osm.pbf https://download.geofabrik.de/north-america/us/illinois-latest.osm.pbf && ls -la /tmp/il.osm.pbf && python3 tools/art/fetch_osm2.py /tmp/il.osm.pbf
+        with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art/real"}
+      - id: j
+        run: echo "jobs=$(tr -d '\n' < tools/art/real/jobs.json)" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 20, matrix: {job: "${{ fromJson(needs.list.outputs.jobs) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art/real"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 && pip install -q bpy==5.0.1 --extra-index-url https://download.blender.org/pypi/ && pip install -q shapely mapbox_earcut pillow "numpy<3"
+      - working-directory: tools/art/real
+        env: {LIVE: "1", ICO: "1", LOOK: "${{ matrix.job.look }}", NAME: "${{ matrix.job.name }}", VIEW: "${{ matrix.job.view }}"}
+        run: |
+          gunzip -k streets.json.gz && mkdir -p /tmp/o
+          python cityr.py /tmp/o/$NAME.png $VIEW > /tmp/log.txt 2>&1 || { tail -30 /tmp/log.txt; exit 1; }
+          python -c "
+          from PIL import Image; import os
+          n=os.environ['NAME']; i=Image.open(f'/tmp/o/{n}.png').convert('RGB'); i.save(f'/tmp/o/{n}.webp',quality=84,method=6); s=i.resize((960,round(960*i.height/i.width)),Image.LANCZOS); s.save(f'/tmp/o/{n}-s.webp',quality=74,method=6)"
+          rm /tmp/o/$NAME.png; ls -la /tmp/o
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.job.name }}", path: /tmp/o, retention-days: 3}
+  keep:
+    needs: draw
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: city-art, fetch-depth: 1, sparse-checkout: "out"}
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/a, merge-multiple: true}
       - run: |
+          mkdir -p out && cp /tmp/a/*.webp out/
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse tools/art && git commit -qm "Downtown streets from OpenStreetMap [skip ci]" && git pull -q --rebase origin city-art && git push -q origin HEAD:city-art
+          git add --sparse out && git commit -qm "Downtown pictures [skip ci]" && git pull -q --rebase origin city-art && git push -q origin HEAD:city-art
