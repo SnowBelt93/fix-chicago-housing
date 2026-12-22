@@ -15,13 +15,33 @@
   }
   function goal(){
     if (!at) return {x: -(w - W) * pan, y: -Math.max(0, h - H) * (W <= 640 ? .1 : .5), z: 1};
-    const s = pins.querySelector(`.spot[data-k=${at}]`), sx = parseFloat(s.style.left) / 100, sy = parseFloat(s.style.top) / 100, ph = W <= 640, left = !ph && sx < .3, z = ph ? 2 : 2.3, tx = ph ? .5 : .66, ty = ph ? .24 : left ? .22 : .46;
+    const s = pins.querySelector(`.spot[data-k=${at}]`), [sx, sy] = at === "housing" ? [.2, .13] : [parseFloat(s.style.left) / 100, parseFloat(s.style.top) / 100], ph = W <= 640, left = !ph && sx < .3, z = (ph ? .92 : 1) * ({budget: 3.7, pensions: 3.1, bears: 2.9, housing: 2.3}[at] || 2), tx = ph ? .5 : .66, ty = ph ? .24 : left ? .22 : .46;
     return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
   }
   function put(){ const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
   function go(ms){ fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); if (RM) paint(performance.now()); } wake(); }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
-  function paint(now){ if (live) live.draw(now, {x: cam.x, y: cam.y, k: w * cam.z / live.D.w}, RM); if (live && acts.length) stage(now); }
+  /* the picked topic stands out: the rest of the picture dims and its place stays bright. City Hall and the Board of Trade are hidden from this side, so a picture of each
+     without the towers in front fades in; Transit lights up the tracks and Housing puts new homes on the empty land of The 78. */
+  const dim = $("dim"), hl = $("hl"); let since = 0;
+  function show_(k){
+    dim.style.opacity = k ? 1 : 0; [...hl.children].forEach(e => { e.style.opacity = 0; setTimeout(() => e.remove(), 500); }); since = performance.now(); if (!k || !live) return;
+    const D = live.D, c = D.cuts && D.cuts[k], t = D.topics && D.topics[k], b = c || t; if (!b) return; const e = document.createElement("div"), pc = v => v * 100 + "%";
+    Object.assign(e.style, {left: pc(b[0] / D.w), top: pc(b[1] / D.h), width: pc(b[2] / D.w), height: pc(b[3] / D.h)});
+    if (c) e.style.background = `url(${DIR}cut-${look()}-${k}.webp) 0 0/100% 100%`;
+    else { const m = `url(${DIR}live-t-${k}.webp) 0 0/100% 100% no-repeat`; e.style.background = `url(${still.src}) ${pc(b[0] / (D.w - b[2]))} ${pc(b[1] / (D.h - b[3]))}/${pc(D.w / b[2])} ${pc(D.h / b[3])}`; e.style.webkitMask = m; e.style.mask = m; }
+    hl.append(e); void e.offsetWidth; e.style.opacity = 1;
+  }
+  const TIER = {2: ["#b5e2f7", "#7ec8ec", "#5ba6cb"], 3: ["#85d2f2", "#41b6e6", "#2c8fba"], 4: ["#5c8dcc", "#2b5da0", "#1f467b"], 5: ["#3a5f96", "#14335f", "#0d2445"]};
+  function extra(now){
+    const g = live.g, D = live.D, k = w * cam.z / D.w * live.dpr(), d = live.dpr(), t = RM ? 1e6 : now - since - 700; if (t < 0) return; g.setTransform(k, 0, 0, k, d * cam.x, d * cam.y);
+    if (at === "transit"){ const a = Math.min(1, t / 700); g.lineCap = g.lineJoin = "round"; [[9, "rgba(65,182,230,.3)", 0], [4.4, "#41b6e6", 0], [1.5, "#fff", 1]].forEach(([l, c, dash]) => { g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = l; g.setLineDash(dash ? [16, 26] : []); g.lineDashOffset = -now / 26; g.beginPath(); live.el.forEach(r => { for (let i = 0; i < r.n; i++) i ? g.lineTo(r.X[i], r.Y[i]) : g.moveTo(r.X[i], r.Y[i]); }); g.stroke(); }); g.setLineDash([]); g.globalAlpha = 1; }
+    if (at === "housing" && D.lots) D.lots.forEach((l, i) => {
+      const u = clamp(0, (t - i * 90) / 800, 1), e = 1 - (1 - u) ** 3, H = l[1] * e, [top, lit, dark] = TIER[l[0]], P = [0, 1, 2, 3].map(q => [l[2 + 2 * q], l[3 + 2 * q]]), F = (c, ...p) => { g.fillStyle = c; g.beginPath(); p.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); }, up = ([x, y], v) => [x, y - v]; if (!u) return;
+      F("rgba(20,30,50,.22)", P[0], [P[1][0] - 9 * e, P[1][1] - 3 * e], P[2], P[3]); F(lit, P[1], P[2], up(P[2], H), up(P[1], H)); F(dark, P[2], P[3], up(P[3], H), up(P[2], H)); F(top, ...P.map(p => up(p, H)));
+      g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = .7; for (let v = 3.6; v < H - 1; v += 3.6){ g.beginPath(); g.moveTo(...up(P[1], v)); g.lineTo(...up(P[2], v)); g.lineTo(...up(P[3], v)); g.stroke(); } });
+  }
+  function paint(now){ if (live) live.draw(now, {x: cam.x, y: cam.y, k: w * cam.z / live.D.w}, RM); if (live && at) extra(now); if (live && acts.length) stage(now); }
   function tick(now){
     frame = 0; if (!seen || document.hidden) return;
     if (fly){ const u = clamp(0, (now - fly.t) / fly.ms, 1), e = ease(u), g = goal(), a = fly.a, z = a.z * (g.z / a.z) ** e, q = Math.abs(g.z - a.z) < .01 ? e : (z - a.z) / (g.z - a.z); cam.z = z; cam.x = a.x + (g.x - a.x) * q; cam.y = a.y + (g.y - a.y) * q; if (u >= 1){ fly = null; settle(now); } put(); }
@@ -36,16 +56,16 @@
   ["pointerup", "pointercancel"].forEach(n => addEventListener(n, () => { if (drag && drag.on){ pic.dataset.dragged = 1; setTimeout(() => delete pic.dataset.dragged, 60); rest = setTimeout(() => { settle(performance.now()); drift = !RM; }, 7000); } drag = null; }));
 
   function pick(k){
-    const id = ++turn; at = k; city.classList.toggle("zoom", !!k); $("whole").hidden = !k;
+    const id = ++turn; at = k; city.classList.toggle("zoom", !!k); city.dataset.at = k || ""; $("whole").hidden = !k;
     city.querySelectorAll(".hh").forEach(e => e.hidden = e.dataset.k !== (k || "all")); city.querySelectorAll(".pi").forEach(e => e.hidden = e.dataset.k !== k);
     city.querySelectorAll(".pk").forEach(e => e.setAttribute("aria-pressed", e.dataset.k === k));
-    go(1500); if (!k) return;
+    show_(k); go(1500); if (!k) return;
     if (k === "budget" && !touched && !RM) setTimeout(() => id === turn && nudge(id), 900);
   }
 
   document.addEventListener("visibilitychange", () => { settle(performance.now()); wake(); fall(); });
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; settle(performance.now()); wake(); fall(); }).observe(pic);
-  fetch(DIR + "live.json").then(r => r.json()).then(D => { live = SCLive($("live"), D, {look, get fountain(){ return fountainOn(); }}); live.size(W, H, Math.min(2, devicePixelRatio || 1)); if (RM) paint(performance.now()); wake(); }).catch(() => {});
+  fetch(DIR + "live.json").then(r => r.json()).then(D => { live = SCLive($("live"), D, {base: DIR + "live", ready: () => RM && paint(performance.now()), look, get fountain(){ return fountainOn(); }}); live.size(W, H, Math.min(2, devicePixelRatio || 1)); if (RM) paint(performance.now()); wake(); }).catch(() => {});
   const fountainOn = () => { const s = part(0), t = SCWhen.chi(new Date()), n = t.getMonth() * 100 + t.getDate(); return s === "summer" || (s === "fall" && (n < 1015 || SCWhen.season(new Date()) !== "fall")); };      // it runs from early May to mid October
 
   /* budget slider */
@@ -61,7 +81,7 @@
   const nextS = () => part(0) === "fall" && SCWhen.season(new Date()) === "holiday" ? "holiday" : ORDER[part(0)];
   function icons(){ $("lkS").innerHTML = svg(nextS()); $("lkH").innerHTML = svg(HOURS[part(1)]); }
   let worn = 0;
-  function wear(l){ const id = ++worn, im = new Image(); im.onload = () => { if (id !== worn) return; const g = still.cloneNode(); g.removeAttribute("id"); g.alt = ""; still.after(g); g.animate([{opacity: 1}, {opacity: 0}], RM ? 1 : 900).onfinish = () => g.remove(); city.dataset.look = l; still.src = im.src; icons(); F = []; fall(); if (RM) paint(performance.now()); }; im.src = DIR + "city-" + l + ".webp"; }
+  function wear(l){ const id = ++worn, im = new Image(); im.onload = () => { if (id !== worn) return; const g = still.cloneNode(); g.removeAttribute("id"); g.alt = ""; still.after(g); g.animate([{opacity: 1}, {opacity: 0}], RM ? 1 : 900).onfinish = () => g.remove(); city.dataset.look = l; still.src = im.src; icons(); if (at) show_(at); F = []; fall(); if (RM) paint(performance.now()); }; im.src = DIR + "city-" + l + ".webp"; }
   $("lkS").onclick = () => wear(SCWhen.fix(nextS(), part(1))); $("lkH").onclick = () => wear(SCWhen.fix(part(0) === "green" ? "spring" : part(0), HOURS[part(1)]));
 
   /* what is in the air: snow, petals, leaves */
@@ -104,6 +124,8 @@
     soldier: ["Touchdown!", () => { const [x, y] = spot("soldier"), C = ["#ffffff", "#41b6e6", "#ffc233", "#e4002b"]; act(t => { const u = Math.min(1, t / .5), X = x - 34 + 56 * u, Y = y + 6 - 150 * u * (1 - u); if (t < .5){ g.save(); g.translate(X, Y); g.rotate(-.9 + 1.8 * u); g.fillStyle = "#7a4326"; g.beginPath(); g.ellipse(0, 0, 4.4, 2.5, 0, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = .6; g.beginPath(); g.moveTo(-1.7, 0); g.lineTo(1.7, 0); g.stroke(); g.restore(); } else { const v = (t - .5) / .5; for (let i = 0; i < 90; i++){ const a = i * 2.4, r = (18 + (i * 37) % 52) * (1 - (1 - v) ** 2); g.globalAlpha = 1 - v * v; g.fillStyle = C[i % 4]; g.fillRect(x + Math.cos(a) * r, y - 12 + Math.sin(a) * r * .6 + 46 * v * v - 26 * v, 1.7, 1.1 + Math.abs(Math.sin(v * 14 + i))); } g.globalAlpha = 1; } }, 2800); }],
     adler: ["The first planetarium in the Americas, 1930", () => { const [x, y] = spot("adler"), S = [[-14, -34], [4, -52], [22, -44], [34, -66], [56, -60], [66, -84], [44, -92], [34, -66]], X0 = Math.max(x, 24) + 4; act(t => { const k = Math.min(1, t * 6, (1 - t) * 5), q = g.createRadialGradient(x, y - 40, 10, x, y - 40, 190); q.addColorStop(0, `rgba(8,14,46,${.8 * k})`); q.addColorStop(1, "rgba(8,14,46,0)"); g.fillStyle = q; g.fillRect(x - 200, y - 240, 400, 400); for (let i = 0; i < 60; i++){ const a = i * 2.4, r = 12 + (i * 53) % 130; g.globalAlpha = k * (.35 + .6 * Math.abs(Math.sin(t * 9 + i))); g.fillStyle = "#fff"; g.fillRect(x + Math.cos(a) * r, y - 40 + Math.sin(a) * r * .7, 1, 1); } g.globalAlpha = k; const n = Math.min(S.length - 1, t * 1.8 * (S.length - 1)); g.strokeStyle = "rgba(150,200,255,.9)"; g.lineWidth = .8; g.beginPath(); S.forEach(([a, b], i) => { if (i > n) return; i ? g.lineTo(X0 + a, y + b) : g.moveTo(X0 + a, y + b); }); g.stroke(); S.forEach(([a, b], i) => { if (i <= n) glow(X0 + a, y + b, 5, "#dff0ff", k); }); g.globalAlpha = 1; }, 4600); }],
     train: ["Ding dong. Doors closing.", () => { const p = live.train(), [x, y] = p ? [p[0] / 4, p[1] / 4] : spot("train"); [0, 260].forEach(d => setTimeout(() => act(t => { g.strokeStyle = `rgba(65,182,230,${1 - t})`; g.lineWidth = 2.4; g.beginPath(); g.arc(x, y, 3 + 20 * t, 0, 7); g.stroke(); }, 900), d)); }]};
+  EGGS.crane = ["Nearly 400 apartments are going up at 1010 S. Wells", () => { const [x, y] = spot("crane"), X = x + 9; act(t => { const u = Math.min(1, t / .75), e = u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2, Y = y + 16 - 42 * e; g.globalAlpha = Math.min(1, (1 - t) * 6); g.strokeStyle = "#2b2e31"; g.lineWidth = .7; g.beginPath(); g.moveTo(X, y - 32); g.lineTo(X, Y - 3); g.lineTo(X - 5, Y); g.moveTo(X, Y - 3); g.lineTo(X + 5, Y); g.stroke(); g.fillStyle = "#e07a2e"; g.fillRect(X - 7, Y, 14, 2.4); g.globalAlpha = 1; }, 3000); }];
+  EGGS.fire = ["Goal! The Fire’s new stadium opens in 2028", () => { const [x, y] = spot("fire"), C = ["#ffffff", "#41b6e6", "#e4002b", "#1b2a4a"]; act(t => { const u = Math.min(1, t / .5), X = x + 20 - 38 * u, Y = y + 8 - 120 * u * (1 - u) - 8 * u; if (t < .5){ g.save(); g.translate(X, Y); g.rotate(u * 9); g.fillStyle = "#fff"; g.strokeStyle = "#20252b"; g.lineWidth = .5; g.beginPath(); g.arc(0, 0, 3.3, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#20252b"; for (let i = 0; i < 5; i++){ g.beginPath(); g.arc(Math.cos(i * 1.257) * 2.1, Math.sin(i * 1.257) * 2.1, .75, 0, 7); g.fill(); } g.beginPath(); g.arc(0, 0, .9, 0, 7); g.fill(); g.restore(); } else { const v = (t - .5) / .5; for (let i = 0; i < 90; i++){ const a = i * 2.4, r = (16 + (i * 37) % 48) * (1 - (1 - v) ** 2); g.globalAlpha = 1 - v * v; g.fillStyle = C[i % 4]; g.fillRect(x + Math.cos(a) * r, y - 8 + Math.sin(a) * r * .6 + 46 * v * v - 26 * v, 1.7, 1.1 + Math.abs(Math.sin(v * 14 + i))); } g.globalAlpha = 1; } }, 2800); }];
   let found; try { found = new Set(JSON.parse(localStorage.getItem("sc-home-found") || "[]")); } catch(_) { found = new Set(); }
   let hush = 0;
   function egg(k){

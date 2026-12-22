@@ -14,11 +14,11 @@ SL='<label for="gapR">Drag to raise taxes or cut costs</label><input type="range
 info=''.join(f'<div class="pi" data-k="{k}" hidden>{SL if k=="budget" else "<p>"+p+"</p>"}<a class="sc-btn primary bigbtn" href="{u}"><span>{b}</span> {AR}</a></div>' for k,_,u,_,_,p,b,_ in P)
 spots=''.join(f'<button type="button" class="spot" data-k="{k}" style="left:{SP[k][0]*100:.1f}%;top:{SP[k][1]*100:.1f}%"><i></i><span>{n}</span></button>' for k,n,*_ in P)
 ALT='Downtown Chicago seen from over the lake: Soldier Field, Grant Park, the towers of the Loop, the river and Navy Pier.'
-EGG={'wheel':'Navy Pier','willis':'Willis Tower','fountain':'Buckingham Fountain','soldier':'Soldier Field','adler':'Adler Planetarium','train':'The L'}
+EGG={'wheel':'Navy Pier','willis':'Willis Tower','fountain':'Buckingham Fountain','soldier':'Soldier Field','adler':'Adler Planetarium','train':'The L','crane':'1010 S. Wells, under construction','fire':'The Fire’s new stadium, under construction'}
 eggs=''.join(f'<button type="button" class="eg"{" id=egT" if k=="train" else ""} data-e="{k}" aria-label="{n}" style="left:{SP["egg_"+k][0]*100:.1f}%;top:{SP["egg_"+k][1]*100:.1f}%"></button>' for k,n in EGG.items())
 hero=f'''<main>
   <section class="city" id="city" aria-label="Pick a problem">
-    <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="{ALT}" width="3040" height="1600" fetchpriority="high"></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins">{spots}{eggs}</div></div>
+    <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="{ALT}" width="3040" height="1600" fetchpriority="high"><div id="dim"></div><div id="hl"></div></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins">{spots}{eggs}</div></div>
     <script src="/shape/when.js"></script>
     <canvas id="flakes" aria-hidden="true"></canvas>
     <div class="scrim" aria-hidden="true"></div>
@@ -46,7 +46,9 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 .city [hidden]{display:none !important}
 .pic{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab} .city.zoom .pic{cursor:default}
 .fit{position:absolute;transform-origin:0 0;will-change:transform} .fit img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none} #pins{pointer-events:none} #pins button{pointer-events:auto}
-#live{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dim{position:absolute;inset:0;background:rgba(10,20,44,.5);opacity:0;transition:opacity .9s} #hl div{position:absolute;opacity:0;transition:opacity .8s .5s}
+.city.zoom #live{opacity:.8} .city.zoom[data-at=transit] #live,.city.zoom[data-at=housing] #live{opacity:1}
+#live{transition:opacity .6s;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 470px at 200px 100%,rgba(var(--sc),.94) 30%,rgba(var(--sc),.6) 62%,rgba(var(--sc),0));transition:opacity .5s}
 .city.zoom .scrim{background:radial-gradient(ellipse 860px 600px at 200px 100%,rgba(var(--sc),.96) 42%,rgba(var(--sc),.78) 66%,rgba(var(--sc),0))}
@@ -87,7 +89,7 @@ html body .whole{margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;
 @media (max-width:640px){
   .city{height:clamp(540px,calc(100svh - 62px),760px)}
   .scrim{background:linear-gradient(0deg,rgb(var(--sc)) 24%,rgba(var(--sc),.86) 36%,rgba(var(--sc),0) 58%)} .city.zoom .scrim{background:linear-gradient(0deg,rgb(var(--sc)) 46%,rgba(var(--sc),.86) 56%,rgba(var(--sc),0) 72%)}
-  .cin{left:16px;right:16px;width:auto;bottom:16px} .city h1{font-size:37px;letter-spacing:-.035em;margin-bottom:6px} .city .lede{font-size:16px} .big{font-size:48px} .lab{font-size:16px;margin-top:4px}
+  .cin{left:16px;right:16px;width:auto;bottom:16px} .city h1{font-size:min(37px,8.5vw);letter-spacing:-.035em;margin-bottom:6px} .city .lede{font-size:16px} .big{font-size:48px} .lab{font-size:16px;margin-top:4px}
   html body .whole{position:absolute;right:0;top:-4px;margin:0;width:46px;height:46px;border-radius:50%;padding:0;justify-content:center;z-index:2} .whole span{display:none}
   .looks{top:14px;right:14px;bottom:auto} .looks button{width:40px;height:40px}
   .pks{gap:6px;margin-top:14px} .pk{font-size:12.5px;border-radius:14px;padding:4px 0 6px} .pk img{width:46px;height:46px} .pis{margin-top:12px} .pi p{font-size:15.5px;margin-bottom:12px} .pi a.bigbtn{width:100%;justify-content:center} .egg{top:66px}

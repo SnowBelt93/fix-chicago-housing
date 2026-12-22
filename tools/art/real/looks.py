@@ -1,9 +1,9 @@
 """Seasons and hours for the downtown model. LOOK=fall-dusk etc. The city is built once; this changes light, windows, leaves, snow, ice and the river."""
 import os,bpy,math,random
 LOOK=os.environ.get('LOOK','summer-day'); SEASON,HOUR=LOOK.split('-'); HOLI=SEASON=='holiday'; GREEN=SEASON=='green'; SNOW=SEASON in('winter','holiday'); LEAF={'green':'spring','holiday':'winter'}.get(SEASON,SEASON)
-LIT={'dawn':(.07,.9),'day':(0,0),'dusk':(.24,1.05),'night':(.3,1.9)}[HOUR]                    # share of windows lit, how bright
+LIT={'dawn':(.012,.7),'day':(0,0),'dusk':(.03,.75),'night':(.038,.85)}[HOUR]                    # share of windows lit, how bright
 # sun direction in degrees counterclockwise from east, height, strength, color; sky color and strength
-SUN={'dawn':((2,15),4.4,(1,.68,.44),(.62,.70,.98),.62),'day':((-50,44),3.0,(1,.95,.87),(.80,.88,1),.6),'dusk':((142,14),6.0,(1,.50,.26),(.70,.66,.80),.74),'night':((-60,48),.30,(.60,.72,1),(.10,.18,.48),.42)}[HOUR]
+SUN={'dawn':((2,15),4.4,(1,.68,.44),(.62,.70,.98),.62),'day':((-50,44),3.0,(1,.95,.87),(.80,.88,1),.6),'dusk':((142,14),6.0,(1,.50,.26),(.70,.66,.80),.74),'night':((-60,48),.62,(.60,.72,1),(.12,.21,.52),.62)}[HOUR]
 if HOUR=='day' and SNOW: SUN=((-58,30),2.7,(1,.93,.84),(.78,.87,1),.62)
 if HOUR=='day' and SEASON=='fall': SUN=((-54,36),3.0,(1,.90,.76),(.78,.87,1),.6)
 lin=lambda c:[(lambda v:v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4)(int(c.lstrip('#')[i:i+2],16)/255) for i in(0,2,4)]+[1]
@@ -86,7 +86,7 @@ def apply(ST,lanes):
                 d=math.dist(a,b)
                 while s<d: P.append((a[0]+(b[0]-a[0])*s/d,a[1]+(b[1]-a[1])*s/d,9)); s+=88
                 s-=d
-        dots([p for p in P if rn.random()<.6],1.0,'#ffc07a',5*k,'lamps')
+        dots([p for p in P if rn.random()<.34],1.0,'#ffc07a',5*k,'lamps')
         lamp(916,-2180,75,2.6e5*k,(.92,.96,1),20); lamp(731,-694,45,(1.3e5 if SEASON in('summer','fall') else 0)*k,(1,.62,.72),12)               # the stadium's lights and the fountain
         dots([(-672.2,-351.6,z) for z in(498,512,526)]+[(-698.6,-351.8,z) for z in(496,508,519)],2.2,'#ffffff',9*k)
     if HOLI:                                                                                     # the season's lights: trees on Michigan and State, the city tree, green and red crowns

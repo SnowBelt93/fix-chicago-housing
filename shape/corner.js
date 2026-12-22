@@ -9,6 +9,6 @@
   function step(now){ f = 0; const x = -(w - W) * (.5 + (RM ? 0 : .5 * Math.sin(now / 26000))), y = -(hh - H) * (+box.dataset.y || .5); im.style.cssText = `width:${w}px;height:${hh}px;transform:translate(${x}px,${y}px)`; if (live) live.draw(now, {x, y, k: w / 4000}, RM); if (!RM && seen && !document.hidden) f = requestAnimationFrame(step); }
   const wake = () => { if (!f && !RM) f = requestAnimationFrame(step); };
   new ResizeObserver(lay).observe(box); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; wake(); }).observe(box); document.addEventListener("visibilitychange", wake);
-  fetch(DIR + v + ".json").then(r => r.json()).then(D => { live = SCLive(cv, D, {look: () => look, get fountain(){ return look.startsWith("summer"); }}); lay(); }).catch(() => {});
+  fetch(DIR + v + ".json").then(r => r.json()).then(D => { live = SCLive(cv, D, {base: DIR + v, ready: () => RM && lay(), look: () => look, get fountain(){ return look.startsWith("summer"); }}); lay(); }).catch(() => {});
   });
 })();

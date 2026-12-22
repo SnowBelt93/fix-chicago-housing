@@ -29,16 +29,33 @@ def ground(D,ST):
             run+=L
     G.make('el'); detail.bridges(ST); LV=os.environ.get('LIVE'); LV or detail.trains(ST); detail.cars([c for c in ST['cars'] if not LV or len(c)<6]); detail.trees(ST['trees'],looks.LEAF); detail.boats(ST['boats'],'summer' if looks.SEASON in('summer','fall') else 'winter',live=LV)
 RO=['#a3a29d','#b7b5ae','#8b8b89','#c9c7c0','#9a958c','#7f7e7c','#bab09f']
+HOUSE=[('brick','#9c5e4a'),('brick','#8a4f40'),('brick2','#a86a52'),('brick3','#b48a6a'),('lime2','#c9bfa9'),('brick','#7d4a3e'),('terra','#d8cfbd'),('brick2','#935646')]; HROOF=['#5b5652','#6b5a50','#4e5358','#7a5b4e','#66625c']
+def small(P,b,s,shape): return 40<P.area<430 and 4.5<b<15.5 and s in('lime','lime2','terra','white','beige','tan','conc','gray','brick','brick2','brick3','pink')
+def house(G,P,z,i):
+    """a peaked roof along the long side of a small, boxy building"""
+    q=P.minimum_rotated_rectangle
+    if q.geom_type!='Polygon' or P.area/q.area<.86: return False
+    c=list(q.exterior.coords)[:4]; e=(0,1,2,3) if math.dist(c[0],c[1])>=math.dist(c[1],c[2]) else (1,2,3,0); A,B_,C,D_=[c[k] for k in e]; w=math.dist(B_,C); h=min(3.4,w*.36); M=lambda p,r:((p[0]+r[0])/2,(p[1]+r[1])/2,z+h); m0,m1=M(A,D_),M(B_,C); rf=mat(HROOF[i*13%5],.9); wl=mat('#8a5a49',.9); up=lambda p:(p[0],p[1],z); G.add(rf,[up(A),up(B_),m1,m0],[(0,1,2,3)]); G.add(rf,[up(C),up(D_),m0,m1],[(0,1,2,3)]); G.add(wl,[up(D_),up(A),m0],[(0,1,2)]); G.add(wl,[up(B_),up(C),m1],[(0,1,2)]); return True
+def yards():
+    G=Sk(); g=mat('#93bd74',.95)
+    for r in json.load(open('yards.json')):
+        p=Polygon(r[0],r[1:]).buffer(0); [G.flat(g,q,.55) for q in getattr(p,'geoms',[p]) if q.geom_type=='Polygon' and q.area>3]
+    G.make('yards')
+import works
 def town(T,skip=lambda p:False):
     G=Sk(); seen=set(); gar=json.load(open('garages.json')); top=[]
     for i,(rs,a,b,s,c,shape) in enumerate(T):
         P=Polygon(rs[0],rs[1:]).buffer(0)
         if P.is_empty or skip(P.representative_point()): continue
+        if works.gone(P): continue                                                                 # drawn under construction in works.py
+        hs=small(P,b,s,shape) and a<1
+        if hs: s,c_=HOUSE[(i*7919)%len(HOUSE)]; c=c or c_
         k=(round(P.centroid.x),round(P.centroid.y),round(P.area/30),round(b/3))
         if k in seen: continue
         seen.add(k); P=max(getattr(P,'geoms',[P]),key=lambda g:g.area); q=1-(i*31%17)*.00025; cx,cy=P.centroid.x,P.centroid.y; r=[[(cx+(x-cx)*q,cy+(y-cy)*q) for x,y in t] for t in RG(P)]
-        deck=any(abs(cx-g[0])<6 and abs(cy-g[1])<6 for g in gar) and b<32 and shape not in('pyramidal','hipped','gabled','dome'); roof=mat('#83878c' if deck else RO[(i*7)%len(RO)],.9); z=b+(i*7919%97)*.012; sk=skin(s,wall=c) if c else skin(s); pit=shape in('pyramidal','hipped','gabled','dome')
-        G.tower(sk,r,a,z,roof,para=0 if pit else(.9 if b<40 else 1.6) if P.area>90 else 0,mech=0 if b<45 or pit else 4+(i%4)*1.6)
+        deck=any(abs(cx-g[0])<6 and abs(cy-g[1])<6 for g in gar) and b<32 and shape not in('pyramidal','hipped','gabled','dome'); roof=mat('#83878c' if deck else RO[(i*7)%len(RO)],.9); z=b+(i*7919%97)*.012; sk=skin(s,wall=c) if c else skin(s); pit=shape in('pyramidal','hipped','gabled','dome'); gb=hs and b<12.5 and P.area<300 and i%5<3 and house(G,max(getattr(P,'geoms',[P]),key=lambda g:g.area),b+(i*7919%97)*.012,i); pit=pit and not gb
+        G.tower(sk,r,a,z,roof,para=0 if pit or gb else(.9 if b<40 else 1.6) if P.area>90 else 0,mech=0 if b<45 or pit else 4+(i%4)*1.6)
+        if gb: continue
         if deck:                                                                                 # parked cars on the roof of a parking garage
             I=P.buffer(-3.5); m_=list(P.minimum_rotated_rectangle.exterior.coords); e=max(zip(m_,m_[1:]),key=lambda t:math.dist(*t)); an=math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]); u=(math.cos(an),math.sin(an)); v=(-u[1],u[0]); R_=math.dist(*e)/2+30; rn=random.Random(i)
             for r_ in range(-int(R_/17),int(R_/17)+1):
@@ -61,7 +78,7 @@ def town(T,skip=lambda p:False):
     if top: detail.cars(top); print('roof cars',len(top))
     return G.make('town')
 def cam(out,az,el,wd,cx,cy,w,h,sm,sun=(-50,44)):
-    scene(None,(cx,cy,0),az,el,wd,w,h,out,sm,looks.SUN)
+    S=looks.SUN; scene(None,(cx,cy,0),az,el,wd,w,h,out,sm,((S[0][0]+az-32,S[0][1]),*S[1:]))                 # the sun turns with the camera, so every picture is lit from the same side
 if __name__=='__main__':
     out,az,el,wd,cx,cy,w,h,sm=sys.argv[1],*map(float,sys.argv[2:7]),*map(int,sys.argv[7:10]); D=json.load(open('city.json')); SD=json.load(open('streets.json'))
     if wd<2600:                                                                                    # leave out what is far outside the picture
@@ -76,15 +93,18 @@ if __name__=='__main__':
         print({k:len(SD[k]) for k in('cars','trees','boats')})
     ground(D,SD); T=json.load(open('town.json'))
     if wd<2600: T=[t for t in T if math.hypot(t[0][0][0][0]-cx,t[0][0][0][1]-cy)<wd*1.9]
-    town(T)
+    CUT=os.environ.get('CUT')
+    if CUT: import cut; hit=cut.blocks(CUT,az,el); T=cut.town(T,hit)
+    yards(); town(T); works.FAT=2.7 if wd>2600 else 1.6 if wd>1100 else 1; works.all_()
     if os.environ.get('LM',1)!='0':
         import soldier,lake; Gs=[soldier.soldier(json.load(open('sf.json')))]
         for n_,(f,_) in lake.ALL.items(): g=Mesh(); f(g,0) if n_=='fountain' and os.environ.get('LIVE') else f(g); Gs.append(g)
         try:
-            import towers; Gs+=[towers.all_()]
+            import towers; Gs+=[towers.all_(cut.towers(towers.F_ALL,hit) if CUT else None)]
         except ImportError as e: print(e)
         for g in Gs:
             for q in g.make('lm'): q.location=(0,0,1.0)
     if os.environ.get('EXPORT'): import export; export.run(out,az,el,wd,cx,cy,w,h,SD); sys.exit()
     looks.apply(SD,[l for l in json.load(open('flow.json')) if near(*l[0][len(l[0])//2],wd)])
+    if CUT: scene(None,(cx,cy,0),az,el,wd,64,34,out+'.png',1,looks.SUN); cut.save(out,CUT,az,el,wd,cx,cy,w,h,sm); sys.exit()
     cam(out,az,el,wd,cx,cy,w,h,sm)

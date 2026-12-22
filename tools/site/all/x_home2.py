@@ -49,7 +49,11 @@ T = {
     'Touchdown!': ('¡Touchdown!', '达阵！', 'Przyłożenie!'),
     'The first planetarium in the Americas, 1930': ('El primer planetario de América, 1930', '美洲第一座天文馆，1930年', 'Pierwsze planetarium w Amerykach, 1930'),
     'Ding dong. Doors closing.': ('Din don. Se cierran las puertas.', '叮咚，车门即将关闭。', 'Ding dong. Drzwi się zamykają.'),
-    'You found all 6 surprises': ('Encontraste las 6 sorpresas', '你找到了全部6个惊喜', 'Masz wszystkie 6 niespodzianek'),
+    'You found all 8 surprises': ('Encontraste las 8 sorpresas', '你找到了全部8个惊喜', 'Masz wszystkie 8 niespodzianek'),
+    'Nearly 400 apartments are going up at 1010 S. Wells': ('Se construyen casi 400 apartamentos en 1010 S. Wells', '1010 S. Wells 正在建近400套公寓', 'Przy 1010 S. Wells powstaje prawie 400 mieszkań'),
+    'Goal! The Fire’s new stadium opens in 2028': ('¡Gol! El nuevo estadio de los Fire abre en 2028', '进球！火焰队的新球场2028年开放', 'Gol! Nowy stadion Fire otworzy się w 2028'),
+    '1010 S. Wells, under construction': ('1010 S. Wells, en construcción', '1010 S. Wells，在建', '1010 S. Wells, w budowie'),
+    'The Fire’s new stadium, under construction': ('El nuevo estadio de los Fire, en construcción', '火焰队的新球场，在建', 'Nowy stadion Fire, w budowie'),
     'The L': ('El L', 'L线', 'Kolej L'),
 }
 R = [P('Surprise 1 of 5', 'Sorpresa #1 de #2', '第#1个惊喜，共#2个', 'Niespodzianka #1 z #2')]
