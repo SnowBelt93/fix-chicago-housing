@@ -166,6 +166,19 @@ def train():
     for x in (-1.8, 3.0): box(x, -0.66, z + 0.85, 1.1, 0.05, 1.9, mat("#b9c0c8", rough=0.4), bevel=0.01)   # doors
     tree(-3.8, -3.6, 0.1, 0.5); person(2.4, -3.8, "star", 0.9)
 
+def stadium():
+    """Home tile for the Bears tool: a plain domed stadium (no team colors or marks) with a few parked cars."""
+    tile(); walk(0, -3.9, T, 1.4)
+    bowl = cyl(0, 0.7, 0.0, 3.7, 2.6, mat("#e9edf1", rough=0.55), verts=64, bevel=0.08)
+    ring = cyl(0, 0.7, 2.5, 3.9, 0.45, mat("navy", rough=0.45), verts=64, bevel=0.06)
+    for i in range(28):
+        a = i / 28 * 2 * math.pi
+        box(3.75 * math.cos(a), 0.7 + 3.75 * math.sin(a), 0, 0.2, 0.2, 2.5, mat("#c3ccd6", rough=0.5), bevel=0.02, rot=a)
+    sphere(0, 0.7, 2.85, 3.55, mat("#f6f8fa", rough=0.25, spec=0.6), sub=4, sx=1.0, sy=1.0, sz=0.4)
+    for x, c in ((-3.0, "#41b6e6"), (-1.0, "#c8102e"), (1.0, "#2f3a46"), (3.0, "#b9c0c8")):
+        box(x, -3.9, 0.12, 1.3, 0.75, 0.32, mat(c, rough=0.4), bevel=0.1); box(x, -3.9, 0.42, 0.7, 0.62, 0.24, "glassdk", bevel=0.06)
+    tree(-4.2, 4.2, 0.1, 0.5); tree(4.2, 4.2, 0.1, 0.5)
+
 def elevated():
     tile()
     el_track([(-5.2, 0.4), (5.2, 0.4)], z=4.2, train=True, train_at=0.02, cars=1, stripe="star")
@@ -201,7 +214,7 @@ def metra():
 
 ICONS = dict(icons.ICONS)
 ICONS.update({k: v for k, v in globals().items() if k in ("build", "aro", "permits", "mega", "vland", "pre", "mpls", "camb", "small", "park", "comm", "vac",
-              "social", "down", "pmin", "mora", "rentc", "xfer", "subway", "train", "elevated", "streetcar", "brt", "infill", "metra")})
+              "social", "down", "pmin", "mora", "rentc", "xfer", "subway", "train", "stadium", "elevated", "streetcar", "brt", "infill", "metra")})
 
 def render_icon(name, out, size=256):
     reset(); random.seed(7)
