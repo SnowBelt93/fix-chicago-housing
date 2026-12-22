@@ -1,51 +1,52 @@
-/* The living city on the home page: one looping clip of a toy Chicago in the season and hour it is right now (when.js picks it).
-   The view drifts slowly and can be dragged; picking a problem flies the camera in while the city keeps moving. A few things
-   answer a tap. Art: tools/art/chicago.py + home_pack.py -> shape/art/home/. Everything holds still for people who turn motion off. */
+/* The living city on the home page: a sharp picture of downtown in the season and hour it is right now (when.js picks it), with the traffic,
+   trains, boats and everything else that moves drawn on top (shape/live.js). The view drifts slowly and can be dragged; picking a problem flies
+   the camera in. A few things answer a tap. Art: tools/art/real -> shape/art/home/. Everything holds still for people who turn motion off. */
 (function(){
-  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), cam = $("cam"), fit = $("fit"), still = $("still"), loop = $("loop");
-  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, LITE = RM || !!(navigator.connection && navigator.connection.saveData);
-  const DIR = "/shape/art/home/", ASPECT = 2280 / 1200, clamp = (a, v, b) => Math.max(a, Math.min(b, v));
-  let at = null, turn = 0, seen = true, W = 1, H = 1, w = 1, h = 1, pan = .12, drag = null, drift = !RM;
+  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), fit = $("fit"), pins = $("pins"), still = $("still");
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, DIR = "/shape/art/home/", ASPECT = 3040 / 1600, clamp = (a, v, b) => Math.max(a, Math.min(b, v));
+  let at = null, turn = 0, seen = true, W = 1, H = 1, w = 1, h = 1, pan = .3, drag = null, drift = !RM, live = null;
   const look = () => city.dataset.look, part = i => look().split("-")[i];
 
-  /* camera: the picture always covers the screen */
+  /* camera: the picture always covers the screen. cam eases toward goal(); the picture, the markers and the drawing share it */
+  const cam = {x: 0, y: 0, z: 1}; let fly = null, t0Pan = 0, frame = 0;
   function lay(){
-    W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; fit.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`;
-    const d = Math.min(2, devicePixelRatio || 1), c = $("fx"); c.width = Math.min(2280, w * d); c.height = c.width / ASPECT; aim();
+    W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
+    if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); Object.assign(cam, goal()); fly = null; put(); if (RM) paint(performance.now());
   }
-  function aim(){
-    if (!at){ cam.style.transform = `translate(${-(w - W) * pan}px,${-Math.max(0, h - H) * pan}px)`; return; }
-    const s = fit.querySelector(`.spot[data-k=${at}]`), sx = parseFloat(s.style.left) / 100, sy = parseFloat(s.style.top) / 100, ph = W <= 640, left = !ph && sx < .3, z = ph ? 1.75 : left ? 2.3 : 2.1, tx = ph ? .5 : .66, ty = ph ? .24 : left ? .2 : .46;
-    cam.style.transform = `translate(${clamp(W - w * z, W * tx - sx * w * z, 0)}px,${clamp(H - h * z, H * ty - sy * h * z, 0)}px) scale(${z})`;
+  function goal(){
+    if (!at) return {x: -(w - W) * pan, y: -Math.max(0, h - H) * (W <= 640 ? .1 : .5), z: 1};
+    const s = pins.querySelector(`.spot[data-k=${at}]`), sx = parseFloat(s.style.left) / 100, sy = parseFloat(s.style.top) / 100, ph = W <= 640, left = !ph && sx < .3, z = ph ? 2 : 2.3, tx = ph ? .5 : .66, ty = ph ? .24 : left ? .22 : .46;
+    return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
   }
-  let gliding = false;
-  function glide(){
-    if (gliding || !drift || at || !seen || document.hidden || w <= W) return; gliding = true; const p0 = Math.asin(clamp(-1, (pan - .5) / .46, 1)), t0 = performance.now(), T_ = W <= 640 ? 15000 : 11000;
-    (function s(now){ if (!drift || at || !seen || document.hidden){ gliding = false; cam.style.transition = ""; return; } if (now - t0 > 1200){ cam.style.transition = "none"; pan = .5 + .46 * Math.sin(p0 + (now - t0 - 1200) / T_); aim(); } requestAnimationFrame(s); })(t0);
+  function put(){ const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
+  function go(ms){ fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); if (RM) paint(performance.now()); } wake(); }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
+  function paint(now){ if (live) live.draw(now, {x: cam.x, y: cam.y, k: w * cam.z / live.D.w}, RM); if (live && acts.length) stage(now); }
+  function tick(now){
+    frame = 0; if (!seen || document.hidden) return;
+    if (fly){ const u = clamp(0, (now - fly.t) / fly.ms, 1), e = ease(u), g = goal(), a = fly.a, z = a.z * (g.z / a.z) ** e, q = Math.abs(g.z - a.z) < .01 ? e : (z - a.z) / (g.z - a.z); cam.z = z; cam.x = a.x + (g.x - a.x) * q; cam.y = a.y + (g.y - a.y) * q; if (u >= 1){ fly = null; settle(now); } put(); }
+    else if (drift && !at && w > W + 8 && !drag){ pan = .5 + .46 * Math.sin(t0Pan + (now - t0Pan0) / (W <= 640 ? 24000 : 20000)); Object.assign(cam, goal()); put(); }
+    paint(now); if (live){ const p = live.train(), b = $("egT"); if (p && b && now - egAt > 120){ egAt = now; b.style.left = p[0] / 40 + "%"; b.style.top = p[1] / live.D.h * 100 + "%"; } }
+    if (!RM) wake();
   }
+  let t0Pan0 = 0, egAt = 0; const settle = now => { t0Pan = Math.asin(clamp(-1, (pan - .5) / .46, 1)); t0Pan0 = now; }, wake = () => { if (!frame && !RM) frame = requestAnimationFrame(tick); };
   let rest = 0;
   pic.addEventListener("pointerdown", e => { if (!at) drag = {x: e.clientX, pan, on: false}; });
-  addEventListener("pointermove", e => { if (!drag) return; const d = e.clientX - drag.x; if (!drag.on && Math.abs(d) < 7) return; if (!drag.on){ drag.on = true; drift = false; clearTimeout(rest); cam.style.transition = "none"; } pan = clamp(0, drag.pan - d / Math.max(1, w - W), 1); aim(); });
-  ["pointerup", "pointercancel"].forEach(n => addEventListener(n, () => { if (drag && drag.on){ cam.style.transition = ""; pic.dataset.dragged = 1; setTimeout(() => delete pic.dataset.dragged, 60); rest = setTimeout(() => { drift = !RM; glide(); }, 9000); } drag = null; }));
+  addEventListener("pointermove", e => { if (!drag) return; const d = e.clientX - drag.x; if (!drag.on && Math.abs(d) < 7) return; if (!drag.on){ drag.on = true; drift = false; clearTimeout(rest); } pan = clamp(0, drag.pan - d / Math.max(1, w - W), 1); fly = null; Object.assign(cam, goal()); put(); if (RM) paint(performance.now()); });
+  ["pointerup", "pointercancel"].forEach(n => addEventListener(n, () => { if (drag && drag.on){ pic.dataset.dragged = 1; setTimeout(() => delete pic.dataset.dragged, 60); rest = setTimeout(() => { settle(performance.now()); drift = !RM; }, 7000); } drag = null; }));
 
   function pick(k){
-    const id = ++turn; at = k; city.classList.toggle("zoom", !!k); $("whole").hidden = !k; cam.style.transition = "";
+    const id = ++turn; at = k; city.classList.toggle("zoom", !!k); $("whole").hidden = !k;
     city.querySelectorAll(".hh").forEach(e => e.hidden = e.dataset.k !== (k || "all")); city.querySelectorAll(".pi").forEach(e => e.hidden = e.dataset.k !== k);
     city.querySelectorAll(".pk").forEach(e => e.setAttribute("aria-pressed", e.dataset.k === k));
-    void cam.offsetWidth; aim(); run(); if (!k) return glide();
+    go(1500); if (!k) return;
     if (k === "budget" && !touched && !RM) setTimeout(() => id === turn && nudge(id), 900);
   }
 
-  /* the loop: only the look on screen is downloaded, and it rests when nobody can see it */
-  function run(){
-    if (LITE) return; if (!seen || document.hidden) return loop.pause();
-    const src = DIR + "city-" + look() + (innerWidth * (devicePixelRatio || 1) < 1100 && innerWidth > 640 ? "-s" : "") + ".mp4";
-    if (loop.dataset.src !== src){ loop.classList.remove("on"); loop.dataset.src = src; loop.src = src; }
-    const p = loop.play(); if (p) p.catch(() => {});
-  }
-  loop.addEventListener("playing", () => loop.classList.add("on")); addEventListener("pointerdown", () => { if (loop.paused) run(); }, {once: true});       // Low Power Mode blocks autoplay until a touch
-  document.addEventListener("visibilitychange", () => { run(); fall(); glide(); });
-  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); fall(); glide(); }).observe(pic);
+  document.addEventListener("visibilitychange", () => { settle(performance.now()); wake(); fall(); });
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; settle(performance.now()); wake(); fall(); }).observe(pic);
+  fetch(DIR + "live.json").then(r => r.json()).then(D => { live = SCLive($("live"), D, {look, get fountain(){ return fountainOn(); }}); live.size(W, H, Math.min(2, devicePixelRatio || 1)); if (RM) paint(performance.now()); wake(); }).catch(() => {});
+  const fountainOn = () => { const s = part(0), t = SCWhen.chi(new Date()), n = t.getMonth() * 100 + t.getDate(); return s === "summer" || (s === "fall" && (n < 1015 || SCWhen.season(new Date()) !== "fall")); };      // it runs from early May to mid October
 
   /* budget slider */
   const rng = $("gapR"); let touched = false, shut = false;
@@ -54,12 +55,13 @@
   rng.addEventListener("input", () => { touched = true; show(+rng.value); const done = +rng.value >= 919; if (done && !shut && window.scBurst) scBurst($("gapN")); shut = done; });
 
   /* season and hour buttons */
-  const IC = {day: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>', night: '<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>', gold: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 5.5v3M4.8 9.8l2 2M19.2 9.8l-2 2M7 21.5h10"/>',
+  const IC = {day: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>', night: '<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>', dawn: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 3v6M9.600 5.400L12 3l2.400 2.400M4.800 10.800l1.600 1.600M19.200 10.800l-1.600 1.600M7 21.500h10"/>', dusk: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 3v6M9.600 6.600L12 9l2.400-2.400M4.800 10.800l1.600 1.600M19.200 10.800l-1.600 1.600M7 21.500h10"/>',
     winter: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4l2.4 2.3L14.4 4M9.6 20l2.4-2.3 2.4 2.3"/>', fall: '<path d="M5 19C4 10 9 4.5 20 4c.4 10-4.6 16-13 14.6M5 21c.6-4.4 3.4-8 8-10"/>', spring: '<circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-3-1.600-2.400-6 0-6s3 4.400 0 6zM14.300 11.200c.700-3.400 5-4 5.700-1.800s-2.900 4.300-5.700 1.800zM13.400 14c3.400.400 5.200 4.300 3.400 5.700s-4.700-1.900-3.400-5.700zM10.600 14c1.300 3.800-1.600 7.100-3.400 5.700s0-5.300 3.400-5.700zM9.700 11.200c-2.800 2.500-6.400.400-5.700-1.800s5-1.600 5.700 1.800z"/>', summer: '<path d="M4 13a8 8 0 0 1 16 0zM12 5V3.500M12 13v6a2 2 0 0 0 4 0"/>', holiday: '<path d="M12 3l4.500 6H14l4 5h-3l3.500 4.500h-13L9 14H6l4-5H7.500zM12 18.500V21.500"/>'};
-  const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`, ORDER = {spring: "summer", green: "summer", summer: "fall", fall: "winter", winter: "spring", holiday: "spring"}, HOURS = {day: "gold", gold: "night", night: "day"};
+  const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`, ORDER = {spring: "summer", green: "summer", summer: "fall", fall: "winter", winter: "spring", holiday: "spring"}, HOURS = {dawn: "day", day: "dusk", dusk: "night", night: "dawn"};
   const nextS = () => part(0) === "fall" && SCWhen.season(new Date()) === "holiday" ? "holiday" : ORDER[part(0)];
   function icons(){ $("lkS").innerHTML = svg(nextS()); $("lkH").innerHTML = svg(HOURS[part(1)]); }
-  function wear(l){ const im = new Image(); im.onload = () => { const g = still.cloneNode(); g.removeAttribute("id"); g.alt = ""; still.after(g); g.animate([{opacity: 1}, {opacity: 0}], RM ? 1 : 700).onfinish = () => g.remove(); city.dataset.look = l; still.src = im.src; loop.classList.remove("on"); icons(); F = []; fall(); run(); }; im.src = DIR + "city-" + l + ".webp"; }
+  let worn = 0;
+  function wear(l){ const id = ++worn, im = new Image(); im.onload = () => { if (id !== worn) return; const g = still.cloneNode(); g.removeAttribute("id"); g.alt = ""; still.after(g); g.animate([{opacity: 1}, {opacity: 0}], RM ? 1 : 900).onfinish = () => g.remove(); city.dataset.look = l; still.src = im.src; icons(); F = []; fall(); if (RM) paint(performance.now()); }; im.src = DIR + "city-" + l + ".webp"; }
   $("lkS").onclick = () => wear(SCWhen.fix(nextS(), part(1))); $("lkH").onclick = () => wear(SCWhen.fix(part(0) === "green" ? "spring" : part(0), HOURS[part(1)]));
 
   /* what is in the air: snow, petals, leaves */
@@ -75,11 +77,11 @@
       requestAnimationFrame(s); })(last);
   }
 
-  /* things to find: fireworks off the pier, lightning on the tall tower, a home run, the lighthouse beam, the train's bell */
-  const fx = $("fx"), g = fx.getContext("2d"); let acts = [], playing = false;
-  function act(f, ms){ acts.push({f, ms, t0: performance.now()}); if (!playing){ playing = true; requestAnimationFrame(step); } }
-  function step(now){ g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, fx.width, fx.height); const S = fx.width / 1000; g.setTransform(S, 0, 0, S, 0, 0); acts = acts.filter(a => { const t = (now - a.t0) / a.ms; if (t >= 1) return false; if (t >= 0) a.f(t); return true; }); if (acts.length) requestAnimationFrame(step); else { playing = false; g.clearRect(0, 0, fx.width, fx.height); } }      // drawn on a 1000-wide picture
-  const spot = e => { const b = fit.querySelector(`.eg[data-e=${e}]`); return [parseFloat(b.style.left) * 10, parseFloat(b.style.top) / 100 * 1000 / ASPECT]; };
+  /* things to find: fireworks off the pier, lightning on the tall tower, the fountain's big show, a touchdown, stars over the planetarium, the train's bell */
+  let acts = [], g = null;
+  function act(f, ms){ if (live){ acts.push({f, ms, t0: performance.now()}); wake(); } }
+  function stage(now){ g = live.g; const k = w * cam.z / 1000, d = live.dpr(); g.setTransform(d * k, 0, 0, d * k, d * cam.x, d * cam.y); acts = acts.filter(a => { const t = (now - a.t0) / a.ms; if (t >= 1) return false; if (t >= 0) a.f(t); return true; }); }      // drawn on a 1000-wide picture
+  const spot = e => live.at[e].map(v => v / 4);
   const glow = (x, y, r, c, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, c); q.addColorStop(1, "rgba(0,0,0,0)"); g.globalAlpha = a; g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
   function shell(x, y, x1, y1, c, wait, big){
     const P = Array.from({length: 84}, (_, i) => [i / 84 * 6.283 + Math.random() * .12, big * (i % 3 ? .82 + Math.random() * .22 : .42 + Math.random() * .2)]);
@@ -97,20 +99,21 @@
   }
   const EGGS = {
     wheel: ["Fireworks off Navy Pier", () => fireworks(9)],
-    willis: ["Willis Tower gets hit by lightning every year", () => { const [x, y] = spot("willis"), B = [[x, y - 14]]; while (B[B.length - 1][1] > -10){ const [a, b] = B[B.length - 1]; B.push([a + (Math.random() - .5) * 13, b - 7 - Math.random() * 7]); } act(t => { const k = t < .12 || (t > .2 && t < .3) || (t > .38 && t < .62) ? 1 - t * .7 : 0; if (!k) return; g.fillStyle = `rgba(225,235,255,${.3 * k})`; g.fillRect(0, 0, 1000, 1000 / ASPECT); g.strokeStyle = `rgba(255,255,255,${k})`; g.lineJoin = "round"; [[5, .25], [1.6, 1]].forEach(([l, o]) => { g.globalAlpha = o; g.lineWidth = l; g.beginPath(); B.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); }); g.globalAlpha = 1; }, 900); }],
-    park: ["Home run!", () => { const [x, y] = spot("park"); act(t => { for (let i = 0; i < 26; i++){ const u = t - i * .009; if (u < 0) continue; g.globalAlpha = i ? .5 * (1 - i / 26) : 1; g.fillStyle = "#fff"; g.beginPath(); g.arc(x - 8 + 110 * u, y + 6 - 520 * u * (1 - u) + 34 * u, i ? 2.6 - i * .07 : 4.2, 0, 7); g.fill(); } g.globalAlpha = 1; }, 1900); }],
-    light: ["Built in 1893. Still shining.", () => { const [x, y] = spot("light"); act(t => { const a = -2.6 + t * 9, k = Math.sin(Math.PI * t), L = 330; [a, a + Math.PI].forEach(q => { const X = x + Math.cos(q) * L, Y = y + Math.sin(q) * L * .6, r = g.createLinearGradient(x, y, X, Y); r.addColorStop(0, `rgba(255,240,190,${.85 * k})`); r.addColorStop(1, "rgba(255,240,190,0)"); g.fillStyle = r; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(q - .11) * L, y + Math.sin(q - .11) * L * .6); g.lineTo(x + Math.cos(q + .11) * L, y + Math.sin(q + .11) * L * .6); g.fill(); }); }, 4200); }],
-    train: ["Ding dong. Doors closing.", () => { const [x, y] = spot("train"); [0, 260].forEach(d => setTimeout(() => act(t => { g.strokeStyle = `rgba(65,182,230,${1 - t})`; g.lineWidth = 2.4; g.beginPath(); g.arc(x, y, 5 + 26 * t, 0, 7); g.stroke(); }, 900), d)); }]};
+    willis: ["Willis Tower gets hit by lightning every year", () => { const [x, y] = spot("willis_a"), B = [[x, y]]; while (B[B.length - 1][1] > -10){ const [a, b] = B[B.length - 1]; B.push([a + (Math.random() - .5) * 13, b - 7 - Math.random() * 7]); } act(t => { const k = t < .12 || (t > .2 && t < .3) || (t > .38 && t < .62) ? 1 - t * .7 : 0; if (!k) return; g.fillStyle = `rgba(225,235,255,${.3 * k})`; g.fillRect(0, 0, 1000, 1000 / ASPECT); g.strokeStyle = `rgba(255,255,255,${k})`; g.lineJoin = "round"; [[5, .25], [1.6, 1]].forEach(([l, o]) => { g.globalAlpha = o; g.lineWidth = l; g.beginPath(); B.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); }); g.globalAlpha = 1; }, 900); }],
+    fountain: ["Buckingham Fountain shoots 150 feet up", () => live.show(), () => fountainOn() ? "" : "Buckingham Fountain is off until May"],
+    soldier: ["Touchdown!", () => { const [x, y] = spot("soldier"), C = ["#ffffff", "#41b6e6", "#ffc233", "#e4002b"]; act(t => { const u = Math.min(1, t / .5), X = x - 34 + 56 * u, Y = y + 6 - 150 * u * (1 - u); if (t < .5){ g.save(); g.translate(X, Y); g.rotate(-.9 + 1.8 * u); g.fillStyle = "#7a4326"; g.beginPath(); g.ellipse(0, 0, 4.4, 2.5, 0, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = .6; g.beginPath(); g.moveTo(-1.7, 0); g.lineTo(1.7, 0); g.stroke(); g.restore(); } else { const v = (t - .5) / .5; for (let i = 0; i < 90; i++){ const a = i * 2.4, r = (18 + (i * 37) % 52) * (1 - (1 - v) ** 2); g.globalAlpha = 1 - v * v; g.fillStyle = C[i % 4]; g.fillRect(x + Math.cos(a) * r, y - 12 + Math.sin(a) * r * .6 + 46 * v * v - 26 * v, 1.7, 1.1 + Math.abs(Math.sin(v * 14 + i))); } g.globalAlpha = 1; } }, 2800); }],
+    adler: ["The first planetarium in the Americas, 1930", () => { const [x, y] = spot("adler"), S = [[-14, -34], [4, -52], [22, -44], [34, -66], [56, -60], [66, -84], [44, -92], [34, -66]], X0 = Math.max(x, 24) + 4; act(t => { const k = Math.min(1, t * 6, (1 - t) * 5), q = g.createRadialGradient(x, y - 40, 10, x, y - 40, 190); q.addColorStop(0, `rgba(8,14,46,${.8 * k})`); q.addColorStop(1, "rgba(8,14,46,0)"); g.fillStyle = q; g.fillRect(x - 200, y - 240, 400, 400); for (let i = 0; i < 60; i++){ const a = i * 2.4, r = 12 + (i * 53) % 130; g.globalAlpha = k * (.35 + .6 * Math.abs(Math.sin(t * 9 + i))); g.fillStyle = "#fff"; g.fillRect(x + Math.cos(a) * r, y - 40 + Math.sin(a) * r * .7, 1, 1); } g.globalAlpha = k; const n = Math.min(S.length - 1, t * 1.8 * (S.length - 1)); g.strokeStyle = "rgba(150,200,255,.9)"; g.lineWidth = .8; g.beginPath(); S.forEach(([a, b], i) => { if (i > n) return; i ? g.lineTo(X0 + a, y + b) : g.moveTo(X0 + a, y + b); }); g.stroke(); S.forEach(([a, b], i) => { if (i <= n) glow(X0 + a, y + b, 5, "#dff0ff", k); }); g.globalAlpha = 1; }, 4600); }],
+    train: ["Ding dong. Doors closing.", () => { const p = live.train(), [x, y] = p ? [p[0] / 4, p[1] / 4] : spot("train"); [0, 260].forEach(d => setTimeout(() => act(t => { g.strokeStyle = `rgba(65,182,230,${1 - t})`; g.lineWidth = 2.4; g.beginPath(); g.arc(x, y, 3 + 20 * t, 0, 7); g.stroke(); }, 900), d)); }]};
   let found; try { found = new Set(JSON.parse(localStorage.getItem("sc-home-found") || "[]")); } catch(_) { found = new Set(); }
   let hush = 0;
   function egg(k){
-    const [t, f] = EGGS[k]; if (!RM) f(); const fresh = !found.has(k); found.add(k); try { localStorage.setItem("sc-home-found", JSON.stringify([...found])); } catch(_) {}
+    if (!live) return; let [t, f, off] = EGGS[k]; const no = off && off(); if (no) t = no; else if (!RM) f(); const fresh = !found.has(k); found.add(k); try { localStorage.setItem("sc-home-found", JSON.stringify([...found])); } catch(_) {}
     const e = $("egg"), n = Object.keys(EGGS).length; e.hidden = true; e.textContent = t; if (fresh){ const s = document.createElement("small"); s.textContent = found.size === n ? "You found all " + n + " surprises" : "Surprise " + found.size + " of " + n; e.append(s); } void e.offsetWidth; e.hidden = false; clearTimeout(hush); hush = setTimeout(() => e.hidden = true, 3600);
   }
-  { const d = SCWhen.chi(new Date()), m = d.getMonth(), hr = d.getHours(); if (!RM && ((m === 6 && d.getDate() === 4 && hr >= 21) || (m === 0 && d.getDate() === 1 && hr === 0) || (part(0) === "summer" && [3, 6].includes(d.getDay()) && hr === 21))) setTimeout(() => fireworks(14), 2500); }      // summer Wednesdays and Saturdays, the Fourth, New Year
+  { const d = SCWhen.chi(new Date()), m = d.getMonth(), hr = d.getHours(); if (!RM && ((m === 6 && d.getDate() === 4 && hr >= 21) || (m === 0 && d.getDate() === 1 && hr === 0) || (part(0) === "summer" && (d.getDay() === 3 ? hr === 21 : d.getDay() === 6 && hr === 22)))) setTimeout(() => live && fireworks(14), 4000); }      // summer Wednesdays and Saturdays, the Fourth, New Year
 
   city.addEventListener("click", e => { if (pic.dataset.dragged) return; const g_ = e.target.closest(".eg"); if (g_) return egg(g_.dataset.e); const b = e.target.closest(".pk,.spot"); if (b) pick(at === b.dataset.k && b.matches(".pk") ? null : b.dataset.k); });
   $("whole").onclick = () => pick(null); addEventListener("keydown", e => { if (e.key === "Escape" && at) pick(null); });
-  city.querySelectorAll(".pk").forEach(b => { const s = fit.querySelector(`.spot[data-k=${b.dataset.k}]`); b.onpointerenter = e => { if (e.pointerType === "mouse") s.classList.add("hot"); }; b.onpointerleave = () => s.classList.remove("hot"); });
-  new ResizeObserver(lay).observe(pic); icons(); lay(); fall(); show(0); glide(); setInterval(() => { if (!at && SCWhen.look === look()){ const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } } }, 6e4);
+  city.querySelectorAll(".pk").forEach(b => { const s = pins.querySelector(`.spot[data-k=${b.dataset.k}]`); b.onpointerenter = e => { if (e.pointerType === "mouse") s.classList.add("hot"); }; b.onpointerleave = () => s.classList.remove("hot"); });
+  new ResizeObserver(lay).observe(pic); icons(); lay(); settle(performance.now()); fall(); show(0); wake(); setInterval(() => { if (!at && SCWhen.look === look()){ const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } } }, 6e4);
 })();

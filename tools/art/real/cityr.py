@@ -2,7 +2,7 @@
 import bpy,json,sys,math,os
 bpy.ops.wm.read_factory_settings(use_empty=True)
 from skin import *
-import random
+import random,looks
 def water():
     """lake water: slow color change and fine ripples"""
     m=mat('#6aa6c4',.1,.6); 
@@ -27,7 +27,7 @@ def ground(D,ST):
             k=(15-run%15)%15
             while k<L: q=(a+u[0]*k,b+u[1]*k); G.box(E,q,v,6.4,.6,5.6,6.3); [G.box(E,(q[0]+v[0]*s*2.9,q[1]+v[1]*s*2.9),u,.5,.5,0,5.7) for s in(-1,1)]; k+=15
             run+=L
-    G.make('el'); detail.bridges(ST); detail.trains(ST); detail.cars(ST['cars']); se=os.environ.get('SEASON','summer'); detail.trees(ST['trees'],se); detail.boats(ST['boats'],se)
+    G.make('el'); detail.bridges(ST); LV=os.environ.get('LIVE'); LV or detail.trains(ST); detail.cars([c for c in ST['cars'] if not LV or len(c)<6]); detail.trees(ST['trees'],looks.LEAF); detail.boats(ST['boats'],'summer' if looks.SEASON in('summer','fall') else 'winter',live=LV)
 RO=['#a3a29d','#b7b5ae','#8b8b89','#c9c7c0','#9a958c','#7f7e7c','#bab09f']
 def town(T,skip=lambda p:False):
     G=Sk(); seen=set(); gar=json.load(open('garages.json')); top=[]
@@ -61,15 +61,15 @@ def town(T,skip=lambda p:False):
     if top: detail.cars(top); print('roof cars',len(top))
     return G.make('town')
 def cam(out,az,el,wd,cx,cy,w,h,sm,sun=(-50,44)):
-    scene(None,(cx,cy,0),az,el,wd,w,h,out,sm,sun)
+    scene(None,(cx,cy,0),az,el,wd,w,h,out,sm,looks.SUN)
 if __name__=='__main__':
     out,az,el,wd,cx,cy,w,h,sm=sys.argv[1],*map(float,sys.argv[2:7]),*map(int,sys.argv[7:10]); D=json.load(open('city.json')); SD=json.load(open('streets.json'))
     if wd<2600:                                                                                    # leave out what is far outside the picture
-        near=lambda x,y:math.hypot(x-cx,y-cy)<wd*1.25
+        near=lambda x,y,m=0:math.hypot(x-cx,y-cy)<wd*1.25
         for k in('cars','trees','boats'): SD[k]=[t for t in SD[k] if near(t[0],t[1])]
         for k in('w','y'): SD['paint'][k]=[t for t in SD['paint'][k] if near(t[0],t[1])]
     else:                                                                                          # whole city: only what the camera can see, with simpler trees
-        import detail; detail.ICO=0; a_=math.radians(az); sn=math.sin(math.radians(el))
+        import detail; detail.ICO=int(os.environ.get('ICO',0)); a_=math.radians(az); sn=math.sin(math.radians(el))
         def near(x,y,m=120): X,Y=x-cx,y-cy; return abs(-X*math.sin(a_)+Y*math.cos(a_))<wd/2+m and abs(X*math.cos(a_)+Y*math.sin(a_))*sn<wd*h/w/2+m
         for k in('cars','trees','boats'): SD[k]=[t for t in SD[k] if near(t[0],t[1])]
         for k in('w','y'): SD['paint'][k]=[t for t in SD['paint'][k] if near(t[0],t[1])]
@@ -79,10 +79,12 @@ if __name__=='__main__':
     town(T)
     if os.environ.get('LM',1)!='0':
         import soldier,lake; Gs=[soldier.soldier(json.load(open('sf.json')))]
-        for f,_ in lake.ALL.values(): g=Mesh(); f(g); Gs.append(g)
+        for n_,(f,_) in lake.ALL.items(): g=Mesh(); f(g,0) if n_=='fountain' and os.environ.get('LIVE') else f(g); Gs.append(g)
         try:
             import towers; Gs+=[towers.all_()]
         except ImportError as e: print(e)
         for g in Gs:
             for q in g.make('lm'): q.location=(0,0,1.0)
+    if os.environ.get('EXPORT'): import export; export.run(out,az,el,wd,cx,cy,w,h,SD); sys.exit()
+    looks.apply(SD,[l for l in json.load(open('flow.json')) if near(*l[0][len(l[0])//2],wd)])
     cam(out,az,el,wd,cx,cy,w,h,sm)

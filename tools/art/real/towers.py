@@ -1,4 +1,5 @@
 """Downtown landmarks on their mapped outlines, with published heights. Faces from photos. No lettering or signs."""
+import os
 from skin import *
 from lake import Fr,pyr,inset,face_windows
 import json,random
@@ -276,7 +277,7 @@ def pier(G):
         for r,t in((R,.42),(R-2.6,.26)): [G.bar(wh,P(2*math.pi*k/N,r,x),P(2*math.pi*(k+1)/N,r,x),t) for k in range(N)]
         [G.bar(wh,P(2*math.pi*k/21,R-2.6,x),P(2*math.pi*k/21,1.6,x*1.4),.13,5) for k in range(21)]; [G.bar(wh,P(2*math.pi*k/N,R,x),P(2*math.pi*(k+.5)/N,R-2.6,x),.13,4) for k in range(N)]
         [G.bar(wh,(c[0]+x*4.6,c[1]+s*15,z),(c[0]+x*1.5,c[1],c[2]),.75,8) for s in(-1,1)]
-    G.bar(st,(c[0]-3.6,c[1],c[2]),(c[0]+3.6,c[1],c[2]),1.5,12); [G.box(mat('#2f4f86',.35,.6),P(2*math.pi*k/N,R+1.5,0)[:2],(1,0),3.4,2.2,P(2*math.pi*k/N,R+1.5,0)[2]-1.3,P(2*math.pi*k/N,R+1.5,0)[2]+1.2) for k in range(N)]; G.box(li,(1685,1072),(1,0),24,44,0,2.4)
+    G.bar(st,(c[0]-3.6,c[1],c[2]),(c[0]+3.6,c[1],c[2]),1.5,12); os.environ.get('LIVE') or [G.box(mat('#2f4f86',.35,.6),P(2*math.pi*k/N,R+1.5,0)[:2],(1,0),3.4,2.2,P(2*math.pi*k/N,R+1.5,0)[2]-1.3,P(2*math.pi*k/N,R+1.5,0)[2]+1.2) for k in range(N)]; G.box(li,(1685,1072),(1,0),24,44,0,2.4)
     # tented stage, halls with white vaults, the hotel along the south side
     G.box(st,(1747,1074),(1,0),76,48,0,8)
     for i in range(3): x=1722+i*25; [G.add(wh,[(x-12.5,1050,9),(x+12.5,1050,9),(x+12.5,1098,9),(x-12.5,1098,9),(x,1074,25)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)])]; G.cyl(wh,x,1074,8,28,.3,.15,6)

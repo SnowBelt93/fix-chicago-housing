@@ -12,7 +12,7 @@ ST={
  'dark':('#45413d','#2b3238',1.8,3.7,.74,.66,.45,.2),'black':('#26272a','#2f3840',1.7,3.8,.7,.62,.4,.3),'bronze':('#5d4f42','#3a3b3a',1.8,3.6,.74,.66,.45,.25),'green':('#8fb0a2','#4a8274',1.6,3.8,.88,.8,.3,.1),
  'condo':('#d8d6cf','#6f93a6',4.2,3.0,.84,.66,.7,0),'condo2':('#bdb8ad','#5b7b8c',4.2,3.0,.8,.64,.75,0),
 }
-SM={}
+SM={}; SHOPS=0
 def skin(name,wall=None,glass=None,bay=None,floor=None,wx=None,wz=None,rough=None,metal=None):
     """returns (material, bay, floor); any piece of a style can be overridden"""
     v=[o if o is not None else d for o,d in zip((wall,glass,bay,floor,wx,wz,rough,metal),ST[name])]; k='sk'+repr(v)
@@ -32,7 +32,7 @@ def skin(name,wall=None,glass=None,bay=None,floor=None,wx=None,wz=None,rough=Non
     g=N.new('ShaderNodeMix'); g.data_type='RGBA'; g.inputs[6].default_value=[x*.78 for x in lin(v[1])[:3]]+[1]; g.inputs[7].default_value=[min(1,x*1.3+.01) for x in lin(v[1])[:3]]+[1]; L.new(wn.outputs[0],g.inputs[0])
     mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; L.new(mask,mx.inputs[0]); mx.inputs[6].default_value=lin(v[0]); L.new(g.outputs[2],mx.inputs[7]); L.new(mx.outputs[2],b.inputs['Base Color'])
     L.new(M('ADD',M('MULTIPLY',mask,.16-v[6]),v[6]),b.inputs['Roughness']); b.inputs['Metallic'].default_value=v[7]; b.inputs['Specular IOR Level'].default_value=.45
-    m['mask']=1; SM[k]=(m,v[2],v[3]); return SM[k]
+    import looks; looks.windows(m,N,L,b,mask,c.outputs[0]); m['mask']=1; SM[k]=(m,v[2],v[3]); return SM[k]
 class Sk(Mesh):
     """Mesh plus walls with window coordinates"""
     def __init__(s): super().__init__(); s.w={}

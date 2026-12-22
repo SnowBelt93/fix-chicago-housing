@@ -622,3 +622,9 @@ html body main :is(.card,.lvg,.sec) h3:not(.lv *):not(.paper *){font-size:16px}
   html body main.sc-rail :is(.sc-card p,.sc-card li){font-size:12.5px !important}
   html body main.sc-rail .sc-card :is(div,figure){overflow:visible !important}
 }
+
+/* ONE CORNER OF THE CITY (Dec. 22, 2026): a band across the top of a reading page, drawn by corner.js + live.js.
+   <div class="sc-corner" data-v="hall"><img alt=""><canvas></canvas></div> right before <main>; the page header below it has no clay picture. */
+.sc-corner{position:relative;height:clamp(170px,23vw,300px);overflow:hidden;background:#aebfca} .sc-corner img{position:absolute;left:0;top:0;max-width:none;display:block} .sc-corner canvas{position:absolute;inset:0;width:100%;height:100%}
+.sc-corner ~ main .sc-pghead{grid-template-columns:minmax(0,1fr) !important} html body .sc-corner ~ main .sc-pghead .sc-pgart{display:none !important}
+@media print{.sc-corner{display:none}}

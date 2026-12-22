@@ -88,7 +88,10 @@ def trees(T,season='summer',near=None):
         if cl:
             for x,y,z,r,sh in (((0,0,5.6,3.3,1.0),(1.5,.6,4.6,2.1,.93),(-1.2,-1,4.8,2.2,.95)),((0,0,5.2,3.0,1.0),(.6,-1.3,6.6,2.0,1.06)),((0,0,6.2,2.7,1.0),(.2,.2,4.2,2.5,.92),(-.2,.1,8.0,1.7,1.07)),((0,0,5.0,3.5,1.0),(-1.6,.7,5.9,2.0,1.05),(1.4,-1,5.5,2.1,.97)))[k]: K.poly([(x+a*r*(.9+rn.random()*.2),y+b*r*(.9+rn.random()*.2),z+c*r*.86*(.9+rn.random()*.2)) for a,b,c in v],f,float(sh))
         else:
-            for j in range(9): a=j*2.4; h=3+j*.5; K.poly([(0,0,h-.6),(.12,.05,h-.6),(math.cos(a)*(2.6-j*.12),math.sin(a)*(2.6-j*.12),h+2.2)],[(0,1,2)],tr)
+            K.cone(0,0,3.2,8.4,.2,.05,4,tr)
+            for j in range(26):                                                                   # bare branches
+                a=j*2.4+k; h=2.6+j*.17; r=(3.0-j*.055)*(.85+rn.random()*.3); u=(math.cos(a),math.sin(a)); e=(u[0]*r,u[1]*r,h+1.5+rn.random()*1.3); K.poly([(0,0,h),(-u[1]*.17+u[0]*r*.5,u[0]*.17+u[1]*r*.5,h+.9),e,(u[1]*.17+u[0]*r*.5,-u[0]*.17+u[1]*r*.5,h+.9)],[(0,1,2,3)],'#7d6a58')
+                for t in(-1,1): b=a+t*.6; m=(u[0]*r*.55,u[1]*r*.55,h+1); K.poly([m,(m[0]+.12,m[1]+.12,m[2]+.1),(m[0]+math.cos(b)*r*.5,m[1]+math.sin(b)*r*.5,m[2]+1.3)],[(0,1,2)],'#8a7866')
         pal=[rgb(c) for c in cl] if cl else [rgb(tr)]*4; C=[]
         for t in P: q=pal[(k+int(t[0]*7+t[1]*3))%4]; j=.88+rn.random()*.24; C.append([min(1,x*j) for x in q])
         scatter(K,[(t[0],t[1],1.0,rn.random()*6.28,t[2]*.92) for t in P],vmat('leaf',.9,.15),'trees',C)
@@ -97,14 +100,15 @@ def cars(C,k=1.18):
     b=Kit(); b.box(-2.3,2.3,-.95,.95,.35,1.0,None,.12,.08); b.box(-1.35,1.05,-.84,.84,1.0,1.62,'#27313a',.42,.12); b.box(-1.0,.62,-.74,.74,1.6,1.66,None); [b.box(x-.33,x+.33,s*.93-.1,s*.93+.1,0,.62,'#1c1d1f') for x in(-1.45,1.45) for s in(-1,1)]; b.box(2.2,2.34,-.75,.75,.6,.82,'#f6f1da'); b.box(-2.34,-2.2,-.75,.75,.6,.82,'#a3322c')
     u=Kit(); u.box(-6,6,-1.28,1.28,.4,3.1,'#e9ebeb',.1,.06); u.box(-5.7,5.8,-1.31,1.31,1.5,2.5,'#2a3640'); u.box(-6.02,6.02,-1.3,1.3,.7,1.05,'#2b5da0'); u.box(-3,1,-.8,.8,3.1,3.4,'#cfd3d4'); [u.box(x-.5,x+.5,s*1.25-.1,s*1.25+.1,0,.95,'#1c1d1f') for x in(-3.6,3.7) for s in(-1,1)]
     t=Kit(); t.box(-3.9,1.6,-1.2,1.2,.8,3.5,'#eceae4'); t.box(1.75,3.9,-1.1,1.1,.5,2.5,None,.3,.1); t.box(2.9,3.7,-1.0,1.0,1.6,2.4,'#27313a'); [t.box(x-.48,x+.48,s*1.1-.12,s*1.1+.12,0,.95,'#1c1d1f') for x in(-2.7,2.8) for s in(-1,1)]
-    for q,n in((b,'car'),(u,'bus'),(t,'truck')): P=[c for c in C if c[3]==n]; scatter(q,[(c[0],c[1],c[5] if len(c)>5 else Z['road'],c[2],k if n=='car' else 1.05) for c in P],vmat('paintwork',.32,.6),n,[rgb(CAR[c[4]]) for c in P])
-def boats(B,season='summer'):
+    for q,n in((b,'car'),(u,'bus'),(t,'truck')): P=[c for c in C if c[3]==n]; scatter(q,[(c[0],c[1],c[5] if len(c)>5 and c[5]!='m' else Z['road'],c[2],k if n=='car' else 1.05) for c in P],vmat('paintwork',.32,.6),n,[rgb(CAR[c[4]]) for c in P])
+def boats(B,season='summer',live=None):
     if season=='winter': return
     w='#f3f4f2'; m=Kit(); hull=[(-4.6,-1.5),(2.2,-1.5),(5.2,0),(2.2,1.5),(-4.6,1.5)]; H=lambda K,p,z0,z1,c,s=.86:K.poly([(x*s,y*s,z0) for x,y in p]+[(x,y,z1) for x,y in p],[tuple(range(len(p),2*len(p)))]+[(i,(i+1)%len(p),len(p)+(i+1)%len(p),len(p)+i) for i in range(len(p))],c)
     H(m,hull,0,1.3,w); m.box(-3.6,1.2,-1.0,1.0,1.3,2.5,w,.5,.15); m.box(-2.6,1.0,-1.03,1.03,1.65,2.2,'#2a3a48',.35,.1); m.box(-4.4,-3.6,-1.1,1.1,1.3,1.5,'#b98d62')
     s=Kit(); H(s,[(-4.8,-1.1),(1.5,-1.4),(5.2,0),(1.5,1.4),(-4.8,1.1)],0,1.1,w); s.box(-2.2,1.6,-.75,.75,1.1,1.7,'#dfe4e6',.3,.1); s.cone(.7,0,1.1,13.5,.13,.07,5,'#c9ced1'); s.box(-3.6,.6,-.16,.16,2.1,2.5,'#2f4f86'); 
     for q,n in((m,'motor'),(s,'sail')): scatter(q,[(b[0],b[1],.7,b[2],b[4]) for b in B if b[3]==n],vmat('hull',.4,.5),n,[rgb(w)]*sum(b[3]==n for b in B))
     f=Kit(); H(f,[(-5.2,-1.3),(1.5,-1.6),(5.8,0),(1.5,1.6),(-5.2,1.3)],0,1.2,w); f.cone(.8,0,1.2,16,.13,.07,5,'#c9ced1'); f.poly([(.6,.1,2.4),(-4.6,1.2,2.6),(.7,0,15.6)],[(0,1,2)],'#fbfbf8'); f.poly([(1.0,0,2.2),(5.4,-.2,1.6),(.9,0,13.5)],[(0,1,2)],'#f4f5f2')
+    if live: return                                                                              # the page draws these
     rn=random.Random(12); P=[]; 
     while len(P)<30:
         x,y=1500+rn.random()*1900,-1500+rn.random()*3000

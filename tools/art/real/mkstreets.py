@@ -99,7 +99,7 @@ for i,y in enumerate(ways):
                 s=rn.expovariate(1/dens)
                 while s<z.length-3:
                     if s>3:
-                        p,q2=z.interpolate(s-.5),z.interpolate(s+.5); dx,dy=q2.x-p.x,q2.y-p.y; d=math.hypot(dx,dy) or 1; dx,dy=dx/d,dy/d; bus=y['h'] in('secondary','primary') and rn.random()<.045; cars.append([round((p.x+q2.x)/2-dy*o_,1),round((p.y+q2.y)/2+dx*o_,1),round(math.atan2(dy*dr,dx*dr),3),'bus' if bus else 'truck' if rn.random()<.05 else 'car',rn.randrange(PAL)])
+                        p,q2=z.interpolate(s-.5),z.interpolate(s+.5); dx,dy=q2.x-p.x,q2.y-p.y; d=math.hypot(dx,dy) or 1; dx,dy=dx/d,dy/d; bus=y['h'] in('secondary','primary') and rn.random()<.045; cars.append([round((p.x+q2.x)/2-dy*o_,1),round((p.y+q2.y)/2+dx*o_,1),round(math.atan2(dy*dr,dx*dr),3),'bus' if bus else 'truck' if rn.random()<.05 else 'car',rn.randrange(PAL),'m'])
                     s+=7.5+rn.expovariate(1/dens)
             if y['park']>=2 and not y['br']:                                                        # parked cars at the curb
                 for sd in(-1,1):
@@ -108,6 +108,47 @@ for i,y in enumerate(ways):
                         if rn.random()<.42: p,q2=z.interpolate(s-.5),z.interpolate(s+.5); dx,dy=q2.x-p.x,q2.y-p.y; d=math.hypot(dx,dy) or 1; dx,dy=dx/d,dy/d; o_=sd*(y['w']/2-1.05); cars.append([round(p.x-dy*o_,1),round(p.y+dx*o_,1),round(math.atan2(dy,dx)+(0 if (sd<0 or y['one']) else math.pi),3),'car',rn.randrange(PAL)])
                         s+=6.4
 print('lanes',{k:len(v) for k,v in P.items()},'cars',len(cars))
+# ---- lanes the home page drives cars along: whole streets, in the direction of travel
+def chains(Y):
+    """joins pieces of one street end to end, keeping the direction of one-way streets"""
+    k=lambda p:(round(p[0],1),round(p[1],1)); st={}
+    for i,y in enumerate(Y): st.setdefault(k(y['l'].coords[0]),[]).append(i)
+    into={}
+    for i,y in enumerate(Y): into.setdefault(k(y['l'].coords[-1]),[]).append(i)
+    used=set(); out=[]
+    for i in sorted(range(len(Y)),key=lambda i:len(into.get(k(Y[i]['l'].coords[0]),[]))>0):
+        if i in used: continue
+        c=list(Y[i]['l'].coords); used.add(i); w=[Y[i]]
+        while True:
+            a,b=c[-2],c[-1]; n=[j for j in st.get(k(b),[]) if j not in used and Y[j]['l'].coords[1]!=a]
+            if not n: break
+            g=lambda j:(lambda e:abs(math.remainder(math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0])-math.atan2(b[1]-a[1],b[0]-a[0]),2*math.pi)))(Y[j]['l'].coords[:2]); j=min(n,key=g)
+            if g(j)>.9: break
+            used.add(j); c+=list(Y[j]['l'].coords)[1:]; w.append(Y[j])
+        out.append((LineString(c),w))
+    return out
+FL=[]; RANK={'motorway':3,'trunk':3,'primary':2,'secondary':1,'tertiary':0}; grp={}
+for y in ways:
+    h=y['h'].replace('_link','')
+    if h in RANK and not y['link']: grp.setdefault((y['t'].get('name') or y['t'].get('ref') or '',h,y['one']),[]).append(y)
+for (nm,h,one),Y in grp.items():
+    Z=[]
+    if one: Z=chains(Y)
+    else:
+        from shapely.ops import linemerge
+        m=linemerge([y['l'] for y in Y]); Z=[(z,Y) for z in getattr(m,'geoms',[m])]
+    for z,w in Z:
+        if z.length<60: continue
+        n=round(sorted(y['n'] for y in w)[len(w)//2]); lw=w[0]['lw']; z=z.simplify(.5)
+        for o_,dr in ([((k+.5-n/2)*lw,1) for k in range(n)] if one else [(-(k+.5)*lw,1) for k in range(max(1,n//2))]+[((k+.5)*lw,-1) for k in range(max(1,n//2))]):
+            try: q=off(z,o_)
+            except Exception: continue
+            for g in getattr(q,'geoms',[q]):
+                if g.geom_type!='LineString' or g.length<50: continue
+                c=[[round(a,1),round(b,1)] for a,b in g.coords]
+                if (c[0][0]-z.coords[0][0])**2+(c[0][1]-z.coords[0][1])**2>(c[-1][0]-z.coords[0][0])**2+(c[-1][1]-z.coords[0][1])**2: c=c[::-1]
+                FL.append([c if dr>0 else c[::-1],RANK[h]])
+json.dump(FL,open('flow.json','w'),separators=(',',':')); print('lanes for driving',len(FL),round(sum(LineString(c).length for c,_ in FL)/1000),'km')
 # ---- crosswalks where the map has them: bars laid along the traffic
 nx=0; rt=STRtree(road_)
 for x in S['cross']:
@@ -171,6 +212,7 @@ for y in city:
             if rn.random()<.5 and V.contains(c) and not ROAD.contains(c) and clear(c,1.2) and not len(have.query(c.buffer(14))): T.append([round(c.x,1),round(c.y,1),round(.55+rn.random()*.4,2),rn.randrange(4)])
             s+=11
 print('trees',n0,len(T))
+XM=unary_union([y['l'] for y in ways if y['t'].get('name') in('North Michigan Avenue','South Michigan Avenue','North State Street','South State Street','East Wacker Drive','West Wacker Drive')]).buffer(24); prepare(XM); XT=[t[:3] for t in T if XM.contains(Point(t[0],t[1])) and -1200<t[1]<1750 and t[0]<620]; print('trees with holiday lights',len(XT))
 # ---- river bridges: where a street deck crosses the water
 BR=[]; rv=river.difference(box(1100,-4400,3000,4500)).buffer(0)
 for y in ways:
@@ -209,4 +251,4 @@ for i in range(17):                                                             
         if lake.contains(Point(x,y).buffer(12)) and not pier.buffer(6).contains(Point(x,y)) and rn.random()<.75: boats.append([round(x,1),round(y,1),round(.5+rn.random()*.3,3),rn.choice(['sail','sail','motor']),round(.8+rn.random()*.5,2)])
 print('boats',len(boats))
 pol=lambda g,a=3:[[[[round(x,1),round(y,1)] for x,y in r.coords[:-1]] for r in [q.exterior,*[i for i in q.interiors if Polygon(i).area>1.5]]] for q in getattr(g.simplify(.18),'geoms',[g.simplify(.18)]) if q.geom_type=='Polygon' and q.area>a]
-json.dump(dict(road=pol(ROAD),svc=pol(SVC),lot=pol(LOT,40),walk=pol(WALK,6),path=pol(PATH),garden=pol(garden),yard=pol(YARD,20),courts=courts,paint=P,cars=cars,trees=T,bridges=BR,rbridges=RB,boats=boats,tracks=[[[round(a,1),round(b,1)] for a,b in z.coords] for l in tracks for z in [l.intersection(V)] if z.geom_type=='LineString' and z.length>3],el=[[[round(a,1),round(b,1)] for a,b in l.coords] for t,l in el if LAY(t)>=0 and l.intersects(V)]),open('streets.json','w'),separators=(',',':'))
+json.dump(dict(road=pol(ROAD),svc=pol(SVC),lot=pol(LOT,40),walk=pol(WALK,6),path=pol(PATH),garden=pol(garden),yard=pol(YARD,20),courts=courts,paint=P,cars=cars,trees=T,xmas=XT,bridges=BR,rbridges=RB,boats=boats,tracks=[[[round(a,1),round(b,1)] for a,b in z.coords] for l in tracks for z in [l.intersection(V)] if z.geom_type=='LineString' and z.length>3],el=[[[round(a,1),round(b,1)] for a,b in l.coords] for t,l in el if LAY(t)>=0 and l.intersects(V)]),open('streets.json','w'),separators=(',',':'))
