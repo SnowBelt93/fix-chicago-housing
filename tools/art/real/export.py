@@ -36,6 +36,7 @@ def run(out,az,el,wd,cx,cy,w,h,SD):
     print('lanes',len(lanes),sum(math.dist(l[1:3],l[-2:]) for l in lanes))
     # trains: walk the tracks, always going as straight as possible
     def walks(T,mn,n,z,name):
+        mn=min(mn,wd*.4)
         key=lambda p:(round(p[0]),round(p[1])); st={}
         for i,l in enumerate(T): st.setdefault(key(l[0]),[]).append((i,0)); st.setdefault(key(l[-1]),[]).append((i,1))
         used=set(); O=[]

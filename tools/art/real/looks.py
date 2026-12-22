@@ -25,7 +25,7 @@ def snow():
         n=m.name.split('|')[0]; k={'#7d8288':.10,'#8f9296':.5,'#878b90':.45,'#d2cec3':.62,'#4e4d4d':.1,'#85776a':.45,'#a99e8f':.75,'#f2f2ee':0,'#e6b93c':0,'#7fb3ad':.95}.get(n,.94)
         if m.name=='leaf': k=.35
         if not k: continue
-        N=m.node_tree.nodes; L=m.node_tree.links; g=N.new('ShaderNodeNewGeometry'); s=N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Normal'],s.inputs[0]); r=N.new('ShaderNodeMapRange'); r.interpolation_type='SMOOTHSTEP'; r.inputs[1].default_value=.35; r.inputs[2].default_value=.8; L.new(s.outputs[2],r.inputs[0])
+        N=m.node_tree.nodes; L=m.node_tree.links; g=N.new('ShaderNodeNewGeometry'); s=N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Normal'],s.inputs[0]); r=N.new('ShaderNodeMapRange'); r.interpolation_type='SMOOTHSTEP'; r.inputs[1].default_value=.35; r.inputs[2].default_value=.8; r.inputs[3].default_value=.92 if n in('#93bd74','#e3d3ab','#c9c5ba','#7fae62') else 0; L.new(s.outputs[2],r.inputs[0])
         z=N.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=.05; z.inputs['Detail'].default_value=3; L.new(g.outputs['Position'],z.inputs['Vector']); q=N.new('ShaderNodeMapRange'); q.inputs[1].default_value=.3; q.inputs[2].default_value=.62; q.inputs[3].default_value=k*.72; q.inputs[4].default_value=k; L.new(z.outputs[0],q.inputs[0]); f=N.new('ShaderNodeMath'); f.operation='MULTIPLY'; L.new(r.outputs[0],f.inputs[0]); L.new(q.outputs[0],f.inputs[1])
         x=N.new('ShaderNodeMix'); x.data_type='RGBA'; i=b.inputs['Base Color']
         if i.is_linked: L.new(i.links[0].from_socket,x.inputs[6])

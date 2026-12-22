@@ -42,7 +42,7 @@ def streets(D):
 def courts(C):
     G=Mesh(); wh=mat('#f4f4f0',.8); col={'tennis':('#4d7fa3','#5d9a6c'),'pickleball':('#4d7fa3','#5d9a6c'),'basketball':('#b06f56','#8b5a49'),'beachvolleyball':('#e3d3ab','#e3d3ab'),'soccer':('#78b159','#78b159'),'running':('#b5604c','#b5604c'),'athletics':('#b5604c','#b5604c')}
     for ci,(r,s,l) in enumerate(C):
-        dz=ci%9*.003
+        dz=ci%61*.0006
         P=Polygon(r).buffer(0); s=s.split(';')[0]
         if P.is_empty or P.geom_type!='Polygon': continue
         if s in('baseball','softball'):
@@ -53,11 +53,11 @@ def courts(C):
             continue
         a,b=col.get(s,('#86b567','#86b567')); m=mat(a,.9)
         if s in('running','athletics') and l=='track': 
-            i=P.buffer(-8); G.prism(m,RG(P),1.2,1.33); [G.prism(mat('#78b159',.95),RG(g),1.2,1.38) for g in getattr(i,'geoms',[i]) if g.geom_type=='Polygon' and g.area>50]; continue
-        G.prism(mat(b,.9),RG(P),1.2,1.33); i=P.buffer(-max(1.2,P.area**.5*.06),join_style=2)
+            i=P.buffer(-8); G.prism(m,RG(P),1.2,1.33+dz); [G.prism(mat('#78b159',.95),RG(g),1.2,1.38+dz) for g in getattr(i,'geoms',[i]) if g.geom_type=='Polygon' and g.area>50]; continue
+        G.prism(mat(b,.9),RG(P),1.2,1.33+dz); i=P.buffer(-max(1.2,P.area**.5*.06),join_style=2)
         if i.is_empty or i.geom_type!='Polygon' or s=='beachvolleyball': continue
-        G.prism(m,RG(i),1.2,1.37); o=i.difference(i.buffer(-.32,join_style=2)); [G.prism(wh,RG(g),1.2,1.42) for g in getattr(o,'geoms',[o]) if g.geom_type=='Polygon']
-        q=list(i.minimum_rotated_rectangle.exterior.coords)[:4]; e=(q[0],q[1],q[2],q[3]) if math.dist(q[0],q[1])>math.dist(q[1],q[2]) else (q[1],q[2],q[3],q[0]); m0=((e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2); m1=((e[2][0]+e[3][0])/2,(e[2][1]+e[3][1])/2); L=math.dist(m0,m1); u=((m1[0]-m0[0])/L,(m1[1]-m0[1])/L); G.box(wh,((m0[0]+m1[0])/2,(m0[1]+m1[1])/2),u,L,.32,1.2,1.42)
+        G.prism(m,RG(i),1.2,1.37+dz); o=i.difference(i.buffer(-.32,join_style=2)); [G.prism(wh,RG(g),1.2,1.42+dz) for g in getattr(o,'geoms',[o]) if g.geom_type=='Polygon']
+        q=list(i.minimum_rotated_rectangle.exterior.coords)[:4]; e=(q[0],q[1],q[2],q[3]) if math.dist(q[0],q[1])>math.dist(q[1],q[2]) else (q[1],q[2],q[3],q[0]); m0=((e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2); m1=((e[2][0]+e[3][0])/2,(e[2][1]+e[3][1])/2); L=math.dist(m0,m1); u=((m1[0]-m0[0])/L,(m1[1]-m0[1])/L); G.box(wh,((m0[0]+m1[0])/2,(m0[1]+m1[1])/2),u,L,.32,1.2,1.42+dz)
     G.make('courts')
 def tracks(T):
     t,r=[],[]
