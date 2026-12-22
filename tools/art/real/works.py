@@ -49,7 +49,7 @@ def frame(G,P,z0,n,f,glass,cores=(),skin_='sky',wall='#c9d3d6',gl='#6f9fb6',nets
 def stadium(G):
     """the Fire's stadium at The 78 (1331 S. Wells): lower bowl nearly all poured in Nov. 2026, first steel, one tower crane on the east side and a crawler crane on the west"""
     O=Polygon([(-434.1,-1992.8),(-438.7,-1796.3),(-276.4,-1792.6),(-271.9,-1989.0)]); H=Polygon([(-399.5,-1837.8),(-397.3,-1950.2),(-386.7,-1959.3),(-324.1,-1958.1),(-313.7,-1945.8),(-315.8,-1838.7),(-326.2,-1827.9),(-390.2,-1829.1)]); con,co2,dirt,red=mat(*CON),mat(*CO2),mat(*DIRT),mat(*RED)
-    site=O.buffer(34,join_style=2).intersection(box(-470,-2060,-238,-1760)); G.flat(dirt,site,.62); yard(G,site,7,46); RR=lambda p:[list(p.exterior.coords)[:-1],*[list(i.coords)[:-1] for i in p.interiors]]
+    site=O.buffer(34,join_style=2).intersection(box(-470,-2060,-238,-1760)); import life; site=site.difference(unary_union([LineString(l) for l in life.world()['tracks'] if abs(l[0][0]+300)<200]).buffer(5)).buffer(-3).buffer(3); site=max(getattr(site,'geoms',[site]),key=lambda g:g.area); G.flat(dirt,site,.62); yard(G,site,7,46); RR=lambda p:[list(p.exterior.coords)[:-1],*[list(i.coords)[:-1] for i in p.interiors]]
     G.flat(mat('#a58d6b',.97),H,.7); ne=box(-330,-1860,-250,-1770)                                    # the northeast corner is still open
     for k in range(20):
         p=H.buffer((k+1)*1.05).difference(H.buffer(k*1.05)).difference(ne if k>7 else Polygon())

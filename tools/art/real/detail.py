@@ -38,7 +38,7 @@ def streets(D):
         for r in D[k]:
             for q in r: [G.quad(W if k=='walk' else A,(*a,Z[k]-.9),(*b,Z[k]-.9),(*b,Z[k]),(*a,Z[k])) for a,b in zip(q,q[1:]+q[:1])]
     G.make('streets'); quads(D['paint']['w'],Z['paint'],mat('#f2f2ee',.8,.2),'white'); quads(D['paint']['y'],Z['paint'],mat('#e6b93c',.8,.2),'yellow')
-    courts(D['courts']); tracks(D['tracks'])
+    courts(D['courts']); import life; tracks(life.world()['tracks'])
 def courts(C):
     G=Mesh(); wh=mat('#f4f4f0',.8); col={'tennis':('#4d7fa3','#5d9a6c'),'pickleball':('#4d7fa3','#5d9a6c'),'basketball':('#b06f56','#8b5a49'),'beachvolleyball':('#e3d3ab','#e3d3ab'),'soccer':('#78b159','#78b159'),'running':('#b5604c','#b5604c'),'athletics':('#b5604c','#b5604c')}
     for ci,(r,s,l) in enumerate(C):

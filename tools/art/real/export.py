@@ -26,20 +26,16 @@ def where(w,h,C,d,wd):
 def masks(out,sc,C,R,U,d,wd,w,h,fl,band,samp,inside,px,W4):
     """<out>-g.webp: what stands in front of street, water and railroad traffic; <out>-l.webp: in front of the L; <out>-t-<topic>.webp: one building or block as seen in the picture"""
     import numpy as np,shapely; b=out[:-5]; k=w/W4; mp=w/wd; A=where(w,h,C,d,wd); Z0=A[...,2]
-    def bandmask(lines,z,r,lim,f):
+    def bandmask(lines,z,r,lim,f,also=None):
         N=np.zeros((h,w),bool); rr=max(4,int(r*mp+3)); up=int(5*mp)
         for c in lines:
             for p in samp(c,max(1.5,2.0/mp)):
                 X,Y=px(*p,z); X,Y=int(X*k),int(Y*k)
                 if -rr<X<w+rr and -rr<Y<h+rr: N[max(0,Y-rr-up):max(0,Y+rr),max(0,X-rr):max(0,X+rr)]=True
-        M=((Z0>lim)&N).astype(np.uint8)*255; print(f,int(N.sum()),int((M>0).sum())); save(M,b+f)
+        M=(((Z0>lim) if also is None else(Z0>lim)|also)&N).astype(np.uint8)*255; print(f,int(N.sum()),int((M>0).sum())); save(M,b+f)
+    w_=json.load(open('world.json')); po=lambda r:Polygon(r[0],r[1:]).buffer(0); hid=unary_union([po(r) for n_ in('over','tun') for r in w_[n_]]); shapely.prepare(hid); un=shapely.contains_xy(hid,A[...,0],A[...,1])
     G=[c for c,_ in fl if any(inside(px(*p,2),300) for p in c)]; L=[c for n,cs,_ in band if n=='L' for c in cs]; M=[c for n,cs,_ in band if n!='L' for c in cs]
-    bandmask(G+M,2.5,5,4.7,'-g.webp'); L and bandmask(L,9.6,4,11.9,'-l.webp')
-    if wd<2600: return
-    for n,(Z,zl) in zones().items():
-        T=(Z0>zl)&shapely.contains_xy(Z,A[...,0]-d.x*.05,A[...,1]-d.y*.05); J,I=np.nonzero(T)
-        if not len(I): print('not seen:',n); continue
-        i0,i1,j0,j1=I.min(),I.max()+1,J.min(),J.max()+1; save(T[j0:j1,i0:i1].astype(np.uint8)*255,f'{b}-t-{n}.webp'); TOPICS[n]=[round(float(v/k),1) for v in(i0,j0,i1-i0,j1-j0)]; print(n,TOPICS[n],len(I))
+    bandmask(G+[c for n,cs,_ in band if n=='river' for c in cs],2.5,5,4.7,'-g.webp'); RL=[c for n,cs,_ in band if n=='metra' for c in cs]; RL and bandmask(RL,3.8,5,4.7,'-m.webp',un); L and bandmask(L,9.6,4,11.9,'-l.webp')
 def run(out,az,el,wd,cx,cy,w,h,SD):
     bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); sc=bpy.context.scene; a,e=math.radians(az),math.radians(el); d=V((math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),math.sin(e))); R=V((-math.sin(a),math.cos(a),0)); U=d.cross(R); U=U if U.z>0 else -U; C=V((cx,cy,0)); HH=h/w; W4=4000
     def px(x,y,z): p=V((x,y,z))-C; return (p.dot(R)/wd+.5)*W4,(.5*HH-p.dot(U)/wd)*W4
@@ -103,7 +99,7 @@ def run(out,az,el,wd,cx,cy,w,h,SD):
             K.append((l,P,Q,v))
             if len(K)>=n: break
         print(name,len(O),len(R_),[k[3] for k in K]); band.append((name,[k[1] for k in K],z)); return [[[round(v,1) for q in k[2] for v in q],''] for k in K]
-    el_=walks(SD['el'],700,12,9.6,'L',2.2); me=walks(SD['tracks'],1200,4,3.8,'metra',14)
+    el_=walks(SD['el'],700,12,9.6,'L',2.2); import life; me=walks(life.world()['main'],1200,6,3.8,'metra',11)
     # open water for sailboats
     D=json.load(open('city.json')); poly=lambda rs:Polygon(rs[0],rs[1:]).buffer(0); solid=unary_union([poly(p) for k in('pier','green','beach') for p in D[k]]).buffer(28); rn=random.Random(5); sails=[]; tries=0
     lake=unary_union([poly(p) for p in D['water']]+[box(2990,-3300,6000,4490)]).buffer(1).difference(solid).intersection(box(1250,-3300,6000,4400)); lake=max(getattr(lake,'geoms',[lake]),key=lambda g:g.area).buffer(-12)
@@ -114,13 +110,6 @@ def run(out,az,el,wd,cx,cy,w,h,SD):
     riv=[(1330,650),(1200,712),(1050,712),(900,703),(750,709),(600,726),(450,750),(300,755),(200,753),(100,677),(0,612),(-200,602),(-400,604),(-600,605),(-705,575),(-770,520),(-825,400),(-839,300),(-849,200),(-862,100),(-870,0),(-858,-300),(-796,-600),(-674,-900),(-613,-1300)]
     P=samp(riv,8); river=[[round(v,1) for x,y in P for v in px(x,y,1.5)],'']; band.append(('river',[P],1.5))
     masks(out,sc,C,R,U,d,wd,w,h,fl,band,samp,inside,px,W4)
-    # new homes for the housing topic: boxes on the open land of The 78, in the housing tool's colors
-    T=json.load(open('town.json')); bz=unary_union([Polygon(t[0][0]).buffer(9) for t in T if -1100<t[0][0][0][0]<-200 and -2700<t[0][0][0][1]<-1300]+[poly(r).buffer(6) for k in('road','svc','yard','tracks') for r in SD.get(k,[]) if k!='tracks' if poly(r).intersects(box(-1000,-2700,-200,-1400))]+[poly(p).buffer(8) for p in D['water']+D['green'] if poly(p).intersects(box(-1000,-2700,-200,-1400))]+[box(-600,-1440,-460,-1340),box(-478,-2068,-230,-1752)]); lots=[]
-    for x in range(-900,-250,50):
-        for y in range(-2560,-1500,56):
-            q=box(x-19,y-14,x+19,y+14)
-            if not bz.intersects(q) and Point(x,y).distance(Point(-520,-1900))<680: t=rn.choice([2,2,3,3,3,4,4,5]); hh={2:14,3:21,4:42,5:96}[t]*(.85+rn.random()*.3); lots.append([t,round(hh*W4/wd*math.cos(e),1),*[round(v,1) for p in((x-19,y-14),(x+19,y-14),(x+19,y+14),(x-19,y+14)) for v in px(*p,.5)]])
-    lots=[l for l in lots if inside(l[2:4],50)]; lots.sort(key=lambda l:l[3]); print('new homes',len(lots))
     # windows that switch on and off, and roofs that steam in the cold
     win,steam=[],[]; i=0
     while len(win)<170 and i<60000:
@@ -131,6 +120,6 @@ def run(out,az,el,wd,cx,cy,w,h,SD):
         i+=1; u,v=rn.random(),rn.random(); o=C+R*(u-.5)*wd+U*(.5-v)*HH*wd+d*5000; hit,p,n,*_=sc.ray_cast(dg,o,-d)
         if hit and n.z>.95 and 45<p.z<260 and all(math.dist((u*W4,v*W4*HH),s)>70 for s in steam): steam.append([round(u*W4),round(v*W4*HH)])
     AT={'wheel':(1685,1072,32.5),'willis':(-685,-351,440),'willis_a':(-672.2,-351.6,528),'willis_b':(-698.6,-351.8,521),'fountain':(731.5,-694,8),'soldier':(916,-2180,20),'adler':(1748,-1742,20),'train':(-60,-380,10),'hancock':(389,1862,350),'cityhall':(-298,199,50),'bot':(-339,-515,184),'homes':(0,-1790,8),'crane':(-529,-1392,55),'fire':(-355,-1893,6),'xtree':(286,128,19),'green':(120,560,1),'pier':(2352,1088,34)}
-    json.dump({'lots':lots,'topics':TOPICS,'w':W4,'h':round(W4*HH),'m':round(W4/wd,4),'lanes':lanes,'el':el_,'rail':me,'sails':sails,'river':river,'win':win,'steam':steam,'at':{k:[round(v,1) for v in px(*p)] for k,p in AT.items()},
+    json.dump({'w':W4,'h':round(W4*HH),'m':round(W4/wd,4),'lanes':lanes,'el':el_,'rail':me,'sails':sails,'river':river,'win':win,'steam':steam,'at':{k:[round(v,1) for v in px(*p)] for k,p in AT.items()},
         'wheel':[[round(v,2) for v in(px(1685,1072+29,32.5)[0]-px(1685,1072,32.5)[0],px(1685,1072+29,32.5)[1]-px(1685,1072,32.5)[1])],[0,round(px(1685,1072,32.5+29)[1]-px(1685,1072,32.5)[1],2)]],
         'ax':[[round(v,4) for v in(px(1,0,0)[0]-px(0,0,0)[0],px(1,0,0)[1]-px(0,0,0)[1])],[round(v,4) for v in(px(0,1,0)[0]-px(0,0,0)[0],px(0,1,0)[1]-px(0,0,0)[1])],round(px(0,0,1)[1]-px(0,0,0)[1],4)]},open(out,'w'),separators=(',',':'))

@@ -28,12 +28,12 @@ jobs:
         env: {LIVE: "1", ICO: "1", LOOK: "${{ matrix.job.look }}", NAME: "${{ matrix.job.name }}", VIEW: "${{ matrix.job.view }}"}
         run: |
           gunzip -k streets.json.gz && mkdir -p /tmp/o
-          case $NAME in *-holiday-day) EXPORT=1 python cityr.py /tmp/o/${NAME%-holiday-day}.json $VIEW > /tmp/e.txt 2>&1 || tail -20 /tmp/e.txt;; esac
+          case $NAME in zoom-*) export ZOOM=${NAME##*-}; if [ $LOOK = summer-day ]; then export MASK=1; fi; python cityr.py /tmp/o/$NAME $VIEW > /tmp/log.txt 2>&1 || { tail -30 /tmp/log.txt; exit 1; }; ls -la /tmp/o; exit 0;; esac
+          case $NAME in *-holiday-day) EXPORT=1 python cityr.py /tmp/o/${NAME%-holiday-day}.json $VIEW > /tmp/e.txt 2>&1 || { tail -20 /tmp/e.txt; exit 1; };; esac
           python cityr.py /tmp/o/$NAME.png $VIEW > /tmp/log.txt 2>&1 || { tail -30 /tmp/log.txt; exit 1; }
           python -c "
           from PIL import Image; import os
           n=os.environ['NAME']; i=Image.open(f'/tmp/o/{n}.png').convert('RGB'); i.save(f'/tmp/o/{n}.webp',quality=84,method=6); s=i.resize((960,round(960*i.height/i.width)),Image.LANCZOS); n.startswith('city-') and s.save(f'/tmp/o/{n}-s.webp',quality=74,method=6)"
-          case $NAME in city-*) for c in budget pensions; do CUT=$c python cityr.py /tmp/o/cut-$LOOK-$c $VIEW > /tmp/c.txt 2>&1 || tail -20 /tmp/c.txt; done;; esac
           rm -f /tmp/o/*.png; ls -la /tmp/o
       - uses: actions/upload-artifact@v4
         with: {name: "${{ matrix.job.name }}", path: /tmp/o, retention-days: 3}
