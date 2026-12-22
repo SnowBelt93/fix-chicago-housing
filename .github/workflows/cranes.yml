@@ -1,0 +1,12 @@
+name: Tower cranes
+on:
+  push:
+    branches: [city-art]
+    paths: ['tools/art/real/cranes.py']
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tools/art/real/cranes.py, sparse-checkout-cone-mode: false}
+      - run: python3 tools/art/real/cranes.py
