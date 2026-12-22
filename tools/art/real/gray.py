@@ -27,7 +27,11 @@ solid([([[(1000,-R),(R,-R),(R,-3290),(1000,-3290)]],-1,.5),([[(2990,-3300),(R,-3
 solid([([[(-R,3500),(-200,3500),(-1500,R),(-R,R)]],-1,0)],bpy.data.materials['land'],'l2'); g=mat('gray','#cfcdc6',.8); seen={}
 import os
 if os.environ.get('SF'):
-    import soldier; from shapely.geometry import Polygon as PG,box as BX; from shapely.ops import unary_union as UU; S_=json.load(open('sf.json')); zone=UU([PG(v[0]) for v in S_.values()]).convex_hull.buffer(6); n_=len(D['b']); D['b']=[b for b in D['b'] if not PG(b[0]).buffer(0).representative_point().within(zone)]; print('hidden',n_-len(D['b'])); [setattr(q_,'location',(0,0,1.0)) for q_ in soldier.soldier(S_).make('sf')]
+    import soldier,lake,rk; from shapely.geometry import Polygon as PG; from shapely.ops import unary_union as UU
+    S_=json.load(open('sf.json')); Z=[UU([PG(v[0]) for v in S_.values()]).convex_hull.buffer(6)]+[UU([PG(lake.D[k][0]).buffer(.5) for k in ks]).buffer(2) for ks in lake.ZONE.values() if ks]; zone=UU(Z)
+    n_=len(D['b']); D['b']=[b for b in D['b'] if not PG(b[0]).buffer(0).representative_point().within(zone)]; print('hidden',n_-len(D['b']))
+    for G in [soldier.soldier(S_)]+[(lambda G:(f(G),G)[1])(rk.Mesh()) for f,_ in lake.ALL.values()]:
+        for q_ in G.make('lm'): q_.location=(0,0,1.0)
 for b in D['b']:                                    # the same outline listed twice: keep the taller one
     r=b[0]; k=(round(sum(p[0] for p in r)/len(r)/2),round(sum(p[1] for p in r)/len(r)/2),len(b),round(b[-2]/4),round(abs(sum(r[i][0]*r[i-1][1]-r[i-1][0]*r[i][1] for i in range(len(r))))/60))
     if k not in seen or seen[k][-1]<b[-1]: seen[k]=b

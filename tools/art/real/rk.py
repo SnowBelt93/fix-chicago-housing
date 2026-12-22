@@ -12,8 +12,13 @@ def mat(c,r=.8,spec=.3,emit=0,metal=0):
     M[k]=m; return m
 class Mesh:
     """Collects quads by material, then makes one object per material."""
-    def __init__(s): s.d={}
-    def add(s,m,vs,fs): v,f=s.d.setdefault(m.name,([],[])); n=len(v); v+=[tuple(p) for p in vs]; f+=[tuple(n+i for i in q) for q in fs]
+    def __init__(s): s.d={}; s.seen=set()
+    def add(s,m,vs,fs):
+        k=lambda q:frozenset((round(vs[i][0],3),round(vs[i][1],3),round(vs[i][2],3)) for i in q); keep=[]
+        for q in fs:                                                                         # never the same face twice: Cycles would shade one of them black
+            z=k(q)
+            if z not in s.seen: s.seen.add(z); keep.append(q)
+        fs=keep; v,f=s.d.setdefault(m.name,([],[])); n=len(v); v+=[tuple(p) for p in vs]; f+=[tuple(n+i for i in q) for q in fs]
     def quad(s,m,*p): s.add(m,p,[(0,1,2,3)])
     def prism(s,m,rings,z0,z1,top=None):
         if not isinstance(rings[0][0],(list,tuple)): rings=[rings]
