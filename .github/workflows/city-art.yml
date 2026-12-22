@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art"}
-      - run: python3 tools/art/fetch_osm2.py
+      - run: pip install osmium && curl -sSfL -o /tmp/il.osm.pbf https://download.geofabrik.de/north-america/us/illinois-latest.osm.pbf && ls -la /tmp/il.osm.pbf && python3 tools/art/fetch_osm2.py /tmp/il.osm.pbf
       - run: |
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --sparse tools/art && git commit -qm "Downtown streets from OpenStreetMap [skip ci]" && git pull -q --rebase origin city-art && git push -q origin HEAD:city-art
