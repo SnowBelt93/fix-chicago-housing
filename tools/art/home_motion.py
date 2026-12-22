@@ -138,6 +138,7 @@ def looks(name):
             nt.links.new(g.outputs["Normal"], s.inputs[0]); nt.links.new(s.outputs["Z"], r.inputs[0]); nt.links.new(r.outputs[0], mx.inputs["Factor"])
             col = [i for i in mx.inputs if i.type == "RGBA"]; col[0].default_value = b.inputs["Base Color"].default_value; col[1].default_value = (.88, .91, .95, 1)
             nt.links.new([o for o in mx.outputs if o.type == "RGBA"][0], b.inputs["Base Color"])
+        if night and m.name.startswith("star_"): b.inputs["Emission Color"].default_value = hexrgb("#e4002b"); b.inputs["Emission Strength"].default_value = 0.55
         if night and ("glass" in m.name or "9fc7e2" in m.name):
             oi = nt.nodes.new("ShaderNodeObjectInfo"); r = nt.nodes.new("ShaderNodeMath"); r.operation = "GREATER_THAN"; r.inputs[1].default_value = 0.42; mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = 2.6
             nt.links.new(oi.outputs["Random"], r.inputs[0]); nt.links.new(r.outputs[0], mu.inputs[0]); nt.links.new(mu.outputs[0], b.inputs["Emission Strength"]); b.inputs["Emission Color"].default_value = hexrgb("#ffc870")
@@ -242,12 +243,17 @@ if __name__ == "__main__":
     still = name.startswith("still"); loop = name == "city" or still
     if loop: M = city(); pose = lambda t: city_pose(M, t); cam = CAM
     else: pose, cam = globals()[name]()
-    c = rig(60, sun=(46, -28), sun_e=3.3, world="#eef3f8", world_e=0.6, **cam); pose(1.0 if not loop else 0.3); bpy.context.view_layer.update(); fit(c, w / h, margin=1.04)
+    c = rig(60, sun=(46, -28), sun_e=3.3, world="#eef3f8", world_e=0.6, **cam); pose(1.0 if not loop else 0.3); bpy.context.view_layer.update(); fit(c, w / h, margin=1.17 if name == "budget" else 1.04)
     shadow_catcher(z=-1.26); sc.render.use_persistent_data = True; sc.cycles.seed = 3
     if loop:
         bpy.context.view_layer.update(); json.dump({k: [round(v, 4) for v in (lambda p: (p.x, 1 - p.y))(world_to_camera_view(sc, c, Vector(p)))] for k, p in SPOTS.items()}, open(os.path.join(out, "spots.json"), "w"))
-    if still: looks(name); n = 1
+    if still: n = 1
+    look = next((l for l in ("snownight", "snow", "night") if name.endswith(l) or out.endswith(l)), None)     # f_snow/, f_night/ ... render any scene in that look
+    if look: looks(look)
+    sc.render.engine = "CYCLES"; sc.cycles.denoising_prefilter = "FAST"; sc.cycles.denoising_quality = "FAST"
     for i in range(n):
         if only and i not in only: continue
         pose(.37 if still else i / n if loop else i / (n - 1)); sc.render.resolution_x = w
+        cap = os.path.abspath(os.path.join(out, f"{name}_{i:02d}.png"))
+        if os.path.exists(cap): continue                                    # a stopped run picks up where it left off
         render(os.path.abspath(os.path.join(out, f"{name}_{i:02d}.png")), w, h, samples=sm)
