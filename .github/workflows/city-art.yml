@@ -28,10 +28,11 @@ jobs:
         env: {LIVE: "1", ICO: "1", LOOK: "${{ matrix.job.look }}", NAME: "${{ matrix.job.name }}", VIEW: "${{ matrix.job.view }}"}
         run: |
           gunzip -k streets.json.gz && mkdir -p /tmp/o
+          case $NAME in *-holiday-day) EXPORT=1 python cityr.py /tmp/o/${NAME%-holiday-day}.json $VIEW > /tmp/e.txt 2>&1 || tail -20 /tmp/e.txt;; esac
           python cityr.py /tmp/o/$NAME.png $VIEW > /tmp/log.txt 2>&1 || { tail -30 /tmp/log.txt; exit 1; }
           python -c "
           from PIL import Image; import os
-          n=os.environ['NAME']; i=Image.open(f'/tmp/o/{n}.png').convert('RGB'); i.save(f'/tmp/o/{n}.webp',quality=84,method=6); s=i.resize((960,round(960*i.height/i.width)),Image.LANCZOS); s.save(f'/tmp/o/{n}-s.webp',quality=74,method=6)"
+          n=os.environ['NAME']; i=Image.open(f'/tmp/o/{n}.png').convert('RGB'); i.save(f'/tmp/o/{n}.webp',quality=84,method=6); s=i.resize((960,round(960*i.height/i.width)),Image.LANCZOS); n.startswith('city-') and s.save(f'/tmp/o/{n}-s.webp',quality=74,method=6)"
           rm /tmp/o/$NAME.png; ls -la /tmp/o
       - uses: actions/upload-artifact@v4
         with: {name: "${{ matrix.job.name }}", path: /tmp/o, retention-days: 3}
@@ -45,6 +46,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: /tmp/a, merge-multiple: true}
       - run: |
-          mkdir -p out && cp /tmp/a/*.webp out/
+          mkdir -p out && cp /tmp/a/*.webp /tmp/a/*.json out/
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --sparse out && git commit -qm "Downtown pictures [skip ci]" && git pull -q --rebase origin city-art && git push -q origin HEAD:city-art
