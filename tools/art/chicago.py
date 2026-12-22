@@ -1,5 +1,5 @@
 """The home page city: a clay Chicago that fills the whole screen, seen from over the lake, always moving (8-second loop).
-    python3.11 tools/art/chicago.py <day|night|snow|snownight> <outdir> <frames> <w> <h> <samples> [only,these,frames]
+    python3.11 tools/art/chicago.py <season-hour, see dress()> <outdir> <frames> <w> <h> <samples> [only,these,frames]
 The ground plan comes first: water, parks and the street grid. What is left between the streets are the blocks, and every
 building is fitted inside a block (place() and fill()), so nothing can stand on a street, a park path or another building.
 Places are given as (e, n): east and north of State and Madison, 1 unit = about 22 m, squeezed 40% north of the river and
@@ -240,7 +240,7 @@ def fill(r):
                         cx, cy = q.centroid.x, q.centroid.y; b = b.difference(q.buffer(.22, join_style=2)); pb = prep(b); x += w0
                         TAKEN.append(("block", q))
                         if not seen(cx, cy, .06): continue
-                        h = height(-cy, cx, r) * (1 if w0 > 4.2 else .8); tall = h > 11
+                        h = height(-cy, cx, r) * (1 if w0 > 4.2 else .8); h = min(h, 5.4 + r.random()) if 31 < cx < 43.5 and cy < 36 else h; tall = h > 11
                         c = r.choice(("#6f8ea6", "#8fa9b8", "#a4bccb", "#7f97a8", "#cfd6da", "#d8cbb0", "#e2dccd", "#3b3f45", "#5d7f9c")) if tall else r.choice(("#a65a42", "#b98a6e", "#cfc6b4", "#d8cbb0", "#c9a58c", "#a65a42", "#e2dccd", "#8f4a3a")); gl = c in ("#6f8ea6", "#8fa9b8", "#a4bccb", "#7f97a8", "#5d7f9c")
                         st = r.random() < .28 and tall; h0 = h * .62 if st else h
                         office(cx, cy, w0 - .35, d0 - .35, h0, c, cw=.8 if tall else .95, ch=1.1, fu=.85 if gl else .52, fv=.7 if gl else .55, rough=.2 if gl else .75, crown="stone" if not tall else None, roof=not st)
@@ -315,7 +315,7 @@ def city(look="day"):
     A = [("Willis Tower", lambda: willis(0, 0, t=2.35, FH=.315), -28.6, -7, .95), ("Marina City", lambda: (marina(0, -3.05), marina(0, 3.05)), -5.6, 34.6, .8), ("City Hall", lambda: city_hall(0, -5.2, W=14.0, D=10.4), -17.6, 14.6, .56), ("Board of Trade", lambda: board_of_trade(0, 0), -17.8, -20, 1.0),
          ("library", library, 2.6, -32.6, .66), ("theatre", lambda: theatre(0, 0), 2.6, 15.0, .7), ("311 S. Wacker", wacker311, -28, -20, .92), ("Chase Tower", chase, -6.6, -2.4, .8), ("Big Red", bigred, 9.6, -20, .78), ("Cultural Center", cultural, 9.6, 6, .52), ("Carbide", lambda: carbide(0, 0), 9.4, 14.8, .56), ("Crain", lambda: crain(0, 0, H=25), 17, 15.2, .72), ("Prudential 2", prudential2, 22.8, 15.0, .82),
          ("Aon Center", lambda: aon(0, 0, H=37), 32, 13.4, .72), ("St. Regis", lambda: regis(0, 0), 38.4, 20.4, .74), ("Aqua", lambda: aqua(0, 0), 31.0, 21.0, .7), ("Union Station", union_station, -48.8, -7, .72),
-         ("Wrigley Building", lambda: wrigley(0, 0), 10.0, 35.4, .6), ("Tribune Tower", lambda: tribune(0, 0), 18.2, 35.6, .74), ("Hancock", lambda: hancock(0, 0, H=40), 18.4, 57, .8), ("Water Tower", lambda: watertower(0, 0), 10.0, 56.6, .82), ("Drake", drake, 20.6, 66.6, .6), ("880 LSD", lambda: mies(0, 0), 39.2, 55.4, .72), ("860 LSD", lambda: mies(0, 0, H=15), 39.4, 47, .72)]
+         ("Wrigley Building", lambda: wrigley(0, 0), 10.0, 35.4, .6), ("Tribune Tower", lambda: tribune(0, 0), 18.6, 37.2, .66), ("Hancock", lambda: hancock(0, 0, H=40), 18.4, 57, .8), ("Water Tower", lambda: watertower(0, 0), 10.0, 56.6, .82), ("Drake", drake, 20.6, 66.6, .6), ("880 LSD", lambda: mies(0, 0), 39.2, 55.4, .72), ("860 LSD", lambda: mies(0, 0, H=15), 39.4, 47, .72)]
     for a in A: place(*a, spot={"City Hall": "budget", "Board of Trade": "pensions"}.get(a[0]))
     place("Merchandise Mart", lambda: mart(0, 0), -31, 35.2, .56, rot=90); place("333 Wacker", wacker333, -35.4, 22.6, .5)
     FREE.append(None); PIERLOT = [unary_union([rc(46.8, 32, 54.6, 40), rc(46.8, 40, 53, 47)])]; place("Lake Point Tower", lakepoint, 50.6, 35.8, .82, where=PIERLOT)
