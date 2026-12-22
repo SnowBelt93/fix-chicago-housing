@@ -15,7 +15,7 @@ coast=unary_union([L(x['g']) for x in o['water'] if 'g' in x and x['t'].get('nat
 pcs=list(polygonize(unary_union([coast.intersection(F.buffer(1)),F.exterior])))
 lake=unary_union([p for p in pcs if p.contains(Point(2900,-3000)) or p.contains(Point(2900,3000)) or p.contains(Point(1900,0))])
 river=unary_union(many('water',lambda t:t.get('natural')=='water'))
-pier=unary_union([g for x in o['water'] if x['t'].get('man_made') in('pier','breakwater','groyne') for g in [ring(x) or (L(x['g']).buffer(4) if 'g' in x else None)] if g is not None])
+pier=unary_union([g for x in o['water'] if x['t'].get('man_made') in('pier','breakwater','groyne') for g in [ring(x) or (L(x['g']).buffer(1.5 if x['t'].get('man_made')=='pier' and x['t'].get('width') is None else 4) if 'g' in x else None)] if g is not None])
 beach=unary_union(many('water',lambda t:t.get('natural') in('beach','sand')))
 green=unary_union(many('green',lambda t:t.get('leisure') in('park','garden') or t.get('landuse') in('grass','recreation_ground') or t.get('natural') in('wood','scrub')))
 trees=[xy(*x['p']) for x in o['green'] if 'p' in x]

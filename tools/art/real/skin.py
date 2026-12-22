@@ -42,13 +42,16 @@ class Sk(Mesh):
         if L<.05: return
         n=n if n is not None else max(1,round(L/bay)) if L>bay*.6 else 0; h=(z1-z0); fl=fl or max(1,round(h/floor)); f=h/fl; v0=v0 or 0; zq=z1 if z2 is None else z2; zp=z1 if z3 is None else z3
         vs,fs,uv=s.w.setdefault(m.name,([],[],[])); k=len(vs); vs+=[(p[0],p[1],z0),(q[0],q[1],z0),(q[0],q[1],zq),(p[0],p[1],zp)]; fs.append((k,k+1,k+2,k+3)); uv+=[(0,v0),(n,v0),(n,v0+(zq-z0)/f),(0,v0+(zp-z0)/f)] if n else [(0,0)]*4
-    def tower(s,sk,rings,z0,z1,roof=None,para=.9,top=True,cap=None,mech=0,smooth_=0):
+    def tower(s,sk,rings,z0,z1,roof=None,para=.9,top=True,cap=None,mech=0,smooth_=0,base=True):
         """a prism with windows, a parapet and a roof; mech = height of a set-back machine room"""
         if not isinstance(rings[0][0],(list,tuple)): rings=[rings]
         roof=roof or mat('#8f8f8c',.9); a=sum(rings[0][i-1][0]*rings[0][i][1]-rings[0][i][0]*rings[0][i-1][1] for i in range(len(rings[0])))
         for r in rings:
             ar=sum(r[i-1][0]*r[i][1]-r[i][0]*r[i-1][1] for i in range(len(r))); q=list(r) if (ar>0)==(r is rings[0]) else list(r)[::-1]
-            for a_,b_ in zip(q,q[1:]+q[:1]): s.wall(sk,a_,b_,z0,z1)
+            shop=z0<1 and z1-z0>15 and base                                                       # a taller, glassier ground floor
+            for a_,b_ in zip(q,q[1:]+q[:1]):
+                if shop: s.wall(shops(sk),a_,b_,z0,z0+4.8); s.wall(sk,a_,b_,z0+4.8,z1)
+                else: s.wall(sk,a_,b_,z0,z1)
         if top:
             P=Polygon(rings[0],rings[1:]).buffer(0)
             s.flat(roof,P,z1); c=cap or mat(ST_WALL.get(sk[0].name,'#b0aca2'),.8)
@@ -56,7 +59,7 @@ class Sk(Mesh):
                 rim=P.difference(P.buffer(-.7,join_style=2)); [s.prism(c,RG(g),z1,z1+para) for g in getattr(rim,'geoms',[rim]) if g.geom_type=='Polygon' and g.area>.5]
             if mech and P.area>250:
                 i=P.buffer(-max(3.5,P.area**.5*.2),join_style=2); i=max(getattr(i,'geoms',[i]),key=lambda g:g.area)
-                if i.area>40: s.prism(c,RG(i.simplify(.5)),z1,z1+mech,roof)
+                if i.area>40: s.prism(c,RG(MR(i)),z1,z1+mech,roof)
     def flat(s,m,P,z):
         for g in getattr(P,'geoms',[P]):
             if g.geom_type!='Polygon' or g.area<.5: continue
@@ -80,5 +83,8 @@ ST_WALL={}
 _skin=skin
 def skin(name,**k):
     r=_skin(name,**k); ST_WALL[r[0].name]=k.get('wall') or ST[name][0]; return r
+def shops(sk): return skin('gray',wall=ST_WALL.get(sk[0].name,'#b0aca2'),glass='#3d4a52',bay=5.2,floor=4.8,wx=.84,wz=.7)
+def MR(i):
+    q=i.minimum_rotated_rectangle.intersection(i.buffer(1.5)) if len(i.exterior.coords)>14 else i.simplify(.5); q=i.buffer(-4,join_style=2).buffer(4,join_style=2).simplify(3.5) if len(i.exterior.coords)>14 else q; return q if q.geom_type=='Polygon' and not q.is_empty else i.simplify(.5)
 def RG(g): return [list(g.exterior.coords)[:-1]]+[list(i.coords)[:-1] for i in g.interiors]
 def ccw(r): return list(r) if sum(r[i-1][0]*r[i][1]-r[i][0]*r[i-1][1] for i in range(len(r)))>0 else list(r)[::-1]
