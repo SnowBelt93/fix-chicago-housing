@@ -5,25 +5,26 @@ import random
 from shapely.geometry import Polygon,Point,LineString,box
 CON,CO2,NET,YL,DK,DIRT,RED=('#c4c0b6',.9),('#aeaaa0',.9),('#e07a2e',.8),('#f0b429',.5,.4),('#4a4e52',.8),('#b59f7f',.97),('#8d3f31',.7)
 R_=lambda x0,x1,y0,y1:[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
+FAT=1                                                                                          # cranes are drawn thicker when the whole city is in view, or they vanish
 GONE=[(-529,-1393,12),(-355,-1893,20),(-2081,745,14),(-2054,790,12),(-327,347,6)]                                 # map outlines these drawings replace
 def gone(P): return P.area>150 and any(abs(P.centroid.x-x)<r and abs(P.centroid.y-y)<r for x,y,r in GONE)
 def crane(G,c,H,deg,R=58,load=.7,drop=30):
     """a hammerhead tower crane: mast to H meters, jib R meters long pointing to compass-free angle deg"""
-    yl,dk,co=mat(*YL),mat(*DK),mat(*CO2); an=math.radians(deg); u=(math.cos(an),math.sin(an)); at=lambda r,z,w=0:(c[0]+u[0]*r-u[1]*w,c[1]+u[1]*r+u[0]*w,z)
+    F=FAT; yl,dk,co=mat(*YL),mat(*DK),mat(*CO2); an=math.radians(deg); u=(math.cos(an),math.sin(an)); at=lambda r,z,w=0:(c[0]+u[0]*r-u[1]*w,c[1]+u[1]*r+u[0]*w,z)
     for a in(-1,1):
-        for b in(-1,1): G.box(yl,(c[0]+a*1.05,c[1]+b*1.05),(1,0),.46,.46,0,H)
-    for k in range(int(H/4)): z=k*4; [G.bar(yl,(c[0]+a*1.05,c[1]-1.05,z),(c[0]+a*1.05,c[1]+1.05,z+4),.2,4) for a in(-1,1)]; [G.bar(yl,(c[0]-1.05,c[1]+b*1.05,z),(c[0]+1.05,c[1]+b*1.05,z+4),.2,4) for b in(-1,1)]
-    for w in(-.8,.8): G.bar(yl,at(-18,H,w),at(R,H,w),.45,4)
-    G.bar(yl,at(0,H+2.2),at(R,H+1.4),.42,4); [G.bar(yl,at(r,H,-.8 if r//3%2 else .8),at(r+3,H+2,0),.2,4) for r in range(0,int(R)-1,3)]; G.box(co,at(-16,0)[:2],u,5,2.4,H-3.4,H); G.box(mat('#eef0ee',.5),at(1.5,0,1.8)[:2],u,2.4,1.7,H-2.4,H)
-    G.bar(yl,at(0,H),at(0,H+9),.6,4); [G.bar(dk,at(0,H+9),at(r,H+1.6),.16,4) for r in(-15,R*.42,R*.8)]; G.bar(dk,at(R*load,H),at(R*load,H-drop),.16,4); G.box(mat(*NET),at(R*load,0)[:2],u,4,1.2,H-drop-1,H-drop); G.box(co,c,(1,0),7,7,.4,1.4)
+        for b in(-1,1): G.box(yl,(c[0]+a*1.05,c[1]+b*1.05),(1,0),.46*F**1.3,.46*F**1.3,0,H)
+    for k in range(int(H/4)): z=k*4; [G.bar(yl,(c[0]+a*1.05,c[1]-1.05,z),(c[0]+a*1.05,c[1]+1.05,z+4),.2*F,4) for a in(-1,1)]; [G.bar(yl,(c[0]-1.05,c[1]+b*1.05,z),(c[0]+1.05,c[1]+b*1.05,z+4),.2*F,4) for b in(-1,1)]
+    for w in(-.8,.8): G.bar(yl,at(-18,H,w),at(R,H,w),.45*F,4)
+    G.bar(yl,at(0,H+2.2),at(R,H+1.4),.42*F,4); [G.bar(yl,at(r,H,-.8 if r//3%2 else .8),at(r+3,H+2,0),.2*F,4) for r in range(0,int(R)-1,3)]; G.box(co,at(-16,0)[:2],u,5,2.4,H-3.4,H); G.box(mat('#eef0ee',.5),at(1.5,0,1.8)[:2],u,2.4,1.7,H-2.4,H)
+    G.bar(yl,at(0,H),at(0,H+9),.6*F,4); [G.bar(dk,at(0,H+9),at(r,H+1.6),.16*F,4) for r in(-15,R*.42,R*.8)]; G.bar(dk,at(R*load,H),at(R*load,H-drop),.16*F,4); G.box(mat(*NET),at(R*load,0)[:2],u,4,1.2,H-drop-1,H-drop); G.box(co,c,(1,0),7,7,.4,1.4)
 def crawler(G,c,deg,L=46,tilt=66):
     """a crane on tracks with a lattice boom"""
-    yl,dk=mat(*YL),mat(*DK); an=math.radians(deg); u=(math.cos(an),math.sin(an)); n=(-u[1],u[0]); t=math.radians(tilt)
+    F=FAT; yl,dk=mat(*YL),mat(*DK); an=math.radians(deg); u=(math.cos(an),math.sin(an)); n=(-u[1],u[0]); t=math.radians(tilt)
     for s in(-1,1): G.box(dk,(c[0]+n[0]*2.7*s,c[1]+n[1]*2.7*s),u,8,1.1,.5,1.8)
     G.box(yl,(c[0]-u[0]*1.5,c[1]-u[1]*1.5),u,8,3.4,1.9,4.6); tip=lambda r,w,q=0:(c[0]+u[0]*(2+r*math.cos(t)-q*math.sin(t))+n[0]*w,c[1]+u[1]*(2+r*math.cos(t)-q*math.sin(t))+n[1]*w,2.5+r*math.sin(t)+q*math.cos(t))
-    for w,q in((-.8,0),(.8,0),(0,1.5)): G.bar(yl,tip(0,w,q),tip(L,w*.4,q*.4),.24,4)
-    for k in range(0,L-3,3): G.bar(yl,tip(k,-.8+k/L*.5),tip(k+3,.8-k/L*.5),.14,4)
-    G.bar(dk,(c[0]-u[0]*5,c[1]-u[1]*5,8),tip(L,0),.12,4); G.bar(dk,(c[0]-u[0]*5,c[1]-u[1]*5,8),(c[0],c[1],4),.25,4); e=tip(L,0); G.bar(dk,e,(e[0],e[1],14),.12,4)
+    for w,q in((-.8,0),(.8,0),(0,1.5)): G.bar(yl,tip(0,w,q),tip(L,w*.4,q*.4),.24*F,4)
+    for k in range(0,L-3,3): G.bar(yl,tip(k,-.8+k/L*.5),tip(k+3,.8-k/L*.5),.14*F,4)
+    G.bar(dk,(c[0]-u[0]*5,c[1]-u[1]*5,8),tip(L,0),.12*F,4); G.bar(dk,(c[0]-u[0]*5,c[1]-u[1]*5,8),(c[0],c[1],4),.25*F,4); e=tip(L,0); G.bar(dk,e,(e[0],e[1],14),.12*F,4)
 def yard(G,P,seed,n=22):
     """fence, stacks and trailers inside polygon P"""
     rn=random.Random(seed); x0,y0,x1,y1=P.bounds; k=0; X=list(P.exterior.coords)

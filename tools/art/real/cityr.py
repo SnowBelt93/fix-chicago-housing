@@ -95,7 +95,7 @@ if __name__=='__main__':
     if wd<2600: T=[t for t in T if math.hypot(t[0][0][0][0]-cx,t[0][0][0][1]-cy)<wd*1.9]
     CUT=os.environ.get('CUT')
     if CUT: import cut; hit=cut.blocks(CUT,az,el); T=cut.town(T,hit)
-    yards(); town(T); works.all_()
+    yards(); town(T); works.FAT=2.7 if wd>2600 else 1.6 if wd>1100 else 1; works.all_()
     if os.environ.get('LM',1)!='0':
         import soldier,lake; Gs=[soldier.soldier(json.load(open('sf.json')))]
         for n_,(f,_) in lake.ALL.items(): g=Mesh(); f(g,0) if n_=='fountain' and os.environ.get('LIVE') else f(g); Gs.append(g)
