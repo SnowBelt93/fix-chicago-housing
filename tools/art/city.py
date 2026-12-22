@@ -69,7 +69,7 @@ def willis(x, y, t=3.1, FH=.5):
         if h > ly: W.grid((cx - t / 2, cy - t / 2, max(ly, 1)), (t, 0, 0), (0, 0, h - max(ly, 1)), 4, max(1, int((h - ly) / 1.1)), fu=.62, fv=.5, off=.05)
         if h > lx: W.grid((cx + t / 2, cy - t / 2, max(lx, 1)), (0, t, 0), (0, 0, h - max(lx, 1)), 4, max(1, int((h - lx) / 1.1)), fu=.62, fv=.5, off=.05)
     W.done(); box(x, y, 0, 3 * t + 1.6, 3 * t + 1.6, .4, "stone", bevel=.05)
-    for i in (-1, 0): box(x + i * t, y, 108 * FH, 1.1, 1.1, .8, "steel", bevel=.03); cyl(x + i * t, y, 108 * FH + .8, .2, 9.5, mat("#e9ecef", rough=.5), verts=10, bevel=0, r2=.08)
+    for i in (-1, 0): box(x + i * t, y, 108 * FH, 1.1, 1.1, .8, "steel", bevel=.03); cyl(x + i * t, y, 108 * FH + .8, .2, 8.0, mat("#e9ecef", rough=.5), verts=10, bevel=0, r2=.08)
 def frustum(x, y, z, w0, d0, w1, d1, h, m, bevel=.03):
     vs = [(x + sx * w0 / 2, y + sy * d0 / 2, z) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x + sx * w1 / 2, y + sy * d1 / 2, z + h) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     me = bpy.data.meshes.new("fr"); me.from_pydata(vs, [], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]); me.update()
@@ -447,7 +447,7 @@ def more(rnd):
     clay.PS[0] = 1.0
     for n, f in (("bun", lambda: bungalow(0, 0)), ("bun2", lambda: bungalow(0, 0, brick="#b98a6e", flip=True)), ("two", lambda: flats(0, 0, floors=2, wall="#a65a42", D=11)), ("two2", lambda: flats(0, 0, floors=2, wall="#c9a78c", D=11, flip=True)), ("three", lambda: flats(0, 0, floors=3, D=12)),
                  ("three2", lambda: flats(0, 0, floors=3, wall="#b0714f", D=12, flip=True)), ("six", lambda: sixflat(0, 0, D=12)), ("cot", lambda: cottage(0, 0)), ("cot2", lambda: cottage(0, 0, col="#a9b79a", flip=True))): kind(n, f)
-    BP = (-38.5, 62.5); HX, HY = -55.8, 10.0; SPOT["housing"] = (HX, HY, 7)
+    BP = (-38.5, 62.5); HX, HY = -58.6, -13.6; SPOT["housing"] = (HX, HY, 7)
     keep = DRY.buffer(-1.0).difference(unary_union([KENN.buffer(3.0), MILW.buffer(1.7), LineString([(x0, 19.5), (-90, 19.5)]).buffer(2.0), Point(*BP).buffer(11), sbox(HX - 5, HY - 6.5, HX + 5, HY + 6), sbox(-42, -52.4, 120, 110), sbox(27, -110, 120, 0), MICH.buffer(1.9), STATE.buffer(1.6), LineString([(6.4, -90), (6.4, -20)]).buffer(1.9), LineString([(-31.6, -60), (-31.6, -50)]).buffer(1.3)] + [LineString([(x, -110), (x, 110)]).buffer(1.5) for x in GX]))
     mix = {0: ("two", "three", "cot2", "two2", "three2", "bun", "six"), 1: ("bun", "bun2", "two", "cot", "bun", "two2", "bun2", "cot2")}
     TAKEN = []; WD = {"six": 13, "cot": 6, "cot2": 6}
@@ -509,7 +509,7 @@ def movers():
         for _ in range(n): e = group(lambda: lcar(0, 0, 0, stripe)); e.scale = (SC, .5, .52); out.append(e)
         return out
     M["loop"], M["loop2"] = cars_(4, "#8a5a36"), cars_(4, "#e07a3f"); M["lake"], M["brown"], M["south"] = cars_(3, "#2e9d57"), cars_(3, "#8a5a36"), cars_(3, "star")
-    M["crane"] = group(lambda: (hm.crane_top(0, 0, 25, jib=15), box(0, 0, 0, 1.1, 1.1, 25, mat("star", rough=.45), bevel=.04))); M["crane"].location = (-50.2 - .9, 14.6, 0); M["crane"].scale = (.68,) * 3
+    M["crane"] = group(lambda: (hm.crane_top(0, 0, 25, jib=15), box(0, 0, 0, 1.1, 1.1, 25, mat("star", rough=.45), bevel=.04))); M["crane"].location = (-54.0, -9.2, 0); M["crane"].scale = (.68,) * 3
     M["wheel"] = group(lambda: wheel(6.6)); M["wheel"].location = (PX0 + 13.2 * .86, PYY - 2.4 * .86, 8.2 * .86); M["wheel"].scale = (.86,) * 3
     M["sail"] = [(group(lambda c=c: boat(0, 0, c)), x, y, s) for c, x, y, s in (("white", 72, -28, .85), ("navy", 80, -6, .9), ("white", 74, 8, .85), ("navy", 62, 60, .8), ("white", 72, 54, .8), ("white", 84, -30, .8), ("navy", 60, 9, .7))]
     def tour():
