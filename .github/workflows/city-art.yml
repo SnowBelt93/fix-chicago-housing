@@ -2,16 +2,12 @@ name: Clay city data
 on:
   push:
     branches: [city-art]
-    paths: ['tools/art/fetch_osm.py']
-permissions: {contents: write}
+    paths: ['.github/workflows/city-art.yml']
 jobs:
-  osm:
+  ref:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: {ref: city-art, fetch-depth: 1, sparse-checkout: "tools/art"}
-      - run: python3 tools/art/fetch_osm.py
-      - run: |
-          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse tools/art && git commit -qm "Downtown shapes from OpenStreetMap [skip ci]" && git pull -q --rebase origin city-art && git push -q origin HEAD:city-art
+      - run: python3 tools/art/ref_photos.py "Soldier Field aerial" "Soldier Field exterior 2003 renovation" "Soldier Field colonnade" "Soldier Field from lake Museum Campus aerial" "Soldier Field east side"
