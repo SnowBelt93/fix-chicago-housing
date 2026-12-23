@@ -8,23 +8,25 @@
   const look = () => city.dataset.look, part = i => look().split("-")[i];
 
   /* where each topic is (share of the picture), how near the camera goes on a computer and on a phone, and how high on the screen it sits */
-  const VIEW = {housing: [.2393, .150, 2.35, 1.5, .36], transit: [.6579, .4226, 8.6, 6.4, .4], budget: [.6239, .3777, 3.7, 3.3, .46], pensions: [.5023, .2608, 3.1, 2.8, .46], bears: [.0577, .3416, 2.9, 2.6, .22]};
+  const VIEW = {housing: [.2393, .150, 2.6, 1.5, .36], transit: [.6579, .4226, 8.6, 6.4, .4], budget: [.6239, .3777, 3.7, 3.3, .46], pensions: [.5023, .2608, 3.1, 2.8, .46], bears: [.0577, .3416, 3.7, 2.6, .16]};
 
   /* camera: the picture always covers the screen. cam eases toward goal(); the picture, the markers and the drawing share it */
   const cam = {x: 0, y: 0, z: 1}; let fly = null, t0Pan = 0, frame = 0;
+  let ct = 0;                                                              // where the words start
+  function words(){ const c = city.querySelector(".cin"); ct = c.offsetTop; city.style.setProperty("--ct", ct + "px"); }
   let TG = [];                                                              // the labels sit on the screen, not in the zoomed picture, so their text stays sharp
   function lay(){
     const cin = city.querySelector(".cin"), wh = $("whole"), to = pic.clientWidth <= 640 ? city : cin; if (wh.parentNode !== to) to.prepend(wh);
     TG = [...tags.children].map(e => { const c = getComputedStyle(e); return [e, c.getPropertyValue("--x") / 100, c.getPropertyValue("--y") / 100]; });
-    W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
+    words(); W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
     if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); Object.assign(cam, goal()); fly = null; put(); crisp(!!at); if (RM) paint(performance.now());
   }
   function goal(){
     if (!at) return {x: -(w - W) * pan, y: -Math.max(0, h - H) * (W <= 640 ? .1 : .5), z: 1};
-    const ph = W <= 640, [sx, sy, z0, z1, ty0] = VIEW[at], left = !ph && sx < .3, z = ph ? z1 : z0, tx = ph ? .5 : .66, ty = ph ? .275 : ty0;
+    const ph = W <= 640, [sx, sy, z0, z1, ty0] = VIEW[at], left = !ph && sx < .3, z = ph ? z1 : z0, tx = ph ? .5 : .66, tag = TG.find(([e]) => e.dataset.k === at), ty = ph ? clamp(.16, (62 + ct - (tag ? tag[0].offsetHeight + 24 : 0)) / 2 / H, .5) : ty0;
     return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
   }
-  function put(){ if (at) TG.forEach(([e, x, y]) => { const hw = e.offsetWidth / 2 + 12; e.style.left = Math.round(clamp(hw, cam.x + x * w * cam.z, W - hw)) + "px"; e.style.top = Math.round(cam.y + y * h * cam.z) + "px"; }); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
+  function put(){ if (at) TG.forEach(([e, x, y]) => { const hw = e.offsetWidth / 2 + 12; e.style.left = Math.round(clamp(hw, cam.x + x * w * cam.z, W - hw)) + "px"; e.style.top = Math.round(W <= 640 ? Math.min(cam.y + y * h * cam.z, ct - e.offsetHeight - 14) : cam.y + y * h * cam.z) + "px"; }); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
   /* while it moves the picture is its own layer (smooth); once a close-up has arrived it's redrawn at full sharpness */
   const crisp = on => { fit.style.willChange = on ? "auto" : "transform"; };
   function go(ms){ crisp(false); fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); crisp(!!at); if (RM) paint(performance.now()); } wake(); }
@@ -69,8 +71,7 @@
     const id = ++turn; at = k; city.classList.toggle("zoom", !!k); city.dataset.at = k || ""; $("whole").hidden = !k;
     city.querySelectorAll(".hh").forEach(e => e.hidden = e.dataset.k !== (k || "all")); city.querySelectorAll(".pi").forEach(e => e.hidden = e.dataset.k !== k);
     city.querySelectorAll(".pk").forEach(e => e.setAttribute("aria-pressed", e.dataset.k === k));
-    show_(k); go(1500); if (!k) return;
-    if (k === "budget" && !touched && !RM) setTimeout(() => id === turn && nudge(id), 900);
+    words(); show_(k); go(1500); if (!k) return;
   }
 
   /* scrolling: the page slides up over the picture, which dims; nothing is drawn once it's covered */
@@ -81,12 +82,6 @@
   new IntersectionObserver(es => { near_ = es[es.length - 1].isIntersecting; look2(); }).observe(pic);
   fetch(DIR + "live.json").then(r => r.json()).then(D => { live = SCLive($("live"), D, {base: DIR + "live", ready: () => RM && paint(performance.now()), look, get fountain(){ return fountainOn(); }}); live.size(W, H, Math.min(2, devicePixelRatio || 1)); if (RM) paint(performance.now()); wake(); }).catch(() => {});
   const fountainOn = () => { const s = part(0), t = SCWhen.chi(new Date()), n = t.getMonth() * 100 + t.getDate(); return s === "summer" || (s === "fall" && (n < 1015 || SCWhen.season(new Date()) !== "fall")); };      // it runs from early May to mid October
-
-  /* budget slider */
-  const rng = $("gapR"); let touched = false, shut = false;
-  function show(v){ const left = 919 - v, n = left ? "$" + left + "M" : "Balanced.", t = left ? "short in the 2027 city budget" : "That was the easy part. Now choose who pays."; rng.style.setProperty("--p", v / 9.19 + "%"); if ($("gapN").textContent !== n) $("gapN").textContent = n; if ($("gapT").textContent !== t) $("gapT").textContent = t; }
-  function nudge(id){ const t0 = performance.now(); (function s(now){ if (id !== turn || touched) return; const t = clamp(0, (now - t0) / 1500, 1), v = Math.round(190 * Math.sin(Math.PI * t)); rng.value = v; show(v); if (t < 1) requestAnimationFrame(s); })(t0); }      // shows once that it moves
-  rng.addEventListener("input", () => { touched = true; show(+rng.value); const done = +rng.value >= 919; if (done && !shut && window.scBurst) scBurst($("gapN")); shut = done; });
 
   /* season and hour buttons */
   const IC = {day: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>', night: '<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>', dawn: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 3v6M9.600 5.400L12 3l2.400 2.400M4.800 10.800l1.600 1.600M19.200 10.800l-1.600 1.600M7 21.500h10"/>', dusk: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 3v6M9.600 6.600L12 9l2.400-2.400M4.800 10.800l1.600 1.600M19.200 10.800l-1.600 1.600M7 21.500h10"/>',
@@ -151,5 +146,5 @@
   city.addEventListener("click", e => { if (pic.dataset.dragged) return; const g_ = e.target.closest(".eg"); if (g_) return egg(g_.dataset.e); const b = e.target.closest(".pk,.spot"); if (b) pick(at === b.dataset.k && b.matches(".pk") ? null : b.dataset.k); });
   $("whole").onclick = () => pick(null); addEventListener("keydown", e => { if (e.key === "Escape" && at) pick(null); });
   city.querySelectorAll(".pk").forEach(b => { const s = pins.querySelector(`.spot[data-k=${b.dataset.k}]`); b.onpointerenter = e => { if (e.pointerType === "mouse") s.classList.add("hot"); }; b.onpointerleave = () => s.classList.remove("hot"); });
-  new ResizeObserver(lay).observe(pic); icons(); lay(); settle(performance.now()); fall(); show(0); wake(); setInterval(() => { if (!at && SCWhen.look === look()){ const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } } }, 6e4);
+  new ResizeObserver(lay).observe(pic); icons(); lay(); settle(performance.now()); fall(); wake(); setInterval(() => { if (!at && SCWhen.look === look()){ const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } } }, 6e4);
 })();
