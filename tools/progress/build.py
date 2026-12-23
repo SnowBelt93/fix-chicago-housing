@@ -1312,6 +1312,7 @@ def main():
         open(os.path.join(d, 'index.html'), 'w').write(html)
     open(os.path.join(OUT, 'progress.css'), 'w').write(CSS)
     press(write_embeds(pages))
+    import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'site', 'corners.py'))      # the city picture across the top of each page
     print('progress:', len(pages), 'pages;', f(ytd['homes']), 'homes through', THRU, f'({pct}% of pace)')
 
 if __name__ == '__main__':

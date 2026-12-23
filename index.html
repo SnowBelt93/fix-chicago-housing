@@ -216,6 +216,156 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 @media (max-width:900px){ .ywgrid,.ywcols{grid-template-columns:1fr} .ywgrid{gap:18px} .ywwho{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px} .ywwho .wn{font-size:34px} }
 @media (max-width:640px){ .ywcard{padding:18px 16px} }
 #wkNews .ph img.topic{object-fit:contain;padding:8px;box-sizing:border-box;background:linear-gradient(180deg,#f6f8f5,#e8ede7)}
+
+/* landing preview (Nov. 20, 2026) */
+.lp{padding-block:28px 8px}
+.lp h1{margin:0 0 12px;font-size:56px;line-height:1.02;letter-spacing:-.035em;font-weight:600;text-wrap:balance;max-width:13em}
+.lp .lede{margin:0 0 22px;font-size:19px;line-height:1.5;color:var(--sc-ink2);max-width:32em}
+.lp .free{margin:12px 0 0;font-size:14px;color:var(--sc-mute)}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px !important;padding:0 26px !important;font-size:17px !important;border-radius:999px;text-decoration:none}
+.bigbtn svg{width:18px;height:18px}
+html body a.bigbtn{background:var(--sc-navy) !important;border-color:var(--sc-navy) !important;color:#fff !important}
+html body a.bigbtn:hover{background:var(--sc-navy2) !important}
+/* A */
+.lpa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-block:40px 24px}
+.lpa .art{position:relative;aspect-ratio:1280/840;border-radius:24px;background:linear-gradient(180deg,#f7f9f6,#e6ece6);overflow:hidden}
+.lpa .art img{width:100%;height:100%;object-fit:contain;display:block}
+.lpa .art .stat{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--sc-shadow2);display:flex;flex-direction:column;gap:1px;font-size:13px;color:var(--sc-mute)}
+.lpa .art .stat b{font-size:24px;color:var(--sc-ink);letter-spacing:-.02em;font-weight:600}
+.how{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.how li{counter-increment:s;background:#fff;border:1px solid var(--sc-line);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.4;color:var(--sc-ink2)}
+.how li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sc-navy);color:#fff;font-size:13px;font-weight:700;margin-bottom:8px}
+.how li b{display:block;color:var(--sc-ink);font-size:15.5px;font-weight:600;margin-bottom:2px}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.more a{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;background:#fff;border:1px solid var(--sc-line);border-radius:18px;text-decoration:none;color:var(--sc-ink2);font-size:13.5px;line-height:1.35}
+.more img{width:100%;aspect-ratio:1200/570;height:auto;object-fit:contain;background:linear-gradient(180deg,#f7f9f6,#e6ece6);display:block}
+.more span{padding:10px 14px 14px}
+.more b{display:block;font-size:16px;color:var(--sc-ink);font-weight:600;letter-spacing:-.01em}
+/* B */
+.lpb{padding-block:40px 24px}
+.probs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.probs a{display:grid;grid-template-rows:auto 1fr;height:100%;background:#fff;border:1px solid var(--sc-line);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--sc-ink)}
+.probs .ph{aspect-ratio:1200/570;background:linear-gradient(180deg,#f7f9f6,#e6ece6)}
+.probs .ph img{width:100%;height:100%;object-fit:contain;display:block}
+.probs .tx{padding:14px 18px 18px;display:flex;flex-direction:column;gap:2px}
+.probs .num{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.probs .what{font-size:14px;color:var(--sc-mute)}
+.probs .go{margin-top:10px;font-size:16px;font-weight:600;color:var(--sc-navy);display:flex;align-items:center;gap:6px}
+.probs .go svg{width:16px;height:16px}
+.probs li.first{grid-column:span 2;grid-row:span 2}
+.probs li.first .ph{aspect-ratio:auto;height:100%;min-height:300px}
+.probs li.first a{grid-template-rows:1fr auto}
+.probs li.first .num{font-size:40px}
+.addrrow{margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--sc-line);border-radius:18px;padding:14px 16px}
+.addrrow b{font-size:16px;font-weight:600} .addrrow span{font-size:14px;color:var(--sc-mute)}
+.addrrow form{display:flex;gap:8px;flex:1 1 360px}
+.addrrow input{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--sc-line2,#cfd5dc);border-radius:12px;padding:10px 12px}
+@media (hover:hover){ .more a,.probs a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease} .more a:hover,.probs a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)} }
+@media (max-width:1000px){ .lpa{grid-template-columns:1fr;gap:20px} .more{grid-template-columns:repeat(2,minmax(0,1fr))} .probs{grid-template-columns:repeat(2,minmax(0,1fr))} .probs li.first{grid-row:auto} }
+@media (max-width:640px){
+  .lp h1{font-size:36px} .lp .lede{font-size:16.5px;margin-bottom:16px}
+  .lpa{padding-block:18px 8px} .lpa .art{order:-1;border-radius:18px;margin:0 -4px} .lpa .art .stat{left:10px;bottom:10px;padding:8px 12px} .lpa .art .stat b{font-size:20px}
+  .bigbtn{width:100%}
+  .how{grid-template-columns:1fr;gap:8px;margin-top:20px} .how li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;padding:12px 14px} .how li::before{margin:0;grid-row:span 2}
+  .more{grid-template-columns:1fr 1fr;gap:10px} .more span{padding:8px 12px 12px} .more b{font-size:15px}
+  .lpb{padding-block:20px 8px}
+  .probs{grid-template-columns:1fr;gap:12px} .probs li.first{grid-column:auto}
+  .probs a{grid-template-rows:none;grid-template-columns:120px 1fr;align-items:center}
+  .probs .ph{aspect-ratio:auto;height:100%;min-height:104px}
+  .probs .tx{padding:12px 14px} .probs .num,.probs li.first .num{font-size:24px} .probs .go{margin-top:6px;font-size:15px}
+  .probs li.first a{grid-template-columns:1fr} .probs li.first .ph{aspect-ratio:1200/570;min-height:0} .probs li.first .num{font-size:30px}
+  .addrrow form{flex-direction:column}
+}
+
+/* C */
+.lpc{padding-block:40px 24px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.lpc h1{max-width:9em}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.qs a{display:grid;grid-template-columns:112px 1fr 20px;align-items:center;gap:16px;background:#fff;border:1px solid var(--sc-line);border-radius:18px;padding:8px 18px 8px 8px;text-decoration:none;color:var(--sc-ink)}
+.qs img{width:112px;height:64px;object-fit:contain;border-radius:12px;background:linear-gradient(180deg,#f7f9f6,#e6ece6);display:block}
+.qs b{display:block;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.qs small{display:block;font-size:14px;color:var(--sc-mute);margin-top:2px}
+.qs svg{width:18px;height:18px;color:var(--sc-navy)}
+@media (hover:hover){ .qs a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease} .qs a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)} }
+@media (max-width:1000px){ .lpc{grid-template-columns:1fr;gap:20px} }
+@media (max-width:640px){ .lpc{padding-block:20px 8px;gap:14px} .qs{gap:8px} .qs a{grid-template-columns:76px 1fr 16px;gap:12px;padding:6px 14px 6px 6px;border-radius:16px} .qs img{width:76px;height:52px} .qs b{font-size:16px} .qs small{font-size:13px} }
+
+/* A2 */
+.also{margin-top:18px}
+.also p{margin:0 0 8px;font-size:14px;color:var(--sc-mute)}
+.also ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.also a{display:flex;flex-direction:column;align-items:stretch;gap:4px;background:#fff;border:1px solid var(--sc-line);border-radius:14px;padding:6px 6px 8px;text-decoration:none;color:var(--sc-ink);font-size:13.5px;font-weight:600;line-height:1.2;text-align:center}
+.also img{width:100%;aspect-ratio:1200/570;height:auto;object-fit:contain;border-radius:9px;background:linear-gradient(180deg,#f7f9f6,#e6ece6);display:block}
+.also small{display:block;font-weight:400;color:var(--sc-mute);font-size:12px}
+@media (hover:hover){ .also a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease} .also a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)} }
+@media (max-width:640px){ .lpa2 .art{aspect-ratio:auto;height:200px;width:auto} .lpa2 .art img{object-fit:cover;object-position:50% 40%} .lpa2 h1{font-size:32px} .lpa2 .lede{font-size:16px} .also a{font-size:12.5px;padding:5px 5px 7px} .also small{display:none} }
+
+/* The home city: a toy Chicago that fills the screen and takes the real season and hour. */
+.city{position:sticky;top:var(--sc-head,62px);z-index:0;overflow:hidden;height:clamp(540px,calc(100svh - 62px - 76px),1100px);--fg:#fff;--fg2:#dfe7f2;background:#16203a;color:var(--fg);isolation:isolate}
+.city [hidden]{display:none !important}
+.pic{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab} .city.zoom .pic{cursor:default}
+.fit{position:absolute;transform-origin:0 0;will-change:transform} .fit img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none} #pins,#tags{pointer-events:none} #pins button{pointer-events:auto}
+#dim{position:absolute;inset:0;background:rgb(10,20,44,var(--dm,.42));opacity:0;transition:opacity .9s} .city[data-look$=dawn]{--dm:.38} .city[data-look$=dusk]{--dm:.32} .city[data-look$=night]{--dm:.24}
+#hl div{position:absolute;opacity:0;transition:opacity .7s} #hl div.in{opacity:1} #hl img + img{opacity:0;transform:translateY(1.6%);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)} #hl .in img{opacity:1;transform:none}
+.zl{position:absolute;margin:0;transform:translate(-50%,-100%);transform-origin:50% 100%;background:#fff;color:#1a1d21;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 3px 14px rgba(10,20,40,.35);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none} .zl.h,.zl.t{transform:translate(-50%,0);transform-origin:50% 0} .zl span{display:block;font-weight:400;font-size:13px;color:#39424d} .zl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:5px 4px 0 0}
+@media (max-width:640px){ .zl.h{--x:24.4 !important;--y:21 !important} }
+.city[data-at=transit] .zl.t,.city[data-at=housing] .zl.h{opacity:1;transition-delay:1.6s}
+#live{transition:opacity .6s;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scrim{display:none}
+/* a soft shade just behind the words (shape/home.js measures them), so the rest of the city stays clear */
+.hh{position:relative;z-index:0} @media (min-width:641px){ .hh::before{content:"";position:absolute;z-index:-1;left:-34px;top:-20px;bottom:-18px;width:calc(var(--tw,420px) + 64px);background:rgba(8,16,36,.62);border-radius:60px;filter:blur(26px);pointer-events:none} } .whole,.pks,.pis{z-index:1} .pks,.pis{position:relative}
+.hh{text-shadow:0 0 2px rgba(8,16,36,.55),0 1px 10px rgba(8,16,36,.6),0 0 34px rgba(8,16,36,.6)} .city .lab,.city .lede{color:#fff;font-weight:600;text-shadow:0 0 2px rgba(8,16,36,.9),0 0 6px rgba(8,16,36,.75),0 0 18px rgba(8,16,36,.8),0 0 30px rgba(8,16,36,.6)}
+.cin{position:absolute;left:max(24px,calc((100% - 1200px) / 2),env(safe-area-inset-left));bottom:60px;width:min(620px,calc(100% - 48px))}
+.city h1{margin:0 0 12px;font-size:60px;line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.city .lede{margin:0;font-size:19px;line-height:1.45;color:var(--fg2)}
+.hh{animation:hhin .6s .15s cubic-bezier(.2,.8,.2,1) both} @keyframes hhin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.city .ask{margin:0;font-size:60px;line-height:1;letter-spacing:-.045em;font-weight:600;color:var(--fg);text-wrap:balance} .lab b{font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums} .lab{text-wrap:balance;margin:12px 0 0;font-size:20px;line-height:1.3;color:var(--fg2)}
+.spot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer;transition:opacity .3s}
+.spot i{position:absolute;inset:13px;border-radius:50%;background:#fff;border:5px solid #e4002b;box-shadow:0 2px 8px rgba(10,20,40,.45);transition:transform .2s}
+.spot::before{content:"";position:absolute;inset:13px;border-radius:50%;background:#e4002b;animation:spot 2.8s ease-out infinite}
+.spot:nth-of-type(2)::before{animation-delay:.5s}.spot:nth-of-type(3)::before{animation-delay:1s}.spot:nth-of-type(4)::before{animation-delay:1.5s}.spot:nth-of-type(5)::before{animation-delay:2s}
+@keyframes spot{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(3)}}
+.spot span{position:absolute;left:50%;bottom:36px;transform:translate(-50%,4px);background:#fff;color:var(--sc-ink);font-size:14px;font-weight:600;border-radius:10px;padding:5px 11px;box-shadow:0 2px 10px rgba(10,20,40,.28);opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;white-space:nowrap}
+.spot:focus-visible span,.spot.hot span{opacity:1;transform:translate(-50%,0)} .spot.hot i{transform:scale(1.25)}
+@media (hover:hover){ .spot:hover span{opacity:1;transform:translate(-50%,0)} .spot:hover i{transform:scale(1.25)} }
+.city.zoom .spot{opacity:0;pointer-events:none}
+.eg{position:absolute;z-index:1;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.egg{position:absolute;left:50%;top:22px;transform:translateX(-50%);margin:0;background:#fff;color:var(--sc-ink);border-radius:14px;padding:9px 16px;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(10,20,40,.3);z-index:5;animation:eggin .35s cubic-bezier(.3,1.5,.5,1);max-width:calc(100% - 40px);text-align:center} .egg small{display:block;font-weight:500;font-size:13px;color:var(--sc-ink2)}
+@keyframes eggin{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:22px;background:#fff;color:var(--sc-ink);font:600 14.5px var(--sc-font);padding:0 17px 0 13px;box-shadow:0 2px 10px rgba(10,20,40,.18);cursor:pointer} .whole svg{width:16px;height:16px}
+.looks{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:48px;z-index:3;display:flex;gap:8px}
+.looks button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--sc-ink2);box-shadow:0 2px 10px rgba(10,20,40,.22);display:grid;place-items:center;cursor:pointer;padding:0}
+.looks svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:20px;width:min(500px,100%);background:#fff;border-radius:22px;padding:6px;box-shadow:0 4px 18px rgba(8,16,36,.28)}
+.pk{font:inherit;font-size:13.5px;font-weight:600;color:var(--sc-ink);background:none;border:0;border-radius:16px;padding:6px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:0;transition:background .2s}
+.pk img{width:56px;height:56px;object-fit:contain;display:block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)} .pk[aria-pressed=true]{background:#dce9f7;color:var(--sc-navy2,#1d4580)} .pk[aria-pressed=true] img{transform:scale(1.1)}
+@media (hover:hover){ .pk:hover{background:#eef4fb} .pk:hover img{transform:translateY(-2px)} .pk[aria-pressed=true]:hover{background:#dce9f7} }
+.pis{margin-top:16px} .city:not(.zoom) .pis{display:none} .pi{animation:hhin .5s .25s cubic-bezier(.2,.8,.2,1) both}
+.city .pi a.bigbtn{background:#fff !important;color:var(--sc-navy2,#1d4580) !important;border-color:#fff !important}
+/* The rest of the page is a sheet that slides up over the picture; its top edge shows so people know to scroll. */
+.below{position:relative;z-index:1;margin-top:-24px;background:var(--sc-page,#f3f5f7);border-radius:26px 26px 0 0;box-shadow:0 -10px 36px rgba(10,20,44,.22)} .below::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#c3cad2;margin:0 auto;position:relative;top:11px} .below > .band:first-of-type{padding-top:32px} .below .band{background:none;border:0;padding-block:30px}
+.veil{position:absolute;inset:0;background:#0a142c;opacity:0;pointer-events:none;z-index:4}
+.free{margin:0;padding:0 24px 40px;text-align:center;font-size:14px;color:var(--sc-ink2)}
+.city :focus-visible{outline:3px solid #41b6e6;outline-offset:2px}
+@media (max-width:1100px){ .city h1,.city .ask{font-size:50px} .cin{width:min(560px,calc(100% - 48px));bottom:50px} }
+@media (max-width:640px){
+  .city{height:clamp(480px,calc(100svh - 58px - 66px),900px)}
+  .scrim{display:block;position:absolute;inset:0;pointer-events:none;top:calc(var(--ct,300px) - 96px);background:linear-gradient(rgba(8,16,36,0),rgba(8,16,36,.74) 104px,rgba(8,16,36,.94) 260px)}
+  .below{margin-top:-22px;border-radius:22px 22px 0 0} .below > .band:first-of-type{padding-top:26px} .below .band{padding-block:20px} .sh{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px} .sh .shl{justify-content:flex-start} .wnews{scroll-padding-left:16px}
+  .cin{left:18px;right:18px;width:auto;bottom:36px} .city h1{font-size:min(36px,8.4vw);margin-bottom:8px} .city .lede{font-size:16px} .city .ask{font-size:min(38px,9vw);letter-spacing:-.045em} .lab{font-size:16px;margin-top:8px}
+  html body .whole{position:absolute;left:14px;top:12px;margin:0;z-index:3}
+  .looks{top:14px;right:14px;bottom:auto} .looks button{width:40px;height:40px}
+  .pks{margin:14px -8px 0;width:auto} .pk{font-size:12.5px;padding:4px 0 6px} .pk img{width:46px;height:46px} .pis{margin-top:16px} .pi a.bigbtn{width:100%;justify-content:center} .egg{top:66px}
+}
+@media (max-width:480px){ html[lang=es] .pk{font-size:11px;letter-spacing:-.02em} }
+@media (max-width:360px){ .pk{font-size:11px} .pk img{width:40px;height:40px} }
+@media (max-height:520px) and (min-width:641px){ .pk img{display:none} .city h1,.city .ask{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ .hh,.pi,.pk,.pk img,.spot::before,.egg{transition:none;animation:none} }
+.look .addrrow{margin:0 0 14px}
+.more.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.more.six img{aspect-ratio:1200/500;padding:8px 10px 0;box-sizing:border-box}
+@media (max-width:640px){ .more.six{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -225,62 +375,52 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main>
-  <section class="wrap hero2">
-    <div class="hl">
-      <h1>See how Chicago works. Then try changing it.</h1>
-      <p>Daily news on housing, transit and the budget. Your ward's votes, rezonings and permits. Plain-English explainers. And simulators that show what a change would really do, with every number sourced.</p>
-      <form class="addr" action="/lot/" method="get" role="search">
-        <label for="homeQ">What can you build at your address?</label>
-        <div class="ar"><input id="homeQ" name="q" type="search" placeholder="Your address, like 2150 N Milwaukee" autocomplete="street-address" required><button type="submit" class="sc-btn primary">Look it up</button></div>
-        <span class="ah">Zoning, how many homes the rules allow, permits nearby and your alderperson. Free.</span>
-        <span class="ah">Need help paying for repairs, a down payment or a project? Try the <a href="/grants/">grants finder</a>.</span>
-      </form>
-      <div class="quick">
-        <a href="/housing/"><img src="/shape/art/icons/build.webp" alt="" width="56" height="56"><span><b>Housing</b>Zone for more homes</span></a>
-        <a href="/transit/"><img src="/shape/art/icons/train.webp" alt="" width="56" height="56"><span><b>Transit</b>Draw a new line</span></a>
-        <a href="/budget/"><img src="/shape/art/icons/b_savings.webp" alt="" width="56" height="56"><span><b>Budget</b>Close the $919M gap</span></a>
-        <a href="/pensions/"><img src="/shape/art/icons/p_pay.webp" alt="" width="56" height="56"><span><b>Pensions</b>Pay down the debt</span></a>
-        <a href="/lot/"><img src="/shape/art/icons/coach_house.webp" alt="" width="56" height="56"><span><b>Zoning and rules</b>What can you build on your lot?</span></a>
-        <a href="/wards/"><img src="/shape/art/icons/b_people.webp" alt="" width="56" height="56"><span><b>Your ward</b>Votes and rezonings</span></a>
-      </div>
+  <section class="city" id="city" aria-label="Pick a topic">
+    <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="Downtown Chicago seen from over the lake: Soldier Field, Grant Park, the towers of the Loop, the river and Navy Pier." width="3040" height="1600" fetchpriority="high"><div id="dim"></div><div id="hl"></div></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins"><button type="button" class="spot" data-k="housing" style="left:22.9%;top:23.4%"><i></i><span>Housing</span></button><button type="button" class="spot" data-k="transit" style="left:65.8%;top:42.2%"><i></i><span>Transit</span></button><button type="button" class="spot" data-k="budget" style="left:62.4%;top:37.8%"><i></i><span>Budget</span></button><button type="button" class="spot" data-k="pensions" style="left:50.2%;top:26.1%"><i></i><span>Pensions</span></button><button type="button" class="spot" data-k="bears" style="left:5.8%;top:34.2%"><i></i><span>Bears</span></button><button type="button" class="eg" data-e="wheel" aria-label="Navy Pier" style="left:55.8%;top:81.7%"></button><button type="button" class="eg" data-e="willis" aria-label="Willis Tower" style="left:56.8%;top:20.0%"></button><button type="button" class="eg" data-e="fountain" aria-label="Buckingham Fountain" style="left:34.7%;top:47.3%"></button><button type="button" class="eg" data-e="soldier" aria-label="Soldier Field" style="left:6.2%;top:39.7%"></button><button type="button" class="eg" data-e="adler" aria-label="Adler Planetarium" style="left:4.3%;top:53.1%"></button><button type="button" class="eg" id=egT data-e="train" aria-label="The L" style="left:49.3%;top:37.1%"></button><button type="button" class="eg" data-e="crane" aria-label="1010 S. Wells, under construction" style="left:36.3%;top:16.1%"></button><button type="button" class="eg" data-e="fire" aria-label="The Fire’s new stadium, under construction" style="left:25.3%;top:15.9%"></button></div></div>
+    <script src="/shape/when.js"></script>
+    <canvas id="flakes" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="fit" id="tags"><p class="zl h" data-k="housing" style="--x:28;--y:21.2">The 78 as proposed<span>10,000 homes planned, none built yet</span><span>Building heights are our estimate</span></p><p class="zl t" data-k="transit" style="--x:66.7;--y:43.5">Clark/Lake<span>Six of the eight L lines stop here</span><i style="background:#00A1DE"></i><i style="background:#62361B"></i><i style="background:#009B3A"></i><i style="background:#F9461C"></i><i style="background:#E27EA6"></i><i style="background:#522398"></i></p></div>
+    <div class="cin">
+      <button type="button" class="whole" id="whole" aria-label="Back to the whole city" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M8 4L4 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Whole city</span></button>
+      <div class="hh" data-k="all"><h1>How would you shape Chicago?</h1><p class="lede">Pick a topic and try your own plan, using real city data.</p></div>
+      <div class="hh" data-k="housing" hidden><h2 class="ask">Rent’s too high. What would you do?</h2><p class="lab"><b>97,000</b> <span>homes Chicago needs to add by 2041</span></p></div><div class="hh" data-k="transit" hidden><h2 class="ask">What train line is Chicago missing?</h2><p class="lab"><b>1.1 million</b> <span>rides a weekday on the L, buses and Metra</span></p></div><div class="hh" data-k="budget" hidden><h2 class="ask">Think you can balance the budget?</h2><p class="lab"><b>$919M</b> <span>short in the 2027 city budget</span></p></div><div class="hh" data-k="pensions" hidden><h2 class="ask">Chicago owes $36&nbsp;billion. Now what?</h2><p class="lab"><b>27%</b> <span>of what the four city pension funds need is saved so far</span></p></div><div class="hh" data-k="bears" hidden><h2 class="ask">Got a better spot for the Bears?</h2><p class="lab"><b>6 sites</b> <span>to compare, or drop your own pin</span></p></div>
+      <div class="pis" aria-live="polite"><div class="pi" data-k="housing" hidden><a class="sc-btn primary bigbtn" href="/housing/"><span>Fix the housing shortage</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="transit" hidden><a class="sc-btn primary bigbtn" href="/transit/"><span>Draw a new line</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="budget" hidden><a class="sc-btn primary bigbtn" href="/budget/"><span>Balance the budget</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="pensions" hidden><a class="sc-btn primary bigbtn" href="/pensions/"><span>Pay down the pensions</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pi" data-k="bears" hidden><a class="sc-btn primary bigbtn" href="/bears/"><span>Pick a stadium site</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      <div class="pks" role="group" aria-label="Pick a topic"><button type="button" class="pk" aria-pressed="false" data-k="housing"><img src="/shape/art/icons/build.webp" alt="" width="56" height="56">Housing</button><button type="button" class="pk" aria-pressed="false" data-k="transit"><img src="/shape/art/icons/train.webp" alt="" width="56" height="56">Transit</button><button type="button" class="pk" aria-pressed="false" data-k="budget"><img src="/shape/art/icons/b_savings.webp" alt="" width="56" height="56">Budget</button><button type="button" class="pk" aria-pressed="false" data-k="pensions"><img src="/shape/art/icons/p_pay.webp" alt="" width="56" height="56">Pensions</button><button type="button" class="pk" aria-pressed="false" data-k="bears"><img src="/shape/art/icons/stadium.webp" alt="" width="56" height="56">Bears</button></div>
     </div>
-    <div class="hr">
-      <a class="feature" id="feat" href="/news/"><div class="fph"><img id="featImg" src="/shape/art/hero.webp" alt="" fetchpriority="high"></div><div class="ftx"><span class="fk" id="featK">Chicago planning news</span><b id="featT">The newest stories on housing, transit and the budget, in one list.</b><span class="fx" id="featX"></span><span class="fs" id="featS"></span></div></a>
-      <div class="pulse">
-        <a href="/progress/homes/"><b id="pHomes">–</b><span id="pHomesL">homes permitted so far this year</span></a>
-        <a href="/wards/#calCard"><b id="pMeet">–</b><span id="pMeetL">next City Council meeting</span></a>
-        <a href="/budget/"><b>$919M</b><span>2027 budget gap to close</span></a>
-      </div>
-    </div>
+    <div class="looks"><button type="button" id="lkS" aria-label="Change the season"></button><button type="button" id="lkH" aria-label="Change the time of day"></button></div>
+    <p class="egg" id="egg" role="status" hidden></p>
+    <div class="veil" id="veil" aria-hidden="true"></div>
   </section>
-  <section class="band yw" id="ywSec" aria-labelledby="ywH"><div class="wrap">
-    <div class="sh"><h2 id="ywH">Your ward</h2><span id="ywNote"></span></div>
-    <div id="yw"><div class="ywcard"><p class="ywlede">Loading…</p></div></div>
-  </div></section>
+  <script src="/shape/live.js"></script><script src="/shape/home.js"></script>
+  <div class="below" id="below">
   <section class="band" aria-labelledby="weekH"><div class="wrap">
     <div class="sh"><h2 id="weekH">This week in Chicago</h2><span id="weekNote">What changed since you last looked</span></div>
     <div class="wnews" id="wkNews"></div>
     <p class="wmore"><a href="/news/">All Chicago planning news</a></p>
+  </div></section>
+  <section class="band look" aria-labelledby="lookH"><div class="wrap">
+    <div class="sh"><h2 id="lookH">Find out what’s happening near you</h2></div>
+    <div class="addrrow"><div><b>Look up your address</b><br><span>What the zoning allows, permits nearby and who your alderperson is.</span></div>
+<form action="/lot/" method="get" role="search"><label class="sr" for="homeQ" style="position:absolute;left:-9999px">Your address</label><input id="homeQ" name="q" type="search" placeholder="Like 2150 N Milwaukee" autocomplete="street-address" required><button type="submit" class="sc-btn">Look it up</button></form></div>
+    <div class="more six" data-popin><a href="/wards/"><img src="/shape/art/wards.webp" alt="" loading="lazy"><span><b>Your ward</b>How your alderperson votes, and what is getting built</span></a><a href="/news/"><img src="/shape/art/news.webp" alt="" loading="lazy"><span><b>News</b>Every new story on how the city is changing</span></a><a href="/progress/"><img src="/shape/art/progress.webp" alt="" loading="lazy"><span><b>Progress</b>Homes, rents, transit and streets, counted from public records</span></a><a href="/grants/"><img src="/shape/art/grants.webp" alt="" loading="lazy"><span><b>Grants and help</b>Money for repairs, rent, a down payment or a shop</span></a><a href="/learn/"><img src="/shape/art/learn_head.webp" alt="" loading="lazy"><span><b>Learn</b>Zoning, rent and transit in plain English</span></a><a href="/plans/"><img src="/shape/art/plans.webp" alt="" loading="lazy"><span><b>Plans people made</b>See what your neighbors would do</span></a></div>
+  </div></section>
+  <section class="band yw" id="ywSec" aria-labelledby="ywH"><div class="wrap">
+    <div class="sh"><h2 id="ywH">Your ward</h2><span id="ywNote"></span></div>
+    <div id="yw"><div class="ywcard"><p class="ywlede">Loading…</p></div></div>
   </div></section>
   <section class="band alt" aria-labelledby="plansH"><div class="wrap">
     <div class="sh"><h2 id="plansH">What neighbors built</h2><span class="shl"><a href="/community/">What people picked most</a><a href="/plans/">All plans</a></span></div>
     <p class="mine" id="mine" hidden></p>
     <div class="pgrid" id="plans"><div class="empty">Loading plans…</div></div>
   </div></section>
-  <section class="band" aria-labelledby="toolsH"><div class="wrap">
-    <div class="sh"><h2 id="toolsH">Pick a tool</h2></div>
-    <div class="tools" data-popin><a class="tool" href="/housing/"><div class="thumb"><img src="/shape/art/housing.webp" width="800" height="380" alt="Lots stepping up from a bungalow to a three-flat, six-flat, mid-rise and high-rise, with a crane on the tallest." loading="lazy"></div><div class="tb"><div class="tn"><h3>Fix Chicago Housing</h3><span class="chip ">Simulation</span></div><p>Let more homes go up near the L, vote on real policies, then watch 15 years of building. See what happens to the shortage and to rent.</p><span class="see">Shortage · rent · jobs and taxes</span><span class="sc-btn primary go">Open the simulation</span></div></a><a class="tool" href="/transit/"><div class="thumb"><img src="/shape/art/transit.webp" width="800" height="380" alt="The L with a Red Line train and a station, and a new line in blue curving off with its own train." loading="lazy"></div><div class="tb"><div class="tn"><h3>Expand Chicago Transit</h3><span class="chip ">New</span></div><p>Switch on real proposals like the Red Line Extension, or draw your own subway, streetcar or BRT line. See riders, cost, car trips and CO₂.</p><span class="see">Riders · cost · cars · CO₂</span><span class="sc-btn primary go">Open the simulation</span></div></a><a class="tool" href="/budget/"><div class="thumb"><img src="/shape/art/budget.webp" width="800" height="380" alt="A balance beam with stacks of gold coins on one side and a little city block with a bus on the other." loading="lazy"></div><div class="tb"><div class="tn"><h3>Balance the Chicago Budget</h3><span class="chip ">New</span></div><p>The 2027 budget starts $918.5 million short. Pick real taxes, cuts and one-time fixes to close it, see who pays, and compare with past years and the Mayor's plan.</p><span class="see">Taxes · cuts · pensions · past years</span><span class="sc-btn primary go">Balance it</span></div></a><a class="tool" href="/pensions/"><div class="thumb"><img src="/shape/art/pensions.webp" width="800" height="380" alt="Four stacks of gold coins, one per city pension fund, each well short of a blue ring marking 90% funded." loading="lazy"></div><div class="tb"><div class="tn"><h3>Pay Down Chicago's Pensions</h3><span class="chip ">New</span></div><p>Chicago's four city pension funds hold about a quarter of what they owe. Choose how much the city pays, what investments earn and whether to borrow. See when each fund gets to 90%, and the bill.</p><span class="see">Funded ratio · yearly payments · bonds · crashes</span><span class="sc-btn primary go">Run the numbers</span></div></a><a class="tool" href="/lot/"><div class="thumb"><img src="/shape/art/lot.webp" width="800" height="380" alt="A row of two- and three-flats with one lot marked by a red pin and a glass outline of the bigger building its zoning would allow." loading="lazy"></div><div class="tb"><div class="tn"><h3>What can I build on my lot?</h3><span class="chip ">New</span></div><p>Type any Chicago address. See its zoning, how many homes the rules allow, whether today's building could even be built today, and what would change that.</p><span class="see">Zoning · homes allowed · what would change it</span><span class="sc-btn primary go">Look up a lot</span></div></a><a class="tool" href="/bears/"><div class="thumb"><img src="/shape/art/stadium.webp" width="800" height="380" alt="A plain white domed stadium on old industrial land, a train at a station beside it, a parking lot of cars and a red star marking the spot." loading="lazy"></div><div class="tb"><div class="tn"><h3>Where Should the Bears Play?</h3><span class="chip ">New</span></div><p>Hammond, Arlington Park, South Works or the lakefront? Compare every proposed site the same way, or drop your own pin, then run game day.</p><span class="see">Trains · parking · hotels · neighbors</span><span class="sc-btn primary go">Pick a site</span></div></a><a class="tool" href="/wards/"><div class="thumb"><img src="/shape/art/wards.webp" width="800" height="380" alt="Chicago's 50 wards as raised tiles, each as tall as the homes it permitted in the last year; the tallest has a red star." loading="lazy"></div><div class="tb"><div class="tn"><h3>Your ward's housing record</h3><span class="chip live">Updated daily</span></div><p>How your alderperson voted on the big housing laws, every zoning change in your ward since 2013, and the homes it's permitting.</p><span class="see">Votes · rezonings · permits</span><span class="sc-btn primary go">Find your ward</span></div></a><a class="tool" href="/progress/"><div class="thumb"><img src="/shape/art/progress.webp" width="800" height="380" alt="An empty lot being staked out, a building going up under a crane and a finished one with a red star, beside a yardstick filled in a bit past halfway." loading="lazy"></div><div class="tb"><div class="tn"><h3>Progress</h3><span class="chip live">Updated daily</span></div><p>What Chicago built, rezoned and ran, counted from public records: homes permitted against the pace, what followed each zoning vote, rents, transit rides and street safety.</p><span class="see">Homes · zoning · rents · transit · streets</span><span class="sc-btn primary go">See the numbers</span></div></a><a class="tool" href="/news/"><div class="thumb"><img src="/shape/art/news.webp" width="1000" height="437" alt="Newspaper boxes and a reader on a bench in front of two flats and a new mid-rise." loading="lazy"></div><div class="tb"><div class="tn"><h3>Chicago planning news</h3><span class="chip live">Every 3 hours</span></div><p>Every new story on Chicago housing, development, zoning, transit and the budget from local newsrooms, in one list.</p><span class="see">Block Club · Sun-Times · WBEZ · WTTW · more</span><span class="sc-btn primary go">Read the news</span></div></a></div>
-  </div></section>
   <div class="wrap"><div data-ad="home"></div></div>
   <section class="band alt" aria-labelledby="learnH"><div class="wrap">
     <div class="sh"><h2 id="learnH">New to this? Start with the basics</h2><a href="/learn/">All topics</a></div>
-    <div class="learn">
-      <a href="/learn/#zoning"><b>Zoning, in plain English</b><span>What can go on a lot, and who decides</span></a>
-      <a href="/learn/#shortage"><b>How big is the shortage?</b><span>The region's gap, and Chicago's share</span></a>
-      <a href="/learn/#rents"><b>Do new apartments lower rents?</b><span>What the studies find</span></a>
-      <a href="/learn/#funding"><b>Who pays for a new line?</b><span>Federal grants, the state and NITA</span></a>
-    </div>
+    <div class="learn"><a href="/learn/#zoning"><b>How many homes fit on a lot?</b><span>Zoning, in plain English</span></a><a href="/learn/#rents"><b>Does building more lower rent?</b><span>What the studies find</span></a><a href="/learn/#funding"><b>Who pays for a new line?</b><span>Federal grants, the state and NITA</span></a><a href="/learn/#prerogative"><b>Who decides what gets built?</b><span>Alderpeople, the Council and you</span></a></div>
   </div></section>
+  <p class="free">Free, no sign-up. Every number has a source.</p>
+  </div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script>
