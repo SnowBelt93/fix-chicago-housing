@@ -24,7 +24,7 @@
     const ph = W <= 640, [sx, sy, z0, z1, ty0] = VIEW[at], left = !ph && sx < .3, z = ph ? z1 : z0, tx = ph ? .5 : .66, ty = ph ? .275 : ty0;
     return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
   }
-  function put(){ if (at) TG.forEach(([e, x, y]) => { e.style.left = Math.round(cam.x + x * w * cam.z) + "px"; e.style.top = Math.round(cam.y + y * h * cam.z) + "px"; }); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
+  function put(){ if (at) TG.forEach(([e, x, y]) => { const hw = e.offsetWidth / 2 + 12; e.style.left = Math.round(clamp(hw, cam.x + x * w * cam.z, W - hw)) + "px"; e.style.top = Math.round(cam.y + y * h * cam.z) + "px"; }); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
   /* while it moves the picture is its own layer (smooth); once a close-up has arrived it's redrawn at full sharpness */
   const crisp = on => { fit.style.willChange = on ? "auto" : "transform"; };
   function go(ms){ crisp(false); fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); crisp(!!at); if (RM) paint(performance.now()); } wake(); }
