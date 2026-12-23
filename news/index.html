@@ -70,6 +70,15 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 /* Nov 8: one hover rule for everything you can open (see shape.css) */
 @media (hover:hover){ .item{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background-color .15s ease} .item:hover{transform:translateY(-2px);border-color:var(--sc-navy,#2b5da0) !important;box-shadow:0 6px 16px rgba(43,93,160,.14) !important} }
 @media (prefers-reduced-motion:reduce){ .item:hover{transform:none} }
+/* Dec. 23, 2026: one card per story */
+@media (min-width:701px){ .item.lead .ph{aspect-ratio:16/6 !important} }
+.item .hl{display:block;font-size:16px;font-weight:600;line-height:1.35;color:var(--sc-ink);text-decoration:none}.item .hl::after{content:"";position:absolute;inset:0;border-radius:16px}.item{position:relative}
+.item.lead .hl{font-size:24px;letter-spacing:-.015em;line-height:1.2}.item.lead .tx{padding:14px 18px 16px !important}
+.item .by{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:6px}.item .by b{font-size:13px;font-weight:500;color:var(--sc-mute)}
+.item .also{position:relative;z-index:1;font:600 13px var(--sc-font);color:var(--sc-navy);background:none;border:0;padding:6px 0;cursor:pointer}
+.alsol{position:relative;z-index:1;list-style:none;margin:6px 0 2px;padding:8px 0 0;border-top:1px solid var(--sc-line);display:grid;gap:8px;font-size:14px;line-height:1.35}.alsol[hidden]{display:none}.alsol a{color:var(--sc-ink);text-decoration:none}.alsol a:hover{text-decoration:underline}
+.nmore{display:block;margin:18px auto 0 !important}
+@media (max-width:700px){ .item .hl{font-size:15.5px}.item.lead .hl{font-size:21px} .follow{margin-top:4px} }
 </style>
 </head>
 <body>
@@ -80,7 +89,7 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 </header>
 <main class="sc-main sc-rail">
   <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › News</p><h1>Chicago planning news</h1>
-    <p class="sc-lede">Every new story about Chicago housing, development, zoning, transit and the city budget, from local newsrooms, in one list. Headlines link straight to the outlet.</p><p class="sc-updated" id="upd"></p>
+    <p class="sc-lede">Chicago housing, transit and City Hall, from local newsrooms.</p><p class="sc-updated" id="upd"></p>
     <div class="follow"><button type="button" class="tlink" id="newOnly" aria-pressed="false">New since my last visit</button><a class="tlink" href="/news/feed.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="1.6" fill="currentColor"/><path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5M2 2.5A11.5 11.5 0 0 1 13.5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>RSS feed</a></div></div>
     <img class="sc-pgart" src="/shape/art/news.webp" width="1000" height="437" alt="" decoding="async"></div>
   <div class="filters sc-side" id="chips"></div>
@@ -109,23 +118,32 @@ const myWard = window.SCWard ? SCWard.get() : 0;
 function render(){
   const items = D.items.filter(i => (topic === "all" || (topic === "ward" ? (i.w || []).includes(myWard) : i.g.includes(topic))) && (!src || i.s === src) && (!q || (i.t + " " + i.s).toLowerCase().includes(q)) && (!since || i.d > since));
   if (!items.length){ $("list").innerHTML = `<p class="empty">${since ? "Nothing new since your last visit. Tap Show everything to see the full list." : "No stories match. Try another topic or outlet, or clear the search."}</p>`; return; }
-  let h = "", day = "";
-  items.forEach((i, n) => {
-    const d = new Date(i.d.replace("Z", ":00Z")), k = scFmt.date(d, {weekday:true, year:false});
+  const G = groups(items), full = G.length; let h = "", day = "";
+  G.slice(0, shown).forEach((g, n) => {
+    const i = g[0], d = new Date(i.d.replace("Z", ":00Z")), k = scFmt.date(d, {weekday:true, year:false}), lead = n === 0 && !q && !since;
     if (k !== day){ day = k; h += `<div class="day">${k}</div>`; }
-    h += `<a class="item${n === 0 && !q && !since ? " lead" : ""}" href="${esc(i.u)}" target="_blank" rel="noopener"><div class="ph">${pic(i)}</div><div class="tx"><b translate="no" lang="en">${esc(i.t)}</b>${i.x ? `<p class="sm" translate="no" lang="en">${esc(i.x)}</p>` : ""}<span>${esc(i.s)}${i.g.slice(0, 2).map(g => `<span class="t">${(TOP.find(t => t[0] === g) || [, g])[1]}</span>`).join("")}${myWard && (i.w || []).includes(myWard) ? ` <span class="t" style="background:#eef3fa;color:#1d4580">Ward ${myWard}</span>` : ""}${last && i.d > last ? ` <span class="t" style="background:#e3f3e8;color:#1f7a45">New</span>` : ""}</span></div></a>`;
-    if (items.length >= 4 && n === Math.min(7, items.length - 1)) h += `<div data-ad="news"></div>`;
+    h += `<div class="item${lead ? " lead" : ""}"><div class="ph">${pic(i)}</div><div class="tx"><a class="hl" href="${esc(i.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(i.t)}</a>${lead && i.x ? `<p class="sm" translate="no" lang="en">${esc(i.x)}</p>` : ""}<span class="by"><b translate="no">${esc(i.s)}</b>${myWard && (i.w || []).includes(myWard) ? `<span class="t">Ward ${myWard}</span>` : ""}${g.length > 1 ? `<button type="button" class="also" aria-expanded="false">${g.length - 1} more ${g.length === 2 ? "outlet" : "stories"}</button>` : ""}</span>${g.length > 1 ? `<ul class="alsol" hidden>${g.slice(1).map(o => `<li><a href="${esc(o.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(o.t)}</a> <span>${esc(o.s)}</span></li>`).join("")}</ul>` : ""}</div></div>`;
+    if (G.length >= 4 && n === Math.min(7, G.length - 1)) h += `<div data-ad="news"></div>`;
   });
+  if (full > shown) h += `<button type="button" class="sc-btn nmore" id="nmore">Show more</button>`;
   $("list").innerHTML = h;
+  $("list").querySelectorAll(".also").forEach(b => b.onclick = () => { const u = b.closest(".tx").querySelector(".alsol"); u.hidden = !u.hidden; b.setAttribute("aria-expanded", String(!u.hidden)); });
+  if ($("nmore")) $("nmore").onclick = () => { shown += 20; render(); };
   window.scShowAds && window.scShowAds();
 }
+/* stories about the same thing become one card: headlines within two days that share enough telling words */
+let shown = 10; const STOP = new Set("chicago chicagos after with from that this says over have will into about more than their what when your city council new amid could would been plan plans mayor johnson johnsons ahead alders aldermen alderpeople".split(" "));
+const sig = t => new Set(t.toLowerCase().replace(/[’']/g, "").split(/[^a-z0-9]+/).filter(w => w.length > 3 && !STOP.has(w)).map(w => w.replace(/(ing|ed|es|s)$/, "")));
+function groups(items){ const G = []; for (const i of items){ const s = sig(i.t), t = +new Date(i.d.replace("Z", ":00Z"));
+    const g = q ? null : G.find(g => Math.abs(g.t - t) < 1.2e8 && [...s].filter(w => g.s.has(w)).length >= 2 && [...s].filter(w => g.s.has(w)).length >= .34 * Math.min(s.size, g.s.size));
+    if (g) g.push(i); else { const a = [i]; a.s = s; a.t = t; G.push(a); } } return G; }
 function chips(){
   const T = (myWard ? [["ward", "Ward " + myWard]] : []).concat(TOP);
   $("chips").innerHTML = `<div class="chiprow" role="group" aria-label="Topic">${T.map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === topic}">${t}</button>`).join("")}</div>`
     + `<div class="ctl"><select class="topicsel" id="topicSel" aria-label="Topic">${T.map(([k, t]) => `<option value="${k}"${k === topic ? " selected" : ""}>${t}</option>`).join("")}</select>`
     + `<select id="src" aria-label="Filter by outlet"><option value="">Every outlet</option>${[...new Set(D.items.map(i => i.s))].sort().map(n => `<option${n === src ? " selected" : ""}>${esc(n)}</option>`).join("")}</select><input type="search" id="q" placeholder="Search headlines" aria-label="Search headlines"></div>`;
-  $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { topic = b.dataset.k; chips(); render(); });
-  $("topicSel").onchange = e => { topic = e.target.value; chips(); render(); };
+  $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { topic = b.dataset.k; shown = 10; chips(); render(); });
+  $("topicSel").onchange = e => { topic = e.target.value; shown = 10; chips(); render(); };
   $("src").onchange = e => { src = e.target.value; render(); };
   $("q").value = q; $("q").oninput = e => { q = e.target.value.toLowerCase(); render(); };
 }

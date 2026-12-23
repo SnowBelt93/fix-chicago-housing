@@ -80,6 +80,9 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .panel .lede{margin:0 0 14px;font-size:14.5px;line-height:1.5;color:var(--sc-ink2)}
 .ctl.dim{opacity:.45;pointer-events:none}
 .yr{margin:6px 0 0;font-size:13px;color:var(--sc-mute)}.yr.up{color:#9a3412}.yr.down{color:#1f7a45}
+.gtabs{align-self:flex-start;max-width:100%}.right > .card[hidden]{display:none !important}
+.srcf{border-top:1px solid var(--sc-line);margin-top:4px;padding-top:12px}.srcf > summary{font-size:14px;font-weight:600;color:var(--sc-ink2);cursor:pointer}
+@media (max-width:560px){ .gtabs{width:100%;display:flex;box-sizing:border-box}html body .gtabs button{flex:1 1 auto;min-width:0;padding:0 4px !important;font-size:13px !important} }
 </style>
 </head>
 <body>
@@ -98,7 +101,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 </section>
 <main>
   <section class="panel" aria-label="Your choices">
-    <p class="lede">Chicago's four pension funds hold about 27 cents for every dollar they owe. Change how the city pays and invests, and see what it costs and when they reach 90%. <button class="ib" data-i="intro" aria-label="About the four funds">i</button></p>
+    <p class="lede">Chicago's pension funds hold 27 cents for every dollar they owe. Fix it. <button class="ib" data-i="intro" aria-label="About the four funds">i</button></p>
     <div class="ctl"><h3><img src="/shape/art/icons/p_pay.webp" width="40" height="40" alt="">How much the city pays <button class="ib" data-i="pay" aria-label="About payments">i</button></h3>
       <div class="opts" id="oPay"></div><p class="yr" id="y_oPay"></p><p id="pPay"></p></div>
     <div class="ctl"><h3><img src="/shape/art/icons/p_returns.webp" width="40" height="40" alt="">Reach the goal by <button class="ib" data-i="by" aria-label="About the deadline">i</button></h3>
@@ -117,43 +120,39 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
       <div class="opts" id="oRet"></div><p class="yr" id="y_oRet"></p>
       <div class="swrow" style="margin-top:10px"><span style="font-size:13.5px">A market crash in 2028 (−25%)</span><button class="sc-switch" id="crash" role="switch" aria-checked="false" aria-label="A market crash in 2028"></button></div></div>
     <div class="ctl"><h3><img src="/shape/art/icons/p_cut.webp" width="40" height="40" alt="">Cut benefits? <button class="ib" data-i="cut" aria-label="Why benefit cuts aren't here">i</button></h3>
-      <p>Not an option here: the Illinois Constitution protects the benefits of current workers and retirees, and the state Supreme Court struck down Chicago's attempt in 2016.</p></div>
+      <p>Not allowed by the Illinois Constitution.</p></div>
   </section>
   <div class="right">
-    <section class="card">
+    <div class="sc-seg gtabs" role="tablist" aria-label="Your results"><button role="tab" aria-selected="true" data-c="cFr">Funded</button><button role="tab" aria-selected="false" data-c="cPay">Cost</button><button role="tab" aria-selected="false" data-c="cInt">Interest</button><button role="tab" aria-selected="false" data-c="cSave">Sooner</button><button role="tab" aria-selected="false" data-c="cFund">Each fund</button></div>
+    <section class="card" id="cFr">
       <h2>Funded over time</h2>
-      <p class="sub">Assets as a share of what's owed, all four city funds together. State law requires 90% by 2055 for police and fire and 2058 for municipal workers and laborers.</p>
       <p class="verdict" id="verdict"></p>
       <div class="key"><span style="--k:#9aa4b0">State law, funds' assumed returns</span><span style="--k:var(--sc-navy)">Your plan</span></div>
       <div id="chFr"></div>
     </section>
-    <section class="card">
+    <section class="card" id="cPay">
       <h2>What the city pays each year</h2>
-      <p class="sub">City contributions to the four funds, plus pension bond payments if you borrow. Nominal dollars.</p>
       <div class="key"><span style="--k:#9aa4b0">State law</span><span style="--k:var(--sc-navy)">Your plan</span><span style="--k:#e07a8b">Bond payments</span></div>
       <div id="chPay"></div>
       <div class="stats" id="stats"></div>
     </section>
-    <section class="card">
+    <section class="card" id="cInt">
       <h2>Most of each payment is interest <button class="ib" data-i="int" aria-label="About the interest">i</button></h2>
       <p class="sub" id="intSub"></p>
       <div class="split" id="split"></div>
       <div class="stats" id="intStats"></div>
     </section>
-    <section class="card">
+    <section class="card" id="cSave">
       <h2>What paying sooner saves <button class="ib" data-i="save" aria-label="About the savings">i</button></h2>
-      <p class="sub">Money paid in sooner stays invested, so the city needs fewer dollars later. Today's dollars, 2026 to 2070.</p>
+      <p class="sub">In today's dollars, 2026 to 2070.</p>
       <table class="funds" id="tSave"></table>
       <p class="fine" id="saveNote"></p>
     </section>
-    <section class="card">
+    <section class="card" id="cFund">
       <h2>Fund by fund</h2>
       <table class="funds" id="tFunds"></table>
     </section>
-    <section class="card">
-      <h2>How this works <button class="ib" data-i="how" aria-label="How the model works">i</button></h2>
-      <p class="fine" id="srcs"></p>
-    </section>
+    <details class="srcf"><summary>How this works, and sources</summary><p class="fine" id="srcs"></p></details>
     <div data-ad="pensions"></div>
   </div>
 </main>
@@ -247,6 +246,8 @@ const money = x => { const a = Math.abs(x); return (x < 0 ? "−" : "") + (a >= 
 const pct = x => Math.round(x * 100) + "%";
 let BASE = null;
 let rzT = 0, rzW = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - rzW) < 40) return; rzW = innerWidth; clearTimeout(rzT); rzT = setTimeout(() => render(), 150); });
+const GT = [...document.querySelectorAll(".gtabs button")], gtab = b => { GT.forEach(x => { x.setAttribute("aria-selected", x === b); $(x.dataset.c).hidden = x !== b; }); };
+gtab(GT[0]); GT.forEach(b => b.onclick = () => { gtab(b); render(); });
 function render(){
   syncReset();
   const R = run({...st, ret: RETS[st.ret][0]}), T = R.tot, B = BASE.tot;

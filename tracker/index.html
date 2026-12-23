@@ -236,6 +236,7 @@ body.next .secnav{background:var(--sc-page);border-bottom:0}
 body.next .secnav a:hover{background:#fff}
 @media (max-width:760px){ body.next .hero{padding:20px 0 8px !important} }
 @media (max-width:860px){ body.next #app > section{padding:0 16px;margin-top:12px} body.next #app > section > .wrap{padding:18px 16px} }
+details.how > summary{font-size:20px;font-weight:600;cursor:pointer;padding:4px 0}details.how[open] > summary{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -277,7 +278,7 @@ function render(D){
   <div class="hero"><div class="wrap">
     <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/homes/">Homes</a> › Every permit</p>
     <h1>Permit tracker</h1>
-    <p class="sc-lede">Every permit, project and zoning approval for new homes. Search by ward, street or address, follow buildings from zoning to keys, and see what got permitted near you. The year's totals and the pace Chicago needs are on <a href="/progress/homes/">Homes</a>.</p>
+    <p class="sc-lede">Every permit and zoning approval for new homes. Look up any ward, street or address.</p>
     <p class="sc-updated">Permits issued through ${dstr(D.through)}. Updated every morning from the City of Chicago's open data.</p></div><img class="sc-pgart" src="/shape/art/tracker.webp" width="800" height="380" alt="" decoding="async"></div>
     <div class="hnums">
       <div class="hn ${behind > 0 ? 'bad' : 'good'}"><b>${behind > 0 ? 'Behind' : 'On pace'}</b><span>${behind > 0 ? `${fmt(behind)} homes short of the pace for ${now.year}` : `ahead of the pace for ${now.year}`}</span></div>
@@ -290,12 +291,11 @@ function render(D){
   </div></nav>
   <section id="pipeline"><div class="wrap">
     <h2>From zoning to keys</h2>
-    <p class="lede">Most apartment buildings need a zoning change from City Council, then a building permit, then inspections before anyone moves in. Here's how many homes are at each step.</p>
-    ${pipeline(D)}
+        ${pipeline(D)}
   </div></section>
   <section id="where"><div class="wrap">
     <h2>Where the homes are going</h2>
-    <p class="lede">Homes permitted since ${D.years.length ? (now.year - 3) : ''}, by ward and by neighborhood. Each dot on the map is a building; bigger dots hold more homes. For how each alderperson voted on housing and every zoning change in their ward, see <a href="/wards/">ward records</a>.</p>
+    <p class="lede">Every dot is a building permitted since ${now.year - 3}. Bigger dots hold more homes.</p>
     <div class="two">
       <div><canvas id="map" aria-label="Map of permitted homes in Chicago"></canvas>
         <div class="legend"><span><i style="background:var(--good);border-radius:50%"></i>Finished</span><span><i style="background:var(--nav);border-radius:50%"></i>Under way</span><span><i style="background:var(--ink-3);border-radius:50%"></i>Permit expired</span></div>
@@ -308,7 +308,7 @@ function render(D){
   </div></section>
   <section id="near"><div class="wrap">
     <h2>Near you</h2>
-    <p class="lede">See what's being built in your ward and within half a mile of you. Your location stays on your device.</p>
+    <p class="lede">Your location stays on your device.</p>
     <div class="neartools">
       <button type="button" class="nbtn" id="nearGeo">Use my location</button>
       <label>or pick a ward <select id="nearWard"><option value="">Ward</option>${Array.from({length:50}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label>
@@ -319,28 +319,26 @@ function render(D){
   <div class="wrap"><div data-ad="tracker"></div></div>
   <section id="years"><div class="wrap">
     <h2>Every year since 2010</h2>
-    <p class="lede">New homes in buildings that got a construction permit, by the year building started. ${lastFull ? `${lastFull.year} ended at ${fmt(lastFull.homes)}, ${pct(lastFull.homes, G.close)} of the yearly pace needed to close the gap by 2041.` : ''} Chicago hasn't reached the pace needed just to keep the gap from growing (${fmt(G.hold)} a year) since ${lastAbove(Y, G.hold)}.</p>
-    <div class="card">${yearChart(Y, G, now)}
+        <div class="card">${yearChart(Y, G, now)}
       <div class="legend"><span><i style="background:var(--nav)"></i>5+ homes per building</span><span><i style="background:var(--flag)"></i>1 to 4 homes</span><span><i style="background:none;border-top:2px dashed var(--star);height:0"></i>Pace to close the gap by 2041</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Pace to stop it growing</span></div>
     </div>
   </div></section>
   <section id="projects"><div class="wrap">
     <h2>Buildings with 5 or more homes</h2>
-    <p class="lede">Every permitted building of 5+ homes since ${now.year - 3}, newest first. Ask your alderperson about the ones in your ward.</p>
-    <div class="tools"><label>Ward <select id="wardSel"><option value="">All wards</option>${Array.from({length:50}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label><span id="projCount" class="what"></span></div>
+        <div class="tools"><label>Ward <select id="wardSel"><option value="">All wards</option>${Array.from({length:50}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label><span id="projCount" class="what"></span></div>
     <div id="projTable"></div>
     <button class="more" id="moreBtn" type="button">Show more</button>
   </div></section>
   ${D.zoning && D.zoning.recent && D.zoning.recent.length ? `<section id="zoning"><div class="wrap">
     <h2>Recent zoning approvals with homes</h2>
-    <p class="lede">Zoning changes City Council passed whose application states how many homes are planned, and whether a building permit has followed at that address yet. Many applications are scanned images, so the tracker reads them with text recognition${D.accuracy && D.accuracy.zoning ? `; when AI tools re-read ${D.accuracy.zoning.n} random approvals one by one, it matched ${D.accuracy.zoning.exact} and found ${fmt(D.accuracy.zoning.parser_homes)} of ${fmt(D.accuracy.zoning.hand_homes)} homes (that sample was also used to fix the reader)` : ''}. Applications from before 2021 aren't read yet.</p>
-    <div class="scroll" id="zoneTable"></div>
+        <div class="scroll" id="zoneTable"></div>
   </div></section>` : ''}
   <section id="method"><div class="wrap">
-    <h2>How we count, and how accurate it is</h2>
+    <details class="how"><summary>How we count, and how accurate it is</summary>
     <p class="lede">The city's permit data doesn't have a "number of homes" field, so the tracker reads it from each permit's written description ("erect a 4-story, 12 dwelling unit building"). We check that two ways.</p>
     ${accuracy(D)}
     <ul class="notes">
+      <li><strong>Zoning approvals</strong> are ones whose application states how many homes are planned. Many are scanned images read with text recognition${D.accuracy && D.accuracy.zoning ? `; when AI tools re-read ${D.accuracy.zoning.n} random approvals one by one, it matched ${D.accuracy.zoning.exact} and found ${fmt(D.accuracy.zoning.parser_homes)} of ${fmt(D.accuracy.zoning.hand_homes)} homes (that sample was also used to fix the reader)` : ""}. Applications from before 2021 aren't read yet.</li>
       <li><strong>A permit isn't a finished home.</strong> Some permitted buildings are never built; the tracker marks those whose permits expired.</li>
       <li><strong>Big buildings get several permits</strong> (caissons, foundation, then the full building, then revisions). The tracker groups permits at the same address into one building and counts its homes once, in the year its first permit was issued.</li>
       <li><strong>Homes are gross, not net.</strong> A two-flat torn down to build a single-family house still counts as one new home here; demolitions aren't subtracted.</li>
@@ -356,7 +354,7 @@ function render(D){
       <li><a href="https://upforgrowth.org/wp-content/uploads/2024/10/2024_Housing-Underproduction-in-the-U.S.-Report_Final-c-1.pdf" target="_blank" rel="noopener">Up for Growth, Housing Underproduction in the U.S., 2024</a> (shortage)</li>
       <li><a href="https://therealdeal.com/data/chicago/2026/new-chicago-housing-units-up-12/" target="_blank" rel="noopener">The Real Deal Data, 2026</a> (approvals, for comparison)</li>
       <li>Code and method: <a href="https://github.com/SnowBelt93/fix-chicago-housing/tree/main/tools/tracker" target="_blank" rel="noopener">tools/tracker on GitHub</a></li>
-    </ul>
+    </ul></details>
   </div></section>`;
   window.scShowAds && window.scShowAds();
   requestAnimationFrame(() => { const f = app.querySelector('.meter .fill'); if (f) f.style.width = Math.min(100, now.homes / now.needed_so_far * 100) + '%'; });
@@ -402,11 +400,11 @@ function pipeline(D){
   const lag = Z.lag_days_median != null ? Math.round(Z.lag_days_median / 30.4) : null;
   return `<div class="pipe">
     <div class="step"><h3>1. Zoning approved</h3><div class="n">${fmt(passed)}</div>
-      <p>zoning changes passed by City Council since January ${now - 1}.${zc ? ` ${fmt(zc)} applications state the homes planned: ${fmt(zhomes)} in all.` : ' Home counts from the applications are being added.'}${lag != null ? ` A permit typically follows ${lag} months after approval.` : ''}</p></div>
+      <p>zoning changes since January ${now - 1}${zc ? `, with ${fmt(zhomes)} homes planned where stated` : ''}</p></div>
     <div class="step"><h3>2. Permitted</h3><div class="n">${fmt(D.last12.homes)}</div>
-      <p>homes got a building permit in the last 12 months, in ${fmt(D.last12.projects)} buildings. ${fmt(D.last12.big)} of them are in buildings with 5+ homes.</p></div>
+      <p>homes in the last 12 months, in ${fmt(D.last12.projects)} buildings</p></div>
     <div class="step"><h3>3. Finished</h3><div class="n">${pct(cf, ch)}</div>
-      <p>of the ${fmt(ch)} homes permitted in ${now - 5}–${now - 3} have passed final inspection or have a certificate of occupancy. ${pct(ce, ch)} are in buildings whose permits expired.</p>
+      <p>of the homes permitted in ${now - 5}–${now - 3}</p>
       <div class="split" aria-hidden="true"><i style="width:${cf / ch * 100}%;background:var(--good)"></i><i style="width:${(ch - cf - ce) / ch * 100}%;background:var(--nav)"></i><i style="width:${ce / ch * 100}%;background:var(--ink-3)"></i></div></div>
   </div>`;
 }
@@ -419,13 +417,13 @@ function places(D, by){
     rows.sort((a, b) => placeSort.k === 'name' ? (by === 'ward' ? a.key - b.key : a.name.localeCompare(b.name)) * -placeSort.d : (a[placeSort.k] - b[placeSort.k]) * placeSort.d);
     const max = Math.max(...rows.map(r => r.homes), 1);
     const th = (k, t, c) => `<th class="${c || ''}"><button type="button" data-k="${k}">${t}${placeSort.k === k ? (placeSort.d < 0 ? ' ↓' : ' ↑') : ''}</button></th>`;
-    $('#placeTable').innerHTML = `<table><thead><tr>${th('name', by === 'ward' ? 'Ward' : 'Neighborhood')}${th('homes', 'Homes since ' + (D.ytd.year - 3), 'num')}${th('last12', 'Last 12 months', 'num')}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.homes)}<span class="bar" style="width:${Math.round(r.homes / max * 70)}px"></span></td><td class="num">${fmt(r.last12)}</td></tr>`).join('')}</tbody></table>`;
+    $('#placeTable').innerHTML = `<table class="plc"><thead><tr>${th('name', by === 'ward' ? 'Ward' : 'Neighborhood')}${th('homes', 'Homes since ' + (D.ytd.year - 3), 'num')}${th('last12', 'Last 12 months', 'num')}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.homes)}<span class="bar" style="width:${Math.round(r.homes / max * 70)}px"></span></td><td class="num">${fmt(r.last12)}</td></tr>`).join('')}</tbody></table>`;
     $('#placeTable').querySelectorAll('th button').forEach(b => b.onclick = () => { placeSort = {k: b.dataset.k, d: placeSort.k === b.dataset.k ? -placeSort.d : (b.dataset.k === 'name' ? 1 : -1)}; draw(); });
   };
   draw();
 }
 
-let projN = 25;
+let projN = 8;
 function projects(D){
   const draw = () => {
     const w = $('#wardSel').value;
@@ -434,14 +432,15 @@ function projects(D){
     $('#projTable').innerHTML = `<div class="scroll" style="max-height:none;border:0"><table><thead><tr><th>Permitted</th><th>Address</th><th class="num">Homes</th><th>Ward</th><th>Status</th></tr></thead><tbody>${list.slice(0, projN).map(p => `<tr><td style="white-space:nowrap">${dstr(p.date)}</td><td translate="no">${esc(p.addr)}<div class="what" translate="no" lang="en">${esc(p.what)}</div></td><td class="num">${fmt(p.homes)}</td><td>${esc(p.ward)}</td><td><span class="stamp st-${p.stage}">${p.partial ? 'Foundation' : STAGE[p.stage]}</span></td></tr>`).join('')}</tbody></table></div>`;
     $('#moreBtn').style.display = list.length > projN ? '' : 'none';
   };
-  $('#wardSel').onchange = () => { projN = 25; draw(); };
-  $('#moreBtn').onclick = () => { projN += 50; draw(); };
+  $('#wardSel').onchange = () => { projN = 8; draw(); };
+  $('#moreBtn').onclick = () => { projN += 20; draw(); };
   draw();
 }
 
+let zoneN = 8;
 function zoning(D){
   const el = $('#zoneTable'); if (!el) return;
-  el.innerHTML = `<table><thead><tr><th>Passed</th><th>Where</th><th class="num">Homes planned</th><th>Permit yet?</th></tr></thead><tbody>${D.zoning.recent.map(z => `<tr><td style="white-space:nowrap">${z.final ? dstr(z.final) : ''}</td><td translate="no">${esc(z.title)}<div class="what">${z.mid ? `<a href="https://chicityclerkelms.chicago.gov/Matter/?matterId=${encodeURIComponent(z.mid)}" target="_blank" rel="noopener">${esc(z.rec)}</a>` : esc(z.rec)}</div></td><td class="num">${fmt(z.homes)}</td><td>${z.first_permit ? `<span class="stamp st-finished">Yes, ${dstr(z.first_permit)}</span>` : '<span class="stamp st-none">Not yet</span>'}</td></tr>`).join('')}</tbody></table>`;
+  el.innerHTML = `<table><thead><tr><th>Passed</th><th>Where</th><th class="num">Homes planned</th><th>Permit yet?</th></tr></thead><tbody>${D.zoning.recent.slice(0, zoneN).map(z => `<tr><td style="white-space:nowrap">${z.final ? dstr(z.final) : ''}</td><td translate="no">${esc(z.title)}<div class="what">${z.mid ? `<a href="https://chicityclerkelms.chicago.gov/Matter/?matterId=${encodeURIComponent(z.mid)}" target="_blank" rel="noopener">${esc(z.rec)}</a>` : esc(z.rec)}</div></td><td class="num">${fmt(z.homes)}</td><td>${z.first_permit ? `<span class="stamp st-finished">Yes, ${dstr(z.first_permit)}</span>` : '<span class="stamp st-none">Not yet</span>'}</td></tr>`).join('')}</tbody></table>${D.zoning.recent.length > zoneN ? '<button type=\"button\" class=\"more\" id=\"zoneMore\">Show more</button>' : ''}`; const zb = $('#zoneMore'); if (zb) zb.onclick = () => { zoneN += 20; zoning(D); };
 }
 
 // near you: your ward (from your location, a pick, or a street search) and what's permitted around you
