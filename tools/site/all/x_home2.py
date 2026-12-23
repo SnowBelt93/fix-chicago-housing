@@ -3,9 +3,9 @@ from i18n_re import P, Q
 T = {
     'Whole city': ('Toda la ciudad', '整个城市', 'Całe miasto'),
     'Back to the whole city': ('Volver a toda la ciudad', '返回整个城市', 'Wróć do całego miasta'),
-    'Can you fix Chicago?': ('¿Puedes arreglar Chicago?', '你能修好芝加哥吗？', 'Naprawisz Chicago?'),
-    'Pick a problem': ('Elige un problema', '选一个问题', 'Wybierz problem'),
-    'Pick a problem and try your own fix, using real city data.': ('Elige un problema y prueba tu propia solución con datos reales de la ciudad.', '选一个问题，用真实的城市数据试试你的办法。', 'Wybierz problem i wypróbuj własne rozwiązanie na prawdziwych danych miasta.'),
+    'What would you change about Chicago?': ('¿Qué cambiarías de Chicago?', '你想改变芝加哥的什么？', 'Co zmienisz w Chicago?'),
+    'Pick a topic': ('Elige un tema', '选一个话题', 'Wybierz temat'),
+    'Pick a topic and try your own plan, using real city data.': ('Elige un tema y prueba tu propio plan con datos reales de la ciudad.', '选一个话题，用真实的城市数据试试你自己的方案。', 'Wybierz temat i wypróbuj własny plan na prawdziwych danych miasta.'),
     'homes Chicago needs to add by 2041': ('viviendas que Chicago necesita sumar para 2041', '套住房，芝加哥到2041年需要增加的数量', 'mieszkań musi przybyć w Chicago do 2041'),
     '1.1 million': ('1.1 millones', '110万', '1,1 miliona'),
     'rides a weekday on the L, buses and Metra': ('viajes por día laborable en el L, los autobuses y Metra', '人次，每个工作日乘坐L线、公交和Metra', 'przejazdów w dzień roboczy koleją L, autobusami i Metrą'),

@@ -19,7 +19,7 @@ eggs=''.join(f'<button type="button" class="eg"{" id=egT" if k=="train" else ""}
 LC=['#00A1DE','#62361B','#009B3A','#F9461C','#E27EA6','#522398']
 labels=f'<p class="zl h" data-k="housing" style="--x:28;--y:21.2">The 78 as proposed<span>10,000 homes planned, none built yet</span><span>Building heights are our estimate</span></p><p class="zl t" data-k="transit" style="--x:66.7;--y:43.5">Clark/Lake<span>Six of the eight L lines stop here</span>{"".join(f'<i style="background:{c}"></i>' for c in LC)}</p>'
 hero=f'''<main>
-  <section class="city" id="city" aria-label="Pick a problem">
+  <section class="city" id="city" aria-label="Pick a topic">
     <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="{ALT}" width="3040" height="1600" fetchpriority="high"><div id="dim"></div><div id="hl"></div></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins">{spots}{eggs}</div></div>
     <script src="/shape/when.js"></script>
     <canvas id="flakes" aria-hidden="true"></canvas>
@@ -27,10 +27,10 @@ hero=f'''<main>
     <div class="fit" id="tags">{labels}</div>
     <div class="cin">
       <button type="button" class="whole" id="whole" aria-label="Back to the whole city" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M8 4L4 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Whole city</span></button>
-      <div class="hh" data-k="all"><h1>Can you fix Chicago?</h1><p class="lede">Pick a problem and try your own fix, using real city data.</p></div>
+      <div class="hh" data-k="all"><h1>What would you change about Chicago?</h1><p class="lede">Pick a topic and try your own plan, using real city data.</p></div>
       {heads}
       <div class="pis" aria-live="polite">{info}</div>
-      <div class="pks" role="group" aria-label="Pick a problem">{tabs}</div>
+      <div class="pks" role="group" aria-label="Pick a topic">{tabs}</div>
     </div>
     <div class="looks"><button type="button" id="lkS" aria-label="Change the season"></button><button type="button" id="lkH" aria-label="Change the time of day"></button></div>
     <p class="egg" id="egg" role="status" hidden></p>
@@ -53,9 +53,9 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 .city[data-at=transit] .zl.t,.city[data-at=housing] .zl.h{opacity:1;transition-delay:1.6s}
 #live{transition:opacity .6s;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(78deg,rgba(8,16,36,.92) 8%,rgba(8,16,36,.55) 38%,rgba(8,16,36,0) 62%)}
-.city[data-at=bears] .scrim{top:calc(var(--ct,300px) - 60px);background:linear-gradient(rgba(8,16,36,0),rgba(8,16,36,.7) 110px,rgba(8,16,36,.9) 300px)}
-@media (min-width:641px){ .city[data-at=bears] .scrim{-webkit-mask-image:linear-gradient(90deg,#000 34%,transparent 72%);mask-image:linear-gradient(90deg,#000 34%,transparent 72%)} }
+.scrim{display:none}
+/* no tint over the city: the words carry their own soft shadow */
+.hh{text-shadow:0 0 2px rgba(8,16,36,.55),0 1px 10px rgba(8,16,36,.6),0 0 34px rgba(8,16,36,.6)} .city .lab,.city .lede{color:#fff;font-weight:600;text-shadow:0 0 2px rgba(8,16,36,.9),0 0 6px rgba(8,16,36,.75),0 0 18px rgba(8,16,36,.8),0 0 30px rgba(8,16,36,.6)}
 .cin{position:absolute;left:max(24px,calc((100% - 1200px) / 2),env(safe-area-inset-left));bottom:60px;width:min(620px,calc(100% - 48px))}
 .city h1{margin:0 0 12px;font-size:60px;line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
 .city .lede{margin:0;font-size:19px;line-height:1.45;color:var(--fg2)}
@@ -88,12 +88,12 @@ html body .whole{margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;
 .veil{position:absolute;inset:0;background:#0a142c;opacity:0;pointer-events:none;z-index:4}
 .free{margin:0;padding:0 24px 40px;text-align:center;font-size:14px;color:var(--sc-ink2)}
 .city :focus-visible{outline:3px solid #41b6e6;outline-offset:2px}
-@media (max-width:1100px){ .city h1,.city .ask{font-size:50px} .cin{width:min(500px,calc(100% - 48px));bottom:50px} }
+@media (max-width:1100px){ .city h1,.city .ask{font-size:50px} .cin{width:min(560px,calc(100% - 48px));bottom:50px} }
 @media (max-width:640px){
   .city{height:clamp(480px,calc(100svh - 58px - 66px),900px)}
-  .scrim{top:calc(var(--ct,300px) - 96px);background:linear-gradient(rgba(8,16,36,0),rgba(8,16,36,.74) 104px,rgba(8,16,36,.94) 260px)}
+  .scrim{display:block;position:absolute;inset:0;pointer-events:none;top:calc(var(--ct,300px) - 96px);background:linear-gradient(rgba(8,16,36,0),rgba(8,16,36,.74) 104px,rgba(8,16,36,.94) 260px)}
   .below{margin-top:-22px;border-radius:22px 22px 0 0} .below > .band:first-of-type{padding-top:26px} .below .band{padding-block:20px} .sh{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px} .sh .shl{justify-content:flex-start} .wnews{scroll-padding-left:16px}
-  .cin{left:18px;right:18px;width:auto;bottom:36px} .city h1{font-size:min(40px,10vw);margin-bottom:8px} .city .lede{font-size:16px} .city .ask{font-size:min(38px,9vw);letter-spacing:-.045em} .lab{font-size:16px;margin-top:8px}
+  .cin{left:18px;right:18px;width:auto;bottom:36px} .city h1{font-size:min(36px,8.4vw);margin-bottom:8px} .city .lede{font-size:16px} .city .ask{font-size:min(38px,9vw);letter-spacing:-.045em} .lab{font-size:16px;margin-top:8px}
   html body .whole{position:absolute;left:14px;top:12px;margin:0;z-index:3}
   .looks{top:14px;right:14px;bottom:auto} .looks button{width:40px;height:40px}
   .pks{margin:14px -8px 0;width:auto} .pk{font-size:12.5px;padding:4px 0 6px} .pk img{width:46px;height:46px} .pis{margin-top:16px} .pi a.bigbtn{width:100%;justify-content:center} .egg{top:66px}
