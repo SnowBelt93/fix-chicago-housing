@@ -81,6 +81,17 @@ addEventListener("DOMContentLoaded", () => {
   addEventListener("scroll", () => { if (scrollY < 60) mark(secs[0].id); }, {passive: true});
 });
 
+/* Street lines (Dec. 23, 2026): behind the top of every reading page, the real streets of one Chicago neighborhood (shape/art/plat, tools/site/plat.py).
+   And the row of Chicago buildings on the footer, whose L train pulls in once when you reach it. Decoration only: no words, hidden from screen readers. */
+addEventListener("DOMContentLoaded", () => {
+  const P = {progress:"westtown", tracker:"westtown", wards:"sixcorners", budget:"river", pensions:"river", news:"bridgeport", learn:"logan", grants:"beverly", plans:"uptown", community:"uptown", about:"hydepark", press:"pullman"},
+    at = location.pathname.split("/").filter(Boolean), S = {zoning:"logan", affordable:"uptown", rents:"sixcorners", transit:"river", streets:"norwood", projects:"bridgeport", capital:"pullman", springfield:"beverly", decisions:"hydepark"};
+  if (document.querySelector(".sc-pghead")){ const h = document.documentElement; h.classList.add("sc-plat"); h.style.setProperty("--plat", `url(/shape/art/plat/${S[at[1]] || P[at[0]] || "norwood"}.svg)`); }
+  const f = document.querySelector("footer.sc-foot"); if (!f) return;
+  const r = document.createElement("div"); r.className = "sc-row"; r.setAttribute("aria-hidden", "true"); r.innerHTML = '<div><img class="b" src="/shape/art/row.svg" alt="" width="1510" height="120" loading="lazy"><span><img src="/shape/art/row-train.svg" alt="" loading="lazy"></span></div>'; f.before(r);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){ r.classList.add("wait"); new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting){ r.classList.remove("wait"); io.disconnect(); } }), {threshold: .6}).observe(r); }
+});
+
 /* Sticky top bar: on every page that scrolls (not the map tools, whose header sits over a full-screen map) */
 (function(){
   const MAPS = /^\/(housing|transit|bears|lot|history)\//;
@@ -401,6 +412,7 @@ window.scMap = {
   const words = v => v.replace(/\{\{([^}]+)\}\}/g, (m, w) => W[w] != null ? W[w] : w).replace(/\[\[(.*?)\]\]/g, (m, w) => { if (!w.trim()) return w; if (depth > 2) return w; depth++; const t = tr(w); depth--; return t != null ? t : w; });
   function tr(s){ const k = norm(s); if (!k) return null; if (T[k] != null) return T[k];
     for (const [re, to] of R) if (re.test(k)){ const v = words(k.replace(re, to)); if (v !== k) return v; } return null; }
+  window.scTr = s => { const v = T && tr(s); return v == null ? s : v; };   // for words drawn into pictures
   function text(n){ const v = tr(n.nodeValue); if (v != null && v !== norm(n.nodeValue)){ const m = n.nodeValue.match(/^\s*/)[0], e = n.nodeValue.match(/\s*$/)[0]; n.nodeValue = m + v + e; } }
   function attrs(el){ for (const a of ["aria-label", "placeholder", "title", "alt", "data-t"]){ const v = el.getAttribute && el.getAttribute(a); if (v){ const t = tr(v); if (t != null) el.setAttribute(a, t); } } }
   function walk(root){

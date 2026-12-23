@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
 <script src="/shape/ward.js"></script>
+<script src="/shape/draw.js" defer></script>
 <style>
 html,body{margin:0;background:var(--sc-page);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 .sc-head{position:sticky;top:0}
@@ -97,9 +98,29 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 /* Dec 21: same page top as every other page; the ward map takes the picture's place */
 html body .hero.sc-pghead{margin-bottom:8px !important}
 .hero .find{margin-top:16px}
-.hero #map{justify-self:end;width:100%;display:flex;justify-content:flex-end}
-.hero #map svg{width:auto;max-width:100%;height:300px}
-@media (max-width:900px){ .hero #map{justify-content:flex-start} .hero #map svg{height:240px} }
+/* the ward map (Dec. 23, 2026): the ward you pick lifts, turns blue and zooms in; new buildings land on it in the order they were permitted */
+html body .hero.sc-pghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px) !important;grid-template-areas:"top map" "bot map";grid-template-rows:auto 1fr;gap:0 32px !important;align-items:start}
+.htop{grid-area:top;min-width:0}.hbot{grid-area:bot;min-width:0}
+#mapbox{grid-area:map;position:relative;margin:0;width:100%}
+#map{height:420px;border-radius:18px;overflow:hidden;transition:background .6s}
+#map svg{display:block;width:100%;height:100%;max-width:none}
+body:not(.noward) #map{background:#e6ebf1}
+#map path.w{fill:#d3e0f2;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .3s}
+#map path.w:hover{fill:#b4cbea}
+#map .st path{fill:none;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#map .st text,#map .up text{font-family:var(--sc-font);font-weight:600;pointer-events:none}
+#map .up,#map .up *{pointer-events:none}
+#map .up .d{cursor:default;pointer-events:auto}
+#mapall[hidden]{display:none !important}
+#mapall{position:absolute;top:10px;right:10px;min-height:34px;padding:5px 14px;background:#fff}
+#mapyr{position:absolute;left:14px;top:356px;font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em;color:#1f4678;opacity:0;pointer-events:none;transition:opacity .4s}
+#mapyr.on{opacity:1}
+#mapk{margin-top:8px;font-size:13px;line-height:18px;color:var(--sc-mute);min-height:18px}
+@media (max-width:900px){
+  html body .hero.sc-pghead{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"top" "map" "bot";grid-template-rows:none;gap:0 !important}
+  #map{height:min(340px,52svh)} #mapyr{top:calc(min(340px,52svh) - 54px)} .hbot{margin-top:4px}
+}
+@media print{ #mapall{display:none} }
 </style>
 </head>
 <body>
@@ -110,7 +131,7 @@ html body .hero.sc-pghead{margin-bottom:8px !important}
 </header>
 <main class="sc-main">
   <section class="hero sc-pghead">
-    <div>
+    <div class="htop">
       <p class="sc-trail"><a href="/">Home</a> › Your ward</p>
       <img id="hPhoto" class="aphoto" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true">
       <h1 id="hTitle">Your ward's housing record</h1>
@@ -121,20 +142,20 @@ html body .hero.sc-pghead{margin-bottom:8px !important}
         <button class="sc-btn" id="geo">Use my location</button>
       </div>
       <div class="hint" id="hint"></div>
-      <div class="contact" id="contact"></div>
-      <div class="follow wardonly"><button class="sc-btn" type="button" id="followBtn">Follow this ward</button><span id="followNote">See its news and zoning on the home page each time you visit.</span></div>
     </div>
-    <div id="map" aria-hidden="true"></div>
+    <div class="hbot">
+      <div class="contact" id="contact"></div>
+      <div class="follow wardonly"><button class="sc-btn" type="button" id="followBtn">Follow this ward</button><span id="followNote">Its news shows on your home page.</span></div>
+    </div>
+    <figure id="mapbox"><div id="map"></div><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button><span id="mapyr" aria-hidden="true"></span><figcaption id="mapk"></figcaption></figure>
   </section>
   <div class="grid wardonly">
     <section class="card">
       <h2>Votes on citywide housing laws <button class="ib" data-i="votes" aria-label="About these votes">i</button></h2>
-      <p class="sub">Citywide housing laws with a recorded roll call, plus the last two budgets. Each vote is the one cast by whoever held this seat at the time.</p>
       <div id="votes"></div>
     </section>
     <section class="card">
       <h2>Zoning changes in this ward <button class="ib" data-i="zoning" aria-label="About zoning changes">i</button></h2>
-      <p class="sub">Every rezoning the City Council passed at an address inside today's ward lines: the zoning before and after, and how many homes each allows on a typical lot. Each one is marked by whether it allowed more or fewer homes on the lot. Most rezonings pass together in one Council roll call, so the alderperson's vote is nearly always yes; the ones they introduced personally say more.</p>
       <div class="seg2" role="radiogroup" id="span"><button role="radio" aria-checked="true" data-k="term">This Council term</button><button role="radio" aria-checked="false" data-k="all">All years on record</button></div>
       <p class="fine" id="spanNote"></p>
       <div class="nums" id="znums"></div>
@@ -155,7 +176,6 @@ html body .hero.sc-pghead{margin-bottom:8px !important}
   </section>
   <section class="card" id="calCard" hidden>
     <h2>Coming up at City Hall <button class="ib" data-i="cal" aria-label="About the hearing calendar">i</button></h2>
-    <p class="sub">The next City Council and committee meetings. Zoning changes go through the Zoning Committee, then the full Council. Anyone can send written comment before the deadline or sign up to speak. Meetings in blue are where housing and zoning get voted on: the full Council, the Zoning Committee and the Housing Committee.</p>
     <ul class="cal" id="cal"></ul>
     <div class="subcal"><span>Get every meeting in your own calendar. It updates itself.</span><a class="sc-btn" id="calApple" href="/api/calendar.ics">Apple or Outlook</a><a class="sc-btn" id="calGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
   </section>
@@ -179,30 +199,87 @@ const elms = id => id ? `https://chicityclerkelms.chicago.gov/Matter/?matterId=$
 function info(title, html){ const d = $("infoDlg"); d.innerHTML = `<header style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px 0"><b style="font-size:17px">${title}</b><button class="sc-btn" onclick="this.closest('dialog').close()">Close</button></header><div style="padding:8px 18px 18px">${html}</div>`; d.showModal(); }
 const INFO = {
   votes: ["About these votes", `<p>Citywide laws about housing that had a recorded roll call with at least one No vote, plus the 2025 and 2026 budgets. Laws passed unanimously or by voice vote aren't listed, since every ward voted the same way. Each line says what the law does and how this ward's alderperson at the time voted.</p><p class="src">Roll calls: City Clerk eLMS (each vote links to its record).</p>`],
-  zoning: ["About zoning changes", `<p>Each rezoning is read from the ordinance or the applicant's narrative, which name the district before and after. "Homes on a typical lot" is how many homes each district allows on a standard 25 by 125 foot Chicago lot under the zoning code's minimum lot area per home (§17-2-0303), so you can compare before and after. A planned development has its own rules set in its ordinance. Some scanned documents can't be read; those show a question mark.</p><p>For this term (since May 2023), each row shows the alderperson's own vote when the City Clerk recorded a roll call on it. Many rezonings pass together in one vote; when no roll call is on file, the row says so.</p><p>Addresses are placed in today's ward lines (the 2023 map), so changes before 2023 may have been in a different ward.</p><p class="src">Sources: City Clerk eLMS ordinances, narratives and roll calls; Chicago Zoning Ordinance §17-2-0303.</p>`],
-  cal: ["About the hearing calendar", `<p>Meetings come from the City Clerk's legislation system (eLMS) and are checked once a day, so a meeting added or moved today may not show yet. Times are Chicago time. The clerk's page for each meeting has the agenda, the notice, how to send public comment and, afterwards, the video.</p><p>Zoning changes are heard by the Committee on Zoning, Landmarks and Building Standards, then voted on by the full City Council. Budget hearings run through the Committee on Budget and Government Operations.</p><p><a href="https://chicityclerkelms.chicago.gov/Meetings/" target="_blank" rel="noopener">All meetings at the City Clerk</a></p>`],
+  zoning: ["About zoning changes", `<p>Every rezoning the City Council passed at an address in this ward, marked by whether it allowed more or fewer homes on the lot. Most pass together in one roll call, so the alderperson's vote is nearly always yes. The ones they introduced say more.</p><p>Each rezoning is read from the ordinance or the applicant's narrative, which name the district before and after. "Homes on a typical lot" is how many homes each district allows on a standard 25 by 125 foot Chicago lot under the zoning code's minimum lot area per home (§17-2-0303), so you can compare before and after. A planned development has its own rules set in its ordinance. Some scanned documents can't be read; those show a question mark.</p><p>For this term (since May 2023), each row shows the alderperson's own vote when the City Clerk recorded a roll call on it. Many rezonings pass together in one vote; when no roll call is on file, the row says so.</p><p>Addresses are placed in today's ward lines (the 2023 map), so changes before 2023 may have been in a different ward.</p><p class="src">Sources: City Clerk eLMS ordinances, narratives and roll calls; Chicago Zoning Ordinance §17-2-0303.</p>`],
+  cal: ["About the hearing calendar", `<p>Anyone can send a written comment before the deadline or sign up to speak.</p><p>Meetings come from the City Clerk's legislation system (eLMS) and are checked once a day, so a meeting added or moved today may not show yet. Times are Chicago time. The clerk's page for each meeting has the agenda, the notice, how to send public comment and, afterwards, the video.</p><p>Zoning changes are heard by the Committee on Zoning, Landmarks and Building Standards, then voted on by the full City Council. Budget hearings run through the Committee on Budget and Government Operations.</p><p><a href="https://chicityclerkelms.chicago.gov/Meetings/" target="_blank" rel="noopener">All meetings at the City Clerk</a></p>`],
   menu: ["About the aldermanic menu", `<p>Every ward gets $1.5 million a year in city bond money, called the aldermanic menu, for small projects the alderperson picks from a list: repaving, sidewalks, speed humps, street lights and the like. Money not committed carries over to the next year.</p><p>These numbers are the city's own report through Sept. 30, 2026 (the third-quarter report, dated Oct. 13, 2026). We read each project's type and estimated cost from the report and grouped the types; our totals match each ward's committed total, except Ward 16, where the listed projects add up to $7,730 more. Projects listed at $0 are paid from other money and don't count against the $1.5 million.</p><p><a href="https://www.chicago.gov/content/dam/city/depts/obm/2027_Operations/CAPITAL/Aldermanic_Menu/Q3_2026_Aldermanic_Menu_Report.pdf" target="_blank" rel="noopener">City of Chicago: 2026 Q3 Aldermanic Menu Report (PDF)</a></p>`],
   permits: ["About permits", `<p>Homes in new-construction building permits, counted the way the <a href="/tracker/">permit tracker</a> counts them (it matches the Census count for Chicago within 1%). The ward comes from the permit record.</p>`],
 };
 document.querySelectorAll(".ib[data-i]").forEach(b => b.onclick = () => info(...INFO[b.dataset.i]));
+/* the ward map. Outlines: /shape/wardshapes.json (the city's ward map on one shared grid, so neighbors meet exactly); wards.json is the
+   fallback and still finds the ward for a location. Buildings: the permit tracker's points. Streets and L stops: data/around.json. */
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, WM = {}, SINCE = 2023;
+let PTS = null, AROUND = null, wmRun = 0;
 function wmap(){
-  /* the picker map. Outlines come from /shape/wardshapes.json (the city's ward map on one shared grid, so neighbors meet exactly);
-     wards.json is the fallback and is still what finds the ward for a location. */
-  const rings = SH ? Object.entries(SH.wards).map(([w, rs]) => [+w, rs.map(r => { const o = []; for (let i = 0; i < r.length; i += 2) o.push([r[i] * SH.q, r[i + 1] * SH.q]); return o; })])
-                   : G.map(w => [w.ward, w.polys.map(p => p[0])]);
-  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-  for (const [, rs] of rings) for (const r of rs) for (const [x, y] of r){ x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-  const k = Math.cos(41.85 * Math.PI / 180), Wd = 300, H = Wd * (y1 - y0) / ((x1 - x0) * k);
-  const P = ([x, y]) => ((x - x0) / (x1 - x0) * Wd).toFixed(1) + "," + ((y1 - y) / (y1 - y0) * H).toFixed(1);
-  $("map").innerHTML = `<svg viewBox="0 0 ${Wd} ${H.toFixed(0)}">${rings.map(([w, rs]) => `<path d="${rs.map(r => "M" + r.map(P).join("L") + "Z").join("")}" fill="${w === W ? "#2b5da0" : "#d9e4f4"}" stroke="#fff" stroke-width=".7" stroke-linejoin="round" data-w="${w}" style="cursor:pointer"><title>Ward ${w}</title></path>`).join("")}</svg>`;
-  $("map").querySelectorAll("path").forEach(p => p.onclick = () => go(+p.dataset.w));
+  const box = $("map"), Wd = 300;
+  if (!WM.svg){
+    const rings = SH ? Object.entries(SH.wards).map(([w, rs]) => [+w, rs.map(r => { const o = []; for (let i = 0; i < r.length; i += 2) o.push([r[i] * SH.q, r[i + 1] * SH.q]); return o; })])
+                     : G.map(w => [w.ward, w.polys.map(p => p[0])]);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const [, rs] of rings) for (const r of rs) for (const [x, y] of r){ x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const k = Math.cos(41.85 * Math.PI / 180); WM.H = Wd * (y1 - y0) / ((x1 - x0) * k);
+    WM.P = ([x, y]) => [(x - x0) / (x1 - x0) * Wd, (y1 - y) / (y1 - y0) * WM.H];
+    WM.d = {}; WM.bb = {}; WM.q = {};
+    for (const [w, rs] of rings){ const Q = rs.map(r => r.map(WM.P)), all = Q.flat(), xs = all.map(p => p[0]), ys = all.map(p => p[1]); WM.q[w] = Q;
+      WM.d[w] = Q.map(r => "M" + r.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join("L") + "Z").join(""); WM.bb[w] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+    box.innerHTML = `<svg aria-hidden="true"><g class="ws">${rings.map(([w]) => `<path class="w" d="${WM.d[w]}" data-w="${w}"><title>Ward ${w}</title></path>`).join("")}</g><g class="st"></g><g class="up"></g><g class="st nm"></g></svg>`;
+    WM.svg = box.firstChild; box.querySelectorAll("path.w").forEach(p => p.onclick = () => go(+p.dataset.w));
+    WM.vb = city(); setVB(WM.vb);
+    let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; WM.vb = W && WM.on ? view(W) : city(); setVB(WM.vb); if (WM.on) streets(W, true); });
+  }
+  const run = ++wmRun, up = box.querySelector(".up"), st = box.querySelectorAll(".st"); $("mapyr").classList.remove("on"); $("mapk").textContent = "";
+  $("mapall").hidden = !W; WM.on = !!W; st.forEach(g => { g.innerHTML = ""; });
+  if (!W){ up.innerHTML = ""; fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; return; }
+  const v = view(W), h = v[3] * .014;      /* the lift: a dark slab under the ward's face, and a soft shadow under that */
+  up.innerHTML = `<path d="${WM.d[W]}" fill="#142a4a" opacity="0" class="sh"/><path d="${WM.d[W]}" fill="#1f4678"/><g class="face"><path d="${WM.d[W]}" fill="#2b5da0" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g class="ds"></g></g>`;
+  const face = up.querySelector(".face"), sh = up.querySelector(".sh"), lift = u => { face.setAttribute("transform", `translate(0 ${-h * u})`); sh.setAttribute("transform", `translate(${h * .9 * u} ${h * 1.1 * u})`); sh.setAttribute("opacity", .22 * u); };
+  lift(0); fly(v, run, lift, () => { streets(W); land(W, run, up.querySelector(".ds")); });
+  if (!STILL) document.querySelectorAll("#votes .vote").forEach((r, i) => { r.animate([{opacity: 0, transform: "translateX(18px)"}, {opacity: 1, transform: "none"}], {duration: 420, delay: 250 + i * 55, easing: "cubic-bezier(.22,.8,.24,1)", fill: "backwards"});
+    r.querySelector(".v").animate([{transform: "scale(.4)", opacity: 0}, {transform: "scale(1.08)", opacity: 1, offset: .7}, {transform: "none", opacity: 1}], {duration: 380, delay: 480 + i * 55, fill: "backwards"}); });
 }
+function fitVB([x0, y0, x1, y1], pad){ const r = $("map").clientWidth / $("map").clientHeight || 1; let w = (x1 - x0) * pad, h = (y1 - y0) * pad; if (w / h < r) w = h * r; else h = w / r; return [(x0 + x1 - w) / 2, (y0 + y1 - h) / 2, w, h]; }
+const city = () => fitVB([0, 0, 300, WM.H], 1.03), view = w => fitVB(WM.bb[w], 1.28), setVB = v => WM.svg.setAttribute("viewBox", v.map(x => x.toFixed(3)).join(" "));
+function fly(to, run, step, done){
+  const a = WM.vb.slice(), t0 = performance.now(), D = STILL ? 0 : 950;
+  const f = now => { if (run !== wmRun) return; const t = D ? Math.max(0, Math.min(1, (now - t0) / D)) : 1, u = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, z = a[2] * Math.pow(to[2] / a[2], u);
+    const q = Math.abs(to[2] - a[2]) < 1e-6 ? u : (a[2] - z) / (a[2] - to[2]);          /* move with the zoom, so the ward stays in frame the whole way */
+    WM.vb = [a[0] + (to[0] - a[0]) * q, a[1] + (to[1] - a[1]) * q, z, a[3] * Math.pow(to[3] / a[3], u)]; setVB(WM.vb); if (step) step(u);
+    if (t < 1) requestAnimationFrame(f); else { WM.vb = to; setVB(to); if (done) done(); } };
+  if (D) requestAnimationFrame(f); else f(t0);
+}
+function streets(w, still){                         /* main streets and L stops for bearings, with each street named once near the edge */
+  const g = $("map").querySelector(".st"); if (!AROUND || !WM.on){ return; } const v = view(w), fs = v[2] * 13 / $("map").clientWidth, used = [], In = ([x, y], m) => x > v[0] + v[2] * m && x < v[0] + v[2] * (1 - m) && y > v[1] + v[3] * m && y < v[1] + v[3] * (1 - m);
+  const inWard = c => (WM.q[w] || []).some(r => { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > c[1]) !== (r[j][1] > c[1]) && c[0] < (r[j][0] - r[i][0]) * (c[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) k = !k; return k; });
+  let lines = "", names = ""; const btn = [v[0] + v[2] * .6, v[1] + v[3] * .24], yrb = [v[0] + v[2] * .38, v[1] + v[3] * .8];
+  for (const [name, paths] of AROUND.streets){ let best = null;
+    for (const p of paths){ const q = p.map(WM.P); lines += `<path d="M${q.map(c => c[0].toFixed(2) + "," + c[1].toFixed(2)).join("L")}"/>`;
+      for (let i = 1; i < q.length; i++){ const [a, b] = [q[i - 1], q[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (v[2] / 40)));
+        for (let j = 0; j <= n; j++){ const c = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]; if (!In(c, .1) || c[0] > btn[0] && c[1] < btn[1] || c[0] < yrb[0] && c[1] > yrb[1]) continue;
+          const ew = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) * 1.6, L = name.length * fs * .56, B = ew ? [c[0] - L / 2, c[1] - fs * .6, c[0] + L / 2, c[1] + fs * .6] : [c[0] - fs * .8, c[1] - L / 2, c[0] + fs * .8, c[1] + L / 2];
+          if (B[0] < v[0] || B[2] > v[0] + v[2] || used.some(u => B[0] < u[2] && B[2] > u[0] && B[1] < u[3] && B[3] > u[1])) continue;
+          const s = Math.min(c[0] - v[0], v[0] + v[2] - c[0], c[1] - v[1], v[1] + v[3] - c[1]); if (inWard(c)) continue; if (!best || s < best.s) best = {s, c, B, an: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI}; } } }
+    if (best && used.length < 9){ used.push(best.B); let an = best.an; if (an > 90) an -= 180; if (an <= -90) an += 180; names += `<text x="${best.c[0].toFixed(2)}" y="${best.c[1].toFixed(2)}" dy=".34em" font-size="${fs.toFixed(3)}" text-anchor="middle" fill="#3d434b" stroke="#fff" stroke-width="${(fs * .3).toFixed(3)}" stroke-linejoin="round" paint-order="stroke" transform="rotate(${an.toFixed(1)} ${best.c[0].toFixed(2)} ${best.c[1].toFixed(2)})">${name}</text>`; } }
+  const nm = $("map").querySelector(".nm"); g.innerHTML = `<g opacity=".85">${lines}</g>`; nm.innerHTML = names;
+  if (!STILL && !still) [g, nm].forEach(e => e.animate([{opacity: 0}, {opacity: 1}], {duration: 400}));
+}
+function land(w, run, g){                     /* each new building lands in the order it was permitted, with the year ticking by */
+  if (!PTS || !G) return; const me = G.find(x => x.ward === w), v = view(w), h = v[3] * .014, pts = PTS.filter(p => p[3] >= SINCE && me.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => a[3] - b[3] || b[2] - a[2]);
+  if (!pts.length){ $("mapk").textContent = "No new buildings permitted here since 2023."; return; }
+  const R = n => v[2] * Math.min(.045, .0065 + .0032 * Math.sqrt(n)), D = STILL ? 0 : 1900, yrs = [...new Set(pts.map(p => p[3]))], yr = $("mapyr");
+  g.innerHTML = [...pts].map((p, i) => { const [x, y] = WM.P(p); return `<circle class="d" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R(p[2]).toFixed(3)}" fill="#9bdcf7" fill-opacity=".9" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"><title>${p[2].toLocaleString("en-US")} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}</title></circle>`; }).join("");
+  if (!STILL){ [...g.children].forEach((c, i) => { const [x, y] = [c.getAttribute("cx"), c.getAttribute("cy")]; c.style.transformBox = "view-box"; c.style.transformOrigin = `${x}px ${y}px`; const at = (yrs.indexOf(pts[i][3]) + (i - pts.findIndex(p => p[3] === pts[i][3])) / pts.filter(p => p[3] === pts[i][3]).length) / yrs.length * D;
+      c.animate([{transform: `translateY(${-v[3] * .05}px) scale(.2)`, opacity: 0}, {transform: "translateY(0) scale(1.15)", opacity: 1, offset: .75}, {transform: "none", opacity: 1}], {duration: 360, delay: at, easing: "ease-out", fill: "backwards"}); });
+    yr.classList.add("on"); yrs.forEach((y, i) => setTimeout(() => { if (run === wmRun) yr.textContent = y; }, i * D / yrs.length)); setTimeout(() => { if (run === wmRun) yr.classList.remove("on"); }, D + 900); }
+  $("mapk").textContent = "Each dot is a building permitted since 2023. Bigger dots have more homes.";
+}
+$("mapall").onclick = () => { WM.on = false; const run = ++wmRun; $("mapall").hidden = true; $("map").querySelectorAll(".st").forEach(g => { g.innerHTML = ""; }); const d = $("map").querySelector(".ds"); if (d) d.innerHTML = ""; $("mapyr").classList.remove("on"); fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; };
+fetch("/tracker/data.json").then(r => r.json()).then(t => { PTS = t.points; const g = $("map").querySelector(".ds"); if (W && WM.on && g && !g.children.length && WM.vb[2] === view(W)[2]) land(W, wmRun, g); }).catch(() => {});
+fetch("data/around.json").then(r => r.json()).then(a => { AROUND = a; if (W && WM.on && WM.vb[2] === view(W)[2]) streets(W); }).catch(() => {});
 function go(w){ W = w; try { history.replaceState(null, "", "#" + w); localStorage.setItem("sc-ward", String(w)); } catch (e){} render(); }
 function render(){
   document.body.classList.toggle("noward", !W); $("wSel").value = W;
   if (!W){   /* nobody picked a ward yet: ask, instead of showing Ward 1 to everyone */
     $("hTitle").textContent = "Find your ward";
-    $("hAld").textContent = "Pick it from the list, type your address or use your location. You'll see how your alderperson voted on housing, what got rezoned and what got built.";
+    $("hAld").textContent = "How your alderperson voted, what got rezoned and what got built.";
     $("hPhoto").hidden = true; $("contact").innerHTML = ""; wmap(); renderAll(); return;
   }
   const w = D.wards[W - 1];
@@ -218,12 +295,12 @@ function render(){
 function followUI(){
   const f = window.SCWard && SCWard.get() === W, b = $("followBtn");
   b.textContent = f ? "Following Ward " + W : "Follow Ward " + W; b.classList.toggle("primary", f); b.setAttribute("aria-pressed", String(f));
-  $("followNote").innerHTML = f ? 'Its news and zoning show on the <a href="/">home page</a>. <a href="/api/ward/' + W + '.xml">News feed</a>' : "See its news and zoning on the home page each time you visit.";
+  $("followNote").innerHTML = f ? 'Its news and zoning show on the <a href="/">home page</a>. <a href="/api/ward/' + W + '.xml">News feed</a>' : "Its news shows on your home page.";
 }
 $("followBtn").addEventListener("click", () => { if (SCWard.get() === W) SCWard.clear(); else SCWard.set(W); followUI(); });
 function renderZ(){
   const w = D.wards[W - 1], rows = span === "term" ? w.z.filter(z => z.d >= "2023-05-15") : w.z;
-  $("spanNote").textContent = span === "term" ? "The current City Council took office on May 15, 2023, so this counts what the ward's sitting alderperson has been part of." : "Every zoning change in our records, which start in 2013. Earlier ones are not in the data we collect from the City Clerk.";
+  $("spanNote").textContent = span === "term" ? "Since this Council took office in May 2023." : "Since 2013, when our records start.";
   const dir = z => z.hf != null && z.ht != null ? (z.ht > z.hf ? 1 : z.ht < z.hf ? -1 : 0) : null;   // homes allowed on a typical lot, before vs after
   const more = L => L.filter(z => dir(z) === 1).length, fewer = L => L.filter(z => dir(z) === -1).length, by = rows.filter(z => z.by);
   $("znums").innerHTML = `<div><b>${rows.length}</b><span>zoning changes passed</span></div><div><b>${more(rows)}</b><span>allowed more homes</span></div><div><b>${fewer(rows)}</b><span>allowed fewer homes</span></div>` +
@@ -232,11 +309,11 @@ function renderZ(){
   const lot = z => z.hf != null && z.ht != null ? `homes on a typical lot: ${z.hf} → ${z.ht}` : z.ht != null ? `up to ${z.ht} homes on a typical lot` : "";
   const tag = z => dir(z) === 1 ? `<span class="k up">More homes</span>` : dir(z) === -1 ? `<span class="k dn">Fewer homes</span>` : z.k === "pd" ? `<span class="k">Planned development</span>` : dir(z) === 0 ? `<span class="k na">Same homes</span>` : `<span class="k na"></span>`;
   const vote = z => z.v === "Yea" ? "voted yes" : z.v === "Nay" ? "voted no" : z.v ? (VOTE[z.v] || z.v).toLowerCase() : "";
-  $("zlist").innerHTML = rows.length ? rows.map(z => `<div class="zrow"><span class="d">${z.d}</span><span>${z.m ? `<a href="${elms(z.m)}" target="_blank" rel="noopener">${z.a}</a>` : z.a}<span class="fine"> · ${z.k === "pd" ? "Planned development" : z.f && z.t ? z.f + " → " + z.t : z.t ? "now " + z.t : "districts not readable in the filed document"}${lot(z) ? " · " + lot(z) : ""}${z.h ? ` · ${z.h} homes planned` : ""}${z.by ? " · introduced by the alderperson" : ""}${vote(z) ? " · alderperson " + vote(z) : ""}</span></span>${tag(z)}</div>`).join("") : `<p class="fine">None in this period.</p>`;
+  $("zlist").innerHTML = rows.length ? rows.map(z => `<div class="zrow"><span class="d">${scFmt.date(z.d)}</span><span>${z.m ? `<a href="${elms(z.m)}" target="_blank" rel="noopener">${z.a}</a>` : z.a}<span class="fine"> · ${z.k === "pd" ? "Planned development" : z.f && z.t ? z.f + " → " + z.t : z.t ? "now " + z.t : "districts not readable in the filed document"}${lot(z) ? " · " + lot(z) : ""}${z.h ? ` · ${z.h} homes planned` : ""}${z.by ? " · introduced by the alderperson" : ""}${vote(z) ? " · alderperson " + vote(z) : ""}</span></span>${tag(z)}</div>`).join("") : `<p class="fine">None in this period.</p>`;
 }
 function renderP(){
   const p = D.wards[W - 1].permits, all = D.wards.map(x => x.permits?.homes || 0).sort((a, b) => b - a);
-  $("psub").textContent = "Homes in new-construction permits in this ward over the last three full years and this year, from the Permit tracker.";
+  $("psub").textContent = "The last three years and this one.";
   $("pnums").innerHTML = p ? `<div><b>${p.homes.toLocaleString("en-US")}</b><span>homes permitted</span></div><div><b>${p.projects}</b><span>buildings</span></div><div><b>${p.last12}</b><span>homes in the last 12 months</span></div><div><b>#${all.indexOf(p.homes) + 1}</b><span>of 50 wards</span></div>` : `<p class="fine">No permit data.</p>`;
 }
 // aldermanic menu: $1.5M a ward a year (wards/data/menu.json, read from the city's quarterly PDF)

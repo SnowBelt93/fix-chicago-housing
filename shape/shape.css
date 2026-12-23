@@ -622,3 +622,43 @@ html body main :is(.card,.lvg,.sec) h3:not(.lv *):not(.paper *){font-size:16px}
   html body main.sc-rail :is(.sc-card p,.sc-card li){font-size:12.5px !important}
   html body main.sc-rail .sc-card :is(div,figure){overflow:visible !important}
 }
+
+/* DESIGN DETAILS (Dec. 23, 2026): made from Chicago, no extra words. Street lines behind page tops, a row of Chicago buildings
+   on the footer, an L line for page navigation, the flag's two stripes on pop-ups and its star on anything that opens. */
+html.sc-plat body{position:relative}
+html.sc-plat{background:var(--sc-page) !important}html.sc-plat body{background:transparent !important}
+html.sc-plat body::before{content:"";position:absolute;left:0;right:0;top:0;height:440px;z-index:-1;pointer-events:none;background:var(--plat) 50% 0/max(1600px,100%) auto no-repeat;-webkit-mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent 48%,#000 72%);mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent 48%,#000 72%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:760px){ html.sc-plat body::before{background-size:1250px auto;height:250px;-webkit-mask:linear-gradient(#000 30%,transparent 88%),linear-gradient(90deg,transparent 25%,#000);mask:linear-gradient(#000 30%,transparent 88%),linear-gradient(90deg,transparent 25%,#000);-webkit-mask-composite:source-in;mask-composite:intersect} }
+.sc-row{overflow:hidden;margin-top:36px;pointer-events:none}
+.sc-row > div{position:relative;width:max(100%,1510px);left:50%;transform:translateX(-50%)}
+.sc-row .b{display:block;width:100%;height:auto}
+.sc-row span{position:absolute;left:72.2%;width:13.9%;top:60%;height:12.6%;overflow:hidden}
+.sc-row span img{position:absolute;height:100%;width:auto;left:16%;transition:left 2.6s cubic-bezier(.15,.7,.2,1)}
+.sc-row.wait span img{left:-62%}
+html body .sc-row + footer.sc-foot{margin-top:0 !important}
+@media (max-width:760px){ .sc-row > div{width:1130px;left:0;transform:translateX(calc(-1130px * .53))} }
+html body .involve a{background:#fff !important}
+/* a picture that acts something out once; tap to see it again */
+.sc-act{cursor:pointer}
+/* the L line */
+@media (min-width:861px){
+  nav.toc ul{position:relative;gap:0 !important}
+  nav.toc li{position:relative;padding-left:22px}
+  nav.toc li::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:5px;background:var(--sc-navy)}
+  nav.toc li:first-child::before{top:50%;border-radius:3px 3px 0 0}nav.toc li:last-child::before{bottom:50%;border-radius:0 0 3px 3px}
+  nav.toc li::after{content:"";position:absolute;left:2px;top:50%;width:13px;height:13px;margin-top:-6.5px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid var(--sc-navy);transition:background .25s,transform .25s,border-color .25s}
+  nav.toc li:has(a.on)::after{background:#e4002b;border-color:#fff;box-shadow:0 0 0 2px #e4002b;transform:scale(1.12)}
+  nav.toc a.on{background:transparent !important;color:var(--sc-ink) !important;font-weight:600}
+}
+/* previous / next on Progress: two stops on the same line */
+.pg .pn{position:relative}.pg .pn a{position:relative;z-index:1}
+.pg .pn:has(a + a)::before{content:"";position:absolute;left:30px;right:30px;top:50%;height:5px;margin-top:-2.5px;background:var(--sc-navy)}
+/* pop-ups: the flag's two stripes */
+html body dialog.sc-info,html body dialog.embd{background-image:linear-gradient(#41b6e6 0 4px,transparent 4px 8px,#41b6e6 8px 12px,transparent 12px) !important;background-repeat:no-repeat !important;background-size:100% 12px !important}
+html body dialog.sc-info > header{padding-top:24px !important}
+/* anything that opens: the flag's star, which turns when it does */
+html :is(main,dialog) summary{list-style:none}html :is(main,dialog) summary::-webkit-details-marker{display:none}
+html :is(main,dialog) summary::before{content:"";display:inline-block;flex:none;width:12px;height:12px;margin-right:8px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+:is(main,dialog) details[open] > summary::before{transform:rotate(120deg) scale(1.15)}
+@media (prefers-reduced-motion:reduce){ .sc-row span img,html :is(main,dialog) summary::before,nav.toc li::after{transition:none} }
+@media print{ .sc-row,html.sc-plat body::before{display:none !important} }

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800&family=Source+Serif+4:wght@400;600&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
+<script src="/shape/draw.js" defer></script>
 <script src="/shape/plans.js" defer></script>
 <style>
 html,body{margin:0;background:var(--sc-page);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
@@ -190,25 +191,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .mis .medal{width:26px;height:26px;border-radius:50%;background:var(--sc-seg);display:grid;place-items:center;color:#fff;font-size:13px}
 .mis.done{border-color:#b6dcc3;background:#f3faf5} .mis.done .medal{background:var(--sc-green)}
 .mis b{font-size:14px;display:block} .mis span{font-size:12.5px;color:var(--sc-mute);line-height:1.4;display:block}
-dialog.paperdlg{border:0;padding:0;max-width:min(980px,96vw);width:100%;background:transparent}
-dialog.paperdlg::backdrop{background:rgba(10,14,20,.55)}
-.paper{background:#fbfaf6;color:#15181c;padding:26px 32px 30px;font-family:"Source Serif 4",Georgia,serif;border-radius:4px}
-.paper .pbar{display:flex;justify-content:space-between;font-family:var(--sc-font);font-size:12px;color:#555;border-bottom:1px solid #1a1d21;padding-bottom:6px;gap:10px}
-.paper .nameplate{font-family:"Big Shoulders Display",var(--sc-font);font-weight:800;font-size:clamp(34px,6vw,64px);letter-spacing:.01em;text-align:center;margin:8px 0 2px;line-height:1}
-.paper .rules{height:6px;border-top:2px solid #41b6e6;border-bottom:2px solid #41b6e6;margin:6px 0 14px}
-.paper h1{font-family:"Big Shoulders Display",var(--sc-font);font-size:clamp(28px,4.4vw,46px);line-height:1.02;margin:6px 0 8px;font-weight:800}
-.paper .deck{font-size:18px;line-height:1.4;margin:0 0 16px;color:#333}
-.paper .pcols{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
-.paper .pstory p{font-size:15.5px;line-height:1.6;margin:0 0 10px}
-.paper .box{border-top:3px solid #1a1d21;font-family:var(--sc-font)}
-.paper .box h3{font-size:13px;margin:8px 0;font-weight:700}
-.paper .box table{width:100%;border-collapse:collapse;font-size:13.5px}
-.paper .box td{padding:5px 0;border-bottom:1px solid #d8d4c8} .paper .box td:last-child{text-align:right;font-weight:600}
-.paper .pbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;font-family:var(--sc-font);flex-wrap:wrap}
-.paper .pnb{margin-top:16px;padding-top:16px;border-top:1px solid #d9d5c8;font-family:var(--sc-font);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.paper .pnb > b{font-size:15px;font-weight:600}
-.paper .pnb > a{font-size:14px;font-weight:600;color:var(--sc-navy);text-decoration:none}
-@media (max-width:700px){.paper{padding:18px 16px}.paper .pcols{grid-template-columns:1fr}.seats{grid-template-columns:repeat(10,1fr)}.nexty{grid-template-columns:1fr}}
+@media (max-width:700px){.seats{grid-template-columns:repeat(10,1fr)}.nexty{grid-template-columns:1fr}}
 @media (max-width:980px){
   main{grid-template-columns:1fr;padding:12px}
   .panel{position:static;max-height:none}
@@ -262,6 +245,31 @@ html body .lv .opts button:disabled{opacity:.45;cursor:not-allowed}
 .svlist .sv-del{width:40px;border:1px solid var(--sc-line);border-radius:12px;background:#fff;font-size:18px;color:var(--sc-mute);cursor:pointer}
 #gapFront{margin-top:8px;min-height:34px !important;font-size:13px !important;animation:sc-pop .5s cubic-bezier(.3,1.6,.5,1)}
 #gapFront[hidden]{display:none !important}
+/* Dec. 23, 2026: fewer cards, fewer words */
+.group{display:flex;flex-direction:column;gap:10px}.group .card[hidden]{display:none !important}
+.gtabs{align-self:flex-start;max-width:100%}
+.stats{grid-template-columns:repeat(3,1fr) !important}.stats b{font-size:clamp(19px,5vw,26px) !important}.stats b.bad{color:var(--sc-hard)}.stats b.ok{color:var(--sc-green)}
+.who{margin:18px 0 8px !important}
+.wholist{grid-template-columns:1fr !important}.wholist.short .more{display:none}.wholist:not(.short) .lkb{display:none}
+.lkb{font:600 13.5px var(--sc-font);color:var(--sc-navy);background:none;border:0;padding:8px 0;cursor:pointer;text-align:left}
+.srcf{border-top:1px solid var(--sc-line);margin-top:14px}.srcf > summary{font-size:14px;font-weight:600;color:var(--sc-ink2);padding:12px 0 4px;cursor:pointer}
+details.hy{display:block !important;padding:0 !important}details.hy > summary{display:flex;gap:14px;align-items:baseline;padding:12px 0;cursor:pointer}details.hy > summary b{min-width:52px}details.hy > p{padding:0 0 14px 66px}
+.rflag details summary{cursor:pointer}.rflag details p{margin:4px 0 0;color:var(--sc-mute)}
+.hemi{display:block;width:min(340px,100%);margin:6px auto 0}.hemi .hn{font:700 34px var(--sc-font);fill:var(--sc-ink)}.hemi .hl{font:500 11px var(--sc-font);fill:var(--sc-mute)}
+.hemi circle{animation:seat .4s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i) * 14ms);transform-box:fill-box;transform-origin:center}@keyframes seat{from{transform:scale(0)}}
+.shh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}.shh b{font-size:18px}
+.shpic{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--sc-line);background:#f1f4f8}
+.shb .shrow{margin-top:14px}.shb .shrow .sc-btn{flex:1}
+@media (prefers-reduced-motion:reduce){ .hemi circle{animation:none} }
+@media (max-width:560px){ .gtabs{width:100%;display:flex;box-sizing:border-box}html body .gtabs button{flex:1 1 auto;min-width:0;padding:0 4px !important;font-size:13px !important} }
+.missions{grid-template-columns:repeat(3,1fr) !important;gap:8px !important}
+.mis{display:flex !important;flex-direction:column;align-items:center !important;gap:8px !important;text-align:center;font:inherit;color:inherit;background:#fff;cursor:pointer;padding:14px 6px !important}
+.mis[aria-pressed="true"]{border-color:var(--sc-navy);box-shadow:inset 0 0 0 1px var(--sc-navy)}
+.mis b{font-size:13.5px !important;line-height:1.25}
+.mis .medal{width:44px !important;height:44px !important;border-radius:0 !important;background:#dfe5ec !important;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%)}
+.mis.done .medal{background:#e4002b !important}.mis.done{background:#fff !important;border-color:var(--sc-line)}
+.missay{margin:12px 0 0;font-size:14.5px;color:var(--sc-ink2);min-height:22px}
+.card h2 + .meform,.card h2 + .cmpctl{margin-top:12px}.card h2 + #nextBody{margin-top:12px}
 </style>
 </head>
 <body>
@@ -271,7 +279,7 @@ html body .lv .opts button:disabled{opacity:.45;cursor:not-allowed}
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <section class="bar" aria-label="Your budget">
-  <div class="gapm"><b id="gapN">$918.5M</b><span id="gapL">still to close in 2027</span><button type="button" class="sc-btn sc-primary" id="gapFront" hidden>See your front page</button></div>
+  <div class="gapm"><b id="gapN">$918.5M</b><span id="gapL">still to close in 2027</span></div>
   <div class="meter">
     <div class="track" role="img" id="track" aria-label="How much of the gap is closed"><i class="rec" id="tRec"></i><i class="one" id="tOne"></i></div>
     <div class="mlab"><span style="--k:var(--sc-navy)">Lasting fixes</span><span style="--k:#a9c3e3">One-time fixes (gone next year)</span><span style="--k:#fbe3e6">Gap left</span></div>
@@ -287,20 +295,25 @@ html body .lv .opts button:disabled{opacity:.45;cursor:not-allowed}
   </section>
   <div class="right">
     <section class="card" id="resCard">
-      <h2>Your 2027 budget</h2>
-      <p class="sub">The Corporate Fund, the city's main operating budget, starts $918.5 million short in 2027: the $882.4 million the city forecast in August, plus $36.1 million in costs it found before the Mayor's October proposal (City of Chicago, 2027 Budget Forecast and Overview). By law the budget must balance. Pick what to raise, cut or borrow on the left.</p>
+      <h2>Your 2027 budget <button class="ib" id="resInfo" aria-label="About the gap">i</button></h2>
       <p class="verdict" id="verdict"></p>
+      <div class="stats" id="stats"></div>
       <p class="who" id="whoLead"></p>
       <div class="whobar" id="whobar"></div>
       <div class="wholist" id="wholist"></div>
       <p class="gave" id="gave"></p>
-      <div class="stats" id="stats"></div>
-      <div class="finrow"><button class="sc-btn sc-primary" id="finish">Send it to the Council</button><span class="fine" id="finNote">See the front page and share your budget.</span></div>
-      <div class="saves" id="saves"><div class="saverow"><input id="saveName" maxlength="60" aria-label="Name this budget" placeholder="Name this budget"><button class="sc-btn" type="button" id="saveBtn">Save in this browser</button></div><ul id="saveList" class="svlist"></ul></div>
+      <div class="finrow"><button class="sc-btn sc-primary" id="finish">See the picture</button></div>
     </section>
+    <section class="card" id="extraCard" hidden>
+      <h2 id="exH">Your extra money <button class="ib" id="exInfo" aria-label="How this is estimated">i</button></h2>
+      <p class="sub" id="exSub"></p>
+      <div class="seg2" role="radiogroup" id="exPick" aria-label="What to do with the extra money"><button role="radio" aria-checked="true" data-k="debt">Pay down debt</button><button role="radio" aria-checked="false" data-k="pen">Pensions</button><button role="radio" aria-checked="false" data-k="resv">Reserves</button><button role="radio" aria-checked="false" data-k="carry">Save for 2028</button></div>
+      <div id="exBody"></div>
+    </section>
+    <div class="group" id="gMean">
+    <div class="sc-seg gtabs" role="tablist" aria-label="What your budget means"><button role="tab" aria-selected="true" data-c="meCard">You</button><button role="tab" aria-selected="false" data-c="voteCard">Council</button><button role="tab" aria-selected="false" data-c="nextCard">Next years</button><button role="tab" aria-selected="false" data-c="rateCard">Credit</button><button role="tab" aria-selected="false" data-c="misCard">Goals</button></div>
     <section class="card" id="meCard">
       <h2>What it costs you <button class="ib" id="meInfo" aria-label="How this is estimated">i</button></h2>
-      <p class="sub">A rough yearly estimate for one household, from the choices on the left.</p>
       <div class="meform">
         <div class="seg2" role="radiogroup" id="meHome"><button role="radio" aria-checked="false" data-k="own">I own</button><button role="radio" aria-checked="true" data-k="rent">I rent</button></div>
         <div class="seg2" role="radiogroup" id="meCar"><button role="radio" aria-checked="true" data-k="0">No car</button><button role="radio" aria-checked="false" data-k="1">A car</button></div>
@@ -312,46 +325,38 @@ html body .lv .opts button:disabled{opacity:.45;cursor:not-allowed}
     </section>
     <section class="card" id="voteCard">
       <h2>Would it pass? <button class="ib" id="voteInfo" aria-label="How votes are estimated">i</button></h2>
-      <p class="sub">A budget needs 26 of 50 votes in the City Council.</p>
       <div id="voteBody"><p class="fine">Loading how alderpeople voted on recent budgets…</p></div>
-    </section>
-    <section class="card" id="extraCard" hidden>
-      <h2 id="exH">Your extra money <button class="ib" id="exInfo" aria-label="How this is estimated">i</button></h2>
-      <p class="sub" id="exSub"></p>
-      <div class="seg2" role="radiogroup" id="exPick" aria-label="What to do with the extra money"><button role="radio" aria-checked="true" data-k="debt">Pay down debt</button><button role="radio" aria-checked="false" data-k="pen">Pensions</button><button role="radio" aria-checked="false" data-k="resv">Reserves</button><button role="radio" aria-checked="false" data-k="carry">Save for 2028</button></div>
-      <div id="exBody"></div>
     </section>
     <section class="card" id="nextCard">
       <h2>The next two years <button class="ib" id="nextInfo" aria-label="How this is estimated">i</button></h2>
-      <p class="sub">The city's own forecast says the gap keeps growing. One-time money doesn't help next year; lasting fixes do.</p>
       <div id="nextBody"></div>
     </section>
     <section class="card" id="rateCard">
-      <h2>What the rating agencies would notice <button class="ib" id="rateInfo" aria-label="About credit ratings">i</button></h2>
-      <p class="sub">Chicago's bonds sit one to three steps above junk. Fitch cut the city two steps on Dec. 7, 2026, partly over the budget standoff, and S&P has warned it could cut its rating too. Lower ratings mean more interest on every dollar the city borrows.</p>
+      <h2>What it does to the city's credit <button class="ib" id="rateInfo" aria-label="About credit ratings">i</button></h2>
+            <div id="rateBody"></div>
       <table class="rtab">
-        <tr><th>Agency</th><th>Rating</th><th>Steps above junk</th><th>Outlook</th><th>Latest</th></tr>
-        <tr><td><a href="https://www.bondbuyer.com/news/chicago-will-return-to-market-with-800-million-go-deal" target="_blank" rel="noopener">S&amp;P</a></td><td><b>BBB</b></td><td>2</td><td class="neg">On watch for a cut</td><td>Warned Nov. 2026</td></tr>
-        <tr><td><a href="https://sg.finance.yahoo.com/news/fitch-cuts-chicago-credit-rating-223421219.html" target="_blank" rel="noopener">Fitch</a></td><td><b>BBB-</b></td><td>1</td><td>Stable</td><td>Cut Dec. 2026</td></tr>
-        <tr><td><a href="https://www.kbra.com/publications/rTcQhdRk/kbra-affirms-bbb-negative-outlook-on-city-of-chicago-il-g-o-bonds?format=web" target="_blank" rel="noopener">KBRA</a></td><td><b>BBB+</b></td><td>3</td><td class="neg">Negative</td><td>Cut Feb. 2026</td></tr>
-        <tr><td><a href="https://www.bondbuyer.com/news/moodys-revises-chicagos-outlook-to-stable" target="_blank" rel="noopener">Moody's</a></td><td><b>Baa3</b></td><td>1</td><td>Stable</td><td>Affirmed Sept. 2025</td></tr>
+        <tr><th>Agency</th><th>Rating</th><th>Outlook</th></tr>
+        <tr><td><a href="https://www.bondbuyer.com/news/chicago-will-return-to-market-with-800-million-go-deal" target="_blank" rel="noopener">S&amp;P</a></td><td><b>BBB</b></td><td class="neg">On watch for a cut</td></tr>
+        <tr><td><a href="https://sg.finance.yahoo.com/news/fitch-cuts-chicago-credit-rating-223421219.html" target="_blank" rel="noopener">Fitch</a></td><td><b>BBB-</b></td><td>Stable</td></tr>
+        <tr><td><a href="https://www.kbra.com/publications/rTcQhdRk/kbra-affirms-bbb-negative-outlook-on-city-of-chicago-il-g-o-bonds?format=web" target="_blank" rel="noopener">KBRA</a></td><td><b>BBB+</b></td><td class="neg">Negative</td></tr>
+        <tr><td><a href="https://www.bondbuyer.com/news/moodys-revises-chicagos-outlook-to-stable" target="_blank" rel="noopener">Moody's</a></td><td><b>Baa3</b></td><td>Stable</td></tr>
       </table>
-      <p class="fine" style="margin:6px 0 12px">KBRA publishes its full report free; S&amp;P, Fitch and Moody's reports need a subscription, so their names link to news coverage. Ratings as of the city's March 2026 bond sale. The City Council's own budget office explains the February 2026 cuts in <a href="https://www.chicago.gov/content/dam/city/depts/COFA/BondRating/COFA_Bond%20Analysis_Fitch%20KBRA%20Downgrades.pdf" target="_blank" rel="noopener">a short free analysis</a>.</p>
-      <div id="rateBody"></div>
     </section>
     <section class="card" id="misCard">
-      <h2>Missions</h2>
-      <p class="sub">Balance it, then try it the hard way.</p>
+      <h2>Balance it the hard way</h2>
       <div class="missions" id="misBody"></div>
+      <p class="missay" id="misSay" aria-live="polite"></p>
     </section>
-    <section class="card">
+    </div>
+    <div class="group" id="gCity">
+    <div class="sc-seg gtabs" role="tablist" aria-label="The city's money"><button role="tab" aria-selected="true" data-c="whereCard">Where it goes</button><button role="tab" aria-selected="false" data-c="cmpCard">Departments</button><button role="tab" aria-selected="false" data-c="histCard">Since 2011</button></div>
+    <section class="card" id="whereCard">
       <h2>Where the money goes</h2>
-      <p class="sub">The proposed 2027 Corporate Fund, $6.5 billion. Gray bars are costs the city can't cut this year: pensions owed under state law, debt, and health care for workers.</p>
+      <p class="sub">$6.5 billion in 2027. Gray is money the city can't cut this year.</p>
       <div class="where" id="where"></div>
     </section>
     <section class="card" id="cmpCard">
       <h2>Compare departments</h2>
-      <p class="sub">Every department's budget since 2011, from the city's budget data.</p>
       <div class="cmpctl">
         <div class="seg2" role="radiogroup" id="cmpSeg"><button role="radio" aria-checked="true" data-k="one">One department over time</button><button role="radio" aria-checked="false" data-k="two">Two years side by side</button></div>
         <div class="seg2" role="radiogroup" id="cmpMoney"><button role="radio" aria-checked="true" data-k="real">Today's dollars</button><button role="radio" aria-checked="false" data-k="nom">As budgeted</button></div>
@@ -360,21 +365,21 @@ html body .lv .opts button:disabled{opacity:.45;cursor:not-allowed}
       <div id="cmpChart"></div>
       <p class="fine" id="cmpNote"></p>
     </section>
-    <section class="card">
+    <section class="card" id="histCard">
       <h2>How Chicago got here</h2>
-      <p class="sub">What the City Council passed each year since 2011, from the city's own budget data. 2027 is the Mayor's proposal.</p>
+      <p class="sub">Budgets the Council passed. 2027 is the Mayor's October proposal.</p>
       <div class="seg2" role="radiogroup" id="histSeg"><button role="radio" aria-checked="true" data-k="real">In today's dollars</button><button role="radio" aria-checked="false" data-k="nom">As budgeted</button></div>
       <div id="chart"></div>
       <div class="hist" id="hist"></div>
     </section>
+    </div>
     <div data-ad="budget"></div>
-    <p class="fine" id="srcs"></p>
+    <details class="srcf"><summary>Sources and limits</summary><p class="fine" id="srcs"></p></details>
   </div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <dialog class="sc-info" id="infoDlg"></dialog>
 <dialog class="sc-info shdlg" id="shareDlg" aria-labelledby="shTitle"></dialog>
-<dialog class="paperdlg" id="paperDlg"><div class="paper" id="paper"></div></dialog>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -686,7 +691,7 @@ function deptInfo(d){
     <p class="src">A 10% cut saves ${m(c / 10)}; if spread evenly that's about ${jobsFor(d, c / 10).toLocaleString("en-US")} positions (salary only). Real cuts rarely spread evenly.</p>
     <p class="src">Source: ${src("data")}. Inflation: BLS CPI-U.</p>
     <p><button class="sc-btn" id="toCmp">Compare it over the years</button></p>`);
-  $("toCmp").onclick = () => { $("infoDlg").close(); cmpMode = "one"; cmpDept = d.id; $("cmpSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x.dataset.k === "one")); renderCmp(); $("cmpCard").scrollIntoView({behavior:"smooth", block:"start"}); };
+  $("toCmp").onclick = () => { $("infoDlg").close(); document.querySelector("[data-c=cmpCard]").click(); cmpMode = "one"; cmpDept = d.id; $("cmpSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x.dataset.k === "one")); renderCmp(); $("cmpCard").scrollIntoView({behavior:"smooth", block:"start"}); };
 }
 /* ---- More homes get built (Kyle, Nov. 16, 2026): what new homes add to city revenue, counted conservatively ---- */
 const HB_PERMIT = 1727;                   // permit fees paid per home on 2025 new-construction permits with homes: $6.85M on 3,964 homes (city building permits data)
@@ -728,7 +733,7 @@ function update(){ renderTabs(); renderLevers(); renderBar(); renderResult(); sa
 const SAVES_K = "sc-budget-saves", LAST_K = "sc-budget-last";
 const getSaves = () => { try { return JSON.parse(localStorage.getItem(SAVES_K) || "[]"); } catch (e){ return []; } };
 const putSaves = v => { try { localStorage.setItem(SAVES_K, JSON.stringify(v.slice(0, 20))); } catch (e){} };
-function renderSaves(){ renderSavesIn($("saveList")); renderSavesIn($("saveList2")); }
+function renderSaves(){ renderSavesIn($("saveList2")); }
 function renderSavesIn(el){
   const v = getSaves(); if (!el) return;
   el.innerHTML = v.map((x, i) => `<li><button type="button" class="sv-open" data-i="${i}"><b></b><span>${x.left <= 0.05 ? "Balanced" : m(x.left) + " to go"}${window.scFmt ? " · " + scFmt.date(x.t, {year:false}) : ""}</span></button><button type="button" class="sv-del" data-i="${i}" aria-label="Delete">×</button></li>`).join("");
@@ -741,37 +746,37 @@ function saveAs(inp, btn, label){
   v.unshift({name, hash:location.hash, left:Math.max(0, totals().left), t:Date.now()}); putSaves(v); inp.value = ""; renderSaves();
   btn.textContent = "Saved"; setTimeout(() => btn.textContent = label, 1600);
 }
-$("saveBtn").onclick = () => saveAs($("saveName"), $("saveBtn"), "Save in this browser");
 /* Share or save dialog: link, saved copies and Plans people made in one place */
 function openShare(){
-  save();
-  const T = totals(), bal = T.left <= 0.05, e = VOTE && bal ? voteEst() : null, hb = CITY_SHARE_BILL * amt(L[0]) / LEVY, d = $("shareDlg");
-  d.innerHTML = `<header style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px 0"><b id="shTitle" style="font-size:17px">Share or save this budget</b><button class="sc-btn" type="button" id="shClose">Close</button></header>
+  save(); const T = totals(), bal = T.left <= .05, e = VOTE && bal ? voteEst() : null, hb = CITY_SHARE_BILL * amt(L[0]) / LEVY, d = $("shareDlg"), phone = matchMedia("(pointer:coarse)").matches;
+  d.innerHTML = `<header class="shh"><b id="shTitle">Your budget</b><button class="sc-btn" type="button" id="shClose">Close</button></header>
   <div class="shb">
-    <p class="shsum">${bal ? (T.left < -0.05 ? `Balanced, with ${m(-T.left)} to spare.` : "Balanced.") : `${m(T.left)} still to close.`}</p>
-    <h3>Send a link</h3><p class="fine">The link holds every choice you made. Anyone who opens it sees your budget and can change it.</p>
-    <div class="shrow">${navigator.share ? `<button class="sc-btn sc-primary" type="button" id="shNative">Share</button>` : ""}<button class="sc-btn${navigator.share ? "" : " sc-primary"}" type="button" id="shCopy">Copy link</button><button class="sc-btn" type="button" id="shFront">See your front page</button></div>
-    <h3>Save in this browser</h3><p class="fine">Only on this device. Your last budget also comes back when you return.</p>
-    <div class="saverow"><input id="shName" maxlength="60" aria-label="Name this budget" placeholder="Name this budget"><button class="sc-btn" type="button" id="shSave">Save</button></div><ul class="svlist" id="saveList2"></ul>
-    <h3>Post it to Plans people made</h3><p class="fine">Others can see it, endorse it and open it. <a href="/plans/?sim=budget">See the budgets people shared</a></p><div id="shBox"></div>
+    <img class="shpic" id="shPic" width="1080" height="1350" alt="">
+    <div class="shrow"><button class="sc-btn sc-primary" type="button" id="shImg">${phone ? "Share picture" : "Save picture"}</button><button class="sc-btn" type="button" id="shCopy">Copy link</button></div>
+    <details class="srcf"><summary>Save in this browser</summary><div class="saverow"><input id="shName" maxlength="60" aria-label="Name this budget" placeholder="Name this budget"><button class="sc-btn" type="button" id="shSave">Save</button></div><ul class="svlist" id="saveList2"></ul></details>
+    <details class="srcf"><summary>Post it to Plans people made</summary><div id="shBox"></div></details>
   </div>`;
+  picture().then(p => { PIC = p; $("shPic").src = p.url; $("shPic").alt = p.alt; });
   $("shClose").onclick = () => d.close();
-  if ($("shNative")) $("shNative").onclick = async () => { try { await navigator.share({title:"My Chicago budget", text:bal ? "I balanced Chicago's 2027 budget. Try yours:" : "My plan for Chicago's 2027 budget:", url:location.href}); } catch (er){} };
+  $("shImg").onclick = async () => { if (!PIC) return; if (phone && navigator.canShare && navigator.canShare({files:[PIC.file]})){ try { await navigator.share({files:[PIC.file]}); return; } catch (er){ if (er.name === "AbortError") return; } } const a = document.createElement("a"); a.href = PIC.url; a.download = PIC.file.name; a.click(); };
   $("shCopy").onclick = async () => { try { await navigator.clipboard.writeText(location.href); $("shCopy").textContent = "Copied"; } catch (er){ $("shCopy").textContent = "Copy failed"; } setTimeout(() => $("shCopy").textContent = "Copy link", 1600); };
-  $("shFront").onclick = () => { d.close(); frontPage(); };
   $("shSave").onclick = () => saveAs($("shName"), $("shSave"), "Save");
   renderSaves();
   if (window.SCPlans) SCPlans.shareBox($("shBox"), "budget", () => { save(); const t = totals(), r1 = v => Math.round(v * 10) / 10;
     return {code:location.hash.slice(1), stats:{left:r1(Math.max(0, t.left)), need:r1(t.need), rec:r1(t.rec), one:r1(t.one), cost:r1(t.cost), state:r1(t.state), home:Math.round(hb), ...(e ? {yes:e.yes} : {})}}; });
-  d.showModal();
+  d.showModal(); d.scrollTop = 0;
 }
+$("finish").onclick = openShare;
+$("resInfo").onclick = () => info("The gap", `<p>The Corporate Fund, the city's main operating budget, starts $918.5 million short in 2027. By law it has to balance.</p><p>That is the $882.4 million the city forecast in August, plus $36.1 million in costs it found before the Mayor's October proposal. (City of Chicago, 2027 Budget Forecast and Overview.)</p><p><b>Lasting</b> fixes keep working next year. <b>One-time</b> money is gone after 2027.</p>`);
+/* one card at a time: pills switch what's below them */
+document.querySelectorAll(".gtabs").forEach(t => { const B = [...t.querySelectorAll("button")], go = (b, first) => { B.forEach(x => { x.setAttribute("aria-selected", x === b); $(x.dataset.c).hidden = x !== b; }); if (first) return; if (DATA && b.dataset.c === "histCard") renderHist(); if (DATA && b.dataset.c === "cmpCard") renderCmp(); if (window.scDraw) scDraw($(b.dataset.c)); }; B.forEach(b => b.onclick = () => go(b)); go(B[0], true); });
 $("shareOpen").onclick = openShare;
 function renderBar(){
   const T = totals(), need = Math.max(1, T.need), left = T.left;
   $("gapN").textContent = left > 0.05 ? m(left) : left < -0.05 ? m(-left) : "$0";
   $("gapN").className = left <= 0.05 ? "ok" : "bad";
   $("gapL").textContent = left > 0.05 ? "still to close in 2027" : left < -0.05 ? "extra: a surplus" : "balanced";
-  { const closed = left <= 0.05; if (closed && window.__gapOpen === true && window.scBurst) scBurst($("gapN")); window.__gapOpen = !closed; $("gapFront").hidden = !closed; }   // clay stars when the gap closes
+  { const closed = left <= 0.05; if (closed && window.__gapOpen === true && window.scBurst) scBurst($("gapN")); window.__gapOpen = !closed; }   // clay stars when the gap closes
   $("tRec").style.width = Math.min(100, 100 * T.rec / need) + "%";
   $("tOne").style.width = Math.max(0, Math.min(100 - 100 * T.rec / need, 100 * T.one / need)) + "%";
   $("track").setAttribute("aria-label", `${Math.round(Math.min(100, 100 * (T.rec + T.one) / need))}% of the gap closed`);
@@ -785,17 +790,15 @@ function renderResult(){
     T.state > 0.05 && T.state > -left ? `Balanced on paper, but only if Springfield or the voters approve ${m(T.state)} of it.` :
     T.one > 0.05 ? `Balanced, but ${m(T.one)} of it disappears next year.` : "Balanced with lasting fixes. Next year starts even.";
   const tot = Object.values(T.by).reduce((a, b) => a + b, 0), rows = Object.entries(T.by).sort((a, b) => b[1] - a[1]);
-  $("whoLead").innerHTML = tot ? "<b>Who pays for your plan</b>" : "Nothing picked yet. Start on the left, or load the Mayor's plan to see how the city proposes to do it.";
+  $("whoLead").innerHTML = tot ? "<b>Who pays for your plan</b>" : "Nothing picked yet.";
   $("whobar").innerHTML = rows.map(([k, v]) => `<i style="width:${100 * v / tot}%;background:${WHO[k][1]}" title="${WHO[k][0]}: ${m(v)}"></i>`).join("");
-  $("wholist").innerHTML = rows.map(([k, v]) => `<div><i style="background:${WHO[k][1]}"></i>${WHO[k][0]}<b>${m(v)}</b></div>`).join("");
+  $("wholist").innerHTML = rows.map(([k, v], i) => `<div${i > 3 ? ' class="more"' : ""}><i style="background:${WHO[k][1]}"></i>${WHO[k][0]}<b>${m(v)}</b></div>`).join("") + (rows.length > 5 ? `<button type="button" class="lkb" id="whoAll">${rows.length - 4} more</button>` : ""); $("wholist").classList.toggle("short", rows.length > 5); if ($("whoAll")) $("whoAll").onclick = () => $("wholist").classList.remove("short");
   $("whobar").style.display = tot ? "flex" : "none";
   const g = Object.entries(T.gave).sort((a, b) => b[1] - a[1]);
   $("gave").innerHTML = g.length ? `<b>Tax cuts:</b> ${g.map(([k, v]) => `${m(v)} back to ${WHO[k][0].toLowerCase()}`).join(", ")}.` : "";
   const hb = CITY_SHARE_BILL * amt(L[0]) / LEVY;
-  $("stats").innerHTML = `<div><b>${m(T.rec)}</b><span>lasting fixes that keep working in 2028</span></div>
-    <div><b>${m(T.one)}</b><span>one-time money: 2028 starts at least this far behind</span></div>
-    <div><b>${hb ? (hb > 0 ? "+" : "") + money(hb) : "$0"}</b><span>a year for a typical homeowner (city part of a $4,457 bill)</span></div>
-    <div><b>${T.back + T.more ? m(T.back + T.more) : "$0"}</b><span>tax cuts and new spending you added to the gap</span></div>`;
+  const g28 = FCST[2028] - (T.rec - T.cost + extraUse(T).yr) - (homesRev(2028) - homesRev(2027)) - (extraUse(T).k === "carry" ? extraUse(T).x : 0);
+  $("stats").innerHTML = `<div><b>${m(T.rec)}</b><span>lasting</span></div><div><b>${m(T.one)}</b><span>one-time</span></div><div><b class="${g28 > .05 ? "bad" : "ok"}">${g28 > .05 ? m(g28) : "$0"}</b><span>short again in 2028</span></div>`;
   renderMe(); renderExtra(); renderNext(); renderRate(); renderMis(); renderVotes();
 }
 /* where the 2027 Corporate Fund goes */
@@ -810,14 +813,14 @@ let histMode = "real";
 function renderHist(){
   const Y = Object.keys(DATA.years).map(Number).sort(), C = DATA.cpi, base = C[2026];
   const adj = (y, v) => histMode === "real" ? v * base / (C[Math.min(y, 2026)] || base) : v;
-  const series = [["Corporate Fund", "corp", "#2b5da0"], ["Pensions (all funds)", "pensions", "#e07a8b"], ["Police", "police", "#1a1d21"]];
-  const W = 760, H = 300, P = {l:52, r:150, t:14, b:28};
+  const series = [["Main budget", "corp", "#2b5da0"], ["Pensions", "pensions", "#e07a8b"], ["Police", "police", "#1a1d21"]];
+  const W = Math.max(300, $("chart").clientWidth || 760), nar = W < 560, H = nar ? 230 : 300, P = {l:nar ? 36 : 52, r:nar ? 90 : 150, t:14, b:28};
   const vals = series.flatMap(s => Y.map(y => adj(y, DATA.years[y][s[1]] || 0)));
   const max = Math.ceil(Math.max(...vals) / 1e9) * 1e9;
   const x = y => P.l + (y - Y[0]) / (Y[Y.length - 1] - Y[0]) * (W - P.l - P.r), yv = v => H - P.b - v / max * (H - P.t - P.b);
   let g = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chicago Corporate Fund, pension and police budgets, 2011 to 2027">`;
   for (let v = 0; v <= max; v += 1e9) g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yv(v)}" y2="${yv(v)}" stroke="#e6e9ed"/><text x="${P.l - 8}" y="${yv(v) + 4}" text-anchor="end" font-size="11" fill="#5a6069">$${v / 1e9}B</text>`;
-  for (const y of Y) if (y % 2 === 1 || y === 2027) g += `<text x="${x(y)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#5a6069">${y}</text>`;
+  for (const y of Y) if (nar ? (y - 2011) % 4 === 0 : y % 2 === 1) g += `<text x="${x(y)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#5a6069">${y}</text>`;
   for (const [name, k, col] of series){
     const pts = Y.filter(y => DATA.years[y][k]).map(y => [x(y), yv(adj(y, DATA.years[y][k]))]);
     g += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`;
@@ -827,11 +830,11 @@ function renderHist(){
   $("chart").innerHTML = g + "</svg>";
   const y11 = DATA.years[2011], y27 = DATA.years[2027], r = (a, b, k) => Math.round(100 * (adj(2027, b[k]) / adj(2011, a[k]) - 1));
   $("hist").innerHTML = `
-    <div class="hy"><b>Since 2011</b><p>${histMode === "real" ? "After inflation, the" : "The"} Corporate Fund grew <span class="g">${r(y11, y27, "corp")}%</span> and police <span class="g">${r(y11, y27, "police")}%</span>. City pension payments went from <span class="g">${m(adj(2011, y11.pensions) / 1e6)}</span> to <span class="g">${m(adj(2027, y27.pensions) / 1e6)}</span> a year, after decades of skipped and short payments. Full-time positions barely moved: ${Math.round(y11.positions).toLocaleString("en-US")} in 2011, ${Math.round(y27.positions).toLocaleString("en-US")} proposed for 2027.</p></div>
-    <div class="hy"><b>2024</b><p><span class="g">$538 million</span> gap, the first year without federal pandemic aid to fill it. Closed in part with $49.5 million in extra TIF surplus. (${src("cf")})</p></div>
-    <div class="hy"><b>2025</b><p><span class="g">$982.4 million</span> gap. The Mayor proposed a $300 million property tax increase; the City Council rejected it 50 to 0. The final budget raised $165 million in other taxes and passed narrowly. (${src("cf", "nbc", "wttw25")})</p></div>
-    <div class="hy"><b>2026</b><p><span class="g">$1.19 billion</span> gap. The Council struck the head tax, raised the cloud tax to 15%, declared a record $1 billion TIF surplus, authorized $1.8 billion in bonds (including $283 million for police misconduct settlements) and restored the extra pension payment the Mayor had proposed cutting to $120.2 million ($238.6 million in the final budget). (${src("ov26", "budgit")})</p></div>
-    <div class="hy"><b>2027</b><p><span class="g">$882.4 million</span> gap. The Mayor's October plan: $447.2 million in new revenue (cloud tax to 20%, a $25 head tax, betting, liquor and packaging taxes), $266 million in borrowing for settlements, $217 million in one-time money and better revenue forecasts, and $119.8 million in savings, with no property tax increase. He dropped the head tax on Dec. 11, and on Dec. 21 a Council majority put forward its own plan with no cloud tax increase. The deadline is Dec. 31. (${src("forecast", "release", "wttw1216", "st1221")}) <a href="/progress/decisions/city-budget-2027/">The two plans side by side ›</a></p></div>`;
+    <div class="hy"><b>Since 2011</b><p>${histMode === "real" ? "After inflation, the" : "The"} Corporate Fund grew <span class="g">${r(y11, y27, "corp")}%</span> and police <span class="g">${r(y11, y27, "police")}%</span>. City pension payments went from <span class="g">${m(adj(2011, y11.pensions) / 1e6)}</span> to <span class="g">${m(adj(2027, y27.pensions) / 1e6)}</span> a year.</p></div>
+    <details class="hy"><summary><b>2024</b><span class="g">$538 million gap</span></summary><p>The first year without federal pandemic aid to fill it. Closed in part with $49.5 million in extra TIF surplus. (${src("cf")})</p></details>
+    <details class="hy"><summary><b>2025</b><span class="g">$982.4 million gap</span></summary><p>The Mayor proposed a $300 million property tax increase; the City Council rejected it 50 to 0. The final budget raised $165 million in other taxes and passed narrowly. (${src("cf", "nbc", "wttw25")})</p></details>
+    <details class="hy"><summary><b>2026</b><span class="g">$1.19 billion gap</span></summary><p>The Council struck the head tax, raised the cloud tax to 15%, declared a record $1 billion TIF surplus, authorized $1.8 billion in bonds (including $283 million for police misconduct settlements) and restored the extra pension payment the Mayor had proposed cutting to $120.2 million ($238.6 million in the final budget). (${src("ov26", "budgit")})</p></details>
+    <details class="hy"><summary><b>2027</b><span class="g">$882.4 million gap</span></summary><p>The Mayor's October plan: $447.2 million in new revenue (cloud tax to 20%, a $25 head tax, betting, liquor and packaging taxes), $266 million in borrowing for settlements, $217 million in one-time money and better revenue forecasts, and $119.8 million in savings, with no property tax increase. He dropped the head tax on Dec. 11, and on Dec. 21 a Council majority put forward its own plan with no cloud tax increase. The deadline is Dec. 31. (${src("forecast", "release", "wttw1216", "st1221")}) <a href="/progress/decisions/city-budget-2027/">The two plans side by side ›</a></p></details>`;
 }
 /* compare departments: one over time, or two years side by side */
 let cmpMode = "one", cmpDept = "57", cmpReal = true, yA = 2019, yB = 2027, cmpFund = 0;
@@ -845,14 +848,14 @@ function renderCmp(){
     $("cmpSel").innerHTML = `<select id="cmpD" aria-label="Department">${D.slice().sort((a, b) => (b.y[2027]?.[1] || 0) - (a.y[2027]?.[1] || 0)).map(d => `<option value="${d.id}" ${d.id === cmpDept ? "selected" : ""}>${dname(d)}</option>`).join("")}</select>`;
     $("cmpD").onchange = e => { cmpDept = e.target.value; renderCmp(); };
     const d = deptById(cmpDept), Y = years.filter(y => d.y[y]);
-    const ser = [["All city funds", 1, "#9fb6d6"], ["Corporate Fund", 0, "#2b5da0"]].filter(([, k]) => Y.some(y => d.y[y][k] > 0));
-    const W = 760, H = 280, P = {l:58, r:118, t:14, b:28};
+    const ser = [["All funds", 1, "#7f9cc4"], ["Main budget", 0, "#2b5da0"]].filter(([, k]) => Y.some(y => d.y[y][k] > 0));
+    const W = Math.max(300, $("cmpChart").clientWidth || 760), nar = W < 560, H = nar ? 230 : 280, P = {l:nar ? 44 : 58, r:nar ? 90 : 118, t:14, b:28};
     const vals = ser.flatMap(([, k]) => Y.map(y => adjv(y, d.y[y][k])));
     const step = niceStep(Math.max(...vals, 1)), max = Math.ceil(Math.max(...vals, 1) / step) * step;
     const x = y => P.l + (y - years[0]) / (years[years.length - 1] - years[0]) * (W - P.l - P.r), yv = v => H - P.b - v / max * (H - P.t - P.b);
     let g = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${dname(d)} budget by year">`;
     for (let v = 0; v <= max + 1; v += step) g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yv(v)}" y2="${yv(v)}" stroke="#e6e9ed"/><text x="${P.l - 8}" y="${yv(v) + 4}" text-anchor="end" font-size="11" fill="#5a6069">${axisM(v)}</text>`;
-    for (const y of years) if (y % 2 === 1 || y === 2027) g += `<text x="${x(y)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#5a6069">${y}</text>`;
+    for (const y of years) if (nar ? (y - 2011) % 4 === 0 : y % 2 === 1) g += `<text x="${x(y)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#5a6069">${y}</text>`;
     let lastLab = null;
     for (const [name, k, col] of ser){
       const pts = Y.map(y => [y, adjv(y, d.y[y][k])]);
@@ -995,9 +998,9 @@ function renderNext(){
   const c28 = E.k === "carry" ? E.x : 0;
   const cell = (y, g, sub) => `<div><b class="${g > 0.05 ? "bad" : "ok"}">${g > 0.05 ? m(g) + " short" : g < -0.05 ? m(-g) + " to spare" : "Balanced"}</b><span>${sub}</span></div>`;
   $("nextBody").innerHTML = `<div class="nexty">${cell(2027, T.left, "2027, this budget")}${cell(2028, FCST[2028] - lasting - hg(2028) - c28, `2028 (city forecast: ${m(FCST[2028])} gap)`)}${cell(2029, FCST[2029] - lasting - hg(2029), `2029 (forecast: ${m(FCST[2029])})`)}</div>
-    <p class="fine" style="margin-top:8px">${[T.one > 0.05 ? `Your ${m(T.one)} in one-time money is gone after 2027.` : "", T.cost > 0.05 ? `Tax cuts and new spending cost ${m(T.cost)} every year.` : "", st.homes ? `More homes add ${m(homesRev(2028))} in 2028 and ${m(homesRev(2029))} in 2029.` : "", E.yr > 0.05 ? `Your extra ${m(E.x)} ${E.k === "debt" ? "pays down debt" : "goes to the pensions"}, saving ${m(E.yr)} a year.` : c28 ? `Your extra ${m(E.x)} carries into 2028.` : "", `In a stronger economy the city expects ${m(FCST_GOOD[2028])} and ${m(FCST_GOOD[2029])} gaps instead.`].filter(Boolean).map(t => `<span>${t}</span>`).join(" ")}</p>`;
+    <p class="fine" style="margin-top:8px">${[T.one > 0.05 ? `Your ${m(T.one)} in one-time money is gone after 2027.` : "", T.cost > 0.05 ? `Tax cuts and new spending cost ${m(T.cost)} every year.` : "", st.homes ? `More homes add ${m(homesRev(2028))} in 2028 and ${m(homesRev(2029))} in 2029.` : "", E.yr > 0.05 ? `Your extra ${m(E.x)} ${E.k === "debt" ? "pays down debt" : "goes to the pensions"}, saving ${m(E.yr)} a year.` : c28 ? `Your extra ${m(E.x)} carries into 2028.` : ""].filter(Boolean).map(t => `<span>${t}</span>`).join(" ")}</p>`;
 }
-$("nextInfo").onclick = () => info("The next two years", `<p>The city's August 2026 forecast projects the main budget's gap before any fixes: $882.4 million in 2027, $942.7 million in 2028 and $1.02 billion in 2029 in its base case ($575.6 million and $441.7 million in a stronger economy). This card subtracts your lasting fixes from each year, assuming they hold their value, and adds back your tax cuts and new spending. One-time money counts only in 2027. Borrowing for settlements also adds interest in later years, which isn't counted here.</p><p class="src">Source: ${src("fc27")}</p>`);
+$("nextInfo").onclick = () => info("The next two years", `<p>In a stronger economy the city expects gaps of ${m(FCST_GOOD[2028])} in 2028 and ${m(FCST_GOOD[2029])} in 2029 instead.</p><p>The city's August 2026 forecast projects the main budget's gap before any fixes: $882.4 million in 2027, $942.7 million in 2028 and $1.02 billion in 2029 in its base case ($575.6 million and $441.7 million in a stronger economy). This card subtracts your lasting fixes from each year, assuming they hold their value, and adds back your tax cuts and new spending. One-time money counts only in 2027. Borrowing for settlements also adds interest in later years, which isn't counted here.</p><p class="src">Source: ${src("fc27")}</p>`);
 
 /* ---- What the rating agencies would notice: their own stated concerns, checked against your plan ---- */
 function rateFlags(){
@@ -1020,9 +1023,9 @@ function rateFlags(){
 function renderRate(){
   const f = rateFlags(), bad = f.filter(x => x[0] === "bad").length, good = f.filter(x => x[0] === "good").length;
   const v = bad >= 3 ? "Expect more downgrade pressure" : bad && good ? "Some credit, but the warnings likely stay" : bad ? "More of the same: the warnings stay" : good ? "This is what the agencies have asked for" : "Nothing they'd flag either way";
-  $("rateBody").innerHTML = `<p class="rverdict">${v}</p><div class="rflags">${f.map(([k, t]) => `<div class="rflag ${k}"><i>${k === "good" ? "✓" : "!"}</i><span>${t}</span></div>`).join("")}</div>`;
+  $("rateBody").innerHTML = `<p class="rverdict">${v}</p><div class="rflags">${f.map(([k, t]) => { const c = t.match(/^(.*?[.])\s+(?=[A-Z])(.*)$/s); return `<div class="rflag ${k}"><i>${k === "good" ? "✓" : "!"}</i>${c ? `<details><summary>${c[1]}</summary><p>${c[2]}</p></details>` : `<span>${t}</span>`}</div>`; }).join("")}</div>`;
 }
-$("rateInfo").onclick = () => info("Chicago's credit ratings", `<p>A credit rating is an agency's opinion of how likely Chicago is to pay its bonds back in full and on time. The scale runs from AAA down; anything BBB- (Baa3 at Moody's) or higher is "investment grade," and anything below is "junk" (speculative grade). Many pension funds and bond funds can only buy investment-grade bonds, so falling below that line would shrink the pool of buyers and raise the city's interest costs sharply.</p><p>Chicago's general obligation bonds today: S&P BBB (cut from BBB+ in January 2025), on watch since November 2026, which means it could be cut within about 90 days; Fitch BBB-, stable (cut two steps from BBB+ on Dec. 7, 2026, citing reliance on one-time money and the budget standoff); KBRA BBB+, negative (cut from A- the same day, affirmed March 2, 2026); Moody's Baa3, stable (affirmed September 2025). A negative outlook means the agency sees at least a one-in-three chance of another cut within about two years.</p><p>What the agencies have said they want: recurring revenue or lasting cuts that close the structural gap, less one-time money and borrowing for operations, and a dedicated way to pay what the pension funds need. What they've said would hurt: using reserves such as the Skyway and parking meter funds to fill gaps, borrowing for things other than capital projects, and missing the city's own financial policies (KBRA, March 2026).</p><p>This card checks your plan against those statements. It's our reading, not a prediction.</p><p class="src">Sources: ${src("fitch12", "sp_watch", "sp_cut", "sp_out", "kbra26", "moodys25")}</p>`);
+$("rateInfo").onclick = () => info("Chicago's credit ratings", `<p>Lower ratings mean more interest on every dollar the city borrows. Chicago's bonds sit one to three steps above junk. Fitch cut the city two steps on Dec. 7, 2026, partly over the budget standoff, and S&amp;P has warned it could cut its rating too.</p><p class="src">KBRA publishes its full report free; S&amp;P, Fitch and Moody's need a subscription, so their names link to news coverage. The Council's own budget office explains the February 2026 cuts in <a href="https://www.chicago.gov/content/dam/city/depts/COFA/BondRating/COFA_Bond%20Analysis_Fitch%20KBRA%20Downgrades.pdf" target="_blank" rel="noopener">a short analysis</a>.</p><p>A credit rating is an agency's opinion of how likely Chicago is to pay its bonds back in full and on time. The scale runs from AAA down; anything BBB- (Baa3 at Moody's) or higher is "investment grade," and anything below is "junk" (speculative grade). Many pension funds and bond funds can only buy investment-grade bonds, so falling below that line would shrink the pool of buyers and raise the city's interest costs sharply.</p><p>Chicago's general obligation bonds today: S&P BBB (cut from BBB+ in January 2025), on watch since November 2026, which means it could be cut within about 90 days; Fitch BBB-, stable (cut two steps from BBB+ on Dec. 7, 2026, citing reliance on one-time money and the budget standoff); KBRA BBB+, negative (cut from A- the same day, affirmed March 2, 2026); Moody's Baa3, stable (affirmed September 2025). A negative outlook means the agency sees at least a one-in-three chance of another cut within about two years.</p><p>What the agencies have said they want: recurring revenue or lasting cuts that close the structural gap, less one-time money and borrowing for operations, and a dedicated way to pay what the pension funds need. What they've said would hurt: using reserves such as the Skyway and parking meter funds to fill gaps, borrowing for things other than capital projects, and missing the city's own financial policies (KBRA, March 2026).</p><p>This card checks your plan against those statements. It's our reading, not a prediction.</p><p class="src">Sources: ${src("fitch12", "sp_watch", "sp_cut", "sp_out", "kbra26", "moodys25")}</p>`);
 
 /* ---- Missions ---- */
 const MIS = [
@@ -1037,11 +1040,14 @@ const MIS = [
   ["aaa", "Make the agencies happy", "Balance it with nothing the rating agencies would flag.", T => T.left <= 0.05 && !rateFlags().some(f => f[0] === "bad")],
 ];
 let MDONE = {}; try { MDONE = JSON.parse(localStorage.getItem("sc-budget-missions") || "{}"); } catch (e){}
+let misOn = 0;
 function renderMis(){
   const T = totals(); let changed = false;
   for (const [k, , , ok] of MIS) if (!MDONE[k] && ok(T)){ MDONE[k] = 1; changed = true; }
   if (changed) try { localStorage.setItem("sc-budget-missions", JSON.stringify(MDONE)); } catch (e){}
-  $("misBody").innerHTML = MIS.map(([k, t, d, ok]) => `<div class="mis ${MDONE[k] ? "done" : ""}"><span class="medal">${MDONE[k] ? "★" : ""}</span><div><b>${t}</b><span>${d}${MDONE[k] && !ok(T) ? " Done before; your current plan doesn't." : ""}</span></div></div>`).join("");
+  $("misBody").innerHTML = MIS.map(([k, t, d], i) => `<button type="button" class="mis ${MDONE[k] ? "done" : ""}" data-i="${i}" aria-pressed="${misOn === i}"><span class="medal"></span><b>${t}</b></button>`).join("");
+  const say = i => { misOn = i; const [k, , d, ok] = MIS[i]; $("misSay").textContent = d + (MDONE[k] && !ok(T) ? " Done before; your current plan doesn't." : ""); $("misBody").querySelectorAll(".mis").forEach((b, j) => b.setAttribute("aria-pressed", j === i)); };
+  $("misBody").querySelectorAll(".mis").forEach(b => b.onclick = () => say(+b.dataset.i)); say(misOn);
 }
 
 /* ---- Would it pass? Each alderperson starts from how they voted on the 2026 budget, then reacts to what they've voted against ---- */
@@ -1069,8 +1075,8 @@ function renderVotes(){
   const T = totals(), e = voteEst();
   if (T.left > 0.05){ $("voteBody").innerHTML = `<p class="vtally bad">Not yet</p><p class="fine">The Council can't vote on a budget that doesn't balance.</p>`; return; }
   $("voteBody").innerHTML = `<p class="vtally ${e.yes >= 26 ? "ok" : "bad"}">${e.yes >= 26 ? "Likely passes" : "Likely fails"}, about ${e.yes} to ${50 - e.yes}</p>
-    <div class="seats" aria-hidden="true">${e.out.slice().sort((x, y) => y.y - x.y).map(o => `<i class="${o.y ? "y" : "n"}" title="Ward ${o.mb.ward}: ${o.mb.name}"></i>`).join("")}</div>
-    <ul class="vwhy">${e.why.join("")}</ul>`;
+    ${hemi(e)}
+    <details class="srcf"><summary>Who and why</summary><ul class="vwhy">${e.why.join("")}</ul></details>`;
 }
 $("voteInfo").onclick = () => info("How votes are estimated", VOTE ? `<p>This is a rough guess from past votes, not a vote count. Every alderperson is sorted by two real votes: the Mayor's 2025 budget (passed 27–23 in December 2024, with new taxes) and the Council's own 2026 budget (passed 30–18 in December 2025, after it threw out the Mayor's head tax). Then simple rules guess how each group treats your plan:</p><ul>
   <li>Backed both: yes, unless the property tax goes up $300 million or more, which all 50 voted down in November 2024.</li>
@@ -1080,65 +1086,51 @@ $("voteInfo").onclick = () => info("How votes are estimated", VOTE ? `<p>This is
   <p>It's a rough guess built on how they voted, not on what they've said about your plan. Real votes turn on deals, ward projects and who's asking.</p>
   <p class="src">Roll calls (City Clerk): ${VOTE.sources.map(x => `<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(", ")}; ${src("wttw26", "nbc")}</p>` : "<p>Loading.</p>");
 
-/* ---- Front page ---- */
-function topMoves(){
-  const T = totals(); const xs = L.filter(l => l.kind !== "cost" && amt(l) > 0).map(l => [l, amt(l)]).sort((a, b) => b[1] - a[1]);
-  return xs.slice(0, 4);
+/* ---- The picture (Dec. 23, 2026): one drawing of the whole budget. What you see in the share sheet is the file you save. ---- */
+const tx = t => window.scTr ? window.scTr(t) : t;
+/* the Council as a chamber: 50 seats in three rows, yes votes filling from the left */
+function chamber(){ const R = [[13, 58], [17, 79], [20, 100]], S = []; for (const [n, r] of R) for (let i = 0; i < n; i++){ const a = Math.PI * (1 - (i + .5) / n); S.push([Math.cos(a) * r, -Math.sin(a) * r, a]); } return S.sort((p, q) => q[2] - p[2]); }
+function hemi(e){ const S = chamber(); return `<svg class="hemi" viewBox="-112 -112 224 122" aria-hidden="true">${S.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.2" fill="${i < e.yes ? "#2b5da0" : "#cdd4dc"}" style="--i:${i}"/>`).join("")}<text x="0" y="-12" text-anchor="middle" class="hn">${e.yes}</text><text x="0" y="4" text-anchor="middle" class="hl">26 to pass</text></svg>`; }
+function moves(){                          /* everything in the plan that closes the gap, biggest first */
+  const X = []; for (const l of L){ if (l.kind === "cost") continue; if (l.type === "income"){ const b = incBy(); if (b.mid > 0) X.push(["City income tax, under $200,000", b.mid, "mid"]); if (b.rich > 0) X.push(["City income tax, over $200,000", b.rich, "rich"]); } else if (amt(l) > 0) X.push([l.t, amt(l), l.who]); }
+  if (DATA) for (const id in dpct){ const a = dAmt(id); if (a > 0) X.push([`${short(deptById(id).name)}, ${dpct[id]}%`, a, "svc"]); }
+  return X.sort((a, b) => b[1] - a[1]);
 }
-function frontPage(){
-  const T = totals(), bal = T.left <= 0.05, e = VOTE ? voteEst() : null, mvs = topMoves(), hb = CITY_SHARE_BILL * amt(L[0]) / LEVY;
-  const EX = extraUse(T), lasting = T.rec - T.cost + EX.yr, g28 = FCST[2028] - lasting - (homesRev(2028) - homesRev(2027)) - (EX.k === "carry" ? EX.x : 0);
-  const head = !bal ? `City still ${m(T.left)} short as budget deadline nears` : e && e.yes < 26 ? `Budget balances, but falls short in Council, ${e.yes}–${50 - e.yes}` :
-    `${e ? "Council passes" : "City balances"} ${T.state > 0.05 ? "a budget built on Springfield's help" : T.one < 0.05 ? "a budget with no one-time gimmicks" : "the 2027 budget"}${e ? `, ${e.yes}–${50 - e.yes}` : ""}`;
-  const taxes = T.rec + T.one, newTax = L.filter(l => (l.g === "tax" || l.g === "else" || l.g === "state") && !l.growth && amt(l) > 0).reduce((t, l) => t + amt(l), 0);
-  const deck = !bal ? `Even with the choices so far, the main budget can't pass until the last ${m(T.left)} is found.` :
-    `${newTax ? `${m(newTax)} in new taxes and fees` : "No new taxes"}, ${T.one ? `${m(T.one)} in one-time money` : "no one-time money"}${T.back ? `, and ${m(T.back)} in tax cuts` : ""}. Next year's gap: ${g28 > 0.05 ? m(g28) : "none"}.`;
-  const story = [
-    `The plan ${bal ? "closes" : "chips away at"} the $918.5 million hole in the city's main budget${mvs.length ? `, leaning hardest on ${mvs.slice(0, 3).map(([l, v]) => `“${l.t}” (${m(v)})`).join(", ")}` : ""}.`,
-    Object.keys(T.by).length ? `Who pays: ${Object.entries(T.by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${WHO[k][0].toLowerCase()}, ${m(v)}`).join("; ")}.` : "",
-    `For a renter making $75,000 with no car, it works out to about ${(() => { const s0 = {...me}; Object.assign(me, {home:"rent", car:0, bldg:1, inc:75000}); const t = meLines().reduce((a, l) => a + l[1], 0); Object.assign(me, s0); return Math.abs(t) < 0.5 ? "nothing" : money(Math.abs(t)) + (t > 0 ? " more" : " less"); })()} a year.`,
-    rateFlags().filter(f => f[0] === "bad").length ? `What the rating agencies would notice: ${rateFlags().filter(f => f[0] === "bad").map(f => f[1].split(".")[0]).join(". ")}.` : `Rating agencies have asked for budgets like this one.`,
-  ].filter(Boolean);
-  $("paper").innerHTML = `<div class="pbar"><span>Chicago, ${scFmt.date(new Date())}</span><span>Budget edition</span><span>Shape Chicago · not a real newspaper</span></div>
-    <div class="nameplate">The Chicago Budget</div><div class="rules"></div>
-    <h1>${head}</h1><p class="deck">${deck}</p>
-    <div class="pcols"><div class="pstory">${story.map(p => `<p>${p}</p>`).join("")}</div>
-    <div class="box"><h3>By the numbers</h3><table>
-      <tr><td>Gap to close (incl. new spending)</td><td>${m(T.need)}</td></tr><tr><td>Closed</td><td>${m(Math.min(T.need, T.rec + T.one))}</td></tr>
-      <tr><td>Lasting fixes</td><td>${m(T.rec)}</td></tr><tr><td>One-time money</td><td>${m(T.one)}</td></tr>
-      <tr><td>Tax cuts and new spending</td><td>${m(T.cost)}</td></tr>
-      <tr><td>Typical homeowner, per year</td><td>${hb ? (hb > 0 ? "+" : "") + money(hb) : "$0"}</td></tr>
-      ${EX.x >= 1 ? `<tr><td>Extra money</td><td>${m(EX.x)}: ${EX.k === "debt" ? `pays down debt, ${m(EX.yr)} a year` : EX.k === "pen" ? `to pensions, ${m(EX.yr)} a year` : EX.k === "resv" ? "into reserves" : "saved for 2028"}</td></tr>` : ""}
-      <tr><td>2028 gap</td><td>${g28 > 0.05 ? m(g28) : "None"}</td></tr>
-      ${e && bal ? `<tr><td>Council vote (estimate)</td><td>${e.yes}–${50 - e.yes}</td></tr>` : ""}
-      ${T.state > 0.05 ? `<tr><td>Needs Springfield or voters</td><td>${m(T.state)}</td></tr>` : ""}</table></div></div>
-    <div class="pbtns"><button class="sc-btn" id="pCopy">Copy link</button><button class="sc-btn" id="pImg">Save image</button><button class="sc-btn sc-primary" id="pClose">Back to the budget</button></div>
-    <div class="pnb"><b>Share it with neighbors</b><div id="nbBox"></div><a href="/plans/?sim=budget">See the budgets neighbors shared</a></div>`;
-  if (window.SCPlans) SCPlans.shareBox($("nbBox"), "budget", () => { save(); const t = totals(), r1 = v => Math.round(v * 10) / 10;
-    return {code:location.hash.slice(1), stats:{left:r1(Math.max(0, t.left)), need:r1(t.need), rec:r1(t.rec), one:r1(t.one), cost:r1(t.cost), state:r1(t.state), home:Math.round(hb), ...(e && bal ? {yes:e.yes} : {})}}; });
-  $("pClose").onclick = () => $("paperDlg").close();
-  $("pCopy").onclick = async () => { try { await navigator.clipboard.writeText(location.href); $("pCopy").textContent = "Copied"; } catch (e){ $("pCopy").textContent = "Copy failed"; } };
-  $("pImg").onclick = () => shareCard(head, deck);
-  $("paperDlg").showModal();
+function drawPicture(c){
+  const W = 1080, H = 1350, x = c.getContext("2d"); c.width = W; c.height = H;
+  const T = totals(), bal = T.left <= .05, e = VOTE && bal ? voteEst() : null, E = extraUse(T), hb = CITY_SHARE_BILL * amt(L[0]) / LEVY, F = (w, z) => `${w} ${z}px "Instrument Sans", system-ui, sans-serif`;
+  const say = (t, X, Y, w, z, col, al = "left") => { x.font = F(w, z); x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y); return x.measureText(t).width; };
+  const fit = (t, max, w, z) => { x.font = F(w, z); if (x.measureText(t).width <= max) return [t]; const o = [""]; for (const k of t.split(" ")){ const n = o[o.length - 1] ? o[o.length - 1] + " " + k : k; if (x.measureText(n).width > max && o[o.length - 1]) o.push(k); else o[o.length - 1] = n; } if (o.length > 2){ let l = o[1]; while (x.measureText(l + "…").width > max) l = l.slice(0, -1); return [o[0], l.trimEnd() + "…"]; } return o; };
+  const star = (X, Y, r, col) => { x.fillStyle = col; x.beginPath(); for (let i = 0; i < 12; i++){ const a = -Math.PI / 2 + i * Math.PI / 6, q = i % 2 ? r * .57 : r; x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.fill(); };
+  const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.fillStyle = "#41b6e6"; x.fillRect(0, 0, W, 10); x.fillRect(0, 20, W, 10);
+  star(84, 92, 22, "#e4002b"); say("Shape Chicago", 120, 102, 700, 30, "#1a1d21"); say(tx("Chicago's 2027 budget"), W - 64, 102, 500, 28, "#5a6069", "right");
+  say(bal ? tx("Balanced") : m(T.left) + " " + tx("short"), 60, 226, 700, 108, bal ? "#2b5da0" : "#b3001e");
+  const M = moves(), n = M.length; say(bal ? (E.x >= 1 ? tx(`${m(E.x)} left over`) : tx(`${m(T.need)} found in ${n} moves`)) : tx(`${m(T.need - T.left)} found so far, in ${n} moves`), 64, 276, 500, 32, "#3d434b");
+  /* the stack: every move is a slab, as tall as its dollars */
+  const X0 = 64, CW = 250, DX = 62, DY = 34, top = 372, bot = 930, tot = Math.max(T.need, T.rec + T.one), px = (bot - top) / tot, show = M.slice(0, 7), rest = M.slice(7), items = show.map(r => ({t: tx(r[0]), v: r[1], c: WHO[r[2]][1]}));
+  if (rest.length) items.push({t: tx(`${rest.length} smaller ${rest.length === 1 ? "move" : "moves"}`), v: rest.reduce((t, r) => t + r[1], 0), c: "#8a9099"});
+  const face = (P, f, st) => { x.beginPath(); P.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); if (f){ x.fillStyle = f; x.fill(); } if (st){ x.strokeStyle = st; x.stroke(); } };
+  face([[X0 + 14, bot + 14], [X0 + CW + 30, bot + 14], [X0 + CW + DX + 34, bot - DY + 12], [X0 + CW + DX, bot - DY], [X0, bot]], "rgba(26,29,33,.10)");
+  let y = bot; const lab = [];
+  for (const it of items){ const h = it.v * px, y1 = y - h, g = Math.min(3, h * .25);
+    face([[X0, y], [X0 + CW, y], [X0 + CW, y1 + g], [X0, y1 + g]], it.c); face([[X0 + CW, y], [X0 + CW + DX, y - DY], [X0 + CW + DX, y1 - DY + g], [X0 + CW, y1 + g]], shade(it.c, -.28)); face([[X0, y1 + g], [X0 + CW, y1 + g], [X0 + CW + DX, y1 - DY + g], [X0 + DX, y1 - DY + g]], shade(it.c, .28)); lab.push([it, (y + y1) / 2 - DY / 2]); y = y1; }
+  if (T.left > .05){ const h = T.left * px, y1 = y - h, R = "#b3001e"; x.setLineDash([10, 8]); x.lineWidth = 3; face([[X0 + 2, y - 2], [X0 + CW, y - 2], [X0 + CW, y1], [X0 + 2, y1]], null, R); face([[X0 + CW, y - 2], [X0 + CW + DX, y - DY], [X0 + CW + DX, y1 - DY], [X0 + CW, y1]], null, R); face([[X0 + 2, y1], [X0 + CW, y1], [X0 + CW + DX, y1 - DY], [X0 + DX, y1 - DY]], null, R); x.setLineDash([]); if (h > 60) say(tx("still to find"), X0 + CW / 2, y1 + h / 2 + 9, 600, 26, R, "center"); }
+  /* labels beside the stack, nudged apart so none touch */
+  const LX = X0 + CW + DX + 56, rows = lab.map(([it, cy]) => ({it, cy, l: fit(it.t, W - 64 - LX - 150, 500, 26)})), need = r => r.l.length * 31 + 16; rows.reverse(); let t0 = top - DY - 6; rows.forEach(r => { r.y = Math.max(t0, r.cy - need(r) / 2); t0 = r.y + need(r); }); let b0 = bot + 14; [...rows].reverse().forEach(r => { r.y = Math.min(r.y, b0 - need(r)); b0 = r.y; });
+  for (const r of rows){ const my = r.y + need(r) / 2; x.strokeStyle = "#c3cad3"; x.lineWidth = 2; x.beginPath(); x.moveTo(X0 + CW + DX + 8, r.cy); x.lineTo(LX - 24, my); x.lineTo(LX - 8, my); x.stroke(); say(m(r.it.v), LX, my + 10, 700, 30, "#1a1d21"); r.l.forEach((t, i) => say(t, LX + 146, my + 9 - (r.l.length - 1) * 15.5 + i * 31, 500, 26, "#3d434b")); }
+  if (!n) say(tx("Nothing picked yet"), LX, (top + bot) / 2, 500, 32, "#5a6069");
+  /* the Council and what it means */
+  x.fillStyle = "#f1f4f8"; x.beginPath(); x.roundRect(48, 986, W - 96, 272, 28); x.fill();
+  const cx = 246, cy = 1196, k = 1.62; chamber().forEach(([a, b], i) => { x.fillStyle = e && i < e.yes ? "#2b5da0" : "#c6ced8"; x.beginPath(); x.arc(cx + a * k, cy + b * k, 11.4, 0, 7); x.fill(); });
+  say(e ? String(e.yes) : "–", cx, cy - 4, 700, 58, "#1a1d21", "center"); say(e ? (e.yes >= 26 ? tx("votes, likely passes") : tx("votes, needs 26")) : tx("can't vote yet"), cx, cy + 34, 500, 24, "#5a6069", "center");
+  const g28 = FCST[2028] - (T.rec - T.cost + E.yr) - (homesRev(2028) - homesRev(2027)) - (E.k === "carry" ? E.x : 0);
+  [[T.one > .05 ? m(T.one) : "$0", tx("is one-time money")], [g28 > .05 ? m(g28) : "$0", tx("short again in 2028")], [(hb > 0 ? "+" : "") + (hb ? money(hb) : "$0"), tx("a year, typical homeowner")]].forEach(([a, b], i) => { const yy = 1058 + i * 72; say(a, 494, yy, 700, 40, "#1a1d21"); say(b, 650, yy - 2, 500, 26, "#3d434b"); });
+  say("shapechicago.city/budget", 64, 1312, 600, 28, "#2b5da0"); say(tx("Not affiliated with the City of Chicago."), W - 64, 1311, 400, 21, "#5a6069", "right");
+  return `${bal ? "Balanced" : m(T.left) + " short"}. ${M.slice(0, 5).map(r => `${r[0]} ${m(r[1])}`).join(", ")}.${e ? ` Council estimate ${e.yes} to ${50 - e.yes}.` : ""}`;
 }
-function shareCard(head, deck){
-  const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const x = c.getContext("2d");
-  x.fillStyle = "#fbfaf6"; x.fillRect(0, 0, 1200, 630);
-  x.fillStyle = "#15181c"; x.font = "800 64px 'Big Shoulders Display', sans-serif"; x.textAlign = "center"; x.fillText("The Chicago Budget", 600, 96);
-  x.strokeStyle = "#41b6e6"; x.lineWidth = 3; [118, 128].forEach(y => { x.beginPath(); x.moveTo(60, y); x.lineTo(1140, y); x.stroke(); });
-  x.textAlign = "left"; x.font = "800 56px 'Big Shoulders Display', sans-serif";
-  const wrap = (t, y, lh, max, font) => { x.font = font; const w = t.split(" "); let line = ""; for (const word of w){ const tt = line ? line + " " + word : word; if (x.measureText(tt).width > max){ x.fillText(line, 60, y); y += lh; line = word; } else line = tt; } x.fillText(line, 60, y); return y + lh; };
-  let y = wrap(head, 210, 60, 1080, "800 56px 'Big Shoulders Display', sans-serif");
-  x.fillStyle = "#333"; y = wrap(deck, y + 10, 36, 1080, "400 28px 'Source Serif 4', Georgia, serif");
-  x.fillStyle = "#2b5da0"; x.font = "600 24px 'Instrument Sans', sans-serif"; x.fillText("Balance it yourself: Shape Chicago", 60, 590);
-  x.fillStyle = "#e4002b"; x.font = "700 24px sans-serif"; x.textAlign = "right"; x.fillText("★", 1140, 590);
-  c.toBlob(async b => {
-    const file = new File([b], "chicago-budget.png", {type:"image/png"});
-    if (navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], title:"My Chicago budget", url:location.href}); return; } catch (e){} }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "chicago-budget.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  });
-}
-$("finish").onclick = frontPage; $("gapFront").onclick = frontPage;
+let PIC = null;
+async function picture(){ try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(`${w} 30px "Instrument Sans"`))); } catch (er){} const c = document.createElement("canvas"), alt = drawPicture(c), blob = await new Promise(r => c.toBlob(r, "image/png")); return {alt, file: new File([blob], "chicago-budget-2027.png", {type: "image/png"}), url: URL.createObjectURL(blob)}; }
 
 /* save / share: the plan lives in the URL hash */
 function save(){
