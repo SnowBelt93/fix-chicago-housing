@@ -7,8 +7,9 @@ P=[('housing','Housing','/housing/','97,000','homes Chicago needs to add by 2041
 ('transit','Transit','/transit/','1.1 million','rides a weekday on the L, buses and Metra','Draw your own train or bus line, or switch on real proposals. See riders and cost.','Draw a new line','train'),
 ('budget','Budget','/budget/','$919M','short in the 2027 city budget','','Balance the budget','b_savings'),
 ('pensions','Pensions','/pensions/','$36 billion','owed to the four city pension funds','Decide how much the city pays each year. See when the funds catch up.','Pay down the pensions','p_pay'),
-('bears','Bears','/bears/','6 sites','where the Bears could play','Compare every site the same way or drop your own pin, then run a game day.','Pick a stadium site','stadium')]
-heads=''.join(f'<div class="hh" data-k="{k}" hidden><p class="big"{" id=gapN" if k=="budget" else ""}>{n}</p><p class="lab"{" id=gapT" if k=="budget" else ""}>{l}</p></div>' for k,_,_,n,l,_,_,_ in P)
+('bears','Bears','/bears/','6 sites','to compare, or drop your own pin','Rank them by what matters to you, then run a game day.','Pick a stadium site','stadium')]
+Q={'housing': 'How would you get us out of the housing crisis?', 'transit': 'Where would you run the next train line?', 'budget': 'Can you get the city out of the red?', 'pensions': 'Can you fix the debt crisis?', 'bears': 'Where would you put the Bears?'}
+heads=''.join(f'<div class="hh" data-k="{k}" hidden><h2 class="ask">{Q[k]}</h2><p class="lab"><b{" id=gapN" if k=="budget" else ""}>{n}</b> <span{" id=gapT" if k=="budget" else ""}>{l}</span></p></div>' for k,_,_,n,l,_,_,_ in P)
 tabs=''.join(f'<button type="button" class="pk" aria-pressed="false" data-k="{k}"><img src="/shape/art/icons/{ic}.webp" alt="" width="56" height="56">{n}</button>' for k,n,*_,ic in P)
 SL='<label for="gapR">Drag to raise taxes or cut costs</label><input type="range" id="gapR" min="0" max="919" value="0">'
 info=''.join(f'<div class="pi" data-k="{k}" hidden>{SL if k=="budget" else "<p>"+p+"</p>"}<a class="sc-btn primary bigbtn" href="{u}"><span>{b}</span> {AR}</a></div>' for k,_,u,_,_,p,b,_ in P)
@@ -17,7 +18,7 @@ ALT='Downtown Chicago seen from over the lake: Soldier Field, Grant Park, the to
 EGG={'wheel':'Navy Pier','willis':'Willis Tower','fountain':'Buckingham Fountain','soldier':'Soldier Field','adler':'Adler Planetarium','train':'The L','crane':'1010 S. Wells, under construction','fire':'The Fire’s new stadium, under construction'}
 eggs=''.join(f'<button type="button" class="eg"{" id=egT" if k=="train" else ""} data-e="{k}" aria-label="{n}" style="left:{SP["egg_"+k][0]*100:.1f}%;top:{SP["egg_"+k][1]*100:.1f}%"></button>' for k,n in EGG.items())
 LC=['#00A1DE','#62361B','#009B3A','#F9461C','#E27EA6','#522398']
-labels=f'<p class="zl h" style="left:28%;top:21.2%">The 78 as proposed<span>10,000 homes planned, none built yet</span><span>Building heights are our estimate</span></p><p class="zl t" style="left:63.9%;top:39.9%">Clark/Lake<span>Six of the eight L lines stop here</span>{"".join(f'<i style="background:{c}"></i>' for c in LC)}</p>'
+labels=f'<p class="zl h" style="--x:28;--y:21.2">The 78 as proposed<span>10,000 homes planned, none built yet</span><span>Building heights are our estimate</span></p><p class="zl t" style="--x:63.9;--y:39.9">Clark/Lake<span>Six of the eight L lines stop here</span>{"".join(f'<i style="background:{c}"></i>' for c in LC)}</p>'
 hero=f'''<main>
   <section class="city" id="city" aria-label="Pick a problem">
     <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="{ALT}" width="3040" height="1600" fetchpriority="high"><div id="dim"></div><div id="hl"></div></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins">{spots}{eggs}</div></div>
@@ -51,8 +52,8 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 .fit{position:absolute;transform-origin:0 0;will-change:transform} .fit img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none} #pins,#tags{pointer-events:none} #pins button{pointer-events:auto}
 #dim{position:absolute;inset:0;background:rgb(10,20,44,var(--dm,.42));opacity:0;transition:opacity .9s} .city[data-look$=dawn]{--dm:.38} .city[data-look$=dusk]{--dm:.32} .city[data-look$=night]{--dm:.24}
 #hl div{position:absolute;opacity:0;transition:opacity .7s} #hl div.in{opacity:1} #hl img + img{opacity:0;transform:translateY(1.6%);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)} #hl .in img{opacity:1;transform:none}
-.zl{position:absolute;transform:translate(-50%,-100%) scale(var(--iz,1));transform-origin:50% 100%;background:#fff;color:#1a1d21;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 3px 14px rgba(10,20,40,.35);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none} .zl.h{transform:translate(-50%,0) scale(var(--iz,1));transform-origin:50% 0} .zl span{display:block;font-weight:400;font-size:13px;color:#39424d} .zl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:5px 4px 0 0}
-@media (max-width:640px){ .zl.t{left:65.3% !important;top:39.5% !important} .zl.h{left:24.4% !important;top:21% !important} }
+.zl{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%;background:#fff;color:#1a1d21;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 3px 14px rgba(10,20,40,.35);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none} .zl.h{transform:translate(-50%,0);transform-origin:50% 0} .zl span{display:block;font-weight:400;font-size:13px;color:#39424d} .zl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:5px 4px 0 0}
+@media (max-width:640px){ .zl.t{--x:66.7 !important;--y:43.5 !important;transform:translate(-50%,0)} .zl.h{--x:24.4 !important;--y:21 !important} }
 .city[data-at=transit] .zl.t,.city[data-at=housing] .zl.h{opacity:1;transition-delay:1.6s}
 #live{transition:opacity .6s;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -62,7 +63,7 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 .city h1{margin:0 0 12px;font-size:64px;line-height:1;letter-spacing:-.04em;font-weight:600;white-space:nowrap}
 .city .lede{margin:0;font-size:19px;line-height:1.45;color:var(--fg2)}
 .hh{animation:hhin .6s .15s cubic-bezier(.2,.8,.2,1) both} @keyframes hhin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.big{margin:0;font-size:76px;line-height:1;letter-spacing:-.045em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap} .lab{margin:8px 0 0;font-size:20px;line-height:1.3;color:var(--fg2)}
+.city .ask{margin:0;font-size:46px;line-height:1.06;letter-spacing:-.035em;font-weight:600;color:var(--fg);text-wrap:balance} .lab b{font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums} .lab{text-wrap:balance;margin:12px 0 0;font-size:20px;line-height:1.3;color:var(--fg2)}
 .spot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer;transition:opacity .3s}
 .spot i{position:absolute;inset:13px;border-radius:50%;background:#fff;border:5px solid #e4002b;box-shadow:0 2px 8px rgba(10,20,40,.45);transition:transform .2s}
 .spot::before{content:"";position:absolute;inset:13px;border-radius:50%;background:#e4002b;animation:spot 2.8s ease-out infinite}
@@ -91,17 +92,17 @@ html body .whole{margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;
 #gapR::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--t) var(--p,0%))} #gapR::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--t) var(--p,0%))}
 #gapR::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:#fff;border:5px solid var(--sc-navy);box-shadow:0 2px 8px rgba(10,20,40,.3)} #gapR::-moz-range-thumb{width:27px;height:27px;border-radius:50%;background:#fff;border:5px solid var(--sc-navy)}
 .city :focus-visible{outline:3px solid #41b6e6;outline-offset:2px}
-@media (max-width:1100px){ .city h1{font-size:54px} .big{font-size:60px} .cin{width:min(440px,calc(100% - 48px));bottom:28px} }
+@media (max-width:1100px){ .city h1{font-size:54px} .city .ask{font-size:40px} .cin{width:min(440px,calc(100% - 48px));bottom:28px} }
 @media (max-width:640px){
   .city{height:clamp(540px,calc(100svh - 62px),760px)}
   .scrim{background:linear-gradient(0deg,rgb(var(--sc)) 24%,rgba(var(--sc),.86) 36%,rgba(var(--sc),0) 58%)} .city.zoom .scrim{background:linear-gradient(0deg,rgb(var(--sc)) 46%,rgba(var(--sc),.86) 56%,rgba(var(--sc),0) 72%)}
-  .cin{left:16px;right:16px;width:auto;bottom:16px} .city h1{font-size:min(37px,8.5vw);letter-spacing:-.035em;margin-bottom:6px} .city .lede{font-size:16px} .big{font-size:48px} .lab{font-size:16px;margin-top:4px}
-  html body .whole{position:absolute;right:0;top:-4px;margin:0;width:46px;height:46px;border-radius:50%;padding:0;justify-content:center;z-index:2} .whole span{display:none}
+  .cin{left:16px;right:16px;width:auto;bottom:16px} .city h1{font-size:min(37px,8.5vw);letter-spacing:-.035em;margin-bottom:6px} .city .lede{font-size:16px} .city .ask{font-size:min(29px,7.4vw)} .lab{font-size:16px;margin-top:6px}
+  html body .whole{position:absolute;left:14px;top:12px;margin:0;z-index:3}
   .looks{top:14px;right:14px;bottom:auto} .looks button{width:40px;height:40px}
   .pks{gap:6px;margin-top:14px} .pk{font-size:12.5px;border-radius:14px;padding:4px 0 6px} .pk img{width:46px;height:46px} .pis{margin-top:12px} .pi p{font-size:15.5px;margin-bottom:12px} .pi a.bigbtn{width:100%;justify-content:center} .egg{top:66px}
 }
 @media (max-width:480px){ html[lang=es] .pk{font-size:11px;letter-spacing:-.02em} }
-@media (max-width:360px){ .city h1{font-size:31px} .big{font-size:40px} .pk{font-size:11px} .pk img{width:40px;height:40px} }
+@media (max-width:360px){ .city h1{font-size:31px} .pk{font-size:11px} .pk img{width:40px;height:40px} }
 @media (max-height:520px) and (min-width:641px){ .pk img{display:none} .city h1{font-size:40px} }
 @media (prefers-reduced-motion:reduce){ .hh,.pi,.pk,.pk img,.spot::before,.egg{transition:none;animation:none} }
 '''

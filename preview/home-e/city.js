@@ -12,16 +12,19 @@
 
   /* camera: the picture always covers the screen. cam eases toward goal(); the picture, the markers and the drawing share it */
   const cam = {x: 0, y: 0, z: 1}; let fly = null, t0Pan = 0, frame = 0;
+  let TG = [];                                                              // the labels sit on the screen, not in the zoomed picture, so their text stays sharp
   function lay(){
-    W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins, tags].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
+    const cin = city.querySelector(".cin"), wh = $("whole"), to = pic.clientWidth <= 640 ? city : cin; if (wh.parentNode !== to) to.prepend(wh);
+    TG = [...tags.children].map(e => { const c = getComputedStyle(e); return [e, c.getPropertyValue("--x") / 100, c.getPropertyValue("--y") / 100]; });
+    W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
     if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); Object.assign(cam, goal()); fly = null; put(); crisp(!!at); if (RM) paint(performance.now());
   }
   function goal(){
     if (!at) return {x: -(w - W) * pan, y: -Math.max(0, h - H) * (W <= 640 ? .1 : .5), z: 1};
-    const ph = W <= 640, [sx, sy, z0, z1, ty0] = VIEW[at], left = !ph && sx < .3, z = ph ? z1 : z0, tx = ph ? .5 : .66, ty = ph ? .24 : ty0;
+    const ph = W <= 640, [sx, sy, z0, z1, ty0] = VIEW[at], left = !ph && sx < .3, z = ph ? z1 : z0, tx = ph ? .5 : .66, ty = ph ? .275 : ty0;
     return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
   }
-  function put(){ tags.style.setProperty("--iz", 1 / cam.z); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; tags.style.transform = t; }
+  function put(){ if (at) TG.forEach(([e, x, y]) => { e.style.left = Math.round(cam.x + x * w * cam.z) + "px"; e.style.top = Math.round(cam.y + y * h * cam.z) + "px"; }); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
   /* while it moves the picture is its own layer (smooth); once a close-up has arrived it's redrawn at full sharpness */
   const crisp = on => { fit.style.willChange = on ? "auto" : "transform"; };
   function go(ms){ crisp(false); fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); crisp(!!at); if (RM) paint(performance.now()); } wake(); }
@@ -77,7 +80,7 @@
 
   /* budget slider */
   const rng = $("gapR"); let touched = false, shut = false;
-  function show(v){ const left = 919 - v, n = left ? "$" + left + "M" : "Balanced", t = left ? "short in the 2027 city budget" : "That was the easy part. Now choose who pays."; rng.style.setProperty("--p", v / 9.19 + "%"); if ($("gapN").textContent !== n) $("gapN").textContent = n; if ($("gapT").textContent !== t) $("gapT").textContent = t; }
+  function show(v){ const left = 919 - v, n = left ? "$" + left + "M" : "Balanced.", t = left ? "short in the 2027 city budget" : "That was the easy part. Now choose who pays."; rng.style.setProperty("--p", v / 9.19 + "%"); if ($("gapN").textContent !== n) $("gapN").textContent = n; if ($("gapT").textContent !== t) $("gapT").textContent = t; }
   function nudge(id){ const t0 = performance.now(); (function s(now){ if (id !== turn || touched) return; const t = clamp(0, (now - t0) / 1500, 1), v = Math.round(190 * Math.sin(Math.PI * t)); rng.value = v; show(v); if (t < 1) requestAnimationFrame(s); })(t0); }      // shows once that it moves
   rng.addEventListener("input", () => { touched = true; show(+rng.value); const done = +rng.value >= 919; if (done && !shut && window.scBurst) scBurst($("gapN")); shut = done; });
 
