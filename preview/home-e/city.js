@@ -73,8 +73,12 @@
     if (k === "budget" && !touched && !RM) setTimeout(() => id === turn && nudge(id), 900);
   }
 
+  /* scrolling: the page slides up over the picture, which dims; nothing is drawn once it's covered */
+  let near_ = true, open_ = true; const cinE = city.querySelector(".cin"), veil = $("veil"), look2 = () => { const v = near_ && open_; if (v !== seen){ seen = v; settle(performance.now()); wake(); fall(); } };
+  function slid(){ const p = clamp(0, scrollY / Math.max(1, H), 1); veil.style.opacity = p * .55; if (!RM){ cinE.style.transform = p ? `translateY(${-p * 46}px)` : ""; } cinE.style.opacity = clamp(0, 1.15 - p * 1.7, 1); open_ = p < .97; look2(); }
+  addEventListener("scroll", slid, {passive: true}); slid();
   document.addEventListener("visibilitychange", () => { settle(performance.now()); wake(); fall(); });
-  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; settle(performance.now()); wake(); fall(); }).observe(pic);
+  new IntersectionObserver(es => { near_ = es[es.length - 1].isIntersecting; look2(); }).observe(pic);
   fetch(DIR + "live.json").then(r => r.json()).then(D => { live = SCLive($("live"), D, {base: DIR + "live", ready: () => RM && paint(performance.now()), look, get fountain(){ return fountainOn(); }}); live.size(W, H, Math.min(2, devicePixelRatio || 1)); if (RM) paint(performance.now()); wake(); }).catch(() => {});
   const fountainOn = () => { const s = part(0), t = SCWhen.chi(new Date()), n = t.getMonth() * 100 + t.getDate(); return s === "summer" || (s === "fall" && (n < 1015 || SCWhen.season(new Date()) !== "fall")); };      // it runs from early May to mid October
 

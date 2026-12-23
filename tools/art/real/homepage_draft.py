@@ -35,15 +35,15 @@ hero=f'''<main>
     </div>
     <div class="looks"><button type="button" id="lkS" aria-label="Change the season"></button><button type="button" id="lkH" aria-label="Change the time of day"></button></div>
     <p class="egg" id="egg" role="status" hidden></p>
+    <div class="veil" id="veil" aria-hidden="true"></div>
   </section>
-  <p class="free">Free, no sign-up. Every number has a source.</p>
   <script src="/shape/live.js"></script><script src="/preview/home-e/city.js"></script>
 '''
 a=s.index('<main>'); b=s.index('  <section class="band look"')
 s=s[:a]+hero+s[b:]
 a=s.index('/* D: one question'); b=s.index('.look .addrrow{margin')
 css='''/* The home city: a toy Chicago that fills the screen and takes the real season and hour. */
-.city{position:relative;overflow:hidden;height:clamp(560px,calc(100svh - 62px),900px);--fg:var(--sc-ink);--fg2:#39424d;--sc:188,208,220;--on:var(--sc-navy);background:rgb(var(--sc));color:var(--fg);isolation:isolate}
+.city{position:sticky;top:var(--sc-head,62px);z-index:0;overflow:hidden;height:clamp(540px,calc(100svh - 62px - 76px),1100px);--fg:var(--sc-ink);--fg2:#39424d;--sc:188,208,220;--on:var(--sc-navy);background:rgb(var(--sc));color:var(--fg);isolation:isolate}
 .city[data-look$=dusk]{--fg:#fff;--fg2:#efe9f3;--sc:84,66,98;--on:#fff}
 .city[data-look$=dawn]{--sc:196,190,212} .city[data-look^=winter][data-look$=day],.city[data-look^=holiday][data-look$=day]{--sc:176,198,210}
 .city[data-look$=night]{--fg:#fff;--fg2:#d9e2f2;--sc:16,32,68;--on:#fff}
@@ -59,7 +59,7 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 #flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 470px at 200px 100%,rgba(var(--sc),.94) 30%,rgba(var(--sc),.6) 62%,rgba(var(--sc),0));transition:opacity .5s}
 .city.zoom .scrim{background:radial-gradient(ellipse 860px 600px at 200px 100%,rgba(var(--sc),.96) 42%,rgba(var(--sc),.78) 66%,rgba(var(--sc),0))}
-.cin{position:absolute;left:max(24px,calc((100% - 1200px) / 2),env(safe-area-inset-left));bottom:40px;width:min(480px,calc(100% - 48px))}
+.cin{position:absolute;left:max(24px,calc((100% - 1200px) / 2),env(safe-area-inset-left));bottom:60px;width:min(480px,calc(100% - 48px))}
 .city h1{margin:0 0 12px;font-size:64px;line-height:1;letter-spacing:-.04em;font-weight:600;white-space:nowrap}
 .city .lede{margin:0;font-size:19px;line-height:1.45;color:var(--fg2)}
 .hh{animation:hhin .6s .15s cubic-bezier(.2,.8,.2,1) both} @keyframes hhin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -77,7 +77,7 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 .egg{position:absolute;left:50%;top:22px;transform:translateX(-50%);margin:0;background:#fff;color:var(--sc-ink);border-radius:14px;padding:9px 16px;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(10,20,40,.3);z-index:5;animation:eggin .35s cubic-bezier(.3,1.5,.5,1);max-width:calc(100% - 40px);text-align:center} .egg small{display:block;font-weight:500;font-size:13px;color:var(--sc-ink2)}
 @keyframes eggin{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
 html body .whole{margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:22px;background:#fff;color:var(--sc-ink);font:600 14.5px var(--sc-font);padding:0 17px 0 13px;box-shadow:0 2px 10px rgba(10,20,40,.18);cursor:pointer} .whole svg{width:16px;height:16px}
-.looks{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:24px;z-index:3;display:flex;gap:8px}
+.looks{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:48px;z-index:3;display:flex;gap:8px}
 .looks button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--sc-ink2);box-shadow:0 2px 10px rgba(10,20,40,.22);display:grid;place-items:center;cursor:pointer;padding:0}
 .looks svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
@@ -87,16 +87,20 @@ html body .whole{margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;
 .pis{margin-top:16px} .city:not(.zoom) .pis{display:none} .pi{animation:hhin .5s .25s cubic-bezier(.2,.8,.2,1) both}
 .pi p{margin:0 0 14px;font-size:17px;line-height:1.45;color:var(--fg2)} .pi label{display:block;font-size:15px;color:var(--fg2)}
 .city:is([data-look$=dusk],[data-look$=night]) .pi a.bigbtn{background:#fff !important;color:var(--sc-navy2,#1d4580) !important;border-color:#fff !important}
-.free{margin:0;padding:14px 24px 0;text-align:center;font-size:14px;color:var(--sc-ink2)}
+/* The rest of the page is a sheet that slides up over the picture; its top edge shows so people know to scroll. */
+.below{position:relative;z-index:1;margin-top:-24px;background:var(--sc-page,#f3f5f7);border-radius:26px 26px 0 0;box-shadow:0 -10px 36px rgba(10,20,44,.22)} .below::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#c3cad2;margin:0 auto;position:relative;top:11px} .below > .band:first-of-type{padding-top:32px} .below .band{background:none;border:0;padding-block:30px}
+.veil{position:absolute;inset:0;background:#0a142c;opacity:0;pointer-events:none;z-index:4}
+.free{margin:0;padding:0 24px 40px;text-align:center;font-size:14px;color:var(--sc-ink2)}
 #gapR{-webkit-appearance:none;appearance:none;width:100%;height:46px;margin:2px 0 8px;background:none;touch-action:pan-y;--t:rgba(90,110,140,.4);--f:var(--sc-navy)} .city:is([data-look$=dusk],[data-look$=night]) #gapR{--t:rgba(255,255,255,.3);--f:#41b6e6}
 #gapR::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--t) var(--p,0%))} #gapR::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--f) var(--p,0%),var(--t) var(--p,0%))}
 #gapR::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:#fff;border:5px solid var(--sc-navy);box-shadow:0 2px 8px rgba(10,20,40,.3)} #gapR::-moz-range-thumb{width:27px;height:27px;border-radius:50%;background:#fff;border:5px solid var(--sc-navy)}
 .city :focus-visible{outline:3px solid #41b6e6;outline-offset:2px}
-@media (max-width:1100px){ .city h1{font-size:54px} .city .ask{font-size:40px} .cin{width:min(440px,calc(100% - 48px));bottom:28px} }
+@media (max-width:1100px){ .city h1{font-size:54px} .city .ask{font-size:40px} .cin{width:min(440px,calc(100% - 48px));bottom:50px} }
 @media (max-width:640px){
-  .city{height:clamp(540px,calc(100svh - 62px),760px)}
+  .city{height:clamp(480px,calc(100svh - 58px - 66px),900px)}
   .scrim{background:linear-gradient(0deg,rgb(var(--sc)) 24%,rgba(var(--sc),.86) 36%,rgba(var(--sc),0) 58%)} .city.zoom .scrim{background:linear-gradient(0deg,rgb(var(--sc)) 46%,rgba(var(--sc),.86) 56%,rgba(var(--sc),0) 72%)}
-  .cin{left:16px;right:16px;width:auto;bottom:16px} .city h1{font-size:min(37px,8.5vw);letter-spacing:-.035em;margin-bottom:6px} .city .lede{font-size:16px} .city .ask{font-size:min(29px,7.4vw)} .lab{font-size:16px;margin-top:6px}
+  .below{margin-top:-22px;border-radius:22px 22px 0 0} .below > .band:first-of-type{padding-top:26px} .below .band{padding-block:20px} .sh{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px} .sh .shl{justify-content:flex-start} .wnews{scroll-padding-left:16px}
+  .cin{left:16px;right:16px;width:auto;bottom:38px} .city h1{font-size:min(37px,8.5vw);letter-spacing:-.035em;margin-bottom:6px} .city .lede{font-size:16px} .city .ask{font-size:min(29px,7.4vw)} .lab{font-size:16px;margin-top:6px}
   html body .whole{position:absolute;left:14px;top:12px;margin:0;z-index:3}
   .looks{top:14px;right:14px;bottom:auto} .looks button{width:40px;height:40px}
   .pks{gap:6px;margin-top:14px} .pk{font-size:12.5px;border-radius:14px;padding:4px 0 6px} .pk img{width:46px;height:46px} .pis{margin-top:12px} .pi p{font-size:15.5px;margin-bottom:12px} .pi a.bigbtn{width:100%;justify-content:center} .egg{top:66px}
@@ -112,4 +116,8 @@ s=re.sub(r'\n@keyframes lpin.*?\n','\n',s); s=re.sub(r'@media \(hover:hover\)\{ 
 a=s.index('@media (max-width:1000px){ .lpd'); b=s.index('</style>',a)
 s=s[:a]+'@media (max-width:640px){ .more.six{grid-template-columns:1fr 1fr} }\n'+s[b:]
 s=s.replace('Or look something up','Find out what’s happening near you')
+# what's below the picture: the week's news first, then your address, your ward, plans and the basics
+m0=s.index('  <section class="band look"'); m1=s.index('</main>',m0); B=s[m0:m1]
+S=re.findall(r'  <section class="band.*?</section>\n',B,flags=re.S); k=lambda i:next(x for x in S if f'id="{i}"' in x); ad='  <div class="wrap"><div data-ad="home"></div></div>\n'
+s=s[:m0]+'  <div class="below" id="below">\n'+''.join(k(i) for i in('weekH','lookH','ywH','plansH'))+ad+k('learnH')+'  <p class="free">Free, no sign-up. Every number has a source.</p>\n  </div>\n'+s[m1:]
 open('preview/home-e/index.html','w').write(s)
