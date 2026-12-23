@@ -196,7 +196,7 @@ addEventListener("DOMContentLoaded", () => {
   }
   window.scShowAds = () => load().then(render);
   const FOOT = [["Simulators", [["/housing/","Housing"],["/transit/","Transit"],["/budget/","Budget"],["/pensions/","Pensions"],["/bears/","Bears stadium"],["/plans/","Plans people made"]]],
-    ["Your address", [["/lot/","Zoning and rules"],["/grants/","Grants and help"]]],
+    ["Your address", [["/lot/","Zoning and rules"],["/grants/","Grants and help"],["/block/","Build your block"]]],
     ["Follow along", [["/progress/","Progress"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
     ["About", [["/about/","About this site"],["/press/","For media"],["/support/","Support"],["/privacy/","Privacy"],["/terms/","Terms"]]]];
   function footer(){
@@ -459,7 +459,7 @@ window.scMap = {
    linking the three, each carrying ?q=<address>. Pages call window.scSetAddr(label) when someone picks an address; the address is
    kept in this browser (localStorage "sc-addr") so the next tab opens on it. */
 (function(){
-  const TABS = [["/lot/", "Zoning and rules", "Zoning"], ["/grants/", "Grants and help", "Grants"] ];   // long and phone labels
+  const TABS = [["/lot/", "Zoning and rules", "Zoning"], ["/grants/", "Grants and help", "Grants"], ["/block/", "Build your block", "Build"]];   // long and phone labels
   const get = () => { try { return localStorage.getItem("sc-addr") || ""; } catch(e){ return ""; } };
   function draw(){
     const a = get();

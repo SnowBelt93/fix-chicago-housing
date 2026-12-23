@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your block · Shape Chicago</title>
+<meta name="description" content="A real Chicago block as a clay model. Drop in a three-flat, a coach house or a tower and see which lots today's zoning allows it on.">
+<meta property="og:title" content="Build your block"><meta property="og:description" content="A real Chicago block as a clay model. Drop in a three-flat, a coach house or a tower and see which lots today's zoning allows it on.">
+<meta property="og:image" content="https://shapechicago.city/shape/art/og-block.jpg"><meta property="og:url" content="https://shapechicago.city/block/"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shapechicago.city/block/">
+<link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/shape/shape.css">
+<link rel="stylesheet" href="/block/block.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="sc-head">
+  <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
+    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a><a href="/block/" aria-current="page">Build your block</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+  <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
+</header>
+<main id="stage">
+  <canvas id="c" tabindex="0" role="application" aria-label="A 3D model of the block. Arrow keys move, Q and E turn, R and F tilt, plus and minus zoom."></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="load"><img src="/shape/art/motion/rise.webp" width="180" alt=""><span>Building the block…</span></div>
+  <section class="top" aria-label="This block">
+    <div class="where"><h1 id="name">Build your block</h1><p id="zone"></p></div>
+    <div class="score" aria-live="polite"><b id="now">–</b><span id="nowL">homes</span></div>
+    <form class="find" id="find" autocomplete="off"><input id="q" type="text" placeholder="Any Chicago address" aria-label="Chicago address"><button type="button" class="sc-btn" id="dice" aria-label="Another block"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/></g></svg></button><div id="sug" class="sug" hidden></div></form>
+    <p id="hint" class="hintline"></p>
+  </section>
+  <div class="goals" id="goals"></div>
+  <section class="tray" aria-label="Buildings">
+    <div class="trow"><p id="say" aria-live="polite"></p><span class="tb"><button type="button" class="sc-btn" id="undo" disabled>Undo</button><button type="button" class="sc-btn sc-primary" id="share">Share</button><button class="ib" id="how" aria-label="How this works">i</button></span></div>
+    <div class="kits" id="kits" role="radiogroup" aria-label="Pick a building"></div>
+    <div class="zrow"><span>What if it were zoned for</span><div class="sc-seg" id="zsel" role="radiogroup" aria-label="Zoning"></div></div>
+    <p class="sc-fanline">Not affiliated with the City of Chicago.</p>
+  </section>
+</main>
+<dialog class="sc-info" id="dlg"></dialog>
+<script src="/shape/shape.js"></script>
+<script src="/shape/addr.js"></script>
+<script type="module" src="/block/block.js"></script>
+</body>
+</html>

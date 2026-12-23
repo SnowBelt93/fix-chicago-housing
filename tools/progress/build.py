@@ -263,7 +263,7 @@ document.querySelectorAll(".embb").forEach(b => b.addEventListener("click", () =
   const code = '<iframe src="' + src + '" title="' + card.querySelector("h2").textContent.replace(/"/g, "&quot;") + ' (Shape Chicago)" width="100%" height="' + h + '" style="border:0;max-width:820px" loading="lazy"></iframe>';
   d.innerHTML = '<h2>Embed this chart</h2><p>Free to use with credit to Shape Chicago. It updates itself when the numbers change.</p>'
     + '<label for="embc">Embed code</label><textarea id="embc" rows="4" readonly></textarea><label for="embl">Link to this chart</label><input id="embl" readonly>'
-    + '<div class="row"><button type="button" class="sc-btn primary" id="embcp">Copy embed code</button><button type="button" class="sc-btn" id="emblc">Copy link</button><a class="sc-btn" href="' + src + '" target="_blank" rel="noopener">Preview</a><button type="button" class="sc-btn" id="embx">Close</button></div>'
+    + '<div class="row"><button type="button" class="sc-btn primary" id="embcp">Copy code</button><button type="button" class="sc-btn" id="emblc">Copy link</button><a class="sc-btn" href="' + src + '" target="_blank" rel="noopener">See it</a><button type="button" class="sc-btn" id="embx">Close</button></div>'
     + '<p style="margin:14px 0 0;font-size:12.5px">More charts and how to cite them: <a href="/press/">For media ›</a></p>';
   d.querySelector("#embc").value = code; d.querySelector("#embl").value = location.origin + location.pathname + "#" + id;
   const cp = (t, btn) => navigator.clipboard.writeText(t).then(() => {{ const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = o, 1400); }});
@@ -453,7 +453,7 @@ def zoning_live():
     newest = sorted([r for r in rec if r['final'] == lastd], key=lambda r: -r['homes'])[:5]
     c3 = card('Newest approvals', f'Passed by the City Council on {day(lastd, True)}.' if lastd else '', hbars([(esc(r['title'][:40]), r['homes'], f'{f(r["homes"])} homes') for r in newest], w=190)
               + '<p class="sub"><a href="/wards/">See every zoning change in your ward ›</a></p>') if newest else ''
-    note = ('Over 2014–2025, 69,927 homes were permitted and 56% of those on rezoned land were in planned developments, which the Council approves one by one. In this Council term’s count, changes whose before-and-after zoning couldn’t be read from the paperwork are left out; “more homes per lot” compares what the zoning allows, not what was proposed. A zoning change is the Council changing what can be built on a lot. Why “at least” in the second figure: the zoning map keeps only the latest change on each site, so earlier ones are lost and the true share is higher; that figure and the 56% come from our Nov. 9, 2026 analysis of permits 2014–2025. '
+    note = ('Over 2014–2025, 69,927 homes were permitted and 56% of those on rezoned land were in planned developments, which the Council approves one by one. In this Council term’s count, changes whose before-and-after zoning couldn’t be read from the paperwork are left out; “more homes per lot” compares what the zoning allows, not what was proposed.</p><p class="fine note">A zoning change is the Council changing what can be built on a lot. Why “at least” in the second figure: the zoning map keeps only the latest change on each site, so earlier ones are lost and the true share is higher; that figure and the 56% come from our Nov. 9, 2026 analysis of permits 2014–2025. '
             'The table counts zoning changes since 2021 whose application gives a number of homes. A permit counts if it is for new homes inside the area the change rezoned (from the city’s zoning map, matched by ordinance number), or on the same street within 8 house numbers of the rezoned address on the same side, on or after the vote. '
             'A year shows a share only once at least half its zoning changes are 12 (or 24) months old; the share counts only those.')
     rbody, rnote, rsrc = room_parts()
@@ -536,7 +536,7 @@ def affordable():
                   + split([('Rent vouchers', b['hcv'], NAVY), ('Subsidized buildings', b['s8'], '#5f8fcc'), ('Public housing', b['ph'], '#9db9de'), ('Other', other, '#c9ced6')])
                   )
     g = goal('The 2024–2028 housing bond', 'The city’s Housing and Economic Development Bond plan projects 600 to 1,000 affordable rental homes built or preserved, and 600 or more mixed-income homes every five years from its new Green Social Housing fund. The city has not published a running count against those figures.', 'The bond plan', "https://www.chicago.gov/content/dam/city/sites/business-and-neighborhood-development-strategy/pdf/Housing-and-Economic-Development-Bond-Book-(Updated-2024.07.03).pdf")
-    note = ('The city says its list is not complete. It leaves out public housing (CHA) and rent vouchers, gives no opening dates, and keeps only its current version, so it can’t show growth by itself. A ward with none on the list can still have affordable homes. The list is the Department of Housing’s “Affordable Rental Housing Developments”: buildings the city financed, plus those built under its affordable requirements rule. The city describes it as among the thousands of homes it supports and provides it as a courtesy. '
+    note = ('The city says its list is not complete. It leaves out public housing (CHA) and rent vouchers, gives no opening dates, and keeps only its current version, so it can’t show growth by itself. A ward with none on the list can still have affordable homes.</p><p class="fine note">The list is the Department of Housing’s “Affordable Rental Housing Developments”: buildings the city financed, plus those built under its affordable requirements rule. The city describes it as among the thousands of homes it supports and provides it as a courtesy. '
             'Ward totals place each building by its map location on the 2023 ward map. '
             'The federal count is HUD’s “Picture of Subsidized Households” for Chicago: homes under contract or available in each federal program at the end of each year. A voucher counts as one home wherever it is used. It leaves out buildings financed only with tax credits or city money, so it overlaps the city’s list but is not the same thing.')
     return page('affordable', 'Affordable', h1, top('affordable', 'Affordable', h1, f'City list last updated {upd} · federal count through 2025 · checked {day(TODAY, True) if AFF else SNAP}') + st + c1 + c2 + g
@@ -706,7 +706,7 @@ def projects():
         hits = sorted([it for it in NW if rx.search(it.get('t', '') + ' ' + it.get('x', ''))], key=lambda it: it['d'], reverse=True)[:2]
         if hits: news.append(f'<div class="pnews"><h3>{esc(n)}</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul></div>')
     c2 = card('In the news lately', '', ''.join(news)) if news else ''
-    note = f'Each drawing uses the buildings on the project’s own published site plan, at their planned heights (assumed where a plan doesn’t give them); dark buildings are finished. Home counts are each project’s published plan. “Built so far” counts finished homes only. Each status comes from the dated news story linked with that project, checked {SNAP}; the news list updates every morning.'
+    note = f'Each drawing uses the buildings on the project’s own published site plan, at their planned heights (assumed where a plan doesn’t give them); dark buildings are finished.</p><p class="fine note">Home counts are each project’s published plan. “Built so far” counts finished homes only. Each status comes from the dated news story linked with that project, checked {SNAP}; the news list updates every morning.'
     return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Each project checked on the date shown · checked {SNAP} · news updated every morning') + st + c1 + c2 + goal('Each project has its own approved plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved by the Plan Commission and City Council, says it will build.', none=True)
                 + bottom('projects', note, 'Home counts: each project’s Plan Commission approval or published plan. Status: the dated story linked on each row. North Union homes built: Power Construction project pages.'))
 
@@ -745,7 +745,7 @@ def capital():
     else:
         tl = tiles([(f'${tot / 1000:.1f}B', 'in the city’s five-year building plan, 2025–2029')], cols=1)
     h1 = f'Chicago plans ${tot / 1000:.1f} billion in building and repairs over five years. Each ward also gets $1.5 million a year for street projects its alderperson picks.'
-    note = ('About 40% of the five-year plan is borrowing repaid from airport, water and sewer revenue; the rest comes from city bonds, TIF, federal, state and other money. Information technology isn’t printed as its own total; it is the rest. Money left to commit includes past years. Program totals are the five-year plan’s own charts. Ward street money is the city’s third-quarter report: we read each project’s type and estimated cost and grouped the types. Our totals match each ward’s committed total except Ward 16, where the listed projects add up to $7,730 more. '
+    note = ('About 40% of the five-year plan is borrowing repaid from airport, water and sewer revenue; the rest comes from city bonds, TIF, federal, state and other money. Information technology isn’t printed as its own total; it is the rest. Money left to commit includes past years.</p><p class="fine note">Program totals are the five-year plan’s own charts. Ward street money is the city’s third-quarter report: we read each project’s type and estimated cost and grouped the types. Our totals match each ward’s committed total except Ward 16, where the listed projects add up to $7,730 more. '
             'The plan lists what the city intends to spend, not what it spent.')
     g = goal('The plan is the city’s own list of intended projects', 'There is no outside target for capital spending. The five-year plan says what the city intends to build and how it expects to pay; the ward money has to be committed by each alderperson, and what isn’t committed carries over.', 'The 2025–2029 plan (PDF)', CIP_URL, none=True)
     return page('capital', 'City money', h1, top('capital', 'City money', h1, f'Five-year plan 2025–2029 · ward street money through Sept. 30, 2026 · checked Nov. 11, 2026') + tl + c1 + body + g
@@ -861,7 +861,7 @@ DECISIONS = [
              ('2026-12-11', 'Dec. 11', 'The Mayor drops the employer tax'), ('2026-12-21', 'Dec. 21', 'The Council majority presents its own plan; the finance committee sets the Mayor’s aside, 22–12'), ('2026-12-22', 'Dec. 23', 'A push to vote on the majority’s plan right away gets 28 votes; it needed 34'), ('2026-12-27', 'Dec. 27', 'Finance Committee meets'), ('2026-12-28', 'Dec. 28', 'Budget Committee meets'), ('2026-12-29', 'Dec. 29', 'Full Council meets: the last day to pass a budget and avoid a shutdown')],
    'weigh': [('Email your alderperson', '/wards/', 'Find your ward, how to reach its office and the Council meetings coming up'), ('Try closing the gap yourself', '/budget/', 'Every tax, cut and one-time option, with what it costs you'), ('Follow the news', '/news/', 'Headlines on the budget from Chicago outlets, updated every few hours')],
    'sources': [src('WTTW, Dec. 23, 2026', 'https://news.wttw.com/2026/12/23/push-opposition-chicago-city-council-members-force-budget-vote-fails'), src('Chicago Sun-Times, Dec. 21, 2026', 'https://chicago.suntimes.com/city-hall/2026/12/21/city-council-2027-budget-proposal-mayor-brandon-johnson'), src('Block Club Chicago, Dec. 21, 2026', 'https://blockclubchicago.org/2026/12/21/alders-propose-rival-budget-as-last-resort-in-another-rebuke-of-mayor/'), src('WTTW, Dec. 16, 2026', 'https://news.wttw.com/2026/12/16/how-mayor-brandon-johnson-and-his-foes-lost-control-debate-over-chicago-s-2027-budget'), src('Fitch downgrade, Dec. 7, 2026', 'https://sg.finance.yahoo.com/news/fitch-cuts-chicago-credit-rating-223421219.html'), src('CBS Chicago, Nov. 11, 2026', CBS_BUDGET), src('City of Chicago, 2027 Budget Overview', OV27)],
-   'note': 'Both plans can change before a vote. Dollar figures are the ones each side or the outlets above gave; the Council majority hasn’t published a line-by-line version. The budget simulator’s “Mayor’s plan” is the one he proposed in October.'},
+   'note': 'Both plans can change before a vote. Dollar figures are the ones each side or the outlets above gave; the Council majority hasn’t published a line-by-line version. You can load both plans in the <a href="/budget/">budget simulator</a>.'},
   {'slug': 'transit-budget-2027', 'vote': '2026-12-10', 'done': 'Approved Dec. 10', 'what': 'Board vote', 'mon': 'DEC', 'd': '10', 'checked': 'Dec. 21, 2026',
    'name': 'The first regional transit budget', 'card': 'Approved: $5.04 billion for CTA, Metra and Pace, and no fare increase in 2027',
    'h1': 'The new regional transit agency approved its first budget on Dec. 10: $5.04 billion to run CTA, Metra and Pace in 2027, with no fare increase.',
@@ -1280,8 +1280,8 @@ def write_embeds(pages):
 </html>
 '''
         os.makedirs(os.path.join(E, eid), exist_ok=True); open(os.path.join(E, eid, 'index.html'), 'w').write(doc)
-        rows += (f'<li><div><b>{title}</b><span>Progress › {name}</span></div><span class="acts"><a class="sc-btn" href="/embed/{eid}/" target="_blank" rel="noopener">Preview</a>'
-                 f'<button type="button" class="sc-btn primary" data-code="{esc(f"<iframe src=\"{SITE}/embed/{eid}/\" title=\"{re.sub("<[^>]+>", "", title)} (Shape Chicago)\" width=\"100%\" height=\"520\" style=\"border:0;max-width:820px\" loading=\"lazy\"></iframe>")}">Copy embed code</button></span></li>')
+        rows += (f'<li><div><b>{title}</b><span>Progress › {name}</span></div><span class="acts"><a class="sc-btn" href="/embed/{eid}/" target="_blank" rel="noopener">See it</a>'
+                 f'<button type="button" class="sc-btn primary" data-code="{esc(f"<iframe src=\"{SITE}/embed/{eid}/\" title=\"{re.sub("<[^>]+>", "", title)} (Shape Chicago)\" width=\"100%\" height=\"520\" style=\"border:0;max-width:820px\" loading=\"lazy\"></iframe>")}">Copy code</button></span></li>')
     return rows
 
 def press(rows):
@@ -1301,7 +1301,7 @@ def press(rows):
 .pr .sc-body li{{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--sc-line)}}.pr .sc-body li:first-child{{border-top:0}}
 .pr .sc-body li div{{display:flex;flex-direction:column;gap:2px;min-width:0}}.pr .sc-body li b{{font-size:15px;font-weight:600}}.pr .sc-body li div span{{font-size:13px;color:var(--sc-mute)}}
 .pr .acts{{display:flex;gap:8px;flex:none}}
-@media (max-width:620px){{ .pr .sc-body li{{flex-direction:column;align-items:flex-start}} }}
+@media (max-width:620px){{ .pr .acts .sc-btn{{padding:0 12px !important}} }}
 .pr code{{font:13px ui-monospace,Menlo,monospace;background:#f3f5f7;border-radius:6px;padding:2px 6px}}
 .pr pre{{margin:0;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:#f3f5f7;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all}}
 </style>
@@ -1309,18 +1309,17 @@ def press(rows):
 <body class="pg">
 {hd}
 <main class="pr sc-main sc-rail">
-<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › For media</p><h1>For media</h1><p class="sc-lede">Every chart below can go in your story. Each one updates itself when the city or the federal government publishes new numbers, and each lists its sources.</p></div><img class="sc-pgart" src="/shape/art/press.webp" width="900" height="420" alt="" decoding="async"></div>
+<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › For media</p><h1>For media</h1><p class="sc-lede">Live charts for your story, free with credit.</p></div><img class="sc-pgart" src="/shape/art/press.webp" width="900" height="420" alt="" decoding="async"></div>
 <nav class="toc" aria-label="On this page"></nav>
 <div class="sc-body">
 <section class="card pad" id="credit"><div class="hd"><h2>Using our charts and numbers</h2></div>
-<p class="sub">Our charts, tables and the figures we calculate are free to use, quote and embed. Please credit <b>Shape Chicago</b> and link to the page the number came from. The underlying data belongs to the agencies that publish it; each chart names them.</p>
-<p class="sub">Shape Chicago is a fan-made project. It is not affiliated with the City of Chicago, CTA, Metra or Pace, and it takes no side in elections. Estimates are labeled as estimates, and each section ends with how we count.</p>
+<p class="sub">Free to use, quote and embed. Credit <b>Shape Chicago</b> and link to the page. Each chart names its data source and updates itself.</p>
 <p class="sub">Spotted something wrong? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Send a correction</a>. We fix errors and say what changed.</p></section>
-<section class="card pad" id="charts"><div class="hd"><h2>Charts you can embed</h2><p class="cap">Paste the code into your story’s HTML. Every chart page on Progress also has an Embed button.</p></div><ul>{rows}</ul></section>
-<section class="card pad" id="height"><div class="hd"><h2>Optional: let the chart set its own height</h2><p class="cap">Add this once to the page, after the iframes, if your site allows scripts.</p></div>
-<pre>&lt;script&gt;addEventListener("message", e =&gt; {{ if (!e.data || !e.data.scEmbed) return; document.querySelectorAll('iframe[src*="/embed/' + e.data.scEmbed + '/"]').forEach(f =&gt; f.style.height = e.data.h + "px"); }});&lt;/script&gt;</pre></section>
-<section class="card pad" id="simulators"><div class="hd"><h2>How the simulators work</h2></div>
-<p class="sub">The housing, transit, budget and pensions simulators are estimates, not forecasts. Each lists its sources and every assumption it makes: open <b>Sources</b> in the header of any simulator. Plans that people share are on <a href="/plans/">Plans people made</a>, with a summary of the most common choices on <a href="/community/">What people picked</a>.</p></section>
+<section class="card pad" id="charts"><div class="hd"><h2>Charts you can embed</h2><p class="cap">Paste the code into your story. Charts across Progress have an Embed button too.</p></div><ul>{rows}</ul></section>
+<section class="card pad" id="height"><details class="srcf"><summary>Let charts set their own height</summary><p class="cap">Add this once to the page, after the iframes, if your site allows scripts.</p>
+<pre>&lt;script&gt;addEventListener("message", e =&gt; {{ if (!e.data || !e.data.scEmbed) return; document.querySelectorAll('iframe[src*="/embed/' + e.data.scEmbed + '/"]').forEach(f =&gt; f.style.height = e.data.h + "px"); }});&lt;/script&gt;</pre></details>
+<details class="srcf"><summary>How the simulators work</summary>
+<p class="sub">The housing, transit, budget and pensions simulators are estimates, not forecasts. Each lists its sources and every assumption it makes: open <b>Sources</b> in the header of any simulator. Plans that people share are on <a href="/plans/">Plans people made</a>, with a summary of the most common choices on <a href="/community/">What people picked</a>.</p></details></section>
 </div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>

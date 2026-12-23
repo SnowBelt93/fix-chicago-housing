@@ -38,6 +38,9 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:
 .jump a,.jump button{flex:none;font:inherit;font-size:13px;font-weight:600;color:var(--sc-ink2);text-decoration:none;padding:6px 11px;border-radius:14px;background:var(--sc-seg);border:0;cursor:pointer}
 .jump a:hover,.jump button:hover{background:#e6e9ee}
 .sec{padding-top:6px}
+.ltabs{display:flex;margin:6px 0 10px}html body .ltabs button{flex:1 1 auto;padding:0 6px !important;font-size:13.5px !important}
+@media screen{.sec.offt{display:none}}
+.toblk{display:inline-block;text-decoration:none;margin:14px 0 4px}
 .sec h2{margin:18px 0 10px}
 .cards2{display:grid;grid-template-columns:1fr;gap:8px}
 .c2{border:1px solid var(--sc-line);border-radius:12px;padding:10px 12px}
@@ -74,7 +77,7 @@ table.nd th{font-size:12px;color:var(--sc-mute);font-weight:600}
 /* print: one page for a neighbor or an alderperson's office */
 @media print{ @page{margin:14mm}
   body *{visibility:hidden} #out, #out *{visibility:visible} #out{position:absolute;inset:0;overflow:visible;max-height:none;padding:0}
-  .jump, #sPrice, #sBiz, .links, #srcBtn{display:none !important}
+  .ltabs, .toblk, #sPrice, #sBiz, .links, #srcBtn{display:none !important}
   table.nd td:first-child{color:#1a1d21}
   .ponly{display:block;font-size:11px;color:#3d434b;border-bottom:1px solid #ccc;padding-bottom:6px;margin-bottom:10px}
   .sec{break-inside:avoid;margin-top:10px} .big .n{font-size:40px} }
@@ -144,7 +147,7 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
 <body>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/" aria-current="page">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/" aria-current="page">Zoning and rules</a><a href="/grants/">Grants and help</a><a href="/block/">Build your block</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <div id="map" aria-label="Map of Chicago lots"></div>
@@ -371,6 +374,7 @@ async function pickAt(lon, lat, fromTap){
 }
 function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
 function title(s){ return (s || "").toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(N|S|E|W)\b/gi, c => c.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (m, a, b) => a + b.toLowerCase()); }
+let LTAB = "over";
 function show(T, k, fly){
   const p = T.p[k], [x0, y0] = corner(T.ix, T.iy), lon = x0 + p[1] / 1e6, lat = y0 + p[2] / 1e6;
   const [pin, , , cls, land, apts, yr, bsf, bi, zi, ward, condo, addr] = p;
@@ -425,8 +429,8 @@ function show(T, k, fly){
     <div class="ponly"><b>Shape Chicago · What can I build on my lot?</b> Printed ${new Date().toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"})} · ${esc(location.origin + "/lot/" + location.hash)} · Not affiliated with the City of Chicago. A quick check, not legal advice.</div>
     <p class="addr">${esc(addrTxt)}</p>
     <p class="sub">${ward ? "Ward " + ward + " · " : ""}${esc(clsName(cls))}</p>
-    <nav class="jump" aria-label="Sections"><a href="#sOver">Zoning</a><a href="#sRules">Rules</a><a href="#sBuild">Build more</a><a href="#sPrice">Prices</a><a href="#sBiz">Businesses</a><a href="#sNext">Next steps</a><button type="button" id="lotPrint">Print</button></nav>
-    <section id="sOver" class="sec">
+    <div class="ltabs sc-seg" role="tablist" aria-label="About this lot"><button type="button" role="tab" data-s="over">Zoning</button><button type="button" role="tab" data-s="build">Build</button><button type="button" role="tab" data-s="price">Prices</button><button type="button" role="tab" data-s="biz">Shops</button><button type="button" role="tab" data-s="next">Next</button></div>
+    <section id="sOver" class="sec" data-t="over">
     ${zc ? `<div class="zchip"><i style="background:${famColor(zc)};color:${inkOn(famColor(zc))}">${esc(zc)}</i>${esc(I.name)}</div>` : ""}
     <div class="big"><div class="n">${bigN}</div><div class="t">${bigT}</div></div>
     ${verdict}
@@ -438,20 +442,20 @@ function show(T, k, fly){
       ${yr ? `<div><b>${yr}</b><span>Built</span></div>` : ""}
     </div>
     </section>
-    ${nextDoor(T, k)}
-    <section id="sRules" class="sec"><h2>Rules that apply here</h2><div class="rl" id="rules"><p class="how">Checking…</p></div></section>
-    <section id="sBuild" class="sec"><h2>Build more homes here</h2>
+    <section id="sRules" class="sec" data-t="over"><h2>Rules that apply here</h2><div class="rl" id="rules"><p class="how">Checking…</p></div></section>
+    <section id="sBuild" class="sec" data-t="build"><h2>Build more homes here</h2>
       <div class="cards2">
         <div class="c2"><b>${I.pd ? "Set by the planned development" : I.nohomes ? "No homes allowed" : now !== null && allowed > now ? `Room for ${allowed - now} more ${allowed - now === 1 ? "home" : "homes"}` : "No extra homes under today's rules"}</b><span>${I.pd || I.nohomes || !(now !== null && allowed > now) ? "Needs a zoning change." : "No zoning change needed."}</span></div>
         <div class="c2"><b>${coach.t}</b><span>${coach.d}</span></div>
         <div class="c2"><b>${near && near.m <= 805 ? "No parking required" : "Parking may be required"}</b><span>${near && near.m <= 805 ? `${fmt(near.m / 1609.34 * 10) / 10} mi from ${esc(near.name)}.` : "More than ½ mile from the L or Metra."}</span></div>
         ${I.fam === "B" || I.fam === "C" ? `<div class="c2"><b>${/^B2/.test(I.z) ? "Homes allowed on any floor" : "Homes go above the ground floor"}</b><span>${/^B2/.test(I.z) ? "B2 allows ground-floor homes." : "Ground-floor homes need special use approval."}</span></div>` : ""}
       </div>
+      <a class="sc-btn sc-primary toblk" href="/block/#${lon.toFixed(5)},${lat.toFixed(5)}~~~">Try buildings on this block</a>
       ${opts.length ? `<h3>What would change it</h3><div class="opts">${opts.join("")}</div>` : ""}
     </section>
-    <section id="sPrice" class="sec"><h2>What sells nearby</h2><div id="prices"><p class="how">Loading…</p></div></section>
-    <section id="sBiz" class="sec"><h2>Businesses allowed here</h2>${bizHtml(I)}</section>
-    <section id="sNext" class="sec"><h2>Next steps</h2>
+    <section id="sPrice" class="sec" data-t="price"><h2>What sells nearby</h2><div id="prices"><p class="how">Loading…</p></div></section>
+    <section id="sBiz" class="sec" data-t="biz"><h2>Businesses allowed here</h2>${bizHtml(I)}</section>
+    <section id="sNext" class="sec" data-t="next"><h2>Next steps</h2>
       <div id="nAld" class="ald"></div>
       <ol class="steps">
         <li><b>Talk to your alderperson.</b> The Council almost always follows them on zoning.</li>
@@ -461,19 +465,20 @@ function show(T, k, fly){
       <div class="recs" id="nNear"></div>
       <div class="recs two"><div><b id="rTif">…</b><span>TIF district</span></div><div><b id="rPerm">…</b><span>Permits here since 2006</span></div></div>
       <div id="rList"></div>
+      ${nextDoor(T, k)}
       <div class="links">
         <a href="/wards/${ward ? "#" + ward : ""}">Ward ${ward || ""} housing record</a>
         <a href="/housing/">Try rezoning in Fix Chicago Housing</a>
         <a href="/grants/">Grants for your home</a>
+        <button type="button" class="lnkbtn" id="lotPrint">Print this</button>
         <button type="button" class="lnkbtn" id="srcBtn">Sources and limits</button>
       </div>
     </section>
   </div>`;
   $("srcBtn").onclick = () => { const d = $("infoDlg"); d.innerHTML = `<div class="sc-ibody"><button type="button" class="sc-btn sc-x" autofocus onclick="this.closest('dialog').close()">Close</button><h2>Sources and limits</h2><p>A quick check, not legal advice. It uses the lot area per home, floor area and height rules only. Setbacks, lot width, special exceptions, the RS-3 two-flat rule and pending zoning changes aren't checked. The 3D shape assumes a ${lotDims(lot)[1]}-foot-deep lot centered on the building. Lot size: ${esc(lotNote)}. Homes now: ${esc(nowNote)}.${pin ? " PIN " + pin.replace(/^(\d\d)(\d\d)(\d\d\d)(\d\d\d)(\d{4})$/, "$1-$2-$3-$4-$5") + "." : ""}</p><p>Sources: <a href="https://data.cityofchicago.org/d/dj47-wfun" target="_blank" rel="noopener">zoning map</a>, <a href="${I.code || CODE_R}" target="_blank" rel="noopener">Zoning Ordinance</a>, <a href="${CODE_USE}" target="_blank" rel="noopener">use table §17-3-0207</a>, Cook County Assessor <a href="https://datacatalog.cookcountyil.gov/d/nj4t-kc8j" target="_blank" rel="noopener">parcels</a> and <a href="https://datacatalog.cookcountyil.gov/d/x54s-btds" target="_blank" rel="noopener">buildings</a>, <a href="https://help.chicagocityscape.com/aduordinancechicago" target="_blank" rel="noopener">coach house rules</a>, <a href="https://www.chicagocityscape.com/blog/chicago-eliminates-parking-requirements-across-most-of-the-city-8d87a6b21f" target="_blank" rel="noopener">parking rules</a>, <a href="https://www.dailyherald.com/20260607/real-estate/whats-next-for-pritzkers-stalled-housing-plan/" target="_blank" rel="noopener">BUILD Act</a>, city <a href="https://data.cityofchicago.org/d/ydr8-5enu" target="_blank" rel="noopener">permits</a> and <a href="https://data.cityofchicago.org/d/eejr-xtfb" target="_blank" rel="noopener">TIF districts</a>. Coach houses can be costly: one in Wicker Park cost nearly $700,000 (<a href="https://chicago.suntimes.com/real-estate/2024/07/06/housing-advocates-support-expansion-chicago-adu-program-building-costs-high" target="_blank" rel="noopener">Sun-Times</a>); see <a href="https://help.chicagocityscape.com/adufunding" target="_blank" rel="noopener">Chicago Cityscape's ADU funding guide</a>.</p></div>`; d.showModal(); };
-  // jump links: scroll the panel so the section's heading lands just under the sticky bar
-  $("out").querySelectorAll(".jump a").forEach(a => a.onclick = e => { e.preventDefault(); const t = $(a.getAttribute("href").slice(1)), out = $("out"), bar = out.querySelector(".jump"); if (!t) return;
-    const y = t.getBoundingClientRect().top - out.getBoundingClientRect().top + out.scrollTop - (bar ? bar.offsetHeight : 0) - 4;
-    out.scrollTo({top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+  // one part at a time; the last tab you used stays open for the next lot
+  const tabTo = t => { LTAB = t; $("out").querySelectorAll(".ltabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.s === t))); $("out").querySelectorAll(".sec[data-t]").forEach(x => x.classList.toggle("offt", x.dataset.t !== t)); };
+  $("out").querySelectorAll(".ltabs button").forEach(b => b.onclick = () => { tabTo(b.dataset.s); $("out").scrollTop = 0; }); tabTo(LTAB);
   $("lotPrint").onclick = () => window.print();
   $("out").querySelectorAll("[data-nk]").forEach(b => b.onclick = () => show(T, +b.dataset.nk, true));
   enrich(lon, lat, pAddr, ward ? +ward : null);
