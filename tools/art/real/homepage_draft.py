@@ -6,9 +6,9 @@ AR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fil
 P=[('housing','Housing','/housing/','97,000','homes Chicago needs to add by 2041','Change what can be built on a 3D map of the city, then watch 15 years go by.','Fix the housing shortage','build'),
 ('transit','Transit','/transit/','1.1 million','rides a weekday on the L, buses and Metra','Draw your own train or bus line, or switch on real proposals. See riders and cost.','Draw a new line','train'),
 ('budget','Budget','/budget/','$919M','short in the 2027 city budget','','Balance the budget','b_savings'),
-('pensions','Pensions','/pensions/','$36 billion','owed to the four city pension funds','Decide how much the city pays each year. See when the funds catch up.','Pay down the pensions','p_pay'),
+('pensions','Pensions','/pensions/','27%','of what the four city pension funds need is saved so far','Decide how much the city pays each year. See when the funds catch up.','Pay down the pensions','p_pay'),
 ('bears','Bears','/bears/','6 sites','to compare, or drop your own pin','Rank them by what matters to you, then run a game day.','Pick a stadium site','stadium')]
-Q={'housing': 'How would you get us out of the housing crisis?', 'transit': 'Where would you run the next train line?', 'budget': 'Can you get the city out of the red?', 'pensions': 'Can you fix the debt crisis?', 'bears': 'Where would you put the Bears?'}
+Q={'housing': 'Rent’s too high. What would you do?', 'transit': 'What train line is Chicago missing?', 'budget': 'Think you can balance the budget?', 'pensions': 'Chicago owes $36&nbsp;billion. Now what?', 'bears': 'Got a better spot for the Bears?'}
 heads=''.join(f'<div class="hh" data-k="{k}" hidden><h2 class="ask">{Q[k]}</h2><p class="lab"><b{" id=gapN" if k=="budget" else ""}>{n}</b> <span{" id=gapT" if k=="budget" else ""}>{l}</span></p></div>' for k,_,_,n,l,_,_,_ in P)
 tabs=''.join(f'<button type="button" class="pk" aria-pressed="false" data-k="{k}"><img src="/shape/art/icons/{ic}.webp" alt="" width="56" height="56">{n}</button>' for k,n,*_,ic in P)
 SL='<label for="gapR">Drag to raise taxes or cut costs</label><input type="range" id="gapR" min="0" max="919" value="0">'
