@@ -14,7 +14,7 @@
   const cam = {x: 0, y: 0, z: 1}; let fly = null, t0Pan = 0, frame = 0;
   function lay(){
     W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins, tags].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
-    if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); Object.assign(cam, goal()); fly = null; put(); if (RM) paint(performance.now());
+    if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); Object.assign(cam, goal()); fly = null; put(); crisp(!!at); if (RM) paint(performance.now());
   }
   function goal(){
     if (!at) return {x: -(w - W) * pan, y: -Math.max(0, h - H) * (W <= 640 ? .1 : .5), z: 1};
@@ -22,7 +22,9 @@
     return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
   }
   function put(){ tags.style.setProperty("--iz", 1 / cam.z); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; tags.style.transform = t; }
-  function go(ms){ fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); if (RM) paint(performance.now()); } wake(); }
+  /* while it moves the picture is its own layer (smooth); once a close-up has arrived it's redrawn at full sharpness */
+  const crisp = on => { fit.style.willChange = on ? "auto" : "transform"; };
+  function go(ms){ crisp(false); fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); crisp(!!at); if (RM) paint(performance.now()); } wake(); }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
   /* the picked topic stands out: a sharp close-up of its place (tools/art/real/zoom.py) with the rest dimmed fades in over the picture. City Hall, the Board of Trade and Clark/Lake
      are hidden from this side, so there the towers in front are cut down. Housing builds The 78's plan group by group; Transit lays the eight L lines over the city. */
@@ -49,7 +51,7 @@
   function paint(now){ if (live) live.draw(now, {x: cam.x, y: cam.y, k: w * cam.z / live.D.w}, RM); if (live && at) extra(now); if (live && acts.length) stage(now); }
   function tick(now){
     frame = 0; if (!seen || document.hidden) return;
-    if (fly){ const u = clamp(0, (now - fly.t) / fly.ms, 1), e = ease(u), g = goal(), a = fly.a, z = a.z * (g.z / a.z) ** e, q = Math.abs(g.z - a.z) < .01 ? e : (z - a.z) / (g.z - a.z); cam.z = z; cam.x = a.x + (g.x - a.x) * q; cam.y = a.y + (g.y - a.y) * q; if (u >= 1){ fly = null; settle(now); } put(); }
+    if (fly){ const u = clamp(0, (now - fly.t) / fly.ms, 1), e = ease(u), g = goal(), a = fly.a, z = a.z * (g.z / a.z) ** e, q = Math.abs(g.z - a.z) < .01 ? e : (z - a.z) / (g.z - a.z); cam.z = z; cam.x = a.x + (g.x - a.x) * q; cam.y = a.y + (g.y - a.y) * q; if (u >= 1){ fly = null; settle(now); crisp(!!at); } put(); }
     else if (drift && !at && w > W + 8 && !drag){ pan = .5 + .46 * Math.sin(t0Pan + (now - t0Pan0) / (W <= 640 ? 24000 : 20000)); Object.assign(cam, goal()); put(); }
     paint(now); if (live){ const p = live.train(), b = $("egT"); if (p && b && now - egAt > 120){ egAt = now; b.style.left = p[0] / 40 + "%"; b.style.top = p[1] / live.D.h * 100 + "%"; } }
     if (!RM) wake();
