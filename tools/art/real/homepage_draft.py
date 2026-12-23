@@ -27,7 +27,7 @@ hero=f'''<main>
     <div class="fit" id="tags">{labels}</div>
     <div class="cin">
       <button type="button" class="whole" id="whole" aria-label="Back to the whole city" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M8 4L4 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Whole city</span></button>
-      <div class="hh" data-k="all"><h1>What would you change about Chicago?</h1><p class="lede">Pick a topic and try your own plan, using real city data.</p></div>
+      <div class="hh" data-k="all"><h1>How would you shape Chicago?</h1><p class="lede">Pick a topic and try your own plan, using real city data.</p></div>
       {heads}
       <div class="pis" aria-live="polite">{info}</div>
       <div class="pks" role="group" aria-label="Pick a topic">{tabs}</div>
@@ -54,7 +54,8 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 #live{transition:opacity .6s;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scrim{display:none}
-/* no tint over the city: the words carry their own soft shadow */
+/* a soft shade just behind the words (city.js measures them), so the rest of the city stays clear */
+.hh{position:relative;z-index:0} @media (min-width:641px){ .hh::before{content:"";position:absolute;z-index:-1;left:-34px;top:-20px;bottom:-18px;width:calc(var(--tw,420px) + 64px);background:rgba(8,16,36,.62);border-radius:60px;filter:blur(26px);pointer-events:none} } .whole,.pks,.pis{z-index:1} .pks,.pis{position:relative}
 .hh{text-shadow:0 0 2px rgba(8,16,36,.55),0 1px 10px rgba(8,16,36,.6),0 0 34px rgba(8,16,36,.6)} .city .lab,.city .lede{color:#fff;font-weight:600;text-shadow:0 0 2px rgba(8,16,36,.9),0 0 6px rgba(8,16,36,.75),0 0 18px rgba(8,16,36,.8),0 0 30px rgba(8,16,36,.6)}
 .cin{position:absolute;left:max(24px,calc((100% - 1200px) / 2),env(safe-area-inset-left));bottom:60px;width:min(620px,calc(100% - 48px))}
 .city h1{margin:0 0 12px;font-size:60px;line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
@@ -73,7 +74,7 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 .eg{position:absolute;z-index:1;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
 .egg{position:absolute;left:50%;top:22px;transform:translateX(-50%);margin:0;background:#fff;color:var(--sc-ink);border-radius:14px;padding:9px 16px;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(10,20,40,.3);z-index:5;animation:eggin .35s cubic-bezier(.3,1.5,.5,1);max-width:calc(100% - 40px);text-align:center} .egg small{display:block;font-weight:500;font-size:13px;color:var(--sc-ink2)}
 @keyframes eggin{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
-html body .whole{margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:22px;background:#fff;color:var(--sc-ink);font:600 14.5px var(--sc-font);padding:0 17px 0 13px;box-shadow:0 2px 10px rgba(10,20,40,.18);cursor:pointer} .whole svg{width:16px;height:16px}
+html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:22px;background:#fff;color:var(--sc-ink);font:600 14.5px var(--sc-font);padding:0 17px 0 13px;box-shadow:0 2px 10px rgba(10,20,40,.18);cursor:pointer} .whole svg{width:16px;height:16px}
 .looks{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:48px;z-index:3;display:flex;gap:8px}
 .looks button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--sc-ink2);box-shadow:0 2px 10px rgba(10,20,40,.22);display:grid;place-items:center;cursor:pointer;padding:0}
 .looks svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

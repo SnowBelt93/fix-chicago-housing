@@ -13,7 +13,7 @@
   /* camera: the picture always covers the screen. cam eases toward goal(); the picture, the markers and the drawing share it */
   const cam = {x: 0, y: 0, z: 1}; let fly = null, t0Pan = 0, frame = 0;
   let ct = 0;                                                              // where the words start
-  function words(){ const c = city.querySelector(".cin"); ct = c.offsetTop; city.style.setProperty("--ct", ct + "px"); }
+  function words(){ const c = city.querySelector(".cin"); ct = c.offsetTop; city.style.setProperty("--ct", ct + "px"); const e = [...city.querySelectorAll(".hh")].find(e => !e.hidden), r = document.createRange(); if (e) e.style.setProperty("--tw", Math.ceil(Math.max(...[...e.children].map(q => { r.selectNodeContents(q); return r.getBoundingClientRect().width; }))) + "px"); }
   let TG = [];                                                              // the labels sit on the screen, not in the zoomed picture, so their text stays sharp
   function lay(){
     const cin = city.querySelector(".cin"), wh = $("whole"), to = pic.clientWidth <= 640 ? city : cin; if (wh.parentNode !== to) to.prepend(wh);
@@ -146,5 +146,5 @@
   city.addEventListener("click", e => { if (pic.dataset.dragged) return; const g_ = e.target.closest(".eg"); if (g_) return egg(g_.dataset.e); const b = e.target.closest(".pk,.spot"); if (b) pick(at === b.dataset.k && b.matches(".pk") ? null : b.dataset.k); });
   $("whole").onclick = () => pick(null); addEventListener("keydown", e => { if (e.key === "Escape" && at) pick(null); });
   city.querySelectorAll(".pk").forEach(b => { const s = pins.querySelector(`.spot[data-k=${b.dataset.k}]`); b.onpointerenter = e => { if (e.pointerType === "mouse") s.classList.add("hot"); }; b.onpointerleave = () => s.classList.remove("hot"); });
-  new ResizeObserver(lay).observe(pic); icons(); lay(); settle(performance.now()); fall(); wake(); setInterval(() => { if (!at && SCWhen.look === look()){ const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } } }, 6e4);
+  new ResizeObserver(lay).observe(pic); if (document.fonts) document.fonts.ready.then(words); let ws = 0; new MutationObserver(() => { clearTimeout(ws); ws = setTimeout(words, 120); }).observe(cinE, {childList: true, characterData: true, subtree: true}); icons(); lay(); settle(performance.now()); fall(); wake(); setInterval(() => { if (!at && SCWhen.look === look()){ const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } } }, 6e4);
 })();
