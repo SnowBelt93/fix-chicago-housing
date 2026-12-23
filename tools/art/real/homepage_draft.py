@@ -16,12 +16,15 @@ spots=''.join(f'<button type="button" class="spot" data-k="{k}" style="left:{SP[
 ALT='Downtown Chicago seen from over the lake: Soldier Field, Grant Park, the towers of the Loop, the river and Navy Pier.'
 EGG={'wheel':'Navy Pier','willis':'Willis Tower','fountain':'Buckingham Fountain','soldier':'Soldier Field','adler':'Adler Planetarium','train':'The L','crane':'1010 S. Wells, under construction','fire':'The Fire’s new stadium, under construction'}
 eggs=''.join(f'<button type="button" class="eg"{" id=egT" if k=="train" else ""} data-e="{k}" aria-label="{n}" style="left:{SP["egg_"+k][0]*100:.1f}%;top:{SP["egg_"+k][1]*100:.1f}%"></button>' for k,n in EGG.items())
+LC=['#00A1DE','#62361B','#009B3A','#F9461C','#E27EA6','#522398']
+labels=f'<p class="zl h" style="left:28%;top:21.2%">The 78 as proposed<span>10,000 homes planned, none built yet</span><span>Building heights are our estimate</span></p><p class="zl t" style="left:63.9%;top:39.9%">Clark/Lake<span>Six of the eight L lines stop here</span>{"".join(f'<i style="background:{c}"></i>' for c in LC)}</p>'
 hero=f'''<main>
   <section class="city" id="city" aria-label="Pick a problem">
     <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="{ALT}" width="3040" height="1600" fetchpriority="high"><div id="dim"></div><div id="hl"></div></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins">{spots}{eggs}</div></div>
     <script src="/shape/when.js"></script>
     <canvas id="flakes" aria-hidden="true"></canvas>
     <div class="scrim" aria-hidden="true"></div>
+    <div class="fit" id="tags">{labels}</div>
     <div class="cin">
       <button type="button" class="whole" id="whole" aria-label="Back to the whole city" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M8 4L4 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Whole city</span></button>
       <div class="hh" data-k="all"><h1>Can you fix Chicago?</h1><p class="lede">Pick a problem and try your own fix, using real city data.</p></div>
@@ -45,9 +48,12 @@ css='''/* The home city: a toy Chicago that fills the screen and takes the real 
 .city[data-look$=night]{--fg:#fff;--fg2:#d9e2f2;--sc:16,32,68;--on:#fff}
 .city [hidden]{display:none !important}
 .pic{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab} .city.zoom .pic{cursor:default}
-.fit{position:absolute;transform-origin:0 0;will-change:transform} .fit img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none} #pins{pointer-events:none} #pins button{pointer-events:auto}
-#dim{position:absolute;inset:0;background:rgba(10,20,44,.5);opacity:0;transition:opacity .9s} #hl div{position:absolute;opacity:0;transition:opacity .8s .5s} .city[data-look$=night] #hl div{filter:brightness(1.5)} .city[data-look$=dusk] #hl div{filter:brightness(1.12)}
-.city.zoom #live{opacity:.8} .city.zoom[data-at=transit] #live,.city.zoom[data-at=housing] #live{opacity:1}
+.fit{position:absolute;transform-origin:0 0;will-change:transform} .fit img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none} #pins,#tags{pointer-events:none} #pins button{pointer-events:auto}
+#dim{position:absolute;inset:0;background:rgb(10,20,44,var(--dm,.42));opacity:0;transition:opacity .9s} .city[data-look$=dawn]{--dm:.38} .city[data-look$=dusk]{--dm:.32} .city[data-look$=night]{--dm:.24}
+#hl div{position:absolute;opacity:0;transition:opacity .7s} #hl div.in{opacity:1} #hl img + img{opacity:0;transform:translateY(1.6%);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)} #hl .in img{opacity:1;transform:none}
+.zl{position:absolute;transform:translate(-50%,-100%) scale(var(--iz,1));transform-origin:50% 100%;background:#fff;color:#1a1d21;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 3px 14px rgba(10,20,40,.35);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none} .zl.h{transform:translate(-50%,0) scale(var(--iz,1));transform-origin:50% 0} .zl span{display:block;font-weight:400;font-size:13px;color:#39424d} .zl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:5px 4px 0 0}
+@media (max-width:640px){ .zl.t{left:65.5% !important;top:40.3% !important} .zl.h{left:24.4% !important;top:21% !important} }
+.city[data-at=transit] .zl.t,.city[data-at=housing] .zl.h{opacity:1;transition-delay:1.6s}
 #live{transition:opacity .6s;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 470px at 200px 100%,rgba(var(--sc),.94) 30%,rgba(var(--sc),.6) 62%,rgba(var(--sc),0));transition:opacity .5s}

@@ -41,12 +41,15 @@ def yards():
     for r in json.load(open('yards.json')):
         p=Polygon(r[0],r[1:]).buffer(0); [G.flat(g,q,.55) for q in getattr(p,'geoms',[p]) if q.geom_type=='Polygon' and q.area>3]
     G.make('yards')
-import works
+import works,life
 def town(T,skip=lambda p:False):
+    from shapely.geometry import LineString as LS; from shapely.ops import unary_union as UU; from shapely import prepare
+    rail=UU([LS(l) for l in json.load(open('streets.json'))['el']]).buffer(2.4); prepare(rail)             # old outlines of L stations: life.stations draws those properly
     G=Sk(); seen=set(); gar=json.load(open('garages.json')); top=[]
     for i,(rs,a,b,s,c,shape) in enumerate(T):
         P=Polygon(rs[0],rs[1:]).buffer(0)
         if P.is_empty or skip(P.representative_point()): continue
+        if b<23 and P.area>40 and rail.intersects(P) and rail.intersection(P).area>.22*P.area: continue
         if works.gone(P): continue                                                                 # drawn under construction in works.py
         hs=small(P,b,s,shape) and a<1
         if hs: s,c_=HOUSE[(i*7919)%len(HOUSE)]; c=c or c_
@@ -81,8 +84,13 @@ def cam(out,az,el,wd,cx,cy,w,h,sm,sun=(-50,44)):
     S=looks.SUN; scene(None,(cx,cy,0),az,el,wd,w,h,out,sm,((S[0][0]+az-32,S[0][1]),*S[1:]))                 # the sun turns with the camera, so every picture is lit from the same side
 if __name__=='__main__':
     out,az,el,wd,cx,cy,w,h,sm=sys.argv[1],*map(float,sys.argv[2:7]),*map(int,sys.argv[7:10]); D=json.load(open('city.json')); SD=json.load(open('streets.json'))
-    if wd<2600:                                                                                    # leave out what is far outside the picture
-        near=lambda x,y,m=0:math.hypot(x-cx,y-cy)<wd*1.25
+    ZM=os.environ.get('ZOOM')
+    if ZM:
+        import zoom,detail; detail.ICO=1; zx,zy,_=zoom.VIEW[ZM][0]; near=lambda x,y,m=0:math.hypot(x-zx,y-zy)<4700/zoom.VIEW[ZM][1]*.95+m
+        for k in('cars','trees','boats'): SD[k]=[t for t in SD[k] if near(t[0],t[1])]
+        for k in('w','y'): SD['paint'][k]=[t for t in SD['paint'][k] if near(t[0],t[1])]
+    elif wd<2600:                                                                                    # leave out what is far outside the picture
+        near=lambda x,y,m=0:math.hypot(x-cx,y-cy)<wd*1.25+m
         for k in('cars','trees','boats'): SD[k]=[t for t in SD[k] if near(t[0],t[1])]
         for k in('w','y'): SD['paint'][k]=[t for t in SD['paint'][k] if near(t[0],t[1])]
     else:                                                                                          # whole city: only what the camera can see, with simpler trees
@@ -94,17 +102,22 @@ if __name__=='__main__':
     ground(D,SD); T=json.load(open('town.json'))
     if wd<2600: T=[t for t in T if math.hypot(t[0][0][0][0]-cx,t[0][0][0][1]-cy)<wd*1.9]
     CUT=os.environ.get('CUT')
-    if CUT: import cut; hit=cut.blocks(CUT,az,el); T=cut.town(T,hit)
-    yards(); town(T); works.FAT=2.7 if wd>2600 else 1.6 if wd>1100 else 1; works.all_()
+    F_=low=bad=None
+    if ZM: import zoom; T,F_,low,bad=zoom.cut(ZM,T,az,el)
+    yards(); life.ground(near,wd>2600); town(T); works.FAT=1.3 if ZM else 2.7 if wd>2600 else 1.6 if wd>1100 else 1; works.all_(); life.stations(near,SD['el']); life.parked(near); life.beach(near)
+    if wd<2600 or os.environ.get('ZOOM'): life.people(near)
     if os.environ.get('LM',1)!='0':
         import soldier,lake; Gs=[soldier.soldier(json.load(open('sf.json')))]
         for n_,(f,_) in lake.ALL.items(): g=Mesh(); f(g,0) if n_=='fountain' and os.environ.get('LIVE') else f(g); Gs.append(g)
         try:
-            import towers; Gs+=[towers.all_(cut.towers(towers.F_ALL,hit) if CUT else None)]
+            import towers; Gs+=[towers.all_(F_)]
         except ImportError as e: print(e)
         for g in Gs:
             for q in g.make('lm'): q.location=(0,0,1.0)
     if os.environ.get('EXPORT'): import export; export.run(out,az,el,wd,cx,cy,w,h,SD); sys.exit()
+    P78=None
+    if ZM=='housing': import plan78; plan78.outline(); P78=plan78.build()[1]
+    if low is not None: junction=__import__('junction'); junction.bases(low,bad)
     looks.apply(SD,[l for l in json.load(open('flow.json')) if near(*l[0][len(l[0])//2],wd)])
-    if CUT: scene(None,(cx,cy,0),az,el,wd,64,34,out+'.png',1,looks.SUN); cut.save(out,CUT,az,el,wd,cx,cy,w,h,sm); sys.exit()
+    if ZM: zoom.run(out,ZM,az,el,wd,cx,cy,w,h,sm,P78); sys.exit()
     cam(out,az,el,wd,cx,cy,w,h,sm)

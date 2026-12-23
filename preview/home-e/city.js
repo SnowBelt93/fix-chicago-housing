@@ -2,44 +2,49 @@
    trains, boats and everything else that moves drawn on top (shape/live.js). The view drifts slowly and can be dragged; picking a problem flies
    the camera in. A few things answer a tap. Art: tools/art/real -> shape/art/home/. Everything holds still for people who turn motion off. */
 (function(){
-  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), fit = $("fit"), pins = $("pins"), still = $("still");
+  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), fit = $("fit"), pins = $("pins"), tags = $("tags"), still = $("still");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, DIR = "/shape/art/home/", ASPECT = 3040 / 1600, clamp = (a, v, b) => Math.max(a, Math.min(b, v));
   let at = null, turn = 0, seen = true, W = 1, H = 1, w = 1, h = 1, pan = .3, drag = null, drift = !RM, live = null;
   const look = () => city.dataset.look, part = i => look().split("-")[i];
 
+  /* where each topic is (share of the picture), how near the camera goes on a computer and on a phone, and how high on the screen it sits */
+  const VIEW = {housing: [.2393, .150, 2.35, 1.5, .36], transit: [.6579, .4226, 8.6, 6.4, .4], budget: [.6239, .3777, 3.7, 3.3, .46], pensions: [.5023, .2608, 3.1, 2.8, .46], bears: [.0577, .3416, 2.9, 2.6, .22]};
+
   /* camera: the picture always covers the screen. cam eases toward goal(); the picture, the markers and the drawing share it */
   const cam = {x: 0, y: 0, z: 1}; let fly = null, t0Pan = 0, frame = 0;
   function lay(){
-    W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
+    W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins, tags].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
     if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); Object.assign(cam, goal()); fly = null; put(); if (RM) paint(performance.now());
   }
   function goal(){
     if (!at) return {x: -(w - W) * pan, y: -Math.max(0, h - H) * (W <= 640 ? .1 : .5), z: 1};
-    const s = pins.querySelector(`.spot[data-k=${at}]`), [sx, sy] = at === "housing" ? [.2, .13] : [parseFloat(s.style.left) / 100, parseFloat(s.style.top) / 100], ph = W <= 640, left = !ph && sx < .3, z = (ph ? .92 : 1) * ({budget: 3.7, pensions: 3.1, bears: 2.9, housing: 2.3}[at] || 2), tx = ph ? .5 : .66, ty = ph ? .24 : left ? .22 : .46;
+    const ph = W <= 640, [sx, sy, z0, z1, ty0] = VIEW[at], left = !ph && sx < .3, z = ph ? z1 : z0, tx = ph ? .5 : .66, ty = ph ? .24 : ty0;
     return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
   }
-  function put(){ const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
+  function put(){ tags.style.setProperty("--iz", 1 / cam.z); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; tags.style.transform = t; }
   function go(ms){ fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); if (RM) paint(performance.now()); } wake(); }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
-  /* the picked topic stands out: the rest of the picture dims and its place stays bright. City Hall and the Board of Trade are hidden from this side, so a picture of each
-     without the towers in front fades in; Transit lights up the tracks and Housing puts new homes on the empty land of The 78. */
-  const dim = $("dim"), hl = $("hl"); let since = 0;
-  function show_(k){
-    dim.style.opacity = k ? 1 : 0; [...hl.children].forEach(e => { e.style.opacity = 0; setTimeout(() => e.remove(), 500); }); since = performance.now(); if (!k || !live) return;
-    const D = live.D, c = D.cuts && D.cuts[k], t = D.topics && D.topics[k], b = c || t; if (!b) return; const e = document.createElement("div"), pc = v => v * 100 + "%";
+  /* the picked topic stands out: a sharp close-up of its place (tools/art/real/zoom.py) with the rest dimmed fades in over the picture. City Hall, the Board of Trade and Clark/Lake
+     are hidden from this side, so there the towers in front are cut down. Housing builds The 78's plan group by group; Transit lays the eight L lines over the city. */
+  const dim = $("dim"), hl = $("hl"); let since = 0, net = null;
+  const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  function show_(k, swap){
+    const id = turn; dim.style.opacity = k ? 1 : 0; const old = [...hl.children]; const gone = () => old.forEach(e => { e.style.opacity = 0; setTimeout(() => e.remove(), 700); }); if (!swap) since = performance.now(); if (!k){ gone(); if (live) live.zone(null); return; }
+    if (!live) return; const b = live.D.zooms[k], D = live.D, e = document.createElement("div"), pc = v => v * 100 + "%", f = DIR + "zoom-" + look() + "-" + k, n = k === "housing" ? 5 : 0; if (!b) return gone(); if (!swap) gone();
     Object.assign(e.style, {left: pc(b[0] / D.w), top: pc(b[1] / D.h), width: pc(b[2] / D.w), height: pc(b[3] / D.h)});
-    if (c) e.style.background = `url(${DIR}cut-${look()}-${k}.webp) 0 0/100% 100%`;
-    else { const m = `url(${DIR}live-t-${k}.webp) 0 0/100% 100% no-repeat`; e.style.background = `url(${still.src}) ${pc(b[0] / (D.w - b[2]))} ${pc(b[1] / (D.h - b[3]))}/${pc(D.w / b[2])} ${pc(D.h / b[3])}`; e.style.webkitMask = m; e.style.mask = m; }
-    hl.append(e); void e.offsetWidth; e.style.opacity = 1;
+    if (k === "transit" && !net) fetch(DIR + "live-net.json").then(r => r.json()).then(q => { net = q; if (RM) paint(performance.now()); }).catch(() => {});
+    Promise.all([img(f + ".webp"), ...Array.from({length: n}, (_, i) => img(`${f}-${i + 1}.webp`))]).then(I => {
+      if (id !== turn || at !== k) return; I.forEach((i, j) => { i.alt = ""; if (j) i.style.transitionDelay = swap ? "0s" : 1.1 + j * .32 + "s"; e.append(i); }); hl.append(e); void e.offsetWidth; e.classList.add("in"); if (swap) setTimeout(gone, 500);
+    }).catch(() => {});
+    if (!swap) Promise.all(["g", "l", "m"].map(q => img(`${DIR}live-z-${k}-${q}.webp`))).then(([g, l, m]) => { if (id === turn && at === k) live.zone({box: b, g, l, m}); if (RM) paint(performance.now()); }).catch(() => {});
   }
-  const TIER = {2: ["#b5e2f7", "#7ec8ec", "#5ba6cb"], 3: ["#85d2f2", "#41b6e6", "#2c8fba"], 4: ["#5c8dcc", "#2b5da0", "#1f467b"], 5: ["#3a5f96", "#14335f", "#0d2445"]};
   function extra(now){
-    const g = live.g, D = live.D, k = w * cam.z / D.w * live.dpr(), d = live.dpr(), t = RM ? 1e6 : now - since - 700; if (t < 0) return; g.setTransform(k, 0, 0, k, d * cam.x, d * cam.y);
-    if (at === "transit"){ const a = Math.min(1, t / 700); g.lineCap = g.lineJoin = "round"; [[9, "rgba(65,182,230,.3)", 0], [4.4, "#41b6e6", 0], [1.5, "#fff", 1]].forEach(([l, c, dash]) => { g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = l; g.setLineDash(dash ? [16, 26] : []); g.lineDashOffset = -now / 26; g.beginPath(); live.el.forEach(r => { for (let i = 0; i < r.n; i++) i ? g.lineTo(r.X[i], r.Y[i]) : g.moveTo(r.X[i], r.Y[i]); }); g.stroke(); }); g.setLineDash([]); g.globalAlpha = 1; }
-    if (at === "housing" && D.lots) D.lots.forEach((l, i) => {
-      const u = clamp(0, (t - i * 90) / 800, 1), e = 1 - (1 - u) ** 3, H = l[1] * e, [top, lit, dark] = TIER[l[0]], P = [0, 1, 2, 3].map(q => [l[2 + 2 * q], l[3 + 2 * q]]), F = (c, ...p) => { g.fillStyle = c; g.beginPath(); p.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); }, up = ([x, y], v) => [x, y - v]; if (!u) return;
-      F("rgba(20,30,50,.22)", P[0], [P[1][0] - 9 * e, P[1][1] - 3 * e], P[2], P[3]); F(lit, P[1], P[2], up(P[2], H), up(P[1], H)); F(dark, P[2], P[3], up(P[3], H), up(P[2], H)); F(top, ...P.map(p => up(p, H)));
-      g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = .7; for (let v = 3.6; v < H - 1; v += 3.6){ g.beginPath(); g.moveTo(...up(P[1], v)); g.lineTo(...up(P[2], v)); g.lineTo(...up(P[3], v)); g.stroke(); } });
+    if (at !== "transit" || !net) return; const g = live.g, D = live.D, k = w * cam.z / D.w * live.dpr(), d = live.dpr(), t = RM ? 1e6 : now - since - 900; if (t < 0) return;
+    g.setTransform(k, 0, 0, k, d * cam.x, d * cam.y); g.lineCap = "butt"; g.lineJoin = "round"; const a = Math.min(1, t / 900), P = net.map(([c, s, p]) => { if (!p.path){ p.path = new Path2D(); for (let i = 0; i < p.length; i += 2) i ? p.path.lineTo(p[i], p[i + 1]) : p.path.moveTo(p[i], p[i + 1]); } return [c, s, p.path]; });
+    const [cx, cy] = [.6565 * D.w, .4226 * D.h], fade = c => { const q = g.createRadialGradient(cx, cy, 58, cx, cy, 84); q.addColorStop(0, c + "00"); q.addColorStop(1, c); return q; };      // the lines run into the station and leave it clear
+    g.globalAlpha = a; g.strokeStyle = fade("#ffffff"); g.lineWidth = 2.8; P.forEach(([, s, p]) => { if (!s) g.stroke(p); });
+    P.forEach(([c, s, p]) => { g.globalAlpha = s ? .9 * a : a; g.strokeStyle = fade(c); g.lineWidth = s ? 1.7 : 1.75; g.setLineDash(s ? [6, 3.4] : []); g.stroke(p); });
+    g.strokeStyle = fade("#ffffff"); g.lineWidth = .8; g.setLineDash([7, 60]); P.forEach(([, s, p], i) => { g.lineDashOffset = -now / 60 * (i % 2 ? 1 : -1) + i * 23; g.stroke(p); }); g.setLineDash([]); g.globalAlpha = 1;
   }
   function paint(now){ if (live) live.draw(now, {x: cam.x, y: cam.y, k: w * cam.z / live.D.w}, RM); if (live && at) extra(now); if (live && acts.length) stage(now); }
   function tick(now){
@@ -81,7 +86,7 @@
   const nextS = () => part(0) === "fall" && SCWhen.season(new Date()) === "holiday" ? "holiday" : ORDER[part(0)];
   function icons(){ $("lkS").innerHTML = svg(nextS()); $("lkH").innerHTML = svg(HOURS[part(1)]); }
   let worn = 0;
-  function wear(l){ const id = ++worn, im = new Image(); im.onload = () => { if (id !== worn) return; const g = still.cloneNode(); g.removeAttribute("id"); g.alt = ""; still.after(g); g.animate([{opacity: 1}, {opacity: 0}], RM ? 1 : 900).onfinish = () => g.remove(); city.dataset.look = l; still.src = im.src; icons(); if (at) show_(at); F = []; fall(); if (RM) paint(performance.now()); }; im.src = DIR + "city-" + l + ".webp"; }
+  function wear(l){ const id = ++worn, im = new Image(); im.onload = () => { if (id !== worn) return; const g = still.cloneNode(); g.removeAttribute("id"); g.alt = ""; still.after(g); g.animate([{opacity: 1}, {opacity: 0}], RM ? 1 : 900).onfinish = () => g.remove(); city.dataset.look = l; still.src = im.src; icons(); if (at) show_(at, true); F = []; fall(); if (RM) paint(performance.now()); }; im.src = DIR + "city-" + l + ".webp"; }
   $("lkS").onclick = () => wear(SCWhen.fix(nextS(), part(1))); $("lkH").onclick = () => wear(SCWhen.fix(part(0) === "green" ? "spring" : part(0), HOURS[part(1)]));
 
   /* what is in the air: snow, petals, leaves */

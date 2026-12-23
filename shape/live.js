@@ -1,10 +1,11 @@
 /* The moving parts of the city pictures: cars, trains, boats, the wheel, the fountain, steam, cloud shadows and windows, drawn over a still.
    Lanes, tracks and what hides them come from the 3D model (tools/art/real/export.py -> <view>.json, on a 4000-wide picture).
-   What stands in front of them is cut out of the drawing with two see-through pictures (<view>-g.webp for the ground, <view>-l.webp for the L), so everything passes behind buildings.
+   What stands in front of them is cut out of the drawing with see-through pictures (<view>-g.webp for streets and water, <view>-m.webp for the railroad, <view>-l.webp for the L), so everything passes behind buildings and trains go under the streets that bridge them.
    SCLive(canvas, data, {look, base}) -> {draw(now, cam), at, train(), show()}; cam = {x, y, k}: screen = position * k + (x, y). */
 window.SCLive = function(cv, D, o){
-  const main = cv.getContext("2d"), cv2 = document.createElement("canvas"), g2 = cv2.getContext("2d"); let g = main; const MK = {}; if (o.base) (D.el.length ? ["g", "l"] : ["g"]).forEach(k => { const i = new Image(); i.onload = () => { MK[k] = i; if (o.ready) o.ready(); }; i.src = o.base + "-" + k + ".webp"; });
-  const cut = k => { if (!MK[k]) return; g.globalCompositeOperation = "destination-out"; g.drawImage(MK[k], 0, 0, D.w, D.h); g.globalCompositeOperation = "source-over"; };
+  const main = cv.getContext("2d"), cv2 = document.createElement("canvas"), g2 = cv2.getContext("2d"); let g = main; const MK = {}; if (o.base) ["g", ...(D.rail.length ? ["m"] : []), ...(D.el.length ? ["l"] : [])].forEach(k => { const i = new Image(); i.onload = () => { MK[k] = i; if (o.ready) o.ready(); }; i.src = o.base + "-" + k + ".webp"; });
+  /* a close-up can bring its own cut-outs for the part it covers: zone = {box: [x, y, w, h], g, l, m} */
+  let ZN = null; const cut = k => { const z = ZN && ZN[k] ? ZN : null; g.globalCompositeOperation = "destination-out"; if (MK[k]){ g.save(); if (z){ const [x, y, w, h] = z.box; g.beginPath(); g.rect(0, 0, D.w, D.h); g.rect(x, y, w, h); g.clip("evenodd"); } g.drawImage(MK[k], 0, 0, D.w, D.h); g.restore(); } if (z) g.drawImage(z[k], ...z.box); g.globalCompositeOperation = "source-over"; };
   const M = D.m, Q = D.m / .8511, [EX, EY, EZ] = D.ax, TAU = 6.2832, PAINT = ["#eceeee", "#c9cdd1", "#9aa1a7", "#565c62", "#2b2e31", "#b23a33", "#2f5f9a", "#7f8d98", "#e2b84a"], HOW = [3, 3, 2, 2, 2, 1, 1, 1, 1];
   let seed = 11; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const det = EX[0] * EY[1] - EX[1] * EY[0], way = (dx, dy) => { const a = (dx * EY[1] - dy * EY[0]) / det, b = (dy * EX[0] - dx * EX[1]) / det, l = Math.hypot(a, b) || 1, u = a / l, v = b / l; return [EX[0] * u + EY[0] * v, EX[1] * u + EY[1] * v, -EX[0] * v + EY[0] * u, -EX[1] * v + EY[1] * u]; };      // along and across the road, per meter
@@ -56,8 +57,10 @@ window.SCLive = function(cv, D, o){
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(dpr * C.k, 0, 0, dpr * C.k, dpr * C.x, dpr * C.y);
     if (hour !== "night"){ const f = hour === "day" ? 1 : .55; g.fillStyle = hour === "day" ? "#fff" : "#ffe3c2"; glints.forEach(q => { const a = Math.sin(t * q[3] + q[2]); if (a < .72 || !on(q[0], q[1], 4)) return; g.globalAlpha = (a - .72) * 2.6 * f; g.fillRect(q[0] - 3 * Q ** .6, q[1], 6 * Q ** .6, 1.1 * Q ** .6); }); g.globalAlpha = 1; }
     if (o.under) o.under(g, t, dark);
-    boats(t, season, dark); trains(Ms, t, 3.67, 3.4, dark, dark ? "#8b95a8" : "#d6dbde", dark ? "#39424f" : "#6b757c"); traffic(t, dark); cut("g");
-    if (cv2.width !== cv.width || cv2.height !== cv.height){ cv2.width = cv.width; cv2.height = cv.height; } g = g2; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv2.width, cv2.height); g.setTransform(main.getTransform()); trains(Ls, t, 2.1, 3.2, dark, dark ? "#98a2b3" : "#e6eaec", dark ? "#3a4350" : "#5d676e"); cut("l"); g = main; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(cv2, 0, 0); g.setTransform(dpr * C.k, 0, 0, dpr * C.k, dpr * C.x, dpr * C.y);
+    boats(t, season, dark); traffic(t, dark); cut("g");
+    const over = (f, k) => { if (cv2.width !== cv.width || cv2.height !== cv.height){ cv2.width = cv.width; cv2.height = cv.height; } g = g2; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv2.width, cv2.height); g.setTransform(main.getTransform()); f(); cut(k); g = main; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(cv2, 0, 0); g.setTransform(dpr * C.k, 0, 0, dpr * C.k, dpr * C.x, dpr * C.y); };
+    if (Ms.length) over(() => trains(Ms, t, 3.67, 3.4, dark, dark ? "#8b95a8" : "#d6dbde", dark ? "#39424f" : "#6b757c"), "m");
+    if (Ls.length) over(() => trains(Ls, t, 2.1, 3.2, dark, dark ? "#98a2b3" : "#e6eaec", dark ? "#3a4350" : "#5d676e"), "l");
     wheel(t, dark); fountain(t, dark);
     if (dark > .5){ const wq = Math.min(Q, .75 * M); g.globalAlpha = .7; g.fillStyle = "#ffdf9f"; winds.forEach(q => { if (Math.sin(t * q.w + q.a) > .25 && on(q.p[0], q.p[1], 3)) g.fillRect(q.p[0] - wq, q.p[1] - 1.2 * wq, 2 * wq, 2.4 * wq); }); g.globalAlpha = 1; }
     if (/winter|holiday/.test(season)) steam.forEach(q => { if (!on(q.p[0], q.p[1], 70)) return; for (let i = 0; i < 5; i++){ const u = (t * .075 + q.a + i / 5) % 1, r = (5 + 24 * u) * q.z * Q ** .7; g.globalAlpha = (dark ? .3 : .62) * Math.min(1, u * 6) * (1 - u); g.drawImage(PUFF, q.p[0] + 52 * Q ** .7 * u * u + Math.sin(t * .6 + i * 2 + q.a * 9) * 2 - r, q.p[1] - 46 * Q ** .7 * u * q.z - r, 2 * r, 2 * r); } g.globalAlpha = 1; });
@@ -65,5 +68,5 @@ window.SCLive = function(cv, D, o){
     if (hour !== "night" && season !== "winter") for (let i = 0; i < 7; i++){ const v = Q ** .5, x = (t * 26 * Q ** .5 + i * 23 * Q ** .5) % 5200 - 500, y = D.h * .61 + Math.sin(t * .21) * 130 + (i % 3) * 15 + i * 5, f = Math.sin(t * 9 + i * 1.7) * 2.4; if (!on(x, y, 8)) continue; g.strokeStyle = "rgba(255,255,255,.95)"; g.lineWidth = 1.3 * v; g.beginPath(); g.moveTo(x - 4.4 * v, y - f * v); g.quadraticCurveTo(x - 1.6 * v, y - 1.6 * v, x, y); g.quadraticCurveTo(x + 1.6 * v, y - 1.6 * v, x + 4.4 * v, y - f * v); g.stroke(); }
   }
   function size(w, h, d){ W = w; H = h; dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-  return {draw, size, g: main, el, at: D.at, D, train: () => ride, show: () => big = performance.now(), dpr: () => dpr, less: () => less, cars: cars.length};
+  return {draw, size, zone: z => ZN = z, g: main, el, at: D.at, D, train: () => ride, show: () => big = performance.now(), dpr: () => dpr, less: () => less, cars: cars.length};
 };

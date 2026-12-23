@@ -54,6 +54,11 @@ T = {
     'Goal! The Fire’s new stadium opens in 2028': ('¡Gol! El nuevo estadio de los Fire abre en 2028', '进球！火焰队的新球场2028年开放', 'Gol! Nowy stadion Fire otworzy się w 2028'),
     '1010 S. Wells, under construction': ('1010 S. Wells, en construcción', '1010 S. Wells，在建', '1010 S. Wells, w budowie'),
     'The Fire’s new stadium, under construction': ('El nuevo estadio de los Fire, en construcción', '火焰队的新球场，在建', 'Nowy stadion Fire, w budowie'),
+    'The 78 as proposed': ('The 78 según el plan', 'The 78 规划方案', 'The 78 według planu'),
+    '10,000 homes planned, none built yet': ('10,000 viviendas previstas, ninguna construida aún', '规划10,000套住房，尚未动工', '10 000 planowanych mieszkań, na razie żadnego'),
+    'Building heights are our estimate': ('La altura de los edificios es una estimación nuestra', '楼高为我们的估计', 'Wysokości budynków to nasz szacunek'),
+    'Clark/Lake': ('Clark/Lake', 'Clark/Lake', 'Clark/Lake'),
+    'Six of the eight L lines stop here': ('Aquí paran seis de las ocho líneas del L', '八条L线中有六条在此停靠', 'Staje tu sześć z ośmiu linii L'),
     'The L': ('El L', 'L线', 'Kolej L'),
 }
 R = [P('Surprise 1 of 5', 'Sorpresa #1 de #2', '第#1个惊喜，共#2个', 'Niespodzianka #1 z #2')]
