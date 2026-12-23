@@ -40,7 +40,7 @@ def run(out,k,az,el,wd,cx,cy,w,h,sm,plan=None):
         if 'mt' in S: r.image_settings.media_type=S['mt']
         r.image_settings.file_format=S['ff']; r.filepath=f; bpy.ops.render.render(write_still=True); return np.asarray(Image.open(f).convert('RGB')).astype(np.float32)
     def pos(): border(); return export.where(FW,FH,C,d,wd)
-    Z=place(k); shapely.prepare(Z); hr=looks.HOUR; dim=DIM[hr]; up={'night':1.45,'dusk':1.18}.get(hr,1.03)
+    Z=place(k); shapely.prepare(Z); hr=looks.HOUR; dim=DIM[hr]; up={'night':1.45,'dusk':1.18}.get(hr,1.03)*(1.22 if k=='transit' else 1)
     def tone(I,A):
         T=shapely.contains_xy(Z,A[...,0]-d.x*.05,A[...,1]-d.y*.05); T=T&(A[...,2]>(1.6 if k in('budget','pensions','bears') else -5))&((A[...,2]<18) if k=='transit' else True); m=cv2.GaussianBlur(cv2.dilate(T.astype(np.float32),np.ones((3,3))),(0,0),1.1 if k!='bears' else 3)[...,None]; o=I*(1-dim)+np.array(NAVY,np.float32)*dim; return np.clip(o*(1-m)+np.minimum(255,I*up)*m,0,255)
     if plan: [setattr(x,'hide_render',True) for g in plan for x in g]
