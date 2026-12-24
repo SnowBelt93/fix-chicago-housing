@@ -276,7 +276,7 @@ function render(){
   const key = SORT === "amount" ? x => -(x.p.max || 0) : SORT === "open" ? x => SORDER[x.p.status[0]] ?? 5 : x => (x.p.status[0] === "closed" ? 1 : 0);
   const srt = arr => arr.sort((a, b) => key(a) - key(b));
   const yes = srt(scored.filter(x => x.s === 2)), may = srt(scored.filter(x => x.s === 1)), no = srt(scored.filter(x => x.s === 0));
-  const sumMax = yes.filter(x => x.p.max && ["grant", "forgivable"].includes(x.p.form)).reduce((t, x) => t + x.p.max, 0);
+  const sumMax = yes.filter(x => x.p.max && x.p.status[0] !== "closed" && ["grant", "forgivable"].includes(x.p.form)).reduce((t, x) => t + x.p.max, 0);
   let h = listBar() + filterBar();
   h += `<div class="sum"><h2>${yes.length} likely fit${yes.length === 1 ? "s" : ""}</h2><span>${may.length ? `<span>${may.length} more to check</span> · ` : ""}<span>${all} programs ${ONLYLIST ? "on your list" : "checked"}</span></span></div>`;
   h += sumMax ? `<p class="total">Grants you likely fit list up to <b>${money(sumMax)}</b> between them. Some can't be combined; each program decides.</p>` : `<p class="total"></p>`;
