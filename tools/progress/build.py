@@ -252,11 +252,6 @@ def yard(name, status):
         items.append((-sum(q[0] * sa + q[1] * ca for q in P) / len(P), f'<g class="up" style="--i:{len(items) % 30}">{g}</g>'))
     items.sort(key=lambda t: t[0]); W, H = x1 - x0, y1 - y0
     return f'<svg viewBox="-2 -2 {W + 4:.0f} {H + 4:.0f}" style="--m:{W + 4:.0f}" aria-hidden="true">{out}{"".join(t[1] for t in items)}</svg>'
-def willis():
-    """The Willis Tower at the same scale: 442 m to the roof, nine tubes ending at floors 50, 66, 90 and 108."""
-    F = lambda n: n * 442 / 108 * .86; g = '<ellipse cx="62" cy="432" rx="60" ry="17" fill="#d5dfc9"/>'
-    for x, w, n, c in ((24, 26, 50, '#3b434c'), (74, 26, 66, '#30373f'), (24, 26, 50, '#4a545e'), (50, 24, 108, '#39424b'), (74, 26, 90, '#2b3239')): g += f'<rect x="{x}" y="{430 - F(n):.0f}" width="{w}" height="{F(n):.0f}" fill="{c}"/>' + ''.join(f'<rect x="{x}" y="{430 - F(n) + F(b):.0f}" width="{w}" height="3" fill="#fff" opacity=".14"/>' for b in range(4, n, 6))
-    return f'<svg viewBox="-2 -2 124 452" style="--m:124" aria-hidden="true"><path d="M56 52V4M68 52V10" stroke="#8e98a3" stroke-width="3"/>{g}</svg>'
 def key(items): return '<div class="key">' + ''.join(f'<span><i style="background: {c};{x}"></i>{t}</span>' for t, c, x in items) + '</div>'
 def meter(p): return f'<div class="meter" role="img" aria-label="{p} percent of the homes needed by now"><i style="width: {min(100, p)}%;"></i></div>'
 def table(head, rows, right=(), cls=''):
@@ -422,9 +417,8 @@ def homes():
     info = {r[0]: f'{f(r[1])} homes permitted in the last 12 months · {r[3]:.1f} for every 1,000 homes there' for r in WR}
     allw = table(['Ward', 'Homes permitted, last 12 months', 'Per 1,000 homes there', 'Homes in the ward (2020 Census)'], [[f'<a href="/wards/#{r[0]}">Ward {r[0]}</a>', f(r[1]), f'{r[3]:.1f}', f(r[2])] for r in raw], right=(1, 2, 3))
     c3 = card('Where the homes are going', 'New homes in the last 12 months for every 1,000 already there.',
-              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by homes permitted per 1,000 existing homes in the last 12 months. The highest rates are near downtown and on the Near West and Near Northwest sides.', info,
-                        dots=[(p[0], p[1], round(min(5.5, 1 + math.sqrt(p[2]) / 4), 1)) for p in sorted(T['points'], key=lambda p: -p[2]) if p[3] == 2026 and p[2] >= 5])
-              + key([(t, c, '') for _, c, t in BIN] + [('A 2026 project of 5 or more homes', '#ffcf5c', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;')]) + '</div><div class="lists"><div><h3>Most new homes</h3>' + hbars([(f'Ward {r[0]}', r[1], f(r[1])) for r in raw[:6]])
+              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by homes permitted per 1,000 existing homes in the last 12 months. The highest rates are near downtown and on the Near West and Near Northwest sides.', info)
+              + key([(t, c, '') for _, c, t in BIN]) + '</div><div class="lists"><div><h3>Most new homes</h3>' + hbars([(f'Ward {r[0]}', r[1], f(r[1])) for r in raw[:6]])
               + '</div><div><h3>Most for its size</h3>' + hbars([(f'Ward {r[0]}', r[3], f'{r[3]:.0f}') for r in WR[:6]])
               + f'</div><p class="call"><b>{LOW} of 50 wards</b> permitted less than 1 new home for every 1,000 they have. {len(ZERO)} permitted none.</p>'
               + '<div class="big5"><h3>Biggest projects this year</h3>' + hbars([(p['addr'] + ', ' + p['ca'], p['homes'], f(p['homes'])) for p in sorted((p for p in T['projects'] if p['date'][:4] == '2026'), key=lambda p: -p['homes'])[:5]], w=230) + '</div></div></div>'
@@ -600,8 +594,8 @@ def affordable():
     zw = (f'Ward {z[0]} has' if len(z) == 1 else 'Wards ' + ', '.join(map(str, z[:-1])) + f' and {z[-1]} have') if z else ''
     allw = table(['Ward', 'Homes on the city’s list'], [[f'<a href="/wards/#{w}">Ward {w}</a>', f(v)] for w, v in rk], right=(1,))
     c1 = card('Where they are', 'Affordable rental homes on the city’s list, by ward.',
-              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()}, dots=[(r[3], r[2], round(min(4.6, .9 + math.sqrt(r[0]) / 5), 1)) for r in sorted(AFF['rows'], key=lambda r: -r[0]) if r[2]] if AFF else ())
-              + key([(t, c, '') for _, c, t in BIN] + [('One building on the list; bigger dots have more homes', '#ffcf5c', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;')]) + '</div><div class="lists"><div><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:12]])
+              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()})
+              + key([(t, c, '') for _, c, t in BIN]) + '</div><div class="lists"><div><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:12]])
               + '</div><div><h3>Fewest</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[-12:]], maxv=rk[0][1])
               + '</div></div></div>'
               + f'<details class="all"><summary>All 50 wards</summary>{allw}</details>', emb='affordable-wards')
@@ -826,7 +820,7 @@ def projects():
     cls = {'Under way': 'go', 'Stalled': 'bad', 'Partly built': 'go', 'Planning': ''}
     sid = lambda n: re.sub(r'[^a-z0-9]+', '-', n.split(' (')[0].lower()).strip('-')
     by = {p[0]: p for p in PROJ}
-    c0 = ('<section class="yard" aria-label="The six projects at one scale">' + ''.join(f'<a href="#{sid(n)}">{yard(n, by[n][3])}<b>{esc(n.split(" (")[0])}</b><span>{f(by[n][1])} homes</span></a>' for n in list(YARD)[:3]) + f'<div class="wil">{willis()}<b>Willis Tower</b><span>for scale</span></div>'
+    c0 = ('<section class="yard" aria-label="The six projects at one scale">' + ''.join(f'<a href="#{sid(n)}">{yard(n, by[n][3])}<b>{esc(n.split(" (")[0])}</b><span>{f(by[n][1])} homes</span></a>' for n in list(YARD)[:3])
           + ''.join(f'<a href="#{sid(n)}">{yard(n, by[n][3])}<b>{esc(n.split(" (")[0])}</b><span>{f(by[n][1])} homes</span></a>' for n in list(YARD)[3:]) + f'<p class="ysc"><i></i>¼ mile · every model at the same scale</p></section>')
     c1 = '<section class="mgrid">' + ''.join(
         f'<div class="card mega" id="{sid(n)}"><div class="mdraw">{plan3d(n)}</div><div class="mtx"><h2>{esc(n.replace(" (Chicago Housing Authority)", ""))}</h2><span class="chip {cls[s]}">{s}</span><p class="mh"><b>{f(h)}</b> homes planned{f", <b>{f(b)}</b> built" if b else ""}</p>'
@@ -1296,11 +1290,11 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .hb > div[data-w]{cursor:pointer;border-radius:6px;padding:2px 4px;margin:-2px -4px}.pg .hb > div.on{background:#eef3fb}
 .pg details.all{border-top:1px solid var(--sc-line);padding-top:12px}.pg details.prow{border-bottom:1px solid #f1f2f4}.pg details.prow summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 150px;gap:0 12px;align-items:center;padding:12px 0;cursor:pointer;font-size:15px}.pg details.prow .due{font-size:13.5px;color:var(--sc-mute);text-align:right}.pg details.prow p{padding:0 0 14px 20px}
 @media (max-width:640px){ .pg details.prow summary{grid-template-columns:auto minmax(0,1fr) auto}.pg details.prow .due{grid-column:2/-1;text-align:left} }
-.pg .yard{--k:.47;position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:26px 30px;padding:30px 24px 58px;border-radius:18px;background:linear-gradient(#cbe1ed,#eef4f1)}
+.pg .yard{--k:.47;position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:26px 30px;padding:30px 24px 58px;border-radius:18px;background:#fff;box-shadow:var(--sc-shadow,0 1px 2px rgba(20,40,70,.05),0 8px 22px rgba(20,40,70,.06))}
 .pg .yard > :not(p){display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--sc-ink) !important;text-align:center;border-radius:12px}.pg .yard svg{display:block;width:calc(var(--m) * var(--k) * 1px);height:auto;margin-bottom:8px;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.pg .yard a:hover svg{transform:translateY(-6px)}.pg .yard a:focus-visible{outline:3px solid var(--sc-navy);outline-offset:4px}
 .pg .yard b{font-size:16.5px;font-weight:600;letter-spacing:-.01em}.pg .yard span{font-size:14px;color:var(--sc-ink2)}.pg .yard .ysc{position:absolute;left:24px;bottom:16px;margin:0;font-size:13px;font-weight:600;color:var(--sc-ink2);display:flex;align-items:center;gap:9px}.pg .ysc i{width:calc(402px * var(--k));height:7px;border:2px solid var(--sc-ink2);border-top:0;box-sizing:border-box}
 .pg .mega{scroll-margin-top:calc(var(--sc-head) + 16px)}
-@media (max-width:1100px){.pg .yard{--k:.38}}@media (max-width:820px){.pg .yard{--k:.3;gap:22px 18px}}@media (max-width:560px){.pg .yard{--k:.205;gap:22px 6px;padding:20px 8px 50px;display:grid;grid-template-columns:1fr 1fr;align-items:end;justify-items:center}.pg .yard a:last-of-type{grid-column:1/-1}.pg .yard b{font-size:15px}.pg .yard .ysc{left:14px;bottom:14px;font-size:12.5px}}
+@media (max-width:1100px){.pg .yard{--k:.38}}@media (max-width:820px){.pg .yard{--k:.3;gap:22px 18px}}@media (max-width:560px){.pg .yard{--k:.205;gap:22px 6px;padding:20px 8px 50px;display:grid;grid-template-columns:1fr 1fr;align-items:end;justify-items:center}.pg .yard b{font-size:15px}.pg .yard .ysc{left:14px;bottom:14px;font-size:12.5px}}
 .pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}.pg .mdraw{background:linear-gradient(#e6edf6,#edf5f9);padding:14px 18px 8px;height:196px;display:grid;place-items:center}.pg .mdraw svg{max-width:100%;max-height:212px;width:100%;height:100%}
 .pg .mtx{padding:16px 20px 18px;display:flex;flex-direction:column;gap:8px}.pg .mtx h2{margin:0;font-size:20px}.pg .mtx .chip{margin-top:-2px}.pg .mh{margin:0;font-size:14.5px;color:var(--sc-ink2)}.pg .mh b{font-size:22px;letter-spacing:-.02em;color:var(--sc-ink)}
 .pg details.how{border-top:1px solid var(--sc-line);padding-top:14px}.pg details.how summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sc-ink2)}.pg details.how p{margin-top:12px !important}.pg details.all .mbody{padding-top:10px}@media (max-width:699px){ .pg .hd .embb{display:none} }

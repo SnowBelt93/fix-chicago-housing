@@ -93,7 +93,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .wact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13.5px;color:var(--sc-mute);align-items:center}
 .wmapw{position:relative;border-radius:18px;box-shadow:var(--sc-shadow2);min-height:600px;background:#e7ebe6;overflow:hidden}
 #map{position:absolute;inset:0}#map svg{display:block;width:100%;height:100%;max-width:none}
-#map .bs path{vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}#map .bs .city{fill:#fbfaf6}#map .bs .lake{fill:#bfdcec}#map .bs .park{fill:#c3dfb4}#map .bs .riv{stroke:#8fc3de;stroke-width:5}#map .bs .ms{stroke:#d9d5c8;stroke-width:2.4}#map .bs .xw{stroke:#e0b45c;stroke-width:5}#map .bs .xw.in{stroke:#ffe3a1;stroke-width:3}#map .bs .ln{stroke-width:3.4}.noward #map .bs .ln{stroke-width:2}.noward #map .bs :is(.riv,.xw){stroke-width:2.6}.noward #map .bs .xw.in{stroke-width:1.4}.noward #map .bs .ms{stroke-width:1}
+#map .bs path{vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}#map .bs .city{fill:#fbfaf6}#map .bs .lake{fill:#bfdcec}#map .bs .park{fill:#c3dfb4}#map .bs .riv{stroke:#8fc3de;stroke-width:5}#map .bs .ms{stroke:#d9d5c8;stroke-width:2.4}#map .bs .xw{stroke:#e0b45c;stroke-width:5}#map .bs .xw.in{stroke:#ffe3a1;stroke-width:3}.noward #map .bs :is(.riv,.xw){stroke-width:2.6}.noward #map .bs .xw.in{stroke-width:1.4}.noward #map .bs .ms{stroke-width:1}
 #map path.w{fill:#fff;fill-opacity:0;stroke:#8e9aa6;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .2s}#map path.w:hover{fill:#2b5da0;fill-opacity:.18}.noward #map path.w{stroke:#6d7b89}
 #map .st circle{pointer-events:none}#map .st text,#map .up text{font-family:var(--sc-font);font-weight:500;pointer-events:none}#map .up,#map .up *{pointer-events:none}#map .up .d{cursor:default;pointer-events:auto}
 #mapall[hidden]{display:none !important}#mapall{position:absolute;right:20px;top:20px}
@@ -192,7 +192,7 @@ const INFO = {
 };
 document.querySelectorAll(".ib[data-i]").forEach(b => b.onclick = () => info(...INFO[b.dataset.i]));
 /* the ward map. Outlines: /shape/wardshapes.json (the city's ward map on one shared grid, so neighbors meet exactly); wards.json is the
-   fallback and still finds the ward for a location. Buildings: the permit tracker's points. Streets and L stops: data/around.json. */
+   fallback and still finds the ward for a location. Buildings: the permit tracker's points. Streets, parks and water: data/around.json. */
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, WM = {}, SINCE = 2023;
 let PTS = null, AROUND = null, wmRun = 0;
 function wmap(){
@@ -216,7 +216,7 @@ function wmap(){
   $("mapall").hidden = !W; WM.on = !!W; st.forEach(g => { g.innerHTML = ""; });
   if (!W){ up.innerHTML = ""; fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; return; }
   const v = view(W);
-  /* the ward keeps its streets, parks and L lines in full color; the wards around it fade back */
+  /* the ward keeps its streets and parks in full color; the wards around it fade back */
   const od = edge(W); up.innerHTML = `<path d="M-900-900H1500V1500H-900Z${od}" fill="#eef1f4" fill-opacity=".72" fill-rule="evenodd"/><path d="${od}" fill="none" stroke="#2b5da0" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g class="ds"></g>`;
   fly(v, run, null, () => { streets(W); land(W, run, up.querySelector(".ds")); });
   if (!STILL) document.querySelectorAll("#votes .vote").forEach((r, i) => { r.animate([{opacity: 0, transform: "translateX(18px)"}, {opacity: 1, transform: "none"}], {duration: 420, delay: 250 + i * 55, easing: "cubic-bezier(.22,.8,.24,1)", fill: "backwards"});
@@ -235,12 +235,12 @@ function fly(to, run, step, done){
 }
 /* a ward's finer outline (wards.json); the shared-grid one is for the whole-city view, where neighbors must meet */
 const edge = w => { const g = G && G.find(q => q.ward === w); return g ? g.polys.map(p => p.map(r => "M" + r.map(c => WM.P(c).map(v => v.toFixed(3)).join(",")).join("L") + "Z").join("")).join("") : WM.d[w]; };
-function base(){                                     /* the ground the wards sit on: lake, parks, river, expressways, main streets and L lines */
+function base(){                                     /* the ground the wards sit on: lake, parks, river, expressways and main streets */
   const b = $("map").querySelector(".bs"); if (!b || !AROUND || !AROUND.parks || !WM.P) return;
   const D = (a, z) => { let o = ""; for (let i = 0; i < a.length; i += 2){ const p = WM.P([a[i], a[i + 1]]); o += (i ? "L" : "M") + p[0].toFixed(2) + "," + p[1].toFixed(2); } return o + (z || ""); }, all = (A, z) => A.map(a => D(a, z)).join("");
-  b.innerHTML = `<path d="${Object.values(WM.d).join("")}" class="city"/><path class="lake" d="${all(AROUND.lake, "Z")}"/><path class="park" d="${all(AROUND.parks, "Z")}"/><path class="riv" d="${all(AROUND.river)}"/><path class="ms" d="${AROUND.streets.map(([, ps]) => ps.map(p => D(p.flat())).join("")).join("")}"/><path class="xw" d="${all(AROUND.roads)}"/><path class="xw in" d="${all(AROUND.roads)}"/>${AROUND.lines.map(([c, ps]) => `<path class="ln" stroke="${c}" d="${all(ps)}"/>`).join("")}`;
+  b.innerHTML = `<path d="${Object.values(WM.d).join("")}" class="city"/><path class="lake" d="${all(AROUND.lake, "Z")}"/><path class="park" d="${all(AROUND.parks, "Z")}"/><path class="riv" d="${all(AROUND.river)}"/><path class="ms" d="${AROUND.streets.map(([, ps]) => ps.map(p => D(p.flat())).join("")).join("")}"/><path class="xw" d="${all(AROUND.roads)}"/><path class="xw in" d="${all(AROUND.roads)}"/>`;
 }
-function streets(w, still){                         /* main streets and L stops for bearings, with each street named once near the edge */
+function streets(w, still){                         /* main streets for bearings, with each street named once near the edge */
   const g = $("map").querySelector(".st"); if (!AROUND || !WM.on){ return; } const v = view(w), fs = v[2] * 13 / $("map").clientWidth, used = [], In = ([x, y], m) => x > v[0] + v[2] * m && x < v[0] + v[2] * (1 - m) && y > v[1] + v[3] * m && y < v[1] + v[3] * (1 - m);
   const inWard = c => (WM.q[w] || []).some(r => { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > c[1]) !== (r[j][1] > c[1]) && c[0] < (r[j][0] - r[i][0]) * (c[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) k = !k; return k; });
   let names = ""; const top = v[1] + v[3] * .14, foot = v[1] + v[3] * .92;   /* keep names clear of the button and the year (top) and the note (bottom) */
@@ -252,9 +252,7 @@ function streets(w, still){                         /* main streets and L stops 
           if (B[0] < v[0] || B[2] > v[0] + v[2] || used.some(u => B[0] < u[2] && B[2] > u[0] && B[1] < u[3] && B[3] > u[1])) continue;
           const s = Math.min(c[0] - v[0], v[0] + v[2] - c[0], c[1] - v[1], v[1] + v[3] - c[1]); if (inWard(c)) continue; if (!best || s < best.s) best = {s, c, B, an: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI}; } } }
     if (best && used.length < 9){ used.push(best.B); let an = best.an; if (an > 90) an -= 180; if (an <= -90) an += 180; names += `<text x="${best.c[0].toFixed(2)}" y="${best.c[1].toFixed(2)}" dy=".34em" font-size="${fs.toFixed(3)}" text-anchor="middle" fill="#3d434b" stroke="#fff" stroke-width="${(fs * .3).toFixed(3)}" stroke-linejoin="round" paint-order="stroke" transform="rotate(${an.toFixed(1)} ${best.c[0].toFixed(2)} ${best.c[1].toFixed(2)})">${name}</text>`; } }
-  const nm = $("map").querySelector(".nm"); g.innerHTML = AROUND.stations.map(s => { const c = WM.P(s); return In(c, 0) ? `<circle cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" r="${(fs * .3).toFixed(3)}" fill="#fff" stroke="#1a1d21" stroke-width="${(fs * .13).toFixed(3)}"/>` : ""; }).join("");
-  for (const s of AROUND.stations){ const c = WM.P(s), f2 = fs * .84, L = (s[2] || "").length * f2 * .54, B = [c[0] + fs * .4, c[1] - f2 * .6, c[0] + fs * .5 + L, c[1] + f2 * .6]; if (!s[2] || !In(c, .03) || !inWard(c) || B[2] > v[0] + v[2] || used.some(u => B[0] < u[2] && B[2] > u[0] && B[1] < u[3] && B[3] > u[1])) continue; used.push(B);
-    names += `<text x="${(c[0] + fs * .5).toFixed(2)}" y="${c[1].toFixed(2)}" dy=".34em" font-size="${f2.toFixed(3)}" font-weight="600" fill="#1a1d21" stroke="#fff" stroke-width="${(f2 * .3).toFixed(3)}" stroke-linejoin="round" paint-order="stroke" translate="no">${s[2]}</text>`; }
+  const nm = $("map").querySelector(".nm");
   nm.innerHTML = names;
   if (!STILL && !still) [g, nm].forEach(e => e.animate([{opacity: 0}, {opacity: 1}], {duration: 400}));
 }
@@ -315,7 +313,7 @@ async function picture(){
   const [a0, b0, a1, b1] = WM.bb[W], k = Math.min(W0 * .8 / (a1 - a0), HM * .84 / (b1 - b0)), ox = W0 / 2 - (a0 + a1) / 2 * k, oy = HM / 2 - (b0 + b1) / 2 * k, P = w => new Path2D(WM.d[w]);
   x.setTransform(k, 0, 0, k, ox, oy); x.lineJoin = x.lineCap = "round"; const pen = (A, c, w, fill) => { for (const a of A){ x.beginPath(); for (let i = 0; i < a.length; i += 2){ const p = WM.P([a[i], a[i + 1]]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } if (fill){ x.fillStyle = c; x.fill(); } else { x.strokeStyle = c; x.lineWidth = w / k; x.stroke(); } } };
   x.fillStyle = "#fbfaf6"; for (const w in WM.d) x.fill(P(w));
-  if (AROUND){ const A = AROUND; pen(A.lake, "#bfdcec", 0, 1); pen(A.parks, "#c3dfb4", 0, 1); pen(A.river, "#8fc3de", 9); pen(A.streets.flatMap(([, ps]) => ps.map(p => p.flat())), "#d9d5c8", 5); pen(A.roads, "#e0b45c", 10); pen(A.roads, "#ffe3a1", 6); for (const [c, ps] of A.lines) pen(ps, c, 7); }
+  if (AROUND){ const A = AROUND; pen(A.lake, "#bfdcec", 0, 1); pen(A.parks, "#c3dfb4", 0, 1); pen(A.river, "#8fc3de", 9); pen(A.streets.flatMap(([, ps]) => ps.map(p => p.flat())), "#d9d5c8", 5); pen(A.roads, "#e0b45c", 10); pen(A.roads, "#ffe3a1", 6); }
   { const o = new Path2D("M-900-900H1500V1500H-900Z"); const E = new Path2D(edge(W)); o.addPath(E); x.fillStyle = "rgba(238,241,244,.72)"; x.fill(o, "evenodd"); x.strokeStyle = "#2b5da0"; x.lineWidth = 9 / k; x.stroke(E); }
   const G0 = G.find(q => q.ward === W); for (const p of (PTS || []).filter(p => p[3] >= SINCE && G0.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => b[2] - a[2])){ const [u, v] = WM.P(p); x.beginPath(); x.arc(u, v, Math.min(46, 7 + 3 * Math.sqrt(p[2])) / k, 0, 7); x.fillStyle = "rgba(255,181,46,.92)"; x.fill(); x.lineWidth = 2 / k; x.strokeStyle = "#1a1d21"; x.stroke(); }
   x.restore();

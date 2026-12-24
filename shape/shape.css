@@ -664,13 +664,15 @@ html :is(main,dialog) summary::before{content:"";display:inline-block;flex:none;
    under the row of buildings. Charts take their subject's color (TONES in tools/progress/build.py). */
 html{overflow-x:clip}body{overflow-x:clip}
 html body main:has(> .sc-pghead,> .lhead,> .wtop,> * > .sc-pghead,> * > * > .sc-pghead){position:relative;z-index:0}html body .sc-pghead:not(.dlg *),html body .lhead{position:relative}
-html body main > .wtop{position:relative}html body main > .wtop::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-140px;height:420px;background:linear-gradient(#a9d3e8 130px,#cfe7f2)}
-html body .sc-pghead:not(.dlg *)::before,html body .lhead::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-140px;bottom:-60px;background:linear-gradient(#a9d3e8 130px,#cfe7f2)}
+/* one sky for the whole page (Kyle, Dec. 24, 2026: "the background colors need to flow throughout the entire site. No hard edges"): deepest behind the top,
+   easing out over the first two screens, and deepening again toward the skyline above the footer */
+html body:has(footer.sc-foot):not(.emb,.feedback){background:linear-gradient(#a9d3e8,#b9dbec 260px,#cde5f1 620px,#deedf5 1150px,#e6f1f7 1800px,#e6f1f7 max(1800px,calc(100% - 1500px)),#cfe7f2 calc(100% - 420px)) no-repeat,#e6f1f7}
+html body .below{background:linear-gradient(#cde5f1,#deedf5 500px,#e6f1f7 1100px,#e6f1f7 max(1100px,calc(100% - 900px)),#cfe7f2 calc(100% - 380px))}
 html body .sc-pghead :is(.sc-trail,.eyebrow,.sc-updated),html body .sc-pghead :is(.sc-trail,.eyebrow) a{color:#2f4350 !important}
 html body .sc-pghead :is(.sc-trail,.eyebrow) a{text-decoration-color:#6f97ad !important}html body .sc-pghead .sc-lede{color:#22313b !important}
-html body .sc-row{background:linear-gradient(rgba(207,231,242,0),#cfe7f2)}
+html body .sc-row{background:none}
 html body footer.sc-foot{background:#17375e !important;border-top:0 !important;color:#c3d5e6 !important}
 html body footer.sc-foot :is(nav a,.sc-fextra a,.sc-foot-extra a,p,button:not(.sc-btn)){color:#d5e2ee !important}html body footer.sc-foot nav a:hover{color:#fff !important}
 html body footer.sc-foot .sc-fcol h2,html body footer.sc-foot a.sc-brand,html body footer.sc-foot a.sc-brand:is(:visited,:hover){color:#fff !important}
 html body footer.sc-foot .sc-fextra{border-color:#33557f !important}
-@media print{html body .sc-pghead::before,html body .lhead::before{display:none}html body footer.sc-foot{background:none !important}}
+@media print{html body{background:none !important}html body footer.sc-foot{background:none !important}}
