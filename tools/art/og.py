@@ -10,7 +10,6 @@ INK, INK2, MUTE, FLAG, STAR = (26, 29, 33), (61, 67, 75), (90, 96, 105), (65, 18
 STARP = [(12, 1), (14.4, 7.84), (21.53, 6.5), (16.8, 12), (21.53, 17.5), (14.4, 16.16), (12, 23), (9.6, 16.16), (2.47, 17.5), (7.2, 12), (2.47, 6.5), (9.6, 7.84)]
 
 PAGES = [
-    ("block", "block.png", "Build your block", "Drop a three-flat on a real Chicago street and see if the rules allow it."),
     ("home", "hero.png", "Everyone has a plan for Chicago. Test yours.", "Free simulations on the real city: housing, transit and what Chicago actually builds."),
     ("housing", "og_housing.png", "Fix Chicago Housing", "Rezone the real city, vote on real policies, and watch 15 years of building."),
     ("transit", "og_transit.png", "Expand Chicago Transit", "Switch on real proposals or draw your own line, and see riders, cost and cars off the road."),

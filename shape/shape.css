@@ -623,12 +623,8 @@ html body main :is(.card,.lvg,.sec) h3:not(.lv *):not(.paper *){font-size:16px}
   html body main.sc-rail .sc-card :is(div,figure){overflow:visible !important}
 }
 
-/* DESIGN DETAILS (Dec. 23, 2026): made from Chicago, no extra words. Street lines behind page tops, a row of Chicago buildings
+/* DESIGN DETAILS (Dec. 23, 2026): made from Chicago, no extra words. A row of Chicago buildings
    on the footer, an L line for page navigation, the flag's two stripes on pop-ups and its star on anything that opens. */
-html.sc-plat body{position:relative}
-html.sc-plat{background:var(--sc-page) !important}html.sc-plat body{background:transparent !important}
-html.sc-plat body::before{content:"";position:absolute;left:0;right:0;top:0;height:440px;z-index:-1;pointer-events:none;background:var(--plat) 50% 0/max(1600px,100%) auto no-repeat;-webkit-mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent 48%,#000 72%);mask:linear-gradient(#000 35%,transparent),linear-gradient(90deg,transparent 48%,#000 72%);-webkit-mask-composite:source-in;mask-composite:intersect}
-@media (max-width:760px){ html.sc-plat body::before{background-size:1250px auto;height:250px;-webkit-mask:linear-gradient(#000 30%,transparent 88%),linear-gradient(90deg,transparent 25%,#000);mask:linear-gradient(#000 30%,transparent 88%),linear-gradient(90deg,transparent 25%,#000);-webkit-mask-composite:source-in;mask-composite:intersect} }
 .sc-row{overflow:hidden;margin-top:36px;pointer-events:none}
 .sc-row > div{position:relative;width:max(100%,1510px);left:50%;transform:translateX(-50%)}
 .sc-row .b{display:block;width:100%;height:auto}
@@ -661,4 +657,4 @@ html :is(main,dialog) summary{list-style:none}html :is(main,dialog) summary::-we
 html :is(main,dialog) summary::before{content:"";display:inline-block;flex:none;width:12px;height:12px;margin-right:8px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 :is(main,dialog) details[open] > summary::before{transform:rotate(120deg) scale(1.15)}
 @media (prefers-reduced-motion:reduce){ .sc-row span img,html :is(main,dialog) summary::before,nav.toc li::after{transition:none} }
-@media print{ .sc-row,html.sc-plat body::before{display:none !important} }
+@media print{ .sc-row{display:none !important} }

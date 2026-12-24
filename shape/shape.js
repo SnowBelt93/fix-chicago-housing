@@ -81,12 +81,8 @@ addEventListener("DOMContentLoaded", () => {
   addEventListener("scroll", () => { if (scrollY < 60) mark(secs[0].id); }, {passive: true});
 });
 
-/* Street lines (Dec. 23, 2026): behind the top of every reading page, the real streets of one Chicago neighborhood (shape/art/plat, tools/site/plat.py).
-   And the row of Chicago buildings on the footer, whose L train pulls in once when you reach it. Decoration only: no words, hidden from screen readers. */
+/* The row of Chicago buildings on the footer (Dec. 23, 2026, tools/site/plat.py), whose L train pulls in once when you reach it. Decoration only: no words, hidden from screen readers. */
 addEventListener("DOMContentLoaded", () => {
-  const P = {progress:"westtown", tracker:"westtown", wards:"sixcorners", budget:"river", pensions:"river", news:"bridgeport", learn:"logan", grants:"beverly", plans:"uptown", community:"uptown", about:"hydepark", press:"pullman"},
-    at = location.pathname.split("/").filter(Boolean), S = {zoning:"logan", affordable:"uptown", rents:"sixcorners", transit:"river", streets:"norwood", projects:"bridgeport", capital:"pullman", springfield:"beverly", decisions:"hydepark"};
-  if (document.querySelector(".sc-pghead")){ const h = document.documentElement; h.classList.add("sc-plat"); h.style.setProperty("--plat", `url(/shape/art/plat/${S[at[1]] || P[at[0]] || "norwood"}.svg)`); }
   const f = document.querySelector("footer.sc-foot"); if (!f) return;
   const r = document.createElement("div"); r.className = "sc-row"; r.setAttribute("aria-hidden", "true"); r.innerHTML = '<div><img class="b" src="/shape/art/row.svg" alt="" width="1510" height="120" loading="lazy"><span><img src="/shape/art/row-train.svg" alt="" loading="lazy"></span></div>'; f.before(r);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){ r.classList.add("wait"); new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting){ r.classList.remove("wait"); io.disconnect(); } }), {threshold: .6}).observe(r); }
@@ -196,7 +192,7 @@ addEventListener("DOMContentLoaded", () => {
   }
   window.scShowAds = () => load().then(render);
   const FOOT = [["Simulators", [["/housing/","Housing"],["/transit/","Transit"],["/budget/","Budget"],["/pensions/","Pensions"],["/bears/","Bears stadium"],["/plans/","Plans people made"]]],
-    ["Your address", [["/lot/","Zoning and rules"],["/grants/","Grants and help"],["/block/","Build your block"]]],
+    ["Your address", [["/lot/","Zoning and rules"],["/grants/","Grants and help"]]],
     ["Follow along", [["/progress/","Progress"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
     ["About", [["/about/","About this site"],["/press/","For media"],["/support/","Support"],["/privacy/","Privacy"],["/terms/","Terms"]]]];
   function footer(){
@@ -459,7 +455,7 @@ window.scMap = {
    linking the three, each carrying ?q=<address>. Pages call window.scSetAddr(label) when someone picks an address; the address is
    kept in this browser (localStorage "sc-addr") so the next tab opens on it. */
 (function(){
-  const TABS = [["/lot/", "Zoning and rules", "Zoning"], ["/grants/", "Grants and help", "Grants"], ["/block/", "Build your block", "Build"]];   // long and phone labels
+  const TABS = [["/lot/", "Zoning and rules", "Zoning"], ["/grants/", "Grants and help", "Grants"]];   // long and phone labels
   const get = () => { try { return localStorage.getItem("sc-addr") || ""; } catch(e){ return ""; } };
   function draw(){
     const a = get();

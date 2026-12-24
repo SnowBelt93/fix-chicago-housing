@@ -1,26 +1,8 @@
-"""Design details made from Chicago itself (Kyle, Dec. 23, 2026: "design details and not extra text").
+"""The row of Chicago building types that stands on the footer (Kyle, Dec. 23, 2026: "design details and not extra text").
     python3 tools/site/plat.py
-Writes shape/art/plat/<place>.svg: the real streets of ten places, drawn thin, for the space behind page tops (picked per page in
-shape.js "Street lines"); and shape/art/row.svg: a row of Chicago building types that stands on the footer."""
-import os, struct, math
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); O = os.path.join(R, 'shape', 'art', 'plat'); os.makedirs(O, exist_ok=True)
-b = open(os.path.join(R, 'b', 'streets.wasm'), 'rb').read(); n, v, lon0, lat0 = struct.unpack_from('<IIdd', b, 0); o = 24
-cls = b[o:o + n]; o += n; o += (-o) % 4; st = struct.unpack_from(f'<{n + 1}I', b, o); o += 4 * (n + 1); xy = struct.unpack_from(f'<{2 * v}h', b, o)
-KX, KY = 111319.49 * math.cos(math.radians(lat0)), 111319.49
-P = {'westtown': (-87.672, 41.9035), 'sixcorners': (-87.669, 41.9395), 'river': (-87.638, 41.8860), 'bridgeport': (-87.655, 41.8420), 'logan': (-87.707, 41.9285), 'uptown': (-87.658, 41.9690),
-     'hydepark': (-87.592, 41.7950), 'beverly': (-87.672, 41.7180), 'norwood': (-87.800, 41.9860), 'pullman': (-87.610, 41.6930)}
-W, H, S = 1600, 420, 2.1                                     # px, px, meters per px
-for name, (lo, la) in P.items():
-    cx, cy = (lo - lon0) * KX, (la - lat0) * KY; D = {1: [], 2: [], 3: []}
-    for i in range(n):
-        q = [((2 * xy[2 * k] - cx) / S + W / 2, H / 2 - (2 * xy[2 * k + 1] - cy) / S) for k in range(st[i], st[i + 1])]
-        run = []
-        for a, c in zip(q, q[1:]):
-            ok = max(a[0], c[0]) > -20 and min(a[0], c[0]) < W + 20 and max(a[1], c[1]) > -20 and min(a[1], c[1]) < H + 20
-            if ok: run = run or [a]; run.append(c)
-            if (not ok or c is q[-1]) and len(run) > 1: D[{1: 1, 2: 2, 3: 2}.get(cls[i], 3)].append(run); run = []
-    path = lambda L: ''.join('M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in r) for r in L)
-    open(os.path.join(O, name + '.svg'), 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" fill="none" stroke="#dce3eb" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.6" d="{path(D[3])}"/><path stroke-width="4" d="{path(D[2])}"/><path stroke-width="8" d="{path(D[1])}"/></svg>')
+Writes shape/art/row.svg and row-train.svg."""
+import os
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 
 # the footer row: Chicago building types, left to right, in two flat blues
 A, B_, C = '#cddaea', '#b9cadf', '#f3f6fa'; s = []; G = 120
