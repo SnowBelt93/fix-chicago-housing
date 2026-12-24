@@ -287,7 +287,7 @@ function render(D){
     <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/homes/">Homes</a> › Every permit</p>
     <h1>Permit tracker</h1>
     <p class="sc-lede">Every permit and zoning approval for new homes. Look up any ward, street or address.</p>
-    <p class="sc-updated">Permits issued through ${dstr(D.through)}. Updated every morning from the City of Chicago's open data.</p></div><img class="sc-pgart" src="/shape/art/tracker.webp" width="800" height="380" alt="" decoding="async"></div>
+    <p class="sc-updated">Permits issued through ${dstr(D.through)}. Updated every morning from the City of Chicago's open data.</p></div><img class="sc-pgart" src="/shape/art/tracker.webp" width="1209" height="601" alt="" decoding="async"></div>
     <div class="hnums">
       <div class="hn ${behind > 0 ? 'bad' : 'good'}"><b>${behind > 0 ? 'Behind' : 'On pace'}</b><span>${behind > 0 ? `${fmt(behind)} homes short of the pace for ${now.year}` : `ahead of the pace for ${now.year}`}</span></div>
       <div class="hn"><b>${fmt(D.last12.homes)}</b><span>homes permitted in the last 12 months</span></div>

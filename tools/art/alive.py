@@ -138,6 +138,7 @@ def save(out, samples=44, quality=82, pad=6):
     for c in clay_c: bpy.data.objects.remove(c)
     cuts = {}
     for n, S in E["fronts"]:
+        S = [o for o in S if not o.hide_render]                                        # not what turned into a moving part later on
         m, b = shot(S, n, samples=12); mask = Image.new("L", (W, H), 0); mask.paste(m.getchannel("A"), b[:2]); g = base.copy(); from PIL import ImageChops
         g.putalpha(ImageChops.multiply(mask, base.getchannel("A"))); cuts[n] = (g.crop(b), b)
     # crop: everything in the still, plus where the cranes' arms reach

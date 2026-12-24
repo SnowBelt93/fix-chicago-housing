@@ -580,6 +580,7 @@ html body:not(.emb) main table:not(.paper table):not(.rc) th{font-size:13px;font
 /* page top: the trail and the name sit at the same height on every page, whatever the picture's shape */
 html body .sc-pghead{align-items:start !important}
 html body .sc-pghead .sc-pgart{height:206px !important;object-position:100% 50% !important}
+@media (min-width:1000px){html body .sc-pghead:has(.sc-pgart){grid-template-columns:minmax(0,1fr) 470px !important}html body .sc-pghead .sc-pgart{height:212px !important}}
 @media (max-width:760px){ html body .sc-pghead .sc-pgart{height:min(44vw,200px) !important;max-height:none !important;width:100% !important;object-position:50% 50% !important} }
 
 /* the rail */
