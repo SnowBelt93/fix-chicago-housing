@@ -9,7 +9,7 @@ Homes per ward come from the 2020 Census blocks in bears/data/blocks.bin.
 Every figure here was checked in the Nov. 9 review (Claude Docs "Shape Chicago - Progress review")."""
 import math, json, math, os, re, struct, sys, collections, datetime as dt
 
-import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from mapbase import CSS as MAP_CSS   # the look of the ward maps
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from mapbase import CSS as MAP_CSS, MORE_CSS   # the look of the ward maps
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'progress')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'checks')); import clean; clean.run()   # known mistakes in the source data, fixed before anything reads it
@@ -139,7 +139,7 @@ def split(parts, labels=True):
 
 SHAPES = json.load(open(os.path.join(ROOT, 'shape', 'wardshapes.json')))   # the city's 2023 ward map snapped to one grid, so neighbors share exact borders
 PLACES = [('O’Hare', -87.905, 41.982), ('Uptown', -87.662, 41.966), ('Lake View', -87.655, 41.943), ('Logan Square', -87.704, 41.923), ('Austin', -87.763, 41.894), ('Loop', -87.627, 41.881), ('Pilsen', -87.663, 41.853), ('Midway', -87.752, 41.786), ('Englewood', -87.649, 41.777), ('Hyde Park', -87.593, 41.794), ('Beverly', -87.675, 41.713), ('Pullman', -87.607, 41.700)]
-def wardmap(color_of, aria, info, w=300, dots=()):
+def wardmap(color_of, aria, info, w=300, dots=(), spots=None):
     """Ward map over the lake, with the river, expressways and L lines on top (shape/map/, from mapbase.py). info = {ward: text shown when the ward is tapped or hovered}; dots = (lon, lat, radius)."""
     q = SHAPES['q']; lon0, lon1, lat0, lat1 = -87.945, -87.52, 41.64, 42.03; k = math.cos(math.radians(41.85)); sc = w / ((lon1 - lon0) * k); h = round((lat1 - lat0) * sc)
     d = ''; P = lambda lon, lat: ((lon - lon0) * k * sc, (lat1 - lat) * sc)
@@ -149,6 +149,9 @@ def wardmap(color_of, aria, info, w=300, dots=()):
     im = lambda n: f'<image href="/shape/map/{n}.svg" width="{w}" height="{h}"/>'
     nm = ''.join('<text x="{:.1f}" y="{:.1f}">{}</text>'.format(*P(x, y), n) for n, x, y in PLACES) + '<text class="lk_" x="262" y="96">Lake</text><text class="lk_" x="262" y="105">Michigan</text>'
     dt = ''.join('<circle cx="{:.1f}" cy="{:.1f}" r="{}"/>'.format(*P(x, y), r) for x, y, r in dots)
+    if spots:                                    # many small dots: two paths of round-capped points instead of thousands of circles. spots = (rows, is this one a big dot?)
+        z = lambda big: ''.join('M{:.1f},{:.1f}h0'.format(*P(r[0], r[1])) for r in spots[0] if spots[1](r) == big)
+        dt = f'<path class="s0" d="{z(False)}"/><path class="s1" d="{z(False)}"/><path class="k0" d="{z(True)}"/><path class="k1" d="{z(True)}"/>'
     return (f'<svg class="wmap" viewBox="0 0 {w} {h}" role="group" aria-label="{esc(aria)}">{im("under")}<g class="ws">{d}</g>{im("over")}<g class="dt" aria-hidden="true">{dt}</g><g class="nm" aria-hidden="true">{nm}</g></svg>'
             '<p class="winfo" aria-live="polite">Tap or point at a ward to see its numbers.</p>')
 GOALN = {'t': ''}
@@ -328,10 +331,12 @@ document.querySelectorAll("ol.dl li[data-date]").forEach((e, i, all) => {{ const
 (function(){{ const sel = document.getElementById("zipSel"), out = document.getElementById("zipOut"); if (!sel) return;
   const D = JSON.parse(document.getElementById("zipData").textContent), usd = v => v == null ? "–" : "$" + v.toLocaleString("en-US"), BR = ["Studio", "One bedroom", "Two bedrooms", "Three bedrooms", "Four bedrooms"];
   const show = () => {{ const d = D[sel.value]; if (!d) return; const up = Math.round(100 * (d.r[2] / d.r19 - 1));
-    out.innerHTML = '<div class="facts">' + d.r.map((v, i) => "<div><b>" + usd(v) + "</b><span>" + BR[i] + ", fiscal 2027</span></div>").join("") + "</div>"
+    out.innerHTML = '<h3>Rent in ' + sel.value + ', fiscal 2027</h3><div class="hb">' + d.r.map((v, i) => '<div style="grid-template-columns: minmax(0, 118px) minmax(0, 1fr) auto;"><span>' + BR[i] + '</span><div class="tr"><i style="width: ' + Math.round(100 * v / Math.max(...d.r)) + '%;"></i></div><b>' + usd(v) + '</b></div>').join("") + "</div>"
       + '<p class="sub" style="margin-top:12px">A two-bedroom in ' + sel.value + " was figured at " + usd(d.r19) + " for fiscal 2019, so the figure is " + (up >= 0 ? "up " : "down ") + Math.abs(up) + "% in eight years."
       + (d.p == null ? " There is no house price index for this ZIP code." : " House prices there " + (d.p >= 0 ? "rose " : "fell ") + Math.abs(d.p) + "% from 2019 to 2025.") + "</p>"; }};
-  sel.addEventListener("change", show); show(); }})();
+  const Z = [...document.querySelectorAll(".zmap [data-z]")], mark = () => Z.forEach(p => {{ const on = p.dataset.z === sel.value; p.classList.toggle("on", on); if (on) p.parentNode.appendChild(p); }}); let tap = null;
+  Z.forEach(p => {{ const go = () => {{ sel.value = p.dataset.z; show(); mark(); }}; p.addEventListener("click", go); p.addEventListener("keydown", e => {{ if (e.key === "Enter" || e.key === " "){{ e.preventDefault(); go(); }} }}); }});
+  sel.addEventListener("change", () => {{ show(); mark(); }}); show(); mark(); }})();
 /* Embed: copy an iframe or a link for this chart */
 document.querySelectorAll(".embb").forEach(b => b.addEventListener("click", () => {{
   const id = b.dataset.emb, card = b.closest(".card"), src = location.origin + "/embed/" + id + "/", h = Math.max(320, Math.round(card.offsetHeight + 70));
@@ -626,6 +631,14 @@ def SALE_ROWS(SL):
         rows.append([lab] + [f'${f(x)}' if x else '–' for x in v] + ([f'<b>{"+" if v[1] >= v[0] else "−"}{abs(round(100 * (v[1] / v[0] - 1)))}%</b>'] if v[0] and v[1] else ['–']))
     return rows
 
+ZBIN = [(2700, SEQ[4], '$2,700 or more'), (2200, SEQ[3], '$2,200–2,699'), (1900, SEQ[2], '$1,900–2,199'), (1650, SEQ[1], '$1,650–1,899'), (0, SEQ[0], 'Under $1,650')]
+def zipmap(Z, two):
+    """Two-bedroom rent by ZIP code on the shared base map; tapping one picks it in the menu. Shapes: tools/progress/zipmap.py."""
+    S = json.load(open(os.path.join(OUT, 'data', 'zips.json')))
+    o = ''.join(f'<path d="{d}" fill="{next(c for t, c, _ in ZBIN if two(z) >= t)}" data-z="{z}" tabindex="0" role="button" aria-label="{z}: ${f(two(z))} for a two-bedroom"/>' for z, (d, *_) in S.items() if z in Z)
+    n = ''.join(f'<text x="{x}" y="{y + 1.6}" fill="{"#fff" if two(z) >= 2200 else "#1a1d21"}">{z[-3:]}</text>' for z, (d, x, y, a) in S.items() if z in Z and a > 4.2)
+    return (f'<div class="zm"><svg class="lmap zmap" viewBox="0 0 300 370" role="group" aria-label="Map of Chicago ZIP codes shaded by what HUD says a two-bedroom rents for"><image href="/shape/map/under.svg" width="300" height="370"/><g class="ws">{o}</g><g class="zn" aria-hidden="true">{n}</g></svg>'
+            f'<p class="winfo">Two-bedroom rent, fiscal 2027. Tap a ZIP code. Labels are the last three digits.</p>{key([(t, c, "") for _, c, t in ZBIN])}</div>')
 def rents():
     R = dict(RENT); lat, latv, yoy = '2026-09', 2311, 5.7; SL = None
     if RN and RN.get('rent'):                                   # daily: Zillow's monthly series and the Assessor's sales (tools/tracker/rents_daily.py)
@@ -658,10 +671,10 @@ def rents():
         zd = {z: {'r': SF[z]['2027'], 'r19': SF[z]['2019'][2], 'p': (round(100 * (FH[z]['2025'] / FH[z]['2019'] - 1)) if z in FH and '2025' in FH[z] and '2019' in FH[z] else None)} for z in Z}
         zc = card('Rent by ZIP code', 'What HUD says a modest home rents for, utilities included.',
                   '<div class="zipr"><label for="zipSel">ZIP code</label><select id="zipSel">' + ''.join(f'<option value="{z}"{" selected" if z == "60647" else ""}>{z}</option>' for z in Z) + '</select></div>'
-                  + '<div id="zipOut" aria-live="polite"></div>'
-                  + f'<script type="application/json" id="zipData">{json.dumps(zd, separators=(",", ":"))}</script>'
-                  + more('Highest and lowest ZIP codes', '<div class="pair"><div><h3>Highest two-bedroom</h3>' + hbars([(z, two(z), f'${f(two(z))}') for z in below[:6]], w=58, maxv=two(rk[0]))
-                  + '</div><div><h3>Lowest</h3>' + hbars([(z, two(z), f'${f(two(z))}') for z in rk[-6:]], w=58, maxv=two(rk[0])) + f'</div></div><p class="fine">{len(capz)} ZIP codes sit at HUD’s ceiling, ${f(two(rk[0]))}, and aren’t in this list.</p>'))
+                  + '<div class="zmr">' + zipmap(Z, two) + '<div class="zr"><div id="zipOut" aria-live="polite"></div>'
+                  + '<div class="pair"><div><h3>Highest two-bedroom</h3>' + hbars([(z, two(z), f'${f(two(z))}') for z in below[:6]], w=58, maxv=two(rk[0]))
+                  + '</div><div><h3>Lowest</h3>' + hbars([(z, two(z), f'${f(two(z))}') for z in rk[-6:]], w=58, maxv=two(rk[0])) + f'</div></div><p class="fine">{len(capz)} ZIP codes sit at HUD’s ceiling, ${f(two(rk[0]))}, and aren’t in this list.</p></div></div>'
+                  + f'<script type="application/json" id="zipData">{json.dumps(zd, separators=(",", ":"))}</script>')
     note = ('ZIP code rents are HUD’s Small Area Fair Market Rents for fiscal 2027 and 2019: for each ZIP code, the rent plus utilities that 40% of recently rented standard homes come in under. HUD builds them from Census surveys a few years old plus a trend, so they trail the market; no ZIP code can be set above 150% of the metro area’s figure or below the state’s minimum (HUD, fiscal 2027 Small Area Fair Market Rent methodology). ZIP code price changes are the Federal Housing Finance Agency’s yearly house price index, which follows repeat sales and refinancings of the same homes and is published only where there are enough of them. '
             'Asking rent is Zillow’s Observed Rent Index for the city: rents advertised for homes on the market, all sizes, smoothed. It runs above what sitting tenants pay. The 2026-dollar figures use the national Consumer Price Index (yearly averages; 2026 is the average of the months published so far, so the last step is an estimate). '
             'Sale prices are the median of what sold that year, not the same homes. They come from the Cook County Assessor’s sales in Chicago, leaving out sales under $10,000, resales within a year, unusual deeds and multi-parcel sales.')
@@ -759,6 +772,8 @@ STR0 = {'deaths': {'years': dict(zip(map(str, range(2019, 2027)), [120, 153, 186
         'crash_deaths': {'through': '2026-11-06', 'ytd': 84, 'ytd_prev': 76},
         'potholes': {'through': '2026-11-06', 'ytd': 290090, 'ytd_prev': 221710}, 'pothole_wait': {'median_days': 6, 'share_over_7_weeks': 0.1},
         'speed': {'years': dict(zip(map(str, range(2019, 2026)), [862596, 800594, 3077604, 2731585, 2288983, 2239667, 2444752]))}, 'redlight': {'years': {'2025': 534385}}}
+def street(n):   # 'WESTERN AVE' -> 'Western Ave'
+    return re.sub(r'\b(\d+)(St|Nd|Rd|Th)\b', lambda m: m[1] + m[2].lower(), n.title()).replace('Dr Martin Luther King Jr', 'King').replace('Lake Shore Dr', 'Lake Shore Drive')
 def streets():
     D = STR if STR and STR.get('deaths') else STR0
     de, se, cd, ph, pw = D['deaths'], D['serious'], D.get('crash_deaths', {}), D['potholes'], D.get('pothole_wait', {})
@@ -783,11 +798,25 @@ def streets():
               bars([round(sp[y] / 1e6, 2) for y in sy], [f'’{y[2:]}' for y in sy], fmt=lambda v: f'{v:.2f}', h=170,
                    aria=f'Speed camera violations in millions a year: under 1 million in 2019 and 2020, {sp["2021"] / 1e6:.2f} million in 2021 and {sp[sy[-1]] / 1e6:.2f} million in {sy[-1]}.')
               + (f'<p class="fine">Red-light cameras recorded {f(rl[sy[-1]])} violations in {sy[-1]}.</p>' if sy[-1] in rl else ''))
+    c4 = ''
+    CR = _load('crashes')
+    if CR and CR.get('rows'):
+        X = CR['rows']; W = {w: [0, 0] for w in range(1, 51)}; at = clean.wards()
+        for x, y, k, hu in X: w = W[at(x, y)]; w[0] += k; w[1] += hu
+        tot = {w: a + b for w, (a, b) in W.items()}; K, HU = sum(r[2] for r in X), sum(r[3] for r in X)
+        BIN = [(60, SEQ[4], '60 or more'), (45, SEQ[3], '45–59'), (30, SEQ[2], '30–44'), (15, SEQ[1], '15–29'), (0, SEQ[0], 'Under 15')]; rk = sorted(tot.items(), key=lambda r: -r[1]); S = CR['streets'][:12]
+        c4 = card('Where people are killed or seriously hurt', f'Each dot is one crash, {day(CR["since"], True)} to {day(CR["through"], True)}. {f(K)} people were killed and {f(HU)} seriously hurt.',
+                  '<div class="mapr"><div class="mp">' + wardmap(lambda w: next(c for t, c, _ in BIN if tot[w] >= t), 'Map of Chicago’s 50 wards shaded by people killed or seriously hurt in crashes in the last 12 months, with a dot for each crash.',
+                          {w: f'{f(a)} killed, {f(b)} seriously hurt in 12 months' for w, (a, b) in W.items()}, spots=(X, lambda r: r[2] > 0))
+                  + key([(t, c, '') for _, c, t in BIN] + [('Someone was seriously hurt', '#fff', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;'), ('Someone was killed', '#1a1d21', ' border-radius: 50%;')])
+                  + '</div><div class="lists"><div><h3>Streets with the most</h3>' + hbars([(street(n), k + hu, f(k + hu)) for n, k, hu, _ in S], w=104)
+                  + '</div><div><h3>Wards with the most</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:12]]) + '</div><p class="call">People killed or seriously hurt. The longest streets cross the whole city, so they collect more crashes.</p></div></div>'
+                  + f'<details class="all"><summary>All 50 wards</summary>' + table(['Ward', 'Killed', 'Seriously hurt'], [[f'<a href="/wards/#{w}">Ward {w}</a>', f(W[w][0]), f(W[w][1])] for w, _ in rk], right=(1, 2)) + '</details>', emb='streets-crashes')
     note = ('Deaths are the city’s reviewed Vision Zero list, which is published about a month behind. Serious injuries come from police crash reports, which count a little differently '
             f'(they show {f(cd.get("ytd", 0))} deaths through {day(cd.get("through", sthru))}, against {f(cd.get("ytd_prev", 0))} a year earlier). '
-            'Pothole figures cover finished repairs only; open requests are not in the data, and counts follow the winter as much as the crews. The repair time covers requests finished in the last 12 months.')
+            'The crash map uses the same police reports; the few without a location are left off, and a street’s total counts everyone killed or seriously hurt anywhere along it. Pothole figures cover finished repairs only; open requests are not in the data, and counts follow the winter as much as the crews. The repair time covers requests finished in the last 12 months.')
     chk = day(TODAY, True) if D is STR else SNAP
-    return page('streets', 'Streets', h1, top('streets', 'Streets', h1, f'Deaths through {day(dthru, True)} · crashes through {day(sthru)} · potholes through {day(pthru)} · updated daily, checked {chk}') + st + '<section class="strip c2 cards">' + c1 + c2 + '</section>' + c3
+    return page('streets', 'Streets', h1, top('streets', 'Streets', h1, f'Deaths through {day(dthru, True)} · crashes through {day(sthru)} · potholes through {day(pthru)} · updated daily, checked {chk}') + st + '<section class="strip c2 cards">' + c1 + c2 + '</section>' + c4 + c3
                 + goal('Vision Zero: no traffic deaths or serious injuries by 2026', f'The city’s 2017 Vision Zero Action Plan set 2026 as its deadline to eliminate traffic deaths and serious injuries. Through {day(dthru)}, {f(de["ytd"])} people had died this year, and {f(se["ytd"])} had been seriously hurt through {day(sthru)}.', 'The action plan', 'https://www.chicago.gov/content/dam/city/sites/complete-streets/pdfs/17_0612%20VZ%20Action%20Plan_FOR%20WEB.pdf')
                 + bottom('streets', note, 'City of Chicago Vision Zero traffic fatalities, traffic crashes, pothole repairs, and speed and red-light camera violations (Chicago Data Portal).'))
 
@@ -999,6 +1028,14 @@ def dgo(D):   # the right-hand label: days to go, "Approved Dec. 10", or no date
     if D.get('done'): return f'<span class="go">{D["done"]}</span>'
     return f'<span class="go" data-until="{D["vote"]}"></span>' if D['vote'] else '<span class="go">No date set</span>'
 def dcard(D): return (f'<a class="card dec" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]}</b><span>{D["card"]}</span></span>{dgo(D)}</a>')
+def tline(D, past=3, ahead=3):
+    """The vote's dates as a line: the last few done, today, and what's next."""
+    P = [x for x in D['dates'] if x[0] < TODAY][-past:]; N = [x for x in D['dates'] if x[0] >= TODAY][:ahead]
+    if D.get('done'): P = D['dates'][-(past + ahead):] if not N else P + N; N = [] if not [x for x in D['dates'] if x[0] >= TODAY] else N; P = [x for x in P if x not in N]
+    li = lambda x, c, tag='': f'<li class="{c}"><b>{x[1]}</b><span>{x[2]}</span>{tag}</li>'
+    return '<ol class="tl">' + ''.join(li(x, 'past') for x in P) + ''.join(li(x, 'next' if i == 0 else 'later', '<em>Next</em>' if i == 0 else '') for i, x in enumerate(N)) + '</ol>'
+def dwide(D):
+    return (f'<section class="card pad dw"><a class="dwh" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]} ›</b><span>{D["h1"]}</span></span>{dgo(D)}</a>{tline(D)}</section>')
 def decision(D):
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in D['dates'] if (iso < TODAY) == past)
     sides = ''.join(f'<section class="card pad"><h2>{t}</h2><ul class="dot">' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></section>' for t, L in D['sides'])
@@ -1007,14 +1044,14 @@ def decision(D):
             f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: {D["done"] if D.get("done") else ('<span data-until="' + D["vote"] + '"></span>') if D["vote"] else "no date set"} · checked {D["checked"]}</p></div>{art("decisions")}</div>'
             + tiles(D['tiles'], cols=len(D['tiles']))
             + f'<div class="strip c2">{sides}</div>'
-            + card('The dates', '', f'<ol class="dl">{li(False)}</ol>' + more('How it got here', f'<ol class="dl">{li(True)}</ol>'))
+            + card('Where it stands', '', tline(D) + (more('Every date so far', f'<ol class="dl">{li(True)}</ol>') if len([1 for x in D['dates'] if x[0] < TODAY]) > 3 else ''))
             + f'<section class="blk"><h2>How to weigh in</h2><div class="strip c3">{weigh}</div></section>'
             + f'<details class="how"><summary>Who decides, and sources</summary><p class="fine note">{D["who"]} {D["note"]}</p><p class="fine src"><b>Sources:</b> {" · ".join(D["sources"])}</p></details>')
     return page('decisions/' + D['slug'], D['name'], D['h1'], body)
 def decisions_index():
     key = lambda D: D['vote'] or '9999'
     opn = sorted([D for D in DECISIONS if dopen(D)], key=key); shut = sorted([D for D in DECISIONS if not dopen(D)], key=key, reverse=True)
-    cards = '<div class="strip c2">' + ''.join(map(dcard, opn)) + '</div>' + ('<section class="blk"><h2>Decided</h2><div class="strip c2">' + ''.join(map(dcard, shut)) + '</div></section>' if shut else '')
+    cards = ''.join(map(dwide, opn)) + ('<section class="blk"><h2>Decided</h2>' + ''.join(map(dwide, shut)) + '</section>' if shut else '')
     h1 = 'Votes coming up on Chicago’s money, homes and transit.'
     body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › Decisions coming up</p><h1>Decisions coming up</h1><p class="sc-lede">{h1} Each page says what’s on the table, who decides, the dates and how to weigh in.</p></div>{art("decisions")}</div>'
             f'{cards}<p class="fine note">Bills in Springfield have their own page: <a href="/progress/springfield/">In Springfield ›</a></p>')
@@ -1394,10 +1431,17 @@ def write_embeds(pages):
 </html>
 '''
         os.makedirs(os.path.join(E, eid), exist_ok=True); open(os.path.join(E, eid, 'index.html'), 'w').write(doc)
-        rows += (f'<li><div><b>{title}</b><span>Progress › {name}</span></div><span class="acts"><a class="sc-btn" href="/embed/{eid}/" target="_blank" rel="noopener">See it</a>'
-                 f'<button type="button" class="sc-btn primary" data-code="{esc(f"<iframe src=\"{SITE}/embed/{eid}/\" title=\"{re.sub("<[^>]+>", "", title)} (Shape Chicago)\" width=\"100%\" height=\"520\" style=\"border:0;max-width:820px\" loading=\"lazy\"></iframe>")}">Copy code</button></span></li>')
+        code = esc(f'<iframe src="{SITE}/embed/{eid}/" title="{re.sub("<[^>]+>", "", title)} (Shape Chicago)" width="100%" height="520" style="border:0;max-width:820px" loading="lazy"></iframe>')
+        rows += (f'<li{tv(sec)}>{thumb(html)}<b>{title}</b><span>Progress › {name}</span><span class="acts"><a class="sc-btn" href="/embed/{eid}/" target="_blank" rel="noopener">See it</a>'
+                 f'<button type="button" class="sc-btn primary" data-code="{code}">Copy code</button></span></li>')
     return rows
 
+def thumb(html):
+    """A small still of a chart for /press/: the chart's own markup, without its title, folds and controls."""
+    m = re.search(r'<svg class="wmap".*?</svg>', html, re.S)
+    if m: return '<div class="pv map pg" inert aria-hidden="true">' + re.sub(r' (?:data-w|data-t|aria-label|tabindex|role)="[^"]*"', '', m.group(0)) + '</div>'
+    h = re.sub(r'<div class="hd">.*?</div>|<details.*?</details>|<p class="(?:fine|sub)".*?</p>|<button.*?</button>', '', html, flags=re.S); h = re.sub(r'^\s*<section[^>]*>|</section>\s*$', '', h); h = re.sub(r' (?:aria-label|role|id)="[^"]*"', '', h)
+    return f'<div class="pv" inert aria-hidden="true"><div class="in">{h}</div></div>'
 def press(rows):
     hd = NAV_RE.sub(lambda m: nav_for('/press/'), HEADER, count=1)
     doc = f'''<!doctype html>
@@ -1411,21 +1455,19 @@ def press(rows):
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shape/shape.css"><link rel="stylesheet" href="/progress/progress.css">
 <style>
-.pr .sc-body ul{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}}
-.pr .sc-body li{{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--sc-line)}}.pr .sc-body li:first-child{{border-top:0}}
-.pr .sc-body li div{{display:flex;flex-direction:column;gap:2px;min-width:0}}.pr .sc-body li b{{font-size:15px;font-weight:600}}.pr .sc-body li div span{{font-size:13px;color:var(--sc-mute)}}
-.pr .acts{{display:flex;gap:8px;flex:none}}
-@media (max-width:620px){{ .pr .acts .sc-btn{{padding:0 12px !important}} }}
+.pr #charts ul{{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 20px}}
+.pr #charts li{{display:flex;flex-direction:column;min-width:0;margin:0}}.pr #charts li > b{{font-size:15.5px;font-weight:600;line-height:1.3;margin-top:12px}}.pr #charts li > span{{font-size:13px;color:var(--sc-mute);margin-top:2px}}
+.pr .pv{{height:176px;border:1px solid var(--sc-line);border-radius:12px;overflow:hidden;background:#fff;position:relative;pointer-events:none}}.pr .pv > .in{{position:absolute;left:50%;top:50%;width:680px;transform:translate(-50%,-50%) scale(var(--s,.36));padding:0 14px;box-sizing:border-box}}
+.pr .pv.map{{display:block}}.pr .pv.map svg{{width:100%;height:auto;margin-top:-34%;border-radius:0}}
+.pr .acts{{display:flex;gap:8px;margin-top:10px !important}}
 .pr code{{font:13px ui-monospace,Menlo,monospace;background:#e9f2f7;border-radius:6px;padding:2px 6px}}
 .pr pre{{margin:0;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:#e9f2f7;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all}}
 </style>
 </head>
 <body class="pg">
 {hd}
-<main class="pr sc-main sc-rail">
+<main class="pr sc-main">
 <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › For media</p><h1>For media</h1><p class="sc-lede">Live charts for your story, free with credit.</p></div><img class="sc-pgart" src="/shape/art/press.webp" width="900" height="420" alt="" decoding="async"></div>
-<nav class="toc" aria-label="On this page"></nav>
-<div class="sc-body">
 <section class="card pad" id="credit"><div class="hd"><h2>Using our charts and numbers</h2></div>
 <p class="sub">Free to use, quote and embed. Credit <b>Shape Chicago</b> and link to the page. Each chart names its data source and updates itself.</p>
 <p class="sub">Spotted something wrong? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Send a correction</a>. We fix errors and say what changed.</p></section>
@@ -1434,11 +1476,11 @@ def press(rows):
 <pre>&lt;script&gt;addEventListener("message", e =&gt; {{ if (!e.data || !e.data.scEmbed) return; document.querySelectorAll('iframe[src*="/embed/' + e.data.scEmbed + '/"]').forEach(f =&gt; f.style.height = e.data.h + "px"); }});&lt;/script&gt;</pre></details>
 <details class="srcf"><summary>How the simulators work</summary>
 <p class="sub">The housing, transit, budget and pensions simulators are estimates, not forecasts. Each lists its sources and every assumption it makes: open <b>Sources</b> in the header of any simulator. Plans that people share are on <a href="/plans/">Plans people made</a>, with a summary of the most common choices on <a href="/community/">What people picked</a>.</p></details></section>
-</div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script src="/shape/shape.js"></script><script src="/shape/draw.js" defer></script>
 <script>
+const fitPv = () => document.querySelectorAll(".pv > .in").forEach(d => {{ const b = d.parentNode; d.style.setProperty("--s", Math.min((b.clientWidth - 12) / 680, (b.clientHeight - 24) / d.offsetHeight).toFixed(3)); }}); fitPv(); addEventListener("load", fitPv); addEventListener("resize", fitPv);
 document.querySelectorAll("[data-code]").forEach(b => b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.code.replace("{SITE}", location.origin)).then(() => {{ const o = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = o, 1400); }})));
 </script>
 </body>
@@ -1451,7 +1493,7 @@ def main():
     for slug, html in pages.items():
         d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(html)
-    open(os.path.join(OUT, 'progress.css'), 'w').write(CSS + MAP_CSS)
+    open(os.path.join(OUT, 'progress.css'), 'w').write(CSS + MAP_CSS + MORE_CSS)
     press(write_embeds(pages))
     print('progress:', len(pages), 'pages;', f(ytd['homes']), 'homes through', THRU, f'({pct}% of pace)')
 

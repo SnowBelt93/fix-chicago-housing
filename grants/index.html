@@ -88,6 +88,13 @@ details.no .prog{opacity:.75}
 .warn b{display:block;margin-bottom:4px;color:var(--sc-ink)}
 .deal{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--sc-line);border-radius:16px;padding:16px 20px;margin:0 0 16px;text-decoration:none;color:inherit}
 .deal b{font-size:16px} .deal span{display:block;font-size:14px;color:var(--sc-ink2);margin-top:2px}
+.starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.start{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--sc-line);border-radius:14px;padding:12px 16px 15px;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.start:hover{border-color:var(--sc-navy);transform:translateY(-2px);box-shadow:0 6px 16px rgba(43,93,160,.14)}.start img{width:104px;height:92px;object-fit:contain;margin:0 0 4px -8px}
+.start b{font-size:16px;font-weight:600;line-height:1.3}.start span{font-size:13.5px;line-height:1.4;color:var(--sc-ink2)}.start .w{color:var(--sc-mute);font-size:13px}.start .g{color:var(--sc-navy);font-weight:600;margin-top:6px}
+@media (max-width:560px){.starts{grid-template-columns:1fr;gap:10px}.start{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:12px;align-items:start}.start img{width:84px;height:80px;grid-row:1 / span 4;margin:0}.start > :not(img){grid-column:2}}
+@media (prefers-reduced-motion:reduce){.start,.start:hover{transform:none;transition:none}}
+.sth{font:600 20px/1.3 var(--sc-font);letter-spacing:-.015em;margin:0 0 4px}
 .empty{font-size:15px;color:var(--sc-ink2)}
 .gbar{display:none}
 @media (max-width:900px){ .gbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;background:#fff;border-top:1px solid var(--sc-line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(20,30,50,.08);font-size:14px}
@@ -257,6 +264,12 @@ function card(p, res, s){
       <p lang="en" translate="no">${esc(st[1])}</p>${p.note ? `<p class="fine" lang="en" translate="no">${esc(p.note)}</p>` : ""}
       <p class="srcs"><span>Source:</span> <span lang="en" translate="no">${src}</span> · <span class="${old ? "stale" : ""}">Checked ${scFmt.date(p.checked)}</span>${old ? " · <span>may be out of date</span>" : ""}</p></div></article>`;
 }
+/* before anyone picks a role: one or two programs for each, only ones taking applications now. Our pick, not a popularity list. */
+const START = [["homegrown", "buyer", "For buyers", "z_3flat"], ["ex_home", "owner", "For homeowners", "b_property"], ["liheap", "renter", "For renters and homeowners", "b_savings"], ["cha_wait", "renter", "For renters", "z_6flat"], ["ihwap", "owner", "For homeowners and renters", "small"], ["nof", "business", "For storefronts", "b_sales"]];
+function starts(){
+  const L = START.map(([id, r, who, art]) => [DATA.programs.find(p => p.id === id), r, who, art]).filter(([p]) => p && ["open", "rolling", "waitlist"].includes(p.status[0]));
+  return `<section><h2 class="sth">Good places to start</h2><p class="empty">Open when we last checked. Pick one, or choose what you're working on to see every program.</p><div class="starts">` + L.map(([p, r, who, art]) => `<button type="button" class="start" data-start="${r}|${esc(p.id)}"><img src="/shape/art/icons/${art}.webp" alt="" loading="lazy" width="150" height="150"><b>${esc(p.short || p.amount)}</b><span>${esc(p.name)}</span><span class="w">${who}</span><span class="g">See if it fits ›</span></button>`).join("") + `</div></section>`;
+}
 function render(){
   const A = answers(), roles = [...SEL], has = r => SEL.has(r);
   $("hh").hidden = !(has("buyer") || has("owner") || has("renter"));
@@ -266,7 +279,7 @@ function render(){
   $("amiNote").textContent = L80 ? `For ${A.n} ${A.n > 1 ? "people" : "person"}: 50% of area median income is ${money(limit(50, A.n))}, 80% is ${money(L80)}, 120% is ${money(limit(120, A.n))}.` : "";
   const fors = new Set(roles.flatMap(r => ROLES[r]));
   if (!DATA || (!roles.length && !ONLYLIST)){
-    $("out").innerHTML = (LIST.size ? listBar() : "") + '<p class="empty">Pick what you\'re working on to see programs.</p>'; bindOut(); writeUrl(); $("gbar").hidden = true; document.body.classList.remove("hasbar"); return;
+    $("out").innerHTML = (LIST.size ? listBar() : "") + (DATA ? starts() : '<p class="empty">Loading…</p>'); bindOut(); writeUrl(); $("gbar").hidden = true; document.body.classList.remove("hasbar"); return;
   }
   let pool = ONLYLIST ? DATA.programs.filter(p => LIST.has(p.id)) : DATA.programs.filter(p => p.for.some(r => fors.has(r)));
   const all = pool.length;
@@ -298,6 +311,8 @@ function filterBar(){
 }
 function bindOut(){
   const O = $("out");
+  O.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { const [r, id] = b.dataset.start.split("|"); OPENED.add(id); document.querySelector(`#role [data-r="${r}"]`).click();
+    const a = document.querySelector(`.prog[data-id="${id}"]`); if (a){ const d = a.closest("details"); if (d) d.open = true; a.scrollIntoView({block:"center", behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); } });
   O.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { KIND = b.dataset.kind; render(); });
   const oo = $("openOnly"); if (oo) oo.onchange = () => { OPEN = oo.checked; render(); };
   const sb = $("sortBy"); if (sb) sb.onchange = () => { SORT = sb.value; render(); };

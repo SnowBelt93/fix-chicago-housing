@@ -82,6 +82,7 @@ section('Rents and prices'); F = 'tracker/rents.json'; N = J(F); se = N['rent'][
 gap = [m for m, n in zip(ms, ms[1:]) if (int(n[:4]) * 12 + int(n[5:])) - (int(m[:4]) * 12 + int(m[5:])) != 1]
 ok('No month of rent is missing', not gap, f'after {gap}' if gap else f'{len(ms)} months through {ms[-1]}', F)
 ok('No month moves more than 3%', all(near(se[n], se[m], .03) for m, n in zip(ms, ms[1:])), '', F)
+zs, sf = J('progress/data/zips.json'), J('progress/data/src.json')['safmr']; ok('Every ZIP code on the rent map has a rent', all(sf.get(z, {}).get('2027') and sf[z].get('2019') for z in zs), f'{len(zs)} ZIP codes', 'progress/data/zips.json')
 ok('Rents are fresh', age(ms[-1] + '-28') < 75, f'through {ms[-1]}', F)
 sm, sc = N['sales']['median'], N['sales']['count']
 ok('Yearly sale prices rest on at least 1,000 sales each', all(c >= 1000 for k in sc for c in sc[k].values()), f'fewest {f(min(c for k in sc for c in sc[k].values()))}', F)
@@ -104,6 +105,15 @@ for k, nm in (('deaths', 'Traffic deaths'), ('serious', 'Serious injuries'), ('p
 b = [z for z in G['deaths']['years'] if z in G['crash_deaths']['years'] and not near(G['deaths']['years'][z], G['crash_deaths']['years'][z], .2)]
 ok('The city’s death count and police crash reports agree within 20%', not b, f'apart in {b}' if b else '', F, 'look')
 
+F = 'tracker/crashes.json'
+if os.path.exists(F):
+    CM = J(F); CR = CM['rows']; kl, hu = sum(r[2] for r in CR) + CM['noplace'][0], sum(r[3] for r in CR) + CM['noplace'][1]
+    ok('Every crash on the map is in Chicago', sum(ward(r[0], r[1]) is None and not close(r[0], r[1]) for r in CR) <= len(CR) * .002, f'{f(len(CR))} crashes', F)
+    ok('Every crash on the map has someone killed or seriously hurt', all(r[2] + r[3] > 0 for r in CR), '', F)
+    ok('The crash map covers exactly 12 months', 363 <= age(CM['since']) - age(CM['through']) <= 366, f'{CM["since"]} to {CM["through"]}', F)
+    ok('Serious injuries on the map are close to the yearly totals', near(hu, G['serious']['years'][p] if isinstance(G['serious'].get('years'), dict) else G['serious']['ytd'], .12), f'{f(hu)} on the map', F)
+    ok('Crashes left off the map for having no location are under 3%', CM['noplace'][0] + CM['noplace'][1] <= .03 * (kl + hu), f'{sum(CM["noplace"])} people', F)
+    ok('The crash map is less than two weeks old', age(CM['through']) <= 14, f'through {CM["through"]}', F, 'look')
 # ---------------------------------------------------------------- money
 section('City budget'); F = 'budget/data/budget.json'; B = J(F); by = B['years']; ly = sorted(by)
 ok('City money plus grants makes the whole budget, every year', all(near(by[z]['local'] + by[z].get('grants', 0), by[z]['total'], .02) for z in by if by[z].get('grants')), '', F)

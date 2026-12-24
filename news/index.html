@@ -35,7 +35,8 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 .item .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .item .ph img.logo{width:44px;height:44px;object-fit:contain}
 .item .ph .ini{font-weight:700;font-size:20px;color:var(--sc-navy)}
-.item .ph img.topic{object-fit:contain;padding:6px;box-sizing:border-box;background:linear-gradient(180deg,#f6f8f5,#e8ede7)}
+.item .ph img.tart{object-fit:cover;background:linear-gradient(180deg,#eaf4f9,#cfe5f0)}
+.item .ph img.tart.ic,.item.lead .ph img.tart{object-fit:contain;padding:4px;box-sizing:border-box}
 .item.lead{grid-template-columns:1fr;padding:0;overflow:hidden}
 .item.lead .ph{width:100%;height:auto;aspect-ratio:16/8;border-radius:0}
 .item.lead .tx{padding:4px 18px 16px}
@@ -97,6 +98,7 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
   <p class="fine" id="srcs"></p></div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
+<script src="/shape/newsart.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -107,12 +109,10 @@ const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const host = u => { try { return new URL(u).origin; } catch (e){ return ""; } };
 const ini = s => s.split(/\s+/).filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("");
 // the story's own picture (loaded from the outlet), else a clay picture for its topic
-const TOPIC_ART = [["bears", "stadium.webp"], ["transit", "progress/transit.webp"], ["budget", "budget.webp"], ["zoning", "progress/zoning.webp"], ["housing", "progress/homes.webp"], ["development", "progress/projects.webp"], ["policy", "progress/decisions.webp"]];
-const topicArt = i => "/shape/art/" + ((TOPIC_ART.find(([g]) => (i.g || []).includes(g)) || [0, "news.webp"])[1]);
 function pic(i){
-  const src = topicArt(i);
-  if (i.i) return `<img src="${esc(i.i)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.className='topic';this.src='${src}'">`;
-  return `<img class="topic" src="${src}" alt="" loading="lazy">`;
+  const {src, cls} = scNewsArt(i);
+  if (i.i) return `<img src="${esc(i.i)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.className='${cls}';this.src='${src}'">`;
+  return `<img class="${cls}" src="${src}" alt="" loading="lazy">`;
 }
 const myWard = window.SCWard ? SCWard.get() : 0;
 function render(){

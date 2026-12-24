@@ -32,10 +32,12 @@ document.querySelectorAll("ol.dl li[data-date]").forEach((e, i, all) => { const 
 (function(){ const sel = document.getElementById("zipSel"), out = document.getElementById("zipOut"); if (!sel) return;
   const D = JSON.parse(document.getElementById("zipData").textContent), usd = v => v == null ? "–" : "$" + v.toLocaleString("en-US"), BR = ["Studio", "One bedroom", "Two bedrooms", "Three bedrooms", "Four bedrooms"];
   const show = () => { const d = D[sel.value]; if (!d) return; const up = Math.round(100 * (d.r[2] / d.r19 - 1));
-    out.innerHTML = '<div class="facts">' + d.r.map((v, i) => "<div><b>" + usd(v) + "</b><span>" + BR[i] + ", fiscal 2027</span></div>").join("") + "</div>"
+    out.innerHTML = '<h3>Rent in ' + sel.value + ', fiscal 2027</h3><div class="hb">' + d.r.map((v, i) => '<div style="grid-template-columns: minmax(0, 118px) minmax(0, 1fr) auto;"><span>' + BR[i] + '</span><div class="tr"><i style="width: ' + Math.round(100 * v / Math.max(...d.r)) + '%;"></i></div><b>' + usd(v) + '</b></div>').join("") + "</div>"
       + '<p class="sub" style="margin-top:12px">A two-bedroom in ' + sel.value + " was figured at " + usd(d.r19) + " for fiscal 2019, so the figure is " + (up >= 0 ? "up " : "down ") + Math.abs(up) + "% in eight years."
       + (d.p == null ? " There is no house price index for this ZIP code." : " House prices there " + (d.p >= 0 ? "rose " : "fell ") + Math.abs(d.p) + "% from 2019 to 2025.") + "</p>"; };
-  sel.addEventListener("change", show); show(); })();
+  const Z = [...document.querySelectorAll(".zmap [data-z]")], mark = () => Z.forEach(p => { const on = p.dataset.z === sel.value; p.classList.toggle("on", on); if (on) p.parentNode.appendChild(p); }); let tap = null;
+  Z.forEach(p => { const go = () => { sel.value = p.dataset.z; show(); mark(); }; p.addEventListener("click", go); p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); });
+  sel.addEventListener("change", () => { show(); mark(); }); show(); mark(); })();
 /* Embed: copy an iframe or a link for this chart */
 document.querySelectorAll(".embb").forEach(b => b.addEventListener("click", () => {
   const id = b.dataset.emb, card = b.closest(".card"), src = location.origin + "/embed/" + id + "/", h = Math.max(320, Math.round(card.offsetHeight + 70));
