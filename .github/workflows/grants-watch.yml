@@ -1,8 +1,8 @@
-# Weekly: has any program page the grants finder cites changed? (tools/grants/watch.py)
+# Every morning: has any program page the grants finder cites changed? (tools/grants/watch.py)
 name: Grants watch
 on:
   workflow_dispatch:
-  schedule: [{cron: '17 13 * * 1'}]
+  schedule: [{cron: '17 13 * * *'}]
   push:
     branches: [main]
     paths: ['tools/grants/**', '.github/workflows/grants-watch.yml']
@@ -23,3 +23,9 @@ jobs:
           git add tools/raw/grants
           git commit -m "Grants watch" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done; exit 1
+      # the site reads the flags: a program whose own page says it's closed shows as closed
+      - name: Site
+        run: |
+          cp tools/raw/grants/flags.json /tmp/flags.json; git fetch -q origin shape-v1; git checkout -q -B shape-v1 origin/shape-v1
+          cp /tmp/flags.json grants/data/flags.json; git add grants/data/flags.json; git commit -m "Grants flags" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin shape-v1 && git push origin HEAD:shape-v1 && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done; exit 1
