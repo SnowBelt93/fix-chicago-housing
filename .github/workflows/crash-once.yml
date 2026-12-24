@@ -1,9 +1,9 @@
-# One download of the crash map's data on its own branch (never merged; the daily tracker job does this after launch).
-name: Crash map data
+# One test run of the grants watcher on this scratch branch (never merged).
+name: Grants watcher test
 on:
   push:
     branches: [crash-data]
-    paths: ['tools/tracker/crash_map.py']
+    paths: ['tools/grants/watch.py']
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/tracker/crash_map.py
+        with: {fetch-depth: 0}
+      - run: python3 tools/grants/watch.py
       - run: |
           git config user.name github-actions; git config user.email github-actions@github.com
-          git add -f tracker/crashes.json; git commit -m "Crash map data"; git push
+          git add tools/raw/grants; git commit -m "Grants flags test"; git push
