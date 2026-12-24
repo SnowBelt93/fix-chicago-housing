@@ -1,0 +1,18 @@
+# One download of the crash map's data on its own branch (never merged; the daily tracker job does this after launch).
+name: Crash map data
+on:
+  push:
+    branches: [crash-data]
+    paths: ['tools/tracker/crash_map.py']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tracker/crash_map.py
+      - run: |
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add -f tracker/crashes.json; git commit -m "Crash map data"; git push
