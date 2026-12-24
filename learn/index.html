@@ -110,38 +110,22 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 /* Nov 8: one hover rule for everything you can open (see shape.css) */
 @media (hover:hover){ .involve a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background-color .15s ease} .involve a:hover{transform:translateY(-2px);border-color:var(--sc-navy,#2b5da0) !important;box-shadow:0 6px 16px rgba(43,93,160,.14) !important} }
 @media (prefers-reduced-motion:reduce){ .involve a:hover{transform:none} }
-/* Dec. 23, 2026: the page is an L ride. Two lines, thirteen stops; a stop lights up once you've tried its question (kept in this browser). */
-html body main.lrn{padding-top:0 !important}
-.ride{position:relative;width:100vw;margin:0 calc(50% - 50vw) 30px;height:clamp(290px,40vh,370px);background:#cfe3ec;overflow:hidden}.ride .scene{position:absolute;inset:0}.ride svg{display:block}
-.rcard{position:absolute;left:max(20px,calc(50vw - 566px));top:20px;max-width:min(430px,calc(100vw - 32px));box-sizing:border-box;background:rgba(255,255,255,.94);border-radius:16px;padding:16px 20px 17px}.rcard h1{font-size:clamp(27px,3.4vw,38px);margin:0 0 6px}.rcard p{margin:0;font-size:15.5px;line-height:1.45;color:var(--sc-ink2)}
-.stn{cursor:pointer}.stn:hover .lamp,.stn:focus-visible .lamp{transform:scale(1.25)}.stn:focus-visible{outline:none}.stn:focus-visible .lamp{stroke:#41b6e6}.lamp{transform-box:fill-box;transform-origin:center;transition:transform .2s cubic-bezier(.3,1.6,.5,1),fill .3s}
-#trn{transition:transform 1.8s cubic-bezier(.45,.05,.25,1)}
-.ln{--c:var(--sc-navy);margin:0 0 34px}.ln.tr{--c:#1f7a45}
-.lnh{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px}.lnh i{width:34px;height:14px;border-radius:3px;background:var(--c)}
-.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 0}.tr .stops{grid-template-columns:repeat(4,minmax(0,1fr))}
-.stp{position:relative;min-width:0;scroll-margin-top:calc(var(--sc-head) + 14px)}
-.stp .topen{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.stp .topen::after{content:"";position:absolute;inset:0;border-radius:14px}.stp .topen:focus-visible::after{outline:3px solid #41b6e6;outline-offset:-2px}
-.stp .art{border-radius:14px 14px 0 0}
-/* a stop: picture, then the platform sign with the line running through its lamp */
-.stp.shut{padding:0 9px}.stp.shut .art{margin:0;height:170px;object-fit:cover}.tr .stp.shut .art{height:140px}
-.stp.shut::before{content:"";position:absolute;left:0;right:0;top:177px;height:9px;background:var(--c)}.tr .stp.shut::before{top:147px}
-.stp{display:flex;flex-direction:column}.stp:not(.shut){display:block}.stp.shut h2{flex:1}
-.stp h2{position:relative;margin:0;font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
-.stp.shut h2{margin-top:23px;background:var(--c);color:#fff;border-radius:0 0 14px 14px;padding:25px 16px 16px;min-height:88px;box-sizing:border-box;transition:background-color .15s}.stp.shut h2::before{content:"";position:absolute;left:14px;top:-24px;width:25px;height:25px;box-sizing:border-box;border-radius:50%;background:#fff;border:5px solid #1a1d21;transition:background-color .3s}
-.stp.shut.done h2::before{background:#e4002b;border-color:#fff;box-shadow:0 0 0 3px #e4002b}
-@media (hover:hover){ .stp.shut:hover .art{filter:brightness(1.05)}.stp.shut:hover h2{background:#1a1d21} }
-.stp:not(.shut){grid-column:1/-1;margin:0 9px;background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:0 0 22px;overflow:hidden}
-.stp:not(.shut) .art{margin:0;border-radius:0;max-height:300px;object-fit:cover}.stp:not(.shut) h2{background:var(--c);color:#fff;font-size:24px;padding:16px 24px 17px;margin-bottom:20px}.stp:not(.shut) .topen::after{inset:auto 22px auto auto;top:22px;width:22px;height:22px;background:#fff;border-radius:0;clip-path:polygon(10% 0,50% 38%,90% 0,100% 10%,62% 50%,100% 90%,90% 100%,50% 62%,10% 100%,0 90%,38% 50%,0 10%)}.stp:not(.shut) .topen span{padding-right:44px;display:block}
-.tb{padding:0 24px}.tb[hidden]{display:none}.stp .why > summary{font-size:15px;font-weight:600;color:var(--sc-navy);cursor:pointer;padding:10px 0}
-.involve{margin-top:0}.involve a{display:flex !important;align-items:center;min-height:54px;background:#fff}
-@media (max-width:980px){ .stops,.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}.hs .stp:last-child.shut{grid-column:1/-1}.tr .stp.shut .art{height:170px}.tr .stp.shut::before{top:177px} }
-@media (max-width:620px){
-  .ride{height:300px;margin-bottom:22px}.rcard{left:12px;right:12px;top:12px;max-width:none;padding:12px 16px 13px}.rcard p{font-size:14.5px}
-  .lnh{font-size:21px;margin-bottom:12px}.stops,.tr .stops{gap:16px 0;margin:0 -6px}.stp.shut{padding:0 6px}
-  .stp.shut .art,.tr .stp.shut .art{height:92px}.stp.shut::before,.tr .stp.shut::before{top:98px;height:8px}.stp.shut h2{margin-top:20px;font-size:15px;line-height:1.24;padding:20px 12px 13px;min-height:97px}.stp.shut h2::before{width:22px;height:22px;top:-21px;left:11px;border-width:4px}
-  .stp:not(.shut){margin:0 6px}.stp:not(.shut) h2{font-size:19px;padding:13px 16px 14px;margin-bottom:16px}.tb{padding:0 16px}.stp:not(.shut) .topen::after{right:16px;top:17px;width:18px;height:18px}
-}
-@media (prefers-reduced-motion:reduce){ #trn,.lamp{transition:none} }
+/* Dec. 23, 2026: a wall of pictures. No frames: each scene stands on the page with its question under it, and opens in place. */
+.lhead{margin:16px 0 40px}.lhead h1{font-size:60px;letter-spacing:-.045em;font-weight:600;line-height:.98;margin:0}
+.ln{margin:0 0 56px}.lnh{font-size:26px;font-weight:600;letter-spacing:-.025em;margin:0 0 22px;padding-top:14px;border-top:2px solid var(--sc-ink)}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 40px}.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stp{position:relative;min-width:0;scroll-margin-top:12px !important}
+.stp .topen{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.stp .topen::after{content:"";position:absolute;inset:0}.stp .topen:focus-visible::after{outline:3px solid #41b6e6;outline-offset:6px}
+.stp.shut{display:flex;flex-direction:column}.stp.shut .art{margin:0;background:none;border-radius:0;aspect-ratio:2.6;object-fit:contain;object-position:0 100%}
+.stp h2{margin:0;font-weight:600;letter-spacing:-.02em}.stp.shut h2{font-size:21px;line-height:1.22;margin-top:14px;max-width:17em;text-wrap:balance}.tr .stp.shut h2{font-size:25px}
+@media (hover:hover){.stp.shut:hover h2{color:var(--sc-navy);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+.stp:not(.shut){grid-column:1/-1;background:#fff;padding:34px 36px;margin:0 -36px}.stp:not(.shut) .art{display:none}
+.stp:not(.shut) h2{font-size:38px;line-height:1.06;letter-spacing:-.035em;margin-bottom:22px}.stp:not(.shut) .play{border:0;padding:0;background:none;border-radius:0;margin:0 0 20px}
+.stp:not(.shut) .topen{padding-right:44px;position:relative}.stp:not(.shut) .topen::after{inset:auto 0 auto auto;top:6px;width:22px;height:22px;background:var(--sc-ink);clip-path:polygon(10% 0,50% 38%,90% 0,100% 10%,62% 50%,100% 90%,90% 100%,50% 62%,10% 100%,0 90%,38% 50%,0 10%)}
+.tb p{max-width:46em}.tb[hidden]{display:none}.stp .why > summary{font-size:15px;font-weight:600;color:var(--sc-navy);cursor:pointer;padding:10px 0}
+.lrn .involve{display:block;margin:0;padding:0}.lrn .involve a{display:table;border:0 !important;background:none;box-shadow:none !important;transform:none !important;color:var(--sc-navy);font-size:19px;line-height:1.3;padding:9px 0}.lrn .involve a b{font-size:inherit}.involve a b{font-weight:500}.involve a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:980px){.stops,.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 26px}.stp:not(.shut){margin:0 -16px;padding:24px 16px}}
+@media (max-width:620px){.lhead{margin:4px 0 26px}.lhead h1{font-size:44px}.ln{margin-bottom:40px}.stops,.tr .stops{gap:26px 18px}.stp.shut h2,.tr .stp.shut h2{font-size:17px;margin-top:9px}.stp.shut .art{aspect-ratio:2.3}.stp:not(.shut) h2{font-size:27px;margin-bottom:16px}.hs .stp:last-child.shut{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -151,11 +135,8 @@ html body main.lrn{padding-top:0 !important}
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main class="sc-main lrn">
-  <section class="ride" aria-label="Your ride">
-    <div class="scene" id="ride"></div>
-    <div class="rcard"><h1>Learn, stop by stop</h1><p id="rsay">Thirteen questions about how Chicago works. Guess at one and its stop lights up.</p></div>
-  </section>
-  <section class="ln hs" aria-label="Housing Line"><h2 class="lnh"><i></i>Housing Line</h2>
+  <div class="lhead"><h1>Learn how Chicago works</h1></div>
+  <section class="ln hs" aria-label="Housing"><h2 class="lnh">Housing</h2>
 <div class="stops">
 <section class="stp" id="shortage"><h2>How fast does Chicago need to build?</h2><img class="art" src="/shape/art/learn/shortage.webp" width="1671" height="720" alt="" loading="lazy" decoding="async">
 <div class="play" id="pShort">
@@ -243,7 +224,7 @@ html body main.lrn{padding-top:0 !important}
 <p>Six in 10 of Chicago's buildings with a known year went up before 1940, the years of the two-flats, three-flats and courtyard buildings that today's zoning often wouldn't allow. The city's population peaked at 3.6 million in 1950.</p>
 <p class="src">Sources: Cook County Assessor (year built) · U.S. Census Bureau, decennial counts · <a href="/history/">Chicago then and now: Sources</a></p></section>
 </div></section>
-<section class="ln tr" aria-label="Transit Line"><h2 class="lnh"><i></i>Transit Line</h2>
+<section class="ln tr" aria-label="Transit"><h2 class="lnh">Transit</h2>
 <div class="stops">
 <section class="stp" id="modes"><h2>What can $2 billion of transit buy?</h2><img class="art" src="/shape/art/learn/modes.webp" width="1800" height="689" alt="" loading="lazy" decoding="async">
 <div class="play" id="pModes">
@@ -283,7 +264,7 @@ html body main.lrn{padding-top:0 !important}
 <p class="src">Sources: <a href="https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f" target="_blank" rel="noopener">CTA ridership data</a> · <a href="/transit/" target="_blank" rel="noopener">Expand Chicago Transit: Sources</a></p></section>
 </div></section>
 <div data-ad="learn"></div>
-  <h2 class="lnh plain">Get off here and do something</h2>
+  <h2 class="lnh">Get involved</h2>
   <div class="involve">
       <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener"><b>Find your alderperson</b></a>
       <a href="/wards/"><b>See what's up for a vote</b></a>
@@ -380,27 +361,6 @@ document.querySelectorAll(".stp").forEach(t => {
 });
 const openHash = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && t.open_) t.open_(true); };
 addEventListener("hashchange", openHash); openHash();
-/* the ride: a stop counts once you touch its question */
-const TOP = [...document.querySelectorAll(".stp")], K = "sc-learn-done"; let DN = new Set(); try { DN = new Set(JSON.parse(localStorage.getItem(K) || "[]")); } catch (e){}
-const tr_ = t => window.scTr ? scTr(t) : t;
-function ride(){
-  const el = $("ride"), W = el.clientWidth, H = el.clientHeight, sm = W < 620, k = sm ? .8 : 1.15, deck = H - (sm ? 74 : 92), n = TOP.length, pad = sm ? 22 : Math.max(60, (W - 1240) / 2 + 40), at = i => pad + (W - 2 * pad) * i / (n - 1), R = (x, y, w, h, f, m = "") => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" ${m}/>`;
-  const col = i => TOP[i].closest(".tr") ? "#1f7a45" : "#2b5da0"; let g = `<defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ea"/><stop offset="1" stop-color="#f0f5f5"/></linearGradient></defs>` + R(0, 0, W, H, "url(#rs)");
-  const s = sm ? 1.2 : Math.max(1.6, W / 1000), iw = 1510 * s, ih = 120 * s; for (let x = -(iw - W) / 2 - (iw > W ? 0 : iw); x < W; x += iw) g += `<image href="/shape/art/row.svg" x="${x}" y="${H - 16 - ih}" width="${iw}" height="${ih}" opacity=".75"/>`;
-  g += R(0, H - 18, W, 18, "#cfc7b6") + R(0, H - 18, W, 3, "#e9e1d1");
-  for (let x = 14; x < W; x += sm ? 46 : 64) g += R(x, deck + 12 * k, 5 * k, H - deck - 12 * k - 12, "#59656f") + R(x - 1, H - 16, 7 * k, 5, "#8f8573") + `<path d="M${x + 2.5 * k} ${deck + 26 * k}l${-12 * k} ${-14 * k}M${x + 2.5 * k} ${deck + 26 * k}l${12 * k} ${-14 * k}" stroke="#59656f" stroke-width="${2.2 * k}"/>`;
-  g += R(0, deck + 3, W, 10 * k, "#6d7984") + R(0, deck + 3, W, 2.4, "#8d99a4") + R(0, deck, W, 3, "#4b3b2f");
-  for (let i = 0; i < n - 1; i++) g += R(at(i), deck + 5.6 * k, at(i + 1) - at(i), 4.6 * k, col(i + 1));
-  g += `<g id="trn">${train(k)}</g>`;
-  TOP.forEach((t, i) => { const x = at(i), w = sm ? 17 : 52, done = DN.has(t.id); g += `<g class="stn" tabindex="0" role="link" data-i="${i}" aria-label="${t.querySelector("h2").textContent}${done ? ", done" : ""}"><title>${t.querySelector("h2").textContent}</title>` + R(x - w / 2 - 3, deck - 46 * k, w + 6, 60 * k, "transparent") + R(x - w / 2, deck - 1, w, 4, "#e9e1d1") + (sm ? "" : R(x - w / 2 + 5, deck - 40 * k, 2.6, 40 * k, "#4b5661") + R(x + w / 2 - 8, deck - 40 * k, 2.6, 40 * k, "#4b5661") + `<path d="M${x - w / 2 - 3} ${deck - 39 * k}L${x - w / 2 + 5} ${deck - 46 * k}H${x + w / 2 - 5}L${x + w / 2 + 3} ${deck - 39 * k}Z" fill="${done ? "#e4002b" : "#7d8a96"}"/>`) + `<circle class="lamp" cx="${x}" cy="${deck + 8 * k}" r="${sm ? 7 : 9.5}" fill="${done ? "#e4002b" : "#fff"}" stroke="${done ? "#fff" : "#1a1d21"}" stroke-width="${sm ? 2.6 : 3.4}"/></g>`; });
-  const had = $("trn") && el._p; el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
-  let nx = TOP.findIndex(t => !DN.has(t.id)); if (nx < 0) nx = n - 1; const L = (sm ? 74 : 178) * k, p = Math.max(4, Math.min(W - L - 4, at(nx) - L / 2)), T = $("trn"), set = v => { T.style.transform = `translate(${v}px,${deck}px)`; }; set(el._p === undefined ? -L - 20 : el._p); T.getBoundingClientRect(); el._p = p; requestAnimationFrame(() => set(p));
-  el.querySelectorAll(".stn").forEach(q => { const go = () => TOP[+q.dataset.i].open_(true); q.onclick = go; q.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }; });
-  $("rsay").textContent = !DN.size ? "Thirteen questions about how Chicago works. Guess at one and its stop lights up." : DN.size < n ? `${DN.size} of ${n} stops done.` : "All 13 stops done. End of the line."; }
-function train(k){ const sm = innerWidth < 620, n = sm ? 2 : 4, w = (sm ? 36 : 43) * k, h = (sm ? 15 : 19) * k; let g = ""; for (let i = 0; i < n; i++){ const x = i * (w + 1.6 * k); g += `<rect x="${x}" y="${-h - 4 * k}" width="${w}" height="${h}" rx="${2 * k}" fill="#dfe5ea"/><rect x="${x}" y="${-h - 4 * k}" width="${w}" height="${2.4 * k}" rx="${k}" fill="#aeb8c2"/><rect x="${x + 1.4 * k}" y="${-h * .82 - 4 * k}" width="${w - 2.8 * k}" height="${h * .4}" fill="#3a4d5e"/><rect x="${x}" y="${-7.4 * k}" width="${w}" height="${1.6 * k}" fill="#2b5da0"/>`; for (const d of [.24, .66]) g += `<rect x="${x + w * d}" y="${-h * .86 - 4 * k}" width="${w * .1}" height="${h * .8}" fill="#c3ccd4" stroke="#8d99a4" stroke-width=".6"/>`; for (const c of [.14, .27, .73, .86]) g += `<circle cx="${x + w * c}" cy="${-2.4 * k}" r="${2.2 * k}" fill="#2a333c"/>`; } return g; }
-const mark = t => { if (DN.has(t.id)) return; DN.add(t.id); t.classList.add("done"); try { localStorage.setItem(K, JSON.stringify([...DN])); } catch (e){} ride(); };
-TOP.forEach(t => { t.classList.toggle("done", DN.has(t.id)); const pl = t.querySelector(".play"); if (pl) for (const ev of ["click", "input"]) pl.addEventListener(ev, e => { if (e.isTrusted && e.target.closest("button,input,a")) mark(t); }); });
-let rw = 0; new ResizeObserver(() => { const w = $("ride").clientWidth; if (w !== rw){ rw = w; ride(); } }).observe($("ride"));
 </script>
 </body>
 </html>

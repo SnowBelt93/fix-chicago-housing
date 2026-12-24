@@ -11,6 +11,8 @@ T = {
   'Compare them in a table': ('Compararlos en una tabla', '用表格比较', 'Porównaj w tabeli'), 'Share picture': ('Compartir imagen', '分享图片', 'Udostępnij obraz'), 'Save picture': ('Guardar imagen', '保存图片', 'Zapisz obraz'), 'Copy link': ('Copiar enlace', '复制链接', 'Kopiuj link'),
   'Each dot is a building permitted since 2023. Bigger dots have more homes.': ('Cada punto es un edificio permitido desde 2023. Los más grandes tienen más viviendas.', '每个点代表2023年以来获批的一栋楼，点越大住房越多。', 'Każda kropka to budynek z pozwoleniem od 2023 r. Większe mają więcej mieszkań.'),
   'Since this Council took office in May 2023.': ('Desde que este Concejo asumió en mayo de 2023.', '自本届市议会2023年5月就任以来。', 'Odkąd ta Rada objęła urząd w maju 2023 r.'),
+  'Learn how Chicago works': ('Aprende cómo funciona Chicago', '了解芝加哥如何运作', 'Dowiedz się, jak działa Chicago'), 'Get involved': ('Participa', '参与进来', 'Włącz się'),
+  'Tap a ward to open it.': ('Toca un distrito para abrirlo.', '点选一个选区即可打开。', 'Dotknij okręgu, aby go otworzyć.'),
   'for scale': ('para comparar', '比例参照', 'dla skali'), '¼ mile · every model at the same scale': ('¼ de milla · todas las maquetas a la misma escala', '¼英里 · 所有模型同一比例', '¼ mili · wszystkie modele w tej samej skali'),
 }
 R = [

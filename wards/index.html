@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kaushan+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
 <script src="/shape/ward.js"></script>
@@ -81,38 +81,34 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .subcal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--sc-line);font-size:14px;color:var(--sc-ink2)}
 .subcal span{flex:1 1 220px}
 .subcal .sc-btn{display:inline-flex;align-items:center;text-decoration:none}
-/* the ward postcard (Dec. 23, 2026): the live map is the front, the record is the back, and all 50 sit in a rack below */
-.whead h1{font-size:var(--sc-h1,40px);letter-spacing:-.03em;font-weight:600;line-height:1.05;margin:0 0 14px}.whead .sc-trail{font:500 13.5px/1.4 var(--sc-font);color:var(--sc-mute);margin:0 0 10px}.whead .sc-trail a{color:var(--sc-mute)}
-.find{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.find input{min-width:220px}.hint:empty{display:none}.hint{margin-top:8px}
-.pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;margin:6px 0 12px}
-.pc{margin:0;background:#fffdf8;border-radius:5px;padding:12px;box-shadow:0 1px 2px rgba(40,30,10,.18),0 14px 30px -12px rgba(40,30,10,.32);aspect-ratio:3/2;box-sizing:border-box;min-width:0}.pc.front{transform:rotate(-.7deg)}.pc.back{transform:rotate(.6deg)}
-.pin{position:relative;width:100%;height:100%;overflow:hidden}.front .pin{background:#dcded0}
+/* the top of the page: the ward's name and facts on the left, a plain map running off the right edge (Dec. 23, 2026) */
+body{overflow-x:clip}
+.wtop{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 44px;align-items:stretch}
+.wtop .sc-trail{font:500 13.5px/1.4 var(--sc-font);color:var(--sc-mute);margin:14px 0 18px}.wtop .sc-trail a{color:var(--sc-mute)}
+.wtop h1{font-size:60px;letter-spacing:-.045em;font-weight:600;line-height:.95;margin:0 0 10px}
+.find{display:flex;gap:8px;flex-wrap:wrap}.find select,.find input{flex:1 1 100%;min-width:0;box-sizing:border-box}.hint:empty{display:none}.hint{margin-top:8px}
+.ald{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px}.ald img{width:64px;height:80px;object-fit:cover;object-position:50% 15%;flex:none;background:var(--sc-seg)}
+.to{margin:0 0 4px;font-size:17px;font-weight:600;line-height:1.3}.contact{font-size:14.5px;line-height:1.6}.contact > *{display:block;color:var(--sc-ink2);overflow-wrap:anywhere;text-decoration:none}.contact a{color:var(--sc-navy)}.contact a:hover{text-decoration:underline}
+#facts{list-style:none;margin:24px 0 0;padding:0}#facts li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;align-items:baseline;padding:7px 0}
+#facts b{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums;text-align:right}#facts span{font-size:14.5px;line-height:1.4;color:var(--sc-ink2)}#facts em{display:block;font-style:normal;color:var(--sc-mute)}
+.wact{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:13.5px;color:var(--sc-mute);align-items:center}
+.wmapw{position:relative;margin:var(--mt,-36px) var(--mr,0px) 14px 0;min-height:640px;background:#dfe5ea;overflow:hidden}
 #map{position:absolute;inset:0}#map svg{display:block;width:100%;height:100%;max-width:none}
-#map path.w{fill:#eee2c8;stroke:#fffdf8;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .3s}#map path.w:hover{fill:#e2cf9f}
-#map .st path{fill:none;stroke:#fffdf8;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#map .st text,#map .up text{font-family:var(--sc-font);font-weight:600;pointer-events:none}#map .up,#map .up *{pointer-events:none}#map .up .d{cursor:default;pointer-events:auto}
-.ltr{position:absolute;left:18px;top:12px;pointer-events:none;line-height:1}.ltr span{display:block;font:400 clamp(22px,2.7vw,34px)/1.1 "Kaushan Script",cursive;color:#1f4678;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 8px #fff;margin:0 0 2px 3px;transform:rotate(-3deg);transform-origin:left bottom}
-.ltr b{display:block;font-weight:700;font-size:clamp(46px,6.4vw,84px);letter-spacing:-.035em;color:#e4002b;-webkit-text-stroke:.09em #fffdf8;paint-order:stroke fill;text-shadow:.02em .02em 0 #1f4678,.035em .035em 0 #1f4678,.05em .05em 0 #1f4678,.065em .065em 0 #1f4678,.08em .08em 0 #1f4678}
-#mapall[hidden]{display:none !important}#mapall{position:absolute;right:10px;bottom:10px;min-height:34px !important;background:#fffdf8 !important}
-#mapyr{position:absolute;right:14px;top:10px;font-size:26px;font-weight:700;letter-spacing:-.02em;color:#1f4678;opacity:0;transition:opacity .3s;font-variant-numeric:tabular-nums}#mapyr.on{opacity:1}
-.back .pin{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.msg{padding:6px 18px 4px 8px;border-right:1.5px solid #d9cfb8;min-width:0;display:flex;flex-direction:column}
-.dear{font:400 23px/1.2 "Kaushan Script",cursive;color:#1f4678;margin:0 0 8px}.msg ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.msg li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;border-top:1px solid #ece3cf;padding:7px 0 6px}.msg li:first-child{border-top:0}
-.msg li b{font-size:clamp(20px,2.1vw,27px);font-weight:700;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}.msg li em{font-style:normal;font-size:13px;font-weight:600;color:var(--sc-navy)}.msg li span{grid-column:1/-1;font-size:14px;line-height:1.3;color:var(--sc-ink2)}
-.adr{padding:4px 6px 4px 18px;min-width:0;display:flex;flex-direction:column}.post{display:flex;justify-content:flex-end;align-items:flex-start;position:relative;margin-bottom:auto}
-.mark{position:absolute;right:58px;top:12px;width:190px;max-width:74%;height:auto;transform:rotate(-7deg)}
-.stamp{flex:none;width:96px;height:116px;padding:7px;box-sizing:border-box;background:radial-gradient(circle at 4px 4px,transparent 2.6px,#fff 2.9px) -4px -4px/8px 8px;filter:drop-shadow(0 1px 1.5px rgba(40,30,10,.35))}.stamp i{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(#2b5da0,#41b6e6);position:relative;overflow:hidden}.stamp i svg{width:44px}.stamp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
-.to{margin:14px 0 0;font-size:16.5px;font-weight:600;border-bottom:1.5px solid #d9cfb8;padding:0 0 6px;line-height:1.3}.contact{font-size:14px}.contact > *{display:block;border-bottom:1.5px solid #d9cfb8;padding:7px 0 6px;color:var(--sc-ink2);overflow-wrap:anywhere;text-decoration:none}.contact a{color:var(--sc-navy)}.contact a:hover{text-decoration:underline}
-.pcact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:4px}.pcact p{margin:0;font-size:14px;color:var(--sc-mute)}.pcact div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13.5px;color:var(--sc-mute)}
-.rackw{margin-top:10px}.rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:14px}.rh h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+#map path.w{fill:#edf0f3;stroke:#cbd3da;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .2s}#map path.w:hover{fill:#dbe5f2}
+#map .st path{fill:none;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#map .st text,#map .up text{font-family:var(--sc-font);font-weight:500;pointer-events:none}#map .up,#map .up *{pointer-events:none}#map .up .d{cursor:default;pointer-events:auto}
+#mapall[hidden]{display:none !important}#mapall{position:absolute;right:20px;top:20px}
+#mapyr{position:absolute;left:20px;top:22px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--sc-ink);opacity:0;transition:opacity .3s;font-variant-numeric:tabular-nums}#mapyr.on{opacity:1}
+#mapk{position:absolute;left:20px;bottom:14px;right:20px;margin:0;font-size:13px;color:var(--sc-ink2)}
+.rackw{margin-top:26px}.rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:18px}.rh h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.025em}
 #rackBy{display:flex;flex-wrap:wrap;gap:8px}
-.rack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 10px}.rk{all:unset;box-sizing:border-box;cursor:pointer;background:#fffdf8;border-radius:3px;padding:5px;box-shadow:0 1px 2px rgba(40,30,10,.2),0 5px 10px -6px rgba(40,30,10,.3);transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s;min-width:0}
-.rk svg{display:block;width:100%;aspect-ratio:1/1;height:auto;background:#e6e7dc}.rk span{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:6px 3px 2px;font-size:13px;color:var(--sc-ink2);font-variant-numeric:tabular-nums}.rk span b{font-size:15.5px;color:#e4002b}.rk:hover{transform:translateY(-5px) rotate(-1.6deg);box-shadow:0 12px 20px -8px rgba(40,30,10,.4)}.rk:focus-visible{outline:3px solid var(--sc-navy);outline-offset:2px}.rk.me{outline:3px solid var(--sc-navy)}
-.tfold{margin-top:18px;border-top:1px solid var(--sc-line)}.tfold > summary{padding:14px 0;font-size:15px;font-weight:600;color:var(--sc-ink2);cursor:pointer}.tfold .wrap{background:#fff;border-radius:16px;padding:8px 14px}
+.rack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:26px 18px}.rk{all:unset;box-sizing:border-box;cursor:pointer;min-width:0}
+.rk svg{display:block;width:100%;aspect-ratio:1/1;height:auto}.rk svg path{transition:fill .15s}.rk span{display:block;margin-top:8px;font-size:13.5px;color:var(--sc-ink2);font-variant-numeric:tabular-nums;line-height:1.3}.rk span b{display:block;font-size:14px;font-weight:600;color:var(--sc-ink)}.rk:hover svg path{fill:#e4002b}.rk:focus-visible{outline:3px solid var(--sc-navy);outline-offset:4px}.rk.me span b{color:#e4002b}
+.tfold{margin-top:26px;border-top:1px solid var(--sc-line)}.tfold > summary{padding:14px 0;font-size:15px;font-weight:600;color:var(--sc-ink2);cursor:pointer}.tfold .wrap{background:#fff;padding:8px 14px}
 .noward #rackCard{order:1}.noward #calCard{order:2}.noward [data-ad],.noward #srcs{order:3}
-.shpic{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--sc-line)}
-@media (max-width:1080px){.rack{grid-template-columns:repeat(7,minmax(0,1fr))}}
-@media (max-width:900px){.pcs{grid-template-columns:minmax(0,1fr);max-width:620px;gap:16px}.pc.back{aspect-ratio:auto}.back .pin{min-height:300px}.ltr b{font-size:clamp(52px,13vw,84px)}.ltr span{font-size:clamp(24px,5.6vw,34px)}}
-@media (max-width:620px){.pc{padding:8px}.ltr{left:12px;top:8px}.msg{padding:4px 12px 2px 4px}.adr{padding:2px 2px 2px 12px}.msg li span,.contact{font-size:13px}.stamp{width:74px;height:90px;padding:6px}.mark{right:44px;max-width:80%}.to{font-size:15px}.find input{flex:1 1 170px;min-width:0}.rack{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px}.rk{padding:4px}.msg li b{font-size:19px}.msg li em{font-size:12px}.rk span{font-size:11.5px}.rk span b{font-size:13px}.pcact .sc-btn{flex:1 1 auto}.dear{font-size:20px}}
-@media (prefers-reduced-motion:reduce){.rk{transition:none}.rk:hover{transform:none}}
+.shpic{display:block;width:100%;height:auto;border:1px solid var(--sc-line)}
+@media (max-width:1080px){.rack{grid-template-columns:repeat(7,minmax(0,1fr))}.wtop{grid-template-columns:290px minmax(0,1fr);gap:0 28px}}
+@media (max-width:800px){.wtop{grid-template-columns:minmax(0,1fr)}.wtop .sc-trail{margin:4px 0 12px}.wtop h1{font-size:46px}.wtop{display:flex;flex-direction:column}.wl{display:contents}.wl > *{order:1}.wmapw{order:2;margin:18px var(--mr,-16px) 0;min-height:0;height:min(96vw,460px)}#facts,.wact{order:3 !important}#map{bottom:52px}#mapk{left:0;right:0;bottom:0;height:52px;box-sizing:border-box;padding:9px 16px 0;background:var(--sc-page);line-height:1.35}.ald{margin-bottom:16px}.find select{flex:0 1 128px}.find input{flex:1 1 170px}#facts{margin-top:18px}}
+@media (max-width:620px){.rack{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px}.rk span{font-size:12px;margin-top:5px}.wact .sc-btn{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -122,27 +118,21 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main class="sc-main">
-  <section class="whead">
-    <p class="sc-trail"><a href="/">Home</a> › Your ward</p>
-    <h1>Your ward</h1>
-    <div class="find">
-      <select id="wSel" aria-label="Pick a ward"></select>
-      <input id="addr" type="search" placeholder="Or type your address" autocomplete="street-address" aria-label="Your address">
-      <button class="sc-btn" id="geo">Use my location</button>
-    </div>
-    <div class="hint" id="hint"></div>
-  </section>
-  <section class="pcs" aria-label="Postcard from your ward">
-    <figure class="pc front" id="mapbox"><div class="pin"><div id="map"></div><div class="ltr"><span>Greetings from</span><b id="hTitle">Chicago</b></div><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button><span id="mapyr" aria-hidden="true"></span></div></figure>
-    <div class="pc back"><div class="pin">
-      <div class="msg"><p class="dear" id="dear"></p><ul id="facts"></ul></div>
-      <div class="adr">
-        <div class="post"><svg class="mark" viewBox="0 0 190 84" aria-hidden="true"><g fill="none" stroke="#3d434b" stroke-width="1.6" opacity=".62"><circle cx="42" cy="42" r="38"/><circle cx="42" cy="42" r="25"/><path d="M86 18q13-8 26 0t26 0 26 0 26 0M86 34q13-8 26 0t26 0 26 0 26 0M86 50q13-8 26 0t26 0 26 0 26 0M86 66q13-8 26 0t26 0 26 0 26 0"/></g><path id="pmA" d="M12.5 42a29.5 29.5 0 0 1 59 0" fill="none"/><text font-size="9.4" font-weight="700" letter-spacing="1.2" fill="#3d434b" opacity=".75" translate="no"><textPath href="#pmA" startOffset="50%" text-anchor="middle">CHICAGO, IL</textPath></text><text x="42" y="40" id="pmD" text-anchor="middle" font-size="12" font-weight="700" fill="#3d434b" opacity=".8"></text><text x="42" y="54" id="pmY" text-anchor="middle" font-size="11" font-weight="600" fill="#3d434b" opacity=".8"></text></svg>
-          <span class="stamp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><img id="hPhoto" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true"></i></span></div>
-        <p class="to" id="hAld"></p><div class="contact" id="contact"></div>
+  <section class="wtop">
+    <div class="wl">
+      <p class="sc-trail"><a href="/">Home</a> › Your ward</p>
+      <h1 id="hTitle">Your ward</h1>
+      <div class="ald wardonly"><img id="hPhoto" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true"><div><p class="to" id="hAld"></p><div class="contact" id="contact"></div></div></div>
+      <div class="find">
+        <select id="wSel" aria-label="Pick a ward"></select>
+        <input id="addr" type="search" placeholder="Or type your address" autocomplete="street-address" aria-label="Your address">
+        <button class="sc-btn" id="geo">Use my location</button>
       </div>
-    </div></div>
-    <div class="pcact"><p id="mapk"></p><div class="wardonly"><button class="sc-btn sc-primary" type="button" id="shareBtn">Share this postcard</button><button class="sc-btn" type="button" id="followBtn">Follow this ward</button><span id="followNote"></span></div></div>
+      <div class="hint" id="hint"></div>
+      <ul id="facts"></ul>
+      <div class="wact wardonly"><button class="sc-btn" type="button" id="followBtn">Follow this ward</button><button class="sc-btn" type="button" id="shareBtn">Share</button><span id="followNote"></span></div>
+    </div>
+    <div class="wmapw" id="mapbox"><div id="map"></div><span id="mapyr" aria-hidden="true"></span><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button><p id="mapk"></p></div>
   </section>
   <div class="grid wardonly">
     <section class="card">
@@ -175,7 +165,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
     <div class="subcal"><span>Get every meeting in your own calendar. It updates itself.</span><a class="sc-btn" id="calApple" href="/api/calendar.ics">Apple or Outlook</a><a class="sc-btn" id="calGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
   </section>
   <section class="rackw" id="rackCard">
-    <div class="rh"><h2>All 50 postcards</h2><div class="chips" id="rackBy" role="radiogroup" aria-label="Show on each postcard"><button type="button" role="radio" aria-checked="true" data-k="homes">New homes</button><button type="button" role="radio" aria-checked="false" data-k="aff">Affordable homes</button><button type="button" role="radio" aria-checked="false" data-k="n">Zoning changes</button></div></div>
+    <div class="rh"><h2>All 50 wards</h2><div class="chips" id="rackBy" role="radiogroup" aria-label="What to compare"><button type="button" role="radio" aria-checked="true" data-k="homes">New homes</button><button type="button" role="radio" aria-checked="false" data-k="aff">Affordable homes</button><button type="button" role="radio" aria-checked="false" data-k="n">Zoning changes</button></div></div>
     <div class="rack" id="rack"></div>
     <details class="tfold"><summary>Compare them in a table</summary><div class="wrap"><table class="all" id="all"></table></div></details>
   </section>
@@ -200,6 +190,9 @@ const INFO = {
   permits: ["About permits", `<p>Homes in new-construction building permits, counted the way the <a href="/tracker/">permit tracker</a> counts them (it matches the Census count for Chicago within 1%). The ward comes from the permit record.</p>`],
 };
 document.querySelectorAll(".ib[data-i]").forEach(b => b.onclick = () => info(...INFO[b.dataset.i]));
+/* the map runs to the window's edge and up to the header, whatever the page's own margins are */
+const bleed = () => { const t = document.querySelector(".wtop"), q = t.getBoundingClientRect(), hd = document.querySelector(".sc-head").offsetHeight; t.style.setProperty("--mr", `${q.right - document.documentElement.clientWidth}px`); t.style.setProperty("--mt", `${hd - (q.top + scrollY)}px`); };
+bleed(); addEventListener("resize", bleed); addEventListener("load", bleed);
 /* the ward map. Outlines: /shape/wardshapes.json (the city's ward map on one shared grid, so neighbors meet exactly); wards.json is the
    fallback and still finds the ward for a location. Buildings: the permit tracker's points. Streets and L stops: data/around.json. */
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, WM = {}, SINCE = 2023;
@@ -223,16 +216,16 @@ function wmap(){
   }
   const run = ++wmRun, up = box.querySelector(".up"), st = box.querySelectorAll(".st"); $("mapyr").classList.remove("on"); $("mapk").textContent = "";
   $("mapall").hidden = !W; WM.on = !!W; st.forEach(g => { g.innerHTML = ""; });
-  if (!W){ up.innerHTML = ""; fly(city(), run); $("mapk").textContent = "Tap a ward to get its postcard."; return; }
-  const v = view(W), h = v[3] * .014;      /* the lift: a dark slab under the ward's face, and a soft shadow under that */
-  up.innerHTML = `<path d="${WM.d[W]}" fill="#142a4a" opacity="0" class="sh"/><path d="${WM.d[W]}" fill="#1f4678"/><g class="face"><path d="${WM.d[W]}" fill="#2b5da0" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g class="ds"></g></g>`;
+  if (!W){ up.innerHTML = ""; fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; return; }
+  const v = view(W), h = 0;      /* the lift: a dark slab under the ward's face, and a soft shadow under that */
+  up.innerHTML = `<path d="${WM.d[W]}" fill="none" class="sh"/><path d="${WM.d[W]}" fill="#1f4678"/><g class="face"><path d="${WM.d[W]}" fill="#2b5da0" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g class="ds"></g></g>`;
   const face = up.querySelector(".face"), sh = up.querySelector(".sh"), lift = u => { face.setAttribute("transform", `translate(0 ${-h * u})`); sh.setAttribute("transform", `translate(${h * .9 * u} ${h * 1.1 * u})`); sh.setAttribute("opacity", .22 * u); };
   lift(0); fly(v, run, lift, () => { streets(W); land(W, run, up.querySelector(".ds")); });
   if (!STILL) document.querySelectorAll("#votes .vote").forEach((r, i) => { r.animate([{opacity: 0, transform: "translateX(18px)"}, {opacity: 1, transform: "none"}], {duration: 420, delay: 250 + i * 55, easing: "cubic-bezier(.22,.8,.24,1)", fill: "backwards"});
     r.querySelector(".v").animate([{transform: "scale(.4)", opacity: 0}, {transform: "scale(1.08)", opacity: 1, offset: .7}, {transform: "none", opacity: 1}], {duration: 380, delay: 480 + i * 55, fill: "backwards"}); });
 }
 function fitVB([x0, y0, x1, y1], pad){ const r = $("map").clientWidth / $("map").clientHeight || 1; let w = (x1 - x0) * pad, h = (y1 - y0) * pad; if (w / h < r) w = h * r; else h = w / r; return [(x0 + x1 - w) / 2, (y0 + y1 - h) / 2, w, h]; }
-const shift = (v, x, y) => [v[0] + v[2] * x, v[1] + v[3] * y, v[2], v[3]], city = () => shift(fitVB([0, 0, 300, WM.H], 1.06), -.2, 0), view = w => shift(fitVB(WM.bb[w], 1.5), -.1, -.09),   /* the ward sits low and right, clear of the lettering */
+const shift = (v, x, y) => [v[0] + v[2] * x, v[1] + v[3] * y, v[2], v[3]], city = () => fitVB([0, 0, 300, WM.H], 1.08), view = w => fitVB(WM.bb[w], 1.32),
   setVB = v => WM.svg.setAttribute("viewBox", v.map(x => x.toFixed(3)).join(" "));
 function fly(to, run, step, done){
   const a = WM.vb.slice(), t0 = performance.now(), D = STILL ? 0 : 950;
@@ -245,12 +238,12 @@ function fly(to, run, step, done){
 function streets(w, still){                         /* main streets and L stops for bearings, with each street named once near the edge */
   const g = $("map").querySelector(".st"); if (!AROUND || !WM.on){ return; } const v = view(w), fs = v[2] * 13 / $("map").clientWidth, used = [], In = ([x, y], m) => x > v[0] + v[2] * m && x < v[0] + v[2] * (1 - m) && y > v[1] + v[3] * m && y < v[1] + v[3] * (1 - m);
   const inWard = c => (WM.q[w] || []).some(r => { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > c[1]) !== (r[j][1] > c[1]) && c[0] < (r[j][0] - r[i][0]) * (c[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) k = !k; return k; });
-  let lines = "", names = ""; const ltr = [v[0] + v[2] * .66, v[1] + v[3] * .46], btn = [v[0] + v[2] * .7, v[1] + v[3] * .82], yrb = [v[0] + v[2] * .74, v[1] + v[3] * .2];   /* keep names clear of the lettering, the button and the year */
+  let lines = "", names = ""; const top = v[1] + v[3] * .14, foot = v[1] + v[3] * .92;   /* keep names clear of the button and the year (top) and the note (bottom) */
   for (const [name, paths] of AROUND.streets){ let best = null;
     for (const p of paths){ const q = p.map(WM.P); lines += `<path d="M${q.map(c => c[0].toFixed(2) + "," + c[1].toFixed(2)).join("L")}"/>`;
       for (let i = 1; i < q.length; i++){ const [a, b] = [q[i - 1], q[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (v[2] / 40)));
-        for (let j = 0; j <= n; j++){ const c = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]; if (!In(c, .1) || c[0] < ltr[0] && c[1] < ltr[1] || c[0] > btn[0] && c[1] > btn[1] || c[0] > yrb[0] && c[1] < yrb[1]) continue;
-          const ew = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) * 1.6, L = name.length * fs * .56, B = ew ? [c[0] - L / 2, c[1] - fs * .6, c[0] + L / 2, c[1] + fs * .6] : [c[0] - fs * .8, c[1] - L / 2, c[0] + fs * .8, c[1] + L / 2];
+        for (let j = 0; j <= n; j++){ const c = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]; if (!In(c, .1) || c[1] < top || c[1] > foot) continue;
+          const L = name.length * fs * .56, m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, cs = Math.abs(b[0] - a[0]) / m, sn = Math.abs(b[1] - a[1]) / m, hx = L / 2 * cs + fs * .9 * sn, hy = L / 2 * sn + fs * .9 * cs, B = [c[0] - hx, c[1] - hy, c[0] + hx, c[1] + hy];
           if (B[0] < v[0] || B[2] > v[0] + v[2] || used.some(u => B[0] < u[2] && B[2] > u[0] && B[1] < u[3] && B[3] > u[1])) continue;
           const s = Math.min(c[0] - v[0], v[0] + v[2] - c[0], c[1] - v[1], v[1] + v[3] - c[1]); if (inWard(c)) continue; if (!best || s < best.s) best = {s, c, B, an: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI}; } } }
     if (best && used.length < 9){ used.push(best.B); let an = best.an; if (an > 90) an -= 180; if (an <= -90) an += 180; names += `<text x="${best.c[0].toFixed(2)}" y="${best.c[1].toFixed(2)}" dy=".34em" font-size="${fs.toFixed(3)}" text-anchor="middle" fill="#3d434b" stroke="#fff" stroke-width="${(fs * .3).toFixed(3)}" stroke-linejoin="round" paint-order="stroke" transform="rotate(${an.toFixed(1)} ${best.c[0].toFixed(2)} ${best.c[1].toFixed(2)})">${name}</text>`; } }
@@ -273,11 +266,10 @@ fetch("data/around.json").then(r => r.json()).then(a => { AROUND = a; if (W && W
 function go(w){ W = w; try { history.replaceState(null, "", "#" + w); localStorage.setItem("sc-ward", String(w)); } catch (e){} render(); }
 function render(){
   document.body.classList.toggle("noward", !W); $("wSel").value = W;
-  const nm = w => w.ald.name.replace(/^(.*?), (.*)$/, "$2 $1"), now = new Date(), ph = $("hPhoto"); $("pmD").textContent = now.toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"America/Chicago"}).toUpperCase(); $("pmY").textContent = now.getFullYear(); $("pmD").setAttribute("translate", "no");
+  const nm = w => w.ald.name.replace(/^(.*?), (.*)$/, "$2 $1"), ph = $("hPhoto"); 
   facts();
-  if (!W){   /* nobody picked a ward yet: the whole city's card, instead of showing Ward 1 to everyone */
-    $("hTitle").textContent = "Chicago"; $("hAld").textContent = "Which ward is home?"; ph.hidden = true;
-    $("contact").innerHTML = `<span>Pick it from the list above</span><span>or tap it on the map</span>`; wmap(); renderAll(); return;
+  if (!W){   /* nobody picked a ward yet: the whole city, instead of showing Ward 1 to everyone */
+    $("hTitle").textContent = "Your ward"; ph.hidden = true; wmap(); renderAll(); return;
   }
   const w = D.wards[W - 1];
   $("hTitle").textContent = `Ward ${W}`; $("hAld").textContent = `Alderperson ${nm(w)}`;
@@ -288,7 +280,7 @@ function render(){
     return `<div class="vote"><b>${v.t}</b><span class="v ${c}">${lab}</span><p>${v.yes} Passed ${v.tally}, ${scFmt.month(v.d)}. <a href="${elms(v.id)}" target="_blank" rel="noopener">Record</a></p></div>`; }).join("");
   renderZ(); renderP(); renderM(); wmap(); renderAll(); followUI();
 }
-/* the message on the back, and one number per ward for the rack */
+/* the facts, and one number per ward for the 50 shapes */
 let AFF = null;
 const NUM = { homes: w => w.permits?.homes || 0, aff: w => AFF ? AFF[w.w] || 0 : 0, n: w => w.z.filter(z => z.d >= "2023-05-15").length };
 const rank = k => { const v = NUM[k](D.wards[W - 1]); return 1 + D.wards.filter(x => NUM[k](x) > v).length; }, N0 = n => Math.round(n).toLocaleString("en-US");
@@ -300,32 +292,31 @@ function factList(){
   if (M){ const r = W && M.rows.find(x => x[0] === W); F.push([all ? `$${(M.rows.reduce((t, x) => t + x[2], 0) / 1e6).toFixed(0)}M` : usd(r ? r[2] : 0), "for street projects this year", `${N0(all ? M.rows.reduce((t, x) => t + x[12], 0) : r ? r[12] : 0)} projects`]); }
   return F;
 }
-function facts(){ if (!D) return; $("dear").textContent = W ? "Dear neighbor," : "Dear Chicago,"; $("facts").innerHTML = factList().map(([a, b, c]) => `<li><b>${a}</b>${c ? `<em>${c}</em>` : ""}<span>${b}</span></li>`).join(""); }
+function facts(){ if (!D) return; $("facts").innerHTML = factList().map(([a, b, c]) => `<li><b>${a}</b><span><i style="font-style:normal">${b}</i>${c ? ` <em>${c}</em>` : ""}</span></li>`).join(""); }
 let rackK = "homes";
 function rack(){
   if (!D || !WM.d) return; const mx = Math.max(...D.wards.map(NUM[rackK]), 1), mix = t => { const a = [214, 226, 243], b = [31, 70, 120]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join()})`; };
-  $("rack").innerHTML = D.wards.map(w => { const [x0, y0, x1, y1] = WM.bb[w.w], z = Math.max(x1 - x0, y1 - y0) * 1.16, v = NUM[rackK](w); return `<button type="button" class="rk${w.w === W ? " me" : ""}" data-w="${w.w}" aria-label="Ward ${w.w}: ${N0(v)}"><svg viewBox="${((x0 + x1 - z) / 2).toFixed(2)} ${((y0 + y1 - z) / 2).toFixed(2)} ${z.toFixed(2)} ${z.toFixed(2)}" aria-hidden="true"><path d="${WM.d[w.w]}" fill="${mix(Math.sqrt(v / mx))}" stroke="#fffdf8" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span><b>${w.w}</b>${N0(v)}</span></button>`; }).join("");
-  $("rack").querySelectorAll(".rk").forEach(b => b.onclick = () => { go(+b.dataset.w); document.querySelector(".whead").scrollIntoView({behavior: STILL ? "auto" : "smooth"}); });
+  $("rack").innerHTML = D.wards.map(w => { const [x0, y0, x1, y1] = WM.bb[w.w], z = Math.max(x1 - x0, y1 - y0) * 1.16, v = NUM[rackK](w); return `<button type="button" class="rk${w.w === W ? " me" : ""}" data-w="${w.w}" aria-label="Ward ${w.w}: ${N0(v)}"><svg viewBox="${((x0 + x1 - z) / 2).toFixed(2)} ${((y0 + y1 - z) / 2).toFixed(2)} ${z.toFixed(2)} ${z.toFixed(2)}" aria-hidden="true"><path d="${WM.d[w.w]}" fill="${mix(Math.sqrt(v / mx))}" /></svg><span><b translate="no">${w.w}</b>${N0(v)}</span></button>`; }).join("");
+  $("rack").querySelectorAll(".rk").forEach(b => b.onclick = () => { go(+b.dataset.w); document.querySelector(".wtop").scrollIntoView({behavior: STILL ? "auto" : "smooth"}); });
 }
 $("rackBy").querySelectorAll("button").forEach(b => b.onclick = () => { rackK = b.dataset.k; $("rackBy").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); rack(); });
-/* the postcard as a picture: the ward's map, its buildings and the same facts */
-async function postcard(){
-  const c = document.createElement("canvas"), W0 = 1500, H0 = 1000; c.width = W0; c.height = H0; const x = c.getContext("2d"), tx = t => window.scTr ? scTr(t) : t, B = 34, HM = 700; try { await document.fonts.load('60px "Kaushan Script"'); await document.fonts.load('700 60px "Instrument Sans"'); } catch (e){}
-  x.fillStyle = "#fffdf8"; x.fillRect(0, 0, W0, H0); x.save(); x.beginPath(); x.rect(B, B, W0 - 2 * B, HM); x.clip(); x.fillStyle = "#dcded0"; x.fillRect(B, B, W0 - 2 * B, HM);
-  const [a0, b0, a1, b1] = WM.bb[W], mw = W0 - 2 * B, k = Math.min(mw * .62 / (a1 - a0), HM * .74 / (b1 - b0)), ox = B + mw * .62 - (a0 + a1) / 2 * k, oy = B + HM * .57 - (b0 + b1) / 2 * k, tr = (dx = 0, dy = 0) => x.setTransform(k, 0, 0, k, ox + dx, oy + dy), P = w => new Path2D(WM.d[w]);
-  tr(); x.lineJoin = "round"; for (const w in WM.d){ const p = P(w); x.fillStyle = "#eee2c8"; x.fill(p); x.strokeStyle = "#fffdf8"; x.lineWidth = 2.5 / k; x.stroke(p); }
-  if (AROUND){ x.strokeStyle = "#fffdf8"; x.lineWidth = 5 / k; for (const [, ps] of AROUND.streets) for (const p of ps){ x.beginPath(); p.map(WM.P).forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); } }
-  const me = P(W); x.save(); x.globalAlpha = .2; tr(16, 20); x.fillStyle = "#142a4a"; x.fill(me); x.restore(); for (let i = 0; i <= 12; i += 2){ tr(0, -i); x.fillStyle = "#1f4678"; x.fill(me); } tr(0, -14); x.fillStyle = "#2b5da0"; x.fill(me); x.strokeStyle = "#fff"; x.lineWidth = 4 / k; x.stroke(me);
-  const G0 = G.find(q => q.ward === W); for (const p of (PTS || []).filter(p => p[3] >= SINCE && G0.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => b[2] - a[2])){ const [u, v] = WM.P(p); x.beginPath(); x.arc(u, v, Math.min(46, 7 + 3 * Math.sqrt(p[2])) / k, 0, 7); x.fillStyle = "rgba(155,220,247,.9)"; x.fill(); x.lineWidth = 2 / k; x.stroke(); }
-  x.restore(); x.setTransform(1, 0, 0, 1, 0, 0); x.save(); x.translate(78, 142); x.rotate(-.05); x.font = '400 72px "Kaushan Script", cursive'; x.lineJoin = "round"; x.strokeStyle = "rgba(255,253,248,.92)"; x.lineWidth = 14; x.strokeText(tx("Greetings from"), 0, 0); x.fillStyle = "#1f4678"; x.fillText(tx("Greetings from"), 0, 0); x.restore();
-  const T = tx(`Ward ${W}`); x.font = '700 176px "Instrument Sans", system-ui, sans-serif'; x.letterSpacing = "-6px"; x.lineJoin = "round"; for (let i = 15; i > 0; i--){ x.fillStyle = "#1f4678"; x.strokeStyle = "#1f4678"; x.lineWidth = 12; x.strokeText(T, 72 + i, 308 + i); } x.strokeStyle = "#fffdf8"; x.lineWidth = 16; x.strokeText(T, 72, 308); x.fillStyle = "#e4002b"; x.fillText(T, 72, 308); x.letterSpacing = "0px";
-  const F = factList(), cw = (W0 - 2 * B) / F.length; F.forEach(([a, b, q], i) => { const X = B + i * cw + (i ? 24 : 4); if (i){ x.fillStyle = "#d9cfb8"; x.fillRect(B + i * cw, 772, 2, 130); } x.textAlign = "left"; x.fillStyle = "#1a1d21"; x.font = '700 58px "Instrument Sans", system-ui, sans-serif'; x.fillText(a, X, 818); const aw = x.measureText(a).width; if (q){ x.font = '600 23px "Instrument Sans", system-ui, sans-serif'; x.fillStyle = "#2b5da0"; if (aw + 14 + x.measureText(tx(q)).width < cw - 26) x.fillText(tx(q), X + aw + 14, 818); }
-    x.font = '500 25px "Instrument Sans", system-ui, sans-serif'; x.fillStyle = "#3d434b"; let l = "", y = 856; const t = tx(b), ws = /[\u4e00-\u9fff]/.test(t) ? [...t] : t.split(/(?<= )/); for (const w of ws){ if (x.measureText(l + w).width > cw - 34 && l){ x.fillText(l, X, y); l = ""; y += 31; } l += w; } x.fillText(l, X, y); });
-  x.font = '600 23px "Instrument Sans", system-ui, sans-serif'; x.fillStyle = "#5a6069"; x.fillText(`shapechicago.city/wards/#${W}`, B + 4, 962); x.textAlign = "right"; x.fillText(tx("Not affiliated with the City of Chicago."), W0 - B - 4, 962);
-  const bl = await new Promise(r => c.toBlob(r, "image/png")); return {url: c.toDataURL("image/png"), file: new File([bl], `Ward ${W} postcard.png`, {type: "image/png"})};
+/* the map as a picture to share, with the same facts under it */
+async function picture(){
+  const c = document.createElement("canvas"), W0 = 1500, H0 = 1000; c.width = W0; c.height = H0; const x = c.getContext("2d"), tx = t => window.scTr ? scTr(t) : t, HM = 720, F0 = (w, s) => `${w} ${s}px "Instrument Sans", system-ui, sans-serif`; try { await document.fonts.load(F0(600, 60)); } catch (e){}
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W0, H0); x.save(); x.beginPath(); x.rect(0, 0, W0, HM); x.clip(); x.fillStyle = "#dfe5ea"; x.fillRect(0, 0, W0, HM);
+  const [a0, b0, a1, b1] = WM.bb[W], k = Math.min(W0 * .8 / (a1 - a0), HM * .84 / (b1 - b0)), ox = W0 / 2 - (a0 + a1) / 2 * k, oy = HM / 2 - (b0 + b1) / 2 * k, P = w => new Path2D(WM.d[w]);
+  x.setTransform(k, 0, 0, k, ox, oy); x.lineJoin = "round"; for (const w in WM.d){ const p = P(w); x.fillStyle = "#edf0f3"; x.fill(p); x.strokeStyle = "#cbd3da"; x.lineWidth = 2 / k; x.stroke(p); }
+  if (AROUND){ x.strokeStyle = "#fff"; x.lineWidth = 6 / k; for (const [, ps] of AROUND.streets) for (const p of ps){ x.beginPath(); p.map(WM.P).forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); } }
+  x.fillStyle = "#2b5da0"; x.fill(P(W));
+  const G0 = G.find(q => q.ward === W); for (const p of (PTS || []).filter(p => p[3] >= SINCE && G0.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => b[2] - a[2])){ const [u, v] = WM.P(p); x.beginPath(); x.arc(u, v, Math.min(46, 7 + 3 * Math.sqrt(p[2])) / k, 0, 7); x.fillStyle = "rgba(155,220,247,.9)"; x.fill(); x.lineWidth = 2 / k; x.strokeStyle = "#fff"; x.stroke(); }
+  x.restore();
+  x.fillStyle = "#1a1d21"; x.font = F0(600, 92); x.letterSpacing = "-4px"; x.fillText(tx(`Ward ${W}`), 50, 838); x.letterSpacing = "0px";
+  const F = factList(), X0 = 480, cw = (W0 - 50 - X0) / F.length; F.forEach(([a, b], i) => { const X = X0 + i * cw; x.fillStyle = "#1a1d21"; x.font = F0(600, 44); x.fillText(a, X, 812); x.font = F0(500, 22); x.fillStyle = "#3d434b"; let l = "", y = 846; const t = tx(b), ws = /[\u4e00-\u9fff]/.test(t) ? [...t] : t.split(/(?<= )/); for (const w of ws){ if (x.measureText(l + w).width > cw - 22 && l){ x.fillText(l, X, y); l = ""; y += 28; } l += w; } x.fillText(l, X, y); });
+  x.font = F0(500, 21); x.fillStyle = "#5a6069"; x.fillText(`shapechicago.city/wards/#${W}`, 50, 964); x.textAlign = "right"; x.fillText(tx("Not affiliated with the City of Chicago."), W0 - 50, 964);
+  const bl = await new Promise(r => c.toBlob(r, "image/png")); return {url: c.toDataURL("image/png"), file: new File([bl], `Ward ${W}.png`, {type: "image/png"})};
 }
 $("shareBtn").onclick = async () => {
-  const p = await postcard(), phone = matchMedia("(pointer:coarse)").matches; info("Share this postcard", `<img class="shpic" width="1500" height="1000" alt="Postcard from Ward ${W}" src="${p.url}"><div style="display:flex;gap:8px;margin-top:14px"><button class="sc-btn sc-primary" type="button" id="pcS" style="flex:1">${phone ? "Share picture" : "Save picture"}</button><button class="sc-btn" type="button" id="pcC" style="flex:1">Copy link</button></div>`);
+  const p = await picture(), phone = matchMedia("(pointer:coarse)").matches; info("Share", `<img class="shpic" width="1500" height="1000" alt="Map of Ward ${W}" src="${p.url}"><div style="display:flex;gap:8px;margin-top:14px"><button class="sc-btn sc-primary" type="button" id="pcS" style="flex:1">${phone ? "Share picture" : "Save picture"}</button><button class="sc-btn" type="button" id="pcC" style="flex:1">Copy link</button></div>`);
   $("pcS").onclick = async () => { if (phone && navigator.canShare && navigator.canShare({files: [p.file]})){ try { await navigator.share({files: [p.file]}); return; } catch (e){ if (e.name === "AbortError") return; } } const a = document.createElement("a"); a.href = p.url; a.download = p.file.name; a.click(); };
   $("pcC").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + "/wards/#" + W); $("pcC").textContent = "Copied"; } catch (e){ $("pcC").textContent = "Copy failed"; } setTimeout(() => { if ($("pcC")) $("pcC").textContent = "Copy link"; }, 1600); };
 };
