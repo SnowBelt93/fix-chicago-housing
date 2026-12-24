@@ -131,7 +131,7 @@ dialog.sc-info[open]::backdrop{animation:scFade .24s ease-out}
 dialog.sc-intro{width:min(520px,calc(100vw - 32px));padding:0;overflow:hidden}
 @media (max-width:640px){ dialog.sc-intro{width:100vw} }
 @media (min-width:641px){ dialog.sc-intro{margin:auto;border-radius:20px} }   /* tablets: a centered card, not a left-aligned sheet */
-.sc-intro-art{background:linear-gradient(180deg,#f6f8f5,#e8ede7);aspect-ratio:800/380}
+.sc-intro-art{background:linear-gradient(180deg,#eaf4f9,#cfe5f0);aspect-ratio:800/380}
 .sc-intro-art img{width:100%;height:100%;object-fit:contain;display:block}
 .sc-intro h2{margin:0 0 10px;font-size:22px;letter-spacing:-.01em;font-weight:600}
 .sc-intro p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--sc-ink2)}
@@ -663,7 +663,8 @@ html :is(main,dialog) summary::before{content:"";display:inline-block;flex:none;
    the page top (the blue of our maps and of the Budget and Pensions scenes), a pale blue page under the white cards, and a navy footer
    under the row of buildings. Charts take their subject's color (TONES in tools/progress/build.py). */
 html{overflow-x:clip}body{overflow-x:clip}
-html body main:has(> .sc-pghead,> .lhead,> * > .sc-pghead){position:relative;z-index:0}html body .sc-pghead:not(.dlg *),html body .lhead{position:relative}
+html body main:has(> .sc-pghead,> .lhead,> .wtop,> * > .sc-pghead,> * > * > .sc-pghead){position:relative;z-index:0}html body .sc-pghead:not(.dlg *),html body .lhead{position:relative}
+html body main > .wtop{position:relative}html body main > .wtop::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-140px;height:420px;background:linear-gradient(#a9d3e8 130px,#cfe7f2)}
 html body .sc-pghead:not(.dlg *)::before,html body .lhead::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-140px;bottom:-60px;background:linear-gradient(#a9d3e8 130px,#cfe7f2)}
 html body .sc-pghead :is(.sc-trail,.eyebrow,.sc-updated),html body .sc-pghead :is(.sc-trail,.eyebrow) a{color:#2f4350 !important}
 html body .sc-pghead :is(.sc-trail,.eyebrow) a{text-decoration-color:#6f97ad !important}html body .sc-pghead .sc-lede{color:#22313b !important}

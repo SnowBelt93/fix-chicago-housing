@@ -129,7 +129,7 @@ def bars(vals, labels, fmt=f, short=None, refs=(), partial=False, plabel='', top
 
 def hbars(rows, unit='', maxv=None, w=62, me=None):
     m = maxv or max(abs(r[1]) for r in rows)
-    return '<div class="hb">' + ''.join(f'<div{(" data-w=" + n[5:]) if n.startswith("Ward ") else ""}{" class=me" if n == me else ""} style="grid-template-columns: minmax(0, {w}px) minmax(0, 1fr) auto;"><span>{esc(n)}</span><div class="tr"><i style="width: {max(1.5, 100 * abs(v) / m):.0f}%;"></i></div><b>{t}</b></div>' for n, v, t in rows) + '</div>'
+    return '<div class="hb">' + ''.join(f'<div{(" data-w=" + n[5:]) if n.startswith("Ward ") else ""}{" class=me" if n == me else ""} style="grid-template-columns: minmax(0, {w}px) minmax(0, 1fr) auto;"><span>{esc(n)}</span><div class="tr"><i style="width: {max(1.5, 100 * abs(v) / m) if v else 0:.0f}%;"></i></div><b>{t}</b></div>' for n, v, t in rows) + '</div>'
 
 def split(parts, labels=True):
     tot = sum(p[1] for p in parts)
@@ -440,11 +440,11 @@ def homes():
     if 'Chicago' in C:
         rate = lambda c, y='2025': 1000 * C[c][y]['u'] / C[c][y]['pop']
         rk = sorted(C, key=lambda c: -rate(c)); pos = rk.index('Chicago') + 1; chi = C['Chicago']
-        sub = (SRC['bps'].get('suburbs') or {}); st = sorted(sub.items(), key=lambda kv: -kv[1]['2025']['u'])[:6]
+        sub = (SRC['bps'].get('suburbs') or {}); st = sorted(sub.items(), key=lambda kv: -kv[1]['2025']['u'])[:13]
         peers = card('Chicago next to other big cities', 'Homes permitted in 2025 for every 1,000 residents.',
-                     '<div class="pair"><div>' + hbars([(c, rate(c), f'{rate(c):.1f}') for c in rk], w=96, me='Chicago')
+                     '<div class="pair"><div><h3>Big cities</h3>' + hbars([(c, rate(c), f'{rate(c):.1f}') for c in rk], w=96, me='Chicago')
                      + '</div><div>'
-                     + '<h3>Suburbs with the most new homes</h3>' + hbars([(n, v['2025']['u'], f(v['2025']['u'])) for n, v in st], w=96) + '</div></div>')
+                     + '<h3>Suburbs with the most new homes, total</h3>' + hbars([(n, v['2025']['u'], f(v['2025']['u'])) for n, v in st], w=96) + '</div></div>')
         note += ' The city comparison covers Chicago and 12 of the other 14 largest U.S. cities and uses the Census Building Permits Survey’s yearly place file and the population it carries for each place; Jacksonville, Indianapolis and Charlotte are filed under their county governments there and are left out. New York is its five boroughs added together. Suburbs are Illinois places of 25,000 or more people in the Chicago metro area.'
     h1 = f'So far this year: {f(ytd["homes"])} homes permitted, about {f(d26)} torn down, a net gain of about {f(net26)}.'
     return page('homes', 'Homes', h1, top('homes', 'Homes', h1, f'Permits through {THRU}, 2026, updated every morning · teardowns through {TD_THRU}') + strip + c1 + c2 + c3 + timelines_card() + peers + lostc + c4 + g
@@ -560,12 +560,12 @@ def room_parts():
               '<div class="mapr"><div class="mp">' + wardmap(lambda w: fill[w], 'Map of Chicago’s 50 wards shaded by how many homes today’s zoning allows on empty lots. Most room is on the South and West sides.', {w: 'room for ' + ROOM_BAND[fill[w]] + ' homes on empty lots' for w in fill})
               + key([(t, c, '') for t, c in zip(['Under 500', '500–1,000', '1,000–2,000', '2,000–4,000', '4,000+'], SEQ)]) + '</div><div class="lists"><div><h3>Most room</h3>'
               + hbars([('Ward 28', 6979, '6,979'), ('Ward 20', 6948, '6,948'), ('Ward 16', 6557, '6,557'), ('Ward 27', 5334, '5,334'), ('Ward 24', 5201, '5,201')])
-              + '</div><div><h3>Least room</h3>' + hbars([('Ward 31', 486, '486'), ('Ward 35', 428, '428'), ('Ward 33', 352, '352'), ('Ward 38', 334, '334'), ('Ward 42', 0, '0')], maxv=6979)
+              + '</div><div><h3>Least room</h3>' + hbars([('Ward 31', 486, '486'), ('Ward 35', 428, '428'), ('Ward 33', 352, '352'), ('Ward 38', 334, '334'), ('Ward 42', 0, '0')], maxv=6979) + '</div><div class="facts rmf"><div><b>33,327</b><span>empty private lots outside downtown</span></div><div><b>About 1 in 4</b><span>lots with homes hold more than today’s rules allow</span></div>'
               + '</div></div></div>')
     c3 = ''
     note = ('This counts homes per lot only: height limits, parking rules and what is worth building all cut the real number. Downtown zoning limits floor area instead, and its unused floor area works out to roughly 46,000 to 80,000 more homes at 900 sq ft each; Ward 42 shows no empty-lot room because nearly all of it is downtown zoning. For each lot: the homes its zoning district allows (lot size ÷ the district’s minimum lot area per home) minus the homes there now. Lot sizes are the Cook County Assessor’s; 51,854 of the 110,000 are on lots with a measured size and the rest assume a standard 3,125 sq ft lot. '
             'City-owned and other tax-exempt land, railroads, planned developments, manufacturing districts and parks are left out. Two-flats that an exception allows in some single-family districts are counted as over.')
-    body = (f'<section class="blk sub2" id="room"><h2 class="h2big">Room to grow under today’s zoning</h2></section>' + lede + c1 + st + c2 + c3)
+    body = (f'<section class="blk sub2" id="room"><h2 class="h2big">Room to grow under today’s zoning</h2></section>' + lede + c1 + c2 + c3)
     return body, note, 'Chicago zoning map; Chicago Zoning Ordinance §17-2-0303 and downtown floor-area rules; Cook County Assessor parcels and characteristics; City of Chicago building footprints.'
 
 AFF_WARD = {1: 490, 2: 202, 3: 3921, 4: 2390, 5: 436, 6: 382, 7: 280, 8: 308, 9: 885, 10: 257, 11: 287, 12: 30, 13: 87, 14: 239, 15: 196, 16: 766, 17: 308, 18: 250, 19: 0, 20: 1877, 21: 462, 22: 180, 23: 89, 24: 1063, 25: 359,
@@ -601,8 +601,8 @@ def affordable():
     allw = table(['Ward', 'Homes on the city’s list'], [[f'<a href="/wards/#{w}">Ward {w}</a>', f(v)] for w, v in rk], right=(1,))
     c1 = card('Where they are', 'Affordable rental homes on the city’s list, by ward.',
               '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()}, dots=[(r[3], r[2], round(min(4.6, .9 + math.sqrt(r[0]) / 5), 1)) for r in sorted(AFF['rows'], key=lambda r: -r[0]) if r[2]] if AFF else ())
-              + key([(t, c, '') for _, c, t in BIN] + [('One building on the list; bigger dots have more homes', '#ffcf5c', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;')]) + '</div><div class="lists"><div><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:6]])
-              + '</div><div><h3>Fewest</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[-6:]], maxv=rk[0][1])
+              + key([(t, c, '') for _, c, t in BIN] + [('One building on the list; bigger dots have more homes', '#ffcf5c', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;')]) + '</div><div class="lists"><div><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:12]])
+              + '</div><div><h3>Fewest</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[-12:]], maxv=rk[0][1])
               + '</div></div></div>'
               + f'<details class="all"><summary>All 50 wards</summary>{allw}</details>', emb='affordable-wards')
     c2 = card('Is the number growing?', '', f'<p class="sub">The city’s list cannot say. It gives each building’s address and number of homes but not the year it opened, and the city keeps only its current version (last updated {upd}), so there is no older copy to compare. We check it every day and will show the change when it moves.</p>')
@@ -835,12 +835,12 @@ def projects():
     # the latest headlines that name each project, from the news feed (refreshed every few hours; this page rebuilds every morning)
     try: NW = json.load(open(os.path.join(ROOT, 'news', 'data', 'news.json')))['items']
     except Exception: NW = []
-    KEYS = {'The 78': r'\bThe 78\b', 'Foundry Park': r'Foundry Park', '1901 Project': r'1901 Project|\b1901\b', 'Bronzeville Lakefront': r'Bronzeville Lakefront|Michael Reese',
+    KEYS = {'The 78': r'\bThe 78\b', 'Foundry Park': r'Foundry Park', '1901 Project': r'1901 Project', 'Bronzeville Lakefront': r'Bronzeville Lakefront|Michael Reese',
             'North Union': r'North Union', 'Cabrini-Green': r'Cabrini'}
     news = []
     for n, *_ in PROJ:
         rx = re.compile(KEYS.get(n, re.escape(n)), re.I)
-        hits = sorted([it for it in NW if rx.search(it.get('t', '') + ' ' + it.get('x', ''))], key=lambda it: it['d'], reverse=True)[:2]
+        hits = sorted([it for it in NW if rx.search(it.get('t', '')) or rx.search(re.sub(r'[^.]*\b(?:blocks? from|near|next to|close to)\b[^.]*', '', it.get('x', '')))], key=lambda it: it['d'], reverse=True)[:2]
         if hits: news.append(f'<div class="pnews"><h3>{esc(n)}</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul></div>')
     c2 = card('In the news lately', '', ''.join(news)) if news else ''
     note = f'Each drawing uses the buildings on the project’s own published site plan, at their planned heights (assumed where a plan doesn’t give them); dark buildings are finished.</p><p class="fine note">Home counts are each project’s published plan. “Built so far” counts finished homes only. Each status comes from the dated news story linked with that project, checked {SNAP}; the news list updates every morning.'
@@ -871,7 +871,7 @@ def capital():
         BINS = [(99.5, '#1f4d8f', 'All of it'), (90, '#4f7cb8', '90–99%'), (70, '#9db9de', '70–89%'), (0, '#dbe6f3', 'Under 70%')]
         col = lambda w: next(c for t, c, _ in BINS if pct.get(w, 0) >= t)
         info = {r[0]: f'${r[2] / 1e6:.2f}M committed of $1.5M ({pct[r[0]]:.0f}%) · {r[12]} projects' for r in R}
-        most = sorted(R, key=lambda r: -r[5])[:6]; side = sorted(R, key=lambda r: -r[7])[:6]
+        most = sorted(R, key=lambda r: -r[5])[:12]; side = sorted(R, key=lambda r: -r[7])[:12]
         c3 = card('Ward by ward', 'How much of its 2026 money each ward had committed.',
                   '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by the share of their 2026 street money committed by Sept. 30.', info) + key([(t, c, '') for _, c, t in BINS])
                   + '</div><div class="lists"><div><h3>Most left to commit</h3>' + hbars([(f'Ward {r[0]}', r[5], kd(r[5])) for r in most])
@@ -993,12 +993,12 @@ DECISIONS = [
    'who': 'The Mayor proposes the budget and the City Council passes it. It takes 26 of the 50 alderpeople’s votes.',
    'tiles': [('28 of 34', 'votes on Dec. 23 to skip the usual steps and vote on the majority’s plan. It failed'), ('26', 'votes to pass a budget. It takes 34 to override a veto'), ('30,000+', 'city workers would go unpaid in a shutdown')],
    'sides': [('The Mayor’s revised plan', ['Drops the $25-a-month tax on big employers (Dec. 11)', 'Raises the tax on leased equipment and cloud software from 15% to 20%, about $214 million a year, with breaks for city-permitted events and for businesses under $2 million in sales', 'Raises the city’s tax on Uber and Lyft trips from $1.13 to $1.55', 'Borrows $351 million for police settlements, down from $481 million', 'Cuts 159 positions to save about $10 million']),
-             ('The Council majority’s plan', ['No lease tax increase, and no higher tax on most Uber and Lyft trips; the airport surcharge goes from $5 to $7', '$113.9 million in spending cuts, including $29.9 million from 304 long-empty positions, $15 million from phone lines and office leases, and $7.5 million from skipped raises', '$149.2 million in added revenue', 'Automated parking tickets (Smart Streets) citywide from Jan. 1', 'Puts back 13 Fire Department positions the Mayor’s plan cut'])],
+             ('The Council majority’s plan', ['No lease tax increase, and no higher tax on most Uber and Lyft trips; the airport surcharge goes from $5 to $7', '$113.9 million in spending cuts, including $29.9 million from 304 long-empty positions, $15 million from phone lines and office leases, and $7.5 million from skipped raises', '$149.2 million in added revenue', 'Automated parking tickets (Smart Streets) citywide from Jan. 1', 'Changed Dec. 22: covers a $27.1 million library gap with social media tax money. The Mayor’s office says that money is committed to mental health', 'Puts back 13 Fire Department positions the Mayor’s plan cut'])],
    'dates': [('2026-10-31', 'October', 'The Mayor sends his 2027 budget to the City Council'), ('2026-11-10', 'Nov. 10', '28 alderpeople write that they won’t vote for the plan'), ('2026-12-07', 'Dec. 7', 'Fitch cuts the city’s credit rating two steps to BBB-, one above junk, citing the budget standoff'),
-             ('2026-12-11', 'Dec. 11', 'The Mayor drops the employer tax'), ('2026-12-21', 'Dec. 21', 'The Council majority presents its own plan; the finance committee sets the Mayor’s aside, 22–12'), ('2026-12-22', 'Dec. 23', 'A push to vote on the majority’s plan right away gets 28 votes; it needed 34'), ('2026-12-27', 'Dec. 27', 'Finance Committee meets'), ('2026-12-28', 'Dec. 28', 'Budget Committee meets'), ('2026-12-29', 'Dec. 29', 'Full Council meets: the last day to pass a budget and avoid a shutdown')],
+             ('2026-12-11', 'Dec. 11', 'The Mayor drops the employer tax'), ('2026-12-21', 'Dec. 21', 'The Council majority presents its own plan; the finance committee sets the Mayor’s aside, 22–12'), ('2026-12-22', 'Dec. 23', 'A push to vote on the majority’s plan right away gets 28 votes; it needed 34'), ('2026-12-24', 'Dec. 24', 'The City Council is scheduled to meet at 10 a.m.'), ('2026-12-27', 'Dec. 27', 'Finance Committee at noon; the Council majority has called a special meeting for 1 p.m.'), ('2026-12-28', 'Dec. 28', 'Budget Committee at 9:30 a.m., City Council at 10'), ('2026-12-29', 'Dec. 29', 'Full Council meets: the last day to pass a budget and avoid a shutdown')],
    'weigh': [('Email your alderperson', '/wards/', 'Find your ward, how to reach its office and the Council meetings coming up'), ('Try closing the gap yourself', '/budget/', 'Every tax, cut and one-time option, with what it costs you'), ('Follow the news', '/news/', 'Headlines on the budget from Chicago outlets, updated every few hours')],
-   'sources': [src('WTTW, Dec. 23, 2026', 'https://news.wttw.com/2026/12/23/push-opposition-chicago-city-council-members-force-budget-vote-fails'), src('Chicago Sun-Times, Dec. 21, 2026', 'https://chicago.suntimes.com/city-hall/2026/12/21/city-council-2027-budget-proposal-mayor-brandon-johnson'), src('Block Club Chicago, Dec. 21, 2026', 'https://blockclubchicago.org/2026/12/21/alders-propose-rival-budget-as-last-resort-in-another-rebuke-of-mayor/'), src('WTTW, Dec. 16, 2026', 'https://news.wttw.com/2026/12/16/how-mayor-brandon-johnson-and-his-foes-lost-control-debate-over-chicago-s-2027-budget'), src('Fitch downgrade, Dec. 7, 2026', 'https://sg.finance.yahoo.com/news/fitch-cuts-chicago-credit-rating-223421219.html'), src('CBS Chicago, Nov. 11, 2026', CBS_BUDGET), src('City of Chicago, 2027 Budget Overview', OV27)],
-   'note': 'Both plans can change before a vote. Dollar figures are the ones each side or the outlets above gave; the Council majority hasn’t published a line-by-line version. You can load both plans in the <a href="/budget/">budget simulator</a>.'},
+   'sources': [src('FOX 32, Dec. 23, 2026', 'https://www.fox32chicago.com/news/chicago-alternative-budget-vote-fails-sunday-meeting'), src('City Clerk meeting calendar', 'https://chicityclerkelms.chicago.gov/Meetings/'), src('WTTW, Dec. 23, 2026', 'https://news.wttw.com/2026/12/23/push-opposition-chicago-city-council-members-force-budget-vote-fails'), src('Chicago Sun-Times, Dec. 21, 2026', 'https://chicago.suntimes.com/city-hall/2026/12/21/city-council-2027-budget-proposal-mayor-brandon-johnson'), src('Block Club Chicago, Dec. 21, 2026', 'https://blockclubchicago.org/2026/12/21/alders-propose-rival-budget-as-last-resort-in-another-rebuke-of-mayor/'), src('WTTW, Dec. 16, 2026', 'https://news.wttw.com/2026/12/16/how-mayor-brandon-johnson-and-his-foes-lost-control-debate-over-chicago-s-2027-budget'), src('Fitch downgrade, Dec. 7, 2026', 'https://sg.finance.yahoo.com/news/fitch-cuts-chicago-credit-rating-223421219.html'), src('CBS Chicago, Nov. 11, 2026', CBS_BUDGET), src('City of Chicago, 2027 Budget Overview', OV27)],
+   'note': 'Both plans can change before a vote. The Mayor’s office says the majority’s first version falls $63.6 million short; the majority disputes the Mayor’s office on what it would cut. Dollar figures are the ones each side or the outlets above gave; the Council majority hasn’t published a line-by-line version. You can load both plans in the <a href="/budget/">budget simulator</a>.'},
   {'slug': 'transit-budget-2027', 'vote': '2026-12-10', 'done': 'Approved Dec. 10', 'what': 'Board vote', 'mon': 'DEC', 'd': '10', 'checked': 'Dec. 21, 2026',
    'name': 'The first regional transit budget', 'card': 'Approved: $5.04 billion for CTA, Metra and Pace, and no fare increase in 2027',
    'h1': 'The new regional transit agency approved its first budget on Dec. 10: $5.04 billion to run CTA, Metra and Pace in 2027, with no fare increase.',
@@ -1028,9 +1028,9 @@ def dgo(D):   # the right-hand label: days to go, "Approved Dec. 10", or no date
     if D.get('done'): return f'<span class="go">{D["done"]}</span>'
     return f'<span class="go" data-until="{D["vote"]}"></span>' if D['vote'] else '<span class="go">No date set</span>'
 def dcard(D): return (f'<a class="card dec" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]}</b><span>{D["card"]}</span></span>{dgo(D)}</a>')
-def tline(D, past=3, ahead=3):
+def tline(D, past=3, ahead=4):
     """The vote's dates as a line: the last few done, today, and what's next."""
-    P = [x for x in D['dates'] if x[0] < TODAY][-past:]; N = [x for x in D['dates'] if x[0] >= TODAY][:ahead]
+    N = [x for x in D['dates'] if x[0] >= TODAY][:ahead]; P = [x for x in D['dates'] if x[0] < TODAY][-min(past, 6 - len(N)):]
     if D.get('done'): P = D['dates'][-(past + ahead):] if not N else P + N; N = [] if not [x for x in D['dates'] if x[0] >= TODAY] else N; P = [x for x in P if x not in N]
     li = lambda x, c, tag='': f'<li class="{c}"><b>{x[1]}</b><span>{x[2]}</span>{tag}</li>'
     return '<ol class="tl">' + ''.join(li(x, 'past') for x in P) + ''.join(li(x, 'next' if i == 0 else 'later', '<em>Next</em>' if i == 0 else '') for i, x in enumerate(N)) + '</ol>'
@@ -1361,7 +1361,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .sec .ch{font-size:13px;font-weight:600;border-top:1px solid #f1f2f4;padding-top:9px;margin-top:auto}
 .pg .spark > div{display:flex;align-items:flex-end;gap:3px;height:34px}.pg .spark > div i{flex:1;border-radius:2px 2px 0 0}
 .pg .spark > div.ms{align-items:center;gap:2px}.pg .spark > div.ms i{flex:none;height:10px;border-radius:0}.pg .spark > div.ms i:first-child{border-radius:5px 0 0 5px}.pg .spark > div.ms i:last-child{border-radius:0 5px 5px 0}
-.pg .spark p{display:flex;justify-content:space-between;margin:3px 0 0;font-size:11px;color:var(--sc-mute)}
+.pg .spark p{display:flex;justify-content:space-between;margin:3px 0 0;font-size:12px;color:var(--sc-mute)}
 @media (max-width:1000px){ .pg .facts{grid-template-columns:1fr 1fr} .pg .grid4{grid-template-columns:repeat(2,minmax(0,1fr))} .pg .strip.c4{grid-template-columns:1fr 1fr} .pg .strip.lead3{grid-template-columns:1fr 1fr} .pg .strip.lead3 > :first-child{grid-column:1/-1} }
 @media (max-width:760px){
   .pg main{padding:14px 12px 40px;gap:16px}
@@ -1371,7 +1371,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
   .pg .strip.c2,.pg .strip.c3,.pg .strip.lead3{grid-template-columns:1fr}.pg .strip.lead3 > :first-child{grid-column:auto}
   .pg .tile > b{font-size:24px}
   .pg .plot,.pg .xl{gap:5px}.pg .chart{--ch:160px !important}
-  .pg .vl{display:none}.pg .vs{display:inline}.pg .bv{font-size:10.5px;padding:0 1px}.pg .xl span{font-size:10.5px}.pg .reft{font-size:11px}
+  .pg .vl{display:none}.pg .vs{display:inline}.pg .bv{font-size:11.5px;padding:0;letter-spacing:-.03em}.pg .xl span{font-size:11.5px;letter-spacing:-.03em}.pg .reft{font-size:11.5px}
   .pg .pair{grid-template-columns:1fr;gap:18px}
   .pg .fin > div{grid-template-columns:38px minmax(0,1fr) 96px}
   .pg .mapr{gap:18px}.pg .mp{margin:0 auto}.pg .lists{grid-template-columns:1fr}

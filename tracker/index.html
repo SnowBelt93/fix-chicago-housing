@@ -268,6 +268,14 @@ fetch('data.json', {cache:'no-cache'}).then(r => r.json()).then(render).catch(e 
   console.error(e);
 });
 
+/* the permit's own words, without the code citations, and never cut in the middle of a word */
+function what(t){
+  let v = String(t || ''), cut = v.length >= 138, w = v.replace(/[\s,;.(]*(?:all )?as per plans?.*$/i, '').replace(/[\s,;.]*\(?(?:occupancy group|occupancy r|construction type).*$/i, '');
+  if (w.length < 12) w = v; if (w !== v) cut = false;
+  if (cut) w = w.replace(/[\s,;.(\/-]*\S*$/, '') + '…';
+  w = w.replace(/^(?:project\.?|cbrc\.?|2019\.?|[\s:,-])+/i, '');
+  return w.replace(/(^|\. )([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/(\d+) ?du\b/gi, '$1-unit').replace(/\bw\/ ?/gi, 'with ');
+}
 function render(D){
   const Y = D.years, G = D.goal, now = D.ytd;
   const full = Y.filter(y => y.year < now.year);
@@ -429,7 +437,7 @@ function projects(D){
     const w = $('#wardSel').value;
     const list = D.projects.filter(p => !w || p.ward === w);
     $('#projCount').textContent = `${fmt(list.length)} buildings, ${fmt(list.reduce((a, p) => a + p.homes, 0))} homes`;
-    $('#projTable').innerHTML = `<div class="scroll" style="max-height:none;border:0"><table><thead><tr><th>Permitted</th><th>Address</th><th class="num">Homes</th><th>Ward</th><th>Status</th></tr></thead><tbody>${list.slice(0, projN).map(p => `<tr><td style="white-space:nowrap">${dstr(p.date)}</td><td translate="no">${esc(p.addr)}<div class="what" translate="no" lang="en">${esc(p.what)}</div></td><td class="num">${fmt(p.homes)}</td><td>${esc(p.ward)}</td><td><span class="stamp st-${p.stage}">${p.partial ? 'Foundation' : STAGE[p.stage]}</span></td></tr>`).join('')}</tbody></table></div>`;
+    $('#projTable').innerHTML = `<div class="scroll" style="max-height:none;border:0"><table><thead><tr><th>Permitted</th><th>Address</th><th class="num">Homes</th><th>Ward</th><th>Status</th></tr></thead><tbody>${list.slice(0, projN).map(p => `<tr><td style="white-space:nowrap">${dstr(p.date)}</td><td translate="no">${esc(p.addr)}<div class="what" translate="no" lang="en">${esc(what(p.what))}</div></td><td class="num">${fmt(p.homes)}</td><td>${esc(p.ward)}</td><td><span class="stamp st-${p.stage}">${p.partial ? 'Foundation' : STAGE[p.stage]}</span></td></tr>`).join('')}</tbody></table></div>`;
     $('#moreBtn').style.display = list.length > projN ? '' : 'none';
   };
   $('#wardSel').onchange = () => { projN = 8; draw(); };
