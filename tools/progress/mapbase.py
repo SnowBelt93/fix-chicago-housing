@@ -9,6 +9,7 @@ CSS = '''
 .pg .big5{grid-column:1/-1}
 @media (max-width:640px){ .pg .mp{width:100% !important}.pg .lists{flex-basis:100%}.pg .big5 .hb > div{grid-template-columns:minmax(0,170px) minmax(0,1fr) auto !important} }
 .emb.pg .mp{width:min(380px,100%) !important}
+.pg .plist{flex:1 1 380px;min-width:0}.pg .pnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1a1d21;color:#fff;font:700 12.5px/1 var(--sc-font);margin-right:9px;flex:none}
 '''
 if __name__ == '__main__':
     ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); J = lambda p: json.load(open(os.path.join(ROOT, p)))
@@ -38,7 +39,7 @@ if __name__ == '__main__':
     river = path(geo('water', lambda n: 'Chicago River' in n or 'Calumet River' in n or 'Sanitary' in n or 'North Shore Channel' in n or n == 'Lake Calumet'), .4)
     lake = ''.join('M' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in simp([P(*q[:2]) for q in r], .25)) + 'Z' for r in M['lake'])
     L = {l['id']: path([[P(*q[:2]) if q[0] < 0 else P(q[1], q[0]) for q in p] for p in l['paths']], .3) for l in N['lLines']}
-    svg = lambda b: f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" fill="none" stroke-linecap="round" stroke-linejoin="round">{b}</svg>'
+    svg = lambda b: f'<svg xmlns="http://www.w3.org/2000/svg" width="{W*4}" height="{H*4}" viewBox="0 0 {W} {H}" fill="none" stroke-linecap="round" stroke-linejoin="round">{b}</svg>'
     O = os.path.join(ROOT, 'shape', 'map'); os.makedirs(O, exist_ok=True)
     open(os.path.join(O, 'under.svg'), 'w').write(svg(f'<path d="M0 0H{W}V{H}H0Z" fill="#e7ebe6"/><path d="{road}" stroke="#fff" stroke-width="1.6"/><path d="{lake}" fill="#bfdcec"/>'))
     open(os.path.join(O, 'over.svg'), 'w').write(svg(f'<path d="{river}" stroke="#8fc3de" stroke-width="1.7"/><path d="{road}" stroke="#fff" stroke-width="1.5" opacity=".85"/><path d="{road}" stroke="#7a8694" stroke-width=".45"/>' + ''.join(f'<path d="{d}" stroke="#1a1d21" stroke-width=".55" stroke-dasharray="1.8 1.1" stroke-linecap="butt" opacity=".75"/>' for d in dict.fromkeys(L.values()))))

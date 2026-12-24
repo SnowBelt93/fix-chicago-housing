@@ -12,6 +12,7 @@ import math, json, math, os, re, struct, sys, collections, datetime as dt
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from mapbase import CSS as MAP_CSS   # the look of the ward maps
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'progress')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'checks')); import clean; clean.run()   # known mistakes in the source data, fixed before anything reads it
 T = json.load(open(os.path.join(ROOT, 'tracker', 'data.json')))
 WARDS = json.load(open(os.path.join(ROOT, 'wards.json')))
 NAVY, MUTE, INK, INK2, RED = '#2b5da0', '#5a6069', '#1a1d21', '#3d434b', '#b3001e'
@@ -460,7 +461,7 @@ def follow_rows():
         def share(days):
             ripe = [r for r in R if dt.date.fromisoformat(r[0]) + dt.timedelta(days=days) <= today]
             if len(ripe) < max(5, len(R) // 2): return None, len(ripe)
-            ok = sum(1 for r in ripe if r[2] and (dt.date.fromisoformat(r[2]) - dt.date.fromisoformat(r[0])).days <= days)
+            ok = sum(1 for r in ripe if r[2] and 0 <= (dt.date.fromisoformat(r[2]) - dt.date.fromisoformat(r[0])).days <= days)
             return round(100 * ok / len(ripe)), len(ripe)
         out.append(dict(y=y, n=len(R), s12=share(365), s24=share(730), homes=sum(r[3] for r in R), fin=sum(r[4] for r in R), planned=sum(r[1] for r in R)))
     return out
@@ -569,10 +570,7 @@ def affordable():
         R = AFF['rows']; tot = sum(r[0] for r in R); nb = len(R)
         sen = sum(r[0] for r in R if 'senior' in r[1].lower() or '65+' in r[1]); aro = [r for r in R if r[1].strip().upper() == 'ARO']; aro_b, aro_h = len(aro), sum(r[0] for r in aro)
         if AFF.get('updated', '')[:4].isdigit(): upd = day(AFF['updated'], True)
-        W = {w: 0 for w in range(1, 51)}
-        for h, t, la, lo in R:
-            w = ward_at(lo, la) if la else None
-            if w: W[w] += h
+        W = {int(w): n for w, n in AFF['wards'].items()}   # added up in tools/checks/clean.py
         AFF_WARD = W
     LIVE['affordable'] = (tot, sen, upd)
     h1 = f'The city’s list shows {f(tot)} affordable rental homes in {f(nb)} buildings. It was last updated {upd}.'
@@ -584,8 +582,8 @@ def affordable():
     zw = (f'Ward {z[0]} has' if len(z) == 1 else 'Wards ' + ', '.join(map(str, z[:-1])) + f' and {z[-1]} have') if z else ''
     allw = table(['Ward', 'Homes on the city’s list'], [[f'<a href="/wards/#{w}">Ward {w}</a>', f(v)] for w, v in rk], right=(1,))
     c1 = card('Where they are', 'Affordable rental homes on the city’s list, by ward.',
-              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()})
-              + key([(t, c, '') for _, c, t in BIN]) + '</div><div class="lists"><div><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:6]])
+              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()}, dots=[(r[3], r[2], round(min(4.6, .9 + math.sqrt(r[0]) / 5), 1)) for r in sorted(AFF['rows'], key=lambda r: -r[0]) if r[2]] if AFF else ())
+              + key([(t, c, '') for _, c, t in BIN] + [('One building on the list; bigger dots have more homes', '#ffcf5c', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;')]) + '</div><div class="lists"><div><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:6]])
               + '</div><div><h3>Fewest</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[-6:]], maxv=rk[0][1])
               + '</div></div></div>'
               + f'<details class="all"><summary>All 50 wards</summary>{allw}</details>', emb='affordable-wards')
@@ -602,7 +600,7 @@ def affordable():
                   )
     g = goal('The 2024–2028 housing bond', 'The city’s Housing and Economic Development Bond plan projects 600 to 1,000 affordable rental homes built or preserved, and 600 or more mixed-income homes every five years from its new Green Social Housing fund. The city has not published a running count against those figures.', 'The bond plan', "https://www.chicago.gov/content/dam/city/sites/business-and-neighborhood-development-strategy/pdf/Housing-and-Economic-Development-Bond-Book-(Updated-2024.07.03).pdf")
     note = ('The city says its list is not complete. It leaves out public housing (CHA) and rent vouchers, gives no opening dates, and keeps only its current version, so it can’t show growth by itself. A ward with none on the list can still have affordable homes.</p><p class="fine note">The list is the Department of Housing’s “Affordable Rental Housing Developments”: buildings the city financed, plus those built under its affordable requirements rule. The city describes it as among the thousands of homes it supports and provides it as a courtesy. '
-            'Ward totals place each building by its map location on the 2023 ward map. '
+            f'Ward totals place each building by its map location on the 2023 ward map. The city’s file repeats {(AFF or {}).get("repeats", 3)} buildings; we count each once. One building has no number of homes on the list. '
             'The federal count is HUD’s “Picture of Subsidized Households” for Chicago: homes under contract or available in each federal program at the end of each year. A voucher counts as one home wherever it is used. It leaves out buildings financed only with tax credits or city money, so it overlaps the city’s list but is not the same thing.')
     return page('affordable', 'Affordable', h1, top('affordable', 'Affordable', h1, f'City list last updated {upd} · federal count through 2025 · checked {day(TODAY, True) if AFF else SNAP}') + st + c1 + c2 + g
                 + bottom('affordable', note, 'City of Chicago Department of Housing, Affordable Rental Housing Developments (Chicago Data Portal, updated ' + upd + '); 2023 ward boundaries; Housing and Economic Development Bond Book (July 2024); U.S. Department of Housing and Urban Development, Picture of Subsidized Households, 2014–2025.'))
@@ -671,6 +669,34 @@ NITA_DATES = [('2026-06-01', 'June 1, 2026', 'The law takes effect. The regional
               ('2026-12-10', 'Dec. 10, 2026', 'The first regional budget under the new law, due by Dec. 31, was approved'), ('2027-07-01', 'July 1, 2027', 'Transit ambassadors start work on the system'),
               ('2027-12-31', 'Dec. 31, 2027', 'Service standards for buses and trains adopted'), ('2028-06-01', 'Mid-2028', 'Fare capping and income-based fares in place'),
               ('2030-02-01', 'Feb. 1, 2030', 'One fare system across CTA, Metra and Pace')]
+def ltrack(a, b, line):
+    """The L line's drawn path between two stations (lon, lat), for marking a stretch of track."""
+    P = [q for p in next(l for l in NET['lLines'] if l['id'] == line)['paths'] for q in [p]]; best = None
+    for p in P:
+        n = lambda s: min(range(len(p)), key=lambda i: (p[i][0] - s[0]) ** 2 * .555 + (p[i][1] - s[1]) ** 2); d = lambda i, s: (p[i][0] - s[0]) ** 2 + (p[i][1] - s[1]) ** 2
+        i, j = n(a), n(b); e = d(i, a) + d(j, b)
+        if best is None or e < best[0]: best = (e, p[min(i, j):max(i, j) + 1])
+    return best[1]
+def lmap():
+    """The L in its own colors, with each big project marked where the work is. Numbers match the list beside it."""
+    global NET; NET = json.load(open(os.path.join(ROOT, 'transit', 'data', 'net.json'))); PR = json.load(open(os.path.join(ROOT, 'transit', 'data', 'presets.json'))); PR = PR if isinstance(PR, list) else PR.get('presets') or list(PR.values())
+    w = 300; lon0, lon1, lat0, lat1 = -87.945, -87.52, 41.64, 42.03; k = math.cos(math.radians(41.85)); sc = w / ((lon1 - lon0) * k); h = round((lat1 - lat0) * sc); P = lambda p: ((p[0] - lon0) * k * sc, (lat1 - p[1]) * sc)
+    d = lambda L: 'M' + ' '.join('{:.1f},{:.1f}'.format(*P(q)) for q in L); st = {s['name']: s['ll'] for s in NET['lStations']}
+    o = ''.join(f'<path d="{"".join(d(p) for p in l["paths"])}" stroke="{l["color"]}" stroke-width="2"/>' for l in NET['lLines'])
+    o += ''.join('<circle cx="{:.1f}" cy="{:.1f}" r="1" fill="#fff" stroke="#1a1d21" stroke-width=".4"/>'.format(*P(s['ll'])) for s in NET['lStations'])
+    rle = next(p for p in PR if p['id'] == 'rle')['shape']; hl = lambda L, c: f'<path d="{d(L)}" stroke="#1a1d21" stroke-width="6.4"/><path d="{d(L)}" stroke="#ffcf5c" stroke-width="4.6"/><path d="{d(L)}" stroke="{c}" stroke-width="2"/>'
+    o += f'<path d="{d(rle)}" stroke="#1a1d21" stroke-width="6.4"/><path d="{d(rle)}" stroke="#ffcf5c" stroke-width="4.6"/><path d="{d(rle)}" stroke="#C60C30" stroke-width="2" stroke-dasharray="3 1.6" stroke-linecap="butt"/>'
+    o += hl(ltrack(st['Belmont (Red/Brown/Purple)'], st['Bryn Mawr'], 'Red'), '#C60C30') + hl(ltrack(st['UIC-Halsted'], st['Illinois Medical District'], 'Blue'), '#00A1DE')
+    def pin(p, n, dx, dy, r=5.4):
+        x, y = P(p); X, Y = x + dx, y + dy
+        return f'<path d="M{x:.1f},{y:.1f}L{X:.1f},{Y:.1f}" stroke="#1a1d21" stroke-width=".9"/><circle cx="{X:.1f}" cy="{Y:.1f}" r="{r}" fill="#1a1d21"/><text x="{X:.1f}" y="{Y + 2.4:.1f}" font-size="7" font-weight="700" text-anchor="middle" fill="#fff">{n}</text>'
+    mid = lambda L: L[len(L) // 2]
+    o += pin(mid(rle), 1, -16, 0) + pin(st['Lawrence'], 2, 20, -2) + pin(st['State/Lake'] if 'State/Lake' in st else [-87.6279, 41.8857], 3, 22, -6) + pin(st['Racine'], 4, -4, 17)
+    for i, (s, dx, dy) in enumerate((('Austin (Green)', -8, -11), ('Irving Park (Blue)', -11, 7), ('Belmont (Blue)', -11, 7), ('California (Blue)', -11, 6))): o += pin(st[s], 6, dx, dy, 4.4)
+    nm = ''.join('<text x="{:.1f}" y="{:.1f}">{}</text>'.format(*P((x, y)), n) for n, x, y in PLACES if n in ('O’Hare', 'Midway', 'Hyde Park', 'Englewood', 'Beverly', 'Pullman')) + '<text class="lk_" x="262" y="96">Lake</text><text class="lk_" x="262" y="105">Michigan</text>'
+    city = ''.join('M' + ' '.join('{:.1f},{:.1f}'.format(*P((r[i] * SHAPES['q'], r[i + 1] * SHAPES['q']))) for i in range(0, len(r), 2)) + 'Z' for rs in SHAPES['wards'].values() for r in rs)
+    return (f'<svg class="wmap lmap" viewBox="0 0 {w} {h}" role="img" aria-label="Map of the L with CTA’s big projects marked: 1 the Red Line Extension from 95th to 130th, 2 the rebuilt track between Belmont and Bryn Mawr, 3 State/Lake, 4 the Blue Line between UIC-Halsted and Illinois Medical District, 6 stations getting elevators."><image href="/shape/map/under.svg" width="{w}" height="{h}"/><path d="{city}" fill="#fbfaf6" stroke="#fbfaf6" stroke-width=".5"/>'
+            f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{o}</g><g class="nm" aria-hidden="true">{nm}</g></svg>')
 def transit():
     h1 = 'CTA carried 70% of its 2019 rides in 2025, counted the same way. So far in 2026, rides are up 2.6%.'
     ytd_tile = ('▲ 2.6%', 'CTA rides, Jan.–Aug. 2026 vs. 2025: buses +1.9%, the L +3.7%'); live = ''; thru_live = 'CTA through Aug. 2026'
@@ -704,7 +730,7 @@ def transit():
     c1 = card('Rides a year, millions', 'CTA, Metra and Pace together.',
               bars([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], [f'’{str(y)[2:]}' for y in ys], h=190, aria='Rides on CTA, Metra and Pace in millions a year: 626 in 2015, 550 in 2019, 231 in 2020 and 381 in 2025.'), emb='transit-rides')
     st = tiles([('70%', 'of its 2019 rides: CTA in 2025'), ('62%', 'Metra'), ('67%', 'Pace buses'), (ytd_tile[0], 'CTA so far this year')])
-    c2 = card('CTA’s big projects', '', ''.join(prow(n, stt, c, due, f'{t}.', b, src, d, u) for n, b, stt, c, t, due, src, d, u in CTA_PROJ))
+    c2 = card('CTA’s big projects', 'Numbers on the map match the list. Rail cars and the fare system aren’t in one place, so they have no marker.', '<div class="mapr"><div class="mp">' + lmap() + '</div><div class="plist">' + ''.join(prow(f'<i class="pnum">{i}</i>{n}', stt, c, due, f'{t}.', b, src, d, u) for i, (n, b, stt, c, t, due, src, d, u) in enumerate(CTA_PROJ, 1)) + '</div></div>')
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in NITA_DATES if (iso < TODAY) == past)
     c3 = card('The transit law’s next deadlines', '', f'<ol class="dl">{li(False)}</ol>' + more('Dates already passed', f'<ol class="dl">{li(True)}</ol><p class="fine">From the agency’s <a href="{NITA_SUM}" target="_blank" rel="noopener">summary of the law</a>. We don’t yet track whether each was met. <a href="/learn/#nita">What the law changed ›</a></p>'))
     c4 = card('What the agencies report', '', table(['', ''], [['CTA service, 2025 vs. 2024', '<b>+14%</b>'], ['Riders on frequent bus routes', '<b>+21%</b>'], ['Riders on other routes', '<b>+11%</b>']], right=(1,), cls='plain'))
@@ -1417,3 +1443,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'checks', 'check.py')])   # writes tracker/checks.json, shown on /about/#checks

@@ -504,6 +504,7 @@ function accuracy(D){
   <div class="card">${svg}<div class="legend"><span><i style="background:none;border-top:2.5px solid var(--nav);height:0"></i>This tracker</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Census Building Permits Survey</span></div></div>`;
 }
 
+let MB = null;
 function drawMap(D){
   const cv = $('#map'); if (!cv) return;
   const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
@@ -513,14 +514,20 @@ function drawMap(D){
   const sx = r.width / ((lon1 - lon0) * k), sy = r.height / (lat1 - lat0), s = Math.min(sx, sy);
   const ox = (r.width - (lon1 - lon0) * k * s) / 2, oy = (r.height - (lat1 - lat0) * s) / 2;
   const P = (lon, lat) => [ox + (lon - lon0) * k * s, oy + (lat1 - lat) * s];
-  g.fillStyle = '#e3e9ef'; g.fillRect(0, 0, r.width, r.height);
-  g.lineWidth = 1; g.strokeStyle = '#c3ccd6'; g.fillStyle = '#fff';
+  /* the ground: lake, river, expressways and L lines (shape/map/, from tools/progress/mapbase.py), with the city laid between them */
+  if (!MB){ MB = [new Image(), new Image()]; let n = 0; MB.forEach((im, i) => { im.onload = () => { if (++n === 2){ MB.ok = 1; drawMap(D); } }; im.src = '/shape/map/' + ['under', 'over'][i] + '.svg'; }); }
+  const [mx0, my0] = P(-87.945, 42.03), [mx1, my1] = P(-87.52, 41.64);
+  g.fillStyle = '#e7ebe6'; g.fillRect(0, 0, r.width, r.height); if (MB.ok) g.drawImage(MB[0], mx0, my0, mx1 - mx0, my1 - my0);
+  g.lineWidth = .7; g.strokeStyle = '#c9ccc2'; g.fillStyle = '#fbfaf6';
   (D.geo || []).forEach(([num, rings]) => rings.forEach(ring => { g.beginPath(); ring.forEach(([a, b], i) => { const [x, y] = P(a, b); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); g.stroke(); }));
+  if (MB.ok) g.drawImage(MB[1], mx0, my0, mx1 - mx0, my1 - my0);
   const y0 = D.ytd.year - 3, col = ['#1f7a45', '#2b5da0', '#9aa3ae'];
   const pts = D.points.filter(p => p[3] >= y0).sort((a, b) => b[2] - a[2]);
   const hits = [];
-  pts.forEach(p => { const [x, y] = P(p[0], p[1]); const rad = Math.min(16, Math.max(1.6, Math.sqrt(p[2]) * 0.55 * Math.min(1.3, s / 900))); g.beginPath(); g.arc(x, y, rad, 0, 6.283); g.fillStyle = col[p[4]]; g.globalAlpha = p[2] >= 5 ? .8 : .55; g.fill(); hits.push([x, y, rad, p]); });
-  g.globalAlpha = 1;
+  pts.forEach(p => { const [x, y] = P(p[0], p[1]); const rad = Math.min(16, Math.max(1.6, Math.sqrt(p[2]) * 0.55 * Math.min(1.3, s / 900))); g.beginPath(); g.arc(x, y, rad, 0, 6.283); g.fillStyle = col[p[4]]; g.globalAlpha = p[2] >= 5 ? .85 : .6; g.fill(); if (p[2] >= 5){ g.globalAlpha = 1; g.lineWidth = .8; g.strokeStyle = '#fff'; g.stroke(); } hits.push([x, y, rad, p]); });
+  g.globalAlpha = 1; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  for (const [t, a, b, w] of [['O’Hare', -87.905, 41.982], ['Uptown', -87.662, 41.966], ['Logan Square', -87.704, 41.923], ['Austin', -87.763, 41.894], ['Loop', -87.627, 41.881], ['Pilsen', -87.663, 41.853], ['Midway', -87.752, 41.786], ['Englewood', -87.649, 41.777], ['Hyde Park', -87.593, 41.794], ['Beverly', -87.675, 41.713], ['Pullman', -87.607, 41.7], ['Lake Michigan', -87.565, 41.92, 1]]){
+    const [x, y] = P(a, b); g.font = `${w ? 500 : 600} ${Math.max(10.5, Math.min(13, r.width / 34))}px "Instrument Sans", sans-serif`; g.lineWidth = 3.4; g.strokeStyle = w ? '#bfdcec' : 'rgba(255,255,255,.88)'; g.strokeText(t, x, y); g.fillStyle = w ? '#35719a' : '#1a1d21'; g.fillText(t, x, y); }
   const tip = $('#tip');
   cv.onmousemove = cv.ontouchstart = e => {
     const t = e.touches ? e.touches[0] : e, b = cv.getBoundingClientRect(), mx = t.clientX - b.left, my = t.clientY - b.top;

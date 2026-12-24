@@ -91,10 +91,11 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 #facts{list-style:none;margin:18px 0 0;padding:0}#facts li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--sc-line)}
 #facts b{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums}#facts span{font-size:14.5px;line-height:1.4;color:var(--sc-ink2)}#facts em{display:block;font-style:normal;color:var(--sc-mute)}
 .wact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13.5px;color:var(--sc-mute);align-items:center}
-.wmapw{position:relative;border-radius:18px;box-shadow:var(--sc-shadow2);min-height:600px;background:#dfe5ea;overflow:hidden}
+.wmapw{position:relative;border-radius:18px;box-shadow:var(--sc-shadow2);min-height:600px;background:#e7ebe6;overflow:hidden}
 #map{position:absolute;inset:0}#map svg{display:block;width:100%;height:100%;max-width:none}
-#map path.w{fill:#edf0f3;stroke:#cbd3da;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .2s}#map path.w:hover{fill:#dbe5f2}.noward #map path.w{fill:#fff;stroke:#9fb0c0}.noward #map path.w:hover{fill:#cfe0f3}
-#map .st path{fill:none;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#map .st text,#map .up text{font-family:var(--sc-font);font-weight:500;pointer-events:none}#map .up,#map .up *{pointer-events:none}#map .up .d{cursor:default;pointer-events:auto}
+#map .bs path{vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}#map .bs .city{fill:#fbfaf6}#map .bs .lake{fill:#bfdcec}#map .bs .park{fill:#c3dfb4}#map .bs .riv{stroke:#8fc3de;stroke-width:5}#map .bs .ms{stroke:#d9d5c8;stroke-width:2.4}#map .bs .xw{stroke:#e0b45c;stroke-width:5}#map .bs .xw.in{stroke:#ffe3a1;stroke-width:3}#map .bs .ln{stroke-width:3.4}.noward #map .bs .ln{stroke-width:2}.noward #map .bs :is(.riv,.xw){stroke-width:2.6}.noward #map .bs .xw.in{stroke-width:1.4}.noward #map .bs .ms{stroke-width:1}
+#map path.w{fill:#fff;fill-opacity:0;stroke:#8e9aa6;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .2s}#map path.w:hover{fill:#2b5da0;fill-opacity:.18}.noward #map path.w{stroke:#6d7b89}
+#map .st circle{pointer-events:none}#map .st text,#map .up text{font-family:var(--sc-font);font-weight:500;pointer-events:none}#map .up,#map .up *{pointer-events:none}#map .up .d{cursor:default;pointer-events:auto}
 #mapall[hidden]{display:none !important}#mapall{position:absolute;right:20px;top:20px}
 #mapyr{position:absolute;left:20px;top:22px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--sc-ink);opacity:0;transition:opacity .3s;font-variant-numeric:tabular-nums}#mapyr.on{opacity:1}
 #mapk{position:absolute;left:20px;bottom:14px;right:20px;margin:0;font-size:13px;color:var(--sc-ink2)}
@@ -187,7 +188,7 @@ const INFO = {
   zoning: ["About zoning changes", `<p>Every rezoning the City Council passed at an address in this ward, marked by whether it allowed more or fewer homes on the lot. Most pass together in one roll call, so the alderperson's vote is nearly always yes. The ones they introduced say more.</p><p>Each rezoning is read from the ordinance or the applicant's narrative, which name the district before and after. "Homes on a typical lot" is how many homes each district allows on a standard 25 by 125 foot Chicago lot under the zoning code's minimum lot area per home (§17-2-0303), so you can compare before and after. A planned development has its own rules set in its ordinance. Some scanned documents can't be read; those show a question mark.</p><p>For this term (since May 2023), each row shows the alderperson's own vote when the City Clerk recorded a roll call on it. Many rezonings pass together in one vote; when no roll call is on file, the row says so.</p><p>Addresses are placed in today's ward lines (the 2023 map), so changes before 2023 may have been in a different ward.</p><p class="src">Sources: City Clerk eLMS ordinances, narratives and roll calls; Chicago Zoning Ordinance §17-2-0303.</p>`],
   cal: ["About the hearing calendar", `<p>Anyone can send a written comment before the deadline or sign up to speak.</p><p>Meetings come from the City Clerk's legislation system (eLMS) and are checked once a day, so a meeting added or moved today may not show yet. Times are Chicago time. The clerk's page for each meeting has the agenda, the notice, how to send public comment and, afterwards, the video.</p><p>Zoning changes are heard by the Committee on Zoning, Landmarks and Building Standards, then voted on by the full City Council. Budget hearings run through the Committee on Budget and Government Operations.</p><p><a href="https://chicityclerkelms.chicago.gov/Meetings/" target="_blank" rel="noopener">All meetings at the City Clerk</a></p>`],
   menu: ["About the aldermanic menu", `<p>Every ward gets $1.5 million a year in city bond money, called the aldermanic menu, for small projects the alderperson picks from a list: repaving, sidewalks, speed humps, street lights and the like. Money not committed carries over to the next year.</p><p>These numbers are the city's own report through Sept. 30, 2026 (the third-quarter report, dated Oct. 13, 2026). We read each project's type and estimated cost from the report and grouped the types; our totals match each ward's committed total, except Ward 16, where the listed projects add up to $7,730 more. Projects listed at $0 are paid from other money and don't count against the $1.5 million.</p><p><a href="https://www.chicago.gov/content/dam/city/depts/obm/2027_Operations/CAPITAL/Aldermanic_Menu/Q3_2026_Aldermanic_Menu_Report.pdf" target="_blank" rel="noopener">City of Chicago: 2026 Q3 Aldermanic Menu Report (PDF)</a></p>`],
-  permits: ["About permits", `<p>Homes in new-construction building permits, counted the way the <a href="/tracker/">permit tracker</a> counts them (it matches the Census count for Chicago within 1%). The ward comes from the permit record.</p>`],
+  permits: ["About permits", `<p>Homes in new-construction building permits, counted the way the <a href="/tracker/">permit tracker</a> counts them (it matches the Census count for Chicago within 1%). Each building is counted in the ward it stands in today.</p>`],
 };
 document.querySelectorAll(".ib[data-i]").forEach(b => b.onclick = () => info(...INFO[b.dataset.i]));
 /* the ward map. Outlines: /shape/wardshapes.json (the city's ward map on one shared grid, so neighbors meet exactly); wards.json is the
@@ -206,18 +207,18 @@ function wmap(){
     WM.d = {}; WM.bb = {}; WM.q = {};
     for (const [w, rs] of rings){ const Q = rs.map(r => r.map(WM.P)), all = Q.flat(), xs = all.map(p => p[0]), ys = all.map(p => p[1]); WM.q[w] = Q;
       WM.d[w] = Q.map(r => "M" + r.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join("L") + "Z").join(""); WM.bb[w] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
-    box.innerHTML = `<svg aria-hidden="true"><g class="ws">${rings.map(([w]) => `<path class="w" d="${WM.d[w]}" data-w="${w}"><title>Ward ${w}</title></path>`).join("")}</g><g class="st"></g><g class="up"></g><g class="st nm"></g></svg>`;
+    box.innerHTML = `<svg aria-hidden="true"><g class="bs"></g><g class="ws">${rings.map(([w]) => `<path class="w" d="${WM.d[w]}" data-w="${w}"><title>Ward ${w}</title></path>`).join("")}</g><g class="st"></g><g class="up"></g><g class="st nm"></g></svg>`;
     WM.svg = box.firstChild; box.querySelectorAll("path.w").forEach(p => p.onclick = () => go(+p.dataset.w));
-    WM.vb = city(); setVB(WM.vb);
+    base(); WM.vb = city(); setVB(WM.vb);
     let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; WM.vb = W && WM.on ? view(W) : city(); setVB(WM.vb); if (WM.on) streets(W, true); });
   }
   const run = ++wmRun, up = box.querySelector(".up"), st = box.querySelectorAll(".st"); $("mapyr").classList.remove("on"); $("mapk").textContent = "";
   $("mapall").hidden = !W; WM.on = !!W; st.forEach(g => { g.innerHTML = ""; });
   if (!W){ up.innerHTML = ""; fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; return; }
-  const v = view(W), h = 0;      /* the lift: a dark slab under the ward's face, and a soft shadow under that */
-  up.innerHTML = `<path d="${WM.d[W]}" fill="none" class="sh"/><path d="${WM.d[W]}" fill="#1f4678"/><g class="face"><path d="${WM.d[W]}" fill="#2b5da0" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g class="ds"></g></g>`;
-  const face = up.querySelector(".face"), sh = up.querySelector(".sh"), lift = u => { face.setAttribute("transform", `translate(0 ${-h * u})`); sh.setAttribute("transform", `translate(${h * .9 * u} ${h * 1.1 * u})`); sh.setAttribute("opacity", .22 * u); };
-  lift(0); fly(v, run, lift, () => { streets(W); land(W, run, up.querySelector(".ds")); });
+  const v = view(W);
+  /* the ward keeps its streets, parks and L lines in full color; the wards around it fade back */
+  const od = edge(W); up.innerHTML = `<path d="M-900-900H1500V1500H-900Z${od}" fill="#eef1f4" fill-opacity=".72" fill-rule="evenodd"/><path d="${od}" fill="none" stroke="#2b5da0" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g class="ds"></g>`;
+  fly(v, run, null, () => { streets(W); land(W, run, up.querySelector(".ds")); });
   if (!STILL) document.querySelectorAll("#votes .vote").forEach((r, i) => { r.animate([{opacity: 0, transform: "translateX(18px)"}, {opacity: 1, transform: "none"}], {duration: 420, delay: 250 + i * 55, easing: "cubic-bezier(.22,.8,.24,1)", fill: "backwards"});
     r.querySelector(".v").animate([{transform: "scale(.4)", opacity: 0}, {transform: "scale(1.08)", opacity: 1, offset: .7}, {transform: "none", opacity: 1}], {duration: 380, delay: 480 + i * 55, fill: "backwards"}); });
 }
@@ -232,26 +233,36 @@ function fly(to, run, step, done){
     if (t < 1) requestAnimationFrame(f); else { WM.vb = to; setVB(to); if (done) done(); } };
   if (D) requestAnimationFrame(f); else f(t0);
 }
+/* a ward's finer outline (wards.json); the shared-grid one is for the whole-city view, where neighbors must meet */
+const edge = w => { const g = G && G.find(q => q.ward === w); return g ? g.polys.map(p => p.map(r => "M" + r.map(c => WM.P(c).map(v => v.toFixed(3)).join(",")).join("L") + "Z").join("")).join("") : WM.d[w]; };
+function base(){                                     /* the ground the wards sit on: lake, parks, river, expressways, main streets and L lines */
+  const b = $("map").querySelector(".bs"); if (!b || !AROUND || !AROUND.parks || !WM.P) return;
+  const D = (a, z) => { let o = ""; for (let i = 0; i < a.length; i += 2){ const p = WM.P([a[i], a[i + 1]]); o += (i ? "L" : "M") + p[0].toFixed(2) + "," + p[1].toFixed(2); } return o + (z || ""); }, all = (A, z) => A.map(a => D(a, z)).join("");
+  b.innerHTML = `<path d="${Object.values(WM.d).join("")}" class="city"/><path class="lake" d="${all(AROUND.lake, "Z")}"/><path class="park" d="${all(AROUND.parks, "Z")}"/><path class="riv" d="${all(AROUND.river)}"/><path class="ms" d="${AROUND.streets.map(([, ps]) => ps.map(p => D(p.flat())).join("")).join("")}"/><path class="xw" d="${all(AROUND.roads)}"/><path class="xw in" d="${all(AROUND.roads)}"/>${AROUND.lines.map(([c, ps]) => `<path class="ln" stroke="${c}" d="${all(ps)}"/>`).join("")}`;
+}
 function streets(w, still){                         /* main streets and L stops for bearings, with each street named once near the edge */
   const g = $("map").querySelector(".st"); if (!AROUND || !WM.on){ return; } const v = view(w), fs = v[2] * 13 / $("map").clientWidth, used = [], In = ([x, y], m) => x > v[0] + v[2] * m && x < v[0] + v[2] * (1 - m) && y > v[1] + v[3] * m && y < v[1] + v[3] * (1 - m);
   const inWard = c => (WM.q[w] || []).some(r => { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > c[1]) !== (r[j][1] > c[1]) && c[0] < (r[j][0] - r[i][0]) * (c[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) k = !k; return k; });
-  let lines = "", names = ""; const top = v[1] + v[3] * .14, foot = v[1] + v[3] * .92;   /* keep names clear of the button and the year (top) and the note (bottom) */
+  let names = ""; const top = v[1] + v[3] * .14, foot = v[1] + v[3] * .92;   /* keep names clear of the button and the year (top) and the note (bottom) */
   for (const [name, paths] of AROUND.streets){ let best = null;
-    for (const p of paths){ const q = p.map(WM.P); lines += `<path d="M${q.map(c => c[0].toFixed(2) + "," + c[1].toFixed(2)).join("L")}"/>`;
+    for (const p of paths){ const q = p.map(WM.P); 
       for (let i = 1; i < q.length; i++){ const [a, b] = [q[i - 1], q[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (v[2] / 40)));
         for (let j = 0; j <= n; j++){ const c = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]; if (!In(c, .1) || c[1] < top || c[1] > foot) continue;
           const L = name.length * fs * .56, m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, cs = Math.abs(b[0] - a[0]) / m, sn = Math.abs(b[1] - a[1]) / m, hx = L / 2 * cs + fs * .9 * sn, hy = L / 2 * sn + fs * .9 * cs, B = [c[0] - hx, c[1] - hy, c[0] + hx, c[1] + hy];
           if (B[0] < v[0] || B[2] > v[0] + v[2] || used.some(u => B[0] < u[2] && B[2] > u[0] && B[1] < u[3] && B[3] > u[1])) continue;
           const s = Math.min(c[0] - v[0], v[0] + v[2] - c[0], c[1] - v[1], v[1] + v[3] - c[1]); if (inWard(c)) continue; if (!best || s < best.s) best = {s, c, B, an: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI}; } } }
     if (best && used.length < 9){ used.push(best.B); let an = best.an; if (an > 90) an -= 180; if (an <= -90) an += 180; names += `<text x="${best.c[0].toFixed(2)}" y="${best.c[1].toFixed(2)}" dy=".34em" font-size="${fs.toFixed(3)}" text-anchor="middle" fill="#3d434b" stroke="#fff" stroke-width="${(fs * .3).toFixed(3)}" stroke-linejoin="round" paint-order="stroke" transform="rotate(${an.toFixed(1)} ${best.c[0].toFixed(2)} ${best.c[1].toFixed(2)})">${name}</text>`; } }
-  const nm = $("map").querySelector(".nm"); g.innerHTML = `<g opacity=".85">${lines}</g>`; nm.innerHTML = names;
+  const nm = $("map").querySelector(".nm"); g.innerHTML = AROUND.stations.map(s => { const c = WM.P(s); return In(c, 0) ? `<circle cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" r="${(fs * .3).toFixed(3)}" fill="#fff" stroke="#1a1d21" stroke-width="${(fs * .13).toFixed(3)}"/>` : ""; }).join("");
+  for (const s of AROUND.stations){ const c = WM.P(s), f2 = fs * .84, L = (s[2] || "").length * f2 * .54, B = [c[0] + fs * .4, c[1] - f2 * .6, c[0] + fs * .5 + L, c[1] + f2 * .6]; if (!s[2] || !In(c, .03) || !inWard(c) || B[2] > v[0] + v[2] || used.some(u => B[0] < u[2] && B[2] > u[0] && B[1] < u[3] && B[3] > u[1])) continue; used.push(B);
+    names += `<text x="${(c[0] + fs * .5).toFixed(2)}" y="${c[1].toFixed(2)}" dy=".34em" font-size="${f2.toFixed(3)}" font-weight="600" fill="#1a1d21" stroke="#fff" stroke-width="${(f2 * .3).toFixed(3)}" stroke-linejoin="round" paint-order="stroke" translate="no">${s[2]}</text>`; }
+  nm.innerHTML = names;
   if (!STILL && !still) [g, nm].forEach(e => e.animate([{opacity: 0}, {opacity: 1}], {duration: 400}));
 }
 function land(w, run, g){                     /* each new building lands in the order it was permitted, with the year ticking by */
   if (!PTS || !G) return; const me = G.find(x => x.ward === w), v = view(w), h = v[3] * .014, pts = PTS.filter(p => p[3] >= SINCE && me.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => a[3] - b[3] || b[2] - a[2]);
   if (!pts.length){ $("mapk").textContent = "No new buildings permitted here since 2023."; return; }
   const R = n => v[2] * Math.min(.045, .0065 + .0032 * Math.sqrt(n)), D = STILL ? 0 : 1900, yrs = [...new Set(pts.map(p => p[3]))], yr = $("mapyr");
-  g.innerHTML = [...pts].map((p, i) => { const [x, y] = WM.P(p); return `<circle class="d" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R(p[2]).toFixed(3)}" fill="#9bdcf7" fill-opacity=".9" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"><title>${p[2].toLocaleString("en-US")} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}</title></circle>`; }).join("");
+  g.innerHTML = [...pts].map((p, i) => { const [x, y] = WM.P(p); return `<circle class="d" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R(p[2]).toFixed(3)}" fill="#ffb52e" fill-opacity=".92" stroke="#1a1d21" stroke-width="1" vector-effect="non-scaling-stroke"><title>${p[2].toLocaleString("en-US")} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}</title></circle>`; }).join("");
   if (!STILL){ [...g.children].forEach((c, i) => { const [x, y] = [c.getAttribute("cx"), c.getAttribute("cy")]; c.style.transformBox = "view-box"; c.style.transformOrigin = `${x}px ${y}px`; const at = (yrs.indexOf(pts[i][3]) + (i - pts.findIndex(p => p[3] === pts[i][3])) / pts.filter(p => p[3] === pts[i][3]).length) / yrs.length * D;
       c.animate([{transform: `translateY(${-v[3] * .05}px) scale(.2)`, opacity: 0}, {transform: "translateY(0) scale(1.15)", opacity: 1, offset: .75}, {transform: "none", opacity: 1}], {duration: 360, delay: at, easing: "ease-out", fill: "backwards"}); });
     yr.classList.add("on"); yrs.forEach((y, i) => setTimeout(() => { if (run === wmRun) yr.textContent = y; }, i * D / yrs.length)); setTimeout(() => { if (run === wmRun) yr.classList.remove("on"); }, D + 900); }
@@ -259,7 +270,7 @@ function land(w, run, g){                     /* each new building lands in the 
 }
 $("mapall").onclick = () => { WM.on = false; const run = ++wmRun; $("mapall").hidden = true; $("map").querySelectorAll(".st").forEach(g => { g.innerHTML = ""; }); const d = $("map").querySelector(".ds"); if (d) d.innerHTML = ""; $("mapyr").classList.remove("on"); fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; };
 fetch("/tracker/data.json").then(r => r.json()).then(t => { PTS = t.points; const g = $("map").querySelector(".ds"); if (W && WM.on && g && !g.children.length && WM.vb[2] === view(W)[2]) land(W, wmRun, g); }).catch(() => {});
-fetch("data/around.json").then(r => r.json()).then(a => { AROUND = a; if (W && WM.on && WM.vb[2] === view(W)[2]) streets(W); }).catch(() => {});
+fetch("data/around.json").then(r => r.json()).then(a => { AROUND = a; base(); if (W && WM.on && WM.vb[2] === view(W)[2]) streets(W); }).catch(() => {});
 function go(w){ W = w; try { history.replaceState(null, "", "#" + w); localStorage.setItem("sc-ward", String(w)); } catch (e){} render(); }
 function render(){
   document.body.classList.toggle("noward", !W); $("wSel").value = W;
@@ -300,12 +311,13 @@ $("rackBy").querySelectorAll("button").forEach(b => b.onclick = () => { rackK = 
 /* the map as a picture to share, with the same facts under it */
 async function picture(){
   const c = document.createElement("canvas"), W0 = 1500, H0 = 1000; c.width = W0; c.height = H0; const x = c.getContext("2d"), tx = t => window.scTr ? scTr(t) : t, HM = 720, F0 = (w, s) => `${w} ${s}px "Instrument Sans", system-ui, sans-serif`; try { await document.fonts.load(F0(600, 60)); } catch (e){}
-  x.fillStyle = "#fff"; x.fillRect(0, 0, W0, H0); x.save(); x.beginPath(); x.rect(0, 0, W0, HM); x.clip(); x.fillStyle = "#dfe5ea"; x.fillRect(0, 0, W0, HM);
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W0, H0); x.save(); x.beginPath(); x.rect(0, 0, W0, HM); x.clip(); x.fillStyle = "#e7ebe6"; x.fillRect(0, 0, W0, HM);
   const [a0, b0, a1, b1] = WM.bb[W], k = Math.min(W0 * .8 / (a1 - a0), HM * .84 / (b1 - b0)), ox = W0 / 2 - (a0 + a1) / 2 * k, oy = HM / 2 - (b0 + b1) / 2 * k, P = w => new Path2D(WM.d[w]);
-  x.setTransform(k, 0, 0, k, ox, oy); x.lineJoin = "round"; for (const w in WM.d){ const p = P(w); x.fillStyle = "#edf0f3"; x.fill(p); x.strokeStyle = "#cbd3da"; x.lineWidth = 2 / k; x.stroke(p); }
-  if (AROUND){ x.strokeStyle = "#fff"; x.lineWidth = 6 / k; for (const [, ps] of AROUND.streets) for (const p of ps){ x.beginPath(); p.map(WM.P).forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); } }
-  x.fillStyle = "#2b5da0"; x.fill(P(W));
-  const G0 = G.find(q => q.ward === W); for (const p of (PTS || []).filter(p => p[3] >= SINCE && G0.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => b[2] - a[2])){ const [u, v] = WM.P(p); x.beginPath(); x.arc(u, v, Math.min(46, 7 + 3 * Math.sqrt(p[2])) / k, 0, 7); x.fillStyle = "rgba(155,220,247,.9)"; x.fill(); x.lineWidth = 2 / k; x.strokeStyle = "#fff"; x.stroke(); }
+  x.setTransform(k, 0, 0, k, ox, oy); x.lineJoin = x.lineCap = "round"; const pen = (A, c, w, fill) => { for (const a of A){ x.beginPath(); for (let i = 0; i < a.length; i += 2){ const p = WM.P([a[i], a[i + 1]]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } if (fill){ x.fillStyle = c; x.fill(); } else { x.strokeStyle = c; x.lineWidth = w / k; x.stroke(); } } };
+  x.fillStyle = "#fbfaf6"; for (const w in WM.d) x.fill(P(w));
+  if (AROUND){ const A = AROUND; pen(A.lake, "#bfdcec", 0, 1); pen(A.parks, "#c3dfb4", 0, 1); pen(A.river, "#8fc3de", 9); pen(A.streets.flatMap(([, ps]) => ps.map(p => p.flat())), "#d9d5c8", 5); pen(A.roads, "#e0b45c", 10); pen(A.roads, "#ffe3a1", 6); for (const [c, ps] of A.lines) pen(ps, c, 7); }
+  { const o = new Path2D("M-900-900H1500V1500H-900Z"); const E = new Path2D(edge(W)); o.addPath(E); x.fillStyle = "rgba(238,241,244,.72)"; x.fill(o, "evenodd"); x.strokeStyle = "#2b5da0"; x.lineWidth = 9 / k; x.stroke(E); }
+  const G0 = G.find(q => q.ward === W); for (const p of (PTS || []).filter(p => p[3] >= SINCE && G0.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => b[2] - a[2])){ const [u, v] = WM.P(p); x.beginPath(); x.arc(u, v, Math.min(46, 7 + 3 * Math.sqrt(p[2])) / k, 0, 7); x.fillStyle = "rgba(255,181,46,.92)"; x.fill(); x.lineWidth = 2 / k; x.strokeStyle = "#1a1d21"; x.stroke(); }
   x.restore();
   x.fillStyle = "#1a1d21"; x.font = F0(600, 92); x.letterSpacing = "-4px"; x.fillText(tx(`Ward ${W}`), 50, 838); x.letterSpacing = "0px";
   const F = factList(), X0 = 480, cw = (W0 - 50 - X0) / F.length; F.forEach(([a, b], i) => { const X = X0 + i * cw; x.fillStyle = "#1a1d21"; x.font = F0(600, 44); x.fillText(a, X, 812); x.font = F0(500, 22); x.fillStyle = "#3d434b"; let l = "", y = 846; const t = tx(b), ws = /[\u4e00-\u9fff]/.test(t) ? [...t] : t.split(/(?<= )/); for (const w of ws){ if (x.measureText(l + w).width > cw - 22 && l){ x.fillText(l, X, y); l = ""; y += 28; } l += w; } x.fillText(l, X, y); });
@@ -317,7 +329,7 @@ $("shareBtn").onclick = async () => {
   $("pcS").onclick = async () => { if (phone && navigator.canShare && navigator.canShare({files: [p.file]})){ try { await navigator.share({files: [p.file]}); return; } catch (e){ if (e.name === "AbortError") return; } } const a = document.createElement("a"); a.href = p.url; a.download = p.file.name; a.click(); };
   $("pcC").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + "/wards/#" + W); $("pcC").textContent = "Copied"; } catch (e){ $("pcC").textContent = "Copy failed"; } setTimeout(() => { if ($("pcC")) $("pcC").textContent = "Copy link"; }, 1600); };
 };
-fetch("/tracker/affordable.json").then(r => r.json()).then(a => { const go_ = () => { if (!G) return setTimeout(go_, 200); AFF = {}; for (const [h, , lat, lon] of a.rows || a.list || a.homes || a.items || []){ const w = wardAt(lon, lat); if (w) AFF[w] = (AFF[w] || 0) + h; } facts(); rack(); }; go_(); }).catch(() => {});
+fetch("/tracker/affordable.json").then(r => r.json()).then(a => { AFF = Object.fromEntries(Object.entries(a.wards).map(([w, n]) => [+w, n])); facts(); rack(); if (W && $("facts")) facts(); }).catch(() => {});
 function followUI(){
   const f = window.SCWard && SCWard.get() === W, b = $("followBtn");
   b.textContent = f ? "Following Ward " + W : "Follow Ward " + W; b.classList.toggle("primary", f); b.setAttribute("aria-pressed", String(f));
