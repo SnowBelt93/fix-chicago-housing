@@ -110,22 +110,23 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 /* Nov 8: one hover rule for everything you can open (see shape.css) */
 @media (hover:hover){ .involve a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background-color .15s ease} .involve a:hover{transform:translateY(-2px);border-color:var(--sc-navy,#2b5da0) !important;box-shadow:0 6px 16px rgba(43,93,160,.14) !important} }
 @media (prefers-reduced-motion:reduce){ .involve a:hover{transform:none} }
-/* Dec. 23, 2026: a wall of pictures. No frames: each scene stands on the page with its question under it, and opens in place. */
-.lhead{margin:16px 0 40px}.lhead h1{font-size:60px;letter-spacing:-.045em;font-weight:600;line-height:.98;margin:0}
-.ln{margin:0 0 56px}.lnh{font-size:26px;font-weight:600;letter-spacing:-.025em;margin:0 0 22px;padding-top:14px;border-top:2px solid var(--sc-ink)}
-.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 40px}.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}
-.stp{position:relative;min-width:0;scroll-margin-top:12px !important}
-.stp .topen{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.stp .topen::after{content:"";position:absolute;inset:0}.stp .topen:focus-visible::after{outline:3px solid #41b6e6;outline-offset:6px}
-.stp.shut{display:flex;flex-direction:column}.stp.shut .art{margin:0;background:none;border-radius:0;aspect-ratio:2.6;object-fit:contain;object-position:0 100%}
-.stp h2{margin:0;font-weight:600;letter-spacing:-.02em}.stp.shut h2{font-size:21px;line-height:1.22;margin-top:14px;max-width:17em;text-wrap:balance}.tr .stp.shut h2{font-size:25px}
-@media (hover:hover){.stp.shut:hover h2{color:var(--sc-navy);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
-.stp:not(.shut){grid-column:1/-1;background:#fff;padding:34px 36px;margin:0 -36px}.stp:not(.shut) .art{display:none}
-.stp:not(.shut) h2{font-size:38px;line-height:1.06;letter-spacing:-.035em;margin-bottom:22px}.stp:not(.shut) .play{border:0;padding:0;background:none;border-radius:0;margin:0 0 20px}
-.stp:not(.shut) .topen{padding-right:44px;position:relative}.stp:not(.shut) .topen::after{inset:auto 0 auto auto;top:6px;width:22px;height:22px;background:var(--sc-ink);clip-path:polygon(10% 0,50% 38%,90% 0,100% 10%,62% 50%,100% 90%,90% 100%,50% 62%,10% 100%,0 90%,38% 50%,0 10%)}
+/* Dec. 23, 2026: one white card per question, in the same boxes as Budget; a card opens in place, full width */
+.lhead{margin:8px 0 26px}.lhead h1{font-size:var(--sc-h1,40px);letter-spacing:-.03em;font-weight:600;line-height:1.05;margin:0}
+.ln{margin:0 0 34px}.lnh{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stp{position:relative;min-width:0;box-sizing:border-box;background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);scroll-margin-top:12px !important}
+.stp .topen{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.stp .topen::after{content:"";position:absolute;inset:0;border-radius:18px}.stp .topen:focus-visible::after{outline:3px solid #41b6e6;outline-offset:2px}
+.stp.shut{display:flex;flex-direction:column;padding:18px 18px 20px;transition:transform .15s,box-shadow .15s}.stp.shut .art{margin:0;background:none;border-radius:0;aspect-ratio:2.6;object-fit:contain;object-position:50% 100%}
+.stp h2{margin:0;font-weight:600;letter-spacing:-.015em}.stp.shut h2{font-size:18.5px;line-height:1.28;margin-top:14px;text-wrap:balance}.tr .stp.shut h2{font-size:20px}
+@media (hover:hover){.stp.shut:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--sc-navy),0 8px 18px rgba(43,93,160,.18)}}
+.stp:not(.shut){grid-column:1/-1;padding:24px 26px}.stp:not(.shut) .art{display:none}
+.stp:not(.shut) h2{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+.stp:not(.shut) .topen{padding-right:44px;position:relative}.stp:not(.shut) .topen::after{inset:auto 0 auto auto;top:3px;width:20px;height:20px;border-radius:0;background:var(--sc-ink);clip-path:polygon(10% 0,50% 38%,90% 0,100% 10%,62% 50%,100% 90%,90% 100%,50% 62%,10% 100%,0 90%,38% 50%,0 10%)}
 .tb p{max-width:46em}.tb[hidden]{display:none}.stp .why > summary{font-size:15px;font-weight:600;color:var(--sc-navy);cursor:pointer;padding:10px 0}
-.lrn .involve{display:block;margin:0;padding:0}.lrn .involve a{display:table;border:0 !important;background:none;box-shadow:none !important;transform:none !important;color:var(--sc-navy);font-size:19px;line-height:1.3;padding:9px 0}.lrn .involve a b{font-size:inherit}.involve a b{font-weight:500}.involve a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:980px){.stops,.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 26px}.stp:not(.shut){margin:0 -16px;padding:24px 16px}}
-@media (max-width:620px){.lhead{margin:4px 0 26px}.lhead h1{font-size:44px}.ln{margin-bottom:40px}.stops,.tr .stops{gap:26px 18px}.stp.shut h2,.tr .stp.shut h2{font-size:17px;margin-top:9px}.stp.shut .art{aspect-ratio:2.3}.stp:not(.shut) h2{font-size:27px;margin-bottom:16px}.hs .stp:last-child.shut{grid-column:1/-1}}
+.involve{margin-top:0}.involve a{display:flex !important;align-items:center;min-height:54px;background:#fff}
+@media (max-width:980px){.stops,.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}.hs .stp:last-child.shut{grid-column:1/-1}}
+@media (max-width:620px){.lhead{margin:2px 0 18px}.ln{margin-bottom:26px}.lnh{font-size:21px;margin-bottom:12px}.stops,.tr .stops{gap:10px}.stp.shut{padding:12px 12px 14px}.stp.shut h2,.tr .stp.shut h2{font-size:16px;margin-top:10px}.stp.shut .art{aspect-ratio:2.3}.stp:not(.shut){padding:18px 16px}.stp:not(.shut) h2{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.stp.shut{transition:none}.stp.shut:hover{transform:none}}
 </style>
 </head>
 <body>
