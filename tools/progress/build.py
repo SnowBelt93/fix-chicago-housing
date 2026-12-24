@@ -180,6 +180,63 @@ def plan3d(name):
             lit = nx * ca - ny * sa < 0; g += f'<path d="{path([pr(xa, ya), pr(xb, yb), pr(xb, yb, h), pr(xa, ya, h)])}" fill="{c[0] if lit else c[1]}"/>'
         out += f'<g class="up" style="--i:{n_}">{g}<path d="{path([pr(x, y, h) for x, y in P])}" fill="{c[2]}"/></g>'
     return f'<svg viewBox="0 0 {(x1 - x0) * k_ + 16:.0f} {(y1 - y0) * k_ + 16:.0f}" aria-hidden="true">{out}</svg>'
+YARD = {'The 78': 50, '1901 Project': -60, 'North Union': 28, 'Bronzeville Lakefront': -60, 'Cabrini-Green (Chicago Housing Authority)': -40, 'Foundry Park': -40}   # turn of each model, picked so they sit side by side
+def hull(P):
+    P = sorted(set(P)); H = []
+    for seq in (P, P[::-1]):
+        L = []
+        for q in seq:
+            while len(L) > 1 and (L[-1][0] - L[-2][0]) * (q[1] - L[-2][1]) - (L[-1][1] - L[-2][1]) * (q[0] - L[-2][0]) <= 0: L.pop()
+            L.append(q)
+        H += L[:-1]
+    return H
+def yard(name, status):
+    """One project on its own ground, drawn in metres: every model on the page shares one scale (--k pixels a metre)."""
+    M = json.load(open(os.path.join(ROOT, 'meta.json')))['megaSites']; k = next(k for k in M if k.lower().replace('the ', '')[:6] == MEGA_KEY.get(name, name).lower().replace('the ', '')[:6])
+    a = math.radians(YARD[name]); ca, sa = math.cos(a), math.sin(a); U = 3.4; pr = lambda x, y, z=0: (x * ca - y * sa, -(x * sa + y * ca) * .5 - z * .86); B = []
+    for b in M[k]['bld']:
+        P = [(b[0][i], b[0][i + 1]) for i in range(0, len(b[0]), 2)]
+        if sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P))) < 0: P.reverse()
+        B.append((P, max(1, b[1]) * U, b[2]))
+    B.sort(key=lambda b: -sum(p[0] * sa + p[1] * ca for p in b[0]) / len(b[0]))
+    ring = lambda L, r: hull([(round(x + dx * r, 1), round(y + dy * r, 1)) for P in L for x, y in P for dx, dy in ((1, 0), (.7, .7), (0, 1), (-.7, .7), (-1, 0), (-.7, -.7), (0, -1), (.7, -.7))])
+    GS = [ring([b[0]], 17) for b in B] if name.startswith('Cabrini') else [ring([b[0] for b in B], 26)]; G = [q for g in GS for q in g]; T = 13   # Cabrini-Green's homes sit on 16 separate sites, so each gets its own pad
+    pts = [pr(x, y, z) for P, h, _ in B for x, y in P for z in (0, h)] + [pr(x, y, z) for x, y in G for z in (0, -T)]
+    if status in ('Under way',): pts.append((pts[0][0], min(q[1] for q in pts) - 34))
+    x0, x1, y0, y1 = min(q[0] for q in pts), max(q[0] for q in pts), min(q[1] for q in pts), max(q[1] for q in pts); X = lambda q: f'{q[0] - x0:.0f} {q[1] - y0:.0f}'; path = lambda L: 'M' + 'L'.join(X(q) for q in L) + 'Z'
+    out = ''
+    for G_ in GS:
+        out += f'<path d="{path([pr(x, y, -T) for x, y in G_])}" fill="#8c8069"/>' + ''.join(f'<path d="{path([pr(*G_[i]), pr(*G_[(i + 1) % len(G_)]), pr(*G_[(i + 1) % len(G_)], -T), pr(*G_[i], -T)])}" fill="#a3967c"/>' for i in range(len(G_)) if (G_[(i + 1) % len(G_)][1] - G_[i][1]) * sa + (G_[i][0] - G_[(i + 1) % len(G_)][0]) * ca < 0)
+    out += ''.join(f'<path d="{path([pr(x, y) for x, y in G_])}" fill="#d5dfc9"/>' for G_ in GS)
+    inside = lambda x, y, P: sum((P[i][1] > y) != (P[i - 1][1] > y) and x < (P[i - 1][0] - P[i][0]) * (y - P[i][1]) / (P[i - 1][1] - P[i][1]) + P[i][0] for i in range(len(P))) % 2
+    tr = []; gx = [q[0] for q in G]; gy = [q[1] for q in G]; seed = 7
+    for _ in range(900):
+        seed = seed * 16807 % 2147483647; x = min(gx) + (max(gx) - min(gx)) * (seed / 2147483647); seed = seed * 16807 % 2147483647; y = min(gy) + (max(gy) - min(gy)) * (seed / 2147483647)
+        if len(tr) < 70 and any(inside(x, y, g_) for g_ in GS) and not any(min(q[0] for q in P) - 12 < x < max(q[0] for q in P) + 12 and min(q[1] for q in P) - 12 < y < max(q[1] for q in P) + 12 for P, _, _ in B) and all(abs(x - t[0]) + abs(y - t[1]) > 22 for t in tr): tr.append((x, y))
+    COL = {0: ('#8fb1db', '#5a83b8', '#d2e1f4'), 1: ('#c2c9d2', '#98a2ae', '#e4e8ed'), 2: ('#d99a8c', '#b06a5e', '#f1cfc6'), 3: ('#1f4d8f', '#163a6d', '#5f8fcc')}
+    items = [(-(x * sa + y * ca), f'<circle cx="{pr(x, y)[0] - x0:.0f}" cy="{pr(x, y)[1] - y0 - 6:.0f}" r="7" fill="#7fa374"/><circle cx="{pr(x, y)[0] - x0 - 2:.0f}" cy="{pr(x, y)[1] - y0 - 8:.0f}" r="4" fill="#9dbf92"/>') for x, y in tr]
+    out += ''.join(f'<path d="{path([pr(x + 9, y - 6) for x, y in P])}" fill="#1a1d21" opacity=".1"/>' for P, _, _ in B); tall = max(B, key=lambda b: b[1])
+    for P, h, u in B:
+        c = COL.get(u, COL[0]); g = ''
+        for i in range(len(P)):
+            (xa, ya), (xb, yb) = P[i], P[(i + 1) % len(P)]; nx, ny = yb - ya, xa - xb
+            if nx * sa + ny * ca >= 0: continue
+            lit = nx * ca - ny * sa < 0; g += f'<path d="{path([pr(xa, ya), pr(xb, yb), pr(xb, yb, h), pr(xa, ya, h)])}" fill="{c[0] if lit else c[1]}"/>'
+            if u != 2: g += '<path d="' + ''.join(f'M{X(pr(xa, ya, z))}L{X(pr(xb, yb, z))}' for z in (i_ * U * 2 for i_ in range(1, int(h / U / 2) + 1)) if z < h - 3) + '" stroke="#fff" stroke-opacity=".34" stroke-width="2.4" fill="none"/>'
+        g += f'<path d="{path([pr(x, y, h) for x, y in P])}" fill="{c[2]}"/>'
+        if u == 2 and name == 'The 78':                                                                               # the Fire stadium's field
+            cx, cy = sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P); g += f'<path d="{path([pr(cx + (x - cx) * .62, cy + (y - cy) * .62, h) for x, y in P])}" fill="#8fb87f"/>'
+        if status == 'Under way' and (P, h, u) == tall:
+            cx, cy = sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P); q = pr(cx, cy, h); px, py = q[0] - x0, q[1] - y0
+            g += f'<path d="M{px:.0f} {py:.0f}V{py - 30:.0f}M{px - 46:.0f} {py - 24:.0f}H{px + 20:.0f}M{px:.0f} {py - 32:.0f}L{px - 40:.0f} {py - 24:.0f}M{px:.0f} {py - 32:.0f}L{px + 17:.0f} {py - 24:.0f}M{px - 36:.0f} {py - 24:.0f}v16" stroke="#d58a1f" stroke-width="3.4" fill="none"/>'
+        items.append((-sum(q[0] * sa + q[1] * ca for q in P) / len(P), f'<g class="up" style="--i:{len(items) % 30}">{g}</g>'))
+    items.sort(key=lambda t: t[0]); W, H = x1 - x0, y1 - y0
+    return f'<svg viewBox="-2 -2 {W + 4:.0f} {H + 4:.0f}" style="--m:{W + 4:.0f}" aria-hidden="true">{out}{"".join(t[1] for t in items)}</svg>'
+def willis():
+    """The Willis Tower at the same scale: 442 m to the roof, nine tubes ending at floors 50, 66, 90 and 108."""
+    F = lambda n: n * 442 / 108 * .86; g = '<ellipse cx="62" cy="432" rx="60" ry="17" fill="#d5dfc9"/>'
+    for x, w, n, c in ((24, 26, 50, '#3b434c'), (74, 26, 66, '#30373f'), (24, 26, 50, '#4a545e'), (50, 24, 108, '#39424b'), (74, 26, 90, '#2b3239')): g += f'<rect x="{x}" y="{430 - F(n):.0f}" width="{w}" height="{F(n):.0f}" fill="{c}"/>' + ''.join(f'<rect x="{x}" y="{430 - F(n) + F(b):.0f}" width="{w}" height="3" fill="#fff" opacity=".14"/>' for b in range(4, n, 6))
+    return f'<svg viewBox="-2 -2 124 452" style="--m:124" aria-hidden="true"><path d="M56 52V4M68 52V10" stroke="#8e98a3" stroke-width="3"/>{g}</svg>'
 def key(items): return '<div class="key">' + ''.join(f'<span><i style="background: {c};{x}"></i>{t}</span>' for t, c, x in items) + '</div>'
 def meter(p): return f'<div class="meter" role="img" aria-label="{p} percent of the homes needed by now"><i style="width: {min(100, p)}%;"></i></div>'
 def table(head, rows, right=(), cls=''):
@@ -290,11 +347,12 @@ def art(slug):
         return f'<img class="sc-pgart" src="/shape/art/progress/{slug}_still.webp" data-act="/shape/art/progress/{slug}_act.webp" width="{w}" height="{h}" alt="" decoding="async">'
     w, h = webp_size(os.path.join(ROOT, 'shape', 'art', 'progress', slug + '.webp'))
     return f'<img class="sc-pgart" src="/shape/art/progress/{slug}.webp" width="{w}" height="{h}" alt="" decoding="async">'
+NOART = set()   # sections whose own drawing opens the page
 def top(slug, name, h1, thru):
     PINFO.setdefault(slug, {}).update(name=name, thru=thru)
     t = (f'<p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › {name}</p><h1>{name}</h1>'
          f'<p class="sc-lede">{h1}</p><p class="sc-updated">{thru}</p>')
-    a = art(slug)
+    a = '' if slug in NOART else art(slug)
     return f'<div class="top sc-pghead"><div>{t}</div>{a}</div>' if a else f'<div class="top sc-pghead noart"><div>{t}</div></div>'
 def bottom(slug, note, src):
     PINFO.setdefault(slug, {}).update(src=src)
@@ -691,8 +749,12 @@ def projects():
     tot = sum(p[1] for p in PROJ); built = sum(p[2] for p in PROJ)
     h1 = f'Six big projects plan {f(tot)} homes. {f(built)} are built, all at North Union.'
     cls = {'Under way': 'go', 'Stalled': 'bad', 'Partly built': 'go', 'Planning': ''}
+    sid = lambda n: re.sub(r'[^a-z0-9]+', '-', n.split(' (')[0].lower()).strip('-')
+    by = {p[0]: p for p in PROJ}
+    c0 = ('<section class="yard" aria-label="The six projects at one scale">' + ''.join(f'<a href="#{sid(n)}">{yard(n, by[n][3])}<b>{esc(n.split(" (")[0])}</b><span>{f(by[n][1])} homes</span></a>' for n in list(YARD)[:3]) + f'<div class="wil">{willis()}<b>Willis Tower</b><span>for scale</span></div>'
+          + ''.join(f'<a href="#{sid(n)}">{yard(n, by[n][3])}<b>{esc(n.split(" (")[0])}</b><span>{f(by[n][1])} homes</span></a>' for n in list(YARD)[3:]) + f'<p class="ysc"><i></i>¼ mile · every model at the same scale</p></section>')
     c1 = '<section class="mgrid">' + ''.join(
-        f'<div class="card mega"><div class="mdraw">{plan3d(n)}</div><div class="mtx"><h2>{esc(n.replace(" (Chicago Housing Authority)", ""))}</h2><span class="chip {cls[s]}">{s}</span><p class="mh"><b>{f(h)}</b> homes planned{f", <b>{f(b)}</b> built" if b else ""}</p>'
+        f'<div class="card mega" id="{sid(n)}"><div class="mdraw">{plan3d(n)}</div><div class="mtx"><h2>{esc(n.replace(" (Chicago Housing Authority)", ""))}</h2><span class="chip {cls[s]}">{s}</span><p class="mh"><b>{f(h)}</b> homes planned{f", <b>{f(b)}</b> built" if b else ""}</p>'
         f'{more("Where it stands", f"<p class=sub>{t}. <a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{src}, {d}</a></p>")}</div></div>' for n, h, b, s, t, src, d, u in PROJ) + '</section>'
     st = ''
     # the latest headlines that name each project, from the news feed (refreshed every few hours; this page rebuilds every morning)
@@ -707,7 +769,7 @@ def projects():
         if hits: news.append(f'<div class="pnews"><h3>{esc(n)}</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul></div>')
     c2 = card('In the news lately', '', ''.join(news)) if news else ''
     note = f'Each drawing uses the buildings on the project’s own published site plan, at their planned heights (assumed where a plan doesn’t give them); dark buildings are finished.</p><p class="fine note">Home counts are each project’s published plan. “Built so far” counts finished homes only. Each status comes from the dated news story linked with that project, checked {SNAP}; the news list updates every morning.'
-    return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Each project checked on the date shown · checked {SNAP} · news updated every morning') + st + c1 + c2 + goal('Each project has its own approved plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved by the Plan Commission and City Council, says it will build.', none=True)
+    NOART.add('projects'); return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Each project checked on the date shown · checked {SNAP} · news updated every morning') + c0 + st + c1 + c2 + goal('Each project has its own approved plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved by the Plan Commission and City Council, says it will build.', none=True)
                 + bottom('projects', note, 'Home counts: each project’s Plan Commission approval or published plan. Status: the dated story linked on each row. North Union homes built: Power Construction project pages.'))
 
 # ---------------------------------------------------------------- capital spending (snapshot: the city's PDFs, read by hand)
@@ -1151,7 +1213,12 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .hb > div[data-w]{cursor:pointer;border-radius:6px;padding:2px 4px;margin:-2px -4px}.pg .hb > div.on{background:#eef3fb}
 .pg details.all{border-top:1px solid var(--sc-line);padding-top:12px}.pg details.prow{border-bottom:1px solid #f1f2f4}.pg details.prow summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 150px;gap:0 12px;align-items:center;padding:12px 0;cursor:pointer;font-size:15px}.pg details.prow .due{font-size:13.5px;color:var(--sc-mute);text-align:right}.pg details.prow p{padding:0 0 14px 20px}
 @media (max-width:640px){ .pg details.prow summary{grid-template-columns:auto minmax(0,1fr) auto}.pg details.prow .due{grid-column:2/-1;text-align:left} }
-.pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}.pg .mdraw{background:linear-gradient(#e6edf6,#f5f7fa);padding:18px 18px 10px;height:240px;display:grid;place-items:center}.pg .mdraw svg{max-width:100%;max-height:212px;width:100%;height:100%}
+.pg .yard{--k:.47;position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:26px 30px;padding:30px 24px 58px;border-radius:18px;background:linear-gradient(#cbe1ed,#eef4f1)}
+.pg .yard > :not(p){display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--sc-ink) !important;text-align:center;border-radius:12px}.pg .yard svg{display:block;width:calc(var(--m) * var(--k) * 1px);height:auto;margin-bottom:8px;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.pg .yard a:hover svg{transform:translateY(-6px)}.pg .yard a:focus-visible{outline:3px solid var(--sc-navy);outline-offset:4px}
+.pg .yard b{font-size:16.5px;font-weight:600;letter-spacing:-.01em}.pg .yard span{font-size:14px;color:var(--sc-ink2)}.pg .yard .ysc{position:absolute;left:24px;bottom:16px;margin:0;font-size:13px;font-weight:600;color:var(--sc-ink2);display:flex;align-items:center;gap:9px}.pg .ysc i{width:calc(402px * var(--k));height:7px;border:2px solid var(--sc-ink2);border-top:0;box-sizing:border-box}
+.pg .mega{scroll-margin-top:calc(var(--sc-head) + 16px)}
+@media (max-width:1100px){.pg .yard{--k:.38}}@media (max-width:820px){.pg .yard{--k:.3;gap:22px 18px}}@media (max-width:560px){.pg .yard{--k:.205;gap:22px 6px;padding:20px 8px 50px;display:grid;grid-template-columns:1fr 1fr;align-items:end;justify-items:center}.pg .yard a:last-of-type{grid-column:1/-1}.pg .yard b{font-size:15px}.pg .yard .ysc{left:14px;bottom:14px;font-size:12.5px}}
+.pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}.pg .mdraw{background:linear-gradient(#e6edf6,#f5f7fa);padding:14px 18px 8px;height:196px;display:grid;place-items:center}.pg .mdraw svg{max-width:100%;max-height:212px;width:100%;height:100%}
 .pg .mtx{padding:16px 20px 18px;display:flex;flex-direction:column;gap:8px}.pg .mtx h2{margin:0;font-size:20px}.pg .mtx .chip{margin-top:-2px}.pg .mh{margin:0;font-size:14.5px;color:var(--sc-ink2)}.pg .mh b{font-size:22px;letter-spacing:-.02em;color:var(--sc-ink)}
 .pg details.how{border-top:1px solid var(--sc-line);padding-top:14px}.pg details.how summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sc-ink2)}.pg details.how p{margin-top:12px !important}.pg details.all .mbody{padding-top:10px}@media (max-width:699px){ .pg .hd .embb{display:none} }
 .pg details.all summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sc-navy)}.pg details.all .tw{margin-top:10px;max-height:420px;overflow:auto}

@@ -28,12 +28,12 @@ a{color:var(--sc-navy)}
 .intro{grid-column:1 / -1;margin-bottom:28px}
 h1{font-size:var(--sc-h1);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
 .intro p{font-size:18px;line-height:1.55;color:var(--sc-ink2);margin:0;max-width:36em}
-.topic > :last-child{margin-bottom:0 !important}
+.stp > :last-child{margin-bottom:0 !important}
 .part{margin:20px 0 0;scroll-margin-top:calc(var(--sc-head) + 20px)}.part:first-child{margin-top:0}.part p{margin:0;font-size:15px;line-height:1.5;color:var(--sc-mute)}
-.topic h2{font-size:26px;letter-spacing:-.02em;font-weight:600;margin:0 0 10px}
-.topic .art{width:100%;height:auto;display:block;margin:2px 0 14px;border-radius:18px;background:linear-gradient(180deg,#f6f8f5,#e8ede7)}
-.topic .lead{font-size:19px;line-height:1.45;color:var(--sc-ink);font-weight:500}
-.topic p{font-size:16px;line-height:1.65;color:var(--sc-ink2);margin:0 0 12px}
+.stp h2{font-size:26px;letter-spacing:-.02em;font-weight:600;margin:0 0 10px}
+.stp .art{width:100%;height:auto;display:block;margin:2px 0 14px;border-radius:18px;background:linear-gradient(180deg,#f6f8f5,#e8ede7)}
+.stp .lead{font-size:19px;line-height:1.45;color:var(--sc-ink);font-weight:500}
+.stp p{font-size:16px;line-height:1.65;color:var(--sc-ink2);margin:0 0 12px}
 .try{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;background:var(--sc-chip);border-radius:12px;padding:12px 14px;margin:16px 0 12px !important}
 .try a{font-weight:600;text-decoration:none}
 .try a:hover{text-decoration:underline}
@@ -51,12 +51,12 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
   .wrap{grid-template-columns:1fr;gap:20px;padding:28px 16px 48px}
   h1{font-size:34px} .intro p{font-size:16px}
   nav.toc{display:none}
-  .tocsel{display:flex} .topic,.part{scroll-margin-top:calc(var(--sc-head) + 64px)}
+  .tocsel{display:flex} .stp,.part{scroll-margin-top:calc(var(--sc-head) + 64px)}
   /* phones: the four "get involved" links become one swipeable row, so the first question shows sooner */
   .involve{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none}
   .involve::-webkit-scrollbar{display:none}
   .involve a{flex:0 0 72%;scroll-snap-align:start;padding:10px 12px}
-  .topic h2{font-size:22px} .topic .lead{font-size:17px}
+  .stp h2{font-size:22px} .stp .lead{font-size:17px}
   footer .fw{flex-direction:column;align-items:flex-start;padding-inline:16px}
 }
 
@@ -110,16 +110,38 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 /* Nov 8: one hover rule for everything you can open (see shape.css) */
 @media (hover:hover){ .involve a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background-color .15s ease} .involve a:hover{transform:translateY(-2px);border-color:var(--sc-navy,#2b5da0) !important;box-shadow:0 6px 16px rgba(43,93,160,.14) !important} }
 @media (prefers-reduced-motion:reduce){ .involve a:hover{transform:none} }
-/* Dec. 23, 2026: a deck of questions */
-.topic .topen{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.topic .topen:focus-visible{outline:3px solid #41b6e6;outline-offset:4px;border-radius:8px}
-.topic h2{margin:0 0 14px}
-.topic.shut{display:grid;grid-template-columns:190px minmax(0,1fr) 28px;gap:20px;align-items:center;padding:12px 18px 12px 12px !important;margin-top:10px !important;position:relative;transition:transform .15s,border-color .15s,box-shadow .15s}
-.topic.shut .art{margin:0;height:92px;object-fit:cover;border-radius:12px}.topic.shut h2{margin:0;font-size:20px;line-height:1.25}.topic.shut .topen::after{content:"";position:absolute;inset:0}
-.topic.shut::after{content:"";width:18px;height:18px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);justify-self:end;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-@media (hover:hover){ .topic.shut:hover{transform:translateY(-2px);border-color:var(--sc-navy) !important;box-shadow:0 6px 16px rgba(43,93,160,.16) !important}.topic.shut:hover::after{transform:rotate(60deg) scale(1.2)} }
-.topic .why > summary{font-size:15px;font-weight:600;color:var(--sc-navy);cursor:pointer;padding:10px 0}.topic .tb[hidden]{display:none}
-.involve a{display:flex !important;align-items:center}
-@media (max-width:860px){ .topic.shut{grid-template-columns:104px minmax(0,1fr) 18px;gap:14px;padding:8px 14px 8px 8px !important}.topic.shut .art{height:74px}.topic.shut h2{font-size:16.5px}.topic.shut::after{width:14px;height:14px} .tocsel{display:none !important} .part{margin-top:22px !important} }
+/* Dec. 23, 2026: the page is an L ride. Two lines, thirteen stops; a stop lights up once you've tried its question (kept in this browser). */
+html body main.lrn{padding-top:0 !important}
+.ride{position:relative;width:100vw;margin:0 calc(50% - 50vw) 30px;height:clamp(290px,40vh,370px);background:#cfe3ec;overflow:hidden}.ride .scene{position:absolute;inset:0}.ride svg{display:block}
+.rcard{position:absolute;left:max(20px,calc(50vw - 566px));top:20px;max-width:min(430px,calc(100vw - 32px));box-sizing:border-box;background:rgba(255,255,255,.94);border-radius:16px;padding:16px 20px 17px}.rcard h1{font-size:clamp(27px,3.4vw,38px);margin:0 0 6px}.rcard p{margin:0;font-size:15.5px;line-height:1.45;color:var(--sc-ink2)}
+.stn{cursor:pointer}.stn:hover .lamp,.stn:focus-visible .lamp{transform:scale(1.25)}.stn:focus-visible{outline:none}.stn:focus-visible .lamp{stroke:#41b6e6}.lamp{transform-box:fill-box;transform-origin:center;transition:transform .2s cubic-bezier(.3,1.6,.5,1),fill .3s}
+#trn{transition:transform 1.8s cubic-bezier(.45,.05,.25,1)}
+.ln{--c:var(--sc-navy);margin:0 0 34px}.ln.tr{--c:#1f7a45}
+.lnh{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px}.lnh i{width:34px;height:14px;border-radius:3px;background:var(--c)}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 0}.tr .stops{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stp{position:relative;min-width:0;scroll-margin-top:calc(var(--sc-head) + 14px)}
+.stp .topen{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.stp .topen::after{content:"";position:absolute;inset:0;border-radius:14px}.stp .topen:focus-visible::after{outline:3px solid #41b6e6;outline-offset:-2px}
+.stp .art{border-radius:14px 14px 0 0}
+/* a stop: picture, then the platform sign with the line running through its lamp */
+.stp.shut{padding:0 9px}.stp.shut .art{margin:0;height:170px;object-fit:cover}.tr .stp.shut .art{height:140px}
+.stp.shut::before{content:"";position:absolute;left:0;right:0;top:177px;height:9px;background:var(--c)}.tr .stp.shut::before{top:147px}
+.stp{display:flex;flex-direction:column}.stp:not(.shut){display:block}.stp.shut h2{flex:1}
+.stp h2{position:relative;margin:0;font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.stp.shut h2{margin-top:23px;background:var(--c);color:#fff;border-radius:0 0 14px 14px;padding:25px 16px 16px;min-height:88px;box-sizing:border-box;transition:background-color .15s}.stp.shut h2::before{content:"";position:absolute;left:14px;top:-24px;width:25px;height:25px;box-sizing:border-box;border-radius:50%;background:#fff;border:5px solid #1a1d21;transition:background-color .3s}
+.stp.shut.done h2::before{background:#e4002b;border-color:#fff;box-shadow:0 0 0 3px #e4002b}
+@media (hover:hover){ .stp.shut:hover .art{filter:brightness(1.05)}.stp.shut:hover h2{background:#1a1d21} }
+.stp:not(.shut){grid-column:1/-1;margin:0 9px;background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:0 0 22px;overflow:hidden}
+.stp:not(.shut) .art{margin:0;border-radius:0;max-height:300px;object-fit:cover}.stp:not(.shut) h2{background:var(--c);color:#fff;font-size:24px;padding:16px 24px 17px;margin-bottom:20px}.stp:not(.shut) .topen::after{inset:auto 22px auto auto;top:22px;width:22px;height:22px;background:#fff;border-radius:0;clip-path:polygon(10% 0,50% 38%,90% 0,100% 10%,62% 50%,100% 90%,90% 100%,50% 62%,10% 100%,0 90%,38% 50%,0 10%)}.stp:not(.shut) .topen span{padding-right:44px;display:block}
+.tb{padding:0 24px}.tb[hidden]{display:none}.stp .why > summary{font-size:15px;font-weight:600;color:var(--sc-navy);cursor:pointer;padding:10px 0}
+.involve{margin-top:0}.involve a{display:flex !important;align-items:center;min-height:54px;background:#fff}
+@media (max-width:980px){ .stops,.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}.hs .stp:last-child.shut{grid-column:1/-1}.tr .stp.shut .art{height:170px}.tr .stp.shut::before{top:177px} }
+@media (max-width:620px){
+  .ride{height:300px;margin-bottom:22px}.rcard{left:12px;right:12px;top:12px;max-width:none;padding:12px 16px 13px}.rcard p{font-size:14.5px}
+  .lnh{font-size:21px;margin-bottom:12px}.stops,.tr .stops{gap:16px 0;margin:0 -6px}.stp.shut{padding:0 6px}
+  .stp.shut .art,.tr .stp.shut .art{height:92px}.stp.shut::before,.tr .stp.shut::before{top:98px;height:8px}.stp.shut h2{margin-top:20px;font-size:15px;line-height:1.24;padding:20px 12px 13px;min-height:97px}.stp.shut h2::before{width:22px;height:22px;top:-21px;left:11px;border-width:4px}
+  .stp:not(.shut){margin:0 6px}.stp:not(.shut) h2{font-size:19px;padding:13px 16px 14px;margin-bottom:16px}.tb{padding:0 16px}.stp:not(.shut) .topen::after{right:16px;top:17px;width:18px;height:18px}
+}
+@media (prefers-reduced-motion:reduce){ #trn,.lamp{transition:none} }
 </style>
 </head>
 <body>
@@ -128,19 +150,14 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/" aria-current="page">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
-<main class="sc-main sc-rail">
-  <div class="intro"><div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Learn</p><h1>Learn by playing with it</h1><p class="sc-lede">Thirteen questions about how Chicago works. Pick one and guess.</p></div><img class="sc-pgart" src="/shape/art/learn_head.webp" width="900" height="360" alt="" decoding="async"></div>
-    <div class="involve">
-      <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener"><b>Find your alderperson</b></a>
-      <a href="/wards/"><b>See what's up for a vote</b></a>
-      <a href="/tracker/#near"><b>What's being built near you</b></a>
-      <a href="https://www.transitchicago.com/betterstreetsforbuses/" target="_blank" rel="noopener"><b>Weigh in on bus lanes</b></a>
-    </div>
-  </div>
-  <nav class="toc" aria-label="Topics"><h3>Housing: the problem</h3><ul><li><a href="#shortage">How fast do we need to build?</a></li><li><a href="#rents">Does building lower rent?</a></li></ul><h3>Housing: the rules</h3><ul><li><a href="#zoning">How many homes fit on a lot?</a></li><li><a href="#illegal">Legal or illegal?</a></li></ul><h3>Housing: who decides, and who pays</h3><ul><li><a href="#prerogative">Who really decides?</a></li><li><a href="#aro">How much should be affordable?</a></li><li><a href="#deal">Who pays for an affordable building?</a></li><li><a href="#megaprojects">How do megaprojects get paid for?</a></li></ul><h3>Transit: what it costs and who pays</h3><ul><li><a href="#modes">What can $2 billion buy?</a></li><li><a href="#funding">Who pays for a new line?</a></li></ul><h3>Transit: who runs it, and who rides</h3><ul><li><a href="#nita">What did NITA prevent?</a></li><li><a href="#riders">Which line gets riders?</a></li></ul><h3>How Chicago got built</h3><ul><li><a href="#history">When did your block go up?</a></li></ul></nav>
-  <div class="sc-body">
-<div class="part" id="part-why"><h2 class="sc-h">Housing: the problem</h2></div>
-<section class="topic" id="shortage"><h2>How fast does Chicago need to build?</h2><img class="art" src="/shape/art/learn/shortage.webp" width="1671" height="720" alt="" loading="lazy" decoding="async">
+<main class="sc-main lrn">
+  <section class="ride" aria-label="Your ride">
+    <div class="scene" id="ride"></div>
+    <div class="rcard"><h1>Learn, stop by stop</h1><p id="rsay">Thirteen questions about how Chicago works. Guess at one and its stop lights up.</p></div>
+  </section>
+  <section class="ln hs" aria-label="Housing Line"><h2 class="lnh"><i></i>Housing Line</h2>
+<div class="stops">
+<section class="stp" id="shortage"><h2>How fast does Chicago need to build?</h2><img class="art" src="/shape/art/learn/shortage.webp" width="1671" height="720" alt="" loading="lazy" decoding="async">
 <div class="play" id="pShort">
   <p class="q">Chicago is about 54,141 homes short today, and the gap grows unless the city builds more than about 6,800 homes a year. Set the pace:</p>
   <label class="slide"><input type="range" id="shPace" min="2000" max="16000" step="100" value="3916"><span id="shVal"></span></label>
@@ -149,7 +166,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>Up for Growth estimates the Chicago metro was 165,687 homes short. Chicago's share, by its share of the region's homes, is 32.7%: 54,141 homes. Chicago permitted 3,916 new homes in 2025.</p>
 <p class="try"><a href="/tracker/">Check this year's pace</a><span>The Permit Tracker counts every permit, daily.</span></p>
 <p class="src">Sources: <a href="https://upforgrowth.org/wp-content/uploads/2024/10/2024_Housing-Underproduction-in-the-U.S.-Report_Final-c-1.pdf" target="_blank" rel="noopener">Up for Growth, 2024</a> · <a href="https://www.mannpublications.com/mannreport/2026/07/15/americas-housing-deficit-held-steady-at-4-7-million-units-for-the-first-time-in-years/" target="_blank" rel="noopener">Zillow via Mann Report</a> · <a href="https://www.census.gov/construction/bps/" target="_blank" rel="noopener">Census Building Permits Survey</a> · <a href="https://censusreporter.org/profiles/31000US16980-chicago-naperville-elgin-il-in/" target="_blank" rel="noopener">Census ACS 2024 via Census Reporter</a></p></section>
-<section class="topic" id="rents"><h2>Does building more lower rent?</h2><img class="art" src="/shape/art/learn/rents.webp" width="1800" height="656" alt="" loading="lazy" decoding="async">
+<section class="stp" id="rents"><h2>Does building more lower rent?</h2><img class="art" src="/shape/art/learn/rents.webp" width="1800" height="656" alt="" loading="lazy" decoding="async">
 <div class="play" id="pRent">
   <p class="q">Today's median rent is about $1,440. Add new homes to Chicago's 1.28 million:</p>
   <label class="slide"><input type="range" id="rtN" min="0" max="200000" step="5000" value="50000"><span id="rtVal"></span></label>
@@ -159,8 +176,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p><b>There is a limit.</b> Builders only build when rents cover what a building costs to put up. As rents fall, fewer projects make sense and construction slows on its own, so the far end of this slider would not happen without subsidy. Building more can stop rents from racing ahead of pay and bring them down some; it cannot push them far below the cost of building.</p>
 <p class="try"><a href="/housing/">Try it with a real plan</a><span>Fix Chicago Housing shows the same range.</span></p>
 <p class="src">Sources: <a href="https://ternercenter.berkeley.edu/wp-content/uploads/2023/12/Making-It-Pencil-December-2023.pdf" target="_blank" rel="noopener">Terner Center, Making It Pencil (2023)</a> · <a href="https://www.upjohn.org/research-highlights/new-apartment-buildings-low-income-areas-decrease-nearby-rents" target="_blank" rel="noopener">Asquith, Mast & Reed (Upjohn)</a> · <a href="https://eprints.lse.ac.uk/127192/" target="_blank" rel="noopener">Mense, 2025</a> · <a href="https://doodles.mountainmath.ca/posts/2024-04-11-what-if-recent-apartment-buildings-in-vancouver-were-20-taller/" target="_blank" rel="noopener">Lauster & von Bergmann, 2024</a></p></section>
-<div class="part" id="part-rules"><h2 class="sc-h">Housing: the rules</h2></div>
-<section class="topic" id="zoning"><h2>How many homes fit on a Chicago lot?</h2><img class="art" src="/shape/art/learn/zoning.webp" width="1800" height="670" alt="" loading="lazy" decoding="async">
+<section class="stp" id="zoning"><h2>How many homes fit on a Chicago lot?</h2><img class="art" src="/shape/art/learn/zoning.webp" width="1800" height="670" alt="" loading="lazy" decoding="async">
 <div class="play" id="pZoning">
   <p class="q">A typical Chicago lot is 25 by 125 feet. Pick its zoning:</p>
   <div class="chips" role="radiogroup" aria-label="Zoning district"><button type="button" role="radio" aria-checked="false" data-d="RS-3">RS-3</button><button type="button" role="radio" aria-checked="false" data-d="RT-4">RT-4</button><button type="button" role="radio" aria-checked="false" data-d="RM-5">RM-5</button><button type="button" role="radio" aria-checked="false" data-d="RM-6">RM-6</button></div>
@@ -170,7 +186,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p class="try"><a href="/lot/">Look up your own lot</a><span>Any address: its district, and how many homes it allows.</span></p>
 <p class="try"><a href="/housing/">Rezone the city yourself</a><span>Fix Chicago Housing's levels match real districts.</span></p>
 <p class="src">Sources: <a href="https://codelibrary.amlegal.com/codes/chicago/latest/chicagozoning_il/0-0-0-49197" target="_blank" rel="noopener">Chicago Zoning Ordinance, §17-2-0303</a> · <a href="https://archive.metroplanning.org/news/10453/Data-Points-A-deep-dive-into-Chicagos-zoning-map-and-major-zoning-changes-in-the-last-two-decades" target="_blank" rel="noopener">Metropolitan Planning Council, 2023</a></p></section>
-<section class="topic" id="illegal"><h2>Legal or illegal to build today?</h2><img class="art" src="/shape/art/learn/illegal.webp" width="1800" height="620" alt="" loading="lazy" decoding="async">
+<section class="stp" id="illegal"><h2>Legal or illegal to build today?</h2><img class="art" src="/shape/art/learn/illegal.webp" width="1800" height="620" alt="" loading="lazy" decoding="async">
 <div class="play" id="pIllegal">
   <p class="q">Each of these is a common Chicago building. Could you build it again on its lot under today's zoning?</p>
   <div class="cards3" id="ilCards"></div>
@@ -180,11 +196,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p class="try"><a href="/lot/">Check a building you know</a><span>Type its address to see if it could be built today.</span></p>
 <p class="try"><a href="/housing/">See them on the map</a><span>Turn on “Show buildings that would be illegal to build today.”</span></p>
 <p class="src">Sources: <a href="https://findingspress.org/article/147490-downzoning-chicago-how-local-land-use-policy-has-reduced-housing-construction-and-reinforced-segregation" target="_blank" rel="noopener">Finding Press, downzoning in Chicago</a> · <a href="https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Single-and-Multi-Family-Improvement-Chara/x54s-btds" target="_blank" rel="noopener">Cook County Assessor, building characteristics</a></p></section>
-
-<div data-ad="learn"></div>
-
-<div class="part" id="part-decides"><h2 class="sc-h">Housing: who decides, and who pays</h2></div>
-<section class="topic" id="prerogative"><h2>Who really decides what gets built on your block?</h2><img class="art" src="/shape/art/learn/prerogative.webp" width="1800" height="642" alt="" loading="lazy" decoding="async">
+<section class="stp" id="prerogative"><h2>Who really decides what gets built on your block?</h2><img class="art" src="/shape/art/learn/prerogative.webp" width="1800" height="642" alt="" loading="lazy" decoding="async">
 <div class="play" id="pPrer">
   <p class="q">A developer wants to build 40 apartments next to an L station in your ward. How many of the 50 alderpeople usually decide?</p>
   <div class="chips" id="prChips"><button type="button" data-a="50">All 50</button><button type="button" data-a="26">A majority, 26</button><button type="button" data-a="1">Just 1</button></div>
@@ -193,7 +205,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>It's a custom, not a law: City Council nearly always follows the local alderperson on zoning in their ward, which lets one person approve or quietly stop a building. A 2023 federal HUD investigation found it blocks affordable housing; HUD withdrew the finding in 2025.</p>
 <p class="try"><a href="/housing/">Try Every ward mode</a><span>Every ward has to take its share.</span></p>
 <p class="src">Sources: <a href="https://news.wttw.com/2023/11/28/aldermanic-prerogative-fuels-segregation-and-violates-black-latino-chicagoans-civil" target="_blank" rel="noopener">WTTW, 2023</a> · <a href="https://insideclimatenews.org/news/07082025/trump-chicago-housing-environmental-racism/" target="_blank" rel="noopener">Inside Climate News, 2025</a></p></section>
-<section class="topic" id="aro"><h2>How much of a new building should be affordable?</h2><img class="art" src="/shape/art/learn/aro.webp" width="1676" height="720" alt="" loading="lazy" decoding="async">
+<section class="stp" id="aro"><h2>How much of a new building should be affordable?</h2><img class="art" src="/shape/art/learn/aro.webp" width="1676" height="720" alt="" loading="lazy" decoding="async">
 <div class="play" id="pAro">
   <p class="q">Chicago asks bigger buildings to rent some homes below market. Pick the share:</p>
   <div class="chips" id="aroChips"><button type="button" data-s="0">None</button><button type="button" data-s="10">10%</button><button type="button" data-s="20">20%</button><button type="button" data-s="30">30%</button></div>
@@ -202,7 +214,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>Projects of 10 or more homes that need a zoning change, city land or city money must rent 10–20% of units below market. A higher share means more affordable homes in each building, but some buildings stop making financial sense. Studies of real cities mostly find little or no drop in building; a Los Angeles model finds a bigger one. The numbers above are the housing tool's middle estimate.</p>
 <p class="try"><a href="/housing/">Turn the dial in Policies</a><span>And watch the homes and affordable homes change.</span></p>
 <p class="src">Sources: <a href="https://www.chicago.gov/city/en/sites/affordable-requirements-ordinance/home/for-developers.html" target="_blank" rel="noopener">City of Chicago, ARO</a> · <a href="https://ternercenter.berkeley.edu/wp-content/uploads/2024/04/Inclusionary-Zoning-Paper-April-2024-Final.pdf" target="_blank" rel="noopener">Terner Center, 2024</a></p></section>
-<section class="topic" id="deal"><h2>Who pays for an affordable building?</h2><img class="art" src="/shape/art/learn/deal.webp" width="1722" height="720" alt="" loading="lazy" decoding="async">
+<section class="stp" id="deal"><h2>Who pays for an affordable building?</h2><img class="art" src="/shape/art/learn/deal.webp" width="1722" height="720" alt="" loading="lazy" decoding="async">
 <div class="play" id="pDeal">
   <p class="q">A new 50-home building in Chicago costs about $37 million. Its rents are set low on purpose. How much of the cost can those rents pay back?</p>
   <div class="chips" id="dealChips"><button type="button" data-g="half">About half</button><button type="button" data-g="quarter">About a quarter</button><button type="button" data-g="tenth">Less than a tenth</button></div>
@@ -215,7 +227,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 </div>
 <p>The rents in a tax credit building are capped so people earning about 60% of the area median or less can afford them. That leaves enough to pay back only a small mortgage. Most of the money comes from investors who buy federal tax credits, and the rest, the gap, has to come from public sources the developer competes for: the city's housing money, TIF, state loans and others. Interest rates matter less than you might think here, because the mortgage is such a small slice.</p>
 <p class="src">Numbers: our estimate for a 50-home, five-story building at 3251 W. Division St., Nov. 2026 (a real 44-home building there cost $36 million). Sources: <a href="https://www.chicago.gov/city/en/depts/doh/supp_info/2025-qualified-allocation-plan.html" target="_blank" rel="noopener">City of Chicago, 2025 Qualified Allocation Plan</a> · <a href="https://chicagoyimby.com/2026/05/city-council-approves-affordable-development-in-humboldt-park.html" target="_blank" rel="noopener">Chicago YIMBY, May 2026</a></p></section>
-<section class="topic" id="megaprojects"><h2>How do megaprojects get paid for?</h2><img class="art" src="/shape/art/learn/megaprojects.webp" width="1693" height="720" alt="" loading="lazy" decoding="async">
+<section class="stp" id="megaprojects"><h2>How do megaprojects get paid for?</h2><img class="art" src="/shape/art/learn/megaprojects.webp" width="1693" height="720" alt="" loading="lazy" decoding="async">
 <div class="play" id="pTif">
   <p class="q">With tax increment financing, an area's property taxes are frozen at today's level for 23 years, and the growth pays for roads and utilities there. Say a site pays $10 million a year today. How fast will its taxes grow?</p>
   <label class="slide"><input type="range" id="tfG" min="0" max="12" step="0.5" value="5"><span id="tfVal"></span></label>
@@ -225,8 +237,15 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>A large site gets a planned development: zoning written for that site alone. The 1901 Project's zoning, for example, allows up to 9,463 homes around the United Center. After 23 years the growth goes back to the schools, the city and the other taxing bodies.</p>
 <p class="try"><a href="/housing/">Vote on the megaprojects</a><span>“Get the megaprojects built” in Policies.</span></p>
 <p class="src">Sources: <a href="https://codelibrary.amlegal.com/codes/chicago/latest/chicagozoning_il/0-0-0-49197" target="_blank" rel="noopener">Chicago Zoning Ordinance</a> · <a href="https://chicagoyimby.com/2025/01/plan-commission-approves-united-center-redevelopment-the-1901-project.html" target="_blank" rel="noopener">Chicago YIMBY, 1901 Project</a> · <a href="https://chicago.gov/city/en/depts/dcd/supp_info/tax_increment_financingprogram.html" target="_blank" rel="noopener">City of Chicago, TIF</a> · <a href="https://chicago.suntimes.com/city-hall/2026/09/22/foundry-park-mega-project-tif-subsidy-finance-committee-approval" target="_blank" rel="noopener">Chicago Sun-Times, Sept. 2026</a></p></section>
-<div class="part" id="part-getaround"><h2 class="sc-h">Transit: what it costs and who pays</h2></div>
-<section class="topic" id="modes"><h2>What can $2 billion of transit buy?</h2><img class="art" src="/shape/art/learn/modes.webp" width="1800" height="689" alt="" loading="lazy" decoding="async">
+<section class="stp" id="history"><h2>When did your block go up?</h2><img class="art" src="/shape/art/learn/history.webp" width="1800" height="715" alt="" loading="lazy" decoding="async">
+<div class="play"><p class="q">Every building standing today, colored by the decade it went up, with the city's population from 1870 to now. Press play and watch Chicago grow, then tap your neighborhood.</p>
+<p><a class="sc-btn primary" href="/history/">Open Chicago then and now</a></p></div>
+<p>Six in 10 of Chicago's buildings with a known year went up before 1940, the years of the two-flats, three-flats and courtyard buildings that today's zoning often wouldn't allow. The city's population peaked at 3.6 million in 1950.</p>
+<p class="src">Sources: Cook County Assessor (year built) · U.S. Census Bureau, decennial counts · <a href="/history/">Chicago then and now: Sources</a></p></section>
+</div></section>
+<section class="ln tr" aria-label="Transit Line"><h2 class="lnh"><i></i>Transit Line</h2>
+<div class="stops">
+<section class="stp" id="modes"><h2>What can $2 billion of transit buy?</h2><img class="art" src="/shape/art/learn/modes.webp" width="1800" height="689" alt="" loading="lazy" decoding="async">
 <div class="play" id="pModes">
   <p class="q">Set a budget and see how many miles of each you could build, at today's prices:</p>
   <label class="slide"><input type="range" id="mdB" min="250" max="10000" step="250" value="2000"><span id="mdVal"></span></label>
@@ -235,7 +254,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>A subway runs under the street: fastest and most expensive. An elevated L costs less but needs room overhead. A streetcar runs on rails in the street, often in traffic. Bus rapid transit gives buses their own lanes, raised platforms and fewer stops.</p>
 <p class="try"><a href="/transit/">Draw one of each</a><span>Expand Chicago Transit compares riders and cost.</span></p>
 <p class="src">Sources: <a href="/transit/" target="_blank" rel="noopener">Expand Chicago Transit: Sources</a></p></section>
-<section class="topic" id="funding"><h2>Who pays for a new line?</h2><img class="art" src="/shape/art/learn/funding.webp" width="1800" height="628" alt="" loading="lazy" decoding="async">
+<section class="stp" id="funding"><h2>Who pays for a new line?</h2><img class="art" src="/shape/art/learn/funding.webp" width="1800" height="628" alt="" loading="lazy" decoding="async">
 <div class="play" id="pFund">
   <p class="q">Set what a new line costs to build:</p>
   <label class="slide"><input type="range" id="fdC" min="50" max="6000" step="50" value="400"><span id="fdVal"></span></label>
@@ -244,8 +263,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>The federal Capital Investment Grants program pays part of new lines. Big projects (New Starts) usually get up to 60%; projects under $400 million (Small Starts) up to 80%, capped at $150 million. The rest is state and local money, now planned through NITA. The Red Line Extension has a signed federal grant.</p>
 <p class="try"><a href="/transit/">See your plan's split</a><span>“Who pays, and when” in the Learn tab.</span></p>
 <p class="src">Sources: <a href="https://transit.dot.gov/sites/fta.dot.gov/files/2022-01/Fact-Sheet-Capital-Investment-Grants-Program.pdf" target="_blank" rel="noopener">FTA, Capital Investment Grants fact sheet</a> · <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/2025-01/IL-Chicago-Red-Line-Extension-FFGA-Profile-FY26-01-16-2025_0.pdf" target="_blank" rel="noopener">FTA, Red Line Extension grant profile</a></p></section>
-<div class="part" id="part-runs"><h2 class="sc-h">Transit: who runs it, and who rides</h2></div>
-<section class="topic" id="nita"><h2>What did NITA prevent?</h2><img class="art" src="/shape/art/learn/nita.webp" width="1800" height="535" alt="" loading="lazy" decoding="async">
+<section class="stp" id="nita"><h2>What did NITA prevent?</h2><img class="art" src="/shape/art/learn/nita.webp" width="1800" height="535" alt="" loading="lazy" decoding="async">
 <div class="play" id="pNita">
   <p class="q">In March 2025 the agencies warned of about 40% less service without new money. Drag service down and see what riders lose:</p>
   <label class="slide"><input type="range" id="ntS" min="40" max="100" step="5" value="60"><span id="ntVal"></span></label>
@@ -254,7 +272,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>Since September 2026 the Northern Illinois Transit Authority sets fares, splits the money and plans service for CTA, Metra and Pace. The 2025 law behind it adds about $1.5 billion a year. Fares must cover 25% of running costs, 20% from 2029.</p>
 <p class="try"><a href="/transit/">See the cuts on the map</a><span>The NITA card in Expand Chicago Transit.</span></p>
 <p class="src">Sources: <a href="https://www.enr.com/articles/61795-illinois-legislature-approves-15b-plan-to-overhaul-transit-governance" target="_blank" rel="noopener">ENR, 2025</a> · <a href="https://news.wttw.com/2025/03/21/transit-agencies-release-dire-warning-looming-service-cuts-bus-and-train-lines-overnight" target="_blank" rel="noopener">WTTW, March 2025</a> · <a href="https://metroplanning.org/wp-content/uploads/2026/04/NITA-Report_CompanionGuide_APR2026-1.pdf" target="_blank" rel="noopener">MPC guide to the law</a> · <a href="https://www.metro-magazine.com/news/nita-proposes-5b-operating-budget-97b-capital-program-for-2027" target="_blank" rel="noopener">Metro Magazine, Nov. 2026</a></p></section>
-<section class="topic" id="riders"><h2>Which new line gets more new riders?</h2><img class="art" src="/shape/art/learn/riders.webp" width="1754" height="720" alt="" loading="lazy" decoding="async">
+<section class="stp" id="riders"><h2>Which new line gets more new riders?</h2><img class="art" src="/shape/art/learn/riders.webp" width="1754" height="720" alt="" loading="lazy" decoding="async">
 <div class="play" id="pRid">
   <p class="q">Guess. Both are real tests from Expand Chicago Transit:</p>
   <div class="cards2"><button type="button" data-r="a"><b>A new L line right beside the Blue Line</b><span>Logan Square to Grand Avenue, 2 stations</span></button><button type="button" data-r="b"><b>The Red Line Extension</b><span>95th Street to 130th Street, 4 stations</span></button></div>
@@ -263,13 +281,15 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <p>The tool asks one question: whose trip does the line make faster? It looks at where people near the line commute and where the people who work there live (Census commute data), times each trip by transit today, with the line, and by car, and uses how people actually get to work in each neighborhood to estimate how many switch.</p>
 <p class="try"><a href="/transit/">Draw your own line</a><span>Or start from scratch with no L at all.</span></p>
 <p class="src">Sources: <a href="https://data.cityofchicago.org/Transportation/CTA-Ridership-L-Station-Entries-Daily-Totals/5neh-572f" target="_blank" rel="noopener">CTA ridership data</a> · <a href="/transit/" target="_blank" rel="noopener">Expand Chicago Transit: Sources</a></p></section>
-<div class="part" id="part-built"><h2 class="sc-h">How Chicago got built</h2></div>
-<section class="topic" id="history"><h2>When did your block go up?</h2><img class="art" src="/shape/art/learn/history.webp" width="1800" height="715" alt="" loading="lazy" decoding="async">
-<div class="play"><p class="q">Every building standing today, colored by the decade it went up, with the city's population from 1870 to now. Press play and watch Chicago grow, then tap your neighborhood.</p>
-<p><a class="sc-btn primary" href="/history/">Open Chicago then and now</a></p></div>
-<p>Six in 10 of Chicago's buildings with a known year went up before 1940, the years of the two-flats, three-flats and courtyard buildings that today's zoning often wouldn't allow. The city's population peaked at 3.6 million in 1950.</p>
-<p class="src">Sources: Cook County Assessor (year built) · U.S. Census Bureau, decennial counts · <a href="/history/">Chicago then and now: Sources</a></p></section>
-  </div>
+</div></section>
+<div data-ad="learn"></div>
+  <h2 class="lnh plain">Get off here and do something</h2>
+  <div class="involve">
+      <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener"><b>Find your alderperson</b></a>
+      <a href="/wards/"><b>See what's up for a vote</b></a>
+      <a href="/tracker/#near"><b>What's being built near you</b></a>
+      <a href="https://www.transitchicago.com/betterstreetsforbuses/" target="_blank" rel="noopener"><b>Weigh in on bus lanes</b></a>
+    </div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script>
@@ -349,7 +369,7 @@ $("ntS").oninput = nita; nita();
 document.querySelectorAll("#pRid .cards2 button").forEach(b => b.onclick = () => { document.querySelectorAll("#pRid .cards2 button").forEach(x => { x.classList.add(x.dataset.r === "b" ? "right" : "wrong"); x.classList.toggle("mine", x === b); });
   $("ridOut").innerHTML = `${b.dataset.r === "b" ? '<b class="good">Right.</b>' : '<b class="bad">Not quite.</b>'} The Red Line Extension adds about <b>1,500</b> new transit trips a weekday. The line beside the Blue Line adds <b>fewer than 50</b>: it gets almost nobody anywhere faster than the Blue Line already does, so its riders would mostly just switch lines.`; });
 // each topic opens from its picture and question; links to a topic open it
-document.querySelectorAll(".topic").forEach(t => {
+document.querySelectorAll(".stp").forEach(t => {
   const h = t.querySelector("h2"), im = t.querySelector("img.art"), box = document.createElement("div"), b = document.createElement("button"); box.className = "tb"; b.type = "button"; b.className = "topen";
   [...t.childNodes].forEach(c => { if (c !== h && c !== im) box.appendChild(c); }); t.append(box);
   const inner = document.createElement("span"); inner.textContent = h.textContent; b.append(inner); h.textContent = ""; h.append(b); if (im) t.insertBefore(im, h);
@@ -360,19 +380,27 @@ document.querySelectorAll(".topic").forEach(t => {
 });
 const openHash = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && t.open_) t.open_(true); };
 addEventListener("hashchange", openHash); openHash();
-document.querySelectorAll(".toc a").forEach(a => a.addEventListener("click", () => { const t = document.getElementById(a.hash.slice(1)); if (t && t.open_) t.open_(false); }));
-// highlight the topic you're reading
-const links = [...document.querySelectorAll(".toc a")], byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
-// phones: the same list as one menu, grouped by chapter
-const toc = document.querySelector("nav.toc"), tsel = document.createElement("div"); tsel.className = "tocsel";
-tsel.innerHTML = '<label for="tocSel">Jump to</label><select id="tocSel"></select>';
-const sel = tsel.querySelector("select"); let grp = null;
-toc.querySelectorAll("h3, a").forEach(n => { if (n.tagName === "H3"){ grp = document.createElement("optgroup"); grp.label = n.textContent; sel.appendChild(grp); }
-  else { const o = document.createElement("option"); o.value = n.hash.slice(1); o.textContent = n.textContent; (grp || sel).appendChild(o); } });
-sel.onchange = () => { const t = document.getElementById(sel.value); if (t){ if (t.open_) t.open_(false); t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); history.replaceState(null, "", "#" + sel.value); } };
-toc.after(tsel);
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ links.forEach(a => a.classList.remove("on")); const a = byId[e.target.id]; if (a) a.classList.add("on"); sel.value = e.target.id; } }), {rootMargin: "-30% 0px -60% 0px"});
-document.querySelectorAll(".topic").forEach(t => io.observe(t));
+/* the ride: a stop counts once you touch its question */
+const TOP = [...document.querySelectorAll(".stp")], K = "sc-learn-done"; let DN = new Set(); try { DN = new Set(JSON.parse(localStorage.getItem(K) || "[]")); } catch (e){}
+const tr_ = t => window.scTr ? scTr(t) : t;
+function ride(){
+  const el = $("ride"), W = el.clientWidth, H = el.clientHeight, sm = W < 620, k = sm ? .8 : 1.15, deck = H - (sm ? 74 : 92), n = TOP.length, pad = sm ? 22 : Math.max(60, (W - 1240) / 2 + 40), at = i => pad + (W - 2 * pad) * i / (n - 1), R = (x, y, w, h, f, m = "") => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" ${m}/>`;
+  const col = i => TOP[i].closest(".tr") ? "#1f7a45" : "#2b5da0"; let g = `<defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ea"/><stop offset="1" stop-color="#f0f5f5"/></linearGradient></defs>` + R(0, 0, W, H, "url(#rs)");
+  const s = sm ? 1.2 : Math.max(1.6, W / 1000), iw = 1510 * s, ih = 120 * s; for (let x = -(iw - W) / 2 - (iw > W ? 0 : iw); x < W; x += iw) g += `<image href="/shape/art/row.svg" x="${x}" y="${H - 16 - ih}" width="${iw}" height="${ih}" opacity=".75"/>`;
+  g += R(0, H - 18, W, 18, "#cfc7b6") + R(0, H - 18, W, 3, "#e9e1d1");
+  for (let x = 14; x < W; x += sm ? 46 : 64) g += R(x, deck + 12 * k, 5 * k, H - deck - 12 * k - 12, "#59656f") + R(x - 1, H - 16, 7 * k, 5, "#8f8573") + `<path d="M${x + 2.5 * k} ${deck + 26 * k}l${-12 * k} ${-14 * k}M${x + 2.5 * k} ${deck + 26 * k}l${12 * k} ${-14 * k}" stroke="#59656f" stroke-width="${2.2 * k}"/>`;
+  g += R(0, deck + 3, W, 10 * k, "#6d7984") + R(0, deck + 3, W, 2.4, "#8d99a4") + R(0, deck, W, 3, "#4b3b2f");
+  for (let i = 0; i < n - 1; i++) g += R(at(i), deck + 5.6 * k, at(i + 1) - at(i), 4.6 * k, col(i + 1));
+  g += `<g id="trn">${train(k)}</g>`;
+  TOP.forEach((t, i) => { const x = at(i), w = sm ? 17 : 52, done = DN.has(t.id); g += `<g class="stn" tabindex="0" role="link" data-i="${i}" aria-label="${t.querySelector("h2").textContent}${done ? ", done" : ""}"><title>${t.querySelector("h2").textContent}</title>` + R(x - w / 2 - 3, deck - 46 * k, w + 6, 60 * k, "transparent") + R(x - w / 2, deck - 1, w, 4, "#e9e1d1") + (sm ? "" : R(x - w / 2 + 5, deck - 40 * k, 2.6, 40 * k, "#4b5661") + R(x + w / 2 - 8, deck - 40 * k, 2.6, 40 * k, "#4b5661") + `<path d="M${x - w / 2 - 3} ${deck - 39 * k}L${x - w / 2 + 5} ${deck - 46 * k}H${x + w / 2 - 5}L${x + w / 2 + 3} ${deck - 39 * k}Z" fill="${done ? "#e4002b" : "#7d8a96"}"/>`) + `<circle class="lamp" cx="${x}" cy="${deck + 8 * k}" r="${sm ? 7 : 9.5}" fill="${done ? "#e4002b" : "#fff"}" stroke="${done ? "#fff" : "#1a1d21"}" stroke-width="${sm ? 2.6 : 3.4}"/></g>`; });
+  const had = $("trn") && el._p; el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  let nx = TOP.findIndex(t => !DN.has(t.id)); if (nx < 0) nx = n - 1; const L = (sm ? 74 : 178) * k, p = Math.max(4, Math.min(W - L - 4, at(nx) - L / 2)), T = $("trn"), set = v => { T.style.transform = `translate(${v}px,${deck}px)`; }; set(el._p === undefined ? -L - 20 : el._p); T.getBoundingClientRect(); el._p = p; requestAnimationFrame(() => set(p));
+  el.querySelectorAll(".stn").forEach(q => { const go = () => TOP[+q.dataset.i].open_(true); q.onclick = go; q.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }; });
+  $("rsay").textContent = !DN.size ? "Thirteen questions about how Chicago works. Guess at one and its stop lights up." : DN.size < n ? `${DN.size} of ${n} stops done.` : "All 13 stops done. End of the line."; }
+function train(k){ const sm = innerWidth < 620, n = sm ? 2 : 4, w = (sm ? 36 : 43) * k, h = (sm ? 15 : 19) * k; let g = ""; for (let i = 0; i < n; i++){ const x = i * (w + 1.6 * k); g += `<rect x="${x}" y="${-h - 4 * k}" width="${w}" height="${h}" rx="${2 * k}" fill="#dfe5ea"/><rect x="${x}" y="${-h - 4 * k}" width="${w}" height="${2.4 * k}" rx="${k}" fill="#aeb8c2"/><rect x="${x + 1.4 * k}" y="${-h * .82 - 4 * k}" width="${w - 2.8 * k}" height="${h * .4}" fill="#3a4d5e"/><rect x="${x}" y="${-7.4 * k}" width="${w}" height="${1.6 * k}" fill="#2b5da0"/>`; for (const d of [.24, .66]) g += `<rect x="${x + w * d}" y="${-h * .86 - 4 * k}" width="${w * .1}" height="${h * .8}" fill="#c3ccd4" stroke="#8d99a4" stroke-width=".6"/>`; for (const c of [.14, .27, .73, .86]) g += `<circle cx="${x + w * c}" cy="${-2.4 * k}" r="${2.2 * k}" fill="#2a333c"/>`; } return g; }
+const mark = t => { if (DN.has(t.id)) return; DN.add(t.id); t.classList.add("done"); try { localStorage.setItem(K, JSON.stringify([...DN])); } catch (e){} ride(); };
+TOP.forEach(t => { t.classList.toggle("done", DN.has(t.id)); const pl = t.querySelector(".play"); if (pl) for (const ev of ["click", "input"]) pl.addEventListener(ev, e => { if (e.isTrusted && e.target.closest("button,input,a")) mark(t); }); });
+let rw = 0; new ResizeObserver(() => { const w = $("ride").clientWidth; if (w !== rw){ rw = w; ride(); } }).observe($("ride"));
 </script>
 </body>
 </html>

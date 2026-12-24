@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kaushan+Script&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
 <script src="/shape/ward.js"></script>
@@ -21,15 +21,6 @@
 html,body{margin:0;background:var(--sc-page);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 .sc-head{position:sticky;top:0}
 main{max-width:1180px;margin:0 auto;padding:20px 20px 60px;display:flex;flex-direction:column;gap:18px}
-.hero{display:grid;grid-template-columns:1fr 300px;gap:24px;background:#fff;border-radius:22px;box-shadow:var(--sc-shadow2);padding:24px 26px;align-items:center}
-.hero h1{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em;margin:0 0 4px;line-height:1.08}
-.hero .ald{font-size:18px;margin:0 0 12px;color:var(--sc-ink2)}
-.hero .find{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.hero select,.hero input{font:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink)}
-.hero input{min-width:220px}
-.hero .contact{font-size:13.5px;color:var(--sc-mute);margin-top:10px}
-.hero .contact a{color:var(--sc-navy)}
-.hero svg{width:100%;height:auto}
 .hint{font-size:12.5px;color:var(--sc-mute);min-height:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .card{background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:20px 22px;min-width:0}
@@ -45,7 +36,6 @@ main{max-width:1180px;margin:0 auto;padding:20px 20px 60px;display:flex;flex-dir
 .cal .bd{font-size:15px;font-weight:600;line-height:1.3} .cal .mt{font-size:13px;color:var(--sc-mute);margin-top:2px;line-height:1.45}
 .cal .ln{display:flex;gap:12px;margin-top:6px;font-size:13px;font-weight:600} .cal .ln a{color:var(--sc-navy)}
 @media (max-width:760px){ .cal{grid-template-columns:1fr} }
-.aphoto{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 20%;float:left;margin:4px 16px 8px 0;background:var(--sc-seg);border:3px solid #fff;box-shadow:var(--sc-shadow1, 0 1px 3px rgba(0,0,0,.15))}
 .card .sub{margin:0 0 14px;font-size:14px;color:var(--sc-mute);line-height:1.5}
 .ib{font:inherit;font-size:11px;font-weight:700;font-style:italic;width:19px;height:19px;border-radius:50%;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-mute);cursor:pointer;display:inline-grid;place-items:center;padding:0}
 .vote{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:11px 0;border-top:1px solid var(--sc-line)}
@@ -85,42 +75,44 @@ table.all tr{cursor:pointer}
 .fine{font-size:12px;color:var(--sc-mute);line-height:1.55}
 .fine a{color:var(--sc-mute)}
 dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
-@media (max-width:900px){ .hero{grid-template-columns:1fr} .hero svg{max-width:240px} .grid{grid-template-columns:1fr} .nums{grid-template-columns:repeat(2,1fr)} main{padding:12px 12px 40px} .sc-fan{display:none} }
+@media (max-width:900px){ .grid{grid-template-columns:1fr} .nums{grid-template-columns:repeat(2,1fr)} main{padding:12px 12px 40px} .sc-fan{display:none} }
 /* Nov 8: selected = solid navy */
 .seg2 button[aria-checked="true"]{background:var(--sc-navy) !important;color:#fff !important;box-shadow:none !important}
 .subcal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--sc-line);font-size:14px;color:var(--sc-ink2)}
 .subcal span{flex:1 1 220px}
 .subcal .sc-btn{display:inline-flex;align-items:center;text-decoration:none}
-.follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:13.5px;color:var(--sc-mute)}
-.follow .sc-btn{min-height:36px}
-.hero{background:transparent !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
-.hero .sc-trail{font:500 13.5px/1.4 var(--sc-font);color:var(--sc-mute);margin:0 0 10px}.hero .sc-trail a{color:var(--sc-mute);text-decoration:underline;text-decoration-color:var(--sc-line2);text-underline-offset:3px}
-/* Dec 21: same page top as every other page; the ward map takes the picture's place */
-html body .hero.sc-pghead{margin-bottom:8px !important}
-.hero .find{margin-top:16px}
-/* the ward map (Dec. 23, 2026): the ward you pick lifts, turns blue and zooms in; new buildings land on it in the order they were permitted */
-html body .hero.sc-pghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px) !important;grid-template-areas:"top map" "bot map";grid-template-rows:auto 1fr;gap:0 32px !important;align-items:start}
-.htop{grid-area:top;min-width:0}.hbot{grid-area:bot;min-width:0}
-#mapbox{grid-area:map;position:relative;margin:0;width:100%}
-#map{height:420px;border-radius:18px;overflow:hidden;transition:background .6s}
-#map svg{display:block;width:100%;height:100%;max-width:none}
-body:not(.noward) #map{background:#e6ebf1}
-#map path.w{fill:#d3e0f2;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .3s}
-#map path.w:hover{fill:#b4cbea}
-#map .st path{fill:none;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#map .st text,#map .up text{font-family:var(--sc-font);font-weight:600;pointer-events:none}
-#map .up,#map .up *{pointer-events:none}
-#map .up .d{cursor:default;pointer-events:auto}
-#mapall[hidden]{display:none !important}
-#mapall{position:absolute;top:10px;right:10px;min-height:34px;padding:5px 14px;background:#fff}
-#mapyr{position:absolute;left:14px;top:356px;font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em;color:#1f4678;opacity:0;pointer-events:none;transition:opacity .4s}
-#mapyr.on{opacity:1}
-#mapk{margin-top:8px;font-size:13px;line-height:18px;color:var(--sc-mute);min-height:18px}
-@media (max-width:900px){
-  html body .hero.sc-pghead{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"top" "map" "bot";grid-template-rows:none;gap:0 !important}
-  #map{height:min(340px,52svh)} #mapyr{top:calc(min(340px,52svh) - 54px)} .hbot{margin-top:4px}
-}
-@media print{ #mapall{display:none} }
+/* the ward postcard (Dec. 23, 2026): the live map is the front, the record is the back, and all 50 sit in a rack below */
+.whead h1{font-size:var(--sc-h1,40px);letter-spacing:-.03em;font-weight:600;line-height:1.05;margin:0 0 14px}.whead .sc-trail{font:500 13.5px/1.4 var(--sc-font);color:var(--sc-mute);margin:0 0 10px}.whead .sc-trail a{color:var(--sc-mute)}
+.find{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.find input{min-width:220px}.hint:empty{display:none}.hint{margin-top:8px}
+.pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;margin:6px 0 12px}
+.pc{margin:0;background:#fffdf8;border-radius:5px;padding:12px;box-shadow:0 1px 2px rgba(40,30,10,.18),0 14px 30px -12px rgba(40,30,10,.32);aspect-ratio:3/2;box-sizing:border-box;min-width:0}.pc.front{transform:rotate(-.7deg)}.pc.back{transform:rotate(.6deg)}
+.pin{position:relative;width:100%;height:100%;overflow:hidden}.front .pin{background:#dcded0}
+#map{position:absolute;inset:0}#map svg{display:block;width:100%;height:100%;max-width:none}
+#map path.w{fill:#eee2c8;stroke:#fffdf8;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .3s}#map path.w:hover{fill:#e2cf9f}
+#map .st path{fill:none;stroke:#fffdf8;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#map .st text,#map .up text{font-family:var(--sc-font);font-weight:600;pointer-events:none}#map .up,#map .up *{pointer-events:none}#map .up .d{cursor:default;pointer-events:auto}
+.ltr{position:absolute;left:18px;top:12px;pointer-events:none;line-height:1}.ltr span{display:block;font:400 clamp(22px,2.7vw,34px)/1.1 "Kaushan Script",cursive;color:#1f4678;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 8px #fff;margin:0 0 2px 3px;transform:rotate(-3deg);transform-origin:left bottom}
+.ltr b{display:block;font-weight:700;font-size:clamp(46px,6.4vw,84px);letter-spacing:-.035em;color:#e4002b;-webkit-text-stroke:.09em #fffdf8;paint-order:stroke fill;text-shadow:.02em .02em 0 #1f4678,.035em .035em 0 #1f4678,.05em .05em 0 #1f4678,.065em .065em 0 #1f4678,.08em .08em 0 #1f4678}
+#mapall[hidden]{display:none !important}#mapall{position:absolute;right:10px;bottom:10px;min-height:34px !important;background:#fffdf8 !important}
+#mapyr{position:absolute;right:14px;top:10px;font-size:26px;font-weight:700;letter-spacing:-.02em;color:#1f4678;opacity:0;transition:opacity .3s;font-variant-numeric:tabular-nums}#mapyr.on{opacity:1}
+.back .pin{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.msg{padding:6px 18px 4px 8px;border-right:1.5px solid #d9cfb8;min-width:0;display:flex;flex-direction:column}
+.dear{font:400 23px/1.2 "Kaushan Script",cursive;color:#1f4678;margin:0 0 8px}.msg ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.msg li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;border-top:1px solid #ece3cf;padding:7px 0 6px}.msg li:first-child{border-top:0}
+.msg li b{font-size:clamp(20px,2.1vw,27px);font-weight:700;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}.msg li em{font-style:normal;font-size:13px;font-weight:600;color:var(--sc-navy)}.msg li span{grid-column:1/-1;font-size:14px;line-height:1.3;color:var(--sc-ink2)}
+.adr{padding:4px 6px 4px 18px;min-width:0;display:flex;flex-direction:column}.post{display:flex;justify-content:flex-end;align-items:flex-start;position:relative;margin-bottom:auto}
+.mark{position:absolute;right:58px;top:12px;width:190px;max-width:74%;height:auto;transform:rotate(-7deg)}
+.stamp{flex:none;width:96px;height:116px;padding:7px;box-sizing:border-box;background:radial-gradient(circle at 4px 4px,transparent 2.6px,#fff 2.9px) -4px -4px/8px 8px;filter:drop-shadow(0 1px 1.5px rgba(40,30,10,.35))}.stamp i{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(#2b5da0,#41b6e6);position:relative;overflow:hidden}.stamp i svg{width:44px}.stamp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.to{margin:14px 0 0;font-size:16.5px;font-weight:600;border-bottom:1.5px solid #d9cfb8;padding:0 0 6px;line-height:1.3}.contact{font-size:14px}.contact > *{display:block;border-bottom:1.5px solid #d9cfb8;padding:7px 0 6px;color:var(--sc-ink2);overflow-wrap:anywhere;text-decoration:none}.contact a{color:var(--sc-navy)}.contact a:hover{text-decoration:underline}
+.pcact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:4px}.pcact p{margin:0;font-size:14px;color:var(--sc-mute)}.pcact div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13.5px;color:var(--sc-mute)}
+.rackw{margin-top:10px}.rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:14px}.rh h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+#rackBy{display:flex;flex-wrap:wrap;gap:8px}
+.rack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 10px}.rk{all:unset;box-sizing:border-box;cursor:pointer;background:#fffdf8;border-radius:3px;padding:5px;box-shadow:0 1px 2px rgba(40,30,10,.2),0 5px 10px -6px rgba(40,30,10,.3);transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s;min-width:0}
+.rk svg{display:block;width:100%;aspect-ratio:1/1;height:auto;background:#e6e7dc}.rk span{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:6px 3px 2px;font-size:13px;color:var(--sc-ink2);font-variant-numeric:tabular-nums}.rk span b{font-size:15.5px;color:#e4002b}.rk:hover{transform:translateY(-5px) rotate(-1.6deg);box-shadow:0 12px 20px -8px rgba(40,30,10,.4)}.rk:focus-visible{outline:3px solid var(--sc-navy);outline-offset:2px}.rk.me{outline:3px solid var(--sc-navy)}
+.tfold{margin-top:18px;border-top:1px solid var(--sc-line)}.tfold > summary{padding:14px 0;font-size:15px;font-weight:600;color:var(--sc-ink2);cursor:pointer}.tfold .wrap{background:#fff;border-radius:16px;padding:8px 14px}
+.noward #rackCard{order:1}.noward #calCard{order:2}.noward [data-ad],.noward #srcs{order:3}
+.shpic{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--sc-line)}
+@media (max-width:1080px){.rack{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:900px){.pcs{grid-template-columns:minmax(0,1fr);max-width:620px;gap:16px}.pc.back{aspect-ratio:auto}.back .pin{min-height:300px}.ltr b{font-size:clamp(52px,13vw,84px)}.ltr span{font-size:clamp(24px,5.6vw,34px)}}
+@media (max-width:620px){.pc{padding:8px}.ltr{left:12px;top:8px}.msg{padding:4px 12px 2px 4px}.adr{padding:2px 2px 2px 12px}.msg li span,.contact{font-size:13px}.stamp{width:74px;height:90px;padding:6px}.mark{right:44px;max-width:80%}.to{font-size:15px}.find input{flex:1 1 170px;min-width:0}.rack{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px}.rk{padding:4px}.msg li b{font-size:19px}.msg li em{font-size:12px}.rk span{font-size:11.5px}.rk span b{font-size:13px}.pcact .sc-btn{flex:1 1 auto}.dear{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.rk{transition:none}.rk:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -130,24 +122,27 @@ body:not(.noward) #map{background:#e6ebf1}
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main class="sc-main">
-  <section class="hero sc-pghead">
-    <div class="htop">
-      <p class="sc-trail"><a href="/">Home</a> › Your ward</p>
-      <img id="hPhoto" class="aphoto" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true">
-      <h1 id="hTitle">Your ward's housing record</h1>
-      <p class="ald sc-lede" id="hAld">How your alderperson voted on housing, what got rezoned, and what got built.</p>
-      <div class="find">
-        <select id="wSel" aria-label="Pick a ward"></select>
-        <input id="addr" type="search" placeholder="Or type your address" autocomplete="street-address" aria-label="Your address">
-        <button class="sc-btn" id="geo">Use my location</button>
+  <section class="whead">
+    <p class="sc-trail"><a href="/">Home</a> › Your ward</p>
+    <h1>Your ward</h1>
+    <div class="find">
+      <select id="wSel" aria-label="Pick a ward"></select>
+      <input id="addr" type="search" placeholder="Or type your address" autocomplete="street-address" aria-label="Your address">
+      <button class="sc-btn" id="geo">Use my location</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </section>
+  <section class="pcs" aria-label="Postcard from your ward">
+    <figure class="pc front" id="mapbox"><div class="pin"><div id="map"></div><div class="ltr"><span>Greetings from</span><b id="hTitle">Chicago</b></div><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button><span id="mapyr" aria-hidden="true"></span></div></figure>
+    <div class="pc back"><div class="pin">
+      <div class="msg"><p class="dear" id="dear"></p><ul id="facts"></ul></div>
+      <div class="adr">
+        <div class="post"><svg class="mark" viewBox="0 0 190 84" aria-hidden="true"><g fill="none" stroke="#3d434b" stroke-width="1.6" opacity=".62"><circle cx="42" cy="42" r="38"/><circle cx="42" cy="42" r="25"/><path d="M86 18q13-8 26 0t26 0 26 0 26 0M86 34q13-8 26 0t26 0 26 0 26 0M86 50q13-8 26 0t26 0 26 0 26 0M86 66q13-8 26 0t26 0 26 0 26 0"/></g><path id="pmA" d="M12.5 42a29.5 29.5 0 0 1 59 0" fill="none"/><text font-size="9.4" font-weight="700" letter-spacing="1.2" fill="#3d434b" opacity=".75" translate="no"><textPath href="#pmA" startOffset="50%" text-anchor="middle">CHICAGO, IL</textPath></text><text x="42" y="40" id="pmD" text-anchor="middle" font-size="12" font-weight="700" fill="#3d434b" opacity=".8"></text><text x="42" y="54" id="pmY" text-anchor="middle" font-size="11" font-weight="600" fill="#3d434b" opacity=".8"></text></svg>
+          <span class="stamp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><img id="hPhoto" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true"></i></span></div>
+        <p class="to" id="hAld"></p><div class="contact" id="contact"></div>
       </div>
-      <div class="hint" id="hint"></div>
-    </div>
-    <div class="hbot">
-      <div class="contact" id="contact"></div>
-      <div class="follow wardonly"><button class="sc-btn" type="button" id="followBtn">Follow this ward</button><span id="followNote">Its news shows on your home page.</span></div>
-    </div>
-    <figure id="mapbox"><div id="map"></div><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button><span id="mapyr" aria-hidden="true"></span><figcaption id="mapk"></figcaption></figure>
+    </div></div>
+    <div class="pcact"><p id="mapk"></p><div class="wardonly"><button class="sc-btn sc-primary" type="button" id="shareBtn">Share this postcard</button><button class="sc-btn" type="button" id="followBtn">Follow this ward</button><span id="followNote"></span></div></div>
   </section>
   <div class="grid wardonly">
     <section class="card">
@@ -179,10 +174,10 @@ body:not(.noward) #map{background:#e6ebf1}
     <ul class="cal" id="cal"></ul>
     <div class="subcal"><span>Get every meeting in your own calendar. It updates itself.</span><a class="sc-btn" id="calApple" href="/api/calendar.ics">Apple or Outlook</a><a class="sc-btn" id="calGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
   </section>
-  <section class="card">
-    <h2>All 50 wards</h2>
-    <p class="sub">Tap a column to sort; tap a ward to open it.</p>
-    <div class="wrap"><table class="all" id="all"></table></div>
+  <section class="rackw" id="rackCard">
+    <div class="rh"><h2>All 50 postcards</h2><div class="chips" id="rackBy" role="radiogroup" aria-label="Show on each postcard"><button type="button" role="radio" aria-checked="true" data-k="homes">New homes</button><button type="button" role="radio" aria-checked="false" data-k="aff">Affordable homes</button><button type="button" role="radio" aria-checked="false" data-k="n">Zoning changes</button></div></div>
+    <div class="rack" id="rack"></div>
+    <details class="tfold"><summary>Compare them in a table</summary><div class="wrap"><table class="all" id="all"></table></div></details>
   </section>
   <div data-ad="wards"></div>
   <p class="fine" id="srcs"></p>
@@ -228,7 +223,7 @@ function wmap(){
   }
   const run = ++wmRun, up = box.querySelector(".up"), st = box.querySelectorAll(".st"); $("mapyr").classList.remove("on"); $("mapk").textContent = "";
   $("mapall").hidden = !W; WM.on = !!W; st.forEach(g => { g.innerHTML = ""; });
-  if (!W){ up.innerHTML = ""; fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; return; }
+  if (!W){ up.innerHTML = ""; fly(city(), run); $("mapk").textContent = "Tap a ward to get its postcard."; return; }
   const v = view(W), h = v[3] * .014;      /* the lift: a dark slab under the ward's face, and a soft shadow under that */
   up.innerHTML = `<path d="${WM.d[W]}" fill="#142a4a" opacity="0" class="sh"/><path d="${WM.d[W]}" fill="#1f4678"/><g class="face"><path d="${WM.d[W]}" fill="#2b5da0" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g class="ds"></g></g>`;
   const face = up.querySelector(".face"), sh = up.querySelector(".sh"), lift = u => { face.setAttribute("transform", `translate(0 ${-h * u})`); sh.setAttribute("transform", `translate(${h * .9 * u} ${h * 1.1 * u})`); sh.setAttribute("opacity", .22 * u); };
@@ -237,7 +232,8 @@ function wmap(){
     r.querySelector(".v").animate([{transform: "scale(.4)", opacity: 0}, {transform: "scale(1.08)", opacity: 1, offset: .7}, {transform: "none", opacity: 1}], {duration: 380, delay: 480 + i * 55, fill: "backwards"}); });
 }
 function fitVB([x0, y0, x1, y1], pad){ const r = $("map").clientWidth / $("map").clientHeight || 1; let w = (x1 - x0) * pad, h = (y1 - y0) * pad; if (w / h < r) w = h * r; else h = w / r; return [(x0 + x1 - w) / 2, (y0 + y1 - h) / 2, w, h]; }
-const city = () => fitVB([0, 0, 300, WM.H], 1.03), view = w => fitVB(WM.bb[w], 1.28), setVB = v => WM.svg.setAttribute("viewBox", v.map(x => x.toFixed(3)).join(" "));
+const shift = (v, x, y) => [v[0] + v[2] * x, v[1] + v[3] * y, v[2], v[3]], city = () => shift(fitVB([0, 0, 300, WM.H], 1.06), -.2, 0), view = w => shift(fitVB(WM.bb[w], 1.5), -.1, -.09),   /* the ward sits low and right, clear of the lettering */
+  setVB = v => WM.svg.setAttribute("viewBox", v.map(x => x.toFixed(3)).join(" "));
 function fly(to, run, step, done){
   const a = WM.vb.slice(), t0 = performance.now(), D = STILL ? 0 : 950;
   const f = now => { if (run !== wmRun) return; const t = D ? Math.max(0, Math.min(1, (now - t0) / D)) : 1, u = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, z = a[2] * Math.pow(to[2] / a[2], u);
@@ -249,11 +245,11 @@ function fly(to, run, step, done){
 function streets(w, still){                         /* main streets and L stops for bearings, with each street named once near the edge */
   const g = $("map").querySelector(".st"); if (!AROUND || !WM.on){ return; } const v = view(w), fs = v[2] * 13 / $("map").clientWidth, used = [], In = ([x, y], m) => x > v[0] + v[2] * m && x < v[0] + v[2] * (1 - m) && y > v[1] + v[3] * m && y < v[1] + v[3] * (1 - m);
   const inWard = c => (WM.q[w] || []).some(r => { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > c[1]) !== (r[j][1] > c[1]) && c[0] < (r[j][0] - r[i][0]) * (c[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) k = !k; return k; });
-  let lines = "", names = ""; const btn = [v[0] + v[2] * .6, v[1] + v[3] * .24], yrb = [v[0] + v[2] * .38, v[1] + v[3] * .8];
+  let lines = "", names = ""; const ltr = [v[0] + v[2] * .66, v[1] + v[3] * .46], btn = [v[0] + v[2] * .7, v[1] + v[3] * .82], yrb = [v[0] + v[2] * .74, v[1] + v[3] * .2];   /* keep names clear of the lettering, the button and the year */
   for (const [name, paths] of AROUND.streets){ let best = null;
     for (const p of paths){ const q = p.map(WM.P); lines += `<path d="M${q.map(c => c[0].toFixed(2) + "," + c[1].toFixed(2)).join("L")}"/>`;
       for (let i = 1; i < q.length; i++){ const [a, b] = [q[i - 1], q[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (v[2] / 40)));
-        for (let j = 0; j <= n; j++){ const c = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]; if (!In(c, .1) || c[0] > btn[0] && c[1] < btn[1] || c[0] < yrb[0] && c[1] > yrb[1]) continue;
+        for (let j = 0; j <= n; j++){ const c = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]; if (!In(c, .1) || c[0] < ltr[0] && c[1] < ltr[1] || c[0] > btn[0] && c[1] > btn[1] || c[0] > yrb[0] && c[1] < yrb[1]) continue;
           const ew = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) * 1.6, L = name.length * fs * .56, B = ew ? [c[0] - L / 2, c[1] - fs * .6, c[0] + L / 2, c[1] + fs * .6] : [c[0] - fs * .8, c[1] - L / 2, c[0] + fs * .8, c[1] + L / 2];
           if (B[0] < v[0] || B[2] > v[0] + v[2] || used.some(u => B[0] < u[2] && B[2] > u[0] && B[1] < u[3] && B[3] > u[1])) continue;
           const s = Math.min(c[0] - v[0], v[0] + v[2] - c[0], c[1] - v[1], v[1] + v[3] - c[1]); if (inWard(c)) continue; if (!best || s < best.s) best = {s, c, B, an: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI}; } } }
@@ -277,25 +273,67 @@ fetch("data/around.json").then(r => r.json()).then(a => { AROUND = a; if (W && W
 function go(w){ W = w; try { history.replaceState(null, "", "#" + w); localStorage.setItem("sc-ward", String(w)); } catch (e){} render(); }
 function render(){
   document.body.classList.toggle("noward", !W); $("wSel").value = W;
-  if (!W){   /* nobody picked a ward yet: ask, instead of showing Ward 1 to everyone */
-    $("hTitle").textContent = "Find your ward";
-    $("hAld").textContent = "How your alderperson voted, what got rezoned and what got built.";
-    $("hPhoto").hidden = true; $("contact").innerHTML = ""; wmap(); renderAll(); return;
+  const nm = w => w.ald.name.replace(/^(.*?), (.*)$/, "$2 $1"), now = new Date(), ph = $("hPhoto"); $("pmD").textContent = now.toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"America/Chicago"}).toUpperCase(); $("pmY").textContent = now.getFullYear(); $("pmD").setAttribute("translate", "no");
+  facts();
+  if (!W){   /* nobody picked a ward yet: the whole city's card, instead of showing Ward 1 to everyone */
+    $("hTitle").textContent = "Chicago"; $("hAld").textContent = "Which ward is home?"; ph.hidden = true;
+    $("contact").innerHTML = `<span>Pick it from the list above</span><span>or tap it on the map</span>`; wmap(); renderAll(); return;
   }
   const w = D.wards[W - 1];
-  $("hTitle").textContent = `Ward ${W}`;
-  $("hAld").textContent = `Alderperson ${w.ald.name.replace(/^(.*?), (.*)$/, "$2 $1")}`;
-  const ph = $("hPhoto"); if (w.ald.photo){ ph.src = w.ald.photo; ph.alt = "Alderperson " + w.ald.name.replace(/^(.*?), (.*)$/, "$2 $1"); ph.hidden = false; } else ph.hidden = true;
-  $("contact").innerHTML = [w.ald.phone && `Ward office ${w.ald.phone}`, w.ald.email && `<a href="mailto:${w.ald.email}">${w.ald.email}</a>`, w.ald.web && `<a href="${w.ald.web}" target="_blank" rel="noopener">Website</a>`].filter(Boolean).join(" · ");
+  $("hTitle").textContent = `Ward ${W}`; $("hAld").textContent = `Alderperson ${nm(w)}`;
+  if (w.ald.photo){ ph.src = w.ald.photo; ph.alt = "Alderperson " + nm(w); ph.hidden = false; } else ph.hidden = true;
+  $("contact").innerHTML = [w.ald.phone && `<a href="tel:${w.ald.phone.replace(/[^\d+]/g, "")}">${w.ald.phone}</a>`, w.ald.email && `<a href="mailto:${w.ald.email}">${w.ald.email}</a>`, w.ald.web && `<a href="${w.ald.web}" target="_blank" rel="noopener">Ward website</a>`].filter(Boolean).join("");
   $("votes").innerHTML = D.votes.map((v, i) => { const x = w.votes[i][1];
     const c = x === "Yea" ? "yes" : x === "Nay" ? "no" : "na", lab = x === "Yea" ? "Voted yes" : x === "Nay" ? "Voted no" : x ? VOTE[x] || x : "Not on the Council then";
     return `<div class="vote"><b>${v.t}</b><span class="v ${c}">${lab}</span><p>${v.yes} Passed ${v.tally}, ${scFmt.month(v.d)}. <a href="${elms(v.id)}" target="_blank" rel="noopener">Record</a></p></div>`; }).join("");
   renderZ(); renderP(); renderM(); wmap(); renderAll(); followUI();
 }
+/* the message on the back, and one number per ward for the rack */
+let AFF = null;
+const NUM = { homes: w => w.permits?.homes || 0, aff: w => AFF ? AFF[w.w] || 0 : 0, n: w => w.z.filter(z => z.d >= "2023-05-15").length };
+const rank = k => { const v = NUM[k](D.wards[W - 1]); return 1 + D.wards.filter(x => NUM[k](x) > v).length; }, N0 = n => Math.round(n).toLocaleString("en-US");
+function factList(){
+  const all = !W, sum = k => D.wards.reduce((t, w) => t + NUM[k](w), 0), w = W && D.wards[W - 1], up = L => L.filter(z => z.d >= "2023-05-15" && z.hf != null && z.ht > z.hf).length, F = [];
+  F.push([N0(all ? sum("homes") : NUM.homes(w)), "homes permitted since 2023", all ? "" : `#${rank("homes")} of 50`]);
+  if (AFF) F.push([N0(all ? sum("aff") : NUM.aff(w)), "affordable homes on the city's list", all ? "" : `#${rank("aff")} of 50`]);
+  F.push([N0(all ? D.wards.reduce((t, x) => t + up(x.z), 0) : up(w.z)), "zoning changes this term allowed more homes", `of ${N0(all ? sum("n") : NUM.n(w))}`]);
+  if (M){ const r = W && M.rows.find(x => x[0] === W); F.push([all ? `$${(M.rows.reduce((t, x) => t + x[2], 0) / 1e6).toFixed(0)}M` : usd(r ? r[2] : 0), "for street projects this year", `${N0(all ? M.rows.reduce((t, x) => t + x[12], 0) : r ? r[12] : 0)} projects`]); }
+  return F;
+}
+function facts(){ if (!D) return; $("dear").textContent = W ? "Dear neighbor," : "Dear Chicago,"; $("facts").innerHTML = factList().map(([a, b, c]) => `<li><b>${a}</b>${c ? `<em>${c}</em>` : ""}<span>${b}</span></li>`).join(""); }
+let rackK = "homes";
+function rack(){
+  if (!D || !WM.d) return; const mx = Math.max(...D.wards.map(NUM[rackK]), 1), mix = t => { const a = [214, 226, 243], b = [31, 70, 120]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join()})`; };
+  $("rack").innerHTML = D.wards.map(w => { const [x0, y0, x1, y1] = WM.bb[w.w], z = Math.max(x1 - x0, y1 - y0) * 1.16, v = NUM[rackK](w); return `<button type="button" class="rk${w.w === W ? " me" : ""}" data-w="${w.w}" aria-label="Ward ${w.w}: ${N0(v)}"><svg viewBox="${((x0 + x1 - z) / 2).toFixed(2)} ${((y0 + y1 - z) / 2).toFixed(2)} ${z.toFixed(2)} ${z.toFixed(2)}" aria-hidden="true"><path d="${WM.d[w.w]}" fill="${mix(Math.sqrt(v / mx))}" stroke="#fffdf8" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span><b>${w.w}</b>${N0(v)}</span></button>`; }).join("");
+  $("rack").querySelectorAll(".rk").forEach(b => b.onclick = () => { go(+b.dataset.w); document.querySelector(".whead").scrollIntoView({behavior: STILL ? "auto" : "smooth"}); });
+}
+$("rackBy").querySelectorAll("button").forEach(b => b.onclick = () => { rackK = b.dataset.k; $("rackBy").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); rack(); });
+/* the postcard as a picture: the ward's map, its buildings and the same facts */
+async function postcard(){
+  const c = document.createElement("canvas"), W0 = 1500, H0 = 1000; c.width = W0; c.height = H0; const x = c.getContext("2d"), tx = t => window.scTr ? scTr(t) : t, B = 34, HM = 700; try { await document.fonts.load('60px "Kaushan Script"'); await document.fonts.load('700 60px "Instrument Sans"'); } catch (e){}
+  x.fillStyle = "#fffdf8"; x.fillRect(0, 0, W0, H0); x.save(); x.beginPath(); x.rect(B, B, W0 - 2 * B, HM); x.clip(); x.fillStyle = "#dcded0"; x.fillRect(B, B, W0 - 2 * B, HM);
+  const [a0, b0, a1, b1] = WM.bb[W], mw = W0 - 2 * B, k = Math.min(mw * .62 / (a1 - a0), HM * .74 / (b1 - b0)), ox = B + mw * .62 - (a0 + a1) / 2 * k, oy = B + HM * .57 - (b0 + b1) / 2 * k, tr = (dx = 0, dy = 0) => x.setTransform(k, 0, 0, k, ox + dx, oy + dy), P = w => new Path2D(WM.d[w]);
+  tr(); x.lineJoin = "round"; for (const w in WM.d){ const p = P(w); x.fillStyle = "#eee2c8"; x.fill(p); x.strokeStyle = "#fffdf8"; x.lineWidth = 2.5 / k; x.stroke(p); }
+  if (AROUND){ x.strokeStyle = "#fffdf8"; x.lineWidth = 5 / k; for (const [, ps] of AROUND.streets) for (const p of ps){ x.beginPath(); p.map(WM.P).forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); } }
+  const me = P(W); x.save(); x.globalAlpha = .2; tr(16, 20); x.fillStyle = "#142a4a"; x.fill(me); x.restore(); for (let i = 0; i <= 12; i += 2){ tr(0, -i); x.fillStyle = "#1f4678"; x.fill(me); } tr(0, -14); x.fillStyle = "#2b5da0"; x.fill(me); x.strokeStyle = "#fff"; x.lineWidth = 4 / k; x.stroke(me);
+  const G0 = G.find(q => q.ward === W); for (const p of (PTS || []).filter(p => p[3] >= SINCE && G0.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => b[2] - a[2])){ const [u, v] = WM.P(p); x.beginPath(); x.arc(u, v, Math.min(46, 7 + 3 * Math.sqrt(p[2])) / k, 0, 7); x.fillStyle = "rgba(155,220,247,.9)"; x.fill(); x.lineWidth = 2 / k; x.stroke(); }
+  x.restore(); x.setTransform(1, 0, 0, 1, 0, 0); x.save(); x.translate(78, 142); x.rotate(-.05); x.font = '400 72px "Kaushan Script", cursive'; x.lineJoin = "round"; x.strokeStyle = "rgba(255,253,248,.92)"; x.lineWidth = 14; x.strokeText(tx("Greetings from"), 0, 0); x.fillStyle = "#1f4678"; x.fillText(tx("Greetings from"), 0, 0); x.restore();
+  const T = tx(`Ward ${W}`); x.font = '700 176px "Instrument Sans", system-ui, sans-serif'; x.letterSpacing = "-6px"; x.lineJoin = "round"; for (let i = 15; i > 0; i--){ x.fillStyle = "#1f4678"; x.strokeStyle = "#1f4678"; x.lineWidth = 12; x.strokeText(T, 72 + i, 308 + i); } x.strokeStyle = "#fffdf8"; x.lineWidth = 16; x.strokeText(T, 72, 308); x.fillStyle = "#e4002b"; x.fillText(T, 72, 308); x.letterSpacing = "0px";
+  const F = factList(), cw = (W0 - 2 * B) / F.length; F.forEach(([a, b, q], i) => { const X = B + i * cw + (i ? 24 : 4); if (i){ x.fillStyle = "#d9cfb8"; x.fillRect(B + i * cw, 772, 2, 130); } x.textAlign = "left"; x.fillStyle = "#1a1d21"; x.font = '700 58px "Instrument Sans", system-ui, sans-serif'; x.fillText(a, X, 818); const aw = x.measureText(a).width; if (q){ x.font = '600 23px "Instrument Sans", system-ui, sans-serif'; x.fillStyle = "#2b5da0"; if (aw + 14 + x.measureText(tx(q)).width < cw - 26) x.fillText(tx(q), X + aw + 14, 818); }
+    x.font = '500 25px "Instrument Sans", system-ui, sans-serif'; x.fillStyle = "#3d434b"; let l = "", y = 856; const t = tx(b), ws = /[\u4e00-\u9fff]/.test(t) ? [...t] : t.split(/(?<= )/); for (const w of ws){ if (x.measureText(l + w).width > cw - 34 && l){ x.fillText(l, X, y); l = ""; y += 31; } l += w; } x.fillText(l, X, y); });
+  x.font = '600 23px "Instrument Sans", system-ui, sans-serif'; x.fillStyle = "#5a6069"; x.fillText(`shapechicago.city/wards/#${W}`, B + 4, 962); x.textAlign = "right"; x.fillText(tx("Not affiliated with the City of Chicago."), W0 - B - 4, 962);
+  const bl = await new Promise(r => c.toBlob(r, "image/png")); return {url: c.toDataURL("image/png"), file: new File([bl], `Ward ${W} postcard.png`, {type: "image/png"})};
+}
+$("shareBtn").onclick = async () => {
+  const p = await postcard(), phone = matchMedia("(pointer:coarse)").matches; info("Share this postcard", `<img class="shpic" width="1500" height="1000" alt="Postcard from Ward ${W}" src="${p.url}"><div style="display:flex;gap:8px;margin-top:14px"><button class="sc-btn sc-primary" type="button" id="pcS" style="flex:1">${phone ? "Share picture" : "Save picture"}</button><button class="sc-btn" type="button" id="pcC" style="flex:1">Copy link</button></div>`);
+  $("pcS").onclick = async () => { if (phone && navigator.canShare && navigator.canShare({files: [p.file]})){ try { await navigator.share({files: [p.file]}); return; } catch (e){ if (e.name === "AbortError") return; } } const a = document.createElement("a"); a.href = p.url; a.download = p.file.name; a.click(); };
+  $("pcC").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + "/wards/#" + W); $("pcC").textContent = "Copied"; } catch (e){ $("pcC").textContent = "Copy failed"; } setTimeout(() => { if ($("pcC")) $("pcC").textContent = "Copy link"; }, 1600); };
+};
+fetch("/tracker/affordable.json").then(r => r.json()).then(a => { const go_ = () => { if (!G) return setTimeout(go_, 200); AFF = {}; for (const [h, , lat, lon] of a.rows || a.list || a.homes || a.items || []){ const w = wardAt(lon, lat); if (w) AFF[w] = (AFF[w] || 0) + h; } facts(); rack(); }; go_(); }).catch(() => {});
 function followUI(){
   const f = window.SCWard && SCWard.get() === W, b = $("followBtn");
   b.textContent = f ? "Following Ward " + W : "Follow Ward " + W; b.classList.toggle("primary", f); b.setAttribute("aria-pressed", String(f));
-  $("followNote").innerHTML = f ? 'Its news and zoning show on the <a href="/">home page</a>. <a href="/api/ward/' + W + '.xml">News feed</a>' : "Its news shows on your home page.";
+  $("followNote").innerHTML = f ? 'Its news and zoning show on the <a href="/">home page</a>. <a href="/api/ward/' + W + '.xml">News feed</a>' : "";
 }
 $("followBtn").addEventListener("click", () => { if (SCWard.get() === W) SCWard.clear(); else SCWard.set(W); followUI(); });
 function renderZ(){
@@ -329,8 +367,9 @@ function renderM(){
   $("mnums").innerHTML = `<div><b>${usd(committed)}</b><span>committed of ${usd(budget)} for 2026</span></div><div><b>${Math.round(committed / budget * 100)}%</b><span>of this year's money committed</span></div><div><b>${usd(cumulative)}</b><span>not yet committed${carry >= 1000 ? `, counting ${usd(carry)} left from past years` : ""}</span></div><div><b>${r[12]}</b><span>projects listed</span></div>`;
   $("mbars").innerHTML = order.map(([k, v]) => `<div class="r"><span>${k[1]}<small>${k[2]}</small></span><b>${usd(v)}</b><span class="t"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span></div>`).join("");
 }
-fetch("data/menu.json").then(r => r.json()).then(m => { M = m; if (D) { renderM(); renderAll(); } }).catch(() => {});
+fetch("data/menu.json").then(r => r.json()).then(m => { M = m; if (D) { renderM(); facts(); renderAll(); } }).catch(() => {});
 function renderAll(){
+  rack();
   const cols = [["w", "Ward"], ["name", "Alderperson"], ["n", "Zoning changes this term"], ["up", "Allowed more homes"], ["down", "Allowed fewer homes"], ["homes", "Homes permitted"], ["menu", "Street money committed, 2026"]];
   const rows = D.wards.map(w => { const t = w.z.filter(z => z.d >= "2023-05-15"), ok = t.filter(z => z.hf != null && z.ht != null);
     return {w: w.w, name: w.ald.name.split(",")[0], n: t.length, up: ok.filter(z => z.ht > z.hf).length, down: ok.filter(z => z.ht < z.hf).length, homes: w.permits?.homes || 0, menu: M ? (M.rows.find(x => x[0] === w.w) || [])[2] || 0 : 0}; });
