@@ -3,8 +3,8 @@
 import json, math, os
 CSS = '''
 /* ward maps: a real map under the shading */
-.pg .mp{width:min(430px,46%) !important}.pg .lists{flex-basis:320px}.pg .wmap{border-radius:12px;background:#e7ebe6}.pg .wmap .ws path{stroke:#fff;stroke-width:.6}.pg .wmap image,.pg .wmap .nm,.pg .wmap .dt{pointer-events:none}
-.pg .wmap .nm text{font:600 6.6px var(--sc-font);fill:#1a1d21;stroke:#fff;stroke-width:2;stroke-opacity:.85;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}.pg .wmap .nm .lk_{fill:#35719a;stroke:#bfdcec;font-weight:500;font-size:8px}
+.pg .mp{width:min(430px,46%) !important}.pg .lists{flex-basis:320px}.pg .lmap{width:100%;height:auto;display:block}.pg :is(.wmap,.lmap){border-radius:12px;background:#e7ebe6}.pg .wmap .ws path{stroke:#fff;stroke-width:.6}.pg .wmap image,.pg :is(.wmap,.lmap) .nm,.pg .wmap .dt{pointer-events:none}
+.pg :is(.wmap,.lmap) .nm text{font:600 6.6px var(--sc-font);fill:#1a1d21;stroke:#fff;stroke-width:2;stroke-opacity:.85;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}.pg :is(.wmap,.lmap) .nm .lk_{fill:#35719a;stroke:#bfdcec;font-weight:500;font-size:8px}
 .pg .wmap .dt circle{fill:#ffcf5c;stroke:#1a1d21;stroke-width:.5}
 .pg .big5{grid-column:1/-1}
 @media (max-width:640px){ .pg .mp{width:100% !important}.pg .lists{flex-basis:100%}.pg .big5 .hb > div{grid-template-columns:minmax(0,170px) minmax(0,1fr) auto !important} }

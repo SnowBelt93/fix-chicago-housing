@@ -13,10 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
+<script src="/shape/guard.js"></script>
 <script src="/shape/shape.js" defer></script>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--sc-page,#f3f5f7)}
+html,body{margin:0;background:var(--sc-page,#e9f2f7)}
 body{font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 a{color:var(--sc-navy)}
 :focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px}
@@ -38,6 +39,9 @@ footer nav a{color:var(--sc-ink2);text-decoration:none;white-space:nowrap}
 footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 @media (max-width:640px){ main{padding:32px 16px 48px} h1{font-size:32px} .lede{font-size:16px} footer .wrap{flex-direction:column;align-items:flex-start;padding-inline:16px} }
 .aboutart{display:block;width:100%;max-width:560px;height:auto;margin:0 0 6px}
+.ckn{font-size:22px;font-weight:600;letter-spacing:-.02em;color:#1f7a45;margin:14px 0 12px !important}
+ul.ck{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 24px}ul.ck li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;margin:0;border-top:1px solid var(--sc-line);font-size:14.5px}ul.ck b{color:#1f7a45;white-space:nowrap}ul.ck b.w,ul.cka .w b{color:#a05a00}
+ul.cka{list-style:none;padding:0}ul.cka li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:7px 0;margin:0;border-top:1px solid var(--sc-line);font-size:14px;line-height:1.4}ul.cka b{color:#1f7a45}ul.cka span{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -73,10 +77,17 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <li>For elected officials we show what they did. The site takes no side in elections.</li>
 </ul>
 </section>
+<section class="sc-card" id="checks">
+<h2>Checked every morning</h2>
+<p id="ckL">Before new data is shown, a program adds it up a second way, compares it with other sources and looks for anything impossible. If a file fails, the site keeps yesterday's.</p>
+<ul id="ckG" class="ck"></ul>
+<details class="srcf"><summary>Every check</summary><ul id="ckA" class="cka"></ul></details>
+</section>
 <section class="sc-card" id="corrections">
 <h2>Corrections</h2>
 <p>Spotted something wrong? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Send a note</a> with the page and what's off. We fix errors and list the ones that changed a number here.</p>
 <details class="srcf"><summary>Past corrections</summary><ul>
+<li><b>Dec. 23, 2026:</b> Homes by ward: permits from early 2023 were credited to the old ward map. They now count in the ward where the building stands, so some wards moved (Ward 2 from 238 homes to 232, Ward 27 from 2,639 to 2,580, Ward 32 from 814 to 798). Affordable homes: the city's list repeats three buildings, which we had counted twice; the total is 29,489, not 29,550.</li>
 <li><b>Dec. 21, 2026:</b> Budget page: Fitch cut Chicago's credit rating to BBB- on Dec. 7, and our table still showed BBB+. Progress overview: rent, traffic deaths and transit rides had fallen behind their own section pages; they now read the same daily numbers. Decision pages and the Bears page: updated for the transit budget (approved Dec. 10), the Illinois stadium law (signed Dec. 15) and the Council majority's own city budget plan (Dec. 21).</li>
 <li><b>Nov. 12, 2026:</b> City budget decision page: the Mayor's employer head tax is now the city's own estimate, about $114 million a year (it said about $101 million, a later news estimate that is still noted). Bears page: Arlington Park and Hammond are the team's two options, and the stadium bill could get a vote in the fall veto session.</li>
 </ul></details>
@@ -93,5 +104,13 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 
+<script>
+fetch("/tracker/checks.json").then(r => r.json()).then(c => {
+  const el = (t, k, x) => { const e = document.createElement(t); if (k) e.className = k; if (x != null) e.textContent = x; return e; }, G = document.getElementById("ckG"), A = document.getElementById("ckA");
+  document.getElementById("ckL").after(el("p", "ckn", `${c.ok} of ${c.n} checks passed on ${scFmt.date(c.run)}`));
+  for (const [g, a, b] of c.groups){ const li = el("li"); li.append(el("span", "", g), el("b", a === b ? "" : "w", `${a} of ${b}`)); G.append(li); }
+  for (const [g, t, ok, d] of [...c.checks].sort((a, b) => a[2] - b[2])){ const li = el("li", ok ? "" : "w"); li.append(el("b", "", ok ? "Passed" : "Look"), el("span", "", `${t}${d ? ": " + d : ""}`)); A.append(li); }
+}).catch(() => { document.querySelectorAll("#ckG,#checks details").forEach(e => e.remove()); });
+</script>
 </body>
 </html>

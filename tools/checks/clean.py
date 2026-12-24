@@ -5,7 +5,8 @@
    Safe to run twice."""
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-REAL_PAIRS = {(41.853013, -87.628232)}      # Hilliard Homes, phases one and two: two real buildings of 151 homes at one address
+REAL_PAIRS = {(41.853013, -87.628232),      # Hilliard Homes, phases one and two: two real buildings of 151 homes at one address
+              (41.886876, -87.624685)}      # Millie on Michigan and Imprint Lofts: two buildings of 7, one of them mapped to the wrong place by the city
 P = lambda n: os.path.join(ROOT, 'tracker', n + '.json')
 def inside(x, y, r):
     c = False; j = len(r) - 1

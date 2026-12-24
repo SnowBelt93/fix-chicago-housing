@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks the site's data before it is shown. Standard library only; runs in the daily job after the data is rebuilt.
      python3 tools/checks/check.py            check everything, write tracker/checks.json (shown on /about/#checks)
-     python3 tools/checks/check.py --gate     same, and put back the last good copy (from git HEAD) of any file that fails, then exit 1 so GitHub emails the owner
+     python3 tools/checks/check.py --gate --data   the data only (the pages aren't rebuilt yet), and put back the last good copy (from git HEAD) of any file that fails, then exit 1 so GitHub emails the owner
    Each check recomputes a number another way, compares it with a second source, or looks for something impossible.
    stop = the file is wrong, don't show it. look = plausible but worth a person's look; it doesn't block anything."""
 import json, math, os, re, subprocess, sys, time
@@ -39,7 +39,7 @@ W = {}
 for p in pts:
     w = AT(p[0], p[1]); W[w] = W.get(w, 0) + p[2]
 bad = [w['ward'] for w in T['wards'] if abs(W.get(w['ward'], 0) - w['homes']) > max(12, .12 * w['homes'])]
-ok('Counting the dots inside each ward gives that ward’s total', not bad, f'wards off by more than 12%: {bad}' if bad else '', F, 'stop' if len(bad) > 8 else 'look')
+ok('Counting the dots inside each ward gives that ward’s total', not bad, f'wards off by more than 12%: {bad}' if bad else '', F)
 dup = {}
 for p in T['projects']: dup.setdefault((p['addr'], p['homes'], p['date']), []).append(p)
 d = [k for k, v in dup.items() if len(v) > 1]; ok('No project is listed twice', not d, str(d[:3]) if d else f'{len(T["projects"])} projects', F, 'look')
@@ -73,7 +73,7 @@ nl = [r for r in R if not r[2]]; off = [r for r in R if r[2] and ward(r[3], r[2]
 ok('Every building falls inside Chicago', not off, f'{len(off)} outside: {off[:3]}' if off else (f'{len(nl)} have no map location' if nl else ''), F, 'look' if len(off) < 4 else 'stop')
 seen = {}
 for r in R: seen.setdefault((r[2], r[3], r[0]), []).append(r)
-d = [v for k, v in seen.items() if len(v) > 1 and k[0] and k[:2] not in {(41.853013, -87.628232)}]; ok('No building is on the list twice (same place, same homes)', not d, f'{len(d)} look like repeats, {f(sum(v[0][0] * (len(v) - 1) for v in d))} homes' if d else '', F, 'look')
+d = [v for k, v in seen.items() if len(v) > 1 and k[0] and k[:2] not in clean.REAL_PAIRS]; ok('No building is on the list twice (same place, same homes)', not d, f'{len(d)} look like repeats, {f(sum(v[0][0] * (len(v) - 1) for v in d))} homes' if d else '', F, 'look')
 ok('The city’s list is less than a year old', age(A['updated']) < 365, f'last updated {A["updated"]}', F, 'look')
 if O: ok('The list did not lose more than 5% overnight', sum(r[0] for r in R) >= .95 * sum(r[0] for r in O['rows']), '', F)
 
@@ -91,7 +91,7 @@ ok('No sale price moves more than 25% in a year', all(near(sm[k][y], sm[k][str(i
 section('Transit'); F = 'tracker/transit.json'; X = J(F); s = X['series']
 for k, nm in (('cta_rail', 'the L'), ('cta_bus', 'CTA buses'), ('metra', 'Metra'), ('pace_bus', 'Pace buses')):
     v = s[k]; m = sorted(v); jump = [n for p, n in zip(m, m[1:]) if n > '2022-06' and not near(v[n], v[p], .3)]
-    ok(f'Rides on {nm}: no missing month and no jump over 30%', not jump and all(v.values()) and len(m) == (int(m[-1][:4]) - int(m[0][:4])) * 12 + int(m[-1][5:]) - int(m[0][5:]) + 1, f'jumps in {jump}' if jump else f'through {m[-1]}', F, 'look' if len(jump) < 3 and jump else 'stop')
+    ok(f'Rides on {nm}: no missing month and no jump over 30%', not jump and all(v.values()) and len(m) == (int(m[-1][:4]) - int(m[0][:4])) * 12 + int(m[-1][5:]) - int(m[0][5:]) + 1, f'jumps in {jump}' if jump else f'through {m[-1]}', F, 'look' if len(jump) < 3 and jump and all(v.values()) else 'stop')
 ys = lambda y: sum(v for k in ('cta_rail', 'cta_bus') for m, v in s[k].items() if m[:4] == str(y))
 ok('Federal monthly rides add up to CTA’s own 2025 total within 5%', near(ys(2025), 338.0e6, .05), f'federal {ys(2025) / 1e6:.1f}M, CTA 338.0M', F)
 ok('Rides are fresh', age(X['through'] + '-28') < 110, f'through {X["through"]}', F)
@@ -120,8 +120,9 @@ section('Grants'); F = 'grants/data/programs.json'; GR = J(F); o_ = [g['name'] f
 ok('Every program was re-read in the last 90 days', not o_, ', '.join(o_[:4]) if o_ else f'{len(GR["programs"])} programs, oldest {min(g.get("checked", GR["checked"]) for g in GR["programs"])}', F, 'look')
 
 # ---------------------------------------------------------------- what the pages say
-section('What the pages show')
+section('What the pages show'); PAGES = '--data' not in sys.argv      # --data: before the pages are rebuilt from the new numbers
 def says(p, *want):
+    if not PAGES: return
     t = text(p); miss = [w for w in want if w not in t]; ok(f'/{os.path.dirname(p)}/ shows today’s numbers', not miss, 'missing ' + ', '.join(miss) if miss else ', '.join(want[:3]), p)
 says('progress/homes/index.html', f(T['ytd']['homes']), *[f(y['homes']) for y in T['years'] if y['year'] >= 2016 and y['year'] != yr])
 says('progress/index.html', f(T['ytd']['homes']), f(sum(r[0] for r in R)), '$' + f(se[ms[-1]]), f'{G["deaths"]["ytd"]} deaths')

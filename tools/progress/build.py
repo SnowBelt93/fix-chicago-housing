@@ -101,6 +101,17 @@ SECTIONS = [('homes', 'Homes'), ('zoning', 'Zoning'), ('affordable', 'Affordable
 HATCH = lambda c, bg: f'repeating-linear-gradient(135deg, {c} 0 3px, {bg} 3px 6px)'
 SEQ = ['#dbe6f3', '#b3c9e6', '#7fa3d1', '#4f7cb8', '#1f4d8f']
 
+TONES = {'zoning': '#765caa', 'affordable': '#2f7d4f', 'rents': '#b0641a', 'transit': '#0f7c86', 'streets': '#b5432f', 'capital': '#a03a6c'}   # homes, big projects and Springfield stay navy
+BLUES = ['#1f4d8f', '#2b5da0', '#4f7cb8', '#5f8fcc', '#7fa3d1', '#9db9de', '#a9c3e6', '#b3c9e6', '#c5d4ea', '#d9e4f4', '#dbe6f3']
+def tone(html, slug):
+    """The navy family in a section's charts, moved to that section's color; each shade keeps its lightness, so contrast doesn't change much."""
+    if slug not in TONES: return html
+    import colorsys
+    rgb = lambda c: [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l0, s0 = colorsys.rgb_to_hls(*rgb(TONES[slug])); lb = colorsys.rgb_to_hls(*rgb('#2b5da0'))[1]
+    for c in BLUES:
+        l = colorsys.rgb_to_hls(*rgb(c))[1]; n = l0 * l / lb if l <= lb else 1 - (1 - l0) * (1 - l) / (1 - lb); t = colorsys.hls_to_rgb(h, n, s0 if l < .6 else s0 * .72)
+        html = html.replace(c, '#' + ''.join(f'{round(v * 255):02x}' for v in t))
+    return html
 def bars(vals, labels, fmt=f, short=None, refs=(), partial=False, plabel='', top=None, caps=None, aria='', h=210, color=NAVY):
     """Vertical bars with the value on every bar. caps = a hatched cap on each bar (homes torn down); refs = dashed lines."""
     top = top or max(vals) * 1.12; n = len(vals); cols = ''
@@ -270,7 +281,9 @@ def header(slug):
 def pills(slug):
     return ('<nav class="pills" aria-label="Progress sections"><a class="back" href="/progress/">‹ Progress</a>'
             + ''.join(f'<a href="/progress/{s}/"{" aria-current=page" if s == slug else ""}>{t}</a>' for s, t in SECTIONS) + '</nav>')
+def tv(slug): return f' style="--tone:{TONES[slug]}"' if slug in TONES else ''
 def page(slug, title, desc, main):
+    main = tone(main, slug)
     path = '/progress/' + (slug + '/' if slug else '')
     return f'''<!doctype html>
 <html lang="en">
@@ -289,7 +302,7 @@ def page(slug, title, desc, main):
 <link rel="stylesheet" href="/shape/shape.css">
 <link rel="stylesheet" href="/progress/progress.css">
 </head>
-<body class="pg">
+<body class="pg"{tv(slug)}>
 {header(slug)}
 <main class="sc-main">
 {main}
@@ -398,7 +411,7 @@ def homes():
     c2 = card('A permit is not a finished home', 'Homes permitted each year that are finished today.',
               f'<div class="fin" role="img" aria-label="Share of each year\'s permitted homes that are finished today, 2019 to 2026">{rows}</div>' + key([('Finished', NAVY, ''), ('Still under way', '#9db9de', ''), ('Permit expired', '#c9ced6', '')])
               , emb='homes-finished')
-    BIN = [(6, NAVY, '6 or more'), (3, '#5f8fcc', '3–6'), (1, '#a9c3e6', '1–3'), (0.0001, '#d9e4f4', 'Under 1'), (-1, '#eceef1', 'None')]
+    BIN = [(6, NAVY, '6 or more'), (3, '#5f8fcc', '3–6'), (1, '#a9c3e6', '1–3'), (0.0001, '#d9e4f4', 'Under 1'), (-1, '#e3e8ec', 'None')]
     rate = {r[0]: r[3] for r in WR}; col = lambda w: next(c for t, c, _ in BIN if rate[w] >= t)
     raw = sorted(WR, key=lambda r: -r[1])
     info = {r[0]: f'{f(r[1])} homes permitted in the last 12 months · {r[3]:.1f} for every 1,000 homes there' for r in WR}
@@ -575,7 +588,7 @@ def affordable():
     LIVE['affordable'] = (tot, sen, upd)
     h1 = f'The city’s list shows {f(tot)} affordable rental homes in {f(nb)} buildings. It was last updated {upd}.'
     st = tiles([(f(tot), 'homes on the city’s list'), (f'1 in {round(tot / sen)}' if sen else '–', 'are for seniors'), (f(aro_h), 'come from the rule for bigger new buildings (the ARO)')], cols=3)
-    BIN = [(2000, SEQ[4], '2,000 or more'), (1000, SEQ[3], '1,000–2,000'), (250, SEQ[2], '250–1,000'), (1, SEQ[1], 'Under 250'), (0, '#eceef1', 'None')]
+    BIN = [(2000, SEQ[4], '2,000 or more'), (1000, SEQ[3], '1,000–2,000'), (250, SEQ[2], '250–1,000'), (1, SEQ[1], 'Under 250'), (0, '#e3e8ec', 'None')]
     col = lambda w: next(c for t, c, _ in BIN if AFF_WARD[w] >= t)
     rk = sorted(AFF_WARD.items(), key=lambda r: -r[1])
     z = [w for w, v in sorted(AFF_WARD.items()) if v == 0]
@@ -695,7 +708,7 @@ def lmap():
     for i, (s, dx, dy) in enumerate((('Austin (Green)', -8, -11), ('Irving Park (Blue)', -11, 7), ('Belmont (Blue)', -11, 7), ('California (Blue)', -11, 6))): o += pin(st[s], 6, dx, dy, 4.4)
     nm = ''.join('<text x="{:.1f}" y="{:.1f}">{}</text>'.format(*P((x, y)), n) for n, x, y in PLACES if n in ('O’Hare', 'Midway', 'Hyde Park', 'Englewood', 'Beverly', 'Pullman')) + '<text class="lk_" x="262" y="96">Lake</text><text class="lk_" x="262" y="105">Michigan</text>'
     city = ''.join('M' + ' '.join('{:.1f},{:.1f}'.format(*P((r[i] * SHAPES['q'], r[i + 1] * SHAPES['q']))) for i in range(0, len(r), 2)) + 'Z' for rs in SHAPES['wards'].values() for r in rs)
-    return (f'<svg class="wmap lmap" viewBox="0 0 {w} {h}" role="img" aria-label="Map of the L with CTA’s big projects marked: 1 the Red Line Extension from 95th to 130th, 2 the rebuilt track between Belmont and Bryn Mawr, 3 State/Lake, 4 the Blue Line between UIC-Halsted and Illinois Medical District, 6 stations getting elevators."><image href="/shape/map/under.svg" width="{w}" height="{h}"/><path d="{city}" fill="#fbfaf6" stroke="#fbfaf6" stroke-width=".5"/>'
+    return (f'<svg class="lmap" viewBox="0 0 {w} {h}" role="img" aria-label="Map of the L with CTA’s big projects marked: 1 the Red Line Extension from 95th to 130th, 2 the rebuilt track between Belmont and Bryn Mawr, 3 State/Lake, 4 the Blue Line between UIC-Halsted and Illinois Medical District, 6 stations getting elevators."><image href="/shape/map/under.svg" width="{w}" height="{h}"/><path d="{city}" fill="#fbfaf6" stroke="#fbfaf6" stroke-width=".5"/>'
             f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{o}</g><g class="nm" aria-hidden="true">{nm}</g></svg>')
 def transit():
     h1 = 'CTA carried 70% of its 2019 rides in 2025, counted the same way. So far in 2026, rides are up 2.6%.'
@@ -1034,7 +1047,7 @@ def overview():
     up = sorted([D for D in DECISIONS if dopen(D)], key=lambda D: D['vote'] or '9999')
     decs = ('<section class="blk"><h2>Decisions coming up <a class="more" href="/progress/decisions/">All ›</a></h2><div class="strip c2">'
             + ''.join(map(dcard, up[:2])) + '</div></section>') if up else ''
-    cards = ''.join(f'<a class="card sec" href="/progress/{k}/"><span class="t">{name[k]}<span aria-hidden="true">›</span></span><span class="n{" sm" if len(n) > 9 else ""}">{n}</span><span class="d">{d}</span>{g}<span class="ch">{c}</span></a>' for k, n, d, g, c in SECS)
+    cards = ''.join(f'<a class="card sec"{tv(k)} href="/progress/{k}/"><span class="t">{name[k]}<span aria-hidden="true">›</span></span><span class="n{" sm" if len(n) > 9 else ""}">{n}</span><span class="d">{d}</span>{tone(g, k)}<span class="ch">{c}</span></a>' for k, n, d, g, c in SECS)
     grid = f'<section class="blk"><h2>Everything else we count</h2><div class="grid4">{cards}</div></section>'
     foot = ''
     return page('', 'Progress', 'What Chicago built, rezoned and ran, and where its big projects stand, counted from public records.', head + week() + lead + decs + grid + foot)
@@ -1067,7 +1080,7 @@ def lawchart():
     ys = list(range(2013, 2027)); vals = [ytd['homes'] if y == 2026 else Y[y]['homes'] for y in ys]
     W, H, L, R_, T_, B_ = 1000, 300, 46, 16, 64, 34; top = 12000
     xw = (W - L - R_) / len(ys); yv = lambda v: T_ + (H - T_ - B_) * (1 - v / top)
-    g = ''.join(f'<line x1="{L}" x2="{W - R_}" y1="{yv(v):.1f}" y2="{yv(v):.1f}" stroke="#eceef1"/><text x="{L - 6}" y="{yv(v) + 4:.1f}" text-anchor="end" font-size="12" fill="#6a7079">{v // 1000}k</text>' for v in (0, 4000, 8000, 12000))
+    g = ''.join(f'<line x1="{L}" x2="{W - R_}" y1="{yv(v):.1f}" y2="{yv(v):.1f}" stroke="#e3e8ec"/><text x="{L - 6}" y="{yv(v) + 4:.1f}" text-anchor="end" font-size="12" fill="#6a7079">{v // 1000}k</text>' for v in (0, 4000, 8000, 12000))
     for i, (y, v) in enumerate(zip(ys, vals)):
         x = L + i * xw + xw * 0.18; w = xw * 0.64; fill = HATCH(NAVY, '#fff') if y == 2026 else NAVY
         g += f'<rect x="{x:.1f}" y="{yv(v):.1f}" width="{w:.1f}" height="{yv(0) - yv(v):.1f}" rx="3" fill="{NAVY if y < 2026 else "url(#hp)"}"/>'
@@ -1179,7 +1192,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .sub{margin:0;font-size:14.5px;line-height:21px;color:var(--sc-ink2)}.pg .sub b,.pg .call b{color:var(--sc-ink)}
 .pg .fine{margin:0;font-size:12.5px;line-height:18px;color:var(--sc-mute)}
 .pg .lede{margin:0;font-size:15.5px;line-height:23px;color:var(--sc-ink2);max-width:860px}
-.pg .call{margin:0;font-size:14.5px;line-height:21px;color:var(--sc-ink2);background:#f6f7f9;border-radius:12px;padding:12px 14px}
+.pg .call{margin:0;font-size:14.5px;line-height:21px;color:var(--sc-ink2);background:#edf5f9;border-radius:12px;padding:12px 14px}
 .pg .note{max-width:980px}.pg .src{max-width:980px}
 .pg .top.sc-pghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:center}.pg .top.sc-pghead .sc-pgart{max-height:200px;width:auto;max-width:100%;justify-self:end}
 @media (max-width:760px){.pg .top.sc-pghead{grid-template-columns:minmax(0,1fr);gap:4px}.pg .top.sc-pghead .sc-pgart{max-height:130px;justify-self:start}}
@@ -1187,7 +1200,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .top{display:flex;flex-direction:column;gap:8px}
 .pg .chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--sc-line);color:var(--sc-ink2);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;white-space:nowrap;align-self:flex-start}
 .pg .chip.bad{border-color:#b3001e;color:#b3001e}.pg .chip.good{border-color:#1f7a45;color:#1f7a45}.pg .chip.go{border-color:var(--sc-navy);color:var(--sc-navy)}
-.pg .meter{height:11px;background:#eef0f3;border-radius:6px;overflow:hidden}.pg .meter i{display:block;height:100%;background:var(--sc-navy);border-radius:6px}
+.pg .meter{height:11px;background:#e3edf3;border-radius:6px;overflow:hidden}.pg .meter i{display:block;height:100%;background:var(--sc-navy);border-radius:6px}
 .pg .key{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--sc-ink2)}.pg .key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.pg .key b{color:var(--sc-ink)}
 /* section pills */
 .pg .pills{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
@@ -1218,7 +1231,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .hb{display:flex;flex-direction:column;gap:8px}.pg .hb > div{display:grid;gap:10px;align-items:center;font-size:13.5px}
 .pg .hb > div > span{min-width:0;overflow-wrap:anywhere}
 @media (max-width:420px){ .pg .hb > div{gap:8px;font-size:13px} }
-.pg .hb .tr{height:9px;background:#eef0f3;border-radius:5px}.pg .hb .tr i{display:block;height:100%;background:var(--sc-navy);border-radius:5px}.pg .hb b{text-align:right;white-space:nowrap}
+.pg .hb .tr{height:9px;background:#e3edf3;border-radius:5px}.pg .tile > b:first-child,.pg .card.sec .n{color:var(--tone,var(--sc-navy2))}.pg .hb .tr i{display:block;height:100%;background:var(--tone,var(--sc-navy));border-radius:5px}.pg .hb b{text-align:right;white-space:nowrap}
 .pg .split{display:flex;gap:2px;height:16px;border-radius:5px;overflow:hidden}
 .pg .fin{display:flex;flex-direction:column;gap:9px}.pg .fin > div{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:10px;align-items:center}
 .pg .fin .y{font-size:13.5px;font-weight:600}.pg .fin .st{display:flex;height:16px;border-radius:4px;overflow:hidden;gap:1px}.pg .fin .v{font-size:13px;color:var(--sc-ink2);white-space:nowrap}.pg .fin .v b{color:var(--sc-ink)}
@@ -1251,15 +1264,15 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .yard b{font-size:16.5px;font-weight:600;letter-spacing:-.01em}.pg .yard span{font-size:14px;color:var(--sc-ink2)}.pg .yard .ysc{position:absolute;left:24px;bottom:16px;margin:0;font-size:13px;font-weight:600;color:var(--sc-ink2);display:flex;align-items:center;gap:9px}.pg .ysc i{width:calc(402px * var(--k));height:7px;border:2px solid var(--sc-ink2);border-top:0;box-sizing:border-box}
 .pg .mega{scroll-margin-top:calc(var(--sc-head) + 16px)}
 @media (max-width:1100px){.pg .yard{--k:.38}}@media (max-width:820px){.pg .yard{--k:.3;gap:22px 18px}}@media (max-width:560px){.pg .yard{--k:.205;gap:22px 6px;padding:20px 8px 50px;display:grid;grid-template-columns:1fr 1fr;align-items:end;justify-items:center}.pg .yard a:last-of-type{grid-column:1/-1}.pg .yard b{font-size:15px}.pg .yard .ysc{left:14px;bottom:14px;font-size:12.5px}}
-.pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}.pg .mdraw{background:linear-gradient(#e6edf6,#f5f7fa);padding:14px 18px 8px;height:196px;display:grid;place-items:center}.pg .mdraw svg{max-width:100%;max-height:212px;width:100%;height:100%}
+.pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}.pg .mdraw{background:linear-gradient(#e6edf6,#edf5f9);padding:14px 18px 8px;height:196px;display:grid;place-items:center}.pg .mdraw svg{max-width:100%;max-height:212px;width:100%;height:100%}
 .pg .mtx{padding:16px 20px 18px;display:flex;flex-direction:column;gap:8px}.pg .mtx h2{margin:0;font-size:20px}.pg .mtx .chip{margin-top:-2px}.pg .mh{margin:0;font-size:14.5px;color:var(--sc-ink2)}.pg .mh b{font-size:22px;letter-spacing:-.02em;color:var(--sc-ink)}
 .pg details.how{border-top:1px solid var(--sc-line);padding-top:14px}.pg details.how summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sc-ink2)}.pg details.how p{margin-top:12px !important}.pg details.all .mbody{padding-top:10px}@media (max-width:699px){ .pg .hd .embb{display:none} }
 .pg details.all summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sc-navy)}.pg details.all .tw{margin-top:10px;max-height:420px;overflow:auto}
 /* the goal each section is measured against */
-.pg .goalc{gap:8px}.pg .goalc .tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sc-navy);color:#fff}.pg .goalc .tag.none{background:#eef0f3;color:var(--sc-ink2)}.pg .goalc .sub{max-width:860px}
+.pg .goalc{gap:8px}.pg .goalc .tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sc-navy);color:#fff}.pg .goalc .tag.none{background:#e3edf3;color:var(--sc-ink2)}.pg .goalc .sub{max-width:860px}
 /* permitted - torn down = net */
 .pg .eq .tile b i{font-style:normal;color:var(--sc-mute);font-weight:500;margin-right:4px}.pg .eq .tile.sum{border-color:var(--sc-navy)}
-.pg .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pg .facts > div{background:#f6f7f9;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.pg .facts b{font-size:20px;letter-spacing:-.02em}.pg .facts span{font-size:13.5px;line-height:19px;color:var(--sc-ink2)}
+.pg .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pg .facts > div{background:#edf5f9;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.pg .facts b{font-size:20px;letter-spacing:-.02em}.pg .facts span{font-size:13.5px;line-height:19px;color:var(--sc-ink2)}
 /* deadlines */
 .pg ol.dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.pg ol.dl li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid #f1f2f4;font-size:14px}
 .pg ol.dl .when{font-weight:600;white-space:nowrap}.pg ol.dl .what{color:var(--sc-ink2)}.pg ol.dl .st{font-size:12px;font-weight:700;white-space:nowrap;color:var(--sc-mute)}
@@ -1276,7 +1289,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .lead .n{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pg .lead .n b{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}.pg .lead .n .chip{align-self:center}
 .pg .lead .sub{max-width:430px}
 .pg .lead .m{display:flex;flex-direction:column;gap:6px;margin-top:4px}.pg .lead .m p{display:flex;justify-content:space-between}.pg .lead .m b{color:var(--sc-ink)}
-.pg .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.pg .mini div{background:#f6f7f9;border-radius:12px;padding:10px 12px}.pg .mini b{font-size:17px;display:block}.pg .mini span{font-size:12.5px;color:var(--sc-mute)}
+.pg .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.pg .mini div{background:#edf5f9;border-radius:12px;padding:10px 12px}.pg .mini b{font-size:17px;display:block}.pg .mini span{font-size:12.5px;color:var(--sc-mute)}
 .pg .go{font-size:14px;font-weight:600;color:var(--sc-navy)}
 .pg .blk{display:flex;flex-direction:column;gap:10px}
 .pg .dec{display:flex;gap:14px;align-items:center;padding:14px 16px}
@@ -1356,6 +1369,7 @@ def write_embeds(pages):
     E = os.path.join(ROOT, 'embed'); os.makedirs(E, exist_ok=True)
     rows = ''
     for eid, (sec, title, html) in EMB.items():
+        html = tone(html, sec)
         P = PINFO.get(sec, {}); name = P.get('name', sec.title())
         thru = re.sub('<[^>]+>', '', P.get('thru', '')); src = P.get('src', '')
         doc = f'''<!doctype html>
@@ -1368,7 +1382,7 @@ def write_embeds(pages):
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shape/shape.css"><link rel="stylesheet" href="/progress/progress.css">
 </head>
-<body class="pg emb">
+<body class="pg emb"{tv(sec)}>
 <main>
 {html}
 <p class="embf"><a href="/progress/{sec}/#{eid}">Shape Chicago · Progress › {name}</a> · {esc(thru)}<br>Sources: {re.sub('<[^>]+>', '', src)} Not affiliated with the City of Chicago.</p>
@@ -1402,8 +1416,8 @@ def press(rows):
 .pr .sc-body li div{{display:flex;flex-direction:column;gap:2px;min-width:0}}.pr .sc-body li b{{font-size:15px;font-weight:600}}.pr .sc-body li div span{{font-size:13px;color:var(--sc-mute)}}
 .pr .acts{{display:flex;gap:8px;flex:none}}
 @media (max-width:620px){{ .pr .acts .sc-btn{{padding:0 12px !important}} }}
-.pr code{{font:13px ui-monospace,Menlo,monospace;background:#f3f5f7;border-radius:6px;padding:2px 6px}}
-.pr pre{{margin:0;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:#f3f5f7;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all}}
+.pr code{{font:13px ui-monospace,Menlo,monospace;background:#e9f2f7;border-radius:6px;padding:2px 6px}}
+.pr pre{{margin:0;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:#e9f2f7;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all}}
 </style>
 </head>
 <body class="pg">

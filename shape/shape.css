@@ -4,8 +4,8 @@
    On phones: a slim metrics strip under the header and a bottom sheet for options.
    Header and bar are position:absolute (pages are full-screen, no scrolling): position:fixed made Chrome clip the WebGL map by the bar's height. */
 :root{
-  --sc-ink:#1a1d21; --sc-ink2:#3d434b; --sc-mute:#5a6069; --sc-faint:#6a7079; --sc-line:#e6e9ed; --sc-line2:#d5d9de;
-  --sc-chip:#f6f7f9; --sc-seg:#f1f2f4; --sc-map:#eef0ec; --sc-navy:#2b5da0; --sc-navy2:#1d4580; --sc-flag:#41b6e6; --sc-star:#e4002b;
+  --sc-ink:#1a1d21; --sc-ink2:#3d434b; --sc-mute:#5a6069; --sc-faint:#6a7079; --sc-line:#dce6ec; --sc-line2:#c6d4dd;
+  --sc-chip:#eef6fa; --sc-seg:#e4eff5; --sc-map:#eef0ec; --sc-navy:#2b5da0; --sc-navy2:#1d4580; --sc-flag:#41b6e6; --sc-star:#e4002b;
   --sc-green:#1f6b44; --sc-greenbg:#eef7f1; --sc-greenmute:#3f5a4b; --sc-warn:#7a4b00; --sc-warnbg:#fdf3e1; --sc-hard:#b3001e;
   --sc-shadow:0 10px 30px rgba(20,28,40,.14); --sc-shadow2:0 4px 14px rgba(20,28,40,.12);
   --sc-head:60px; --sc-font:'Instrument Sans',system-ui,-apple-system,sans-serif;
@@ -170,7 +170,7 @@ dialog.sc-intro{width:min(520px,calc(100vw - 32px));padding:0;overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){ .sc-lift:hover{transform:none} }
 /* reading pages: a light gray page so white cards stand off it (maps keep their own look) */
-:root{--sc-page:#f3f5f7}
+:root{--sc-page:#e9f2f7}
 /* reading pages share three widths and two headline sizes (Nov 9 review): text 720, lists 860, everything else 1180;
    page titles 40px (heroes on the home page and the tracker are bigger on purpose), card titles 20px */
 :root{--sc-w-text:720px; --sc-w-list:860px; --sc-w-wide:1180px; --sc-h1:40px; --sc-h2:20px}
@@ -596,7 +596,7 @@ nav.toc ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction
 nav.toc a{display:block;padding:7px 12px;border-radius:10px;text-decoration:none;color:var(--sc-ink2);font:500 14px/1.35 var(--sc-font)}
 nav.toc a:hover{background:rgba(255,255,255,.9);color:var(--sc-ink)}
 nav.toc a.on{background:var(--sc-navy) !important;color:#fff !important}
-.tocsel{display:none;position:sticky;top:var(--sc-head);z-index:5;align-items:center;gap:10px;margin:0 -16px 12px;padding:10px 16px;background:var(--sc-page,#f3f5f7);border-bottom:1px solid var(--sc-line)}
+.tocsel{display:none;position:sticky;top:var(--sc-head);z-index:5;align-items:center;gap:10px;margin:0 -16px 12px;padding:10px 16px;background:var(--sc-page,#e9f2f7);border-bottom:1px solid var(--sc-line)}
 .tocsel label{font:600 13px/1.3 var(--sc-font);color:var(--sc-ink2);white-space:nowrap}
 .tocsel select{flex:1;min-width:0}
 @media (max-width:860px){ main.sc-rail > nav.toc{display:none !important} .tocsel{display:flex} main.sc-rail .sc-body > section{scroll-margin-top:calc(var(--sc-head) + 68px)} }
@@ -658,3 +658,18 @@ html :is(main,dialog) summary::before{content:"";display:inline-block;flex:none;
 :is(main,dialog) details[open] > summary::before{transform:rotate(120deg) scale(1.15)}
 @media (prefers-reduced-motion:reduce){ .sc-row span img,html :is(main,dialog) summary::before,nav.toc li::after{transition:none} }
 @media print{ .sc-row{display:none !important} }
+
+/* COLOR (Kyle, Dec. 23, 2026: "more colors so it's not so white and gray"). Three big areas, the same on every page: a lake-blue band behind
+   the page top (the blue of our maps and of the Budget and Pensions scenes), a pale blue page under the white cards, and a navy footer
+   under the row of buildings. Charts take their subject's color (TONES in tools/progress/build.py). */
+html{overflow-x:clip}body{overflow-x:clip}
+html body main:has(> .sc-pghead,> .lhead,> * > .sc-pghead){position:relative;z-index:0}html body .sc-pghead:not(.dlg *),html body .lhead{position:relative}
+html body .sc-pghead:not(.dlg *)::before,html body .lhead::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-140px;bottom:-60px;background:linear-gradient(#a9d3e8 130px,#cfe7f2)}
+html body .sc-pghead :is(.sc-trail,.eyebrow,.sc-updated),html body .sc-pghead :is(.sc-trail,.eyebrow) a{color:#2f4350 !important}
+html body .sc-pghead :is(.sc-trail,.eyebrow) a{text-decoration-color:#6f97ad !important}html body .sc-pghead .sc-lede{color:#22313b !important}
+html body .sc-row{background:linear-gradient(rgba(207,231,242,0),#cfe7f2)}
+html body footer.sc-foot{background:#17375e !important;border-top:0 !important;color:#c3d5e6 !important}
+html body footer.sc-foot :is(nav a,.sc-fextra a,.sc-foot-extra a,p,button:not(.sc-btn)){color:#d5e2ee !important}html body footer.sc-foot nav a:hover{color:#fff !important}
+html body footer.sc-foot .sc-fcol h2,html body footer.sc-foot a.sc-brand,html body footer.sc-foot a.sc-brand:is(:visited,:hover){color:#fff !important}
+html body footer.sc-foot .sc-fextra{border-color:#33557f !important}
+@media print{html body .sc-pghead::before,html body .lhead::before{display:none}html body footer.sc-foot{background:none !important}}

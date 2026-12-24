@@ -4,8 +4,8 @@ Writes shape/art/row.svg and row-train.svg."""
 import os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 
-# the footer row: Chicago building types, left to right, in two flat blues
-A, B_, C = '#cddaea', '#b9cadf', '#f3f6fa'; s = []; G = 120
+# the footer row: Chicago building types, left to right, in two blues that meet the navy footer
+A, B_, C = '#5f93b8', '#3f7299', '#cfe6f1'; s = []; G = 120
 r = lambda x, y, w, h, f=A: s.append(f'<path fill="{f}" d="M{x:g} {y:g}h{w:g}v{h:g}h{-w:g}z"/>')
 p = lambda d, f=A: s.append(f'<path fill="{f}" d="{d}"/>')
 def win(x, y, w, h, nx, ny, ww, wh, f=C):
@@ -28,8 +28,8 @@ def tree(x, h=16): s.append(f'<circle cx="{x}" cy="{G - h}" r="{h * .52:g}" fill
 def crane(x): r(x, 24, 3, 96, B_); r(x - 14, 24, 62, 2.6, B_); r(x - 14, 26, 8, 6, B_); p(f'M{x} 24l1.500-9 1.500 9z', B_); r(x + 38, 26, .9, 26, B_); r(x + 33, 52, 11, 5, A); r(x + 14, 74, 34, 46); [r(x + 12, 74 + 12 * k, 38, 2, B_) for k in range(4)]; win(x + 18, 78, 26, 36, 4, 3, 4, 8)
 def train(x0, x1): r(x0, 88, x1 - x0, 3.4, B_); [r(k, 91, 2.4, 29, B_) for k in range(x0 + 6, x1 - 4, 26)]
 def cars(x, k=3):
-    for i in range(k): s.append(f'<rect x="{x + 41 * i}" y="73" width="39" height="13.5" rx="2.4" fill="#8fa9c9"/>'); win(x + 41 * i + 4, 76, 31, 5, 5, 1, 4.6, 5); 
-    r(x, 82.5, 41 * k - 2, 1.4, '#e9c9cf')
+    for i in range(k): s.append(f'<rect x="{x + 41 * i}" y="73" width="39" height="13.5" rx="2.4" fill="#e9eef2"/>'); win(x + 41 * i + 4, 76, 31, 5, 5, 1, 4.6, 5); 
+    r(x, 82.5, 41 * k - 2, 1.4, '#d9423f')
 x = 10; bungalow(x); tree(64); flat(76, 2); flat(106, 3, True); tree(142, 20); court(154); tree(250); corner(262); six(312); bungalow(370); tree(424, 18); steeple(436); flat(490, 3); flat(520, 3, True)
 crane(566); tank(626); setback(682); deco(724); marina(776); tubes(852); x_tower(904); setback(950); deco(994); tank(1040); train(1090, 1300); six(1306); tree(1368, 20); flat(1380, 3); flat(1410, 2, True); tree(1448); bungalow(1456)
 open(os.path.join(R, 'shape', 'art', 'row.svg'), 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1510 120">{"".join(s)}</svg>')
