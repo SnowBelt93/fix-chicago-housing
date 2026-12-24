@@ -15,36 +15,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800&family=Source+Serif+4:wght@400;600&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
+<script src="/budget/bridge.js"></script>
 <script src="/shape/draw.js" defer></script>
 <script src="/shape/plans.js" defer></script>
 <style>
 html,body{margin:0;background:var(--sc-page);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 .sc-head{position:sticky;top:0}
-.bar{position:sticky;top:var(--sc-head);z-index:4;background:#fff;border-bottom:1px solid var(--sc-line);padding:12px 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.gapm{display:flex;flex-direction:column;min-width:190px}
-.gapm b{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.05;transition:color .2s}
-.gapm b.ok{color:var(--sc-green)} .gapm b.bad{color:var(--sc-hard)}
-.gapm span{font-size:12.5px;color:var(--sc-mute)}
-.meter{flex:1;min-width:220px}
-.track{height:14px;border-radius:7px;background:#fbe3e6;overflow:hidden;display:flex}
-.track i{display:block;height:100%;transition:width .35s cubic-bezier(.2,.8,.2,1)}
-.track .rec{background:var(--sc-navy)} .track .one{background:repeating-linear-gradient(135deg,#8fb0d8 0 6px,#a9c3e3 6px 12px)}
-.mlab{display:flex;gap:16px;font-size:12px;color:var(--sc-mute);margin-top:5px;flex-wrap:wrap}
-.mlab span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--k)}
-.bar .sc-m b{font-size:20px}
-.btns{display:flex;gap:8px;margin-left:auto}
-main{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:20px;padding:20px;max-width:1440px;margin:0 auto;align-items:start}
-.panel{background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);overflow:hidden;position:sticky;top:calc(var(--sc-head) + 96px);max-height:calc(100vh - var(--sc-head) - 116px);display:flex;flex-direction:column}
-.tabs{flex:none;display:flex;gap:4px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--sc-line);background:#fff}
-.tabs.more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
-.tab{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--sc-mute);padding:8px 12px;border-radius:14px;cursor:pointer;white-space:nowrap}
-.tab[aria-selected="true"]{background:var(--sc-seg);color:var(--sc-ink)}
-.tab small{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--sc-navy);color:#fff;font-size:11px;font-weight:700;box-sizing:border-box}
-.tab[aria-selected="true"] small{background:#fff;color:var(--sc-navy)}
-/* six tabs in a 3 x 2 grid: no sideways scrolling, same pill look as every other switch row */
-html body #tabs.tabs{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;border-radius:20px !important;margin:10px 12px 6px;border-bottom:0 !important;-webkit-mask-image:none;mask-image:none}
-html body #tabs.tabs .tab{justify-content:center;text-align:center}
-.levers{overflow:auto;padding:12px 14px 20px;overscroll-behavior:contain}
 .lead{font-size:13.5px;color:var(--sc-mute);margin:2px 2px 12px;line-height:1.5}
 .lv{border:1px solid var(--sc-line);border-radius:14px;padding:12px 14px;margin-bottom:10px;transition:border-color .15s,background .15s}
 .lv.on{border-color:#b9cdea;background:#f6f9fd}
@@ -192,33 +168,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .mis.done{border-color:#b6dcc3;background:#f3faf5} .mis.done .medal{background:var(--sc-green)}
 .mis b{font-size:14px;display:block} .mis span{font-size:12.5px;color:var(--sc-mute);line-height:1.4;display:block}
 @media (max-width:700px){.seats{grid-template-columns:repeat(10,1fr)}.nexty{grid-template-columns:1fr}}
-@media (max-width:980px){
-  main{grid-template-columns:1fr;padding:12px}
-  .panel{position:static;max-height:none}
-  /* the option list scrolls with the page here: an overflow:auto box with overscroll-behavior:contain swallows touch scrolls in Firefox for Android even when it has nothing to scroll */
-  .levers{overflow:visible;overscroll-behavior:auto}
-  .bar{gap:12px;padding:10px 14px}
-  .bar .sc-m.hm{display:none}
-  .gapm b{font-size:24px}
-  .wrow{grid-template-columns:130px 1fr 56px;font-size:12.5px}
-  .crow{grid-template-columns:120px 1fr 52px;font-size:12px}
-  .sc-fan{display:none}
-}
-@media (max-width:560px){
-  .bar{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 12px}
-  .gapm{min-width:0} .gapm b{font-size:22px}
-  .btns{justify-self:end;align-self:center;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;min-width:0} .btns .sc-btn{padding:0 11px;font-size:13px;min-height:34px}
-  .meter{grid-column:1/-1;min-width:0} .mlab{display:none} .bar .sc-m{display:none}
-}
 @media (prefers-reduced-motion:reduce){ .track i,.whobar i{transition:none} }
-/* phones and tablets: the results sit under the options, so a pill jumps between them */
-#jump{display:none}
-@media (max-width:980px){
-  #jump{display:inline-flex;align-items:center;gap:6px;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;
-    min-height:44px;padding:0 18px;border-radius:999px;white-space:nowrap;max-width:calc(100vw - 32px);border:0;background:var(--sc-navy);color:#fff;font:600 14.5px/1 var(--sc-font);box-shadow:0 6px 18px rgba(20,40,80,.28);cursor:pointer;transition:opacity .2s}
-  #jump[hidden]{display:none}
-  #jump .gn{font-weight:500;opacity:.85}
-}
 /* Nov 8: selected = solid navy */
 .tab[aria-selected="true"],.seg2 button[aria-checked="true"]{background:var(--sc-navy) !important;color:#fff !important;box-shadow:none !important}
 /* Share or save (Kyle, Nov. 16): one button in the top bar */
@@ -230,12 +180,6 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .shsum{margin:6px 0 0;font-size:14px}
 .shrow{display:flex;gap:8px;flex-wrap:wrap}
 html body .lv .opts button:disabled{opacity:.45;cursor:not-allowed}
-#reset .rsi{display:none;width:18px;height:18px}
-@media (max-width:560px){
-  .bar .btns{grid-column:1/-1;justify-self:stretch;flex-wrap:nowrap;justify-content:flex-start;margin-left:0}
-  html body .bar .btns .sc-btn{white-space:normal !important;line-height:1.15;min-width:0;flex:0 1 auto;text-align:center;font-size:12.5px !important;padding:0 9px !important}
-  #reset{margin-left:auto;padding:0 !important;width:40px;justify-content:center} #reset .rsl{display:none} #reset .rsi{display:block}
-}
 .saves{margin-top:14px;border-top:1px solid var(--sc-line);padding-top:14px}
 .saverow{display:flex;gap:8px;flex-wrap:wrap}.saverow input{flex:1 1 200px;min-width:0}
 .svlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -283,6 +227,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 .tw i{height:14px;flex:0 1 auto;max-width:calc(100% - 62px)}.tw i.a{background:var(--sc-navy);border-radius:4px 0 0 4px}.tw i.b{background:#d59a34;border-radius:0 4px 4px 0}
 .tw.xt{display:none}.tws.all .tw.xt{display:grid}
 </style>
+<link rel="stylesheet" href="/shape/tool.css">
 </head>
 <body>
 <header class="sc-head">
@@ -290,33 +235,29 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Budget<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/" aria-current="page">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
-<section class="bar" aria-label="Your budget">
-  <div class="gapm"><b id="gapN">$918.5M</b><span id="gapL">still to close in 2027</span></div>
-  <div class="meter">
-    <div class="track" role="img" id="track" aria-label="How much of the gap is closed"><i class="rec" id="tRec"></i><i class="one" id="tOne"></i></div>
-    <div class="mlab"><span style="--k:var(--sc-navy)">Lasting fixes</span><span style="--k:#a9c3e3">One-time fixes (gone next year)</span><span style="--k:#fbe3e6">Gap left</span></div>
-  </div>
-  <div class="sc-m hm"><b id="homeN">$0</b><span id="homeL">more a year for a typical homeowner</span></div>
-  <div class="btns"><button class="sc-btn sc-primary" id="shareOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share or save</button><button class="sc-btn" id="reset" aria-label="Start over"><svg class="rsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rsl">Start over</span></button></div>
+<section class="hero" aria-label="Your budget">
+  <div class="scene" id="scene" role="img" aria-label=""></div>
+  <div class="hcopy"><b id="gapN">$918.5M</b><span id="gapL">still to close in 2027</span><button class="ib" id="resInfo" aria-label="About the gap">i</button><p class="hsay" id="verdict"></p></div>
+  <div class="hkey"><span><i></i>Lasting money</span><span><i class="one"></i>One-time money</span></div>
 </section>
-<button type="button" id="jump" hidden></button>
+<section class="bar" id="bar" aria-label="Progress">
+  <div class="from"><span>Start from</span><div class="seg2" role="radiogroup" id="from" aria-label="Start from a plan"><button role="radio" aria-checked="true" data-k="blank">Scratch</button><button role="radio" aria-checked="false" data-k="mayor">Mayor's plan</button><button role="radio" aria-checked="false" data-k="council">Council's plan</button></div><button class="ib" id="fromInfo" aria-label="About the two plans">i</button></div>
+  <button type="button" class="mini" id="mini"><b id="gapN2"></b><span class="track" id="track"><i class="rec" id="tRec"></i><i class="one" id="tOne"></i></span></button>
+  <div class="btns"><button class="sc-btn" id="reset" aria-label="Start over"><svg class="rsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rsl">Start over</span></button><button class="sc-btn sc-primary" id="shareOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></div>
+</section>
 <main>
-  <section class="panel" aria-label="Your options">
-    <div class="from"><span>Start</span><div class="seg2" role="radiogroup" id="from" aria-label="Start from a plan"><button role="radio" aria-checked="true" data-k="blank">Scratch</button><button role="radio" aria-checked="false" data-k="mayor">Mayor's plan</button><button role="radio" aria-checked="false" data-k="council">Council's plan</button></div><button class="ib" id="fromInfo" aria-label="About the two plans">i</button></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
+  <section class="opt" aria-label="Your options">
+    <div class="cats" role="tablist" id="tabs" aria-label="Kinds of options"></div>
     <div class="levers" id="levers"></div>
   </section>
-  <div class="right">
-    <section class="card" id="resCard">
-      <h2>Your 2027 budget <button class="ib" id="resInfo" aria-label="About the gap">i</button></h2>
-      <p class="verdict" id="verdict"></p>
-      <div class="stats" id="stats"></div>
-      <p class="who" id="whoLead"></p>
-      <div class="whobar" id="whobar"></div>
-      <div class="wholist" id="wholist"></div>
-      <p class="gave" id="gave"></p>
-      <div class="finrow"><button class="sc-btn sc-primary" id="finish">See the picture</button></div>
-    </section>
+  <div class="side"><aside class="plan card" id="resCard" aria-label="Your plan">
+    <h2>Your plan</h2>
+    <div class="planks" id="planks"></div>
+    <div class="stats" id="stats"></div>
+    <button class="sc-btn sc-primary" id="finish">See the picture</button>
+  </aside></div>
+  <section class="wide" aria-label="What your budget does">
+    <h2 class="bigh">What your budget does</h2>
     <section class="card" id="extraCard" hidden>
       <h2 id="exH">Your extra money <button class="ib" id="exInfo" aria-label="How this is estimated">i</button></h2>
       <p class="sub" id="exSub"></p>
@@ -361,6 +302,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
       <p class="missay" id="misSay" aria-live="polite"></p>
     </section>
     </div>
+    <h2 class="bigh">The city's money</h2>
     <div class="group" id="gCity">
     <div class="sc-seg gtabs" role="tablist" aria-label="The city's money"><button role="tab" aria-selected="true" data-c="twoCard">Two plans</button><button role="tab" aria-selected="false" data-c="whereCard">Where it goes</button><button role="tab" aria-selected="false" data-c="cmpCard">Departments</button><button role="tab" aria-selected="false" data-c="histCard">Since 2011</button></div>
     <section class="card" id="twoCard">
@@ -370,7 +312,8 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     </section>
     <section class="card" id="whereCard">
       <h2>Where the money goes</h2>
-      <p class="sub">$6.5 billion in 2027. Gray is money the city can't cut this year.</p>
+      <p class="sub">City Hall with 100 windows. Each one is $65 million of the $6.5 billion budget. Gray windows are money the city can't cut this year.</p>
+      <div class="hall" id="hall" aria-hidden="true"></div>
       <div class="where" id="where"></div>
     </section>
     <section class="card" id="cmpCard">
@@ -393,7 +336,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     </div>
     <div data-ad="budget"></div>
     <details class="srcf"><summary>Sources and limits</summary><p class="fine" id="srcs"></p></details>
-  </div>
+  </section>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <dialog class="sc-info" id="infoDlg"></dialog>
@@ -624,7 +567,7 @@ const DEPT_INFO = {"57":"Patrol, detectives and 911 response. About 93% of its m
   "35":"Buys goods and services for the city.", "3":"Investigates waste and fraud in city government.", "33":"Hiring, testing and labor relations.", "30":"Hearings on city tickets and violations.",
   "28":"Invests the city's cash.", "5":"Writes the budget."};
 const SUBICON = {"Property tax":"b_property", "Sales tax":"b_sales", "Taxes on businesses":"b_biz", "Taxes on what people buy":"b_buy", "Cars and driving":"b_drive", "Savings ideas":"b_savings", "The city could do it":"b_people", "Grow the tax base":"b_property", "Needs a state law":"b_state", "Fees and old bills":"b_civic", "Public safety":"b_safety", "City services":"b_services", "Running the city":"b_civic"};
-const subh = t => `<h4 class="subh" data-popin>${SUBICON[t] ? `<img src="/shape/art/icons/${SUBICON[t]}.webp" width="40" height="40" alt="" loading="lazy">` : ""}${t}</h4>`;
+const subh = t => `<h4 class="subh">${SUBICON[t] ? `<img src="/shape/art/icons/${SUBICON[t]}.webp" width="40" height="40" alt="" loading="lazy">` : ""}${t}</h4>`;
 const DGROUPS = [["Public safety", ["57", "59", "51", "58", "60"]], ["City services", ["81", "50", "84", "41", "21", "54", "67", "70", "73", "72"]],
   ["Running the city", ["38", "27", "31", "39", "15", "6", "1", "25", "35", "3", "33", "30", "28", "5"]]];
 const st = {}; const dpct = {};
@@ -646,22 +589,26 @@ function dAmt(id){ const d = deptById(id), p = dpct[id] || 0; return d && p ? -p
 function short(n){ n = /[a-z]/.test(n) ? n : n.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()); return n.replace(/^(Chicago )?(Department of |Office of )/, "").replace(/^Chicago /, "").replace(/ Department$/, "").replace(/^Fleet and Facility Management$/, "Fleet and facilities").replace(/^Emergency Management and Communications$/, "Emergency management and 911"); }
 function jobsFor(d, dollars){ const pay = d.pay && d.pay > 50000 ? d.pay : DATA.avgPay; return Math.round(Math.abs(dollars) * 1e6 * (d.ps ?? 0.6) / pay); }
 
+const CATICON = {tax:"b_property", dept:"b_services", one:"b_savings", else:"b_people", state:"b_state", add:"b_spend"};
+let openL = null;   // the option whose choices are showing
 function renderTabs(){
   renderFrom();
-  $("tabs").innerHTML = GROUPS.map(([k, t]) => { const n = L.filter(l => l.g === k && amt(l)).length + (k === "dept" ? Object.values(dpct).filter(Boolean).length : 0);
-    return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k === tab}">${t}${n ? `<small>${n}</small>` : ""}</button>`; }).join("");
-  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { tab = b.dataset.k; renderTabs(); renderLevers(); $("levers").scrollTop = 0; });
+  const sum = k => L.reduce((t, l) => l.g === k ? t + (l.kind === "cost" ? -amt(l) : amt(l)) : t, 0) + (k === "dept" ? Object.keys(dpct).reduce((t, d) => t + dAmt(d), 0) : 0);
+  if (!$("tabs").children.length){ $("tabs").innerHTML = GROUPS.map(([k, t]) => `<button class="cat" role="tab" data-k="${k}"><img src="/shape/art/icons/${CATICON[k]}.webp" width="64" height="64" alt=""><b>${t}</b><small></small></button>`).join("");
+    $("tabs").querySelectorAll(".cat").forEach(b => b.onclick = () => { tab = b.dataset.k; openL = null; renderTabs(); renderLevers(); }); }
+  $("tabs").querySelectorAll(".cat").forEach(b => { const v = sum(b.dataset.k), m0 = b.lastChild; b.setAttribute("aria-selected", b.dataset.k === tab); m0.textContent = Math.abs(v) > .05 ? signed(v) : ""; m0.className = v < -.05 ? "neg" : ""; });
 }
 const ib = (kind, id, label) => `<button class="ib" data-${kind}="${id}" aria-label="About ${label}">i</button>`;
-function amtHtml(a, cost){ const v = cost ? -a : a; return `<div class="amt ${v < -0.05 ? "neg" : v > 0.05 ? "pos" : ""}">${signed(v)}</div>`; }
+function amtHtml(a, cost){ const v = cost ? -a : a; return `<div class="amt ${v < -0.05 ? "neg" : v > 0.05 ? "pos" : "z"}">${signed(v)}</div>`; }
 function leverHtml(l){
   const a = amt(l), cost = l.kind === "cost", on = !!a;
   let ctl = "";
   if (l.type === "sw") ctl = `<button class="sc-switch" role="switch" aria-checked="${!!st[l.id]}" aria-label="${l.t}"></button>`;
   const opts = l.type === "opts" ? `<div class="ctl opts">${(l.ord || l.opts.map((_, i) => i)).map(i => [l.opts[i], i]).map(([o, i]) => `<button data-i="${i}" aria-pressed="${st[l.id] === i}"${l.id === "homes" && i === 1 && !housingLink() ? " disabled" : ""}>${o[0]}</button>`).join("")}</div>${l.id === "homes" ? `<p class="dnote">${homesNote()}</p>` : ""}` : "";
   if (l.type === "income") return incomeHtml(l, a);
+  if (l.type === "opts") ctl = `<button type="button" class="pick" aria-expanded="${openL === l.id}" aria-label="${l.t}: ${l.opts[st[l.id]][0]}"><span>${l.opts[st[l.id]][0]}</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>`;
   const rng = l.type === "range" ? `<div class="ctl"><input type="range" min="${l.min}" max="${l.max}" step="${l.step}" value="${st[l.id]}" aria-label="${l.t}"><div class="rrow"><span>Cut ${m(-l.min)}</span><span class="live">${ptaxNote(a)}</span><span>Raise ${m(l.max)}</span></div></div>` : "";
-  return `<div class="lv ${on ? "on" : ""} ${cost || a < 0 ? "cost" : ""}" data-id="${l.id}">
+  return `<div class="lv ${on ? "on" : ""} ${cost || a < 0 ? "cost" : ""} ${openL === l.id ? "open" : ""}" data-id="${l.id}">
     <div class="top"><h3>${l.t} ${ib("lv", l.id, l.t)}</h3>${amtHtml(a, cost)}${ctl}</div>${opts}${rng}</div>`;
 }
 let YOU = 75000;   // the income typed into the income tax card
@@ -685,18 +632,23 @@ function deptHtml(d){
 }
 const pctTxt = p => (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p) + "%";
 function dNote(d, p, n){ return p ? `${p < 0 ? "About " + n.toLocaleString("en-US") + " fewer" : "About " + n.toLocaleString("en-US") + " more"} positions if spread evenly` : `${m(corp27(d))} in 2027`; }
+/* two columns of about the same height, whatever the tab holds */
+function balance(){ const box = $("levers"), G = [...box.children], two = matchMedia("(min-width:1181px)").matches && G.length > 1; if (!two) return; const col = [0, 1].map(() => Object.assign(document.createElement("div"), {className:"col"})), h = [0, 0], put = [[], []];
+  G.map((g, i) => [g.offsetHeight, i]).sort((a, b) => b[0] - a[0]).forEach(([v, i]) => { const k = h[0] <= h[1] ? 0 : 1; h[k] += v + 14; put[k].push(i); }); if (put[1].includes(0)) put.reverse(); put.forEach((q, k) => q.sort((a, b) => a - b).forEach(i => col[k].append(G[i]))); box.append(...col); }
+{ const q = matchMedia("(min-width:1181px)"); q.addEventListener("change", () => renderLevers()); }
 function renderLevers(){
   homesOpts();
-  let h = `<p class="lead">${LEAD[tab]}</p>`, sub = null;
-  const LS = L.filter(l => l.g === tab && !l.gone), subs = [...new Set(LS.map(l => l.sub))]; LS.sort((a, b) => subs.indexOf(a.sub) - subs.indexOf(b.sub));   // new options join their heading
-  for (const l of LS){ if (l.sub && l.sub !== sub){ sub = l.sub; h += subh(sub); } h += leverHtml(l); }
+  let h = "";
+  const LS = L.filter(l => l.g === tab && !l.gone), subs = [...new Set(LS.map(l => l.sub))];   // new options join their heading
+  for (const sb of subs){ const ls = LS.filter(l => l.sub === sb); h += `<div class="grp${ls.some(l => l.type === "income") && ls.length === 1 ? " all" : ""}">${sb ? subh(sb) : ""}${ls.map(leverHtml).join("")}</div>`; }
   if (tab === "dept"){
-    if (!DATA) h += `<p class="lead">Loading departments…</p>`;
-    else for (const [g, ids] of DGROUPS){ const ds = ids.map(deptById).filter(d => d && corp27(d) >= 4); h += subh(g) + ds.map(deptHtml).join(""); }
+    if (!DATA) h += `<div class="grp"><p class="lead">Loading departments…</p></div>`;
+    else for (const [g, ids] of DGROUPS){ const ds = ids.map(deptById).filter(d => d && corp27(d) >= 4); h += `<div class="grp">${subh(g)}${ds.map(deptHtml).join("")}</div>`; }
   }
-  $("levers").innerHTML = h;
+  $("levers").innerHTML = h; balance();
   $("levers").querySelectorAll(".lv[data-id]").forEach(el => {
     const l = L.find(x => x.id === el.dataset.id);
+    el.querySelector(".pick")?.addEventListener("click", () => { const was = openL === l.id; openL = was ? null : l.id; $("levers").querySelectorAll(".lv").forEach(x => { const o = !was && x === el; x.classList.toggle("open", o); x.querySelector(".pick")?.setAttribute("aria-expanded", o); }); });
     el.querySelector(".sc-switch")?.addEventListener("click", () => { st[l.id] = st[l.id] ? 0 : 1; update(); });
     if (l.type === "income") el.querySelectorAll(".iopt").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => { st.inc[+g.dataset.k] = +b.dataset.i; update(); }));
     if (l.type === "income"){ const yi = el.querySelector(".iyouIn"); if (yi){ yi.oninput = () => { YOU = Math.max(0, +yi.value.replace(/[^0-9.]/g, "") || 0); el.querySelector(".iyouOut").textContent = money(taxOn(YOU)) + " a year"; }; yi.onblur = () => { yi.value = YOU.toLocaleString("en-US"); }; } }
@@ -817,44 +769,68 @@ function openShare(){
 $("finish").onclick = openShare;
 $("resInfo").onclick = () => info("The gap", `<p>The Corporate Fund, the city's main operating budget, starts $918.5 million short in 2027. By law it has to balance.</p><p>That is the $882.4 million the city forecast in August, plus $36.1 million in costs it found before the Mayor's October proposal. (City of Chicago, 2027 Budget Forecast and Overview.)</p><p>Published figures are rounded, so anything within $2.5 million counts as balanced.</p><p><b>Lasting</b> fixes keep working next year. <b>One-time</b> money is gone after 2027.</p>`);
 /* one card at a time: pills switch what's below them */
-document.querySelectorAll(".gtabs").forEach(t => { const B = [...t.querySelectorAll("button")], go = (b, first) => { B.forEach(x => { x.setAttribute("aria-selected", x === b); $(x.dataset.c).hidden = x !== b; }); if (first) return; if (DATA && b.dataset.c === "histCard") renderHist(); if (DATA && b.dataset.c === "cmpCard") renderCmp(); if (window.scDraw) scDraw($(b.dataset.c)); }; B.forEach(b => b.onclick = () => go(b)); go(B[0], true); });
+document.querySelectorAll(".gtabs").forEach(t => { const B = [...t.querySelectorAll("button")], go = (b, first) => { B.forEach(x => { x.setAttribute("aria-selected", x === b); $(x.dataset.c).hidden = x !== b; }); if (first) return; if (b.dataset.c === "nextCard") nextBridges(); if (b.dataset.c === "twoCard") twoBridges(); if (DATA && b.dataset.c === "histCard") renderHist(); if (DATA && b.dataset.c === "cmpCard") renderCmp(); if (window.scDraw) scDraw($(b.dataset.c)); }; B.forEach(b => b.onclick = () => go(b)); go(B[0], true); });
 $("shareOpen").onclick = openShare;
 function renderBar(){
-  const T = totals(), need = Math.max(1, T.need), left = T.left;
-  $("gapN").textContent = left > 0.05 ? m(left) : left < -0.05 ? m(-left) : "$0";
-  $("gapN").className = left <= 0.05 ? "ok" : "bad";
+  const T = totals(), need = Math.max(1, T.need), left = T.left, closed = left <= 0.05;
+  for (const id of ["gapN", "gapN2"]){ $(id).textContent = left > 0.05 ? m(left) : left < -0.05 ? m(-left) : "$0"; $(id).className = closed ? "ok" : "bad"; }
   $("gapL").textContent = left > 0.05 ? "still to close in 2027" : left < -0.05 ? "extra: a surplus" : "balanced";
-  { const closed = left <= 0.05; if (closed && window.__gapOpen === true && window.scBurst) scBurst($("gapN")); window.__gapOpen = !closed; }   // clay stars when the gap closes
+  if (closed && window.__gapOpen === true && window.scBurst) scBurst($("gapN")); window.__gapOpen = !closed;   // clay stars when the gap closes
   $("tRec").style.width = Math.min(100, 100 * T.rec / need) + "%";
   $("tOne").style.width = Math.max(0, Math.min(100 - 100 * T.rec / need, 100 * T.one / need)) + "%";
-  $("track").setAttribute("aria-label", `${Math.round(Math.min(100, 100 * (T.rec + T.one) / need))}% of the gap closed`);
-  const hb = CITY_SHARE_BILL * amt(L[0]) / LEVY;
-  $("homeN").textContent = money(Math.abs(hb)); $("homeL").textContent = hb < 0 ? "less a year for a typical homeowner" : "more a year for a typical homeowner";
+  drawBridge(T);
+  $("scene").setAttribute("aria-label", closed ? "A Chicago river bridge, fully closed: the budget balances" : `A Chicago river bridge standing open: ${Math.round(Math.min(100, 100 * (T.rec + T.one) / need))}% of the gap is closed`);
 }
+/* the money as bridge planks: lasting money first, then one-time, each in the color of who pays */
+function laid(){ const last = [], once = []; for (const [t, v, who, kind] of moves()) (kind === "one" ? once : last).push([v, WHO[who][1]]); return {last, once}; }
+function drawBridge(T){ const {last, once} = laid(); Bridge.draw($("scene"), {need: T.left <= 0.05 ? Math.min(T.need, T.rec + T.one) : T.need, last, once}); }
+new ResizeObserver(() => drawBridge(totals())).observe($("scene"));
+new IntersectionObserver(([e]) => $("bar").classList.toggle("past", !e.isIntersecting && e.boundingClientRect.top < 0), {rootMargin:"-120px 0px 0px"}).observe(document.querySelector(".hero"));
+$("mini").onclick = () => $("resCard").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 function renderResult(){
   const T = totals(), left = T.left;
-  $("verdict").className = "verdict" + (left <= 0.05 ? " ok" : "");
-  $("verdict").textContent = left > 0.05 ? `${m(left)} to go. The budget has to balance before the Council can pass it.` :
+  const none = !(T.rec + T.one + T.cost);
+  $("verdict").textContent = none ? "Every fix lowers the bridge. Close it." : left > 0.05 ? "The budget has to balance before the Council can pass it." :
     T.state > 0.05 && T.state > -left ? `Balanced on paper, but only if Springfield or the voters approve ${m(T.state)} of it.` :
     T.one > 0.05 ? `Balanced, but ${m(T.one)} of it disappears next year.` : "Balanced with lasting fixes. Next year starts even.";
-  const tot = Object.values(T.by).reduce((a, b) => a + b, 0), rows = Object.entries(T.by).sort((a, b) => b[1] - a[1]);
-  $("whoLead").innerHTML = tot ? "<b>Who pays for your plan</b>" : "Nothing picked yet.";
-  $("whobar").innerHTML = rows.map(([k, v]) => `<i style="width:${100 * v / tot}%;background:${WHO[k][1]}" title="${WHO[k][0]}: ${m(v)}"></i>`).join("");
-  $("wholist").innerHTML = rows.map(([k, v], i) => `<div${i > 3 ? ' class="more"' : ""}><i style="background:${WHO[k][1]}"></i>${WHO[k][0]}<b>${m(v)}</b></div>`).join("") + (rows.length > 5 ? `<button type="button" class="lkb" id="whoAll">${rows.length - 4} more</button>` : ""); $("wholist").classList.toggle("short", rows.length > 5); if ($("whoAll")) $("whoAll").onclick = () => $("wholist").classList.remove("short");
-  $("whobar").style.display = tot ? "flex" : "none";
-  const g = Object.entries(T.gave).sort((a, b) => b[1] - a[1]);
-  $("gave").innerHTML = g.length ? `<b>Tax cuts:</b> ${g.map(([k, v]) => `${m(v)} back to ${WHO[k][0].toLowerCase()}`).join(", ")}.` : "";
-  const hb = CITY_SHARE_BILL * amt(L[0]) / LEVY;
+  renderPlanks(T, none);
   const g28 = FCST[2028] - (T.rec - T.cost + extraUse(T).yr) - (homesRev(2028) - homesRev(2027)) - (extraUse(T).k === "carry" ? extraUse(T).x : 0);
   $("stats").innerHTML = `<div><b>${m(T.rec)}</b><span>lasting</span></div><div><b>${m(T.one)}</b><span>one-time</span></div><div><b class="${g28 > .05 ? "bad" : "ok"}">${g28 > .05 ? m(g28) : "$0"}</b><span>short again in 2028</span></div>`;
+  $("stats").hidden = none; $("finish").hidden = none;
   renderMe(); renderExtra(); renderNext(); renderRate(); renderMis(); renderVotes();
+}
+/* your plan as a list of planks, biggest first; × takes one off */
+let plAll = false, plSeen = "";
+function renderPlanks(T, none){
+  const M = moves(), C = costs(), show = plAll ? M : M.slice(0, 7), sig = M.map(r => r[4]).join();
+  const row = (r, c) => `<div class="pl1${c ? " cost" : ""}"><i class="pk${r[3] === "one" ? " one" : ""}" style="--c:${c ? "#b3001e" : WHO[r[2]][1]}"></i><span>${r[0]}${c ? "" : `<small>${WHO[r[2]][0]}</small>`}</span><em>${c ? "−" : ""}${m(r[1])}</em><button type="button" data-u="${r[4]}" aria-label="Take off ${r[0]}">×</button></div>`;
+  $("planks").classList.toggle("still", sig === plSeen); plSeen = sig;
+  $("planks").innerHTML = none ? `<div class="none"><img src="/shape/art/icons/b_civic.webp" width="110" height="110" alt=""><b>No planks yet</b>Pick options, or start from the Mayor's or the Council's plan.</div>` :
+    show.map(r => row(r)).join("") + (M.length > 7 ? `<button type="button" class="lkb" id="plMore">${plAll ? "Show fewer" : `${M.length - 7} more, worth ${m(M.slice(7).reduce((t, r) => t + r[1], 0))}`}</button>` : "") + (C.length ? (plAll ? C : C.slice(0, 3)).map(r => row(r, 1)).join("") + (!plAll && C.length > 3 ? `<button type="button" class="lkb" id="plMoreC">${C.length - 3} more costs, ${m(C.slice(3).reduce((t, r) => t + r[1], 0))}</button>` : "") : "");
+  for (const id of ["plMore", "plMoreC"]) if ($(id)) $(id).onclick = () => { plAll = !plAll; renderPlanks(totals(), false); };
+  $("planks").querySelectorAll("[data-u]").forEach(b => b.onclick = () => { const [k, id] = b.dataset.u.split(":"); if (k === "d") delete dpct[id]; else { const l = L.find(x => x.id === id); st[id] = l.type === "income" ? [0, 0, 0, 0, 0] : l.type === "opts" ? l.opts.findIndex(o => !o[1]) : 0; } update(); });
 }
 /* where the 2027 Corporate Fund goes */
 let DATA = null;
 const FIXED = new Set(["Pensions", "Employee health care and benefits", "Debt payments", "Settlements and judgments"]);
+const HALLC = ["#2b5da0", "#6d7884", "#c0392b", "#8f9aa5", "#d59a34", "#3d8f8a", "#5a8f3c", "#7b5aa6", "#e07a8b", "#aeb7c0", "#41b6e6", "#7f8b97", "#b07a1f", "#1b3f73"];
 function renderWhere(){
-  const rows = DATA.corp27, max = rows[0][1];
-  $("where").innerHTML = rows.map(([k, v]) => `<div class="wrow"><span>${k === "Pensions" ? "Pensions (this fund's part of $3.0B)" : k}</span><div class="b ${FIXED.has(k) ? "fixed" : ""}" style="width:${100 * v / max}%"></div><em>${m(v / 1e6)}</em></div>`).join("");
+  const rows = DATA.corp27, tot = rows.reduce((t, r) => t + r[1], 0), raw = rows.map(r => 100 * r[1] / tot), n = raw.map(Math.floor); let rest = 100 - n.reduce((a, b) => a + b, 0);
+  raw.map((v, i) => [v - n[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => n[i]++);
+  const own = []; n.forEach((c, i) => { for (let j = 0; j < c; j++) own.push(i); });
+  /* the LaSalle Street side: base with arches, a colonnade, cornice and attic. 20 bays x 5 floors = 100 windows, filled bay by bay */
+  const W = 1000, bay = 45, x0 = 50, top = 74, fl = 45; let g = `<rect y="352" width="1000" height="8" fill="#cfd6dd"/><path d="M34 352V292H966V352Z" fill="#d9cfbc"/><rect x="28" y="286" width="944" height="8" fill="#f1ead9"/>`;
+  for (let i = 0; i < 20; i++){ const cx = x0 + bay * (i + .5), door = i > 6 && i < 13; g += `<path d="M${cx - 13} 352V${door ? 314 : 318}a13 13 0 0 1 26 0V352Z" fill="${door ? "#4a5661" : "#8f8573"}"/>${door ? `<path d="M${cx} 303V352" stroke="#d9cfbc" stroke-width="2"/>` : ""}`; }
+  g += `<rect x="42" y="${top - 10}" width="916" height="${fl * 5 + 12}" fill="#e9e1d1"/>`;
+  own.forEach((c, k) => { const b = Math.floor(k / 5), f = k % 5, x = x0 + bay * b + 11, y = top + fl * (4 - f); g += `<g class="w" data-c="${c}"><rect x="${x}" y="${y}" width="23" height="${fl - 9}" fill="${HALLC[c]}"/><path d="M${x + 11.5} ${y}v${fl - 9}M${x} ${y + 14}h23" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/></g>`; });
+  for (let i = 0; i <= 20; i++){ const x = x0 + bay * i; g += `<path d="M${x - 5.5} 286V${top}h11V286Z" fill="#f8f3e8"/><path d="M${x + 2.5} 286V${top}h3V286Z" fill="#d7cdb9"/><path d="M${x - 9} ${top - 2}h18l-3 9h-12Z" fill="#f8f3e8"/><rect x="${x - 8}" y="279" width="16" height="8" fill="#f8f3e8"/>`; }
+  g += `<rect x="30" y="${top - 20}" width="940" height="12" fill="#f1ead9"/><rect x="22" y="${top - 26}" width="956" height="7" fill="#d7cdb9"/>`; for (let x = 28; x < 970; x += 12) g += `<rect x="${x}" y="${top - 20}" width="6" height="4" fill="#bfb39c"/>`;
+  g += `<rect x="48" y="${top - 48}" width="904" height="23" fill="#e2d9c7"/>`; for (let i = 0; i < 20; i++) g += `<rect x="${x0 + bay * i + 15}" y="${top - 43}" width="15" height="13" fill="#8f8573"/>`; g += `<rect x="44" y="${top - 53}" width="912" height="6" fill="#f1ead9"/>`;
+  for (const [x, k] of [[500, 1], [200, 0], [800, 0]]) g += `<path d="M${x} ${top - 53}V0" stroke="#6b747d" stroke-width="1.6"/>` + (k ? `<rect x="${x}" y="1" width="30" height="16" fill="#fff"/><path d="M${x} 4.6h30M${x} 13.4h30" stroke="#41b6e6" stroke-width="2.6"/>` + [6, 12, 18, 24].map(d => Bridge.star(x + d, 9, 2.3, "#e4002b")).join("") : `<rect x="${x}" y="3" width="24" height="13" fill="#c9d3dd"/>`);
+  $("hall").innerHTML = `<svg viewBox="0 0 1000 360">${g}</svg>`;
+  $("where").innerHTML = rows.map(([k, v], i) => `<div class="wrow" data-c="${i}"><i class="b" style="background:${HALLC[i]}"></i><span>${k === "Pensions" ? "Pensions (this fund's part of $3.0B)" : k}</span><em>${m(v / 1e6)}</em></div>`).join("");
+  const hot = c => { $("hall").classList.toggle("hot", c !== null); $("hall").querySelectorAll(".w").forEach(w => w.classList.toggle("h", w.dataset.c === c)); };
+  $("where").querySelectorAll(".wrow").forEach(r => { r.onmouseenter = r.onclick = () => hot(r.dataset.c); r.onmouseleave = () => hot(null); });
 }
 /* history chart */
 let histMode = "real";
@@ -1044,10 +1020,12 @@ const FCST = {2027:882.4, 2028:942.7, 2029:1023.6}, FCST_GOOD = {2028:575.6, 202
 function renderNext(){
   const T = totals(), E = extraUse(T), lasting = T.rec - T.cost + E.yr, hg = y => homesRev(y) - homesRev(2027);   // new homes keep adding revenue after 2027   // recurring fixes minus tax cuts and new spending (one-time money drops out), plus yearly savings from a surplus that pays down debt or pensions
   const c28 = E.k === "carry" ? E.x : 0;
-  const cell = (y, g, sub) => `<div><b class="${g > 0.05 ? "bad" : "ok"}">${g > 0.05 ? m(g) + " short" : g < -0.05 ? m(-g) + " to spare" : "Balanced"}</b><span>${sub}</span></div>`;
+  const cell = (y, g, sub) => `<div><div class="nb" data-g="${Math.max(0, g)}" data-y="${y}"></div><b class="${g > 0.05 ? "bad" : "ok"}">${g > 0.05 ? m(g) + " short" : g < -0.05 ? m(-g) + " to spare" : "Balanced"}</b><span>${sub}</span></div>`;
   $("nextBody").innerHTML = `<div class="nexty">${cell(2027, T.left, "2027, this budget")}${cell(2028, FCST[2028] - lasting - hg(2028) - c28, `2028 (city forecast: ${m(FCST[2028])} gap)`)}${cell(2029, FCST[2029] - lasting - hg(2029), `2029 (forecast: ${m(FCST[2029])})`)}</div>
     <p class="fine" style="margin-top:8px">${[T.one > 0.05 ? `Your ${m(T.one)} in one-time money is gone after 2027.` : "", T.cost > 0.05 ? `Tax cuts and new spending cost ${m(T.cost)} every year.` : "", st.homes ? `More homes add ${m(homesRev(2028))} in 2028 and ${m(homesRev(2029))} in 2029.` : "", E.yr > 0.05 ? `Your extra ${m(E.x)} ${E.k === "debt" ? "pays down debt" : "goes to the pensions"}, saving ${m(E.yr)} a year.` : c28 ? `Your extra ${m(E.x)} carries into 2028.` : ""].filter(Boolean).map(t => `<span>${t}</span>`).join(" ")}</p>`;
+  nextBridges();
 }
+function nextBridges(){ $("nextBody").querySelectorAll(".nb").forEach(e => { const g = +e.dataset.g, f = {2027: Math.max(GAP, totals().need), 2028: FCST[2028], 2029: FCST[2029]}[e.dataset.y], need = Math.max(f, g); Bridge.draw(e, {need, last:[[need - g, "#2b5da0"]], once:[], mini:true}); }); }
 $("nextInfo").onclick = () => info("The next two years", `<p>In a stronger economy the city expects gaps of ${m(FCST_GOOD[2028])} in 2028 and ${m(FCST_GOOD[2029])} in 2029 instead.</p><p>The city's August 2026 forecast projects the main budget's gap before any fixes: $882.4 million in 2027, $942.7 million in 2028 and $1.02 billion in 2029 in its base case ($575.6 million and $441.7 million in a stronger economy). This card subtracts your lasting fixes from each year, assuming they hold their value, and adds back your tax cuts and new spending. One-time money counts only in 2027. Borrowing for settlements also adds interest in later years, which isn't counted here.</p><p class="src">Source: ${src("fc27")}</p>`);
 
 /* ---- What the rating agencies would notice: their own stated concerns, checked against your plan ---- */
@@ -1140,8 +1118,13 @@ const tx = t => window.scTr ? window.scTr(t) : t;
 function chamber(){ const R = [[13, 58], [17, 79], [20, 100]], S = []; for (const [n, r] of R) for (let i = 0; i < n; i++){ const a = Math.PI * (1 - (i + .5) / n); S.push([Math.cos(a) * r, -Math.sin(a) * r, a]); } return S.sort((p, q) => q[2] - p[2]); }
 function hemi(e){ const S = chamber(); return `<svg class="hemi" viewBox="-112 -112 224 122" aria-hidden="true">${S.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.2" fill="${i < e.yes ? "#2b5da0" : "#cdd4dc"}" style="--i:${i}"/>`).join("")}<text x="0" y="-12" text-anchor="middle" class="hn">${e.yes}</text><text x="0" y="4" text-anchor="middle" class="hl">26 to pass</text></svg>`; }
 function moves(){                          /* everything in the plan that closes the gap, biggest first */
-  const X = []; for (const l of L){ if (l.kind === "cost") continue; if (l.type === "income"){ const b = incBy(); if (b.mid > 0) X.push(["City income tax, under $200,000", b.mid, "mid"]); if (b.rich > 0) X.push(["City income tax, over $200,000", b.rich, "rich"]); } else if (amt(l) > 0) X.push([l.t, amt(l), l.who]); }
-  if (DATA) for (const id in dpct){ const a = dAmt(id); if (a > 0) X.push([`${short(deptById(id).name)}, ${dpct[id]}%`, a, "svc"]); }
+  const X = []; for (const l of L){ if (l.kind === "cost") continue; if (l.type === "income"){ const b = incBy(); if (b.mid > 0) X.push(["City income tax, under $200,000", b.mid, "mid", "rec", "l:inc"]); if (b.rich > 0) X.push(["City income tax, over $200,000", b.rich, "rich", "rec", "l:inc"]); } else if (amt(l) > 0) X.push([l.t, amt(l), l.who, l.kind, "l:" + l.id]); }
+  if (DATA) for (const id in dpct){ const a = dAmt(id); if (a > 0) X.push([`${short(deptById(id).name)}, ${dpct[id]}%`, a, "svc", "rec", "d:" + id]); }
+  return X.sort((a, b) => b[1] - a[1]);
+}
+function costs(){                          /* tax cuts and new spending: these widen the gap */
+  const X = []; for (const l of L){ if (l.type === "income") continue; const a = amt(l); if (l.kind === "cost" ? a > 0 : a < 0) X.push([l.t, Math.abs(a), l.who, l.kind, "l:" + l.id]); }
+  if (DATA) for (const id in dpct){ const a = dAmt(id); if (a < 0) X.push([`${short(deptById(id).name)}, +${dpct[id]}%`, -a, "svc", "cost", "d:" + id]); }
   return X.sort((a, b) => b[1] - a[1]);
 }
 function drawPicture(c){
@@ -1212,41 +1195,21 @@ function renderTwo(){
   const mx = Math.max(...R.map(r => Math.max(r[1], r[2]))), bar = (v, c) => `<i class="${c}" style="width:${v ? Math.max(1.5, 100 * v / mx) : 0}%"></i>`;
   const row = ([l, a, b], i) => `<button type="button" class="tw${i > 6 ? " xt" : ""}" data-id="${l.id}"><b>${l.t}</b><span class="l"><em>${a ? m(a) : "–"}</em>${bar(a, "a")}</span><span class="r">${bar(b, "b")}<em>${b ? m(b) : "–"}</em></span></button>`;
   const secs = [["Raises money or cuts costs", R.filter(r => r[0].kind !== "cost")], ["New spending", R.filter(r => r[0].kind === "cost")]];
-  $("twoBody").innerHTML = `<div class="twh"><span>Mayor</span><span>Council</span></div>` + secs.map(([t, rs]) => `<div class="tws"><h3>${t}</h3>${rs.map(row).join("")}${rs.length > 7 ? `<button type="button" class="lkb">${rs.length - 7} more</button>` : ""}</div>`).join("");
+  $("twoBody").innerHTML = `<div class="twh"><div><div class="twb" data-k="mayor"></div><span>Mayor</span></div><div><div class="twb" data-k="council"></div><span>Council</span></div></div>` + secs.map(([t, rs]) => `<div class="tws"><h3>${t}</h3>${rs.map(row).join("")}${rs.length > 7 ? `<button type="button" class="lkb">${rs.length - 7} more</button>` : ""}</div>`).join("");
   $("twoBody").querySelectorAll(".lkb").forEach(b => b.onclick = () => { b.parentNode.classList.add("all"); b.remove(); });
   $("twoBody").querySelectorAll(".tw").forEach(b => b.onclick = () => leverInfo(L.find(l => l.id === b.dataset.id)));
 }
+function twoBridges(){ $("twoBody").querySelectorAll(".twb").forEach(e => { const X = L.filter(l => !l.gone && l.type !== "income").map(l => [l, valAmt(l, planVal(l, e.dataset.k))]).filter(r => r[0].kind !== "cost" && r[1] > 0).sort((a, b) => b[1] - a[1]), last = X.filter(r => r[0].kind !== "one").map(r => [r[1], WHO[r[0].who][1]]), once = X.filter(r => r[0].kind === "one").map(r => [r[1], WHO[r[0].who][1]]), t = X.reduce((q, r) => q + r[1], 0); Bridge.draw(e, {need:t, last, once, mini:true}); }); }
+addEventListener("resize", () => { nextBridges(); twoBridges(); });
 addEventListener("storage", e => { if (e.key === "sc-housing-link") update(); });   // a housing plan run in another tab
 $("reset").onclick = () => { L.forEach(l => st[l.id] = startOf(l)); for (const k in dpct) delete dpct[k]; update(); };
 L.forEach(l => st[l.id] = startOf(l));
 $("histSeg").querySelectorAll("button").forEach(b => b.onclick = () => { histMode = b.dataset.k; $("histSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); renderHist(); });
 $("srcs").innerHTML = `Numbers are millions of dollars for the 2027 Corporate Fund unless noted. Sources: ${src("forecast", "release", "data", "tf", "bga", "ipi", "budgit", "treas", "cf")}. Past budgets are what the City Council passed (Budget Ordinance data); pensions before 2024 are the city's own historic contribution figures. "Today's dollars" uses the U.S. consumer price index (BLS CPI-U). Position counts spread a change evenly over a department: the share of its Corporate Fund money that pays people, divided by its average 2027 salary (an assumption; benefits aren't counted). Task force figures are its 2025 estimates for 2026. This is a teaching tool, not the city's budget model: the options interact in ways it doesn't capture.`;
-load(); renderSaves(); renderTwo();
+load(); renderSaves(); renderTwo(); twoBridges();
 fetch("data/budget.json").then(r => r.json()).then(d => { DATA = d; VOTE = d.votes || null; renderWhere(); renderHist(); renderCmp(); update(); });
 update();
-(function(){ const t = document.getElementById("tabs"); if (!t) return; const e = () => t.classList.toggle("more-r", t.scrollWidth > t.clientWidth + 2 && t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
-  t.addEventListener("scroll", e, {passive:true}); addEventListener("resize", e); new MutationObserver(e).observe(t, {childList:true}); e(); })();
 </script>
 <script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("budget", {title:"Balance the Chicago Budget", body:"<p>Chicago's 2027 budget starts $918.5 million short. Raise or cut taxes, fund departments up or down, or reach for one-time money until the gap reads $0.</p><p>Every option is something the City Council can really do, or would have to ask Springfield for, with its dollar amount and sources behind the (i).</p>", art:"/shape/art/budget.webp"}));</script>
-<script>
-/* phones: "See your results" while the results are below the options; "Back to the options" once past them */
-(function(){ const j = document.getElementById("jump"), res = document.getElementById("resCard"), pan = document.querySelector(".panel"), gap = document.getElementById("gapN");
-  if (!j || !res || !pan) return;
-  const top = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sc-head")) || 56) + (document.querySelector(".bar")?.offsetHeight || 0);
-  let mode = "";
-  function upd(){
-    if (!matchMedia("(max-width:980px)").matches){ j.hidden = true; return; }
-    const r = res.getBoundingClientRect(), p = pan.getBoundingClientRect();
-    const m = r.top > innerHeight - 60 ? "down" : p.bottom < top() ? "up" : "";
-    j.hidden = !m;
-    if (m === "down") { const L = document.getElementById("gapL").textContent; j.innerHTML = `See results <span class="gn">· ${/still/.test(L) ? gap.textContent + " to close" : /surplus/.test(L) ? "surplus" : "balanced"}</span> ↓`; }
-    else if (m && m !== mode) j.textContent = "Back to the options ↑";
-    mode = m;
-  }
-  j.onclick = () => { const el = mode === "down" ? res : pan; scrollTo({top: el.getBoundingClientRect().top + scrollY - top() - 8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); };
-  addEventListener("scroll", upd, {passive:true}); addEventListener("resize", upd);
-  new MutationObserver(upd).observe(gap, {childList:true, characterData:true, subtree:true}); setTimeout(upd, 300);
-})();
-</script>
 </body>
 </html>

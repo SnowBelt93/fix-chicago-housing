@@ -19,14 +19,6 @@
 <style>
 html,body{margin:0;background:var(--sc-page);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 .sc-head{position:sticky;top:0}
-.bar{position:sticky;top:var(--sc-head);z-index:4;background:#fff;border-bottom:1px solid var(--sc-line);padding:12px 20px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.bar .k{display:flex;flex-direction:column}
-.bar .k b{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
-.bar .k span{font-size:12.5px;color:var(--sc-mute)}
-.bar .k b.ok{color:var(--sc-green)} .bar .k b.bad{color:var(--sc-hard)}
-.bar .btns{margin-left:auto;display:flex;gap:8px}
-main{display:grid;grid-template-columns:minmax(360px,420px) 1fr;gap:20px;padding:20px;max-width:1440px;margin:0 auto;align-items:start}
-.panel{background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:16px 18px 20px;position:sticky;top:calc(var(--sc-head) + var(--barH, 92px));max-height:calc(100vh - var(--sc-head) - var(--barH, 92px) - 20px);overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin}
 .ctl{border-top:1px solid var(--sc-line);padding:14px 0}
 .ctl:first-of-type{border-top:0;padding-top:4px}
 .ctl h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
@@ -63,14 +55,6 @@ table.funds .warn{color:var(--sc-hard);font-weight:600}
 .fine{font-size:12px;color:var(--sc-mute);line-height:1.55}
 .fine a{color:var(--sc-mute)}
 dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
-@media (max-width:980px){
-  main{grid-template-columns:1fr;padding:12px}
-  .panel{position:static;max-height:none;overflow:visible}
-  .bar{gap:14px;padding:10px 14px}
-  .bar .k b{font-size:21px}
-  .sc-fan{display:none}
-}
-@media (max-width:560px){ .bar .btns{width:100%} .bar .k.hide{display:none} }
 .split{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:6px 0 4px;font-size:12px;font-weight:600;color:#fff}
 .split div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0}
 .split .s1{background:#41b6e6;color:#0d3a52} .split .s2{background:#2b5da0} .split .s3{background:#e4002b}
@@ -80,53 +64,56 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .panel .lede{margin:0 0 14px;font-size:14.5px;line-height:1.5;color:var(--sc-ink2)}
 .ctl.dim{opacity:.45;pointer-events:none}
 .yr{margin:6px 0 0;font-size:13px;color:var(--sc-mute)}.yr.up{color:#9a3412}.yr.down{color:#1f7a45}
-.gtabs{align-self:flex-start;max-width:100%}.right > .card[hidden]{display:none !important}
+.gtabs{align-self:flex-start;max-width:100%}
 .srcf{border-top:1px solid var(--sc-line);margin-top:4px;padding-top:12px}.srcf > summary{font-size:14px;font-weight:600;color:var(--sc-ink2);cursor:pointer}
 @media (max-width:560px){ .gtabs{width:100%;display:flex;box-sizing:border-box}html body .gtabs button{flex:1 1 auto;min-width:0;padding:0 4px !important;font-size:13px !important} }
+/* Dec. 23, 2026: four water tanks */
+.scene text{font-family:var(--sc-font)}.wa{transition:transform .18s linear}.wv{animation:wv 3.2s linear infinite}@keyframes wv{to{transform:translateX(30px)}}.st{animation:st .8s linear infinite}@keyframes st{to{stroke-dashoffset:-19}}
+.pen .hero{height:clamp(340px,50vh,480px)}.pen .hcopy{max-width:290px}
+.time{flex:1;display:flex;align-items:center;gap:14px;min-width:0}.time #play{width:40px;padding:0 !important;flex:none}.time #play svg{width:16px;height:16px}
+.time output{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:62px}.time input{flex:1;min-width:0}
+.now{display:flex;gap:18px;flex:none}.now span{font-size:12.5px;color:var(--sc-mute);display:block}.now b{font-size:18px;font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums;display:block;min-width:62px}
+.vs{width:100%;border-collapse:collapse;font-size:14px}.vs th{font-size:12.5px;font-weight:600;color:var(--sc-mute);text-align:right;padding:0 0 6px}.vs th:first-child{text-align:left}.vs td{padding:11px 0;border-top:1px solid var(--sc-line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.vs td:first-child{text-align:left;white-space:normal;padding-right:8px;line-height:1.3}.vs td:last-child{font-weight:700;font-size:16px;padding-left:12px}.vs .up{color:var(--sc-hard)}.vs .down{color:var(--sc-green)}
+.hcopy b.mid{color:var(--sc-ink)}.lv .yr:empty{display:none}.pen .lv .top{grid-template-columns:minmax(0,1fr) auto}.pen .lv .ctl{padding:0;border:0}
+.lv.dim{opacity:.45;pointer-events:none}.lv .yr{margin:4px 0 0}.lv .rrow{margin-top:2px}.lv p.why{margin:3px 0 0;font-size:13px;color:var(--sc-mute)}
+.coins{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px 9px;max-width:560px;margin:14px 0 6px}.coins svg{width:100%;height:auto;display:block}
+@media (min-width:981px){ #gRes > .gtabs{display:none !important} html body #gRes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} html body #gRes .card[hidden]{display:block !important} }
+.group{display:flex;flex-direction:column;gap:10px}.group .card[hidden]{display:none !important}
+@media (max-width:980px){ .pen .bar{gap:8px 14px} .time{flex-basis:100%} .now{display:none} }
+@media (max-width:620px){ .pen .hero{height:400px}.pen .hcopy{max-width:none}.pen .bar .btns{display:flex;flex:1}.pen .bar .btns .sc-btn{flex:1}.pen .bar.past .btns{display:none}.pen #reset{width:auto;padding:0 12px !important} }
+@media (prefers-reduced-motion:reduce){ .wa{transition:none}.wv,.st{animation:none} }
 </style>
+<link rel="stylesheet" href="/shape/tool.css">
+<script src="/pensions/towers.js"></script>
 </head>
-<body>
+<body class="pen">
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Pensions<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/" aria-current="page">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
-<section class="bar" aria-label="Your pension plan">
-  <div class="k"><b id="kFr">–</b><span>funded today (all four funds)</span></div>
-  <div class="k"><b id="k90">–</b><span id="k90l">reaches 90% funded</span></div>
-  <div class="k"><b id="kNow">–</b><span id="kNowL">city pays in 2027</span></div>
-  <div class="k hide"><b id="kCost">–</b><span>city pays 2026–2060, in today's dollars</span></div>
-  <div class="k hide"><b id="kPeak">–</b><span>biggest yearly payment</span></div>
-  <div class="btns"><button class="sc-btn" id="reset">Back to state law</button><button class="sc-btn" id="shareBtn">Share</button></div>
+<section class="hero" aria-label="Chicago's four pension funds">
+  <div class="scene" id="scene" role="img" aria-label=""></div>
+  <div class="hcopy"><b id="kFr">27%</b><span id="kFrL">funded in 2025</span><button class="ib" data-i="intro" aria-label="About the four funds">i</button><p class="hsay" id="verdict"></p></div>
+  <div class="hkey"><span><i style="background:#3a86b4"></i>Money in the fund</span><span><i style="height:0;border-top:2px dashed #c98f12;background:none"></i>90% goal</span></div>
+</section>
+<section class="bar" id="bar" aria-label="Year by year">
+  <div class="time"><button class="sc-btn sc-primary" type="button" id="play" aria-label="Play the years"></button><output id="yr" for="rYr">2025</output><input type="range" id="rYr" min="2025" max="2065" value="2025" aria-label="Year"></div>
+  <div class="now"><div><b id="nPay"></b><span>the city pays</span></div><div><b id="nOwe"></b><span>still short</span></div></div>
+  <div class="btns"><button class="sc-btn" id="reset">Back to state law</button><button class="sc-btn sc-primary" id="shareBtn">Share</button></div>
 </section>
 <main>
-  <section class="panel" aria-label="Your choices">
-    <p class="lede">Chicago's pension funds hold 27 cents for every dollar they owe. Fix it. <button class="ib" data-i="intro" aria-label="About the four funds">i</button></p>
-    <div class="ctl"><h3><img src="/shape/art/icons/p_pay.webp" width="40" height="40" alt="">How much the city pays <button class="ib" data-i="pay" aria-label="About payments">i</button></h3>
-      <div class="opts" id="oPay"></div><p class="yr" id="y_oPay"></p><p id="pPay"></p></div>
-    <div class="ctl"><h3><img src="/shape/art/icons/p_returns.webp" width="40" height="40" alt="">Reach the goal by <button class="ib" data-i="by" aria-label="About the deadline">i</button></h3>
-      <div class="opts" id="oBy"></div><p class="yr" id="y_oBy"></p></div>
-    <div class="ctl"><h3><img src="/shape/art/icons/b_civic.webp" width="40" height="40" alt="">Pool the four funds' investments <button class="ib" data-i="pool" aria-label="About pooling">i</button></h3>
-      <div class="opts" id="oPool"></div><p class="yr" id="y_oPool"></p></div>
-    <div class="ctl"><h3><img src="/shape/art/icons/p_extra.webp" width="40" height="40" alt="">Extra money every year <button class="ib" data-i="extra" aria-label="About extra payments">i</button></h3>
-      <input type="range" id="rExtra" min="0" max="1000" step="25" value="0" aria-label="Extra payment each year"><div class="rrow"><span>$0</span><b id="vExtra">$0</b><span>$1B a year</span></div><p class="yr" id="y_rExtra"></p></div>
-    <div class="ctl"><h3><img src="/shape/art/icons/p_extra.webp" width="40" height="40" alt="">Keep the city's extra "advance" payment <button class="ib" data-i="adv" aria-label="About the advance payment">i</button></h3>
-      <div class="opts" id="oAdv"></div><p class="yr" id="y_oAdv"></p></div>
-    <div class="ctl"><h3><img src="/shape/art/icons/b_civic.webp" width="40" height="40" alt="">A one-time deposit in 2027 <button class="ib" data-i="dep" aria-label="About a one-time deposit">i</button></h3>
-      <div class="opts" id="oDep"></div><p class="yr" id="y_oDep"></p></div>
-    <div class="ctl"><h3><img src="/shape/art/icons/p_bond.webp" width="40" height="40" alt="">Borrow now with a pension bond <button class="ib" data-i="bond" aria-label="About pension bonds">i</button></h3>
-      <div class="opts" id="oBond"></div><p class="yr" id="y_oBond"></p></div>
-    <div class="ctl"><h3><img src="/shape/art/icons/p_returns.webp" width="40" height="40" alt="">What the investments earn <button class="ib" data-i="ret" aria-label="About returns">i</button></h3>
-      <div class="opts" id="oRet"></div><p class="yr" id="y_oRet"></p>
-      <div class="swrow" style="margin-top:10px"><span style="font-size:13.5px">A market crash in 2028 (−25%)</span><button class="sc-switch" id="crash" role="switch" aria-checked="false" aria-label="A market crash in 2028"></button></div></div>
-    <div class="ctl"><h3><img src="/shape/art/icons/p_cut.webp" width="40" height="40" alt="">Cut benefits? <button class="ib" data-i="cut" aria-label="Why benefit cuts aren't here">i</button></h3>
-      <p>Not allowed by the Illinois Constitution.</p></div>
-  </section>
-  <div class="right">
-    <div class="sc-seg gtabs" role="tablist" aria-label="Your results"><button role="tab" aria-selected="true" data-c="cFr">Funded</button><button role="tab" aria-selected="false" data-c="cPay">Cost</button><button role="tab" aria-selected="false" data-c="cInt">Interest</button><button role="tab" aria-selected="false" data-c="cSave">Sooner</button><button role="tab" aria-selected="false" data-c="cFund">Each fund</button></div>
+  <section class="opt" aria-label="Your choices"><div class="levers" style="margin-top:0"><div class="col"><div class="grp"><h4 class="subh"><img src="/shape/art/icons/p_pay.webp" width="52" height="52" alt="">What the city pays</h4><div class="lv" data-id="oPay"><div class="top"><h3>Payment plan <button class="ib" data-i="pay" aria-label="About payments">i</button></h3><button type="button" class="pick" aria-expanded="false"><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></div><div class="ctl opts" id="oPay"></div><p class="yr" id="y_oPay"></p></div><div class="lv" data-id="oBy"><div class="top"><h3>Reach the goal by <button class="ib" data-i="by" aria-label="About the deadline">i</button></h3><button type="button" class="pick" aria-expanded="false"><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></div><div class="ctl opts" id="oBy"></div><p class="yr" id="y_oBy"></p></div><div class="lv" data-id="x"><div class="top"><h3>Extra money every year <button class="ib" data-i="extra" aria-label="About extra payments">i</button></h3><b id="vExtra">$0</b></div><input type="range" id="rExtra" min="0" max="1000" step="25" value="0" aria-label="Extra payment each year"><div class="rrow"><span>$0</span><span>$1B a year</span></div><p class="yr" id="y_rExtra"></p></div><div class="lv" data-id="oAdv"><div class="top"><h3>Keep the city's extra "advance" payment <button class="ib" data-i="adv" aria-label="About the advance payment">i</button></h3><button type="button" class="pick" aria-expanded="false"><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></div><div class="ctl opts" id="oAdv"></div><p class="yr" id="y_oAdv"></p></div></div><div class="grp"><h4 class="subh"><img src="/shape/art/icons/p_cut.webp" width="52" height="52" alt="">Cut benefits?</h4><div class="lv"><p class="why">Not allowed by the Illinois Constitution. <button class="ib" data-i="cut" aria-label="Why benefit cuts aren't here">i</button></p></div></div></div><div class="col"><div class="grp"><h4 class="subh"><img src="/shape/art/icons/p_extra.webp" width="52" height="52" alt="">Money up front</h4><div class="lv" data-id="oDep"><div class="top"><h3>A one-time deposit in 2027 <button class="ib" data-i="dep" aria-label="About a one-time deposit">i</button></h3><button type="button" class="pick" aria-expanded="false"><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></div><div class="ctl opts" id="oDep"></div><p class="yr" id="y_oDep"></p></div><div class="lv" data-id="oBond"><div class="top"><h3>Borrow with a pension bond <button class="ib" data-i="bond" aria-label="About pension bonds">i</button></h3><button type="button" class="pick" aria-expanded="false"><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></div><div class="ctl opts" id="oBond"></div><p class="yr" id="y_oBond"></p></div></div><div class="grp"><h4 class="subh"><img src="/shape/art/icons/p_returns.webp" width="52" height="52" alt="">What the money earns</h4><div class="lv" data-id="oRet"><div class="top"><h3>Investment returns <button class="ib" data-i="ret" aria-label="About returns">i</button></h3><button type="button" class="pick" aria-expanded="false"><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></div><div class="ctl opts" id="oRet"></div><p class="yr" id="y_oRet"></p></div><div class="lv" data-id="oPool"><div class="top"><h3>Pool the four funds' investments <button class="ib" data-i="pool" aria-label="About pooling">i</button></h3><button type="button" class="pick" aria-expanded="false"><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button></div><div class="ctl opts" id="oPool"></div><p class="yr" id="y_oPool"></p></div><div class="lv"><div class="top"><h3>A market crash in 2028 (−25%)</h3><button class="sc-switch" id="crash" role="switch" aria-checked="false" aria-label="A market crash in 2028"></button></div></div></div></div></div></section>
+  <div class="side"><aside class="plan card" aria-label="Your plan">
+    <h2>Your plan</h2>
+    <table class="vs" id="vs"></table>
+  </aside></div>
+  <section class="wide" aria-label="Year by year">
+    <h2 class="bigh">Where the money goes</h2>
+    <div class="group" id="gRes">
+    <div class="sc-seg gtabs" role="tablist" aria-label="Your results"><button role="tab" aria-selected="true" data-c="cPay">Cost</button><button role="tab" aria-selected="false" data-c="cFr">Funded</button><button role="tab" aria-selected="false" data-c="cInt">Interest</button><button role="tab" aria-selected="false" data-c="cSave">Sooner</button></div>
     <section class="card" id="cFr">
       <h2>Funded over time</h2>
-      <p class="verdict" id="verdict"></p>
       <div class="key"><span style="--k:#9aa4b0">State law, funds' assumed returns</span><span style="--k:var(--sc-navy)">Your plan</span></div>
       <div id="chFr"></div>
     </section>
@@ -134,12 +121,12 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
       <h2>What the city pays each year</h2>
       <div class="key"><span style="--k:#9aa4b0">State law</span><span style="--k:var(--sc-navy)">Your plan</span><span style="--k:#e07a8b">Bond payments</span></div>
       <div id="chPay"></div>
-      <div class="stats" id="stats"></div>
     </section>
     <section class="card" id="cInt">
       <h2>Most of each payment is interest <button class="ib" data-i="int" aria-label="About the interest">i</button></h2>
       <p class="sub" id="intSub"></p>
-      <div class="split" id="split"></div>
+      <div class="coins" id="split" aria-hidden="true"></div>
+      <div class="splitkey" id="splitkey"></div>
       <div class="stats" id="intStats"></div>
     </section>
     <section class="card" id="cSave">
@@ -148,13 +135,10 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
       <table class="funds" id="tSave"></table>
       <p class="fine" id="saveNote"></p>
     </section>
-    <section class="card" id="cFund">
-      <h2>Fund by fund</h2>
-      <table class="funds" id="tFunds"></table>
-    </section>
+    </div>
     <details class="srcf"><summary>How this works, and sources</summary><p class="fine" id="srcs"></p></details>
     <div data-ad="pensions"></div>
-  </div>
+  </section>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <dialog class="sc-info" id="infoDlg"></dialog>
@@ -244,7 +228,17 @@ function run(opt){
 }
 const money = x => { const a = Math.abs(x); return (x < 0 ? "−" : "") + (a >= 1e6 ? "$" + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1) + "B" : "$" + Math.round(a / 1e3) + "M"); };   // x in $ thousands
 const pct = x => Math.round(x * 100) + "%";
-let BASE = null;
+let BASE = null, CUR = null, YR = 2025, playing = 0;
+/* the tanks at one year */
+const PLAYI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>', PAUSEI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+function showYear(){
+  if (!CUR) return; const i = YR - Y0, t = CUR.tot[i], O = ["MEABF", "PABF", "FABF", "LABF"];
+  $("yr").textContent = YR; $("rYr").value = YR; $("kFr").textContent = pct(t.fr); $("kFr").className = t.fr >= .895 ? "ok" : "mid"; $("kFrL").textContent = `funded in ${YR}`;
+  $("nPay").textContent = money(t.er + t.ds); $("nOwe").textContent = money(Math.max(0, t.tpl - t.fnp));
+  const F = O.map(k => { const r = CUR.funds[k].rows[i], sh = r.tpl - r.fnp; return {key: k, name: D.funds[k].name, owed: D.funds[k].tpl, full: r.fnp / r.tpl, pay: r.er / D.funds[k].tpl, short: sh > 5e4 ? `${money(sh)} short` : "Full"}; });
+  Towers.draw($("scene"), F); $("scene").setAttribute("aria-label", `Four rooftop water tanks in ${YR}: ` + F.map(f => `${f.name} ${pct(f.full)} full`).join(", "));
+}
+function play(on){ playing = on ? performance.now() : 0; $("play").innerHTML = on ? PAUSEI : PLAYI; $("play").setAttribute("aria-label", on ? "Pause" : "Play the years"); if (!on) return; if (YR >= 2065) YR = 2025; const y0 = YR, id = playing, f = now => { if (playing !== id) return; const y = Math.min(2065, y0 + Math.max(0, Math.floor((now - id) / 210))); if (y !== YR){ YR = y; showYear(); } if (y >= 2065) play(false); else requestAnimationFrame(f); }; requestAnimationFrame(f); }
 let rzT = 0, rzW = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - rzW) < 40) return; rzW = innerWidth; clearTimeout(rzT); rzT = setTimeout(() => render(), 150); });
 const GT = [...document.querySelectorAll(".gtabs button")], gtab = b => { GT.forEach(x => { x.setAttribute("aria-selected", x === b); $(x.dataset.c).hidden = x !== b; }); };
 gtab(GT[0]); GT.forEach(b => b.onclick = () => { gtab(b); render(); });
@@ -256,27 +250,19 @@ function render(){
   const cost = T.filter(t => t.y >= 2026 && t.y <= 2060).reduce((a, t) => a + (t.er + t.ds) / Math.pow(1 + INFL, t.y - 2026), 0);
   const bcost = B.filter(t => t.y >= 2026 && t.y <= 2060).reduce((a, t) => a + t.er / Math.pow(1 + INFL, t.y - 2026), 0);
   const peak = T.filter(t => t.y >= 2026).reduce((m, t) => t.er + t.ds > m.v ? {v: t.er + t.ds, y: t.y} : m, {v: 0, y: 0});
-  $("kFr").textContent = pct(fr25);
-  $("k90").textContent = y90 || "Not by 2070"; $("k90").className = y90 && y90 <= 2058 ? "ok" : "bad";
-  $("kCost").textContent = money(cost); $("kPeak").textContent = money(peak.v) + " in " + peak.y;
+  CUR = R; showYear();
+  const bpk = B.filter(t => t.y >= 2026).reduce((m, t) => t.er + t.ds > m.v ? {v: t.er + t.ds, y: t.y} : m, {v: 0, y: 0}), at = (Q, y) => Q.find(t => t.y === y), pay27 = Q => at(Q, 2027).er + at(Q, 2027).ds;
+  const cell = (a, b, f) => `<td>${f(b)}</td><td class="${Math.abs(a - b) < 1e4 ? "" : a > b ? "up" : "down"}">${f(a)}</td>`;
+  $("vs").innerHTML = `<tr><th></th><th>State law</th><th>Yours</th></tr><tr><td>The city's 2027 payment</td>${cell(pay27(T), pay27(B), money)}</tr><tr><td>Biggest yearly payment</td>${cell(peak.v, bpk.v, money)}</tr><tr><td>Total to 2060, in today's dollars</td>${cell(cost, bcost, money)}</tr><tr><td>Still short in 2045</td>${cell(at(T, 2045).tpl - at(T, 2045).fnp, at(B, 2045).tpl - at(B, 2045).fnp, money)}</tr><tr><td>90% funded</td><td>${yb90 || "After 2070"}</td><td class="${!y90 || y90 > yb90 ? "up" : y90 < yb90 ? "down" : ""}">${y90 || "Never"}</td></tr>`;
   const broke = Object.entries(R.funds).filter(([, v]) => v.broke);
-  $("verdict").textContent = broke.length ? `${broke.map(([k]) => D.funds[k].name).join(" and ")} ${broke.length > 1 ? "run" : "runs"} out of money in ${Math.min(...broke.map(([, v]) => v.broke))}; the city would have to pay retirees straight from the budget.` :
+  $("verdict").textContent = broke.length === 4 ? `All four funds run out of money, the first in ${Math.min(...broke.map(([, v]) => v.broke))}.` : broke.length ? `${broke.map(([k]) => D.funds[k].name).join(" and ")} ${broke.length > 1 ? "run" : "runs"} out of money in ${Math.min(...broke.map(([, v]) => v.broke))}; the city would have to pay retirees straight from the budget.` :
     !y90 ? "The funds never get to 90% by 2070." :
     y90 === yb90 && Math.abs(cost - bcost) < 5e5 ? `On today's legal schedule, the funds reach 90% together in ${y90}.` :
     `${!yb90 || y90 < yb90 ? "Faster" : y90 > yb90 ? "Slower" : "Same finish"}: 90% in ${y90} (state law: ${yb90 || "after 2070"}), for ${cost > bcost ? money(cost - bcost) + " more" : money(bcost - cost) + " less"} through 2060 in today's dollars.`;
   chart("chFr", T, B, t => t.fr, v => Math.round(v * 100) + "%", 1.2, [0.9, "90%"]);
   chart("chPay", T, B, t => t.er + t.ds, v => money(v), null, null, true);
-  const tot26 = T.filter(t => t.y >= 2026 && t.y <= 2060).reduce((a, t) => a + t.er + t.ds, 0);
-  $("stats").innerHTML = `<div><b>${money(T[1].er + T[1].ds)}</b><span>city payment in 2026${st.pay === "law" && !st.extra ? " (the 2026 budget has $2.64B before advance payments)" : ""}</span></div>
-    <div><b>${money(tot26)}</b><span>total 2026–2060, as budgeted each year</span></div>
-    <div><b>${money(cost)}</b><span>same, in today's dollars (2.5% inflation, an assumption)</span></div>
-    <div><b>${money(T.find(t => t.y === 2035).tpl - T.find(t => t.y === 2035).fnp)}</b><span>still owed in 2035 (unfunded)</span></div>`;
-  $("tFunds").innerHTML = `<tr><th>Fund</th><th class="n">Funded, 2025</th><th class="n">90% in</th><th class="n">100% in</th><th class="n">Owed, 2025</th></tr>` +
-    Object.entries(R.funds).map(([k, v]) => { const f = D.funds[k], r0 = v.rows[0];
-      return `<tr><td>${f.name}<br><span class="fine">State law: 90% by ${f.tgt}</span></td><td class="n">${pct(r0.fnp / r0.tpl)}</td><td class="n ${v.y90 && v.y90 <= f.tgt ? "" : "warn"}">${v.broke ? `<span class="warn">Broke in ${v.broke}</span>` : v.y90 || "After 2070"}</td><td class="n">${v.y100 || "After 2070"}</td><td class="n">${money(r0.tpl - r0.fnp)}</td></tr>`; }).join("");
   // 2027: what the city pays this coming year, and how much each choice adds or saves on its own (Kyle, Nov. 13)
   const y27 = R => { const t = R.tot.find(t => t.y === 2027); return t.er + t.ds; }, b27 = y27(BASE), m27 = y27(R), d27 = m27 - b27;
-  $("kNow").textContent = money(m27); $("kNowL").textContent = Math.abs(d27) < 5e3 ? "city pays in 2027" : `in 2027: ${d27 > 0 ? "+" : "−"}${money(Math.abs(d27))} vs. state law`;
   const ret = RETS[st.ret][0], law0 = {...LAW, ret: RETS[LAW.ret][0]};
   const one = (k, v) => y27(run({...law0, [k]: v})) - b27;
   const fx = (id, k, v) => { const el = $(id); if (!el) return; const d = one(k, v); el.textContent = Math.abs(d) < 5e3 ? "" : `Your choice here, alone: ${d > 0 ? "+" : "−"}${money(Math.abs(d))} in 2027`; el.className = "yr" + (d > 0 ? " up" : " down"); };
@@ -294,13 +280,11 @@ function renderInt(){
     const r0 = R.funds[k].rows[0], r1 = R.funds[k].rows[1], u = r0.tpl - r0.fnp, p26 = f.pay * Math.pow(1 + D.payG, 2);
     U += u; I += u * f.d; N += (f.sc - f.ee) / f.pay * p26; E += r1.er;
   }
-  const down = E - N - I, w = x => Math.max(0, x / Math.max(E, N + I) * 100).toFixed(1) + "%";
+  const down = E - N - I;
   $("intSub").textContent = `The funds are short ${money(U)}. At their assumed 6.7% return, that gap costs about ${money(I)} a year by itself, like interest on a loan. The city pays ${money(E)} in 2026.`;
-  $("split").innerHTML = `<div class="s1" style="width:${w(N)}">${money(N)}</div><div class="s2" style="width:${w(Math.min(I, E - N))}">${money(Math.min(I, E - N))}</div>` + (down > 0 ? `<div class="s3" style="width:${w(down)}">${money(down)}</div>` : "");
-  $("split").insertAdjacentHTML("afterend", "");
-  const key = `<div class="splitkey"><span><i style="background:#41b6e6"></i>Benefits workers earn this year</span><span><i style="background:#2b5da0"></i>Interest on what's owed</span>${down > 0 ? `<span><i style="background:#e4002b"></i>Paying down what's owed</span>` : ""}</div>`;
-  const prev = $("split").nextElementSibling; if (prev && prev.classList.contains("splitkey")) prev.remove();
-  $("split").insertAdjacentHTML("afterend", key);
+  const COL = ["#41b6e6", "#2b5da0", "#1f7a45"], n = [N, Math.min(I, E - N), Math.max(0, down)].map(v => Math.round(v / E * 20)); n[1] = 20 - n[0] - n[2];
+  $("split").innerHTML = n.map((c, i) => `<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="17" fill="${COL[i]}"/><circle cx="20" cy="22" r="17" fill="#000" opacity=".28"/><circle cx="20" cy="19" r="17" fill="${COL[i]}"/><circle cx="20" cy="19" r="13" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/><text x="20" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">$</text></svg>`.repeat(c)).join("");
+  $("splitkey").innerHTML = [["Benefits workers earn this year", N], ["Interest on what's owed", Math.min(I, E - N)], ["Paying down what's owed", down]].map(([t, v], i) => v > 0 ? `<span><i style="background:${COL[i]}"></i>${t}: <b>${money(v)}</b></span>` : "").join("");
   $("intStats").innerHTML = `<div><b>${Math.round(PENS26 / LOCAL26 * 100)}%</b><span>of the city's own 2026 budget goes to the pension funds (${money(PENS26)} of ${money(LOCAL26)})</span></div>
     <div><b>${Math.round(I / LOCAL26 * 100)}%</b><span>of that budget equals the yearly interest on the shortfall</span></div>
     <div><b>${down > 0 ? money(down) : money(-down)}</b><span>${down > 0 ? "actually pays down what's owed in 2026" : "short of covering the interest in 2026, so the debt still grows"}</span></div>`;
@@ -338,13 +322,12 @@ function chart(id, T, B, f, fmt, fixedMax, line, bars){
 }
 function opts(id, list, key, cast){
   $(id).innerHTML = list.map((o, i) => `<button data-i="${i}" aria-pressed="${cast(o, i) === st[key]}">${o[1]}</button>`).join("");
+  { const box = $(id).closest(".lv"), i = list.findIndex((o, i) => cast(o, i) === st[key]), now = list[i][1], law = cast(list[i], i) === LAW[key]; box.classList.toggle("on", !law); const pk = box.querySelector(".pick"); pk.firstChild.textContent = now; pk.setAttribute("aria-label", box.querySelector("h3").firstChild.textContent.trim() + ": " + now); }
   $(id).querySelectorAll("button").forEach(b => b.onclick = () => { st[key] = cast(list[+b.dataset.i], +b.dataset.i); syncCtl(); render(); });
 }
 function syncCtl(){
   opts("oPay", PAYS, "pay", o => o[0]); opts("oBond", BONDS, "bond", o => o[0]); opts("oRet", RETS, "ret", (o, i) => i); opts("oBy", BYS, "by", o => o[0]); opts("oPool", POOLS, "pool", o => o[0]); opts("oAdv", ADVS, "adv", o => o[0]); opts("oDep", DEPS, "dep", o => o[0]);
-  $("oBy").closest(".ctl").classList.toggle("dim", st.pay === "freeze");
-  $("pPay").textContent = st.pay === "law" ? "Each year the funds set the payment that gets them to 90% on time, assuming their own investment returns. If returns fall short, later payments rise." :
-    st.pay === "full" ? "Same method, but aiming for 100% funded by the same years." : "The city keeps paying its 2026 amount, never more.";
+  $("oBy").closest(".lv").classList.toggle("dim", st.pay === "freeze");
   $("rExtra").value = st.extra; $("vExtra").textContent = st.extra ? "+$" + st.extra + "M a year" : "$0";
   $("crash").setAttribute("aria-checked", st.crash);
 }
@@ -394,11 +377,13 @@ $("reset").onclick = () => {
   Object.assign(st, LAW); syncCtl(); render();
   const pn = $("reset").closest(".panel") || document.querySelector(".panel"); if (pn) pn.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 };
+play(false); $("play").onclick = () => play(!playing); $("rYr").oninput = e => { play(false); YR = +e.target.value; showYear(); };
+new ResizeObserver(showYear).observe($("scene")); new IntersectionObserver(([e]) => $("bar").classList.toggle("past", !e.isIntersecting && e.boundingClientRect.top < 0), {rootMargin:"-120px 0px 0px"}).observe(document.querySelector(".hero"));
+document.querySelectorAll(".pick").forEach(b => b.onclick = () => { const me = b.closest(".lv"), was = me.classList.contains("open"); document.querySelectorAll(".lv.open").forEach(x => { x.classList.remove("open"); x.querySelector(".pick").setAttribute("aria-expanded", "false"); }); if (!was){ me.classList.add("open"); b.setAttribute("aria-expanded", "true"); } });
 $("srcs").innerHTML = `A simple model of Chicago's four city pension funds, built on each fund's 2024 figures and calibrated so today's legal payment schedule reaches 90% on time. Sources: ${src("acfr", "ov26", "fc27", "wttw")}. Assumptions: payroll grows 3% a year; pension bonds cost 6%; "today's dollars" uses 2.5% inflation.`;
 load();
-fetch("data/pensions.json").then(r => r.json()).then(d => { D = d; BASE = run({pay:"law", extra:0, bond:0, ret:null, crash:false}); syncCtl(); render(); renderInt(); });
+fetch("data/pensions.json").then(r => r.json()).then(d => { D = d; BASE = run({pay:"law", extra:0, bond:0, ret:null, crash:false}); syncCtl(); render(); renderInt(); setTimeout(showYear, 1500); if (matchMedia("(prefers-reduced-motion: reduce)").matches){ YR = 2058; showYear(); } else setTimeout(() => { if (YR === 2025 && !playing) play(true); }, 900); });
 </script>
 <script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("pensions", {title:"Pay Down Chicago's Pensions", body:"<p>Chicago's four city pension funds hold about 27 cents for every dollar they owe. State law makes the city pay more every year until they reach 90% funded in the 2050s.</p><p>Try paying more, paying sooner, borrowing, or investing differently, and see what it costs and when the funds get there.</p>", art:"/shape/art/pensions.webp"}));</script>
-<script>(function(){const b=document.querySelector(".bar");if(!b||!window.ResizeObserver)return;new ResizeObserver(()=>document.documentElement.style.setProperty("--barH",(b.offsetHeight+12)+"px")).observe(b);})();</script>
 </body>
 </html>
