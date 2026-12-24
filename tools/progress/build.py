@@ -360,10 +360,6 @@ def webp_size(fn):
 def art(slug):
     """The section's clay picture beside the headline (tools/art/learn2.py p_<slug>), or nothing."""
     if not ART.get(slug): return ''
-    act = os.path.join(ROOT, 'shape', 'art', 'progress', slug + '_act.webp')      # acts something out once (tools/art/acts.py); shape/draw.js plays it
-    if os.path.exists(act):
-        w, h = webp_size(act.replace('_act', '_still'))
-        return f'<img class="sc-pgart" src="/shape/art/progress/{slug}_still.webp" data-act="/shape/art/progress/{slug}_act.webp" width="{w}" height="{h}" alt="" decoding="async">'
     w, h = webp_size(os.path.join(ROOT, 'shape', 'art', 'progress', slug + '.webp'))
     return f'<img class="sc-pgart" src="/shape/art/progress/{slug}.webp" width="{w}" height="{h}" alt="" decoding="async">'
 NOART = set()   # sections whose own drawing opens the page
@@ -838,7 +834,7 @@ def projects():
         if hits: news.append(f'<div class="pnews"><h3>{esc(n)}</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul></div>')
     c2 = card('In the news lately', '', ''.join(news)) if news else ''
     note = f'Each drawing uses the buildings on the project’s own published site plan, at their planned heights (assumed where a plan doesn’t give them); dark buildings are finished.</p><p class="fine note">Home counts are each project’s published plan. “Built so far” counts finished homes only. Each status comes from the dated news story linked with that project, checked {SNAP}; the news list updates every morning.'
-    NOART.add('projects'); return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Each project checked on the date shown · checked {SNAP} · news updated every morning') + c0 + st + c1 + c2 + goal('Each project has its own approved plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved by the Plan Commission and City Council, says it will build.', none=True)
+    return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Each project checked on the date shown · checked {SNAP} · news updated every morning') + c0 + st + c1 + c2 + goal('Each project has its own approved plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved by the Plan Commission and City Council, says it will build.', none=True)
                 + bottom('projects', note, 'Home counts: each project’s Plan Commission approval or published plan. Status: the dated story linked on each row. North Union homes built: Power Construction project pages.'))
 
 # ---------------------------------------------------------------- capital spending (snapshot: the city's PDFs, read by hand)

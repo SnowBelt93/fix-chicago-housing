@@ -1,7 +1,7 @@
 /* Charts that draw themselves (Kyle, Dec. 23, 2026). Used by /progress/, /tracker/, /wards/ and the embeds.
    Each chart draws once, when it first comes on screen: bars grow, lines draw, big numbers count up. Nothing loops.
    The page's own HTML is always the finished chart, so with motion off, no script, or in print it is simply there.
-   Pictures: <img data-act="x.webp"> shows its first frame, plays the clip once when seen, and again when tapped. */
+   Pictures that move are shape/alive.js. */
 (function(){
   if (window.scDraw) return;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, OUT = "cubic-bezier(.22,.8,.24,1)", seen = new WeakSet(), all = new Set();
@@ -62,13 +62,6 @@
     const each = (sel, f) => { if (root.matches && root.matches(sel)) f(root); root.querySelectorAll(sel).forEach(f); };
     for (const [sel, make] of KINDS) each(sel, e => { if (seen.has(e) || !e.getClientRects().length) return; seen.add(e); const A = make(e); if (!A.length) return; jobs.set(e, () => A.forEach(a => a.play())); io.observe(e); });
     each(NUM, b => { if (seen.has(b)) return; seen.add(b); const go = count(b); if (go){ jobs.set(b, go); ion.observe(b); } });
-    each("img[data-act]", act);
-  }
-  function act(img){
-    if (seen.has(img)) return; seen.add(img); let data = null, busy = 0; const still = img.src, ms = +img.dataset.ms || 4000;
-    const load = () => data || (data = fetch(img.dataset.act).then(r => { if (!r.ok) throw 0; return r.blob(); }));
-    const play = () => { if (busy) return; busy = 1; load().then(b => { const u = URL.createObjectURL(b.slice(0, b.size, "image/webp")); img.src = u; setTimeout(() => { busy = 0; }, ms); }).catch(() => { img.src = still; busy = 0; }); };
-    img.classList.add("sc-act"); img.addEventListener("click", play); jobs.set(img, () => setTimeout(play, 500)); io.observe(img);
   }
   addEventListener("beforeprint", () => { all.forEach(a => a.finish()); });
   const go = () => { scan(document); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); }))).observe(document.body, {childList: true, subtree: true});

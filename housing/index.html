@@ -146,8 +146,8 @@ body.playing #hoodBanner{display:none}
 .tier .sw{width:100%;max-width:44px;height:22px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
 .tier .sw s{display:block;width:9px;background:var(--c,var(--line));border-radius:1px 1px 0 0}
 .tier .sw.img{height:50px;max-width:56px;align-items:center}
-.tier .sw.img img{height:100%;width:auto;display:block;transition:transform .15s}
-.tier:hover .sw.img img{transform:translateY(-2px)}
+.tier .sw.img :is(img,canvas){height:100%;width:auto;display:block;transition:transform .15s}
+.tier:hover .sw.img :is(img,canvas){transform:translateY(-2px)}
 .tier em{font-style:normal;font-weight:650;font-size:11.5px;font-stretch:82%;line-height:1.1;text-align:center}
 .tier small{font-family:var(--f-data);font-size:10px;color:var(--ink-3)}
 .tier[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--paper-2)}

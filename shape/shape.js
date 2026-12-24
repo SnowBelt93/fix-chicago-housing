@@ -540,12 +540,12 @@ window.scMap = {
     });
   }
   function popin(root){
-    (root.querySelectorAll ? root.querySelectorAll("[data-popin]:not(.sc-popready)") : []).forEach(c => {
+    (root.querySelectorAll ? root.querySelectorAll("[data-popin]:not(.sc-popready,[data-popin=done])") : []).forEach(c => {
       c.classList.add("sc-popready"); if (RM) { c.classList.add("sc-popgo"); return; }
       // threshold 0: a tall grid (the home tools on a phone) is never 25% on screen, so it never popped in
-      const show = () => { c.classList.add("sc-popgo"); io.disconnect(); };
+      const show = () => { c.classList.add("sc-popgo"); io.disconnect(); setTimeout(() => c.classList.remove("sc-popready", "sc-popgo"), 1100); c.dataset.popin = "done"; };
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(); }), {threshold: 0, rootMargin: "0px 0px 80px 0px"});
-      io.observe(c); setTimeout(() => { if (!c.classList.contains("sc-popgo") && c.getBoundingClientRect().top < innerHeight * 2) show(); }, 2500);
+      io.observe(c); setTimeout(() => { if (c.dataset.popin !== "done" && c.getBoundingClientRect().top < innerHeight * 2) show(); }, 2500);
     });
   }
   window.scBurst = el => {
@@ -661,3 +661,6 @@ window.scMap = {
   });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
 })();
+
+/* Clay pictures that move (shape/alive.js): every page gets them. */
+(function(){ if (document.querySelector("script[data-alive]")) return; const s = document.createElement("script"); s.src = "/shape/alive.js"; s.async = true; s.dataset.alive = ""; document.head.appendChild(s); })();
