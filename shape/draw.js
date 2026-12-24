@@ -37,8 +37,8 @@
     return P.map(([p], i) => hold(p, [{fill: "#eef1f4"}, {}], {duration: 500, delay: i * 16, easing: "ease-out"}));
   }
   const KINDS = [[".pg .chart, body.emb .chart", columns], ["svg.chart, svg.lawsvg", drawing], ["svg.wmap", shades],
-    [".pg .hb, .pg .dv", e => wide(e.querySelectorAll(".tr i, .ax i"))], [".pg .fin", e => wipe(e.querySelectorAll(".st"))], [".pg .funnel", e => wide(e.querySelectorAll(".fb i"))],
-    [".pg .split, .pg .stack", e => wipe([e])], [".pg .meter", e => wide(e.querySelectorAll("i"))], [".mdraw svg", e => [...e.querySelectorAll(".up")].map((g, i) => { g.style.transformBox = "fill-box"; return hold(g, [{transform: "scaleY(0)", transformOrigin: "50% 100%"}, {transform: "scaleY(1.06)", transformOrigin: "50% 100%", offset: .8}, {transform: "none", transformOrigin: "50% 100%"}], {duration: 620, delay: Math.min(i * 34, 1100)}); })],
+    [".pg .ub", e => wipe(e.querySelectorAll(".tr i"), {duration: 1100, easing: "ease-out"})], [".pg .hb:not(.ub), .pg .dv", e => wide(e.querySelectorAll(".tr i, .ax i"))], [".pg .fin", e => wipe(e.querySelectorAll(".st, .lots"), {duration: 1000, easing: "ease-out"})], [".pg .funnel", e => wide(e.querySelectorAll(".fb i"))],
+    [".pg .split, .pg .stack", e => wipe([e])], [".pg .meter", e => wide(e.querySelectorAll("i"))], [".mdraw svg, .pg .yb svg, .pg .brow svg", e => [...e.querySelectorAll(".up")].map((g, i) => { g.style.transformBox = "fill-box"; return hold(g, [{transform: "scaleY(0)", transformOrigin: "50% 100%"}, {transform: "scaleY(1.06)", transformOrigin: "50% 100%", offset: .8}, {transform: "none", transformOrigin: "50% 100%"}], {duration: 620, delay: Math.min(i * 34, 1100)}); })],
     [".mbars", e => wide(e.querySelectorAll(".t i"))]];
 
   /* numbers count up; a number that changes (another ward) rolls from the old value to the new one. Years, dates, votes and scores stay put. */

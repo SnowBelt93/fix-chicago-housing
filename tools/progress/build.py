@@ -9,6 +9,7 @@ Homes per ward come from the 2020 Census blocks in bears/data/blocks.bin.
 Every figure here was checked in the Nov. 9 review (Claude Docs "Shape Chicago - Progress review")."""
 import math, json, math, os, re, struct, sys, collections, datetime as dt
 
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import draw   # the drawings
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'progress')
 T = json.load(open(os.path.join(ROOT, 'tracker', 'data.json')))
@@ -125,14 +126,18 @@ def split(parts, labels=True):
     return bar + key
 
 SHAPES = json.load(open(os.path.join(ROOT, 'shape', 'wardshapes.json')))   # the city's 2023 ward map snapped to one grid, so neighbors share exact borders
-def wardmap(color_of, aria, info, w=300):
-    """Ward map. info = {ward: text shown when the ward is tapped or hovered}."""
+PLACES = [('O’Hare', -87.905, 41.982), ('Uptown', -87.662, 41.966), ('Lake View', -87.655, 41.943), ('Logan Square', -87.704, 41.923), ('Austin', -87.763, 41.894), ('Loop', -87.627, 41.881), ('Pilsen', -87.663, 41.853), ('Midway', -87.752, 41.786), ('Englewood', -87.649, 41.777), ('Hyde Park', -87.593, 41.794), ('Beverly', -87.675, 41.713), ('Pullman', -87.607, 41.700)]
+def wardmap(color_of, aria, info, w=300, dots=()):
+    """Ward map over the lake, with the river, expressways and L lines on top (shape/map/, from mapbase.py). info = {ward: text shown when the ward is tapped or hovered}; dots = (lon, lat, radius)."""
     q = SHAPES['q']; lon0, lon1, lat0, lat1 = -87.945, -87.52, 41.64, 42.03; k = math.cos(math.radians(41.85)); sc = w / ((lon1 - lon0) * k); h = round((lat1 - lat0) * sc)
-    d = ''
+    d = ''; P = lambda lon, lat: ((lon - lon0) * k * sc, (lat1 - lat) * sc)
     for wd, rings in SHAPES['wards'].items():
         path = ''.join('M' + ' '.join(f'{(r[i] * q - lon0) * k * sc:.1f},{(lat1 - r[i + 1] * q) * sc:.1f}' for i in range(0, len(r), 2)) + 'Z' for r in rings)
         d += f'<path d="{path}" fill="{color_of(int(wd))}" data-w="{wd}" data-t="{esc(info[int(wd)])}" tabindex="0" role="button" aria-label="Ward {wd}: {esc(info[int(wd)])}"/>'
-    return (f'<svg class="wmap" viewBox="0 0 {w} {h}" role="group" aria-label="{esc(aria)}">{d}</svg>'
+    im = lambda n: f'<image href="/shape/map/{n}.svg" width="{w}" height="{h}"/>'
+    nm = ''.join('<text x="{:.1f}" y="{:.1f}">{}</text>'.format(*P(x, y), n) for n, x, y in PLACES) + '<text class="lk_" x="262" y="96">Lake</text><text class="lk_" x="262" y="105">Michigan</text>'
+    dt = ''.join('<circle cx="{:.1f}" cy="{:.1f}" r="{}"/>'.format(*P(x, y), r) for x, y, r in dots)
+    return (f'<svg class="wmap" viewBox="0 0 {w} {h}" role="group" aria-label="{esc(aria)}">{im("under")}<g class="ws">{d}</g>{im("over")}<g class="dt" aria-hidden="true">{dt}</g><g class="nm" aria-hidden="true">{nm}</g></svg>'
             '<p class="winfo" aria-live="polite">Tap or point at a ward to see its numbers.</p>')
 GOALN = {'t': ''}
 def goal(title, text, label=None, url=None, none=False):
@@ -297,7 +302,7 @@ document.querySelectorAll(".mapr").forEach(box => {{
   const info = box.querySelector(".winfo"), svg = box.querySelector(".wmap"); if (!svg) return; let pinned = null;
   const show = w => {{ const p = svg.querySelector('path[data-w="' + w + '"]'); if (!p) return;
     svg.querySelectorAll("path.on").forEach(e => e.classList.remove("on")); box.querySelectorAll(".hb .on").forEach(e => e.classList.remove("on"));
-    p.classList.add("on"); svg.appendChild(p); box.querySelectorAll('.hb [data-w="' + w + '"]').forEach(e => e.classList.add("on"));
+    p.classList.add("on"); p.parentNode.appendChild(p); box.querySelectorAll('.hb [data-w="' + w + '"]').forEach(e => e.classList.add("on"));
     info.innerHTML = "<b>Ward " + w + "</b> · " + p.dataset.t + ' · <a href="/wards/#' + w + '">Ward ' + w + "’s record ›</a>"; }};
   const over = e => {{ const t = e.target.closest("[data-w]"); if (t && pinned === null) show(t.dataset.w); }};
   const pick = e => {{ const t = e.target.closest("[data-w]"); if (!t || e.target.closest("a")) return; pinned = t.dataset.w; show(pinned); }};
@@ -378,19 +383,19 @@ def homes():
              f'<div class="card tile sum"><b><i>=</i> about {f(net26)}</b><span>net gain this year</span></div>'
              f'<div class="card tile">{PACE}{meter(pct)}<span><b class="in">{pct}%</b> of the homes needed by now</span></div></section>')
     n25 = round((Y[2025]['homes'] - DEMO[2025]) / 10) * 10
-    c1 = card('Homes permitted each year', 'Striped tops are homes torn down that year.',
-              yearchart(True, 230) + key([('Net gain', NAVY, ''), ('Torn down (estimate)', HATCH('#8a9099', '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;'), ('2026 so far', HATCH(NAVY, '#9db9de'), '')])
+    c1 = card('Homes permitted each year', 'Each building is as tall as that year’s permits.',
+              draw.years(YEARS, [ytd['homes'] if y == 2026 else Y[y]['homes'] for y in YEARS], [DEMO[y] for y in YEARS], goal_['close'], goal_['hold'], f, esc(f'Homes permitted each year, 2016 to 2026: {f(Y[2016]["homes"])} in 2016, {f(Y[2025]["homes"])} in 2025 and {f(ytd["homes"])} so far in 2026. Every year is below the {f(goal_["close"])} a year needed.')) + draw.winkey(50, 100, '')
               , emb='homes-years')
     lostc = ('<section class="card pad" id="lost"><h2>Other ways homes come and go</h2><div class="facts">'
-             '<div><b>At least 688</b><span>homes lost to renovations since 2019</span></div><div><b>At least 379</b><span>homes added by renovations since 2019</span></div>'
-             '<div><b>3,767</b><span>registered short-term rentals</span></div><div><b>580</b><span>coach houses and basement homes past the city’s first step</span></div></div></section>')
+             '<div><img src="/shape/art/icons/down.webp" alt="" width="72" height="72" loading="lazy"><b>At least 688</b><span>homes lost to renovations since 2019</span></div><div><img src="/shape/art/icons/z_3flat.webp" alt="" width="72" height="72" loading="lazy"><b>At least 379</b><span>homes added by renovations since 2019</span></div>'
+             '<div><img src="/shape/art/icons/short_term_rentals.webp" alt="" width="72" height="72" loading="lazy"><b>3,767</b><span>registered short-term rentals</span></div><div><img src="/shape/art/icons/coach_house.webp" alt="" width="72" height="72" loading="lazy"><b>580</b><span>coach houses and basement homes past the city’s first step</span></div></div></section>')
     rows = ''
     for y in range(2019, 2027):
         r = Y[y]; v = ytd['homes'] if y == 2026 else r['homes']; fi, ex = r['finished'], r['expired']; bu = max(0, v - fi - ex); p = lambda x: 100 * x / v
-        rows += (f'<div><span class="y">{y}</span><div class="st"><i style="width: {p(fi):.1f}%; background: {NAVY};"></i><i style="width: {p(bu):.1f}%; background: #9db9de;"></i><i style="width: {p(ex):.1f}%; background: #c9ced6;"></i></div>'
+        rows += (f'<div><span class="y">{y}</span>{draw.lots((p(fi), p(bu), p(ex)), y == 2019)}'
                  f'<span class="v"><b>{round(p(fi))}%</b> finished<span class="vl"> of {f(v)}</span></span></div>')
-    c2 = card('A permit is not a finished home', 'Homes permitted each year that are finished today.',
-              f'<div class="fin" role="img" aria-label="Share of each year\'s permitted homes that are finished today, 2019 to 2026">{rows}</div>' + key([('Finished', NAVY, ''), ('Still under way', '#9db9de', ''), ('Permit expired', '#c9ced6', '')])
+    c2 = card('A permit is not a finished home', 'Each street shows one year. A lot is 5% of its homes.',
+              f'<div class="fin str" role="img" aria-label="Share of each year\'s permitted homes that are finished today, 2019 to 2026">{rows}</div>' + draw.lotkey(['Finished', 'Still under way', 'Permit expired'])
               , emb='homes-finished')
     BIN = [(6, NAVY, '6 or more'), (3, '#5f8fcc', '3–6'), (1, '#a9c3e6', '1–3'), (0.0001, '#d9e4f4', 'Under 1'), (-1, '#eceef1', 'None')]
     rate = {r[0]: r[3] for r in WR}; col = lambda w: next(c for t, c, _ in BIN if rate[w] >= t)
@@ -398,10 +403,12 @@ def homes():
     info = {r[0]: f'{f(r[1])} homes permitted in the last 12 months · {r[3]:.1f} for every 1,000 homes there' for r in WR}
     allw = table(['Ward', 'Homes permitted, last 12 months', 'Per 1,000 homes there', 'Homes in the ward (2020 Census)'], [[f'<a href="/wards/#{r[0]}">Ward {r[0]}</a>', f(r[1]), f'{r[3]:.1f}', f(r[2])] for r in raw], right=(1, 2, 3))
     c3 = card('Where the homes are going', 'New homes in the last 12 months for every 1,000 already there.',
-              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by homes permitted per 1,000 existing homes in the last 12 months. The highest rates are near downtown and on the Near West and Near Northwest sides.', info)
-              + key([(t, c, '') for _, c, t in BIN]) + '</div><div class="lists"><div><h3>Most new homes</h3>' + hbars([(f'Ward {r[0]}', r[1], f(r[1])) for r in raw[:6]])
+              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by homes permitted per 1,000 existing homes in the last 12 months. The highest rates are near downtown and on the Near West and Near Northwest sides.', info,
+                        dots=[(p[0], p[1], round(min(5.5, 1 + math.sqrt(p[2]) / 4), 1)) for p in sorted(T['points'], key=lambda p: -p[2]) if p[3] == 2026 and p[2] >= 5])
+              + key([(t, c, '') for _, c, t in BIN] + [('A 2026 project of 5 or more homes', '#ffcf5c', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;')]) + '</div><div class="lists"><div><h3>Most new homes</h3>' + hbars([(f'Ward {r[0]}', r[1], f(r[1])) for r in raw[:6]])
               + '</div><div><h3>Most for its size</h3>' + hbars([(f'Ward {r[0]}', r[3], f'{r[3]:.0f}') for r in WR[:6]])
-              + f'</div><p class="call"><b>{LOW} of 50 wards</b> permitted less than 1 new home for every 1,000 they have. {len(ZERO)} permitted none.</p></div></div>'
+              + f'</div><p class="call"><b>{LOW} of 50 wards</b> permitted less than 1 new home for every 1,000 they have. {len(ZERO)} permitted none.</p>'
+              + '<div class="big5"><h3>Biggest projects this year</h3><p class="sub">One window is 10 homes.</p>' + draw.row([(p['homes'], esc(p['addr']), esc(p['ca'])) for p in sorted((p for p in T['projects'] if p['date'][:4] == '2026'), key=lambda p: -p['homes'])[:5]]) + '</div></div></div>'
               + f'<details class="all"><summary>All 50 wards</summary>{allw}</details>', emb='homes-wards')
     c4 = '<a class="card tile row go" href="/tracker/"><span><b class="t">Every project, ward and zoning approval</b></span><em>Search ›</em></a>'
     g = goal('The city has not set a citywide target for new homes', f'The pace on this page is our own yardstick: Chicago’s share of the region’s housing shortage, closed by 2041 ({f(goal_["close"])} homes a year). The nearest official plan is the 2024–2028 Housing and Economic Development Bond, which projects 600 to 1,000 affordable rental homes, 750 homes on empty lots in neighborhoods and 600 or more mixed-income homes every five years from a new city fund.', 'The bond plan', BOND, none=True)
@@ -415,10 +422,10 @@ def homes():
         rate = lambda c, y='2025': 1000 * C[c][y]['u'] / C[c][y]['pop']
         rk = sorted(C, key=lambda c: -rate(c)); pos = rk.index('Chicago') + 1; chi = C['Chicago']
         sub = (SRC['bps'].get('suburbs') or {}); st = sorted(sub.items(), key=lambda kv: -kv[1]['2025']['u'])[:6]
-        peers = card('Chicago next to other big cities', 'Homes permitted in 2025 for every 1,000 residents.',
-                     '<div class="pair"><div>' + hbars([(c, rate(c), f'{rate(c):.1f}') for c in rk], w=96, me='Chicago')
+        peers = card('Chicago next to other big cities', 'New homes in 2025 for every 1,000 residents, drawn one house each.',
+                     '<div class="pair"><div>' + draw.unitbars([(c, rate(c), f'{rate(c):.1f}') for c in rk], 'hs', 96, 'Chicago')
                      + '</div><div>'
-                     + '<h3>Suburbs with the most new homes</h3>' + hbars([(n, v['2025']['u'], f(v['2025']['u'])) for n, v in st], w=96) + '</div></div>')
+                     + '<h3>Suburbs with the most new homes</h3>' + draw.unitbars([(n, v['2025']['u'] / 100, f(v['2025']['u'])) for n, v in st], 'hs', 96) + '<p class="sub">One house is 100 homes.</p>' + '</div></div>')
         note += ' The city comparison covers Chicago and 12 of the other 14 largest U.S. cities and uses the Census Building Permits Survey’s yearly place file and the population it carries for each place; Jacksonville, Indianapolis and Charlotte are filed under their county governments there and are left out. New York is its five boroughs added together. Suburbs are Illinois places of 25,000 or more people in the Chicago metro area.'
     h1 = f'So far this year: {f(ytd["homes"])} homes permitted, about {f(d26)} torn down, a net gain of about {f(net26)}.'
     return page('homes', 'Homes', h1, top('homes', 'Homes', h1, f'Permits through {THRU}, 2026, updated every morning · teardowns through {TD_THRU}') + strip + c1 + c2 + c3 + timelines_card() + peers + lostc + c4 + g
@@ -435,12 +442,12 @@ def timelines_card():
         if not c: continue
         rows.append((lab, c['med'], f"{c['med']} days", c))
     mx = max(r[1] for r in rows)
-    hb = '<div class="hb">' + ''.join(f'<div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>{esc(l)}</span><div class="tr"><i style="width: {max(2, 100 * m / mx):.0f}%;"></i></div><b>{t}</b></div>' for l, m, t, c in rows) + '</div>'
+    hb = draw.unitbars([(esc(l), m / 7, t) for l, m, t, c in rows], 'cal', 150)
     rv = TL.get('review') or {}
     rvn = {'Self Cert': 'Self-certified by an architect', 'Standard Plan Review': 'Standard city plan review', 'Direct Developer Services': 'Developer Services (large projects)', 'Traditional Developer Services': 'Developer Services (traditional)'}
     rvt = ''.join(f'<li><b>{v["med"]} days</b> {rvn.get(k, k)} <span>({v["n"]} permits)</span></li>' for k, v in rv.items())
     a = TL['years'][cur]['all']
-    return card('How long a housing permit takes', f'Days from applying to approval, the middle case in {cur}.', hb
+    return card('How long a housing permit takes', f'From applying to approval, the middle case in {cur}. Each page is a week.', hb
                 + more('By type of review', f'<ul class="dot">{rvt}</ul><p class="sub">Half of all new home permits took between {a["p25"]} and {a["p75"]} days. This is only the city’s part: design, zoning changes and financing come first. The city changed how it records application dates in late 2023, so earlier years aren’t compared.</p>'), emb='homes-timelines')
 
 # ---------------------------------------------------------------- the snapshot sections
@@ -1404,7 +1411,7 @@ def main():
     for slug, html in pages.items():
         d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(html)
-    open(os.path.join(OUT, 'progress.css'), 'w').write(CSS)
+    open(os.path.join(OUT, 'progress.css'), 'w').write(CSS + draw.CSS)
     press(write_embeds(pages))
     print('progress:', len(pages), 'pages;', f(ytd['homes']), 'homes through', THRU, f'({pct}% of pace)')
 

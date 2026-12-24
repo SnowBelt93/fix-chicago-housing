@@ -33,7 +33,7 @@ document.querySelectorAll(".mapr").forEach(box => {
   const info = box.querySelector(".winfo"), svg = box.querySelector(".wmap"); if (!svg) return; let pinned = null;
   const show = w => { const p = svg.querySelector('path[data-w="' + w + '"]'); if (!p) return;
     svg.querySelectorAll("path.on").forEach(e => e.classList.remove("on")); box.querySelectorAll(".hb .on").forEach(e => e.classList.remove("on"));
-    p.classList.add("on"); svg.appendChild(p); box.querySelectorAll('.hb [data-w="' + w + '"]').forEach(e => e.classList.add("on"));
+    p.classList.add("on"); p.parentNode.appendChild(p); box.querySelectorAll('.hb [data-w="' + w + '"]').forEach(e => e.classList.add("on"));
     info.innerHTML = "<b>Ward " + w + "</b> · " + p.dataset.t + ' · <a href="/wards/#' + w + '">Ward ' + w + "’s record ›</a>"; };
   const over = e => { const t = e.target.closest("[data-w]"); if (t && pinned === null) show(t.dataset.w); };
   const pick = e => { const t = e.target.closest("[data-w]"); if (!t || e.target.closest("a")) return; pinned = t.dataset.w; show(pinned); };
