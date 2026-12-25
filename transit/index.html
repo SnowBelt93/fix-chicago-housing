@@ -332,6 +332,24 @@ body.infill #vDraw .steps,body.infill #vDraw .drawstat,body.infill #drawDone,bod
 .legh{font-size:13px;font-weight:650;margin:6px 0 2px}
 .tmins{display:flex;gap:6px}
 .tmins button{flex:1}
+/* Dec 25: fix my commute, and who gets a faster trip */
+.tf{position:relative}.tsug{position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,30,50,.16);z-index:8;overflow:hidden}
+.tf input{border:0 !important;background:none !important;box-shadow:none !important;outline:0 !important;padding:0 !important;height:auto !important;min-height:28px !important}
+.tripin.set .tf,.tripin.set .tripact{display:none}.tset{display:none}.tripin.set .tset{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.35}.tset span{min-width:0;flex:1}.tset b{font-weight:600}
+.cmr > summary{list-style:none;display:flex;align-items:center;gap:9px}.cmr > summary::-webkit-details-marker{display:none}.cmr > summary::before{content:"" !important;width:7px;height:7px;border:solid var(--sc-navy);border-width:0 2px 2px 0;transform:rotate(-45deg);background:none;margin:0 2px}.cmr[open] > summary::before{transform:rotate(45deg)}
+.tsl button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;border:0;background:#fff;padding:11px 13px;cursor:pointer;color:var(--ink)}.tsl button[aria-selected="true"],.tsl button:hover{background:#eef3fa}.tsl small{color:var(--mute);font-size:13px}
+.cmh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.cmh b{font-size:34px;font-weight:650;letter-spacing:-.025em;line-height:1}.cmh span{font-size:14.5px;color:var(--ink2)}
+.cmr > summary{font-size:14px;font-weight:600;color:var(--sc-navy);cursor:pointer;padding:4px 0}.cmr .legs{margin-top:6px}.cmq{font-size:18px;line-height:1.25;letter-spacing:-.012em;margin:6px 0 0}
+.cml{display:flex;flex-direction:column}.cmx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid #eef0f2}.cmx:first-child{border-top:1px solid #eef0f2}
+.cmt{appearance:none;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.cmt b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}.cmt span{font-size:12.5px;color:var(--mute)}.cmt:hover b{color:var(--sc-navy)}
+.cmx em{font-style:normal;font-weight:650;font-size:16px;text-align:right;white-space:nowrap}.cmx em small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}.cmx.best em{color:#1f7a3f}.cmx > i{grid-column:1/-1;height:7px;border-radius:4px;background:#edf1f4;overflow:hidden;margin-top:5px}.cmx u,.svl u{display:block;height:100%;border-radius:4px;background:#2e9d57;animation:cmg .7s cubic-bezier(.2,.7,.2,1)}@keyframes cmg{from{width:0}}
+.cmo{grid-column:1/-1;padding:8px 0 4px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.cmo p{margin:0;font-size:14px}.cmo .legs{align-self:stretch}
+.cmtw{background:#f1f6fa;border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.4}.cmtw b{display:block;font-size:17px;letter-spacing:-.01em}.reach{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.savebox{border:1px solid var(--line);border-radius:16px;padding:13px 15px;display:flex;flex-direction:column;gap:9px}.savebox p{margin:0}.svh{display:flex;align-items:center;gap:7px}.svh > b{font-size:15.5px}.svh .sw{margin-left:auto}.svn{font-size:14.5px;line-height:1.4}.svn b{font-size:19px;letter-spacing:-.015em}
+#vSave .savebox{border:0;padding:0}#vSave .svh > b{display:none}
+.svl{display:flex;flex-direction:column}.svl button{appearance:none;border:0;background:none;font:inherit;color:inherit;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 52px;gap:10px;align-items:center;padding:6px 0;text-align:left;font-size:14px}.svl button > i{height:8px;border-radius:4px;background:#edf1f4;overflow:hidden}.svl b{text-align:right;font-weight:600;white-space:nowrap}.svl button:hover span{color:var(--sc-navy)}
+.svk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}.svk i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#cdecc8,#74c476,#238b45,#004e26)}
+@media (prefers-reduced-motion:reduce){.cmx u,.svl u{animation:none}}
 .tkey{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
 .tkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
 .ftable,.ctable{width:100%;border-collapse:collapse;font-size:13px}
@@ -526,7 +544,8 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
       </div>
       <div class="tpane" data-t="tools" hidden>
         <div class="tcards">
-          <button type="button" class="tcard" id="tripCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="tt"><b>Trip times</b><span>How long it takes to get around at midday, today and with your plan</span></span></button>
+          <button type="button" class="tcard" id="tripCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l5-4 5 4v7H3zM8 18v-4"/><path d="M15 21h6V8h-6M18 12v0M18 16v0"/></svg></span><span class="tt"><b>Fix my commute</b><span>Enter home and work. See which project would help you most.</span></span></button>
+          <button type="button" class="tcard" id="saveCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="tt"><b>Who gets a faster trip</b><span>Light up the neighborhoods your plan helps</span></span></button>
           <button type="button" class="tcard" id="laneCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20M19 2v20"/><path d="M12 3v3M12 10v4M12 18v3"/></svg></span><span class="tt"><b>Bus lanes</b><span>Give buses their own lane on a street and see how much faster they get</span></span></button>
           <button type="button" class="tcard" id="cleanCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="tt"><b>Cleaner transit</b><span>Switch buses and trains to electric, and clean up the grid</span></span></button>
         </div>
@@ -588,22 +607,31 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
     </div>
     <div class="vbody"><div class="cleanbox nita" id="nitaBox"></div></div>
   </section>
-  <!-- trip times -->
+  <!-- fix my commute -->
   <section class="view" id="vTrip">
     <div class="vhead">
       <button class="navback" type="button" id="tripBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
-      <h1>Trip times</h1>
-      <p>How long it takes to get around by transit at midday, today and with your plan.</p>
+      <h1>Fix my commute</h1>
+      <p>Which project would help you most?</p>
     </div>
     <div class="vbody">
       <div class="tripin">
-        <label class="tf on" id="tfA"><span class="pin a">A</span><input id="tripA" list="tripPlaces" autocomplete="off" placeholder="Start: tap the map or type a station"></label>
-        <label class="tf" id="tfB"><span class="pin b">B</span><input id="tripB" list="tripPlaces" autocomplete="off" placeholder="End (optional)"></label>
+        <div class="tset"><span id="tsetT"></span><button type="button" class="linkbtn" id="tripEdit">Change</button></div>
+        <div class="tf on" id="tfA"><span class="pin a">A</span><input id="tripA" autocomplete="off" aria-label="Home: address or station" placeholder="Home: address or station"><div class="tsug" id="sugA" hidden></div></div>
+        <div class="tf" id="tfB"><span class="pin b">B</span><input id="tripB" autocomplete="off" aria-label="Work: address or station" placeholder="Work: address or station"><div class="tsug" id="sugB" hidden></div></div>
         <div class="tripact"><button type="button" class="linkbtn" id="tripMe">Use my location</button><button type="button" class="linkbtn" id="tripSwap">Swap</button><button type="button" class="linkbtn" id="tripClear">Clear</button></div>
-        <datalist id="tripPlaces"></datalist>
       </div>
       <div id="tripOut"></div>
     </div>
+  </section>
+  <!-- who gets a faster trip, for the whole plan -->
+  <section class="view" id="vSave">
+    <div class="vhead">
+      <button class="navback" type="button" id="saveBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+      <h1>Who gets a faster trip</h1>
+      <p>Everything in your plan, together.</p>
+    </div>
+    <div class="vbody"><div class="savebox" id="savePlan"></div></div>
   </section>
   <!-- funding and timeline -->
   <section class="view" id="vFund">
@@ -684,6 +712,7 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
 <dialog id="infoDlg" class="info"><div class="dlg" id="infoBody"></div></dialog>
 <dialog id="sumDlg" class="sumdlg" aria-labelledby="sumTitle"><div class="sumpage" id="sumBody"></div></dialog>
 
+<script src="/shape/addr.js" defer></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 "use strict";
@@ -1241,6 +1270,89 @@ function travelReport(L, done){
   })();
   return res;
 }
+
+/* ---------- who gets a faster trip ----------
+   For every neighborhood square near the line (and every second one near the L and Metra lines it connects to): of the transit trips
+   people there would make to a job, how many get at least SV_MIN minutes faster, and by how much, in plain minutes. Weights are the trip
+   model's: where people work, and how likely they are to go by transit. A square lights up when at least SV_SHARE of its trips get faster
+   (both assumptions). Squares fill in from the line outward as they are worked out. */
+const SAVES = new Map(); let SAVEON = lsGet("sc-tsave", true), saveCv = null, saveCur = null, AREAS = null;
+const SV_CELL = 200, SV_R = 1150, SV_CAP = 90, SV_MIN = 2, SV_SHARE = .1;
+function loadAreas(){ if (AREAS) return AREAS; AREAS = []; fetch("data/areas.json").then(r => r.json()).then(a => { a.forEach(([n, rs]) => AREAS.push({n, rs:rs.map(r => { const o = []; for (let i = 0; i < r.length; i += 2) o.push(toXY(r[i], r[i + 1])); return o; })})); for (const r of SAVES.values()) if (!r.pending){ r.places = null; } saveRefresh(); }).catch(() => {}); return AREAS; }
+function areaAt(x, y){ for (const A of AREAS || []) for (const r of A.rs){ let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; if (c) return A.n; } return null; }
+const T1C = new Map();   // today's plain minutes from a square
+function saveReport(Ls, g, key){
+  key += "|" + freshKey(); let r = SAVES.get(key); if (r) return r;
+  loadAreas(); r = {key, pending:true, z:[], v:[], s:[], w:[], got:0, all:0, places:null}; if (SAVES.size > 12) SAVES.delete(SAVES.keys().next().value); SAVES.set(key, r);
+  const Z = NW.Z, T = TRIPM, P = T.mode, nz = NW.nz, NC = T.zones.nocar, LND = T.zones.lnd, LNJ = T.zones.lnj, W = NW.net.walk, best = new Map(), base = baseG();
+  const see = (x, y, R, pen) => near(NW.zg, x, y, R, z => Z.x[z], z => Z.y[z], (z, d2) => { const d = Math.sqrt(d2) + pen; if (Z.pop[z] && !(best.get(z) <= d) && (!pen || best.has(z) || z % 2 === 0)) best.set(z, d); });
+  for (const L of Ls){
+    const pts = L.type === "metra" ? NET.metraLines.find(l => l.id === L.line).stations.map(s => [s.x, s.y]) : L.mode === "lane" ? samplePath(laneShape(L), 600) : L.pts.map(p => [p.x, p.y]), met = new Set();
+    for (const [x, y] of pts){ see(x, y, TRIP_R, 0); if (L.mode === "lane") continue;
+      for (const st of LST) if (Math.hypot(st.x - x, st.y - y) < 400) st.lines.forEach(l => met.add("L:" + l)); for (const st of MST) if (Math.hypot(st.x - x, st.y - y) < 400) (st.lines || []).forEach(l => met.add("M:" + l)); }
+    const from = st => Math.min(...pts.map(p => Math.hypot(st.x - p[0], st.y - p[1])));
+    if (L.type !== "metra") for (const [arr, k] of [[LST, "L:"], [MST, "M:"]]) for (const st of arr) if ((st.lines || []).some(l => met.has(k + l))) see(st.x, st.y, TRIP_R2, 2000 + from(st));
+  }
+  const U = [...best].sort((a, b) => a[1] - b[1]); r.all = U.length; r.t0 = performance.now(); let i = 0, dull = 0;
+  const step = () => {
+    const t0 = performance.now(); if (r.stop) return;
+    while (i < U.length && performance.now() - t0 < 40){
+      const [z, d0] = U[i++], x = Z.x[z], y = Z.y[z]; let b = T1C.get(z + freshKey()); if (!b){ b = zoneTimes(x, y, base, SV_CAP); if (T1C.size > 1500) T1C.clear(); T1C.set(z + freshKey(), b); }
+      const a = zoneTimes(x, y, g, SV_CAP); let sw = 0, up = 0, um = 0, dn = 0, dm = 0;
+      for (let d = 0; d < nz; d++){ if (!Z.jobs[d]) continue; const ds = Math.hypot(x - Z.x[d], y - Z.y[d]), wk = Math.min(SV_CAP, 1.3 * ds / W), t1 = Math.min(a[d], wk), t0v = Math.min(b[d], wk); if (t1 >= SV_CAP && t0v >= SV_CAP) continue;
+        const c = carMin(ds), w = Z.jobs[d] * Math.exp(-T.gamma * c) / (1 + Math.exp(-(P.const + P.no_car * NC[z] + P.ln_jobs_density * LNJ[d] + P.ln_density * LND[z] + P.per_min * (Math.min(t0v, t1) - c)))); const q = t0v - t1; sw += w; if (q >= SV_MIN){ up += w; um += w * q; } else if (q <= -SV_MIN){ dn += w; dm += w * q; } }
+      const good = up >= dn; r.z.push(z); r.v.push(good ? (up ? um / up : 0) : dm / dn); r.s.push(sw ? (good ? up : dn) / sw : 0); r.w.push(d0 > TRIP_R ? 2 : 1); dull = r.s[r.s.length - 1] < SV_SHARE / 2 ? dull + 1 : 0;
+      if (d0 > TRIP_R && dull > 110){ i = U.length; break; }   // past the reach of the line: nothing more to find
+    }
+    r.got = i;
+    if (i < U.length) return soon(step);
+    r.pending = false; r.people = 0; r.worse = 0; let sm = 0; r.z.forEach((z, k) => { if (r.s[k] < SV_SHARE) return; const p = Z.pop[z] * r.w[k]; if (r.v[k] > 0){ r.people += p; sm += p * r.v[k]; } else r.worse += p; }); r.mean = r.people ? sm / r.people : 0;
+    saveRefresh();
+  };
+  step(); return r;
+}
+function savePlaces(r){   // neighborhoods by average minutes saved (suburbs go by the nearest station's name)
+  if (r.places) return r.places; const M = new Map(), Z = NW.Z;
+  r.z.forEach((z, k) => { if (r.s[k] < SV_SHARE || r.v[k] <= 0) return; let n = areaAt(Z.x[z], Z.y[z]); if (!n){ let s = null, d = 3200; for (const q of [...MST, ...LST]){ const e = Math.hypot(q.x - Z.x[z], q.y - Z.y[z]); if (e < d){ d = e; s = q; } } n = s ? "Suburbs by " + s.name.split(" (")[0] + " station" : null; } if (!n) return; const o = M.get(n) || M.set(n, {n, p:0, s:0, x:0, y:0}).get(n), p = Z.pop[z] * r.w[k]; o.p += p; o.s += p * r.v[k]; o.x += p * Z.x[z]; o.y += p * Z.y[z]; });
+  const L = [...M.values()].filter(o => o.p > 1500).map(o => ({...o, m:o.s / o.p, x:o.x / o.p, y:o.y / o.p})).sort((a, b) => b.m - a.m); if (AREAS && AREAS.length) r.places = L; return L;
+}
+function saveRefresh(){ for (const el of document.querySelectorAll(".savebox")) if (el._r) saveBox(el, el._r, el._n); }
+const minWord = m => Math.round(m) + " min";
+function saveBox(el, r, n){   // the card under the riders: how many people, and which neighborhoods gain the most
+  el._r = r; el._n = n;
+  if (r.pending){ el.innerHTML = `<div class="svh"><b>Who gets a faster trip</b></div><p class="note">Checking each neighborhood… <span class="svp">${Math.round(100 * r.got / Math.max(1, r.all))}%</span></p>`; if (el.isConnected) setTimeout(() => { if (el.isConnected && el._r === r) saveBox(el, r, n); }, 250); return; }
+  const P = savePlaces(r).slice(0, n), top = P.length ? Math.max(4, P[0].m) : 1;
+  el.innerHTML = `<div class="svh"><b>Who gets a faster trip</b>${ib("saves", "Who gets a faster trip", `<p>Green is where at least 1 in 10 transit trips to a job gets 2 or more minutes faster${r.worse ? ", and orange is where that many get slower" : ""}. The darker the green, the more minutes those trips save. Trips the change doesn’t touch stay the same.</p><p>We compare today’s trip with the trip after the change, from each half-mile square nearby to the places people there are likely to work. It counts walking, waiting and riding on a weekday at midday. The people are residents from the 2020 Census, not riders.</p>`)}<button type="button" class="sw" role="switch" aria-checked="${SAVEON}" aria-label="Show it on the map"></button></div>` +
+    (r.people ? `<p class="svn"><b>${num(r.people)}</b> people live where it speeds up trips to work. Those trips get about <b>${minWord(r.mean)}</b> faster.</p>${r.worse > 500 ? `<p class="note">For another ${num(r.worse)} people some trips get slower, because it replaces their bus.</p>` : ""}${P.length ? `<div class="svl">${P.map(p => `<button type="button" data-x="${p.x}" data-y="${p.y}"><span>${esc(p.n)}</span><i><u style="width:${Math.max(4, 100 * p.m / top)}%"></u></i><b>${minWord(p.m)}</b></button>`).join("")}</div>` : ""}<div class="svk"><span>2 min</span><i></i><span>15 min or more</span></div>`
+      : `<p class="note">Almost nobody. ${r.worse > 500 ? `Some trips get slower for ${num(r.worse)} people, because it replaces their bus.` : "The people nearby already have trips about this fast."}</p>`);
+  bindInfo(el); el.querySelector(".sw").onclick = () => { SAVEON = !SAVEON; lsSet("sc-tsave", SAVEON); el.querySelector(".sw").setAttribute("aria-checked", SAVEON); saveMap(SAVEON ? r : null); };
+  for (const b of el.querySelectorAll(".svl button")) b.onclick = () => map.flyTo({center:toLL(+b.dataset.x, +b.dataset.y), zoom:12, duration:900});
+}
+// the glow on the map: each square a soft disk, added in the order it was worked out, never faster than about 1.5 s for the lot
+const SV_RAMP = {up:[[205, 236, 200], [116, 196, 118], [35, 139, 69], [0, 78, 38]], dn:[[253, 224, 178], [240, 140, 50]]};
+function saveMap(r){
+  saveCur = r; if (!map || !map.getLayer("dens-anchor")) return;
+  if (!r){ if (map.getLayer("saves")) map.setLayoutProperty("saves", "visibility", "none"); return; }
+  const Z = NW.Z; if (!saveCv){ let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let z = 0; z < NW.nz; z++){ a = Math.min(a, Z.x[z]); b = Math.max(b, Z.x[z]); c = Math.min(c, Z.y[z]); d = Math.max(d, Z.y[z]); } a -= 2000; c -= 2000; b += 2000; d += 2000;
+    const cv = document.createElement("canvas"); cv.width = Math.ceil((b - a) / SV_CELL); cv.height = Math.ceil((d - c) / SV_CELL); saveCv = {cv, x0:a, y1:c + cv.height * SV_CELL, box:[toLL(a, c + cv.height * SV_CELL), toLL(a + cv.width * SV_CELL, c + cv.height * SV_CELL), toLL(a + cv.width * SV_CELL, c), toLL(a, c)]}; }
+  const {cv, x0, y1} = saveCv, w = cv.width, h = cv.height, g = cv.getContext("2d"), sum = new Float32Array(w * h), den = new Float32Array(w * h), shr = new Float32Array(w * h), R = SV_R / SV_CELL, img = g.createImageData(w, h), RM = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(); let k = 0, last = 0;
+  g.clearRect(0, 0, w, h);
+  if (!map.getSource("saves")){ map.addSource("saves", {type:"canvas", canvas:cv, coordinates:saveCv.box, animate:false}); map.addLayer({id:"saves", type:"raster", source:"saves", paint:{"raster-opacity":.88, "raster-fade-duration":0, "raster-resampling":"linear"}}, "dens-anchor"); }
+  map.setLayoutProperty("saves", "visibility", "visible");
+  const tick = now => {
+    if (saveCur !== r) return; const lim = RM ? r.z.length : Math.min(r.z.length, Math.ceil((now - t0) / 1500 * Math.max(r.all * .5, 200))), k0 = k; let ax = w, bx = 0, ay = h, by = 0;
+    for (; k < lim; k++){ const z = r.z[k], cx = (Z.x[z] - x0) / SV_CELL, cy = (y1 - Z.y[z]) / SV_CELL, xa = Math.max(0, Math.floor(cx - R)), xb = Math.min(w - 1, Math.ceil(cx + R)), ya = Math.max(0, Math.floor(cy - R)), yb = Math.min(h - 1, Math.ceil(cy + R));
+      ax = Math.min(ax, xa); bx = Math.max(bx, xb); ay = Math.min(ay, ya); by = Math.max(by, yb);
+      for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++){ const q = ((x + .5 - cx) ** 2 + (y + .5 - cy) ** 2) / (R * R); if (q < 1){ const u = (1 - q) ** 2; den[y * w + x] += u; sum[y * w + x] += u * r.v[k] * r.s[k]; shr[y * w + x] += u * r.s[k]; } } }
+    if (k > k0){
+      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++){ const i = y * w + x; if (!den[i]) continue; const v = shr[i] ? sum[i] / shr[i] : 0, S = shr[i] / den[i], t = Math.min(1, Math.max(0, Math.abs(v) - 2) / 13), c = rampAt(v > 0 ? SV_RAMP.up : SV_RAMP.dn, t); img.data[4 * i] = c[0]; img.data[4 * i + 1] = c[1]; img.data[4 * i + 2] = c[2]; img.data[4 * i + 3] = 255 * Math.min(1, den[i] * 2.2) * Math.min(1, Math.max(0, S - .04) / .1) * (.6 + .4 * t); }
+      g.putImageData(img, 0, 0, ax, ay, bx - ax + 1, by - ay + 1); const S = map.getSource("saves"); S.play(); S.pause(); map.triggerRepaint();
+    }
+    if (k < r.z.length || r.pending) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function showSaves(el, Ls, g, key, n){ if (!NW || !TRIPM) return; const r = saveReport(Ls, g, key); saveBox(el, r, n); if (SAVEON && saveCur !== r) saveMap(r); else if (!SAVEON) saveMap(null); }
 
 /* ---------- roads, rail corridors and rivers (OpenStreetMap) ---------- */
 let GEO = null;
@@ -2238,6 +2350,8 @@ function renderPlan(){
 
 function show(id){ if (map && map.getLayer("metra-hi") && id !== "vMetra") map.setFilter("metra-hi", ["==", ["get", "id"], ""]);
   if (map && id !== "vTrip" && map.getLayer("tripz")) setTripLayer(false);
+  if (id !== "vLine" && id !== "vSave" && saveCur) saveMap(null);
+  if (map && id !== "vTrip" && map.getSource("trial")) map.getSource("trial").setData(fc([]));
   for (const v of document.querySelectorAll(".view")) v.classList.toggle("on", v.id === id);
   if (SHEET === "peek") setSheet("half");
   const pm = $("planMini"); if (pm && !pm.classList.contains("empty")) pm.classList.toggle("hide", !(id === "vStart" || id === "vGroup")); $("panel").scrollTop = 0; padMap(); requestAnimationFrame(padMap); }
@@ -2618,7 +2732,7 @@ function openLine(L){
   const heads = isM ? [15, 20, 30, 60] : M.heads;
   const cars = (L.carTrips[0] + L.carTrips[1]) / 2, co2 = (L.co2[0] + L.co2[1]) / 2;
   if (L.waiting){ $("lBody").innerHTML = `<p class="note">${NW ? "Working out whose trips this " + (L.mode === "lane" ? "lane" : "line") + " makes faster…" : "Loading the transit network…"}</p>`; return; }
-  if (!isM && L.mode === "lane"){ $("lBody").innerHTML = laneBody(L) + `<div class="lfoot"><a href="#" id="srcLink2">All sources</a></div>`; bindInfo($("lBody")); const sl = $("srcLink2"); if (sl) sl.onclick = e => { e.preventDefault(); openSources(); }; return; }
+  if (!isM && L.mode === "lane"){ $("lBody").innerHTML = laneBody(L).replace('<span class="sec">Buses that use it', '<div class="savebox" id="saveHere"></div><span class="sec">Buses that use it') + `<div class="lfoot"><a href="#" id="srcLink2">All sources</a></div>`; bindInfo($("lBody")); if ($("saveHere")) showSaves($("saveHere"), [L], afterGraph([L]), lineKey(L) + (L.line || ""), 5); const sl = $("srcLink2"); if (sl) sl.onclick = e => { e.preventDefault(); openSources(); }; return; }
   // riders, with what goes into them behind (i)
   let why = "";
   if (isM) why += `<p>${L.line} riders today: about ${num(L.base)} a weekday on ${L.tripsNow} trains. ${L.tripsNew > L.tripsNow ? `This runs ${Math.round(L.tripsNew)} trains a weekday.` : "It already runs that often."} Riders come from Metra's 2018 station counts scaled to today, and how riders responded to more trains in Boston.</p>`;
@@ -2661,6 +2775,7 @@ function openLine(L){
   }
   if (warns.length) h += `<div class="warns">${warns.map((w, i) => `<button type="button" class="warn" data-info="${regInfo("w" + i, w[0], `<p>${w[1]}</p>`)}">${w[0]}</button>`).join("")}</div>`;
   if (isM && !L.alreadyElectric && !clean.metra) h += `<label class="toggle">Electric trains (overhead wires) <input type="checkbox" id="elec" ${L.electric ? "checked" : ""}></label>`;
+  if (NW && TRIPM) h += `<div class="savebox" id="saveHere"></div>`;
   // the numbers
   const veh = isM ? "trains" : M.vehicle === "bus" ? "buses" : M.vehicle + "s";
   const openY = NOW_YEAR + (isM ? (L.electric ? 7 : 2) : M.buildYrs);
@@ -2691,7 +2806,7 @@ function openLine(L){
   h += officialHtml(L);
   h += `<div class="links"><button type="button" class="back" data-info="${regInfo("how", "How these numbers work", detailsHtml(L))}">How these numbers work</button><button type="button" class="back" onclick="openSources()">All sources</button></div>`;
   $("lBody").innerHTML = h;
-  bindInfo($("lBody"));
+  bindInfo($("lBody")); if ($("saveHere")) showSaves($("saveHere"), [L], afterGraph([L]), lineKey(L) + (L.line || ""), 5);
   for (const b of $("lBody").querySelectorAll(".seg button")) b.onclick = () => { L.head = +b.dataset.h; save(); openLine(L); };
   if ($("elec")) $("elec").onchange = e => { L.electric = e.target.checked; save(); openLine(L); };
   const coords = isM ? NET.metraLines.find(l => l.id === L.line).paths.flat() : L.pts.map(p => p.ll);
@@ -2867,18 +2982,38 @@ function tripPlan(a, b, g){
   return {total:best, legs:legs.filter(l => l.kind !== "walk" || l.min >= 0.05)};
 }
 const TRIP = {a:null, b:null, field:"a", mins:45, mk:{}};
-function openTrip(){
-  show("vTrip"); renderBar(); setTripLayer(true);
-  if (!$("tripPlaces").children.length){
-    const names = new Set(); for (const s of LST) names.add(s.name.split(" (")[0] + " (L)"); for (const s of MST) names.add(s.name + " (Metra)");
-    $("tripPlaces").innerHTML = [...names].sort().map(n => `<option value="${esc(n)}">`).join("");
-  }
-  renderTrip();
+function openTrip(){ show("vTrip"); renderBar(); setTripLayer(true); renderTrip(); }
+function openSavePlan(){
+  show("vSave"); renderBar(); const el = $("savePlan"); el._r = null;
+  if (!active().length){ el.innerHTML = `<p class="note">Your plan is empty. Draw a line or switch on a proposal, and this lights up the neighborhoods it helps.</p><div class="fbtns"><button type="button" class="sc-btn primary" id="svDraw">Draw a line</button><button type="button" class="sc-btn" id="svProp">See the proposals</button></div>`;
+    $("svDraw").onclick = () => { openStart(); setStartTab("draw"); }; $("svProp").onclick = () => { openStart(); setStartTab("prop"); }; return; }
+  if (!NW || !TRIPM){ el.innerHTML = `<p class="note">Loading the transit network…</p>`; setTimeout(() => { if ($("vSave").classList.contains("on")) openSavePlan(); }, 500); return; }
+  showSaves(el, active(), afterGraph(), "plan|" + encodePlan(), 12);
+  fitTo(active().flatMap(L => L.type === "metra" ? NET.metraLines.find(l => l.id === L.line).paths.flat() : L.pts.map(p => p.ll)));
 }
-function tripPlace(v){   // a typed station name → a point
-  const m = v.match(/^(.*) \((L|Metra)\)$/); if (!m) return null;
-  const s = m[2] === "L" ? LST.find(q => q.name.split(" (")[0] === m[1]) : MST.find(q => q.name === m[1]);
-  return s ? {x:s.x, y:s.y, ll:s.ll, name:m[1]} : null;
+// home and work: addresses from the lot tool's index (Chicago), L and Metra stations by name, or a tap on the map
+function tripSuggest(f){
+  const input = $(f === "a" ? "tripA" : "tripB"), box = $(f === "a" ? "sugA" : "sugB"), pick = P => { input.blur(); const [x, y] = toXY(P.lon, P.lat); setTripPoint(f, {x, y, ll:[P.lon, P.lat], name:P.label}); };
+  const list = document.createElement("div"), st = document.createElement("div"); list.className = st.className = "tsl"; box.append(st, list); let tm = 0;
+  const go = () => { if (window.SCAddr) SCAddr.attach(input, list, pick, t => { if (t){ hint(t); setTimeout(() => hint(""), 2600); } }); }; if (window.SCAddr) go(); else addEventListener("load", go);
+  const sync = () => { box.hidden = list.hidden && st.hidden; }; new MutationObserver(sync).observe(list, {attributes:true, attributeFilter:["hidden"], childList:true}); st.hidden = true;
+  input.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { const q = input.value.trim().toLowerCase(), M = q.length < 2 || /^\d/.test(q) ? [] : [...LST.map(s => [s.name.split(" (")[0], lineNames(s.lines.slice(0, 3)) + (/Blue/.test(s.lines) && LST.some(o => o !== s && o.name.split(" (")[0] === s.name.split(" (")[0] && o.lines.includes("Blue")) ? (s.ll[1] > 41.885 ? ", O’Hare side" : ", Forest Park side") : ""), s]), ...MST.map(s => [s.name, "Metra", s])].filter(s => s[0].toLowerCase().includes(q)).sort((a, b) => !a[0].toLowerCase().startsWith(q) - !b[0].toLowerCase().startsWith(q)).slice(0, 6);
+    st.innerHTML = M.map((m, i) => `<button type="button" data-i="${i}">${esc(m[0])} <small>${m[1]}</small></button>`).join(""); st.hidden = !M.length; sync(); st.querySelectorAll("button").forEach(b => b.onclick = () => { const s = M[+b.dataset.i][2]; st.hidden = true; list.hidden = true; sync(); setTripPoint(f, {x:s.x, y:s.y, ll:s.ll, name:M[+b.dataset.i][0] + " (" + M[+b.dataset.i][1] + ")"}); }); }, 60); });
+  input.addEventListener("focus", () => { setTripField(f); input.select(); });
+  input.addEventListener("change", () => { if (!input.value.trim()) setTripPoint(f, null); });
+  document.addEventListener("click", e => { if (!box.contains(e.target) && e.target !== input){ st.hidden = true; sync(); } });
+}
+// every studied project (and each line you drew), one at a time: how many minutes off this trip?
+const CM = {key:null, rows:[], T0:null, twice:null, i:0, open:null};
+function commute(A, Bp){
+  const key = [A.x, A.y, Bp.x, Bp.y, freshKey(), active().map(L => lineKey(L) + (L.line || "")).join()].map(v => typeof v === "number" ? Math.round(v) : v).join("|"); if (CM.key === key) return CM;
+  const base = baseG(), T0 = tripPlan(A, Bp, base), hw = NW.hw.map(h => h / 2);
+  Object.assign(CM, {key, T0, rows:[], i:0, open:null, twice:tripPlan(A, Bp, {...(base || {key:"twice", extra:new Map(), ns:[], next:NW.N, zExtra:new Map(), posName:new Map(), off:null}), hw})});
+  const jobs = [...active().filter(L => !L.preset).map(L => ({L, name:L.name, mine:true})), ...PRESETS.map(P => ({P, name:P.name}))];
+  const step = () => { if (CM.key !== key) return; const t0 = performance.now();
+    while (CM.i < jobs.length && performance.now() - t0 < 40){ const j = jobs[CM.i++], L = j.L || presetToLine(j.P); try { const g = afterGraph([L]), T = tripPlan(A, Bp, FRESH && !g.off ? {...g, off:freshOff()} : g); CM.rows.push({...j, T, save:T0.total - T.total}); } catch (e){ console.warn(j.name, e); } }
+    if (CM.i < jobs.length) return soon(step); CM.rows.sort((a, b) => b.save - a.save); CM.done = true; if ($("vTrip").classList.contains("on")) renderTrip(); };
+  CM.done = false; soon(step); return CM;
 }
 function setTripPoint(which, pt){
   TRIP[which] = pt;
@@ -2898,46 +3033,53 @@ function setTripLayer(on){
   if (!map.getSource("tripz")){ map.addSource("tripz", {type:"geojson", data:fc([])});
     map.addLayer({id:"tripz", type:"fill", source:"tripz", paint:{"fill-antialias":false, "fill-color":["match", ["get", "c"], "plan", "#2e9d57", "#6f93c4"], "fill-opacity":["match", ["get", "c"], "plan", 0.55, 0.28]}}, "dens-anchor"); }
   map.setLayoutProperty("tripz", "visibility", on ? "visible" : "none");
+  if (on) map.getSource("tripz").setData(fc([]));
   for (const k of ["a", "b"]) if (TRIP.mk[k]) TRIP.mk[k].getElement().style.display = on ? "" : "none";
 }
 function minFmt(m){ m = Math.round(m); return m >= 60 ? Math.floor(m / 60) + " hr " + (m % 60 ? m % 60 + " min" : "") : m + " min"; }
-function legsHtml(T){
+function legsHtml(T, trial){
+  for (const l of T.legs) if (l.mine){ if (l.from === l.name) l.from = ""; if (l.to === l.name) l.to = ""; }
   return `<div class="legs">${T.legs.map(l => l.kind === "walk" ? `<div class="leg">Walk ${l.min < 0.5 ? "under 1 min" : minFmt(l.min)}</div>` :
-    `<div class="leg ride" style="--lc:${l.color}"><b>${esc(l.name)}</b>${l.mine ? " (your plan)" : ""}<small>Wait about ${minFmt(l.wait)}, ride ${minFmt(l.ride)}${l.from && l.to ? ` · ${esc(l.from)} → ${esc(l.to)}` : l.to ? ` · to ${esc(l.to)}` : l.from ? ` · from ${esc(l.from)}` : ""}</small></div>`).join("")}</div>`;
+    `<div class="leg ride" style="--lc:${l.color}"><b>${esc(l.name)}</b>${l.mine && !trial ? " (your plan)" : ""}<small>Wait about ${minFmt(l.wait)}, ride ${minFmt(l.ride)}${l.from && l.to ? ` · ${esc(l.from)} → ${esc(l.to)}` : l.to ? ` · to ${esc(l.to)}` : l.from ? ` · from ${esc(l.from)}` : ""}</small></div>`).join("")}</div>`;
 }
 function renderTrip(){
   const out = $("tripOut");
   if (!NW){ out.innerHTML = `<p class="note">Loading the transit network…</p>`; return; }
-  const A = TRIP.a, Bp = TRIP.b, has = active().length > 0 || !!FRESH, g = active().length ? afterGraph() : FRESH ? baseG() : null;
-  if (!A){ map.getSource("tripz") && map.getSource("tripz").setData(fc([])); out.innerHTML = `<p class="note">Tap the map to set where you start, or type a station. Then set where you're going to see the trip, or leave it empty to see how far you can get.</p>${has ? "" : `<p class="note">Your plan has no lines yet, so this shows today's transit. Add a line to compare.</p>`}`; return; }
-  // how far you can get: 800 m squares reached within the time, today and with the plan
-  const cut = TRIP.mins, tb = zoneTimes(A.x, A.y, null, cut), ta = g ? zoneTimes(A.x, A.y, g, cut) : tb, Z = NW.Z, h = NW.net.zoneM / 2;
-  const feats = []; let jb = 0, ja = 0, pb = 0, pa = 0;
-  for (let z = 0; z < NW.nz; z++){
-    const inB = tb[z] <= cut, inA = ta[z] <= cut; if (!inA && !inB) continue;
-    if (inB){ jb += Z.jobs[z]; pb += Z.pop[z]; } if (inA){ ja += Z.jobs[z]; pa += Z.pop[z]; }
-    const x = Z.x[z], y = Z.y[z];
-    feats.push({type:"Feature", properties:{c:inB ? "today" : "plan"}, geometry:{type:"Polygon", coordinates:[[toLL(x - h, y - h), toLL(x + h, y - h), toLL(x + h, y + h), toLL(x - h, y + h), toLL(x - h, y - h)]]}});
+  const A = TRIP.a, Bp = TRIP.b, box = document.querySelector(".tripin"); box.classList.toggle("set", !!(A && Bp)); if (A && Bp) $("tsetT").innerHTML = `<b>${esc(A.name)}</b> to <b>${esc(Bp.name)}</b>`;
+  const plan = active().length > 0, g = plan ? afterGraph() : baseG();
+  if (!A && !Bp){ map.getSource("tripz") && map.getSource("tripz").setData(fc([])); out.innerHTML = `<p class="note">Type an address or a station, or tap the map. Nothing you type is saved.</p>`; return; }
+  if (!A || !Bp){ out.innerHTML = `<p class="note">Now add ${A ? "where you work" : "home"}.</p>` + (A ? reachHtml(A, g, plan) : ""); bindReach(out); return; }
+  map.getSource("tripz") && map.getSource("tripz").setData(fc([]));
+  const key = A.x + "," + A.y + "," + Bp.x + "," + Bp.y; if (TRIP.fitKey !== key){ TRIP.fitKey = key; fitTo([A.ll, Bp.ll]); }
+  const C = commute(A, Bp), T0 = C.T0; let h = `<div class="cmh"><b>${minFmt(T0.total)}</b><span>by transit today, at midday</span></div><details class="cmr"><summary>${T0.walkOnly ? "Walking is the fastest way" : "How you’d go"}</summary>${legsHtml(T0)}</details>`;
+  if (!C.done) h += `<p class="note">Trying ${PRESETS.length} projects on your trip…</p>`;
+  else {
+    const good = C.rows.filter(r => r.save >= 1), top = Math.max(good.length ? good[0].save : 0, C.twice ? T0.total - C.twice.total : 0, 1), tw = Math.round(T0.total - C.twice.total);
+    const row = (r, i) => { const on = r.P && presetOn(r.P); return `<div class="cmx${i === 0 ? " best" : ""}"><button type="button" class="cmt" data-i="${i}" aria-expanded="${C.open === i}"><b>${esc(r.name)}</b><span>${r.mine ? "Your line" : esc(r.P.status.split(";")[0].split(" (")[0])}</span></button><em>${minFmt(r.save)}<small>faster</small></em><i><u style="width:${100 * r.save / top}%"></u></i>${C.open === i ? `<div class="cmo"><p>${minFmt(r.T.total)} instead of ${minFmt(T0.total)}.</p>${legsHtml(r.T, true)}${r.mine ? "" : `<button type="button" class="sc-btn${on ? "" : " primary"}" data-add="${i}">${on ? "Take it out of my plan" : "Add it to my plan"}</button>`}</div>` : ""}</div>`; };
+    h += good.length ? `<h2 class="cmq">${good.length === 1 ? "One project would help" : `${good.length} projects would help`}</h2><div class="cml">${good.slice(0, 6).map(row).join("")}</div><p class="note">The other ${C.rows.length - Math.min(good.length, 6)} we tried ${good.length > 6 ? "help less or not at all" : "don’t make this trip faster"}.</p>`
+      : `<h2 class="cmq">None of the ${PRESETS.length} studied projects helps this trip</h2><p class="note">So draw one that does.</p><button type="button" class="sc-btn primary" id="cmDraw">Draw a line for my commute</button>`;
+    if (tw >= 1) h += `<div class="cmtw"><b>${minFmt(tw)} faster</b><span>if every train and bus you use came twice as often. No new line needed.</span></div>`;
   }
-  map.getSource("tripz").setData(fc(feats));
-  { // frame the reach area (and B) once per new start point or time, so the whole shape is in view
-    const key = A.x + "," + A.y + "," + (Bp ? Bp.x + "," + Bp.y : "") + "," + cut;
-    if (TRIP.fitKey !== key && feats.length){ TRIP.fitKey = key; const pts = [A.ll]; if (Bp && Bp.ll) pts.push(Bp.ll); feats.forEach(f => pts.push(f.geometry.coordinates[0][0], f.geometry.coordinates[0][2])); fitTo(pts); }
-  }
-  let h1 = "";
-  if (Bp){
-    const T0 = tripPlan(A, Bp, null), T1 = g ? tripPlan(A, Bp, g) : null, faster = T1 ? T0.total - T1.total : 0;
-    h1 += `<div class="tcmp"><div><b>${minFmt(T0.total)}</b><span>today</span></div>${T1 ? `<div class="${faster >= 1 ? "g" : ""}"><b>${minFmt(T1.total)}</b><span>${faster >= 1 ? `with your plan, ${minFmt(faster)} faster` : "with your plan (no faster)"}</span></div>` : `<div><b>–</b><span>add a line to compare</span></div>`}</div>`;
-    h1 += `<div class="legh">Today</div>${legsHtml(T0)}`;
-    if (T1 && faster >= 1) h1 += `<div class="legh">With your plan</div>${legsHtml(T1)}`;
-  }
-  h1 += `<div style="display:flex;flex-direction:column;gap:8px"><span class="sec">How far you can get from A in</span><div class="seg tmins" role="radiogroup">${[30, 45, 60].map(m => `<button type="button" role="radio" aria-checked="${m === cut}" data-m="${m}">${m} min</button>`).join("")}</div></div>`;
-  h1 += `<div class="tcmp"><div><b>${num(jb)}</b><span>jobs you can reach today</span></div><div class="${ja > jb * 1.01 ? "g" : ""}"><b>${num(ja)}</b><span>${g ? (ja > jb * 1.01 ? `with your plan, ${Math.round((ja / Math.max(jb, 1) - 1) * 100)}% more` : "with your plan (about the same)") : "add a line to compare"}</span></div></div>`;
-  h1 += `<div class="tkey"><span><i style="background:rgba(111,147,196,.45)"></i>Within ${cut} min today</span>${g ? `<span><i style="background:rgba(46,157,87,.7)"></i>Only with your plan</span>` : ""}</div>`;
-  h1 += `<p class="fnote">Midday weekday schedules: walk up to ½ mile to a stop, wait half the time between trains or buses, transfer within 400 m. Waits are averages; people who time their trips wait less. Pace buses aren't included. ${ib("tripwhy", "How trip times work", "<p>The tool rebuilds the CTA and Metra network from their weekday schedules (10am–3pm): each route's stops, minutes between them and how often it comes. A trip is a walk at 3 mph to a stop within ½ mile, a wait of half the time between departures, the ride, walking transfers up to 400 m, and the walk at the end. New lines are added with their stations, speed and frequency. Squares are 800 m across; jobs are Census LEHD 2022.</p>")}</p>`;
-  out.innerHTML = h1; bindInfo(out);
-  for (const b of out.querySelectorAll(".tmins button")) b.onclick = () => { TRIP.mins = +b.dataset.m; renderTrip(); };
+  h += `<p class="fnote">Fastest route on an average weekday at midday. ${ib("tripwhy", "How trip times work", "<p>The tool rebuilds the CTA and Metra network from their weekday schedules (10am–3pm): each route's stops, minutes between them and how often it comes. A trip is a walk at 3 mph to a stop within ½ mile, a wait of half the time between departures, the ride, walking transfers up to 400 m, and the walk at the end. Waits are averages; people who time their trips wait less. Pace buses aren't included.</p><p>Each project is tried by itself, with its stations, speed and how often it would run. “Twice as often” cuts every wait in half and changes nothing else.</p>")}</p><details class="cmr"><summary>How far can I get from home?</summary><div id="reach"></div></details>`;
+  out.innerHTML = h; bindInfo(out);
+  for (const b of out.querySelectorAll(".cmt")) b.onclick = () => { CM.open = CM.open === +b.dataset.i ? null : +b.dataset.i; const r = CM.rows[+b.dataset.i]; renderTrip(); showTrial(CM.open == null ? null : r); };
+  for (const b of out.querySelectorAll("[data-add]")) b.onclick = () => { const P = CM.rows[+b.dataset.add].P, open = CM.open; setPreset(P, !presetOn(P)); renderTrip(); CM.open = open; };
+  if ($("cmDraw")) $("cmDraw").onclick = () => { openStart(); setStartTab("draw"); fitTo([A.ll, Bp.ll]); };
+  const rd = $("reach").parentNode; rd.ontoggle = () => { if (rd.open){ $("reach").innerHTML = reachHtml(A, g, plan); bindReach(out); } else { TRIP.fitKey2 = null; map.getSource("tripz").setData(fc([])); } };
 }
+function showTrial(r){   // the picked project's line on the map, dashed, until it's added
+  if (!map.getSource("trial")){ map.addSource("trial", {type:"geojson", data:fc([])}); map.addLayer({id:"trial", type:"line", source:"trial", layout:{"line-cap":"round", "line-join":"round"}, paint:{"line-color":"#2e9d57", "line-width":6, "line-opacity":.9}}); }
+  if (!r){ map.getSource("trial").setData(fc([])); return; }
+  const L = r.L || presetToLine(r.P), paths = lineCoords(L); map.getSource("trial").setData(fc(paths.map(c => ({type:"Feature", properties:{}, geometry:{type:"LineString", coordinates:c}})))); fitTo([TRIP.a.ll, TRIP.b.ll, ...paths.flat()]);
+}
+function reachHtml(A, g, plan){   // 800 m squares reached within the time, today and with the plan
+  const cut = TRIP.mins, tb = zoneTimes(A.x, A.y, null, cut), ta = g ? zoneTimes(A.x, A.y, g, cut) : tb, Z = NW.Z, h = NW.net.zoneM / 2, feats = []; let jb = 0, ja = 0;
+  for (let z = 0; z < NW.nz; z++){ const inB = tb[z] <= cut, inA = ta[z] <= cut; if (!inA && !inB) continue; if (inB) jb += Z.jobs[z]; if (inA) ja += Z.jobs[z]; const x = Z.x[z], y = Z.y[z];
+    feats.push({type:"Feature", properties:{c:inB ? "today" : "plan"}, geometry:{type:"Polygon", coordinates:[[toLL(x - h, y - h), toLL(x + h, y - h), toLL(x + h, y + h), toLL(x - h, y + h), toLL(x - h, y - h)]]}}); }
+  map.getSource("tripz").setData(fc(feats)); const key = A.x + "," + A.y + "," + cut; if (TRIP.fitKey2 !== key && feats.length){ TRIP.fitKey2 = key; fitTo([A.ll, ...feats.flatMap(f => [f.geometry.coordinates[0][0], f.geometry.coordinates[0][2]])]); }
+  return `<div class="reach"><span class="sec">How far you can get from home in</span><div class="seg tmins" role="radiogroup" aria-label="Minutes">${[30, 45, 60].map(m => `<button type="button" role="radio" aria-checked="${m === cut}" data-m="${m}">${m} min</button>`).join("")}</div><div class="tcmp"><div><b>${num(jb)}</b><span>jobs you can reach today</span></div>${plan ? `<div class="${ja > jb * 1.01 ? "g" : ""}"><b>${num(ja)}</b><span>${ja > jb * 1.01 ? "with your plan" : "with your plan (about the same)"}</span></div>` : ""}</div><div class="tkey"><span><i style="background:rgba(111,147,196,.45)"></i>Within ${cut} min today</span>${plan ? `<span><i style="background:rgba(46,157,87,.7)"></i>Only with your plan</span>` : ""}</div></div>`;
+}
+function bindReach(out){ for (const b of out.querySelectorAll(".tmins button")) b.onclick = () => { TRIP.mins = +b.dataset.m; const el = $("reach") && $("reach").children.length ? $("reach") : null; if (el){ el.innerHTML = reachHtml(TRIP.a, active().length ? afterGraph() : baseG(), active().length > 0); bindReach(out); } else renderTrip(); }; }
 
 /* ---------- who pays, and when ---------- */
 const START_YEAR = NOW_YEAR + 1;   // assumption: work is approved next year
@@ -3237,7 +3379,8 @@ function openSources(){
   <p class="note">Each project\'s cost is moved from the year it was funded (or opened, where that's the year the source gives) to ${COSTIX ? COSTIX.latestQuarter : "today"} dollars with FHWA\'s National Highway Construction Cost Index (<a href="https://data.transportation.gov/Research-and-Statistics/NHCCI/r94d-n4f9/about_data" target="_blank" rel="noopener">FHWA NHCCI</a>), which roughly doubled from 2008 to 2025. It's a highway-construction index, so it's only a rough guide for tunnels, rail systems and vehicles. Official year-of-spending totals (like the Red Line Extension\'s $5.75 billion, spent through 2031) are shown as published. Time to build, from approval to opening: Red Line Extension about 6.5 years, LA Purple Line about 10, Lynnwood Link about 5.5, Kansas City\'s streetcar extension 3.5 years of construction, Indianapolis Red Line about 1.5.</p>
   <h3>New stations on existing lines</h3>
   <p>A new stop gets the trains that already pass (as many as stop at the nearest station on that line), and its riders come from the same L station model, including riders it takes from the stations on either side; only people and jobs not already within a 10-minute walk of an L or Metra station count as new riders. Where lines share tracks (Green and Pink on Lake Street), the stop gets all of their trains. Stations closer than 400 m to an existing one aren't allowed. Cost per station: Morgan on the Green and Pink Lines, $38 million, opened 2012 (<a href="https://ggwash.org/view/39328" target="_blank" rel="noopener">Greater Greater Washington</a>), to Damen on the Green Line, $80 million, opened 2024 (<a href="https://abc7chicago.com/post/new-cta-damen-station-opens/15145575/" target="_blank" rel="noopener">ABC7</a>); Cermak-McCormick Place cost about $50 million (2015). Riders already on the train lose about a minute at each new stop; the tool doesn't count that.</p>
-  <h3>Trip times, funding and timelines</h3>
+  <h3>Commutes, funding and timelines</h3>
+  <p>Who gets a faster trip: a half-mile square lights up when at least 1 in 10 of the transit trips people there would make to a job gets 2 or more minutes faster (both cutoffs are assumptions). Where they work and how likely they are to ride come from the trip model. Fix my commute tries each studied project by itself on your trip.</p>
   <p>Trip times use the same midday network as jobs within 45 minutes: the fastest combination of walking, waiting and riding between two points, today and with your plan. Funding splits each line's build cost into the most federal Capital Investment Grants could pay (or the share a funded project actually got, like the Red Line Extension's 34%) and the rest, compared with NITA's proposed $9.73 billion 2027–2031 capital program for the whole region (<a href="${NITA_BUDGET_SRC}" target="_blank" rel="noopener">Metro Magazine, Nov. 3, 2026</a>). A single new station gets no federal share: those grants pay for new lines and extensions, and Chicago's recent stations were paid for locally. Metra fares use Metra's average of about $5.32 a trip (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2022/50118.pdf" target="_blank" rel="noopener">NTD 2022</a>). Saved plans for Compare plans stay in your browser only.</p>
   <h3>Cost to run</h3>
   <p>Cost per vehicle (or rail car) hour and average speed from each agency's 2024 National Transit Database profile: CTA rail $203.81 per car-hour at 16.98 mph and CTA bus $197.88 per hour (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50066.pdf" target="_blank" rel="noopener">CTA</a>), Metra $656.28 per car-hour at 29.28 mph (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50118.pdf" target="_blank" rel="noopener">Metra</a>), BRT speed 13.19 mph (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50050.pdf" target="_blank" rel="noopener">IndyGo</a>), streetcar $453.94 per hour at 7.10 mph (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/70271.pdf" target="_blank" rel="noopener">KC Streetcar</a>).</p>
@@ -3310,10 +3453,7 @@ async function boot(){
   $("laneCard").onclick = () => startDraw("lane");
   $("tripCard").onclick = openTrip; $("fundCard").onclick = openFund; $("cmpCard").onclick = openCompare; $("sumCard").onclick = () => active().length ? openSummary() : openCompare();
   $("tripBack").onclick = () => { setTripLayer(false); openStart(); }; $("fundBack").onclick = openStart; $("cmpBack").onclick = openShare;
-  for (const [f, id] of [["a", "tripA"], ["b", "tripB"]]){
-    $(id).onfocus = () => setTripField(f);
-    $(id).onchange = () => { const v = $(id).value.trim(); if (!v) setTripPoint(f, null); else { const pt = tripPlace(v); if (pt) setTripPoint(f, pt); } };
-  }
+  tripSuggest("a"); tripSuggest("b"); $("tripEdit").onclick = () => { document.querySelector(".tripin").classList.remove("set"); $("tripA").focus(); }; $("saveCard").onclick = openSavePlan; $("saveBack").onclick = openStart;
   $("tripSwap").onclick = () => { const a = TRIP.a, b = TRIP.b; setTripPoint("a", b); setTripPoint("b", a); };
   $("tripClear").onclick = () => { setTripPoint("a", null); setTripPoint("b", null); setTripField("a"); };
   $("tripMe").onclick = () => { if (!navigator.geolocation) return; navigator.geolocation.getCurrentPosition(pos => { const ll = [pos.coords.longitude, pos.coords.latitude], [x, y] = toXY(ll[0], ll[1]);
