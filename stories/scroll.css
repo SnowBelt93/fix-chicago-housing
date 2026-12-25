@@ -1,0 +1,40 @@
+/* stories you scroll through: the drawing stays put while the text moves past it */
+.sy{--q0:#2b5da0;--q1:#a9c3e6;--q2:#8a97a6;--q3:#c8354a}
+.sy .q0{--k:var(--q0)}.sy .q1{--k:var(--q1)}.sy .q2{--k:var(--q2)}.sy .q3{--k:var(--q3)}
+.sy .sb.big i.q1{color:#1a1d21}
+.sy .yhead{max-width:760px;padding:4px 0 10px}
+.sy .yhead h1{font-size:clamp(36px,5.4vw,64px);line-height:1;letter-spacing:-.035em;font-weight:600;margin:8px 0 16px;text-wrap:balance}
+.sy .yhead .sc-lede{font-size:clamp(18px,2vw,21px);line-height:1.5;margin:0 0 10px;color:var(--sc-ink)}
+.sy .scr{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:0 44px;align-items:start;margin:6px 0 30px}
+.sy .fig{position:sticky;top:calc(var(--sc-head,60px) + 14px);grid-column:2;grid-row:1;height:calc(100vh - var(--sc-head,60px) - 34px);height:calc(100svh - var(--sc-head,60px) - 34px);max-height:820px;background:#fff;border:1px solid var(--sc-line);border-radius:20px;overflow:hidden}
+.sy .fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:default}
+.sy .steps{grid-column:1;grid-row:1}
+.sy .step{min-height:92vh;display:flex;align-items:center}
+.sy .step:first-child{min-height:72vh}
+.sy .stx{background:#fff;border:1px solid var(--sc-line);border-radius:18px;padding:22px 24px 24px;opacity:.45;transition:opacity .35s}
+.sy .step.on .stx{opacity:1}
+html body.sy .stx h2,html body.sy .tell h2{font:600 26px/1.16 var(--sc-font) !important;letter-spacing:-.024em !important;margin:0 0 10px !important;text-wrap:balance}
+.sy .stx p{margin:0;font-size:18px;line-height:1.55;color:var(--sc-ink)}
+.sy .stx a{color:var(--sc-navy)}
+.sy .stx .lg{flex-direction:column;gap:6px;font-size:14.5px}
+.sy .lg li::before{width:13px;height:13px}
+.sy #tip{position:absolute;z-index:2;width:220px;background:#fff;border:1px solid var(--sc-line);border-radius:12px;box-shadow:0 6px 20px rgba(20,30,50,.18);padding:10px 12px;font-size:14px;line-height:1.4;pointer-events:none}
+.sy #tip b{display:block;font-weight:600}
+html body.sy main .tell{display:block;padding:34px max(28px,calc(50% - 330px)) 36px}
+.sy .tell p{font-size:18px;line-height:1.6;color:var(--sc-ink);margin:0 0 14px}
+.sy .tell h3{margin:24px 0 10px !important;font-size:16px !important}
+.sy .yrs{display:grid;gap:8px}.sy .yrs > div{display:grid;grid-template-columns:104px minmax(0,1fr) 34px;gap:12px;align-items:center;font-size:15px}.sy .yrs b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.sy .yrs .sb.big{height:30px}.sy .yrs .sb.big i{line-height:30px;font-size:14px}
+.sy .tell .go{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.sy #pick{width:min(340px,100%)}
+.sy .fnd{list-style:none;margin:18px 0 0;padding:0}.sy .fnd li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--sc-line);font-size:16px;line-height:1.35}.sy .fnd li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--k);margin-top:5px}.sy .fnd b{font-weight:600}.sy .fnd em{font-style:normal;color:var(--sc-ink2);white-space:nowrap}.sy .fnd small{grid-column:2/-1;font-size:14px;color:var(--sc-ink2)}
+@media (max-width:860px){
+  .sy .scr{display:block;margin:0 -16px 22px}
+  .sy .fig{top:var(--sc-head,56px);z-index:3;height:50vh;height:50svh;max-height:none;border-width:1px 0;border-radius:0;box-shadow:0 8px 18px -10px rgba(20,30,50,.25)}
+  .sy .step,.sy .step:first-child{min-height:62vh;min-height:62svh;align-items:flex-start;padding:26px 16px 0}
+  .sy .stx{padding:18px 18px 20px}.sy .stx p{font-size:17px}
+  html body.sy .stx h2,html body.sy .tell h2{font-size:23px !important}
+  html body.sy main .tell{padding:24px 18px 26px}.sy .tell p{font-size:17px}
+  .sy .yrs > div{grid-template-columns:86px minmax(0,1fr) 28px;gap:10px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.sy .stx{transition:none;opacity:1}}
