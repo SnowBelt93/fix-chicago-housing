@@ -1,16 +1,22 @@
-# Campaign money for the race for mayor (tools/mayor/funds*.py). Totals by type only: no donor names are stored or printed.
+# Campaign money for the race for mayor (tools/mayor/funds.py). Totals by type only: no donor names are stored or printed.
 name: Mayor funds
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 12 * * *'
   push:
     branches: [main]
-    paths: ['tools/mayor/funds*.py', '.github/workflows/mayor-funds.yml']
+    paths: ['tools/mayor/funds.py', '.github/workflows/mayor-funds.yml']
 permissions:
   contents: write
 jobs:
   funds:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/mayor/funds_probe.py
+      - run: timeout 400 python3 tools/mayor/funds.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/raw/mayor && git commit -m "Update campaign money totals" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done; exit 1

@@ -1,0 +1,39 @@
+"""Who is paying for the campaigns for mayor of Chicago: totals by type of giver, for all 14 people on the ballot. Runs daily (.github/workflows/mayor-funds.yml).
+Source: campaign reports filed with the Illinois State Board of Elections, sorted by type of giver by the Institute for the Public Good (publicgoodpolicy.org).
+Counted from April 5, 2023, the day after the last election for mayor, the same for everyone. Left out: money moved between a person's own committees, interest and refunds.
+Only sums are kept. No giver's name is stored or printed. Checked against the totals on illinoissunshine.org/mayoral-races, which are saved beside them.
+Output: tools/raw/mayor/funds.json, in dollars."""
+import collections, html, json, os, re, urllib.request
+from datetime import datetime, timezone, timedelta
+OUT = 'tools/raw/mayor/funds.json'; SINCE = '2023-04-05'; UA = 'Mozilla/5.0 (compatible; ShapeChicagoBot/1.0; +https://shapechicago.city/about/)'
+get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=60).read().decode('utf8', 'replace')
+KEYS = dict(kelly='kelly', giannoulias='giannoulias', brewer='brewer', wilson='wilson', quigley='quigley', johnson='johnson', mendoza='mendoza', nee='nee', quinlan='quinlan', pappas='pappas', holberg='holberg', ma='ma', carter='carter', cardenas='cardenas')
+def kind(label):
+    t = label.lower()
+    for k, w in (('small', 'unitemized'), ('own', 'family'), ('union', 'union'), ('biz', 'business'), ('skip', 'own committees'), ('skip', 'interest'), ('people', 'individual')):
+        if w in t and not (k == 'own' and 'non-family' in t): return k
+    return 'other'                                                                   # other politicians, parties, issue groups, loans from people outside the family
+t = get('https://publicgoodpolicy.github.io/mayoral-money/mayoral-money-data.js'); i = t.index('__MM_DATA__'); D, _ = json.JSONDecoder().raw_decode(t, t.index('{', i))
+F = {f: n for n, f in enumerate(D['fields'])}; lab = D['cat_labels']; print('labels', lab, 'candidates', D['candidates'], 'rows', len(D['rows']), 'eras', list(D['eras'])[:3])
+print('one committee, keys only', {k: (type(v).__name__, v if isinstance(v, (int, float)) else '') for k, v in next(iter(D['committees'].values())).items()})
+name = {k: (v if isinstance(v, str) else v.get('name', '')) for k, v in D['candidates'].items()}
+who = {k: next((m for m in KEYS if re.search(r'\b' + m + r'\b', n.lower().replace('-', ' ')) or m == k.lower()), None) for k, n in name.items()}; print('matched', who); assert len({v for v in who.values() if v}) == 14
+S = collections.defaultdict(collections.Counter); N = collections.defaultdict(set); G = collections.defaultdict(collections.Counter); last = ''; cats = collections.Counter()
+val = lambda r, f: r[F[f]]
+for r in D['rows']:
+    if str(val(r, 'date')) < SINCE: continue
+    c = val(r, 'cat'); L = lab[c] if isinstance(lab, list) else lab[str(c)]; L = L if isinstance(L, str) else str(L); k = kind(L); w = who.get(str(val(r, 'cand'))); a = float(val(r, 'amt') or 0)
+    if not w: continue
+    cats[L] += a
+    if k == 'skip': continue
+    S[w][k] += a; last = max(last, str(val(r, 'date')))
+    if k == 'people': N[w].add(val(r, 'donor_id'))
+print('types', {k: round(v) for k, v in cats.items()})
+h = get('https://illinoissunshine.org/mayoral-races/'); x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h[h.find('Funds Raised'):]))); SUN = {}
+for m in KEYS:
+    q = re.search(r'[A-Z][\w.]* ' + m.capitalize() + r'(?: \(i\))? \$([\d,]+\.\d\d)', x)
+    if q: SUN[m] = round(float(q.group(1).replace(',', '')))
+now = datetime.now(timezone(timedelta(hours=-6))).strftime('%Y-%m-%d')
+R = dict(date=now, since=SINCE, last=last, c={m: dict(total=round(sum(S[m].values())), **{k: round(S[m][k]) for k in ('small', 'people', 'own', 'union', 'biz', 'other')}, givers=len(N[m])) for m in KEYS}, check=SUN)
+for m, v in R['c'].items(): print(m, v, 'state site:', SUN.get(m))
+os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(R, open(OUT, 'w'), indent=1)
