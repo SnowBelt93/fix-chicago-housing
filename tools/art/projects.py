@@ -1,7 +1,7 @@
 """The big projects on Progress, each in its real surroundings: the city around it in plain gray clay, the plan in color.
    python3.11 tools/art/projects.py <name|all> <outdir> [width samples]
 Two pictures from one camera, <name>-today.png and <name>-plan.png, plus <name>.json: every planned building's outline in picture pixels, so the page can
-raise them one after another (tools/mega/around.py has the surroundings, meta.json megaSites and tools/mega/more.json the plans)."""
+raise them one after another (tools/mega/around.py has the surroundings, meta.json megaSites the plans, traced by tools/mega/build.py)."""
 import sys, os, math, json
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H)); sys.path[:0] = [H, os.path.join(R, 'tools', 'mega')]
 import bpy, bmesh, kit, around as A
@@ -15,7 +15,7 @@ U = 3.4                                         # metres a story
 P = {'the-78': ('The 78', -112, 38, 70, [1434]), 'foundry-park': ('Foundry Park', -118, 40, 80, [1439]), '1901-project': ('1901 Project', -112, 40, 60, [522]),
      'bronzeville-lakefront': ('Bronzeville Lakefront', -142, 38, 60, [1509]), 'north-union': ('North Union', -118, 38, 130, [1503]), 'cabrini-green': ('Cabrini-Green (CHA)', -112, 44, 48, []),
      'halsted-pointe': ('Halsted Pointe', -70, 38, 120, [1522]), 'halsted-landing': ('Halsted Landing', -62, 38, 130, [1399]), 'river-district': ('River District', -112, 40, 60, [1426]), 'noma': ('NOMA', -118, 38, 130, [1552, 1553])}
-M = json.load(open(os.path.join(R, 'meta.json')))['megaSites']; M.update(json.load(open(os.path.join(R, 'tools', 'mega', 'more.json'))))
+M = json.load(open(os.path.join(R, 'meta.json')))['megaSites']
 RISING = {'halsted-pointe': (1, .2)}            # a tower already coming out of the ground: which phase, how far up (a guess from October's photos)
 def paint(name, col, lines=0, rough=.85, dark=.86):
     """Clay color; lines = metres between the light floor lines on walls."""
@@ -83,9 +83,9 @@ def make(slug, out, W=1200, samples=48):
     solids([(land, -5, 0)], C['ground'], 'land'); solids([(water, -5, -3)], C['water'], 'water')
     st = G['st'].difference(water).difference(site.buffer(-6)); solids([(st, 0, .25)], C['st'], 'st'); solids([(G['st'].intersection(water.buffer(4)), -.6, .3)], C['st'], 'br'); solids([(G['fast'], .3, 1.6)], C['fast'], 'fast')
     solids([(G['rail'].difference(site.buffer(-6)), .2, .5)], C['rail'], 'rail'); solids([(G['green'].difference(water).difference(G['st']).difference(site), 0, .35)], C['green'], 'green')
-    if slug != 'river-district':                                                                    # the casino stands where the printing plant was in 2022
+    if slug != 'river-district':                                                                    # the casino and its hotel tower stand where the printing plant was in 2022
         o = M['River District']; ox, oy = (o['lon'] - S['lon']) * kx, (o['lat'] - S['lat']) * A.D; new_ = [(Polygon([(b[0][i] + ox, b[0][i + 1] + oy) for i in range(0, len(b[0]), 2)]), b[1] * U) for b in o['bld'] if b[3] == 0]
-        gone = Polygon([(-75 + ox, -135 + oy), (110 + ox, -135 + oy), (110 + ox, 95 + oy), (-75 + ox, 95 + oy)]); G['b'] = [q for q in G['b'] if q[0].intersection(gone).area < .5 * q[0].area] + [q for q in new_ if F.contains(q[0].centroid)]
+        g0 = A.pd(1426); gone = unary_union([Polygon([((x - S['lon']) * kx, (y - S['lat']) * A.D) for x, y in q.exterior.coords]).buffer(0) for q in A.polys_deg(g0)]); G['b'] = [q for q in G['b'] if q[0].intersection(gone).area < .5 * q[0].area] + [q for q in new_ if F.contains(q[0].centroid)]
     blocks = unary_union([g for g, _h in G['b']]).buffer(5); trees([p for p in scatter(G['green'].difference(water).difference(G['st'].buffer(3)).difference(site), 17) if not blocks.contains(Point(p))], C['tree'])
     clear = foot.buffer(3); old = []; stay = []
     for g, h in G['b']:

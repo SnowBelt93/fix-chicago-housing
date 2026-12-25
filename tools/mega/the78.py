@@ -2,7 +2,7 @@ from fit import fit, rect
 import json, math
 # screen pixels of Master-Plan.png (Plan Commission presentation, Sept 2025, via Chicago YIMBY) shown 1512 px wide, scrolled 155.5 px. North is to the left.
 f = fit([((60, -24.5), (-87.63049, 41.86738)), ((60, 423), (-87.63345, 41.86733)), ((1127, -24.5), (-87.630266, 41.861916)), ((1127, 423), (-87.63345, 41.86195))])
-B = [  # (footprint, stories): towers where the plan shows a tall block or a podium with a smaller block on top; heights illustrative
+B = [  # north and riverfront = subarea 1 (6,000 homes, 950 ft), C = 3 and D = 4 (2,000 homes and 650 ft each): PD 1434 as amended Sept. 25, 2025. (footprint, stories): towers where the plan shows a tall block or a podium with a smaller block on top; heights illustrative
  ("Fire stadium", rect(388,95,718,400), 9),
  ("A1", rect(91,20,211,74), 12), ("A2", rect(91,143,134,206), 8), ("A3", rect(174,123,211,206), 16), ("A4", rect(111,234,211,271), 6),
  ("A5", rect(91,317,220,403), 20), ("A6", rect(237,320,357,403), 28), ("A7", rect(249,251,331,317), 14), ("A8", rect(249,111,349,206), 22),
@@ -19,5 +19,6 @@ for n, p, st in B:
     a = abs(sum(xs[i] * ys[i - 1] - xs[i - 1] * ys[i] for i in range(len(xs)))) / 2
     out.append(dict(n=n, st=st, use="anchor" if n == "Fire stadium" else "res", ph=0 if n == "Fire stadium" else (1 if n[0] in "AS" else 2 if n[0] in "CE" else 3), p=ll, a=round(a)))
 tot = sum(b["a"] * b["st"] for b in out if b["use"] == "res")
+for b in out: b["sub"] = 0 if b["use"] == "anchor" else 1 if b["n"][0] in "ASE" else 3 if b["n"][0] == "C" else 4
 print("footprint m2", sum(b["a"] for b in out), "floor m2", tot, "homes at 1,026 sq ft (incl. 15% for halls and ground floors)", round(tot * 0.85 / (1026 * 0.0929)))
 json.dump(out, open("the78.json", "w"))

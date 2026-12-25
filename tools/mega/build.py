@@ -23,7 +23,8 @@ from shapely.prepared import prep
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 DECK = 111319.49
 FILES = {"The 78": "the78", "Foundry Park": "foundry", "1901 Project": "p1901", "Bronzeville Lakefront": "bronze",
-         "North Union": "nunion", "Cabrini-Green (CHA)": "cabrini"}
+         "North Union": "nunion", "Cabrini-Green (CHA)": "cabrini",
+         "Halsted Pointe": "pointe", "Halsted Landing": "landing", "River District": "river", "NOMA": "noma"}
 USE = {"res": 0, "mix": 0, "office": 1, "hotel": 1, "hall": 1, "anchor": 2, "built": 3}
 sys.path.insert(0, os.path.dirname(HERE)); from prep_mega import read_area
 os.chdir(HERE)
@@ -34,22 +35,23 @@ for name, mod in FILES.items():
     S = meta['megaSites'][name]; kx = DECK * math.cos(math.radians(S['lat']))
     area = lambda p: abs(sum(p[i][0] * p[i - 1][1] - p[i - 1][0] * p[i][1] for i in range(len(p)))) / 2
     if name == "The 78":   # no published heights: scale the homes buildings so their floor area holds 10,000 homes at 1,026 sq ft
-        res = [b for b in B if b['use'] == 'res']
-        xy = lambda b: [((x - S['lon']) * kx, (y - S['lat']) * DECK) for x, y in b['p']]
-        tot = sum(area(xy(b)) * b['st'] for b in res); k = 10000 * 1026 * 0.0929 / tot
-        # big blocks become a 5-story podium plus a tower (about 30 x 32 m) on the corner nearest the river, holding the rest
-        extra = []
-        for b in res:
-            P = xy(b); a = area(P); target = a * b['st'] * k
-            if a > 2500 and target > a * 7:
-                b['st'] = 5; x0 = min(x for x, y in P); y1 = max(y for x, y in P)
-                tw = [(x0 + 3, y1 - 35), (x0 + 33, y1 - 35), (x0 + 33, y1 - 3), (x0 + 3, y1 - 3)]
-                extra.append(dict(n=b['n'] + ' tower', use='res', ph=b['ph'], st=min(60, round(5 + (target - a * 5) / 960)),
-                                  p=[(S['lon'] + x / kx, S['lat'] + y / DECK) for x, y in tw]))
-            else: b['st'] = max(4, round(b['st'] * k))
+        xy = lambda b: [((x - S['lon']) * kx, (y - S['lat']) * DECK) for x, y in b['p']]; extra = []
+        for sub, homes, lim in ((1, 6000, 950), (3, 2000, 650), (4, 2000, 650)):      # homes and height limits by subarea (PD 1434, Sept. 25, 2025)
+            res = [b for b in B if b.get('sub') == sub]; top = lim * .3048 / 3.4; k = homes * 1026 * 0.0929 / sum(area(xy(b)) * b['st'] for b in res)
+            # big blocks become a 5-story podium plus a tower (about 30 x 32 m) on the corner nearest the river, holding the rest
+            for b in res:
+                P = xy(b); a = area(P); target = a * b['st'] * k
+                if a > 2500 and target > a * 7:
+                    b['st'] = 5; x0 = min(x for x, y in P); y1 = max(y for x, y in P); need = (target - a * 5) / 960; two = need > 62 and max(x for x, y in P) - x0 > 78
+                    for j in range(2 if two else 1):
+                        q = x0 + 3 if j == 0 else max(x for x, y in P) - 33
+                        extra.append(dict(n=b['n'] + ' tower', use='res', ph=b['ph'], st=min(top, round(5 + need / (1.8 if two else 1) * (1 if j == 0 else .8))),
+                                          p=[(S['lon'] + x / kx, S['lat'] + y / DECK) for x, y in ((q, y1 - 35), (q + 30, y1 - 35), (q + 30, y1 - 3), (q, y1 - 3))]))
+                else: b['st'] = max(4, round(b['st'] * k))
+            print('  subarea', sub, 'heights x', round(k, 2), [b['st'] for b in res], [e['st'] for e in extra])
         B += extra
-        print('  heights x', round(k, 2), [b['st'] for b in B if b['use'] == 'res'])
     def ring(b):
+        b['st'] = round(b['st'], 1)
         r = [[round(v, 1) for x, y in b['p'] for v in ((x - S['lon']) * kx, (y - S['lat']) * DECK)], b['st'], USE[b['use']], b.get('ph', 1)]
         # big mid-rise blocks get a courtyard, as Chicago's perimeter blocks do: an inner ring 16 m in from each side
         P = Polygon([(r[0][i], r[0][i + 1]) for i in range(0, len(r[0]), 2)])

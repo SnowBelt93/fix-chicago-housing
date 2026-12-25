@@ -1,37 +1,23 @@
-from fit import fit, rect
+"""The 1901 Project, PD 522 as amended Feb. 19, 2025. Parcels from the Planned Development Parcel Map, the music hall and phase one from the Sept. 2026 site plan. Which parcels hold towers, and
+how tall, from the massing drawing in its design guidelines, inside each subarea's height limit (B 400 ft, C 310, D 485, E 660, F 220) and checked against its homes
+(B 798, C 2,457, D 1,551, E 2,310, F 2,347: 9,463 in all). Subarea A and the park north of Madison hold no homes."""
+from fit import fit, rect, FT
 import json
-# screen pixels of the PD site plan, CPC presentation Jan 16, 2025, page 25 (chicago.gov). Subarea heights and phases from page 11.
-f = fit([((615.5, 317.5), (-87.676638, 41.881323)), ((978.5, 317.5), (-87.671746, 41.881398)), ((1157.5, 317.5), (-87.669303, 41.88143)),
-         ((615.5, 572.5), (-87.676581, 41.878751)), ((1157.5, 572.5), (-87.66922, 41.878849)), ((795.5, 226), (-87.674223, 41.882274)),
-         ((1342.5, 317.5), (-87.666806, 41.881465)), ((615.5, 135), (-87.676683, 41.883149)), ((1342.5, 135), (-87.66686, 41.883305))])
+f = fit([((512, 650), (-87.676638, 41.881323)), ((992, 650), (-87.671746, 41.881398)), ((1233, 650), (-87.669303, 41.88143)), ((1479, 650), (-87.666806, 41.881465)), ((512, 987), (-87.676581, 41.878751)),
+         ((992, 987), (-87.671675, 41.878813)), ((753, 528), (-87.674223, 41.882274)), ((512, 409), (-87.676683, 41.883149)), ((992, 409), (-87.671796, 41.883225)), ((271, 650), (-87.679085, 41.881287))])
+R = lambda n, ph, st, r, use='res': dict(n=n, ph=ph, st=st, use=use, p=rect(*r))
 B = [
- # A (2028): the music hall, then the hotel and receiving building around the arena; not housing
- dict(n="music hall", ph=0, st=6, use="anchor", p=rect(630,460,780,560)),
- # B and C (2031): north of Madison, Damen to Wood. C up to 310 ft, B up to 400 ft
- dict(n="C west block", ph=2, st=12, use="res", p=rect(630,240,700,305)),
- dict(n="C tower", ph=2, st=28, use="res", p=rect(718,240,758,282)),
- dict(n="C east slab", ph=2, st=10, use="res", p=rect(765,240,790,305)),
- dict(n="C north block", ph=2, st=8, use="res", p=rect(650,148,785,205)),
- dict(n="B podium", ph=2, st=4, use="mix", p=rect(810,245,880,305)),
- dict(n="B tower", ph=2, st=36, use="res", p=rect(828,252,866,290)),
- dict(n="B east block", ph=2, st=12, use="res", p=rect(895,240,970,305)),
- dict(n="B north block", ph=2, st=10, use="res", p=rect(810,148,965,210)),
- # D (2034): Wood to Paulina south of Madison, up to 485 ft
- dict(n="D block", ph=3, st=14, use="res", p=rect(985,330,1060,435)),
- dict(n="D tower", ph=3, st=44, use="res", p=rect(1078,332,1120,374)),
- dict(n="D slab", ph=3, st=10, use="res", p=rect(1078,392,1150,435)),
- dict(n="D south block", ph=3, st=12, use="res", p=rect(985,455,1100,568)),
- # E (2037): Wood to Ashland north of Madison, up to 660 ft
- dict(n="E block", ph=4, st=14, use="res", p=rect(985,240,1060,305)),
- dict(n="E tower", ph=4, st=60, use="res", p=rect(1078,238,1120,280)),
- dict(n="E slab", ph=4, st=10, use="res", p=rect(1125,250,1150,310)),
- dict(n="E Paulina tower", ph=4, st=40, use="res", p=rect(1172,240,1214,312)),
- dict(n="E Ashland block", ph=4, st=12, use="res", p=rect(1228,276,1335,315)),
- # F (2040): Hoyne to Damen, up to 220 ft
- dict(n="F north", ph=5, st=8, use="res", p=rect(510,242,600,308)),
- dict(n="F middle", ph=5, st=12, use="res", p=rect(530,325,600,440)),
- dict(n="F south", ph=5, st=10, use="res", p=rect(530,455,600,570)),
- dict(n="F tower", ph=5, st=20, use="res", p=rect(542,478,590,522)),
+ dict(n='music hall', ph=0, st=6, use='anchor', p=[(534, 838), (634, 838), (634, 856), (712, 856), (730, 872), (730, 952), (712, 970), (552, 970), (534, 940)]),
+ dict(n='west garage and park', ph=0, st=3, use='office', p=[(534, 670), (640, 670), (640, 790), (625, 808), (548, 808), (534, 790)]), R('hotel and garage', 0, 9, (797, 838, 860, 968), 'hotel'),
+ R('C.1 base', 2, 5, (765, 422, 978, 516), 'mix'), R('C.1 west tower', 2, 27, (806, 430, 846, 470)), R('C.1 middle tower', 2, 27, (868, 424, 912, 464)), R('C.1 east tower', 2, 27, (934, 424, 976, 464)),
+ R('C.2 base', 2, 5, (549, 476, 740, 515), 'mix'), R('C.2 tower', 2, 26, (551, 477, 600, 514)), R('C.2 east', 2, 9, (655, 477, 738, 514)), R('C.3', 2, 10, (567, 420, 619, 466)), R('C.4', 2, 8, (637, 420, 669, 466)),
+ R('B.2 tower', 2, 35, (930, 545, 978, 585)), R('B.6', 2, 5, (1007, 667, 1096, 736)), R('B.4', 2, 6, (1007, 744, 1096, 800)), R('B.5', 2, 8, (1103, 715, 1143, 794)),
+ R('D.6', 3, 33, (1161, 667, 1200, 704)), R('D.5', 3, 6, (1161, 707, 1221, 744), 'mix'), R('D.4', 3, 26, (1161, 769, 1198, 804)), R('D.1', 3, 22, (1161, 832, 1196, 872)),
+ R('D south base', 3, 3, (1007, 832, 1146, 894), 'mix'), R('D.8', 3, 27, (1009, 834, 1046, 868)), R('D.9 base', 3, 3, (1007, 910, 1146, 972), 'mix'), R('D.9', 3, 485 * FT, (1009, 934, 1046, 970)), R('D.3', 3, 10, (767, 998, 835, 1038)),
+ R('E.4 base', 4, 6, (1006, 543, 1141, 634), 'mix'), R('E.4', 4, 660 * FT, (1010, 588, 1052, 632)), R('E.5', 4, 28, (1160, 543, 1204, 582)), R('E.8', 4, 28, (1248, 542, 1290, 580)),
+ R('E.1 base', 4, 6, (1284, 592, 1462, 632), 'mix'), R('E.1', 4, 30, (1300, 594, 1344, 630)), R('E.9', 4, 44, (1418, 594, 1460, 630)),
+ R('F.2', 5, 8, (381, 544, 464, 586)), R('F.3', 5, 12, (468, 544, 497, 586)), R('F.4', 5, 8, (371, 594, 417, 646)), R('F.10', 5, 220 * FT, (446, 597, 497, 633)), R('F.5', 5, 6, (331, 665, 379, 709)),
+ R('F.6 base', 5, 4, (404, 664, 497, 806), 'mix'), R('F.6 north', 5, 9, (406, 666, 495, 706)), R('F.6 south', 5, 11, (406, 762, 495, 804)), R('F.9', 5, 7, (405, 833, 447, 908)), R('F.7', 5, 7, (454, 833, 497, 930)), R('F.7 tower', 5, 18, (456, 835, 495, 872)), R('F.8', 5, 9, (447, 939, 497, 974)),
 ]
-for b in B: b["p"] = f(b["p"])
-json.dump(B, open("p1901.json", "w"))
+for b in B: b['p'] = f(b['p'])
+json.dump(B, open('p1901.json', 'w'))

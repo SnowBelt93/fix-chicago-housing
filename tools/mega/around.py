@@ -41,6 +41,7 @@ def ring(x, xy):
     if 'm' not in x or not any(r != 'inner' for r, _g in x['m']): return None
     a = unary_union(list(polygonize(linemerge([L(g) for r, g in x['m'] if r != 'inner' and len(g) > 1])))); i = [L(g) for r, g in x['m'] if r == 'inner' and len(g) > 1]
     return a.difference(unary_union(list(polygonize(linemerge(i) if len(i) > 1 else i)))) if i else a
+def polys_deg(g): return [q for q in (g.geoms if hasattr(g, 'geoms') else [g]) if q.geom_type == 'Polygon']   # the same, in degrees
 def polys(g): return [q for q in (g.geoms if hasattr(g, 'geoms') else [g]) if q.geom_type == 'Polygon' and q.area > .5]
 WIDE = {'motorway': 24, 'trunk': 22, 'primary': 19, 'secondary': 16, 'tertiary': 13, 'residential': 10, 'unclassified': 10, 'motorway_link': 8, 'trunk_link': 8, 'primary_link': 8, 'secondary_link': 7, 'tertiary_link': 7}
 def window(lon, lat, F):
