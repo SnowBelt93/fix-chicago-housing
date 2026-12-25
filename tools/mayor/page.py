@@ -33,11 +33,6 @@ FUND = f"""<section class="mc" id="money"><div class="sh"><img src="/shape/art/i
 <div class="sc-seg" id="fm" role="group" aria-label="Show as"><button type="button" data-v="d" aria-pressed="true">By candidate</button><button type="button" data-v="s" aria-pressed="false">Their share</button><button type="button" data-v="w" aria-pressed="false">Who gave</button></div>
 <div class="fk ff" id="ff" role="group" aria-label="Which givers" hidden></div><div class="frs" id="frs"></div><div class="frs" id="fw" hidden></div><p class="none" id="fz"></p>
 <p class="nt">State reports from April 2023 to {dd(F["last"])}. <a href="https://www.publicgoodpolicy.org/who-is-funding-the-27-mayoral-race" target="_blank" rel="noopener">Institute for the Public Good</a>, <a href="https://illinoissunshine.org/mayoral-races/" target="_blank" rel="noopener">Illinois Sunshine</a>.</p></section>"""
-ZN = {60601: 'Loop', 60602: 'Loop', 60603: 'Loop', 60604: 'Loop', 60605: 'South Loop', 60606: 'West Loop Gate', 60607: 'West Loop', 60608: 'Pilsen', 60609: 'Back of the Yards', 60610: 'Old Town and Gold Coast', 60611: 'Streeterville', 60612: 'Near West Side', 60613: 'Lakeview and Wrigleyville', 60614: 'Lincoln Park', 60615: 'Hyde Park and Kenwood', 60616: 'Chinatown and South Loop', 60617: 'South Chicago', 60618: 'North Center', 60619: 'Chatham', 60620: 'Auburn Gresham', 60621: 'Englewood', 60622: 'Wicker Park and West Town', 60623: 'Little Village', 60624: 'Garfield Park', 60625: 'Lincoln Square', 60626: 'Rogers Park', 60628: 'Roseland', 60629: 'Chicago Lawn', 60630: 'Jefferson Park', 60631: 'Norwood Park', 60632: 'Brighton Park', 60633: 'Hegewisch', 60634: 'Dunning', 60636: 'West Englewood', 60637: 'Woodlawn and Hyde Park', 60638: 'Garfield Ridge', 60639: 'Belmont Cragin', 60640: 'Uptown', 60641: 'Portage Park', 60642: 'Noble Square', 60643: 'Beverly and Morgan Park', 60644: 'Austin', 60645: 'West Ridge', 60646: 'Sauganash and Edgebrook', 60647: 'Logan Square', 60649: 'South Shore', 60651: 'Humboldt Park', 60652: 'Ashburn', 60653: 'Bronzeville', 60654: 'River North', 60655: 'Mount Greenwood', 60656: 'O’Hare and Norwood Park', 60657: 'Lakeview', 60659: 'West Ridge', 60660: 'Edgewater', 60661: 'West Loop', 60707: 'Montclare'}
-FROM = """<section class="mc" id="from"><div class="sh"><img src="/shape/art/icons/m_from.webp" alt="" width="64" height="64"><div><h2>Where the gifts come from</h2></div></div>
-<div class="hh zs"><div><select id="zw" aria-label="Whose gifts"></select></div></div><p class="fs" id="zt" aria-live="polite"></p>
-<div class="zg"><div><div id="zp" class="zp"></div><h3 class="sy" id="zh">Top ZIP codes</h3><div id="zl" class="zp"></div></div><div id="zm" class="zm"></div></div>
-<p class="nt">Gifts over $150 from people, by the address they gave, which can be an office. ZIP codes with fewer than five givers aren’t shown.</p></section>"""
 SPLIT = """<section class="mc" id="split"><div class="sh"><img src="/shape/art/icons/m_split.webp" alt="" width="64" height="64"><div><h2>Where they split</h2></div></div>
 <div class="qs" id="qs" role="group" aria-label="Pick a question"></div>
 <div class="qb" id="stage"><h3 id="qt" aria-live="polite"></h3><p id="qd"></p><div class="yn2"><div class="ys"><h4>Yes <span id="cy"></span></h4><div class="tgs" id="sy"></div></div><div class="ns"><h4>No <span id="cn"></span></h4><div class="tgs" id="sn"></div></div></div>
@@ -50,7 +45,7 @@ if W:
 else: auto = []
 ch = sorted([(d, k, t_, s, '') for d, k, t_, s in Z.CH] + auto, key=lambda x: x[0], reverse=True)[:8]; URL = {c[0]: c[3] for c in C}
 CHG = f"""<section class="mc" id="changes"><h2>What changed</h2><ul class="ch">{''.join(f'<li><b>{day(d)}</b><span><b translate="no">{e(N[k])}</b> {glue(t_, src(s)) if s else e(t_) + ' ' + f"""<a class="sl" href="{e(URL[k].rstrip("/") + pg)}" target="_blank" rel="noopener">Campaign site</a>"""}</span></li>' for d, k, t_, s, pg in ch)}</ul></section>"""
-D = json.dumps(dict(c=[[k, n, j, u] for k, n, j, u in C], s=S, i=IT, h=HF, ce=hall.END, z=F['zips'], zn=ZN, ph=all(os.path.exists(P('mayor', 'photos', k + '.webp')) for k in N), q=[[ON[q[0]], *q[1:], *QI[q[0]]] for q in Q], d={k: [list(x) for x in v] for k, v in Z.DID.items()}, f={k: fund(k) for k in N}, g=[[dict(un=3, bz=4, ot=6)[o[0]], o[1], o[2]] for o in F['orgs']], w=F['work'], p=F['place'], o=F['own'], u=F['unnamed'], n=F['count']), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+D = json.dumps(dict(c=[[k, n, j, u] for k, n, j, u in C], s=S, i=IT, h=HF, ce=hall.END, ph=all(os.path.exists(P('mayor', 'photos', k + '.webp')) for k in N), q=[[ON[q[0]], *q[1:], *QI[q[0]]] for q in Q], d={k: [list(x) for x in v] for k, v in Z.DID.items()}, f={k: fund(k) for k in N}, g=[[dict(un=3, bz=4, ot=6)[o[0]], o[1], o[2]] for o in F['orgs']], w=F['work'], p=F['place'], o=F['own'], u=F['unnamed'], n=F['count']), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 T = 'Who’s running for mayor?'; DESC = 'Fourteen people are running for mayor of Chicago. See where they split, what they’ve done, who pays for their campaigns, and any two side by side.'
 open(P('mayor', 'index.html'), 'w').write(f'''<!doctype html>
 <html lang="en">
@@ -75,8 +70,6 @@ open(P('mayor', 'index.html'), 'w').write(f'''<!doctype html>
 <section class="mc" id="mm"><h2>Compare them on what matters to you</h2><div class="sc-seg" role="group" aria-label="Show" id="by"><button type="button" data-v="i" aria-pressed="true">By issue</button><button type="button" data-v="c" aria-pressed="false">By person</button><button type="button" data-v="h" aria-pressed="false">Head to head</button></div><div class="g"><nav class="rail" id="rail" aria-label="Pick one"></nav><div class="pane" id="pane" aria-live="polite"></div></div></section>
 
 {FUND}
-
-{FROM}
 
 {CHG}
 

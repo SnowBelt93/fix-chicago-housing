@@ -84,28 +84,6 @@
     show(); if (!CALM && "IntersectionObserver" in window){ box.classList.add("wait"); const o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); box.classList.remove("wait"); } }, {threshold: .05}); o.observe(box); }
   })();
 
-  /* ---- where gifts from people come from: one candidate or all 14, on a map of ZIP codes. Totals only ---- */
-  (function(){
-    const sel = $("zw"), Z = D.z, STEP = [[.2, 5, "20% or more"], [.1, 4, "10–19%"], [.05, 3, "5–9%"], [.02, 2, "2–4%"], [0, 1, "Under 2%"]], usd = v => v >= 999500 ? `$${(v / 1e6).toFixed(1).replace(/\.0$/, "")} million` : "$" + (v >= 1e4 ? Math.round(v / 1000) * 1000 : Math.round(v)).toLocaleString("en-US"), pc = u => u > 0 && u < .01 ? "under 1%" : Math.round(u * 100) + "%"; let S = null, who = "all";
-    sel.innerHTML = `<option value="all">All 14 candidates</option>` + C.filter(c => Z[c[0]] && Object.values(D.p[c[0]]).reduce((a, b) => a + b, 0) > 0).map(c => `<option translate="no" value="${c[0]}">${esc(c[1])}</option>`).join("");
-    const row = (n, v, m, t) => `<div class="zr"><span>${n}</span><span class="fb"><i style="width:${Math.max(.6, 100 * v / m)}%"></i></span><em>${t}</em></div>`;
-    function draw(){
-      const z = Z[who], few = (z.few || [0, 0])[0], L = Object.entries(z).filter(x => x[0] !== "few").sort((a, b) => b[1][0] - a[1][0]), chi = L.reduce((n, x) => n + x[1][0], few), P = {}; (who === "all" ? C.map(c => c[0]) : [who]).forEach(k => Object.entries(D.p[k]).forEach(([n, v]) => P[n] = (P[n] || 0) + v)); const tot = Object.values(P).reduce((a, b) => a + b, 0), out = (P["Out of state"] || 0) / tot;
-      const tz = k => Object.values(Z[k] || {}).reduce((a, x) => a + x[0], 0), big = C.map(x => x[0]).reduce((a, b) => tz(b) > tz(a) ? b : a), the = t => /Loop$|Side$/.test(t) && !/ and /.test(t) ? "The " + t : t;
-      let n = 0, c = 0; while (n < L.length && c < chi * .75) c += L[n++][1][0];
-      $("zt").innerHTML = who === "all" ? `<b>${["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] || n} ZIP codes, downtown and along the north lakefront, gave ${pc(c / chi)} of the Chicago money.</b> ${nm(big)} received ${pc(tz(big) / chi)} of it.` : L.length ? `<b>${pc((P.Chicago || 0) / tot)} came from Chicago.</b> ${the(D.zn[L[0][0]])} gave the most there, ${usd(L[0][1][0])}.` : `<b>${pc((P.Chicago || 0) / tot)} came from Chicago,</b> from too few people to map.`;
-      const N = [["Chicago", "Chicago"], ["Chicago suburbs", "Suburbs"], ["Rest of Illinois", "Rest of Illinois"], ["Out of state", "Out of state"]].filter(x => P[x[0]] / tot >= .005); $("zp").innerHTML = N.map(x => row(x[1], P[x[0]], tot, pc(P[x[0]] / tot))).join("");
-      const T = L.slice(0, 9); $("zh").hidden = !T.length; $("zl").innerHTML = T.map(x => row(`<b>${esc(D.zn[x[0]] || "")}</b> ${x[0]}`, x[1][0], T[0][1][0], usd(x[1][0]))).join("");
-      if (S){ const m = $("zm"), of = q => z[q] ? STEP.find(s => z[q][0] / chi >= s[0])[1] : 0;
-        if (!m.firstChild){ m.innerHTML = `<svg viewBox="0 0 300 370" role="group" aria-label="Map of Chicago ZIP codes, darker where more of the money came from"><image href="/shape/map/under.svg" width="300" height="370"/><g>${Object.entries(S).map(([q, s]) => `<path d="${s[0]}" data-z="${q}" tabindex="0" role="button"/>`).join("")}</g></svg><p id="zi" class="zi" aria-live="polite"></p><p class="zk">${STEP.slice().reverse().map(s => `<span><i style="background:var(--sc-m${s[1]})"></i>${s[2]}</span>`).join("")}<span><i class="no"></i>Not shown</span></p>`;
-          m.querySelectorAll("path").forEach(p => { const f = () => tell(p.dataset.z); p.onclick = f; p.onfocus = f; p.onmouseenter = f; }); }
-        m.querySelectorAll("path").forEach(p => { const q = p.dataset.z, k = of(q); p.style.fill = k ? `var(--sc-m${k})` : "#fff"; p.setAttribute("aria-label", info(q).replace(/<[^>]+>/g, "")); }); $("zi").innerHTML = "Share of the Chicago money. Tap a ZIP code."; m.querySelectorAll(".on").forEach(e => e.classList.remove("on")); }
-    }
-    const info = q => { const x = Z[who][q]; return `<b>${esc(D.zn[q] || "")} ${q}</b> ${x ? `${usd(x[0])} from ${x[1]} people` : "Fewer than five givers"}`; };
-    function tell(q){ $("zi").innerHTML = info(q); $("zm").querySelectorAll("path").forEach(p => p.classList.toggle("on", p.dataset.z === q)); const p = $("zm").querySelector(".on"); if (p && document.activeElement !== p) p.parentNode.appendChild(p); }
-    sel.onchange = () => { who = sel.value; draw(); }; draw(); fetch("/progress/data/zips.json").then(r => r.json()).then(s => { S = s; draw(); }).catch(() => { $("zm").hidden = true; });
-  })();
-
   /* ---- compare ---- */
   let v = "i", at = null, two = ["", ""], picks = [], open = false;      // at = the person being read; two = head to head; picks = up to three issues
   const all = k => `<button type="button" class="tx" data-c="${k}">Everything on ${last(k)}</button>`;

@@ -549,9 +549,7 @@ def i_mvote():
     for o in pick(-1.6, 1.6, -.3, .3, 4.5, 8):
         if bb(o)[4] - bb(o)[1] < .3 and bb(o)[5] > 5.32: o.hide_render = True
     slip("bal", 0, 5.3, lambda: M.ballot(0, 0, 5.3), 2, 4.2, 1.2, 3.8)
-def i_mfrom():
-    for i, (x, y, r) in enumerate(((-2.4, .2, 1.7), (2.5, 2.2, 1.3), (1.9, -2.6, 1.3))): hop(pick(x - r, x + r, y - r, y + r, .28), (x, y, .3), up=1.0, T=6, o=-.35 * i)
-ICONS.update({k: icon(k, M.ICONS[k], a) for k, a in dict(m_from=i_mfrom, m_police=i_mpolice, m_care=i_mcare, m_school=i_mschool, m_globe=i_mglobe, m_water=i_mwater, q_shot=i_qshot, q_cops=i_qcops, q_head=i_qhead, q_flats=i_qflats, m_vs=i_mvs, m_split=i_msplit, m_fund=i_mfund, m_vote=i_mvote).items()})
+ICONS.update({k: icon(k, M.ICONS[k], a) for k, a in dict(m_police=i_mpolice, m_care=i_mcare, m_school=i_mschool, m_globe=i_mglobe, m_water=i_mwater, q_shot=i_qshot, q_cops=i_qcops, q_head=i_qhead, q_flats=i_qflats, m_vs=i_mvs, m_split=i_msplit, m_fund=i_mfund, m_vote=i_mvote).items()})
 
 if __name__ == "__main__":
     what, out = sys.argv[1], sys.argv[2]; bad = 0

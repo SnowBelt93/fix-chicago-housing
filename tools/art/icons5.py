@@ -161,16 +161,6 @@ def ballot(x, y, z, w=3.0, h=3.6):
     zz = z + h * .5; a = box(x - w * .355, y - .13, zz - .02, w * .14, .06, .17, r, bevel=0); a.rotation_euler = (0, math.radians(45), 0); b = box(x - w * .225, y - .13, zz + .1, w * .3, .06, .17, r, bevel=0); b.rotation_euler = (0, math.radians(-52), 0)
 def m_vote(): tile(); walk(0, 0, T, T); ballotbox(); ballot(0, 0, 4.0)
 
-def pin(x, y, z=.1, s=1.0, m="star"):
-    r = mat(m, rough=.4); o = cyl(x, y, z, .02 * s, 2.2 * s, r, verts=40, bevel=0, r2=1.05 * s); sphere(x, y, z + 2.75 * s, 1.3 * s, r, sub=5); sphere(x, y - 1.02 * s, z + 3.0 * s, .52 * s, "white", sub=4)
-def m_from():
-    """City blocks from above with three pins: where the gifts come from."""
-    tile(); b = mat("street", rough=.9); box(0, 0, 0, T, T, .06, b, bevel=0)
-    for i in range(4):
-        for j in range(4): box(-3.9 + i * 2.6, -3.9 + j * 2.6, .05, 2.05, 2.05, .3, mat(("#cfe0c4", "#f1ece0", "#e4eef8", "#efe6d2")[(i * 3 + j * 2) % 4], rough=.8), bevel=.08)
-    pins()
-def pins(): pin(-2.4, .2, .3, 1.15); pin(2.5, 2.2, .3, .85, "navy"); pin(1.9, -2.6, .3, .85, "navy")
-
 ICONS = {k: v for k, v in list(globals().items()) if k[:2] in ("m_", "s_", "q_") and callable(v)}
 if __name__ == "__main__":
     name, d = sys.argv[1], sys.argv[2]; size = int(sys.argv[3]) if len(sys.argv) > 3 else 256; os.makedirs(d, exist_ok=True); icons2.ICONS = ICONS
