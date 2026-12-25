@@ -82,7 +82,7 @@ I = [  # issues: key, name, what the mayor can do about it, {candidate: [(statem
   'nee': [('Bring in more revenue and lower costs, starting with the biggest recurring problems.', 'ln'), ('Wouldn’t rule out raising property taxes to pay for housing, but would want to avoid it.', 'ln_p')],
   'quinlan': [('Write a 10-year budget plan.', 'bq'), ('End special taxing districts (TIFs) that have done their job.', 'bis')],
   'pappas': [('Change the state’s TIF law so districts take in less property tax.', 'mp'), ('Go through the city’s budget and operations with a team of experts.', 'mp_b')],
-  'holberg': [('Freeze property taxes, then lower them.', 'jh_c'), ('Carry out more than 145 savings ideas before any new tax.', 'bis')],
+  'holberg': [('Freeze property taxes, then lower them.', 'jh_c'), ('Carry out more than 145 savings ideas before any new tax.', 'bis'), ('Shrink the main budget by 5% a year.', 'jh_5')],
   'ma': [('Lower property taxes for residents.', 'nbc')],
   'carter': [('Freeze property taxes until an outside audit is done, then cap increases at 2% a year.', 'bis'), ('Create an office to expose waste and fraud, with regular press conferences.', 'cw_c')],
   'cardenas': [('Replace the mayor’s 2027 taxes with $255.7 million a year in savings and a one-time bridge.', 'gc_f'), ('Let downtown’s special taxing districts (TIFs) close on time.', 'gc_t')]}),
@@ -93,7 +93,7 @@ I = [  # issues: key, name, what the mayor can do about it, {candidate: [(statem
   'johnson': [('Plans an extra $364 million payment for 2027, beyond what state law requires.', 'bj_pn'), ('Tried to cut the extra 2026 payment to $121 million. The Council kept it higher.', 'bj_pn')],
   'mendoza': [('Pay ahead on pensions whenever there’s extra money.', 'sm_f'), ('Combine pension functions and offer early buyouts.', 'sm_s')],
   'nee': [('Work with the governor and state lawmakers on a fix.', 'ln')],
-  'holberg': [('Work with unions, the Council and the state on long-term funding.', 'jh')],
+  'holberg': [('Work with unions, the Council and the state on long-term funding.', 'jh'), ('Move pension money toward cheaper index investing.', 'jh_5')],
   'carter': [('Protect retirement benefits.', 'cw')],
   'cardenas': [('Pay an extra $350 million a year, with no property tax increase.', 'gc_n')]}),
  ('police', 'Police and crime', 'The mayor picks the superintendent from a civilian commission’s finalists, and sets the police budget with the Council.', {
