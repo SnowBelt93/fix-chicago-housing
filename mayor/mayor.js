@@ -29,28 +29,52 @@
     if (CALM || !("IntersectionObserver" in window)) place(); else { let gone = false; const go = () => { if (!gone){ gone = true; place(true); } }, o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); setTimeout(go, 450); } }, {threshold: .15}); $("qt").textContent = Q[0][1]; $("qd").textContent = Q[0][2]; bar.firstChild.setAttribute("aria-pressed", "true"); o.observe($("stage")); addEventListener("beforeprint", go); }
   })();
 
-  /* ---- who pays: one kind of money at a time, one plain bar a person, largest first ---- */
+  /* ---- who pays: one kind of money at a time. By candidate, as a share of theirs, or who gave it. Largest first ---- */
   (function(){
-    const K = [["All money"], ["$150 or less", "Gifts of $150 or less"], ["Bigger gifts", "Bigger gifts from people"], ["Unions", "Unions"], ["Businesses", "Businesses and their groups"], ["Own money", "Own money, family and loans"], ["Other", "Politicians, parties and other funds"]];
-    const usd = v => v >= 999500 ? `$${(v / 1e6).toFixed(1).replace(/\.0$/, "")} million` : "$" + (v >= 1e4 ? Math.round(v / 1000) * 1000 : Math.round(v)).toLocaleString("en-US"), pct = u => u > 0 && u < .01 ? "under 1%" : Math.round(u * 100) + "%", tot = k => D.f[k].reduce((a, b) => a + b, 0), amt = (k, i) => i ? D.f[k][i - 1] : tot(k);
-    const box = $("frs"), rows = {}; let kind = 0, mode = "d";
-    C.forEach(c => { const k = c[0], d = document.createElement("details"); d.className = "fr"; const t = tot(k), L = K.slice(1).map((x, i) => [x[1], D.f[k][i]]).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]);
-      d.innerHTML = `<summary><b>${nm(k)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></b><span class="fb"><i></i></span><em></em></summary><ul class="fl">${L.map(x => `<li><span>${x[0]}</span><b>${usd(x[1])}</b><small>${pct(x[1] / t)}</small></li>`).join("")}</ul>`; rows[k] = d; box.appendChild(d); });
-    function say(R){
+    const K = [["All money"], ["$150 or less", "Gifts of $150 or less"], ["Bigger gifts", "Bigger gifts from people"], ["Unions", "Unions"], ["Businesses", "Businesses and their groups"], ["Own money", "Own money, family and loans"], ["Other", "Politicians, parties and other funds"]], CK = {3: "un", 4: "bz", 6: "ot"};
+    const usd = v => v >= 999500 ? `$${(v / 1e6).toFixed(1).replace(/\.0$/, "")} million` : "$" + (v >= 1e4 ? Math.round(v / 1000) * 1000 : Math.round(v)).toLocaleString("en-US"), pct = u => u > 0 && u < .01 ? "under 1%" : Math.round(u * 100) + "%", tot = k => D.f[k].reduce((a, b) => a + b, 0), amt = (k, i) => i ? D.f[k][i - 1] : tot(k), sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+    const WK = {"Business executives & owners (industry unspecified)": "Business owners and executives", "Not employed / homemaker / student": "Not working or in school", "Self-employed (unspecified)": "Self-employed", "Other / unclassified": "Other work", "Not reported": "Didn’t say", "Retired": "Retired"}, wk = t => WK[t] || t.replace(/ & /g, " and "), li = (t, v, cls) => `<li${cls ? ` class="${cls}"` : ""}><span${cls === "org" ? ' translate="no"' : ""}>${esc(t)}</span><b>${usd(v)}</b></li>`;
+    const box = $("frs"), who = $("fw"), rows = {}; let kind = 0, mode = "d", more = false;
+    /* everyone behind one kind of one person's money */
+    function givers(k, i){
+      const t = amt(k, i); if (i === 1) return `<p class="gp">Campaigns report these as one sum, with no names.</p>`;
+      if (i === 2){ const W = Object.entries(D.w[k]), said = W.filter(x => x[0] !== "Not reported").sort((a, b) => b[1] - a[1]), P = D.p[k], s = sum(P), n = D.n[k].pe || 0, top = said.slice(0, 6), rest = said.slice(6).reduce((a, x) => a + x[1], 0) , un = D.w[k]["Not reported"] || 0;
+        return `<p class="gp">${n.toLocaleString("en-US")} ${n === 1 ? "person" : "people"}, ${pct((P.Chicago || 0) / s)} of it from Chicago. By line of work:</p><ul class="fl g">${top.map(x => li(wk(x[0]), x[1])).join("")}${rest >= 1 ? li("Other work", rest) : ""}${un >= 1 ? li("Didn’t say", un, "dim") : ""}</ul>`; }
+      if (i === 5) return `<ul class="fl g">${Object.entries(D.o[k]).map(([n, v]) => n === "self" ? li("The candidate or their family", v) : n === "?" ? li("Loans from other people", v) : n === "?biz" ? li("Loans from a business", v) : `<li class="org"><span>Loan from <span translate="no">${esc(n)}</span></span><b>${usd(v)}</b></li>`).join("")}</ul>`;
+      const G = D.g.filter(g => g[0] === i && g[2][k] > 0).sort((a, b) => b[2][k] - a[2][k]), top = G.slice(0, 10), u = i === 4 ? D.u[k] || 0 : 0, mv = i === 6 && k === "quigley" ? t - G.reduce((a, g) => a + g[2][k], 0) : 0, big = mv > 5e5, rest = t - top.reduce((a, g) => a + g[2][k], 0) - u - (big ? mv : 0);
+      return `<ul class="fl g">${big ? li("His own fund for Congress", mv) : ""}${top.map(g => li(g[1], g[2][k], "org")).join("")}${rest >= 1 ? li(top.length ? "Everyone else" : "Small givers", rest, "dim") : ""}${u >= 1 ? li("Named after a person or family", u, "dim") : ""}</ul>`;
+    }
+    function inside(k){
+      if (kind) return givers(k, kind); const t = tot(k);
+      return `<div class="kd">${K.slice(1).map((x, i) => [x[1], D.f[k][i], i + 1]).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]).map(x => `<details><summary><span>${x[0]}</span><b>${usd(x[1])}</b><small>${pct(x[1] / t)}</small></summary>${givers(k, x[2])}</details>`).join("")}</div>`;
+    }
+    const chev = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`;
+    C.forEach(c => { const k = c[0], d = document.createElement("details"); d.className = "fr"; d.innerHTML = `<summary><b>${nm(k)}${chev}</b><span class="fb"><i></i></span><em></em></summary><div class="fi"></div>`; rows[k] = d; box.appendChild(d); });
+    /* the givers themselves, across all 14 */
+    function board(){
+      const names = o => Object.entries(o).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]), to = o => { const E = names(o), S = E.slice(0, 3).map(x => `${last(x[0])} ${usd(x[1])}`); return "To " + S.join(", ") + (E.length > 3 ? ` and ${E.length - 3} more` : ""); };
+      let G; if (kind === 2){ const W = {}; C.forEach(c => Object.entries(D.w[c[0]]).forEach(([n, v]) => { const g = W[n] = W[n] || [2, wk(n), {}]; g[2][c[0]] = v; })); G = Object.values(W).filter(g => g[1] !== "Didn’t say"); } else G = D.g.filter(g => !kind || g[0] === kind);
+      G = G.map(g => [...g, sum(g[2])]).sort((a, b) => b[3] - a[3]); const N = more ? 40 : 12, M = G[0][3];
+      who.innerHTML = G.slice(0, N).map(g => `<div class="wg"><b${kind === 2 ? "" : ' translate="no"'}>${esc(g[1])}</b><span class="fb"><i style="width:${Math.max(.6, 100 * g[3] / M)}%"></i></span><em>${usd(g[3])}</em><small>${to(g[2])}</small></div>`).join("") + (G.length > N && !more ? `<button type="button" class="tx" id="fmo">Show ${Math.min(40, G.length) - N} more</button>` : ""); if ($("fmo")) $("fmo").onclick = () => { more = true; board(); };
+      return G;
+    }
+    function say(R, G){
       const [a] = R, s = R.reduce((n, k) => n + amt(k, kind), 0), all = C.reduce((n, c) => n + tot(c[0]), 0), top = amt(a, kind);
+      if (mode === "w") return kind === 2 ? `<b>${esc(G[0][1])} gave the most of any line of work, ${usd(G[0][3])}.</b> We don’t name private people.` : `<b><span translate="no">${esc(G[0][1])}</span> gave the most, ${usd(G[0][3])}.</b>`;
       if (!kind) return top > all - top ? `<b>${nm(a)} has raised ${usd(top)},</b> more than the other ${C.length - 1} combined.` : `<b>${nm(a)} has raised the most, ${usd(top)}.</b>`;
       if (mode === "s"){ const p = pct(amt(a, kind) / tot(a)), T = R.filter(k => pct(amt(k, kind) / tot(k)) === p); return `<b>${esc(K[kind][1])}: ${p} of ${T.length > 1 ? list(T.map(k => nm(k) + "’s")) + " money" : nm(a) + "’s " + usd(tot(a))},</b> the largest share.`; }
-      return `<b>${esc(K[kind][1])}: ${usd(s)}, ${pct(s / all)} of all the money.</b> ${[, "Gifts since Oct. 1 aren’t reported yet.", "", "", "", "Loans can come from other people too.", D.f.quigley[5] > 5e5 ? "Most of Quigley’s came from his fund for Congress." : ""][kind] || ""}`;
+      return `<b>${esc(K[kind][1])}: ${usd(s)}, ${pct(s / all)} of all the money.</b> ${[, "Gifts since Oct. 1 aren’t reported yet.", "", "", "", "", ""][kind] || ""}`;
     }
     function show(move){
-      const was = Object.fromEntries(C.map(c => [c[0], rows[c[0]].getBoundingClientRect().top])), hid = Object.fromEntries(C.map(c => [c[0], rows[c[0]].hidden])), share = kind && mode === "s", val = k => share ? amt(k, kind) / tot(k) : amt(k, kind);
+      const can = {d: true, s: !!kind, w: ![1, 5].includes(kind)}; if (!can[mode]) mode = "d"; const w = mode === "w";
+      const was = Object.fromEntries(C.map(c => [c[0], rows[c[0]].getBoundingClientRect().top])), hid = Object.fromEntries(C.map(c => [c[0], rows[c[0]].hidden || box.hidden])), share = mode === "s", val = k => share ? amt(k, kind) / tot(k) : amt(k, kind);
       const R = C.map(c => c[0]).filter(k => amt(k, kind) >= 1).sort((a, b) => val(b) - val(a)), no = C.map(c => c[0]).filter(k => !R.includes(k)), M = share ? 1 : val(R[0]);
-      $("fk").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === kind)); $("fm").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === mode)); $("fm").hidden = !kind; $("fs").innerHTML = say(R);
-      R.forEach(k => { const d = rows[k]; d.hidden = false; box.appendChild(d); d.querySelector("em").textContent = share ? pct(val(k)) : usd(val(k)); d.querySelector("i").style.width = Math.max(.6, 100 * val(k) / M) + "%"; }); no.forEach(k => { rows[k].hidden = true; rows[k].open = false; });
-      $("fz").innerHTML = no.length ? `None reported: ${list(no.map(last))}.` : "";
+      $("fk").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === kind)); $("fm").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.v === mode); b.hidden = !can[b.dataset.v]; }); $("fm").hidden = !can.s && !can.w;
+      box.hidden = w; who.hidden = !w; const G = w ? board() : null; $("fs").innerHTML = say(R, G); $("fz").innerHTML = !w && no.length ? `None reported: ${list(no.map(last))}.` : ""; if (w){ if (move && !CALM) who.querySelectorAll(".wg").forEach((e, i) => e.animate([{opacity: 0, transform: "translateY(8px)"}, {opacity: 1, transform: "none"}], {duration: 260, delay: i * 22, easing: "ease-out", fill: "backwards"})); return; }
+      R.forEach(k => { const d = rows[k]; d.hidden = false; box.appendChild(d); d.querySelector("em").textContent = share ? pct(val(k)) : usd(val(k)); d.querySelector("i").style.width = Math.max(.6, 100 * val(k) / M) + "%"; if (d.dataset.k !== "" + kind){ d.dataset.k = kind; d.querySelector(".fi").innerHTML = inside(k); } }); no.forEach(k => { rows[k].hidden = true; rows[k].open = false; });
       if (move && !CALM) R.forEach(k => { const d = rows[k], y = was[k] - d.getBoundingClientRect().top; hid[k] ? d.animate([{opacity: 0}, {opacity: 1}], {duration: 350}) : Math.abs(y) > 2 && d.animate([{transform: `translateY(${y}px)`}, {transform: "none"}], {duration: 480, easing: "cubic-bezier(.3,.7,.25,1)"}); });
     }
-    $("fk").innerHTML = K.map(k => `<button type="button">${esc(k[0])}</button>`).join(""); $("fk").querySelectorAll("button").forEach((b, i) => b.onclick = () => { kind = i; show(true); }); $("fm").querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.v; show(true); });
+    $("fk").innerHTML = K.map(k => `<button type="button">${esc(k[0])}</button>`).join(""); $("fk").querySelectorAll("button").forEach((b, i) => b.onclick = () => { kind = i; more = false; show(true); }); $("fm").querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.v; more = false; show(true); });
     show(); if (!CALM && "IntersectionObserver" in window){ box.classList.add("wait"); const o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); box.classList.remove("wait"); } }, {threshold: .05}); o.observe(box); }
   })();
 
