@@ -101,6 +101,12 @@ def narrative_units(texts):
         if NO_UNITS.search(txt): return 0
     return None
 
+NEWB = re.compile(r'\b(?:CONSTRUCT|ERECT|BUILD)(?:ION)?\s+(?:OF\s+)?(?:A|AN|THE|TWO|THREE|FOUR)?\s*(?:PROPOSED\s+)?(?:NEW\s+)?(?:[A-Z0-9()-]+[\s,]+){0,6}(?:BUILDING|HOMES?|RESIDENCES?|TOWNHOMES?|DEVELOPMENT)|NEW\s+CONSTRUCTION|PROPOSED\s+(?:NEW\s+)?(?:[A-Z0-9()-]+[\s,]+){0,5}BUILDING')
+KEEPB = re.compile(r'EXISTING\s+(?:[A-Z0-9()-]+[\s,]+){0,8}BUILDINGS?\s+(?:[A-Z0-9()-]+[\s,]+){0,6}(?:REMAIN|MAINTAIN|CONVERT|BE\s+RETAINED)|(?:CONVERT|CONVERSION|REHAB\w*|LEGALIZE|ADAPTIVE)\s+(?:[A-Z0-9()-]+[\s,]+){0,10}(?:EXISTING|UNITS?)|(?:WITHIN|IN|TO)\s+(?:THE|AN|AN\s+)?\s*EXISTING\s+(?:[A-Z0-9()-]+[\s,]+){0,6}BUILDING')
+def purpose(texts):
+    txt = ' '.join(' '.join(t.get('text', '').upper() for t in texts or []).split())
+    return dict(new=bool(NEWB.search(txt)), keep=bool(KEEPB.search(txt)))
+
 def load_zoning():
     M = json.load(gzip.open(os.path.join(RAW, 'elms_zoning.json.gz')))
     tdir = os.path.join(RAW, 'elms_text')
@@ -121,7 +127,7 @@ def load_zoning():
             except Exception: texts = []
         app = re.search(r'App(?:lication)? No\.?\s*([0-9A-Z]+)', title)
         out.append(dict(rec=m.get('recordNumber'), mid=m.get('matterId'), title=title, intro=intro, final=fin, passed=passed, status=m.get('status'), sub=sub,
-                        app=app.group(1) if app else '', type1=bool(app and app.group(1).endswith('T1')), pd='Planned Development' in title,
+                        app=app.group(1) if app else '', type1=bool(app and app.group(1).endswith('T1')), pd='Planned Development' in title, **purpose(texts),
                         addrs=zoning_addresses(title), homes=narrative_units(texts) if texts else None, have_text=bool(texts)))
     return out
 
@@ -246,6 +252,10 @@ def main():
     zfollow = [[z['final'], z['homes'], str(min(j['date'] for j in z['projects'])) if z['projects'] else None,
                 min(z['homes'], sum(j['homes'] for j in z['projects'])), sum(j['homes'] for j in z['projects'] if j['stage'] == 'finished')]
                for z in sorted(Z, key=lambda z: z['final'] or '') if z['passed'] and z['homes'] and (z['final'] or '') >= '2021']
+    # the same approvals with where they are, for our own analysis (tools/stories/approved.py): record, date passed, homes, and what the
+    # application says it is for (new building / reusing the old one). Yes/no flags only: the applications name private people, so no text is kept.
+    zh = [[z['rec'], z['final'], z['homes'], int(z['new']), int(z['keep'])] for z in sorted(Z, key=lambda z: z['final'] or '') if z['passed'] and z['homes'] and (z['final'] or '') >= '2021']
+    json.dump(zh, open(os.path.join(RAW, 'zoning_homes.json'), 'w'), separators=(',', ':'))
     # time from zoning approval to first permit, for matched projects
     lags = sorted((min(j['date'] for j in z['projects']) - datetime.date.fromisoformat(z['final'])).days
                   for z in Z if z['passed'] and z['final'] and z['projects'] and z['homes'])
