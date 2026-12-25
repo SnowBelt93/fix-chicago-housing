@@ -22,19 +22,15 @@ src = lambda k: f'<a class="sl" href="{e(S[k][1])}" target="_blank" rel="noopene
 lst = lambda a: a[0] if len(a) == 1 else ', '.join(a[:-1]) + (',' if len(a) > 2 else '') + ' and ' + a[-1]
 # ---- who is paying for the campaigns (sums by type of giver, read daily by funds.py)
 FN = next((p for p in (P('tools', 'raw', 'mayor', 'funds.json'), os.path.join(ROOT, '..', 'fch-main', 'tools', 'raw', 'mayor', 'funds.json')) if os.path.exists(p)), None); F = json.load(open(FN))
-KIND = [('sm', 'Gifts of $150 or less'), ('pe', 'Bigger gifts from people'), ('un', 'Unions'), ('bz', 'Businesses and their groups'), ('ow', 'Own money, family and loans'), ('ot', 'Politicians, parties and other funds')]
-def fund(k): c = F['c'][k]; return dict(sm=c['small'], pe=c['people'], un=c['union'], bz=c['biz'], ow=c['own'] + c['loan'], ot=c['other'] + c['moved'])
-def usd(v): return f'${v / 1e6:.1f} million' if v >= 999500 else f'${round(v, -3):,.0f}' if v >= 10000 else f'${v:,.0f}'
-def frow(k):
-    f = fund(k); t = sum(f.values()); assert t > 0, k
-    seg = ''.join(f'<i class="{a}" style="flex-grow:{f[a] / t:.4f}"></i>' for a, _ in KIND if f[a] / t >= .004)
-    return f'<details class="fr"><summary><b translate="no">{e(N[k])}</b><em>{usd(t)}</em><span class="fb">{seg}</span></summary><ul class="fl">{"".join(f"""<li><i class="{a}"></i><span>{w}</span><b>{usd(f[a])}</b></li>""" for a, w in KIND if f[a] >= 1)}</ul></details>'
-sm = sum(fund(k)['sm'] for k in N) / sum(sum(fund(k).values()) for k in N); mv = {k: F['c'][k]['moved'] for k in N if F['c'][k]['moved'] > 50000}; assert set(mv) <= {'quigley'}, mv
+def fund(k): c = F['c'][k]; return [c['small'], c['people'], c['union'], c['biz'], c['own'] + c['loan'], c['other'] + c['moved']]      # small gifts, bigger gifts, unions, businesses, own money and loans, politicians and other funds
+assert all(sum(fund(k)) > 0 for k in N) and {k for k in N if F['c'][k]['moved'] > 50000} <= {'quigley'}
 mo_ = 'Jan. Feb. March April May June July Aug. Sept. Oct. Nov. Dec.'.split(); dd = lambda d: f"{mo_[int(d[5:7]) - 1]} {int(d[8:])}, {d[:4]}"
-FUND = f"""<section class="mc" id="money"><div class="sh"><img src="/shape/art/icons/m_fund.webp" alt="" width="64" height="64"><div><h2>{"Gifts of $150 or less are under 1% of the money" if sm < .0095 else f"Gifts of $150 or less are {100 * sm:.0f}% of the money"}</h2></div></div><p class="ld">Who has paid for each campaign since April 2023. Tap a name for the amounts.</p>
-<div class="key">{"".join(f'<span><i class="{a}"></i>{w}</span>' for a, w in KIND)}</div>
-<div class="frs">{"".join(map(frow, N))}</div>
-<p class="nt">Reports through {dd(F["last"])}. Small gifts made since Oct. 1 won’t show until the next reports, due Jan. 15.{f" Mike Quigley’s includes {usd(mv['quigley'])} moved from his fund for Congress." if mv else ""} Sources: <a href="https://www.publicgoodpolicy.org/who-is-funding-the-27-mayoral-race" target="_blank" rel="noopener">Institute for the Public Good</a>, <a href="https://illinoissunshine.org/mayoral-races/" target="_blank" rel="noopener">Illinois Sunshine</a>.</p></section>"""
+FUND = f"""<section class="mc" id="money"><div class="sh"><img src="/shape/art/icons/m_fund.webp" alt="" width="64" height="64"><div><h2>Who’s paying for the campaigns?</h2></div></div>
+<div class="fk" id="fk" role="group" aria-label="Kind of money"></div>
+<p class="fs" id="fs" aria-live="polite"></p>
+<div class="sc-seg" id="fm" role="group" aria-label="Show as"><button type="button" data-v="d" aria-pressed="true">Dollars</button><button type="button" data-v="s" aria-pressed="false">Share of their money</button></div>
+<div class="frs" id="frs"></div><p class="none" id="fz"></p>
+<p class="nt">State reports from April 2023 to {dd(F["last"])}. <a href="https://www.publicgoodpolicy.org/who-is-funding-the-27-mayoral-race" target="_blank" rel="noopener">Institute for the Public Good</a>, <a href="https://illinoissunshine.org/mayoral-races/" target="_blank" rel="noopener">Illinois Sunshine</a>.</p></section>"""
 SPLIT = """<section class="mc" id="split"><div class="sh"><img src="/shape/art/icons/m_split.webp" alt="" width="64" height="64"><div><h2>Where they split</h2></div></div>
 <div class="qs" id="qs" role="group" aria-label="Pick a question"></div>
 <div class="qb" id="stage"><h3 id="qt" aria-live="polite"></h3><p id="qd"></p><div class="yn2"><div class="ys"><h4>Yes <span id="cy"></span></h4><div class="tgs" id="sy"></div></div><div class="ns"><h4>No <span id="cn"></span></h4><div class="tgs" id="sn"></div></div></div>
@@ -47,7 +43,7 @@ if W:
 else: auto = []
 ch = sorted([(d, k, t_, s, '') for d, k, t_, s in Z.CH] + auto, key=lambda x: x[0], reverse=True)[:8]; URL = {c[0]: c[3] for c in C}
 CHG = f"""<section class="mc" id="changes"><h2>What changed</h2><ul class="ch">{''.join(f'<li><b>{day(d)}</b><span><b translate="no">{e(N[k])}</b> {glue(t_, src(s)) if s else e(t_) + ' ' + f"""<a class="sl" href="{e(URL[k].rstrip("/") + pg)}" target="_blank" rel="noopener">Campaign site</a>"""}</span></li>' for d, k, t_, s, pg in ch)}</ul></section>"""
-D = json.dumps(dict(c=[[k, n, j, u] for k, n, j, u in C], s=S, i=[[k, n, w, d, SHORT[k], ICON[k]] for k, n, w, d in I], q=[[ON[q[0]], *q[1:], *QI[q[0]]] for q in Q], d={k: [list(x) for x in v] for k, v in Z.DID.items()}), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+D = json.dumps(dict(c=[[k, n, j, u] for k, n, j, u in C], s=S, i=[[k, n, w, d, SHORT[k], ICON[k]] for k, n, w, d in I], q=[[ON[q[0]], *q[1:], *QI[q[0]]] for q in Q], d={k: [list(x) for x in v] for k, v in Z.DID.items()}, f={k: fund(k) for k in N}), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 T = 'Who’s running for mayor?'; DESC = 'Fourteen people are running for mayor of Chicago. See where they split, what they’ve done, who pays for their campaigns, and any two side by side.'
 open(P('mayor', 'index.html'), 'w').write(f'''<!doctype html>
 <html lang="en">
@@ -77,7 +73,7 @@ open(P('mayor', 'index.html'), 'w').write(f'''<!doctype html>
 
 <ul class="when"><li><img src="/shape/art/icons/m_vs.webp" alt="" width="64" height="64"><div><b>Jan. 25</b><span>All the candidates are invited to <a href="https://news.wttw.com/2026/12/17/wttw-news-host-chicago-mayoral-forum-featuring-all-candidates" target="_blank" rel="noopener">WTTW’s forum</a>, 8&nbsp;p.m. on Channel&nbsp;11.</span></div></li><li><img src="/shape/art/icons/m_vote.webp" alt="" width="64" height="64"><div><b>Feb. 23</b><span>Election day. <a href="/progress/decisions/city-election-2027/">How to register and vote</a>, and what else is on the ballot.</span></div></li></ul>
 
-<section class="mf"><details><summary>How we did this</summary><ul class="how"><li>Each line is our short version of something they said or did. The arrow opens the original. Last read {CHECKED}.</li><li>Everyone is in ballot order, with at most three lines an issue. “Nothing found” doesn’t mean they have no opinion.</li><li>Questions with the most people on both sides come first. “Something else” is an answer that isn’t a clear yes or no.</li><li>Campaign money comes from reports filed with the state, sorted by type of giver by the Institute for the Public Good. It starts the day after the 2023 election for mayor, so it includes money raised for other offices. Loans may be from the candidate, family or others. Totals can differ a little from the state’s because of timing.</li><li>We don’t check whether a promise would work. We don’t endorse or score anyone, and no campaign has paid for or reviewed this page.</li><li>The names come from the <a href="https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf" target="_blank" rel="noopener">Board of Elections’ list of Dec. 22</a>. Challenges could still take names off.</li><li>Joe Holberg’s answer on the employer tax comes from <a href="https://playpotus.com/il/chicago/joe-holberg" target="_blank" rel="noopener">a candidate guide</a> that quotes The Real Deal. We couldn’t open the original.</li></ul></details>
+<section class="mf"><details><summary>How we did this</summary><ul class="how"><li>Each line is our short version of something they said or did. The arrow opens the original. Last read {CHECKED}.</li><li>Everyone is in ballot order, except in the money chart, where the largest amount comes first. There are at most three lines an issue. “Nothing found” doesn’t mean they have no opinion.</li><li>Questions with the most people on both sides come first. “Something else” is an answer that isn’t a clear yes or no.</li><li>Campaign money comes from reports filed with the state, sorted by type of giver by the Institute for the Public Good. It starts the day after the 2023 election for mayor, so it includes money raised for other offices. Loans may be from the candidate, family or others. Totals can differ a little from the state’s because of timing.</li><li>We don’t check whether a promise would work. We don’t endorse or score anyone, and no campaign has paid for or reviewed this page.</li><li>The names come from the <a href="https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf" target="_blank" rel="noopener">Board of Elections’ list of Dec. 22</a>. Challenges could still take names off.</li><li>Joe Holberg’s answer on the employer tax comes from <a href="https://playpotus.com/il/chicago/joe-holberg" target="_blank" rel="noopener">a candidate guide</a> that quotes The Real Deal. We couldn’t open the original.</li></ul></details>
 <p class="fix">Something wrong or missing? Write to <a href="mailto:hello@shapechicago.city?subject=Race%20for%20mayor">hello@shapechicago.city</a> with a link.</p></section>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
@@ -86,4 +82,4 @@ open(P('mayor', 'index.html'), 'w').write(f'''<!doctype html>
 </body>
 </html>
 ''')
-print(sum(len(l) for *_, d in I for l in d.values()), 'statements', 'sites', W and W['date'], 'money', F['date'], f'small gifts {100 * sm:.2f}%')
+print(sum(len(l) for *_, d in I for l in d.values()), 'statements', 'sites', W and W['date'], 'money', F['date'])

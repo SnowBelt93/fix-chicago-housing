@@ -29,8 +29,30 @@
     if (CALM || !("IntersectionObserver" in window)) place(); else { let gone = false; const go = () => { if (!gone){ gone = true; place(true); } }, o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); setTimeout(go, 450); } }, {threshold: .15}); $("qt").textContent = Q[0][1]; $("qd").textContent = Q[0][2]; bar.firstChild.setAttribute("aria-pressed", "true"); o.observe($("stage")); addEventListener("beforeprint", go); }
   })();
 
-  /* ---- who pays: each bar fills once, left to right, when it comes on screen ---- */
-  if (!CALM && "IntersectionObserver" in window){ const o = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; o.unobserve(e.target); e.target.animate([{clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0 0 0)"}], {duration: 900, easing: "cubic-bezier(.22,.8,.24,1)"}); }), {threshold: .6}); document.querySelectorAll(".my .fb").forEach(b => o.observe(b)); }
+  /* ---- who pays: one kind of money at a time, one plain bar a person, largest first ---- */
+  (function(){
+    const K = [["All money"], ["$150 or less", "Gifts of $150 or less"], ["Bigger gifts", "Bigger gifts from people"], ["Unions", "Unions"], ["Businesses", "Businesses and their groups"], ["Own money", "Own money, family and loans"], ["Other", "Politicians, parties and other funds"]];
+    const usd = v => v >= 999500 ? `$${(v / 1e6).toFixed(1).replace(/\.0$/, "")} million` : "$" + (v >= 1e4 ? Math.round(v / 1000) * 1000 : Math.round(v)).toLocaleString("en-US"), pct = u => u > 0 && u < .01 ? "under 1%" : Math.round(u * 100) + "%", tot = k => D.f[k].reduce((a, b) => a + b, 0), amt = (k, i) => i ? D.f[k][i - 1] : tot(k);
+    const box = $("frs"), rows = {}; let kind = 0, mode = "d";
+    C.forEach(c => { const k = c[0], d = document.createElement("details"); d.className = "fr"; const t = tot(k), L = K.slice(1).map((x, i) => [x[1], D.f[k][i]]).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]);
+      d.innerHTML = `<summary><b>${nm(k)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></b><span class="fb"><i></i></span><em></em></summary><ul class="fl">${L.map(x => `<li><span>${x[0]}</span><b>${usd(x[1])}</b><small>${pct(x[1] / t)}</small></li>`).join("")}</ul>`; rows[k] = d; box.appendChild(d); });
+    function say(R){
+      const [a] = R, s = R.reduce((n, k) => n + amt(k, kind), 0), all = C.reduce((n, c) => n + tot(c[0]), 0), top = amt(a, kind);
+      if (!kind) return top > all - top ? `<b>${nm(a)} has raised ${usd(top)},</b> more than the other ${C.length - 1} combined.` : `<b>${nm(a)} has raised the most, ${usd(top)}.</b>`;
+      if (mode === "s"){ const p = pct(amt(a, kind) / tot(a)), T = R.filter(k => pct(amt(k, kind) / tot(k)) === p); return `<b>${esc(K[kind][1])}: ${p} of ${T.length > 1 ? list(T.map(k => nm(k) + "’s")) + " money" : nm(a) + "’s " + usd(tot(a))},</b> the largest share.`; }
+      return `<b>${esc(K[kind][1])}: ${usd(s)}, ${pct(s / all)} of all the money.</b> ${[, "Gifts since Oct. 1 aren’t reported yet.", "", "", "", "Loans can come from other people too.", D.f.quigley[5] > 5e5 ? "Most of Quigley’s came from his fund for Congress." : ""][kind] || ""}`;
+    }
+    function show(move){
+      const was = Object.fromEntries(C.map(c => [c[0], rows[c[0]].getBoundingClientRect().top])), hid = Object.fromEntries(C.map(c => [c[0], rows[c[0]].hidden])), share = kind && mode === "s", val = k => share ? amt(k, kind) / tot(k) : amt(k, kind);
+      const R = C.map(c => c[0]).filter(k => amt(k, kind) >= 1).sort((a, b) => val(b) - val(a)), no = C.map(c => c[0]).filter(k => !R.includes(k)), M = share ? 1 : val(R[0]);
+      $("fk").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === kind)); $("fm").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === mode)); $("fm").hidden = !kind; $("fs").innerHTML = say(R);
+      R.forEach(k => { const d = rows[k]; d.hidden = false; box.appendChild(d); d.querySelector("em").textContent = share ? pct(val(k)) : usd(val(k)); d.querySelector("i").style.width = Math.max(.6, 100 * val(k) / M) + "%"; }); no.forEach(k => { rows[k].hidden = true; rows[k].open = false; });
+      $("fz").innerHTML = no.length ? `None reported: ${list(no.map(last))}.` : "";
+      if (move && !CALM) R.forEach(k => { const d = rows[k], y = was[k] - d.getBoundingClientRect().top; hid[k] ? d.animate([{opacity: 0}, {opacity: 1}], {duration: 350}) : Math.abs(y) > 2 && d.animate([{transform: `translateY(${y}px)`}, {transform: "none"}], {duration: 480, easing: "cubic-bezier(.3,.7,.25,1)"}); });
+    }
+    $("fk").innerHTML = K.map(k => `<button type="button">${esc(k[0])}</button>`).join(""); $("fk").querySelectorAll("button").forEach((b, i) => b.onclick = () => { kind = i; show(true); }); $("fm").querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.v; show(true); });
+    show(); if (!CALM && "IntersectionObserver" in window){ box.classList.add("wait"); const o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); box.classList.remove("wait"); } }, {threshold: .05}); o.observe(box); }
+  })();
 
   /* ---- compare ---- */
   let v = "i", at = null, two = ["", ""], picks = [], open = false;      // at = the person being read; two = head to head; picks = up to three issues

@@ -544,7 +544,7 @@ def i_msplit():
 def i_mfund():
     g = mat("#f0b323", rough=.35, metal=.35)
     def c(): o = M.cyl(0, 0, 5.7, 1.0, .32, g, verts=32, bevel=.03); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, 0, 6.7)
-    slip("coin", 0, 5.68, c, 2.6, 3.2, .6, 2.3)
+    slip("coin", 0, 5.95, c, 2.4, 3.2, .6, 2.3); front(-2, "fgl", lo=5.3)
 def i_mvote():
     for o in pick(-1.6, 1.6, -.3, .3, 4.5, 8):
         if bb(o)[4] - bb(o)[1] < .3 and bb(o)[5] > 5.32: o.hide_render = True

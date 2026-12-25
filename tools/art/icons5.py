@@ -1,6 +1,6 @@
 """Clay icons for the race for mayor's issues that the older sets don't cover. Same tile, light and framing as icons2.py. No text, no real badges.
     python3.11 tools/art/icons5.py <name|all|a,b> <outdir> [size]"""
-import sys, os, math
+import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from kit import *
@@ -144,10 +144,13 @@ def m_split():
     for z, s, c in ((5.7, 1, "#2b5da0"), (3.6, -1, "#e09a2b")):
         import clay; pts = [(-1.6 * s, .0), (2.6 * s, .0), (3.9 * s, .8), (2.6 * s, 1.6), (-1.6 * s, 1.6)]; o = clay.prism(pts if s > 0 else pts[::-1], 0, .42, mat(c, rough=.45), bevel=.06); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, .1, z)
 def jar():
-    g = mat("#f0b323", rough=.35, metal=.35)
-    for k in range(8): a = k * 2.4; cyl(math.cos(a) * .95, math.sin(a) * .95, .35 + (k % 4) * .42, .92, .3, g, verts=28, bevel=.03)
-    cyl(0, 0, .1, 2.5, 5.0, mat("#e9f4fb", rough=.03, spec=.5, alpha=.05), verts=56, bevel=.1); cyl(0, 0, 5.1, 2.15, .55, mat("#d7dbe0", rough=.3, metal=.6), verts=56, bevel=.05); cyl(0, 0, 5.62, 1.3, .06, mat("ink", rough=.6), verts=40, bevel=0)
-    import clay; clay.star(0, -2.62, 2.7, r=1.0, m="star", thick=.16)
+    g, g2 = mat("#f0b323", rough=.35, metal=.35), mat("#d99a1c", rough=.4, metal=.3); r = random.Random(4)
+    for lay in range(7):                                                                                # packed with coins two thirds of the way up
+        for k in range(7): a = k * math.tau / 6 + lay * .5; R = 0 if k == 6 else 1.72; o = cyl(math.cos(a) * R, math.sin(a) * R, .3 + lay * .5, .98, .4, g if (k + lay) % 3 else g2, verts=28, bevel=.04)
+    cyl(0, 0, .1, 3.0, 5.4, mat("#cfe6f3", rough=.04, spec=.6, alpha=.13), verts=64, bevel=.12); cyl(0, 0, .06, 3.06, .26, mat("#a9cfe4", rough=.1), verts=64, bevel=.05)
+    import clay; w = mat("#2b5da0", rough=.4)
+    for k in range(40): a = k * math.tau / 40; b = box(math.cos(a) * 2.72, math.sin(a) * 2.72, 5.35, .5, .62, .62, w, bevel=.03, rot=a + math.pi / 2)      # a ring for a lid, open in the middle
+    clay.star(0, -3.12, 2.9, r=1.15, m="star", thick=.18)
 def m_fund(): tile(); walk(0, 0, T, T); jar()
 def ballotbox(x=0, y=0, w=6.6, d=4.6, h=4.6):
     import clay; box(x, y, .1, w, d, h, mat("#2b5da0", rough=.5), bevel=.14); box(x, y, h + .1, w + .5, d + .5, .55, mat("#f4f6f8", rough=.45), bevel=.1); box(x, y, h + .66, w * .62, .42, .03, "ink", bevel=0); clay.star(x, y - d / 2 - .1, h * .52, r=h * .27, m="star", thick=.22)
