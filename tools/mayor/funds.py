@@ -2,7 +2,8 @@
 Source: campaign reports filed with the Illinois State Board of Elections, sorted by type of giver by the Institute for the Public Good (publicgoodpolicy.org).
 Counted from April 5, 2023, the day after the last election for mayor, the same for everyone. Left out: interest and refunds. Money moved in from a person's own older committees (a congressional fund, say) is kept apart as 'moved'.
 Small gifts ($150 or less) are only reported as one sum per quarter, so they come from the quarterly reports.
-Only sums are kept. No giver's name is stored or printed. Checked against the totals on illinoissunshine.org/mayoral-races, which are saved beside them.
+Unions, businesses and political groups are named, as in the public filings. People never are: gifts from people are kept only as sums by line of work and by place, and a business that
+carries a person's full name, a family or a trust is counted but not named (named_after_person). Checked against the totals on illinoissunshine.org/mayoral-races, which are saved beside them.
 George Cardenas has two committees; the other site counts one, so his total here is higher.
 Output: tools/raw/mayor/funds.json, in dollars."""
 import collections, html, json, os, re, urllib.request
@@ -37,22 +38,37 @@ for c in D['committees'].values():                                              
     for p in c['periods']:
         if w and p[0] >= '2023-04-01': S[w]['small'] += float(p[2] or 0)
 print('moved', {w: dict(v) for w, v in MC.items()})
-
-# ---- one-off look at how organizations are recorded (organizations only, never people)
-O = collections.defaultdict(collections.Counter); sub = collections.Counter(); ind = collections.Counter(); geo = collections.Counter(); occ = collections.Counter()
+# ---- who the organizations are
+FIRST = set("""aaron adam adrian agnes al alan albert alex alexander alexis alfred alice alicia allan allen allison alma alvin amanda amber amy ana andre andrea andrew andy angel angela anita ann anna anne annie anthony antonio april arlene arnold arthur ashley audrey barbara barry beatrice becky ben benjamin bernard bernice bertha beth betty beverly bill billy bob bobby bonnie brad bradley brandon brenda brent brett brian brittany bruce bryan calvin carl carla carlos carmen carol caroline carolyn carrie cassandra catherine cathy cecil chad charles charlene charlie charlotte cheryl chester chris christian christina christine christopher cindy claire clara clarence claude clayton clifford clifton clinton clyde connie constance corey cory craig cristina crystal curtis cynthia dale dan dana daniel danielle danny darlene darrell darren dave david dawn dean deanna deborah debbie debra delores denise dennis derek derrick diana diane dolores don donald donna dora doris dorothy doug douglas duane dustin dwayne dwight earl ed eddie edgar edith edna eduardo edward edwin eileen elaine eleanor elizabeth ella ellen elmer elsie emily emma eric erica erik erika erin ernest esther ethel eugene eva evelyn felicia felix fernando florence floyd frances francis francisco frank franklin fred frederick gabriel gail gary gene george gerald geraldine gilbert gina gladys glen glenn gloria gordon grace greg gregory guy gwendolyn harold harry harvey heather hector heidi helen henry herbert herman holly howard hugh ida irene isaac ivan jack jackie jacob jacqueline jaime james jamie jan jane janet janice jared jason jay jean jeanette jeff jeffery jeffrey jennifer jeremy jerome jerry jesse jessica jessie jesus jill jim jimmie jimmy jo joan joann joanne joe joel john johnnie johnny jon jonathan jordan jorge jose joseph josephine joshua joy joyce juan juanita judith judy julia julian julie june justin karen karl katherine kathleen kathryn kathy katie keith kelly ken kenneth kent kevin kim kimberly kirk kristen kristin kurt kyle larry latoya laura lauren laurie lawrence leah lee leo leon leonard leroy leslie lester lewis lillian linda lisa lloyd lois lonnie loretta lori lorraine louis louise lucille lucy luis lynn mabel manuel marc marcia marcus margaret maria marian marie marilyn mario marion marjorie mark marlene marsha marshall martha martin marvin mary mathew matt matthew maureen maurice max maxine megan melanie melinda melissa melvin michael micheal michele michelle miguel mike mildred milton minnie miriam misty mitchell monica morris myrtle nancy naomi natalie nathan nathaniel neil nelson nicholas nick nicole nina nora norma norman olga oliver oscar pamela patricia patrick patsy paul paula pauline pedro peggy penny perry pete peter phil philip phillip phyllis priscilla rachel ralph ramon ramona randall randy raul ray raymond rebecca regina renee ricardo richard rick ricky rita rob robert roberta roberto robin rodney roger roland ron ronald ronnie rosa rose rosemary ross roy ruben ruby russell ruth ryan sally sam samantha samuel sandra sara sarah scott sean sergio seth shannon sharon shawn sheila shelly sherri sherry shirley sidney sonia stacey stacy stanley stella stephanie stephen steve steven sue susan suzanne sylvia tamara tammy tanya tara ted teresa terrance terrence terri terry thelma theodore theresa thomas tiffany tim timothy tina todd tom tommy toni tony tracey tracy travis troy tyler tyrone valerie vanessa velma vera vernon veronica vicki vickie victor victoria vincent viola violet virginia vivian wade wallace walter wanda warren wayne wendy wesley willard william willie wilma yolanda yvonne zachary""".split())
+OKFIRST = {'grant', 'jordan'}                                                   # words that are also places
+def named_after_person(n):
+    w = re.findall(r"[a-z]+", n.lower().replace("'s", '')); t = set(w)
+    if t & {'family', 'trust', 'estate', 'esq', 'dds', 'md', 'cpa', 'attorney', 'personal'} or re.search(r'law offices? of|\bm\.?d\.?\b|\bd\.?d\.?s\b|\brevocable\b', n.lower()): return True
+    f = [x for x in w if x in FIRST and x not in OKFIRST]; other = [x for x in w if x not in FIRST and x not in {'llc', 'inc', 'ltd', 'co', 'corp', 'pc', 'the', 'and', 'of', 'group', 'company', 'associates', 'llp', 'lp', 'p', 'c'} and len(x) > 1]
+    return bool(f) and (len(other) <= 1 or len(f) > 1)
+ALIAS = [(r'^i\.?p\.?a\.?c\.?e', 'Illinois Education Association (IPACE)'), (r'plumbers (local union|lu) 130', 'Chicago Journeymen Plumbers Local 130'), (r'ibew illinois', 'IBEW Illinois PAC'), (r'^car of illinois|automobile dealers association', 'Illinois Automobile Dealers Association'), (r'realtor pac', 'Illinois Realtors PAC'), (r'latino leadership council', 'Latino Leadership Council'), (r'^drive committee', 'Teamsters DRIVE Committee'), (r'^raja for|friends of raja', 'Raja for Illinois')]
+clean = lambda n: next((v for k, v in ALIAS if re.search(k, n, re.I)), re.sub(r'\s+', ' ', re.sub(r',? (LLC|L\.L\.C\.?|Inc\.?|LTD\.?|Ltd\.?|LLP|P\.?C\.?|Corp\.?)$', '', n.strip(), flags=re.I)).strip(' ,'))
+OK = dict(labor='un', biz='bz', cand='ot', party='ot', issue='ot'); nm = {}; ORG = collections.defaultdict(collections.Counter); WORK = collections.defaultdict(collections.Counter); GEO = collections.defaultdict(collections.Counter); OWN = collections.defaultdict(collections.Counter); CNT = collections.defaultdict(lambda: collections.defaultdict(set)); hid = collections.Counter()
+votes = collections.defaultdict(collections.Counter)
+for r in D['rows']: votes[val(r, 'donor_id')][str(val(r, 'donor'))] += 1
 for r in D['rows']:
     if str(val(r, 'date')) < SINCE: continue
-    c = str(val(r, 'cat')); a = float(val(r, 'amt') or 0); sub[(c, str(val(r, 'sub')))] += a
-    if c == 'ind': ind[str(val(r, 'industry'))] += a; geo[str(val(r, 'geo'))] += a
-    if c in ('labor', 'biz', 'cand', 'party', 'issue'): O[c][str(val(r, 'donor'))] += a
-    if c == 'biz': occ[str(val(r, 'industry'))] += a
-print('SUBS', {str(k): round(v) for k, v in sub.most_common(60)}); print('IND', {k: round(v) for k, v in ind.most_common(40)}); print('GEO', {k: round(v) for k, v in geo.most_common(12)}); print('BIZIND', {k: round(v) for k, v in occ.most_common(40)})
-for c in O: print('ORG', c, len(O[c]), [(k, round(v)) for k, v in O[c].most_common(45)])
+    c, w, a = str(val(r, 'cat')), who.get(str(val(r, 'cand'))), float(val(r, 'amt') or 0); full = votes[val(r, 'donor_id')].most_common(1)[0][0]
+    if c in OK:
+        CNT[w][OK[c]].add(val(r, 'donor_id'))
+        if c == 'biz' and (named_after_person(full) or named_after_person(str(val(r, 'donor')))): hid[val(r, 'donor_id')] += a; continue
+        ORG[(OK[c], clean(full))][w] += a
+    elif c == 'ind': WORK[w][str(val(r, 'industry'))] += a; GEO[w][str(val(r, 'geo'))] += a; CNT[w]['pe'].add(val(r, 'donor_id'))
+    elif c == 'self': OWN[w]['self'] += a
+    elif c == 'loan': n = str(val(r, 'donor')); OWN[w][clean(n) if str(val(r, 'sub')) == 'biz' and not named_after_person(n) else '?biz' if str(val(r, 'sub')) == 'biz' else '?'] += a
+orgs = [[k, n, {w: round(v) for w, v in c.items()}] for (k, n), c in ORG.items() if sum(c.values()) >= 2500]; orgs.sort(key=lambda o: -sum(o[2].values()))
+print('organizations named', len(orgs), {k: (sum(o[0] == k for o in orgs), round(sum(sum(o[2].values()) for o in orgs if o[0] == k))) for k in ('un', 'bz', 'ot')}, 'businesses counted but not named', len(hid), round(sum(hid.values())))
+print('NAMED', [(o[0], o[1], sum(o[2].values())) for o in orgs]); print('OWN', {w: dict(v) for w, v in OWN.items()})
 h = get('https://illinoissunshine.org/mayoral-races/'); x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h[h.find('Funds Raised'):]))); SUN = {}
 for m in KEYS:
     q = re.search(r'[A-Z][\w.]* ' + m.capitalize() + r'(?: \(i\))? \$([\d,]+\.\d\d)', x)
     if q: SUN[m] = round(float(q.group(1).replace(',', '')))
 now = datetime.now(timezone(timedelta(hours=-6))).strftime('%Y-%m-%d')
-R = dict(date=now, since=SINCE, last=last, c={m: dict(total=round(sum(S[m].values())), **{k: round(S[m][k]) for k in ('small', 'people', 'own', 'loan', 'union', 'biz', 'other')}, moved=round(M[m]), givers=len(N[m])) for m in KEYS}, check=SUN)
+R = dict(date=now, since=SINCE, last=last, c={m: dict(total=round(sum(S[m].values())), **{k: round(S[m][k]) for k in ('small', 'people', 'own', 'loan', 'union', 'biz', 'other')}, moved=round(M[m]), givers=len(N[m])) for m in KEYS}, check=SUN, orgs=orgs, count={m: {k: len(v) for k, v in CNT[m].items()} for m in KEYS}, work={m: {k: round(v) for k, v in WORK[m].most_common()} for m in KEYS}, place={m: {k: round(v) for k, v in GEO[m].most_common()} for m in KEYS}, own={m: {k: round(v) for k, v in OWN[m].most_common()} for m in KEYS})
 for m, v in R['c'].items(): print(m, v, 'state site:', SUN.get(m))
-os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(R, open(OUT, 'w'), indent=1)
+os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(R, open(OUT, 'w'), separators=(',', ':'))
