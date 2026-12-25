@@ -1,0 +1,16 @@
+# Campaign money for the race for mayor (tools/mayor/funds*.py). Totals by type only: no donor names are stored or printed.
+name: Mayor funds
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/mayor/funds*.py', '.github/workflows/mayor-funds.yml']
+permissions:
+  contents: write
+jobs:
+  funds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/mayor/funds_probe.py
