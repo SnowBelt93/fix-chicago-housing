@@ -18,7 +18,7 @@ TODAY = datetime.date.today()
 
 # --- goal (same numbers as the game's normal mode; see index.html TARGETS / CLAUDE.md "Baseline") -------------
 # Baseline = homes this tracker counts as permitted in the last full year (2025: 3,916), set in main().
-# (The game uses TRD's ~4,900 approvals; Kyle chose the tracker's own permit count here, Oct 18, 2026.)
+# (The game uses TRD's ~4,900 approvals; the owner chose the tracker's own permit count here, Oct 18, 2026.)
 CITY_GAP_NOW = 54141         # Chicago's share (32.7%) of Up for Growth's metro shortage
 CITY_GAP_GROWTH = 2862       # Chicago's share of the metro shortage's yearly growth
 GOAL_YEARS = 15              # 2026-2041

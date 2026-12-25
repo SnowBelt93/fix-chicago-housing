@@ -252,7 +252,7 @@ SHORT = {'homegrown': 'Up to $70,000', 'dpp': 'Up to $10,000', 'ihda': 'Up to $1
   'iahtc': 'Donors get 50% back as a state credit', 'ahp': 'Up to $2 million', 'ilhtc': 'Up to $3 million', 'oz': 'Federal tax break for investors', 'missing': '$1 lots plus up to $150,000 a home'}
 REMIND = {'hrp': [3, 1, 'Registration has opened in March for about two weeks.'], 'ehrp': [11, 1, 'It has opened at the start of November each winter.'], 'dpp': [1, 19, 'The 2027 round opens Jan. 19.'], 'rap': [2, 1, 'The city said to check back in February 2027.'],
   'liheap': [10, 1, 'Applications open Oct. 1.'], 'ahp': [5, 1, "FHLBank Chicago opened its 2026 round May 4."]}
-# Kyle, Nov. 14, 2026: the site leaves out money for building or financing housing (it's too close to his day job).
+# The owner, Nov. 14, 2026: the site leaves out money for building or financing housing (it's too close to his day job).
 # Programs only for developers and nonprofits drop out; mixed ones keep their other roles.
 NO_DEV = {'developer', 'nonprofit'}
 DROP = {'clihtf', 'ahsap', 'ilhtc'}   # landlord-side affordable housing finance and the historic rehab credit
