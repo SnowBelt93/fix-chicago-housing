@@ -32,16 +32,25 @@ for p in P:
     if b: b['more'].append(p)
     else: p['more'] = [p]; B.append(p)
 B = [b for b in B if any(q['strong'] for q in b['more']) and any(q['ms'] in ('COMPLETE', 'CERTIFICATE OF OCCUPANCY ISSUED') or 'TEMPORARY OR PARTIAL OCCUPANCY' in q['ms'] for q in b['more'])]
+# Second check, by hand (Dec. 25, 2026): every building with no license today was compared with Cook County's 2022 building outlines, the businesses OpenStreetMap
+# shows inside each outline, and leasing pages for the largest ones.
+DROP = {('410', 'WABASH'): 'never built; the land was for sale in Oct. 2025', ('1135', 'WINONA'): 'only the foundation permit is finished', ('41', '87TH'): 'shops only, no homes', ('5160', 'PULASKI'): 'shops only, no homes', ('2823', 'BELMONT'): 'an office, not a shop'}
+SEEN = {('750', 'HUDSON'), ('3912', 'DAMEN'), ('6355', 'WAYNE'), ('930', 'ALTGELD'), ('2918', 'LAKEWOOD'), ('811', 'AGATITE'), ('1531', 'HOWARD'), ('2706', 'LINCOLN'), ('1827', 'MILWAUKEE'), ('3151', '103RD'), ('60', 'BENTON'), ('1218', 'BELMONT'),
+        ('4713', 'WESTERN'), ('5753', 'BROADWAY'), ('2623', 'FULLERTON'), ('15', 'ELIZABETH'), ('6', 'CARPENTER'), ('2407', 'EASTWOOD'), ('1419', 'WABASH'), ('2559', 'SOUTHPORT'), ('1767', 'MILWAUKEE'), ('3118', 'GREENVIEW')}   # a business is on the map there
+# the only license could belong to the building next door or across the street: left out of the count entirely
+UNSURE = {('1018', 'LARRABEE'), ('4211', 'ELSTON'), ('4720', 'SHERIDAN'), ('1606', 'ASHLAND'), ('2031', 'BELMONT'), ('1550', 'CLARK'), ('2024', 'IRVING PARK'), ('943', 'DAMEN'), ('3120', 'BROADWAY')}
+B = [b for b in B if (str(b['n']), b['s']) not in DROP and (str(b['n']), b['s']) not in UNSURE]
 def homes(t):
     u = [int(x) for x in re.findall(r'(\d{1,3})[ -]*(?:\([^)]*\) *)?(?:NEW |RESIDENTIAL |APARTMENT |RENTAL )*(?:D\.? ?U|DWELL|RESIDEN|UNIT|APART)', t)]
     return max(u) if u else 0
 # licenses: storefront kinds only
 SKIP = re.compile(r'Special Event|Peddler|Home Occupation|Home Repair|Chauffeur|Shared Housing|Bed-And|Itinerant|Residential Real|Garage|Valet|Mobile|Vending|Sign|Not.For.Profit Club|Raffle|Pop-Up|Broker|Expediter|Caterer.s Registration|Weights|Booting|Scavenger|Commercial Passenger', re.I)
+UPSTAIRS = re.compile(r'^(?!.*\b(?:1ST|GROUND|STORE|LL)\b).* (?:APT |#)?(?:[2-9]\d\d|[1-9]\d{3})[A-Z]?$|^(?!.*\b(?:1ST|GROUND)\b).* (?:[2-9]|[1-9]\d)(?:ND|RD|TH)(?: FL(?:OOR)?)?$')   # an apartment or office upstairs isn't the shop
 AL, G, kinds = collections.defaultdict(list), collections.defaultdict(list), collections.Counter()
 SL = {}
 for f in ('record/biz_licenses_2014_18.csv.gz', 'record/biz_licenses.csv.gz'):
     for r in rd(f):
-        if SKIP.search(r['license_description']) or re.search('Home Occupation|Vending|Residential Property', r['business_activity'] or '') or not r['license_start_date'] or not r['expiration_date']: continue
+        if SKIP.search(r['license_description']) or re.search('Home Occupation|Home Based|Vending|Residential Property|Vacation Rental|Acquisition and Improvement|Property Management|Real Estate Manag', r['business_activity'] or '') or UPSTAIRS.search(r['address']) or not r['license_start_date'] or not r['expiration_date']: continue
         k = (r['address'], r['license_description'], r['business_activity']); a, z = r['license_start_date'][:10], r['expiration_date'][:10]
         if r['license_status'] in ('AAC', 'REV') and r['license_status_change_date']: z = min(z, r['license_status_change_date'][:10])
         q = SL.get(k)
@@ -63,6 +72,7 @@ def around(x, y, R):
                 if D <= R: yield D, q
 # things to compare against
 I = json.load(gzip.open(os.path.join(RAW, 'record/src/idot_aadt.json.gz')))['rows']
+I = [r for r in I if not re.search(r'CONNECTR|EXPWY|EXPY|RAMP|TOLL|SKYWAY|LAKE ?SHORE', (r[0] or '').upper())]   # cars on an expressway don't pass the shop
 I = [(r[0], r[1], r[2], LineString([(a * KX, b * KY) for a, b in r[3]])) for r in I if r[2] and len(r[3]) > 1]; IT = STRtree([r[3] for r in I])
 PS = [wkt.loads(r['the_geom']) for r in rd('record/pedstreets.csv.gz')]; PT = STRtree(PS)
 bus = []
@@ -115,7 +125,7 @@ for b in B:
     c = {l: w for l, w in c.items() if l[0] >= d0}
     pt = Point(x, y); tr = [(I[i][3].distance(pt), I[i]) for i in IT.query(pt.buffer(60))]; main = max((q for q in tr if q[0] <= 45), key=lambda q: q[1][2], default=None)
     ll = Point(x / KX, y / KY)
-    rows.append(dict(addr=f"{b['n']} {b['dir']} {b['st']}", d=d0, homes=u, ca=names.get(int(float(b['ca'] or 0)), '?'), x=x, y=y, t=t, lic=sorted(c), how=sorted(set(c.values())), ever=bool(c), now=any(l[1] >= NOW for l in c),
+    rows.append(dict(addr=f"{b['n']} {b['dir']} {b['st']}", d=d0, homes=u, ca=names.get(int(float(b['ca'] or 0)), '?'), x=x, y=y, t=t, lic=sorted(c), how=sorted(set(c.values())), seen=(str(b['n']), b['s']) in SEEN, ever=bool(c) or (str(b['n']), b['s']) in SEEN, now=any(l[1] >= NOW for l in c) or (str(b['n']), b['s']) in SEEN,
         first=min((l[0] for l in c), default=None), cars=main[1][2] if main else 0, road=main[1][0] if main else None,
         ped=any(PS[i].distance(ll) * KY < 25 for i in PT.query(ll.buffer(.001))), zone=next((Z[i]['properties']['zone_class'] for i in ZT.query(ll) if zg[i].contains(ll)), '?'),
         near=len({(round(q[0] / 4), round(q[1] / 4)) for D, q in around(x, y, 200) if D > max(25, R) and q[2][1] >= NOW}),

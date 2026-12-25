@@ -106,7 +106,7 @@ HTML = f'''<!doctype html>
 
 <section class="tell nx"><div><h2>Some homes don’t need a vote at all</h2>
 <p>Today’s zoning already allows about 110,000 homes on empty private lots outside downtown, mostly on the South and West sides. What does it allow on your block?</p>
-<p class="go"><a class="sc-btn primary" href="/lot/">Check your address</a><a class="sc-btn" href="/stories/two-flats/">Next story: the two-flats</a></p></div><img src="/shape/art/learn/cards/zoning.webp" alt="" loading="lazy" decoding="async"></section>
+<p class="go"><a class="sc-btn primary" href="/lot/">Check your address</a><a class="sc-btn" href="/stories/shops/">Next story: the empty shops</a></p></div><img src="/shape/art/learn/cards/zoning.webp" alt="" loading="lazy" decoding="async"></section>
 
 <section class="tell nums" id="numbers"><h2>All the numbers</h2>
 <details><summary>By size of the plan</summary><div class="nb">{table(['Homes planned'] + HD[1:], [[a, *g(i), sum(g(i))] for i, a in enumerate(sizes)])}</div></details>

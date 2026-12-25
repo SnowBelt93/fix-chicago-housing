@@ -150,7 +150,7 @@ addEventListener("DOMContentLoaded", () => {
   function edges(){ const n = document.querySelector(".sc-nav"); if (!n) return; const over = n.scrollWidth > n.clientWidth + 2;
     n.classList.toggle("more-r", over && n.scrollLeft + n.clientWidth < n.scrollWidth - 4); n.classList.toggle("more-l", over && n.scrollLeft > 4); }
   function f(){ const n = document.querySelector(".sc-nav"), a = n && n.querySelector('[aria-current="page"]'); if (!n) return;
-    n.addEventListener("scroll", edges, {passive:true}); addEventListener("resize", edges);
+    n.addEventListener("scroll", edges, {passive:true}); addEventListener("resize", edges); if (window.ResizeObserver) new ResizeObserver(edges).observe(n);
     // only scroll when the current tab would be cut off, and then just enough to show it (so "Simulators" stays in view when it can)
     if (a && n.scrollWidth > n.clientWidth){ const L = a.offsetLeft - n.offsetLeft, R = L + a.offsetWidth; if (R > n.clientWidth - 8) n.scrollLeft = R - n.clientWidth + 16; } edges(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); })();
@@ -193,7 +193,7 @@ addEventListener("DOMContentLoaded", () => {
   window.scShowAds = () => load().then(render);
   const FOOT = [["Simulators", [["/housing/","Housing"],["/transit/","Transit"],["/budget/","Budget"],["/pensions/","Pensions"],["/bears/","Bears stadium"],["/plans/","Plans people made"]]],
     ["Your address", [["/lot/","Zoning and rules"],["/grants/","Grants and help"]]],
-    ["Follow along", [["/stories/two-flats/","Stories"],["/progress/","Progress"],["/progress/projects/","Big projects"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
+    ["Follow along", [["/stories/","Stories"],["/progress/","Progress"],["/progress/projects/","Big projects"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
     ["About", [["/about/","About this site"],["/press/","For media"],["/support/","Support"],["/privacy/","Privacy"],["/terms/","Terms"]]]];
   function footer(){
     /* the shared footer: <footer class="sc-foot" data-sc-foot>Not affiliated…</footer> keeps its line and gets the brand,

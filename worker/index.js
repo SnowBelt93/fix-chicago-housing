@@ -344,7 +344,7 @@ export class Community {
 
   bearsPick(b, who, day){
     const site = String(b.site || ""), lon = Math.round(+b.lon * 1000) / 1000, lat = Math.round(+b.lat * 1000) / 1000;
-    if (!/^(hammond|arlington|southworks|lakefront|soldier|reese|pin)$/.test(site) || !(lon > -88.6 && lon < -86.8 && lat > 41.3 && lat < 42.4)) return json({error: "invalid"}, 400);
+    if (!/^(hammond|arlington|southworks|lakefront|soldier|reese|bridgeport|onecentral|pin)$/.test(site) || !(lon > -88.6 && lon < -86.8 && lat > 41.3 && lat < 42.4)) return json({error: "invalid"}, 400);
     if (this.sql.exec("SELECT 1 FROM bears WHERE who = ? AND day = ?", who, day).toArray().length) return json({error: "one a day"}, 429);
     this.sql.exec("INSERT INTO bears (site, lon, lat, who, day, ts) VALUES (?, ?, ?, ?, ?, ?)", site, lon, lat, who, day, Date.now());
     this.bearsCache = null;

@@ -12,6 +12,7 @@ T = {
     'short in the 2027 city budget': ('faltan en el presupuesto municipal de 2027', '2027年城市预算的缺口', 'brakuje w budżecie miasta na 2027'),
     '$36 billion': ('$36 mil millones', '360亿美元', '36 mld USD'),
     'owed to the four city pension funds': ('que se deben a los cuatro fondos de pensiones de la ciudad', '欠四个市政养老基金的钱', 'długu wobec czterech miejskich funduszy emerytalnych'),
+    '8 sites': ('8 sitios', '8个地点', '8 miejsc'),
     '6 sites': ('6 sitios', '6个地点', '6 miejsc'),
     'where the Bears could play': ('donde podrían jugar los Bears', '熊队可能的主场', 'gdzie mogliby grać Bears'),
     'Bears': ('Bears', '熊队', 'Bears'),

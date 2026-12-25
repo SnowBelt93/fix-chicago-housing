@@ -14,7 +14,7 @@ PROG = [('/progress/', 'Overview'), ('/progress/projects/', 'Big projects'), ('/
         ('/progress/rents/', 'Rents and prices'), ('/progress/transit/', 'Transit'), ('/progress/streets/', 'Streets'),
         ('/progress/capital/', 'City money'),
         None, ('/progress/springfield/', 'In Springfield'), ('/progress/decisions/', 'Decisions coming up')]
-TOP = [('/stories/two-flats/', 'Stories'), ('/wards/', 'Your ward'), ('/news/', 'News'), ('/learn/', 'Learn')]
+TOP = [('/stories/', 'Stories'), ('/wards/', 'Your ward'), ('/news/', 'News'), ('/learn/', 'Learn')]
 
 # pages that sit under another item: they light up that item
 ALIAS = {'/community/': '/plans/', '/tracker/': '/progress/homes/', '/progress/room/': '/progress/zoning/',
@@ -24,6 +24,7 @@ CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg
 def current(path):
     path = ALIAS.get(path, path)
     if path.startswith('/progress/decisions/'): path = '/progress/decisions/'
+    if path.startswith('/stories/'): path = '/stories/'
     return path
 
 def menu(title, items, cur, label=None):

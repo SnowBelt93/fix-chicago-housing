@@ -84,6 +84,21 @@ def c_nita():
     slab(48, 20); box(0, 0, 0, 47.4, 19.4, .06, mat("curb", rough=.9))
     track(-23.5, 23.5, 6); commuter(-8, 6, .5, cars=1); track(-23.5, 23.5, 1); ltrain(-7, 1, .5, cars=2); box(0, -5.4, .04, 47, 5.4, .04, mat(ASPHALT, rough=.9)); bus(-9, -5.2); bus(8, -5.2, stripe="star")
 def c_riders(): slab(38, 17); box(0, 0, 0, 37.4, 16.4, .08, mat("curb", rough=.9)); el_station(-3, 1, z=3.2, L=24); crowd(-12, 12, -6, -3.6, 26, seed=9)
+def c_shops_q(): c_shops(False)                                                               # before the reader guesses: both shops look the same
+def c_shops(shut=True):
+    # two of the same building: one shop papered over with cars going by, one open with people at the door
+    W, D = 50, 27; f = street_base(W, D, yards=False, alley=False); y = -D / 2 + 7.0; paper = mat("#cdb892", rough=.95)
+    midrise(-12.2, f, W=19, floors=4, D=12, seed=5, **(dict(accent=("#8b939c",)) if shut else {})); midrise(12.2, f, W=19, floors=4, D=12, seed=5, col2=None)
+    for c in range(4 if shut else 0):
+        cx = -12.2 - 9.5 + 19 * (c + .5) / 4; box(cx, f - .09, .35, 19 / 4 - .9, .06, 2.9, paper, bevel=.01)
+        if c in (0, 2): box(cx + .4, f - .14, 1.7, 1.3, .04, .8, mat("#ffffff", rough=.8), bevel=.01, rot=0)
+    for k, x in enumerate((5.6, 9.2, 15.6, 19.0)):                                               # cafe tables, chairs and a sidewalk sign
+        cyl(x, f - 1.9, .14, .5, .75, mat("#f4f5f6", rough=.5), verts=20); person(x - .75, f - 2.0, ["star", "gold", "navy", "#2e9d57"][k]); person(x + .75, f - 1.8, ["#e07a3f", "navy", "gold", "star"][k])
+    crowd(3.6, 21, y - .1, y + 1.2, 13, seed=6)
+    for x in (-21, -3, 3.4, 21.6): lamp(x, y - .5)
+    for x in (-15.5, 12.4): tree(x, y - .2, .9)
+    for i, (x, c) in enumerate(((-22, "#5f7d8c"), (-16.4, "#c9ced3"), (-11, "#2b5da0"), (-5.4, "#1f2227"), (0.4, "#c8354a"))): car(x, -D / 2 + 3.2, c)
+    for x, c in ((-19, "#d8d0bd"), (-12.6, "#8a97a6"), (-7, "#a65a42")): car(x, -D / 2 + 1.0, c, flip=True)
 CARDS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("c_")}
 
 def build(name, out, samples):
@@ -94,8 +109,8 @@ def build(name, out, samples):
         if "c" not in CAM: CAM["c"] = fit(cam, w / h, margin=1.03)
         cam.data.ortho_scale, cam.data.shift_x, cam.data.shift_y = CAM["c"]
     else:
-        CARDS[name](); w, h = 900, 620
-        rig(60, target=(0, 0, 3), elev=27, azim=-58, sun=(48, -25), sun_e=3.3, world="#eef3f8", world_e=.62); fit(bpy.context.scene.camera, w / h, margin=1.04)
+        CARDS[name](); w, h = (1600, 860) if name.startswith("shops") else (900, 620)
+        rig(60, target=(0, 0, 3), elev=27 if not name.startswith("shops") else 24, azim=-58 if not name.startswith("shops") else -72, sun=(48, -25), sun_e=3.3, world="#eef3f8", world_e=.62); fit(bpy.context.scene.camera, w / h, margin=1.04)
     shadow_catcher(z=-1.25); render(os.path.abspath(out), w, h, samples=samples)
 CAM = {}
 if __name__ == "__main__":
