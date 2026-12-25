@@ -30,17 +30,17 @@ for ft in M['outlines']['features']:
 un = open(P_('shape', 'map', 'under.svg')).read(); ov = open(P_('shape', 'map', 'over.svg')).read(); dd = lambda s: re.findall(r'd="([^"]*)"', s)
 site = (-87.6595, 41.8858); mx = lambda lon, lat: (round((lon - site[0]) * 82900), round((lat - site[1]) * -111320))
 bld, st = [], []
-for ix in (33, 34, 35):
+for ix in (33, 34, 35, 36):
     for iy in (87, 88, 89):
         x0, y0 = ix / 100 - 88, iy / 100 + 41; T = json.load(open(P_('lot', 'data', 't', f'{ix}_{iy}.json')))
         for b in T['b']:
             q = b[4] if isinstance(b[4], list) else None
             if q:
                 p = [mx(x0 + q[i] / 1e6, y0 + q[i + 1] / 1e6) for i in range(0, len(q), 2)]
-                if abs(p[0][0]) < 620 and abs(p[0][1]) < 620: bld.append([v for a in p for v in a])
+                if abs(p[0][0]) < 900 and abs(p[0][1]) < 1050: bld.append([v for a in p for v in a])
         for w in json.load(open(P_('street', 'data', 't', f'{ix}_{iy}.json')))['w']:
             q = w[13]; p = [mx(x0 + q[i] / 1e6, y0 + q[i + 1] / 1e6) for i in range(0, len(q), 2)]
-            if any(abs(a) < 640 and abs(b) < 640 for a, b in p): st.append([v for a in p for v in a])
+            if any(abs(a) < 950 and abs(b) < 1100 for a, b in p): st.append([v for a in p for v in a])
 lot = [mx(34 / 100 - 88 + a / 1e6, 41.88 + b / 1e6) for a, b in ((-20, 5626), (1062, 5640), (1062, 5978), (-20, 5964))]
 circ = []                                                                     # each empty approval as a circle, area = homes, packed from the middle out
 for r in no:
@@ -69,7 +69,7 @@ STEPS = [('lot', 'It starts with a vote', f'On June 21, 2023, the City Council s
          ('groups', f'Then there are the other {NO}', f'Every one has had at least two years. We checked each address for a permit that adds even one home, and found none. Another {UNC} have permits too vague to call.'),
          ('homes', f'Together they would hold {f(hn)} homes', f'Here is each of the {NO}, drawn by how many homes it promised. Half of those homes were in just three plans, all in Fulton Market.'),
          ('where', 'A yes goes further in some neighborhoods', f'All {num(up[0])} approvals in Uptown have a new building permit. So do {num(nc[0])} of the {sum(nc)} in North Center. On the Near West Side, {num(nw[3])} of {sum(nw)} have nothing.')]
-steps = ''.join(f'<section class="step" data-s="{k}"><div class="stx"><h2>{h}</h2><p>{t}</p>{key if k == "out" else ""}</div></section>' for k, h, t in STEPS)
+steps = ''.join(f'<section class="step" data-s="{k}"><div class="stx"><h2>{h}</h2><p>{t}</p></div></section>' for k, h, t in STEPS)
 T = 'The City Council said yes. Then what?'; DESC = f'From 2021 through 2024, the City Council approved plans for homes at {f(N)} places in Chicago. We looked for a permit at every one. At {NO}, there’s nothing.'
 HTML = f'''<!doctype html>
 <html lang="en">
@@ -88,44 +88,39 @@ HTML = f'''<!doctype html>
 <body class="pg st sy">
 {header}
 <main class="sc-main">
-<div class="yhead"><p class="sc-trail"><a href="/">Home</a> › Stories</p>
-<h1>{T}</h1>
-<p class="sc-lede">A vote at City Hall can allow new homes. It can’t build them. We went looking for every home the Council approved over four years, to see which ones ever got started.</p>
-<p class="sc-updated">A Shape Chicago analysis · permits through {day(D['through'])}</p></div>
+<div class="scr" id="scr"><div class="fig" id="fig"><canvas id="cv" role="img" aria-label="A map of {f(N)} approved sites. The text beside it says what each view shows."></canvas>
+<ol class="pgs" id="pgs" aria-hidden="true">{'<li></li>' * (len(STEPS) + 1)}</ol>
+<ul class="leg" id="leg" aria-hidden="true">{''.join(f'<li class="q{i}"><b>{n}</b>{t}</li>' for i, n, t in ((0, NEW, 'New building'), (1, OLD, 'Added to the old one'), (3, NO, 'Nothing on file'), (2, UNC, 'Not clear')))}</ul><div id="tip" hidden></div></div>
+<div class="steps"><section class="step open" data-s="intro"><div class="stx ttl"><h1>{T}</h1><p>A vote at City Hall can allow new homes. It can’t build them. We went looking for every home the Council approved over four years.</p><p class="by">A Shape Chicago analysis. Permits through {day(D['through'])}.</p><p class="cue"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll</p></div></section>{steps}</div></div>
 
-<div class="scr" id="scr"><div class="fig"><canvas id="cv" role="img" aria-label="A map of {f(N)} approved sites. The text beside it says what each view shows."></canvas><div id="tip" hidden></div></div><div class="steps">{steps}</div></div>
+<div class="after"><div class="aft">
+<section class="tell" id="find"><h2>What happened near you?</h2>
+<p>Each bar is one neighborhood’s approvals. Open one to see every address.</p>{key}
+<div class="hoods" id="hoods"></div><button type="button" class="sc-btn" id="allh">Show all {len(A)} neighborhoods</button></section>
 
-<section class="card pad tell"><h2>Why would anyone stop after a yes?</h2>
+<section class="tell"><h2>Why would anyone stop after a yes?</h2>
 <p>A zoning vote is permission. Whoever owns the land still needs a loan, investors and a building permit, and any of those can fall through. A Chicago Tribune editorial <a href="https://www.aol.com/articles/editorial-chicago-white-hot-fulton-110000190.html">counted at least 21 big projects</a> in Fulton Market alone that had the city’s approval and no financing.</p>
-<p>Size matters, though not the way you might expect. Mid-size buildings did best: {pc(g(3)[0], sum(g(3)))}% of the plans for 25 to 99 homes have a new building permit. Of the {num(sum(g(4)))} plans for 100 homes or more, {num(g(4)[0])} does.</p>
-<h3>What happened, by size of the plan</h3>{rows(list(zip(sizes, [g(i) for i in range(5)])))}{key}</section>
+<div class="two2"><div class="sc-seg" role="group" aria-label="Compare by"><button type="button" aria-pressed="true" data-v="bs">Size of the plan</button><button type="button" aria-pressed="false" data-v="by">Year of the vote</button></div>
+<div id="bs">{rows(list(zip(sizes, [g(i) for i in range(5)])))}<p class="cap3">Mid-size plans did best. {pc(g(3)[0], sum(g(3)))}% of those for 25 to 99 homes have a new building permit. Of the {num(sum(g(4)))} plans for 100 homes or more, {num(g(4)[0])} does.</p></div>
+<div id="by" hidden>{rows([(y, ys[y]) for y in ys])}<p class="cap3">The {worst} votes did worst: {yb(worst)[0]} of {yb(worst)[1]} have nothing on file. {lasty} is already doing better, even though those plans have had less time.</p></div></div></section>
 
-<section class="card pad tell"><h2>The {worst} votes did worst</h2>
-<p>Of the {yb(worst)[1]} places approved in {worst}, {yb(worst)[0]} have nothing on file. {lasty} is already doing better, with {yb(lasty)[0]} of {yb(lasty)[1]}, even though those plans have had less time.</p>
-<h3>What happened, by year of the vote</h3>{rows([(y, ys[y]) for y in ys])}</section>
+<section class="tell nx"><div><h2>Some homes don’t need a vote at all</h2>
+<p>Today’s zoning already allows about 110,000 homes on empty private lots outside downtown, mostly on the South and West sides. What does it allow on your block?</p>
+<p class="go"><a class="sc-btn primary" href="/lot/">Check your address</a><a class="sc-btn" href="/stories/two-flats/">Next story: the two-flats</a></p></div><img src="/shape/art/learn/cards/zoning.webp" alt="" loading="lazy" decoding="async"></section>
 
-<section class="card pad tell" id="find"><h2>What happened near you?</h2>
-<p>Pick a neighborhood to see each approval and what we found there.</p>
-<label class="vh" for="pick">Neighborhood</label><select id="pick" translate="no"><option value="">Pick a neighborhood</option>{opts}</select><div id="list" aria-live="polite"></div></section>
-
-<section class="card pad tell"><h2>Some homes don’t need a vote at all</h2>
-<p>There are 33,327 empty private lots outside downtown. Today’s zoning already allows about 110,000 homes on them, mostly on the South and West sides. Nobody has to ask the Council first.</p>
-<p>So the next question is a smaller one: what does the zoning allow on your block?</p>
-<p class="go"><a class="sc-btn primary" href="/lot/">Check your address</a><a class="sc-btn" href="/stories/two-flats/">Read: what happened to the two-flats</a></p></section>
-
-<section class="card pad nums" id="numbers"><div class="hd"><h2>All the numbers</h2></div>
+<section class="tell nums" id="numbers"><h2>All the numbers</h2>
 <details><summary>By size of the plan</summary><div class="nb">{table(['Homes planned'] + HD[1:], [[a, *g(i), sum(g(i))] for i, a in enumerate(sizes)])}</div></details>
 <details><summary>By year of the vote</summary><div class="nb">{table(['Year'] + HD[1:], [[y, *v, sum(v)] for y, v in ys.items()])}</div></details>
 <details><summary>By neighborhood</summary><div class="nb">{table(['Neighborhood'] + HD[1:], [[a, *v, sum(v)] for a, v in A.items()])}</div></details>
-<details><summary>Every approval</summary><div class="nb"><p class="fine">{f(N)} rows: address, date of the vote, homes planned and what we found.</p><a class="sc-btn csv" href="approved.csv" download>Download as CSV</a></div></details></section>
-
-<details class="howc"><summary>How we counted, and sources</summary><div>
+<details><summary>Every approval</summary><div class="nb"><p class="fine">{f(N)} rows: address, date of the vote, homes planned and what we found.</p><a class="sc-btn csv" href="approved.csv" download>Download as CSV</a></div></details>
+<details><summary>How we counted, and sources</summary><div class="nb hc">
 <ol><li><b>The list.</b> Every zoning change the Council passed from Jan. 2021 to {day(D['cut'])}, when the application gives a number of homes. We read that number from the application by computer. In a hand check of 50, it was right 46 times. A place approved twice counts once, by its latest vote.</li>
 <li><b>New building permitted.</b> A city permit for new homes on the rezoned land, at the same address, or right around the corner for about the same number of homes. Three were matched by hand.</li>
 <li><b>Homes being added to the old building.</b> No new-building permit, but a renovation permit after the vote that says it adds homes, converts space to homes or builds an addition. Our copy of renovation permits ends Nov. 6, 2026.</li>
 <li><b>Not clear.</b> A renovation permit that doesn’t say whether it adds homes.</li>
 <li><b>Nothing on file.</b> None of the above. It doesn’t mean the plan is dead. It could still be waiting on money or a permit, and a permit under a different address could slip past us.</li></ol>
-<p>Sources: <a href="https://chicityclerkelms.chicago.gov/">City Clerk legislation records</a>, <a href="https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu">City of Chicago building permits</a>, <a href="https://data.cityofchicago.org/">Chicago zoning map</a>, <a href="https://datacatalog.cookcountyil.gov/">Cook County Assessor</a>.</p></div></details>
+<p>Sources: <a href="https://chicityclerkelms.chicago.gov/">City Clerk legislation records</a>, <a href="https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu">City of Chicago building permits</a>, <a href="https://data.cityofchicago.org/">Chicago zoning map</a>, <a href="https://datacatalog.cookcountyil.gov/">Cook County Assessor</a>.</p></div></details></section>
+</div></div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script src="/stories/approved/scene.js" defer></script>
