@@ -273,7 +273,7 @@ function render(){
   $("tFunds").innerHTML = `<tr><th>Fund</th><th class="n">Funded, 2025</th><th class="n">90% in</th><th class="n">100% in</th><th class="n">Owed, 2025</th></tr>` +
     Object.entries(R.funds).map(([k, v]) => { const f = D.funds[k], r0 = v.rows[0];
       return `<tr><td>${f.name}<br><span class="fine">State law: 90% by ${f.tgt}</span></td><td class="n">${pct(r0.fnp / r0.tpl)}</td><td class="n ${v.y90 && v.y90 <= f.tgt ? "" : "warn"}">${v.broke ? `<span class="warn">Broke in ${v.broke}</span>` : v.y90 || "After 2070"}</td><td class="n">${v.y100 || "After 2070"}</td><td class="n">${money(r0.tpl - r0.fnp)}</td></tr>`; }).join("");
-  // 2027: what the city pays this coming year, and how much each choice adds or saves on its own (Kyle, Nov. 13)
+  // 2027: what the city pays this coming year, and how much each choice adds or saves on its own (owner, Nov. 13)
   const y27 = R => { const t = R.tot.find(t => t.y === 2027); return t.er + t.ds; }, b27 = y27(BASE), m27 = y27(R), d27 = m27 - b27;
   $("kNow").textContent = money(m27); $("kNowL").textContent = Math.abs(d27) < 5e3 ? "city pays in 2027" : `in 2027: ${d27 > 0 ? "+" : "−"}${money(Math.abs(d27))} vs. state law`;
   const ret = RETS[st.ret][0], law0 = {...LAW, ret: RETS[LAW.ret][0]};

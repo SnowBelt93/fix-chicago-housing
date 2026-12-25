@@ -1482,11 +1482,11 @@ body.playing #sky{opacity:1}
 .pname b{font-weight:600}
 
 html body #illegalBtn{white-space:normal !important;padding:9px 16px !important;line-height:1.3 !important;text-align:center;max-width:100%}
-/* hard mode block: a small red tag instead of a red rule across the top (Kyle, Nov. 13, 2026) */
+/* hard mode block: a small red tag instead of a red rule across the top (owner, Nov. 13, 2026) */
 html body .hardmode{border-top:1px solid var(--sc-line) !important;padding-top:14px !important;margin-top:10px !important}
 .hardtag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;background:#fdecef;color:var(--sc-hard,#b3001e);font:700 12.5px/1 var(--sc-font);padding:5px 10px 5px 8px;border-radius:999px}
 .hardtag svg{width:12px;height:12px;fill:currentColor}
-/* Nov. 13, 2026 (Kyle, iPad): the tab row is its own pill inside the panel and the expand button sits beside it, never on top of a tab */
+/* Nov. 13, 2026 (owner, iPad): the tab row is its own pill inside the panel and the expand button sits beside it, never on top of a tab */
 @media (min-width:860px){
   html body .sheet.sheet .tabs{margin:10px 54px 4px 10px !important;padding:3px !important;gap:0 !important;justify-content:space-between !important;flex:none !important}
   html body .sheet.sheet .tabs > button{padding:0 7px !important;font-size:13.5px !important}
@@ -2665,7 +2665,7 @@ function totals(useYear){
   aff = useYear ? Math.max(0, (zone > 0 ? affReq * zoneNow / zone : 0) + affOther * f) : affReq + affOther;   // by the year shown
   return {parts, total, replaced, walk, aff, affReq, sides, sw: sw + ph.lots, touchedPct: n ? touched / n * 100 : 0, zoneFull: zone};
 }
-/* The budget simulator can count this plan's homes (Kyle, Nov. 16, 2026): homes added by the end of each year 2027–2041, kept in this browser only */
+/* The budget simulator can count this plan's homes (owner, Nov. 16, 2026): homes added by the end of each year 2027–2041, kept in this browser only */
 let linkT = 0;
 function publishLink(){ clearTimeout(linkT); linkT = setTimeout(() => { const cum = []; for (let y = 1; y <= YEARS; y++) cum.push(Math.round(planHomesAt(y))); lsSet("sc-housing-link", {t: Date.now(), cum}); }, 600); }
 function planHomesAt(y){
@@ -4576,7 +4576,7 @@ function lineChart(svg, base, mine, fy, fromZero, band){
 let toastT = 0;
 function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2400); }
 let fxParts = [], fxRaf = 0, fxW = 0, fxH = 0;
-/* "That's it? Yep." (Kyle, Nov. 20): the first time someone closes the normal-mode gap, say plainly that it was easy on paper,
+/* "That's it? Yep." (owner, Nov. 20): the first time someone closes the normal-mode gap, say plainly that it was easy on paper,
    why that's the point, what the map can't do, and offer the harder modes. Once per browser. */
 function easyNote(pct){
   if (lsGet("fch-easy", 0)) return; lsSet("fch-easy", 1);
