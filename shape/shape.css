@@ -690,3 +690,13 @@ html body footer.sc-foot .sc-fextra{border-color:#33557f !important}
   html body .sc-pghead:has(> .sc-pgart) > div > h1{min-height:62px;font-size:28px !important;text-wrap:balance}
 }
 @media (min-width:861px) and (max-width:990px){ .sc-head.sc-tight .sc-nav > a,.sc-head.sc-tight .sc-simbtn{padding-inline:7px !important;font-size:13px !important} }
+
+/* STORY STEPS outside Progress (Dec. 25, 2026): the finding on the left, its picture or list on the right (Progress has the same in tools/progress/story.py) */
+html body main .sc-beat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 48px;align-items:start}
+.sc-beat .btx{display:flex;flex-direction:column;gap:10px;min-width:0}.sc-beat .bf{min-width:0;display:flex;flex-direction:column;gap:14px}
+html body main .sc-beat .btx h2{font:600 24px/1.22 var(--sc-font) !important;letter-spacing:-.022em !important;margin:0 !important;text-wrap:balance}
+.sc-beat .say{margin:0;font-size:16px;line-height:1.55;color:var(--sc-ink2);text-wrap:pretty}.sc-beat .say b{color:var(--sc-ink)}
+.sc-beat .bacts{display:flex;gap:4px 16px;flex-wrap:wrap;margin:2px 0 0}.sc-beat .bacts :is(a,button){font:500 13px/1.4 var(--sc-font);color:var(--sc-mute);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sc-line2);text-underline-offset:3px}.sc-beat .bacts :is(a,button):hover{color:var(--sc-navy)}
+.sc-split{display:flex;gap:2px;height:16px;border-radius:5px;overflow:hidden}.sc-split i{display:block}.sc-key{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--sc-ink2);margin-top:10px}.sc-key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.sc-key b{color:var(--sc-ink)}
+@media (max-width:900px){ html body main .sc-beat{grid-template-columns:minmax(0,1fr);gap:16px} }
+@media (max-width:760px){ html body main .sc-beat .btx h2{font-size:21px !important} }

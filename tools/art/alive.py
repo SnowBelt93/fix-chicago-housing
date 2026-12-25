@@ -288,6 +288,7 @@ TOPS = {
 }
 
 # ---------- Learn ----------
+def coins_at_later(*L_): return lambda: coins_at(*L_)()
 def commuterpart(y, z): return part("metra", new(lambda: clay.commuter(-8, y, z, cars=2, stripe="#e07a3f")), (0, y, z))
 def a_mega():
     f = -18; X = 51.7; y = 18 - 2.2; lane(y, .2, X, [commuterpart(y, .2)], 16, 1, h=8, pad=34, off=6); front(y, "fgt"); walkers(f + 9, X, 6, z=.2, seed=2); front(f + 9, "fgw")
@@ -322,6 +323,48 @@ LEARN = {"learn/" + k: learn(k, a) for k, a in dict(aro=std(43.8, -17, seed=2), 
     shortage=std(43.8, -17, seed=3, near=1.3), rents=std(43.8, -17, seed=1), history=std(47.8, -17, seed=2, T=14), megaprojects=a_mega, funding=a_funding, riders=a_riders).items()}
 LEARN["learn/modes"] = learn("modes", a_modes, catch=[(-1.25, -174, 400), (-8.3, 226, 400)]); LEARN["learn/nita"] = learn("nita", a_nita, parked=lambda x, y: y > -10)
 TOPS.update(LEARN)
+# ---------- Learn's card pictures: one object each, and one thing on it moves ----------
+import story as S
+def card_cam(fitted=None):
+    rig(60, target=(0, 0, 3), elev=27, azim=-58, sun=(48, -25), sun_e=3.3, world="#eef3f8", world_e=.62); c = bpy.context.scene.camera
+    if fitted: c.data.ortho_scale, c.data.shift_x, c.data.shift_y = fitted
+    else: fit(c, 900 / 620, margin=1.04)
+def card(k, act, still=("crane", "lcar", "ltrain", "commuter", "bus", "car")):
+    fn = getattr(S, "c_" + {"megaprojects": "mega"}.get(k, k))
+    def bare():
+        keep = {n: getattr(S, n) for n in still}
+        for n in still: setattr(S, n, crane_mast if n == "crane" else (lambda *a, **q: None))
+        try: fn()
+        finally:
+            for n, v in keep.items(): setattr(S, n, v)
+    def go(out): start(k, 900, 620, bare, fn, card_cam, -1.25, 1.45); act(); save(out, samples=44, quality=84)
+    return go
+def cones():
+    for i, x in enumerate((-6, -3, 0, 3, 6)): hop(pick(x - 1, x + 1, -10.4, -8.6, .05, 2.6), (x, -9.4, 0), up=.8, T=5, o=-.16 * i)
+def gavel():
+    """The gavel lifts and knocks twice, turning about the far end of its handle."""
+    O = pick(-14, -2.6, -9, 3.6, 1.2, 6.5); O = [o for o in O if bb(o)[2] > .95 or bb(o)[1] < -3]; c = (-8.6, -7.2, 1.0); e = bpy.data.objects.new("piv", None); bpy.context.scene.collection.objects.link(e); e.location = c; bpy.context.view_layer.update()
+    for o in O: o.parent = e; o.matrix_parent_inverse = e.matrix_world.inverted()
+    pose = [0, 5, 10, 15, 20, 24]; N = []
+    for i, a in enumerate(pose): e.rotation_euler = (math.radians(a), 0, 0); bpy.context.view_layer.update(); im, b = shot(O, f"g{i}", (.92, -6, 1, 7, 7) if i == 0 else None, samples=20); q = px(*c); E["parts"][f"g{i}"] = (im, q[0] - b[0], q[1] - b[1]); N.append(f"g{i}")
+    for o in O: o.hide_render = True
+    up = [N[1], N[2], N[3], N[4], N[5]]; knock = up + [N[5], N[5], N[3], N[1]] + [N[0]] * 4 + [N[1], N[2], N[2], N[1]]; item(k="spin", s=knock + [N[0]] * 55, a=rnd(px(*c)), T=4.5)
+def c_modes_():
+    n = part("train", new(lambda: clay.lcar(0, 0, 6.9)), (0, 0, 6.9)); X = 14.8
+    item(k="run", s=n, a=rnd(px(0, 0, 6.9)), v=rnd(vec(1, 0)), K=[[0, -26], [3, 0, "out"], [6.5, 0], [9.5, 26, "in"], [11, 26]], T=11, o=4, c=clip(-X, X, 0, 4, 13)); front(0, "fgt"); lane(-4.6, .06, X, carparts(-4.6, (1, 2, 4), z=.06), 9, 2, off=2)
+def c_funding_():
+    n = part("car", new(lambda: clay.lcar(8.4, 0, .5)), (8.4, 0, .5)); item(k="run", s=n, a=rnd(px(8.4, 0, .5)), v=rnd(vec(1, 0)), K=[[0, 0], [2.6, 0], [4.8, 19, "in"], [5.6, 19], [8.4, 0, "out"]], T=8.4, o=0, c=clip(-1, 16.5, 0, -1, 8))
+    coin_top(-3, 0, 2.4, k=2, T=8.4, o=0); coin_top(-9.4, 0, 2.4, k=2, T=8.4, o=-.3)
+def c_nita_():
+    X = 23.7; lane(6, .5, X, [part("metra", new(lambda: clay.commuter(0, 6, .5, cars=1)), (0, 6, .5))], 13, 1, h=8, pad=20, off=9); front(6, "fga", 1.0)
+    lane(1, .5, X, [part("train", new(lambda: clay.ltrain(-7.3, 1, .5, cars=2)), (0, 1, .5))], 12, 1, h=7, pad=17, off=4, stop=0, dwell=3); front(1, "fgb", 1.0)
+    lane(-5.2, .06, X, [part(f"bus{i}", new(lambda c=c: clay.bus(0, -5.2, stripe=c)), (0, -5.2, .06), (.085, 0, -5.2, 18, 5)) for i, c in enumerate(("navy", "star"))], 13, 2, pad=9)
+def c_riders_():
+    for o in pick(-13, 13, -6.4, -3.2, .1, 2.6): o.hide_render = True                                 # the crowd starts walking
+    walkers(-5.4, 19, 5, z=.12, seed=2); walkers(-3.9, 19, 5, z=.12, seed=5)
+CARDS = {"learn/cards/" + k: card(k, a) for k, a in dict(shortage=lambda: cranes(swing=70, low=11), rents=coins_at_later((-5.4, -1), (6.5, -6.2)), zoning=lambda: walkers(-17.95, 5.3, 2, z=.16, seed=1), illegal=cones, prerogative=gavel,
+    aro=lambda: walkers(-7.9, 11.8, 5, z=.12, seed=3), deal=coins_at_later((-9.4, -3.4), (-3.6, -3.4), (2.2, -3.4)), megaprojects=lambda: walkers(-10.8, 16.8, 6, z=.12, seed=2), history=lambda: walkers(-7.6, 12.8, 3, z=.12, seed=4), modes=c_modes_, funding=c_funding_, nita=c_nita_, riders=c_riders_).items()}
+TOPS.update(CARDS)
 
 # ---------- icons ----------
 def visit(objs, y, z, X=4.95, pad=9, T=8.5, catcher=None, h=6, half=None, name="v", off=0, back=False):
@@ -383,7 +426,7 @@ ICONS = {k: icon(k, (I3 if k[1] == "_" else I2)[k], a) for k, a in dict(build=i_
 
 if __name__ == "__main__":
     what, out = sys.argv[1], sys.argv[2]; bad = 0
-    for k in (TOPS if what == "tops" else LEARN if what == "learn" else ICONS if what == "icons" else what.split(",")):
+    for k in (TOPS if what == "tops" else LEARN if what == "learn" else CARDS if what == "cards" else ICONS if what == "icons" else what.split(",")):
         d = out if k in TOPS and "/" not in k else os.path.join(out, "icons") if k in ICONS else os.path.join(out, os.path.dirname(k))
         try: (TOPS.get(k) or ICONS[k])(d)
         except Exception as ex: import traceback; traceback.print_exc(); print("FAILED", k, ex, flush=True); bad = 1

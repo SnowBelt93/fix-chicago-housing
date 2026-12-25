@@ -38,23 +38,23 @@ main{max-width:1180px;margin:0 auto;padding:20px 20px 60px;display:flex;flex-dir
 @media (max-width:760px){ .cal{grid-template-columns:1fr} }
 .card .sub{margin:0 0 14px;font-size:14px;color:var(--sc-mute);line-height:1.5}
 .ib{font:inherit;font-size:11px;font-weight:700;font-style:italic;width:19px;height:19px;border-radius:50%;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-mute);cursor:pointer;display:inline-grid;place-items:center;padding:0}
-.vote{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:11px 0;border-top:1px solid var(--sc-line)}
-.vote:first-of-type{border-top:0}
-.vote b{font-size:14.5px} .vote p{margin:2px 0 0;font-size:13px;color:var(--sc-mute);line-height:1.4;grid-column:1}
-.vote .v{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;font-weight:700;padding:5px 11px;border-radius:12px;white-space:nowrap}
+.vote{border-top:1px solid var(--sc-line)}.vote summary{display:flex;align-items:center;gap:0;padding:11px 0;cursor:pointer}.vote summary b{flex:1}
+.vote:first-child{border-top:0}.vote:first-child summary{padding-top:0}
+.vote b{font-size:14.5px} .vote p{margin:2px 0 0;font-size:13px;color:var(--sc-mute);line-height:1.45;padding:0 0 12px 20px}
+.vote .v{font-size:13px;font-weight:700;padding:5px 11px;border-radius:12px;white-space:nowrap}
 .v.yes{background:#e8eef8;color:#2b5da0} .v.no{background:#eceef1;color:#3d434b} .v.na{background:var(--sc-seg);color:var(--sc-mute)}
 .vote a{color:var(--sc-mute);font-size:12px}
 .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:8px;margin-left:6px;vertical-align:1px}
 .tag.more{background:#e3f3e8;color:#1f7a45} .tag.fewer{background:#fbe3e6;color:#b4152d} .tag.afford{background:#e7eefb;color:#2b5da0} .tag.budget{background:var(--sc-seg);color:var(--sc-ink2)}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--sc-line);border:1px solid var(--sc-line);border-radius:14px;overflow:hidden}
-.mbars{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.mbars{display:flex;flex-direction:column;gap:12px}
 .mbars .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:14px;align-items:baseline}
 .mbars .r small{display:block;font-size:12px;color:var(--sc-mute)}
 .mbars .r b{font-weight:600;font-variant-numeric:tabular-nums}
 .mbars .t{grid-column:1/-1;height:8px;border-radius:4px;background:#eef1f4;overflow:hidden}.mbars .t i{display:block;height:100%;background:var(--sc-navy);border-radius:4px}
 .nums div{background:#fff;padding:12px 12px} .nums b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em} .nums span{font-size:12px;color:var(--sc-mute);line-height:1.35;display:block}
 .nums .up b{color:#1f7a45} .nums .down b{color:#b4152d}
-.zlist{margin-top:14px;max-height:420px;overflow:auto}
+.zlist{max-height:420px;overflow:auto}#zlist{margin-top:12px}.zrow.s{font-size:14.5px;padding:10px 0}#zCard .tfold{border-top:1px solid var(--sc-line);padding-top:12px}#zCard .tfold[open] .seg2{margin-top:12px}
 .zrow{display:grid;grid-template-columns:86px 1fr auto;gap:10px;font-size:13.5px;padding:7px 0;border-top:1px solid var(--sc-line);align-items:baseline}
 .zrow .d{color:var(--sc-mute);font-size:12.5px}
 body.noward .wardonly{display:none !important}
@@ -134,33 +134,23 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
     </div>
     <div class="wmapw" id="mapbox"><div id="map"></div><span id="mapyr" aria-hidden="true"></span><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button><p id="mapk"></p></div>
   </section>
-  <div class="grid wardonly">
-    <section class="card">
-      <h2>Votes on citywide housing laws <button class="ib" data-i="votes" aria-label="About these votes">i</button></h2>
-      <div id="votes"></div>
-    </section>
-    <section class="card">
-      <h2>Zoning changes in this ward <button class="ib" data-i="zoning" aria-label="About zoning changes">i</button></h2>
-      <div class="seg2" role="radiogroup" id="span"><button role="radio" aria-checked="true" data-k="term">This Council term</button><button role="radio" aria-checked="false" data-k="all">All years on record</button></div>
-      <p class="fine" id="spanNote"></p>
-      <div class="nums" id="znums"></div>
-      <p class="fine" id="zby"></p>
-      <div class="zlist" id="zlist"></div>
-    </section>
-  </div>
-  <section class="card wardonly">
-    <h2>New homes permitted <button class="ib" data-i="permits" aria-label="About permits">i</button></h2>
-    <p class="sub" id="psub"></p>
-    <div class="nums" id="pnums"></div>
+  <section class="card sc-beat wardonly" id="votesCard">
+    <div class="btx"><h2 id="vH">How your alderperson votes</h2><p class="say" id="vS"></p><p class="bacts"><button type="button" data-i="votes">About these votes</button></p></div>
+    <div class="bf" id="votes"></div>
   </section>
-  <section class="card wardonly" id="menuCard" hidden>
-    <h2>Neighborhood street money <button class="ib" data-i="menu" aria-label="About the aldermanic menu">i</button></h2>
-    <p class="sub" id="msub"></p>
-    <div class="nums" id="mnums"></div>
-    <div class="mbars" id="mbars"></div>
+  <section class="card sc-beat wardonly" id="zCard">
+    <div class="btx"><h2 id="zH">Zoning changes</h2><p class="say" id="zS"></p><p class="bacts"><button type="button" data-i="zoning">About zoning changes</button></p></div>
+    <div class="bf"><div id="zsplit"></div><div class="zlist" id="ztop"></div>
+      <details class="tfold"><summary id="zAll">Every zoning change</summary>
+        <div class="seg2" role="radiogroup" id="span"><button role="radio" aria-checked="true" data-k="term">This Council term</button><button role="radio" aria-checked="false" data-k="all">All years on record</button></div>
+        <p class="fine" id="spanNote"></p><p class="fine" id="zby"></p><div class="zlist" id="zlist"></div></details></div>
+  </section>
+  <section class="card sc-beat wardonly" id="menuCard" hidden>
+    <div class="btx"><h2 id="mH">Neighborhood street money</h2><p class="say" id="msub"></p><p class="bacts"><button type="button" data-i="menu">About this money</button></p></div>
+    <div class="bf mbars" id="mbars"></div>
   </section>
   <section class="card" id="calCard" hidden>
-    <h2>Coming up at City Hall <button class="ib" data-i="cal" aria-label="About the hearing calendar">i</button></h2>
+    <h2>What’s next at City Hall <button class="ib" data-i="cal" aria-label="About the hearing calendar">i</button></h2>
     <ul class="cal" id="cal"></ul>
     <div class="subcal"><span>Get every meeting in your own calendar. It updates itself.</span><a class="sc-btn" id="calApple" href="/api/calendar.ics">Apple or Outlook</a><a class="sc-btn" id="calGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
   </section>
@@ -190,7 +180,7 @@ const INFO = {
   menu: ["About the aldermanic menu", `<p>Every ward gets $1.5 million a year in city bond money, called the aldermanic menu, for small projects the alderperson picks from a list: repaving, sidewalks, speed humps, street lights and the like. Money not committed carries over to the next year.</p><p>These numbers are the city's own report through Sept. 30, 2026 (the third-quarter report, dated Oct. 13, 2026). We read each project's type and estimated cost from the report and grouped the types; our totals match each ward's committed total, except Ward 16, where the listed projects add up to $7,730 more. Projects listed at $0 are paid from other money and don't count against the $1.5 million.</p><p><a href="https://www.chicago.gov/content/dam/city/depts/obm/2027_Operations/CAPITAL/Aldermanic_Menu/Q3_2026_Aldermanic_Menu_Report.pdf" target="_blank" rel="noopener">City of Chicago: 2026 Q3 Aldermanic Menu Report (PDF)</a></p>`],
   permits: ["About permits", `<p>Homes in new-construction building permits, counted the way the <a href="/tracker/">permit tracker</a> counts them (it matches the Census count for Chicago within 1%). Each building is counted in the ward it stands in today.</p>`],
 };
-document.querySelectorAll(".ib[data-i]").forEach(b => b.onclick = () => info(...INFO[b.dataset.i]));
+document.querySelectorAll("button[data-i]").forEach(b => b.onclick = () => info(...INFO[b.dataset.i]));
 /* the ward map. Outlines: /shape/wardshapes.json (the city's ward map on one shared grid, so neighbors meet exactly); wards.json is the
    fallback and still finds the ward for a location. Buildings: the permit tracker's points. Streets, parks and water: data/around.json. */
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, WM = {}, SINCE = 2023;
@@ -260,7 +250,7 @@ function land(w, run, g){                     /* each new building lands in the 
   if (!PTS || !G) return; const me = G.find(x => x.ward === w), v = view(w), h = v[3] * .014, pts = PTS.filter(p => p[3] >= SINCE && me.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => a[3] - b[3] || b[2] - a[2]);
   if (!pts.length){ $("mapk").textContent = "No new buildings permitted here since 2023."; return; }
   const R = n => v[2] * Math.min(.045, .0065 + .0032 * Math.sqrt(n)), D = STILL ? 0 : 1900, yrs = [...new Set(pts.map(p => p[3]))], yr = $("mapyr");
-  g.innerHTML = [...pts].map((p, i) => { const [x, y] = WM.P(p); return `<circle class="d" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R(p[2]).toFixed(3)}" fill="#ffb52e" fill-opacity=".92" stroke="#1a1d21" stroke-width="1" vector-effect="non-scaling-stroke"><title>${p[2].toLocaleString("en-US")} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}</title></circle>`; }).join("");
+  g.innerHTML = [...pts].map((p, i) => { const [x, y] = WM.P(p); return `<circle class="d" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R(p[2]).toFixed(3)}" fill="#2b5da0" fill-opacity=".85" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"><title>${p[2].toLocaleString("en-US")} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}</title></circle>`; }).join("");
   if (!STILL){ [...g.children].forEach((c, i) => { const [x, y] = [c.getAttribute("cx"), c.getAttribute("cy")]; c.style.transformBox = "view-box"; c.style.transformOrigin = `${x}px ${y}px`; const at = (yrs.indexOf(pts[i][3]) + (i - pts.findIndex(p => p[3] === pts[i][3])) / pts.filter(p => p[3] === pts[i][3]).length) / yrs.length * D;
       c.animate([{transform: `translateY(${-v[3] * .05}px) scale(.2)`, opacity: 0}, {transform: "translateY(0) scale(1.15)", opacity: 1, offset: .75}, {transform: "none", opacity: 1}], {duration: 360, delay: at, easing: "ease-out", fill: "backwards"}); });
     yr.classList.add("on"); yrs.forEach((y, i) => setTimeout(() => { if (run === wmRun) yr.textContent = y; }, i * D / yrs.length)); setTimeout(() => { if (run === wmRun) yr.classList.remove("on"); }, D + 900); }
@@ -283,8 +273,11 @@ function render(){
   $("contact").innerHTML = [w.ald.phone && `<a href="tel:${w.ald.phone.replace(/[^\d+]/g, "")}">${w.ald.phone}</a>`, w.ald.email && `<a href="mailto:${w.ald.email}">${w.ald.email}</a>`, w.ald.web && `<a href="${w.ald.web}" target="_blank" rel="noopener">Ward website</a>`].filter(Boolean).join("");
   $("votes").innerHTML = D.votes.map((v, i) => { const x = w.votes[i][1];
     const c = x === "Yea" ? "yes" : x === "Nay" ? "no" : "na", lab = x === "Yea" ? "Voted yes" : x === "Nay" ? "Voted no" : x ? VOTE[x] || x : "Not on the Council then";
-    return `<div class="vote"><b>${v.t}</b><span class="v ${c}">${lab}</span><p>${v.yes} Passed ${v.tally}, ${scFmt.month(v.d)}. <a href="${elms(v.id)}" target="_blank" rel="noopener">Record</a></p></div>`; }).join("");
-  renderZ(); renderP(); renderM(); wmap(); renderAll(); followUI();
+    return `<details class="vote"><summary><b>${v.t}</b><span class="v ${c}">${lab}</span></summary><p>${v.yes} Passed ${v.tally}, ${scFmt.month(v.d)}. <a href="${elms(v.id)}" target="_blank" rel="noopener">Record</a></p></details>`; }).join("");
+  const cast = w.votes.filter(x => x[1] === "Yea" || x[1] === "Nay"), ye = cast.filter(x => x[1] === "Yea").length;
+  $("vH").textContent = cast.length ? `${nm(w)} voted yes ${ye} of ${cast.length} times on citywide housing laws and budgets` : `${nm(w)} wasn't on the Council for these votes`;
+  $("vS").textContent = "These laws change what can be built in every ward. Tap one to see what it does.";
+  renderZ(); renderM(); wmap(); renderAll(); followUI();
 }
 /* the facts, and one number per ward for the 50 shapes */
 let AFF = null;
@@ -339,18 +332,17 @@ function renderZ(){
   $("spanNote").textContent = span === "term" ? "Since this Council took office in May 2023." : "Since 2013, when our records start.";
   const dir = z => z.hf != null && z.ht != null ? (z.ht > z.hf ? 1 : z.ht < z.hf ? -1 : 0) : null;   // homes allowed on a typical lot, before vs after
   const more = L => L.filter(z => dir(z) === 1).length, fewer = L => L.filter(z => dir(z) === -1).length, by = rows.filter(z => z.by);
-  $("znums").innerHTML = `<div><b>${rows.length}</b><span>zoning changes passed</span></div><div><b>${more(rows)}</b><span>allowed more homes</span></div><div><b>${fewer(rows)}</b><span>allowed fewer homes</span></div>` +
-    (span === "term" ? `<div><b>${by.length}</b><span>introduced by the alderperson</span></div>` : `<div><b>${rows.filter(z => z.h).reduce((t, z) => t + z.h, 0).toLocaleString("en-US")}</b><span>homes planned, where stated</span></div>`);
+  { const T = w.z.filter(z => z.d >= "2023-05-15"), up = more(T), dn = fewer(T), sm = T.filter(z => dir(z) === 0).length, ot = T.length - up - dn - sm, P = [["Allowed more homes", up, "var(--sc-c-main)"], ["Same", sm, "var(--sc-c-light)"], ["Fewer", dn, "var(--sc-c-red)"], ["Big-site plans or not stated", ot, "var(--sc-c-gray)"]].filter(q => q[1]);
+    $("zH").textContent = T.length ? `${up || "None"} of ${T.length} zoning ${T.length === 1 ? "change" : "changes"} this term allowed more homes` : "No zoning changes passed here this term";
+    $("zS").textContent = T.length ? `The City Council has passed ${T.length} here since May 2023.${by.length && span === "term" ? ` The alderperson introduced ${by.length}.` : ""} By custom, the Council follows the local alderperson on zoning.` : "The current Council took office in May 2023.";
+    $("zsplit").innerHTML = T.length ? `<div class="sc-split">${P.map(q => `<i style="width:${100 * q[1] / T.length}%;background:${q[2]}"></i>`).join("")}</div><div class="sc-key">${P.map(q => `<span><i style="background:${q[2]}"></i>${q[0]} · <b>${q[1]}</b></span>`).join("")}</div>` : ""; }
   $("zby").textContent = span === "term" && by.length ? `Of the ${by.length} the alderperson introduced, ${more(by)} allowed more homes on the lot, ${fewer(by)} allowed fewer, and ${by.length - more(by) - fewer(by)} kept the same number or couldn't be read.` : "";
   const lot = z => z.hf != null && z.ht != null ? `homes on a typical lot: ${z.hf} → ${z.ht}` : z.ht != null ? `up to ${z.ht} homes on a typical lot` : "";
   const tag = z => dir(z) === 1 ? `<span class="k up">More homes</span>` : dir(z) === -1 ? `<span class="k dn">Fewer homes</span>` : z.k === "pd" ? `<span class="k">Planned development</span>` : dir(z) === 0 ? `<span class="k na">Same homes</span>` : `<span class="k na"></span>`;
   const vote = z => z.v === "Yea" ? "voted yes" : z.v === "Nay" ? "voted no" : z.v ? (VOTE[z.v] || z.v).toLowerCase() : "";
+  $("ztop").innerHTML = w.z.filter(z => z.d >= "2023-05-15").slice(0, 4).map(z => `<div class="zrow s"><span class="d">${scFmt.date(z.d)}</span><span>${z.m ? `<a href="${elms(z.m)}" target="_blank" rel="noopener">${z.a}</a>` : z.a}${z.h ? ` <span class="fine">${z.h} homes planned</span>` : z.hf != null && z.ht != null ? ` <span class="fine">${z.hf} → ${z.ht} homes on a typical lot</span>` : ""}</span>${tag(z)}</div>`).join("");
+  $("zAll").textContent = `Every zoning change (${w.z.length} since 2013)`;
   $("zlist").innerHTML = rows.length ? rows.map(z => `<div class="zrow"><span class="d">${scFmt.date(z.d)}</span><span>${z.m ? `<a href="${elms(z.m)}" target="_blank" rel="noopener">${z.a}</a>` : z.a}<span class="fine"> · ${z.k === "pd" ? "Planned development" : z.f && z.t ? z.f + " → " + z.t : z.t ? "now " + z.t : "districts not readable in the filed document"}${lot(z) ? " · " + lot(z) : ""}${z.h ? ` · ${z.h} homes planned` : ""}${z.by ? " · introduced by the alderperson" : ""}${vote(z) ? " · alderperson " + vote(z) : ""}</span></span>${tag(z)}</div>`).join("") : `<p class="fine">None in this period.</p>`;
-}
-function renderP(){
-  const p = D.wards[W - 1].permits, all = D.wards.map(x => x.permits?.homes || 0).sort((a, b) => b - a);
-  $("psub").textContent = "The last three years and this one.";
-  $("pnums").innerHTML = p ? `<div><b>${p.homes.toLocaleString("en-US")}</b><span>homes permitted</span></div><div><b>${p.projects}</b><span>buildings</span></div><div><b>${p.last12}</b><span>homes in the last 12 months</span></div><div><b>#${all.indexOf(p.homes) + 1}</b><span>of 50 wards</span></div>` : `<p class="fine">No permit data.</p>`;
 }
 // aldermanic menu: $1.5M a ward a year (wards/data/menu.json, read from the city's quarterly PDF)
 let M = null;
@@ -361,8 +353,8 @@ function renderM(){
   const [, budget, committed, , carry, cumulative] = r, cats = r.slice(6, 12), mx = Math.max(...cats, 1);
   const order = M.cats.map((k, i) => [k, cats[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   const rank = M.rows.map(x => x[2]).sort((a, b) => b - a).indexOf(committed) + 1;
-  $("msub").textContent = `Every ward gets ${usd(budget)} a year for small street projects the alderperson picks. Here is what Ward ${W} had committed by Sept. 30, 2026, and on what.`;
-  $("mnums").innerHTML = `<div><b>${usd(committed)}</b><span>committed of ${usd(budget)} for 2026</span></div><div><b>${Math.round(committed / budget * 100)}%</b><span>of this year's money committed</span></div><div><b>${usd(cumulative)}</b><span>not yet committed${carry >= 1000 ? `, counting ${usd(carry)} left from past years` : ""}</span></div><div><b>${r[12]}</b><span>projects listed</span></div>`;
+  { const tot = cats.reduce((a, b) => a + b, 0) || 1, [k, v] = order[0] || [["", "small projects"], 0]; $("mH").textContent = order.length ? `${Math.round(100 * v / tot)}% of its street money went to ${k[1][0].toLowerCase() + k[1].slice(1)}` : "No street projects listed yet";
+    $("msub").textContent = `The alderperson picks how to spend ${usd(budget)} a year on streets here. By Sept. 30, Ward ${W} had committed ${usd(committed)} to ${r[12]} projects.${cumulative >= 1000 ? ` ${usd(cumulative)} was left${carry >= 1000 ? ", counting past years" : ""}.` : ""}`; }
   $("mbars").innerHTML = order.map(([k, v]) => `<div class="r"><span>${k[1]}<small>${k[2]}</small></span><b>${usd(v)}</b><span class="t"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span></div>`).join("");
 }
 fetch("data/menu.json").then(r => r.json()).then(m => { M = m; if (D) { renderM(); facts(); renderAll(); } }).catch(() => {});
@@ -416,7 +408,7 @@ const PLAIN = {"City Council": ["City Council", "Final votes on rezonings, laws 
   "Committee on Pedestrian and Traffic Safety": ["Traffic Safety Committee", "Street safety, parking and traffic rules"]};
 const HOT = /Zoning|Housing|City Council/;
 fetch("data/meetings.json").then(r => r.json()).then(m => {
-  const now = Date.now() - 2 * 3600e3, main = m.meetings.filter(x => Date.parse(x.d) >= now && PLAIN[x.b]), up = main.slice(0, 8);
+  const now = Date.now() - 2 * 3600e3, main = m.meetings.filter(x => Date.parse(x.d) >= now && PLAIN[x.b]), up = main.slice(0, 4);
   const rest = m.meetings.filter(x => Date.parse(x.d) >= now && !PLAIN[x.b]).length;
   if (!up.length) return;
   const tz = {timeZone:"America/Chicago"};
