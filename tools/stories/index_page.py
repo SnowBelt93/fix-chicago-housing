@@ -6,7 +6,7 @@ S = [('/stories/shops/', 'Why is the shop downstairs empty?', 'We checked 350 ne
      ('/stories/approved/', '398 housing plans got a yes. What happened next?', 'We followed every one from the City Council’s vote to the building site. 111 have nothing to show for it.', '/shape/art/progress/zoning.webp', 'Follow them down the page'),
      ('/stories/two-flats/', 'What happened to Chicago’s two-flats?', '3,265 small apartment buildings came down in ten years. We checked what stands on every lot now.', '/shape/art/stories/tf_before.webp', 'See your neighborhood')]
 hd = open(P('press', 'index.html')).read(); header = re.sub(r'<nav class="sc-nav".*?</nav>', lambda m: nav_for('/stories/'), re.search(r'<header class="sc-head">.*?</header>', hd, re.S).group(0), flags=re.S)
-rows = ''.join(f'<a class="si{" big" if i == 0 else ""}" href="{h}"><span class="sip"><img src="{img}" alt=""{"" if i == 0 else " loading=lazy"}></span><span class="sit"><b>{t}</b><span>{d}</span><i>{c}</i></span></a>' for i, (h, t, d, img, c) in enumerate(S))
+rows = ''.join(f'<a class="si{" top1" if i == 0 else ""}" href="{h}"><span class="sip"><img src="{img}" alt=""{"" if i == 0 else " loading=lazy"}></span><span class="sit"><b>{t}</b><span>{d}</span><i>{c}</i></span></a>' for i, (h, t, d, img, c) in enumerate(S))
 D = 'Stories Shape Chicago reported from the city’s own records: what we counted, what we found, and every row to check.'
 open(P('stories', 'index.html'), 'w').write(f'''<!doctype html>
 <html lang="en">
@@ -30,9 +30,9 @@ open(P('stories', 'index.html'), 'w').write(f'''<!doctype html>
 .sit b{{font-size:21px;line-height:1.2;letter-spacing:-.015em}}
 .sit > span{{font-size:16px;line-height:1.5;color:var(--sc-ink2);text-wrap:pretty}}
 .sit i{{font-style:normal;font-weight:600;color:var(--sc-navy);margin-top:auto;padding-top:4px}}
-.si.big{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
-.si.big .sip{{aspect-ratio:auto;min-height:340px}} .si.big .sit{{justify-content:center;padding:32px}} .si.big .sit b{{font-size:34px;line-height:1.08}} .si.big .sit > span{{font-size:18px}} .si.big .sit i{{margin-top:6px}}
-@media (max-width:760px){{.sis,.si.big{{grid-template-columns:minmax(0,1fr)}}.si.big .sip{{min-height:0;aspect-ratio:16/9}}.si.big .sit{{padding:20px 22px 24px}}.si.big .sit b{{font-size:26px}}}}
+.si.top1{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.si.top1 .sip{{aspect-ratio:auto;min-height:340px}} .si.top1 .sit{{justify-content:center;padding:32px}} .si.top1 .sit b{{font-size:34px;line-height:1.08}} .si.top1 .sit > span{{font-size:18px}} .si.top1 .sit i{{margin-top:6px}}
+@media (max-width:760px){{.sis,.si.top1{{grid-template-columns:minmax(0,1fr)}}.si.top1 .sip{{min-height:0;aspect-ratio:16/9}}.si.top1 .sit{{padding:20px 22px 24px}}.si.top1 .sit b{{font-size:26px}}}}
 </style>
 </head>
 <body class="pg">
