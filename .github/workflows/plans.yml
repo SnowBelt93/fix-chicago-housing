@@ -1,0 +1,14 @@
+name: Plan drawings
+on: {push: {branches: [plan-docs], paths: ['*.sh']}}
+permissions: {contents: write}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      - run: bash get.sh
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add *.bin && git commit -qm "Encrypted working files" && git pull -q --rebase && git push -q
