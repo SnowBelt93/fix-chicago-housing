@@ -19,12 +19,11 @@ F = {f: n for n, f in enumerate(D['fields'])}; lab = D['cat_labels']; print('lab
 print('one committee, keys only', {k: (type(v).__name__, v if isinstance(v, (int, float)) else '') for k, v in next(iter(D['committees'].values())).items()})
 name = {k: (v if isinstance(v, str) else v.get('name', '')) for k, v in D['candidates'].items()}
 who = {k: next((m for m in KEYS if re.search(r'\b' + m + r'\b', n.lower().replace('-', ' ')) or m == k.lower()), None) for k, n in name.items()}; print('matched', who); assert len({v for v in who.values() if v}) == 14
-S = collections.defaultdict(collections.Counter); N = collections.defaultdict(set); G = collections.defaultdict(collections.Counter); last = ''; LN = collections.defaultdict(collections.Counter); cats = collections.Counter(); M = collections.Counter(); MC = collections.defaultdict(collections.Counter)
+S = collections.defaultdict(collections.Counter); N = collections.defaultdict(set); G = collections.defaultdict(collections.Counter); last = ''; cats = collections.Counter(); M = collections.Counter(); MC = collections.defaultdict(collections.Counter)
 val = lambda r, f: r[F[f]]
 for r in D['rows']:
     if str(val(r, 'date')) < SINCE: continue
     c = val(r, 'cat'); L = lab[c] if isinstance(lab, list) else lab[str(c)]; L = L if isinstance(L, str) else str(L); k = kind(L); w = who.get(str(val(r, 'cand'))); a = float(val(r, 'amt') or 0)
-    if L.lower().startswith('loan') and w: LN[w][(str(val(r, 'date')), a, 'a person' if str(val(r, 'donor')).lower().find(KEYS[w]) >= 0 else 'someone else or a company')] += 1
     if not w: continue
     cats[L] += a
     if 'own committees' in L.lower(): M[w] += a; MC[w][str(val(r, 'comm'))] += a; continue
@@ -36,7 +35,7 @@ for c in D['committees'].values():                                              
     w = who.get(c['cand'])
     for p in c['periods']:
         if w and p[0] >= '2023-04-01': S[w]['small'] += float(p[2] or 0)
-print('loans', {w: list(v) for w, v in LN.items()}); print('moved', {w: dict(v) for w, v in MC.items()})
+print('moved', {w: dict(v) for w, v in MC.items()})
 h = get('https://illinoissunshine.org/mayoral-races/'); x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h[h.find('Funds Raised'):]))); SUN = {}
 for m in KEYS:
     q = re.search(r'[A-Z][\w.]* ' + m.capitalize() + r'(?: \(i\))? \$([\d,]+\.\d\d)', x)
