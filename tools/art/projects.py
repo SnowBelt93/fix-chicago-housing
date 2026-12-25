@@ -131,7 +131,7 @@ def before(a, b, right, fwd):
         d = lambda g: Vector((g.centroid.x, g.centroid.y, 0)).dot(fwd); v += 1 if d(i) < d(j) else -1
     return (v > 0) - (v < 0)
 def pieces(slug, out, W, HH, cam, fwd, right, items, built, gone, late, show):
-    sc = bpy.context.scene; allo = [o for o in sc.objects if o.type == 'MESH']; px = lambda x, y, z: (lambda v: (v.x * W, (1 - v.y) * HH))(w2c(sc, cam, Vector((x, y, z)))); n = len(items); d = os.path.join(out, slug); os.makedirs(d, exist_ok=True)
+    sc = bpy.context.scene; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, HH, 100; bpy.context.view_layer.update(); allo = [o for o in sc.objects if o.type == 'MESH']; px = lambda x, y, z: (lambda v: (v.x * W, (1 - v.y) * HH))(w2c(sc, cam, Vector((x, y, z)))); n = len(items); d = os.path.join(out, slug); os.makedirs(d, exist_ok=True)
     # a tower on a base starts at the base's roof
     base = [max((j for j in range(n) if j != i and items[j][0][1] < items[i][0][1] and items[j][0][0].intersection(items[i][0][0]).area > .7 * items[i][0][0].area), key=lambda j: items[j][0][1], default=None) for i in range(n)]
     order, left = [], set(range(n)); behind = {i: set() for i in range(n)}                          # behind[i] = everything that has to be drawn before i
@@ -163,7 +163,7 @@ def pieces(slug, out, W, HH, cam, fwd, right, items, built, gone, late, show):
     for name, vis in (('solo', False), ('seen', True)): show(plan, True); show(rest, vis); show([o for o in rest if o.name in ('land', 'water')], True); kit.render(os.path.join(d, name + '.png'), W, HH, samples=12, transparent=False)
     for o, m in keepm.items(): o.data.materials[0] = m
     bg.inputs[1].default_value = e0
-    if gone:                                                                                           # the site with today's buildings on it cleared
+    if gone and not os.path.exists(os.path.join(d, 'cleared.png')):                                                                                           # the site with today's buildings on it cleared
         show(allo if 0 else [o for o in sc.objects if o.type == 'MESH'], True); show(plan + late + gone, False); kit.render(os.path.join(d, 'cleared.png'), W, HH, samples=40, transparent=False)
     json.dump(J, open(os.path.join(d, 'parts.json'), 'w'), separators=(',', ':')); print('PARTS', slug, len(J), 'cleared' if gone else '', flush=True)
 if __name__ == '__main__':
