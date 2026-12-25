@@ -549,7 +549,17 @@ def i_mvote():
     for o in pick(-1.6, 1.6, -.3, .3, 4.5, 8):
         if bb(o)[4] - bb(o)[1] < .3 and bb(o)[5] > 5.32: o.hide_render = True
     slip("bal", 0, 5.3, lambda: M.ballot(0, 0, 5.3), 2, 4.2, 1.2, 3.8)
-ICONS.update({k: icon(k, M.ICONS[k], a) for k, a in dict(m_police=i_mpolice, m_care=i_mcare, m_school=i_mschool, m_globe=i_mglobe, m_water=i_mwater, q_shot=i_qshot, q_cops=i_qcops, q_head=i_qhead, q_flats=i_qflats, m_vs=i_mvs, m_split=i_msplit, m_fund=i_mfund, m_vote=i_mvote).items()})
+def i_wmayor(): hop(pick(1.5, 3.8, -.5, .9, 2.6), (2.5, .2, 2.62), up=1.0, T=5)
+def i_wcouncil():
+    for i in range(7):
+        a = math.radians(8 + 164 * i / 6); x, y = 4.2 * math.cos(a), -1.5 + 4.2 * math.sin(a) * 1.02; hop([o for o in pick(x - .55, x + .55, y - .55, y + .55, .05) if abs((bb(o)[0] + bb(o)[3]) / 2 - x) < .2 and abs((bb(o)[1] + bb(o)[4]) / 2 - y) < .2], (x, y, 0), up=.7, T=6, o=-.2 * i)
+def i_wstate(): hop(pick(-1.95, 1.95, -.95, 2.95, 2.85), (0, 1.0, 2.9), up=.8, T=6)
+def i_wboard():
+    for i, k in enumerate((1, 3, 6)):
+        a = math.radians(90 + k * 360 / 7); x, y = 4.25 * math.cos(a), 3.2 * math.sin(a); hop([o for o in pick(x - .8, x + .8, y - .8, y + .8, .05) if abs((bb(o)[0] + bb(o)[3]) / 2 - x) < .2 and abs((bb(o)[1] + bb(o)[4]) / 2 - y) < .2], (x, y, 0), up=.7, T=5, o=-.3 * i)
+def i_mfrom():
+    for i, (x, y, r) in enumerate(((-2.4, .2, 1.7), (2.5, 2.2, 1.3), (1.9, -2.6, 1.3))): hop(pick(x - r, x + r, y - r, y + r, .28), (x, y, .3), up=1.0, T=6, o=-.35 * i)
+ICONS.update({k: icon(k, M.ICONS[k], a) for k, a in dict(m_from=i_mfrom, m_police=i_mpolice, m_care=i_mcare, m_school=i_mschool, m_globe=i_mglobe, m_water=i_mwater, q_shot=i_qshot, q_cops=i_qcops, q_head=i_qhead, q_flats=i_qflats, m_vs=i_mvs, m_split=i_msplit, m_fund=i_mfund, m_vote=i_mvote, w_mayor=i_wmayor, w_council=i_wcouncil, w_state=i_wstate, w_board=i_wboard, w_none=i_msplit).items()})
 
 if __name__ == "__main__":
     what, out = sys.argv[1], sys.argv[2]; bad = 0
