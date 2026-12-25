@@ -158,7 +158,7 @@ dialog.sc-intro{width:min(520px,calc(100vw - 32px));padding:0;overflow:hidden}
 @media (max-width:440px){ .sc-simbtn{padding:7px 8px} }
 @media (prefers-reduced-motion:no-preference){ .sc-simmenu:not([hidden]){animation:scMenuIn .14s ease-out} @keyframes scMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}} }
 
-/* Nov 8 (Kyle picked A): what's selected is solid navy everywhere, so it never reads as white on white */
+/* Nov 8 (the owner picked A): what's selected is solid navy everywhere, so it never reads as white on white */
 .sc-nav a[aria-current="page"],.sc-simbtn[aria-current="page"]{background:var(--sc-navy);color:#fff;box-shadow:none}
 .sc-simbtn[aria-current="page"] svg{stroke:#fff}
 .sc-seg button[aria-checked="true"]{background:var(--sc-navy);color:#fff;box-shadow:none}
@@ -664,12 +664,12 @@ html :is(main,dialog) summary::before{content:"";display:inline-block;flex:none;
 @media (prefers-reduced-motion:reduce){ .sc-row span img,html :is(main,dialog) summary::before,nav.toc li::after{transition:none} }
 @media print{ .sc-row{display:none !important} }
 
-/* COLOR (Kyle, Dec. 23, 2026: "more colors so it's not so white and gray"). Three big areas, the same on every page: a lake-blue band behind
+/* COLOR (Dec. 23, 2026: "more colors so it's not so white and gray"). Three big areas, the same on every page: a lake-blue band behind
    the page top (the blue of our maps and of the Budget and Pensions scenes), a pale blue page under the white cards, and a navy footer
    under the row of buildings. Charts take their subject's color (TONES in tools/progress/build.py). */
 html{overflow-x:clip}body{overflow-x:clip}
 html body main:has(> .sc-pghead,> .lhead,> .wtop,> * > .sc-pghead,> * > * > .sc-pghead){position:relative;z-index:0}html body .sc-pghead:not(.dlg *),html body .lhead{position:relative}
-/* one sky for the whole page (Kyle, Dec. 24, 2026: "the background colors need to flow throughout the entire site. No hard edges"): deepest behind the top,
+/* one sky for the whole page (Dec. 24, 2026: "the background colors need to flow throughout the entire site. No hard edges"): deepest behind the top,
    easing out over the first two screens, and deepening again toward the skyline above the footer */
 html body:has(footer.sc-foot):not(.emb,.feedback){background:linear-gradient(#a9d3e8,#b9dbec 260px,#cde5f1 620px,#deedf5 1150px,#e6f1f7 1800px,#e6f1f7 max(1800px,calc(100% - 1500px)),#cfe7f2 calc(100% - 420px)) no-repeat,#e6f1f7}
 html body .below{background:linear-gradient(#cde5f1,#deedf5 500px,#e6f1f7 1100px,#e6f1f7 max(1100px,calc(100% - 900px)),#cfe7f2 calc(100% - 380px))}

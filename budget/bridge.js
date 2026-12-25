@@ -1,6 +1,6 @@
-/* The budget as a Chicago river bridge (Kyle, Dec. 23, 2026: every page gets one big drawing made from its own numbers).
+/* The budget as a Chicago river bridge (Dec. 23, 2026: every page gets one big drawing made from its own numbers).
    The two halves stand open by the share of the gap that's left. Each fix is a plank: lasting money is laid from the left bank, one-time money (striped) from the right.
-   The planks are the bridge's side: a thick band in front of the steel, so the colors read on a phone (Kyle, Dec. 24). The road runs along its top.
+   The planks are the bridge's side: a thick band in front of the steel, so the colors read on a phone (Dec. 24). The road runs along its top.
    Bridge.draw(el, {need, last:[[dollars, color]], once:[[dollars, color]], mini}) ; colors are the budget page's WHO colors. */
 "use strict";
 window.Bridge = (() => {

@@ -517,7 +517,7 @@ window.scMap = {
 })();
 
 
-/* Clay motion on every page (Kyle, Nov. 12, 2026; samples at /preview/motion/). Off for people who turn motion off.
+/* Clay motion on every page (Nov. 12, 2026; samples at /preview/motion/). Off for people who turn motion off.
    - Waiting: any text that reads "Loading…" becomes the turning star (inline) or, for a page-sized wait (.empty, a hero),
      the mid-rise going up floor by floor. scLoading(text, "rise"|"train"|"star") returns the same markup for scripts.
    - Pop-in: clay pictures inside [data-popin] pop in one after another when they scroll into view.
@@ -562,7 +562,7 @@ window.scMap = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 
-/* Switch rows slide (Kyle, Nov. 13, 2026): in every gray switch row (.sc-seg .seg .seg2 .tabs .stabs) the navy highlight
+/* Switch rows slide (Nov. 13, 2026): in every gray switch row (.sc-seg .seg .seg2 .tabs .stabs) the navy highlight
    glides to the option you pick instead of jumping. One absolutely placed pill (.sc-thumb) follows the picked button;
    the buttons themselves go transparent (html .sc-slide in shape.css). Red when the picked option is .hard. */
 (function(){
@@ -627,7 +627,7 @@ window.scMap = {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => document.querySelectorAll(".sc-slide").forEach(place));
 })();
 
-/* Page pills slide across pages (Kyle, Nov. 14, 2026): the navy pill on the header's current page and on the address tabs
+/* Page pills slide across pages (Nov. 14, 2026): the navy pill on the header's current page and on the address tabs
    (Zoning | Grants) moves from where it was on the last page to where it is on this one, instead of jumping. One span
    (.sc-pagepill) sits behind the current item; on pagehide its spot is saved, and the next page starts it there. */
 (function(){

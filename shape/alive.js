@@ -1,4 +1,4 @@
-/* Clay pictures that move (Kyle, Dec. 24, 2026). Made by tools/art/alive.py: one sheet per picture holding the still scene and its moving parts,
+/* Clay pictures that move (Dec. 24, 2026). Made by tools/art/alive.py: one sheet per picture holding the still scene and its moving parts,
    plus where each part goes. A picture on the page turns into a canvas of the same size and class, so layouts don't change; its first frame is
    the plain image, which is also what shows with motion off, in print, or if anything here fails.
    Only pictures on screen are drawn. Data: /shape/alive/<name>.json + .webp. */

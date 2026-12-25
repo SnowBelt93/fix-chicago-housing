@@ -262,7 +262,7 @@ function render(){
     `${!yb90 || y90 < yb90 ? "Faster" : y90 > yb90 ? "Slower" : "Same finish"}: 90% in ${y90} (state law: ${yb90 || "after 2070"}), for ${cost > bcost ? money(cost - bcost) + " more" : money(bcost - cost) + " less"} through 2060 in today's dollars.`;
   chart("chFr", T, B, t => t.fr, v => Math.round(v * 100) + "%", 1.2, [0.9, "90%"]);
   chart("chPay", T, B, t => t.er + t.ds, v => money(v), null, null, true);
-  // 2027: what the city pays this coming year, and how much each choice adds or saves on its own (Kyle, Nov. 13)
+  // 2027: what the city pays this coming year, and how much each choice adds or saves on its own (Nov. 13)
   const y27 = R => { const t = R.tot.find(t => t.y === 2027); return t.er + t.ds; }, b27 = y27(BASE), m27 = y27(R), d27 = m27 - b27;
   const ret = RETS[st.ret][0], law0 = {...LAW, ret: RETS[LAW.ret][0]};
   const one = (k, v) => y27(run({...law0, [k]: v})) - b27;

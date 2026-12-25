@@ -1,4 +1,4 @@
-/* Charts that draw themselves (Kyle, Dec. 23, 2026). Used by /progress/, /tracker/, /wards/ and the embeds.
+/* Charts that draw themselves (Dec. 23, 2026). Used by /progress/, /tracker/, /wards/ and the embeds.
    Each chart draws once, when it first comes on screen: bars grow, lines draw, big numbers count up. Nothing loops.
    The page's own HTML is always the finished chart, so with motion off, no script, or in print it is simply there.
    Pictures that move are shape/alive.js. */
