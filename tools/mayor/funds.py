@@ -3,6 +3,7 @@ Source: campaign reports filed with the Illinois State Board of Elections, sorte
 Counted from April 5, 2023, the day after the last election for mayor, the same for everyone. Left out: interest and refunds. Money moved in from a person's own older committees (a congressional fund, say) is kept apart as 'moved'.
 Small gifts ($150 or less) are only reported as one sum per quarter, so they come from the quarterly reports.
 Only sums are kept. No giver's name is stored or printed. Checked against the totals on illinoissunshine.org/mayoral-races, which are saved beside them.
+George Cardenas has two committees; the other site counts one, so his total here is higher.
 Output: tools/raw/mayor/funds.json, in dollars."""
 import collections, html, json, os, re, urllib.request
 from datetime import datetime, timezone, timedelta
@@ -35,10 +36,6 @@ for c in D['committees'].values():                                              
     w = who.get(c['cand'])
     for p in c['periods']:
         if w and p[0] >= '2023-04-01': S[w]['small'] += float(p[2] or 0)
-CM = collections.Counter()
-for r in D['rows']:
-    if str(val(r, 'date')) >= SINCE and str(val(r, 'cand')) == 'cardenas': CM[(str(val(r, 'comm')), str(val(r, 'cat')), str(val(r, 'date'))[:4])] += float(val(r, 'amt') or 0)
-print('cardenas by committee, type, year', {k: round(v) for k, v in sorted(CM.items())})
 print('moved', {w: dict(v) for w, v in MC.items()})
 h = get('https://illinoissunshine.org/mayoral-races/'); x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h[h.find('Funds Raised'):]))); SUN = {}
 for m in KEYS:
