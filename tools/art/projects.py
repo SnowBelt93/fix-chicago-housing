@@ -14,7 +14,7 @@ U = 3.4                                         # metres a story
 #        name in the data            compass turn, look-down angle, extra metres around the site, planned development numbers
 P = {'the-78': ('The 78', -112, 38, 70, [1434]), 'foundry-park': ('Foundry Park', -118, 40, 80, [1439]), '1901-project': ('1901 Project', -112, 40, 60, [522]),
      'bronzeville-lakefront': ('Bronzeville Lakefront', -142, 38, 60, [1509]), 'north-union': ('North Union', -118, 38, 130, [1503]), 'cabrini-green': ('Cabrini-Green (CHA)', -112, 44, 48, []),
-     'halsted-pointe': ('Halsted Pointe', -70, 38, 120, [1522]), 'halsted-landing': ('Halsted Landing', -62, 38, 130, [1399]), 'river-district': ('River District', -112, 40, 60, [1426]), 'noma': ('NOMA', -118, 38, 130, [1552, 1553])}
+     'halsted-pointe': ('Halsted Pointe', -70, 38, 120, [1522]), 'halsted-landing': ('Halsted Landing', -62, 38, 130, [1399]), 'noma': ('NOMA', -118, 38, 130, [1552, 1553])}
 M = json.load(open(os.path.join(R, 'meta.json')))['megaSites']
 RISING = {'halsted-pointe': (1, .2)}            # a tower already coming out of the ground: which phase, how far up (a guess from October's photos)
 def paint(name, col, lines=0, rough=.85, dark=.86):
@@ -83,14 +83,14 @@ def make(slug, out, W=1200, samples=48):
     solids([(land, -5, 0)], C['ground'], 'land'); solids([(water, -5, -3)], C['water'], 'water')
     st = G['st'].difference(water).difference(site.buffer(-6)); solids([(st, 0, .25)], C['st'], 'st'); solids([(G['st'].intersection(water.buffer(4)), -.6, .3)], C['st'], 'br'); solids([(G['fast'], .3, 1.6)], C['fast'], 'fast')
     solids([(G['rail'].difference(site.buffer(-6)), .2, .5)], C['rail'], 'rail'); solids([(G['green'].difference(water).difference(G['st']).difference(site), 0, .35)], C['green'], 'green')
-    if slug != 'river-district':                                                                    # the casino and its hotel tower stand where the printing plant was in 2022
-        o = M['River District']; ox, oy = (o['lon'] - S['lon']) * kx, (o['lat'] - S['lat']) * A.D; new_ = [(Polygon([(b[0][i] + ox, b[0][i + 1] + oy) for i in range(0, len(b[0]), 2)]), b[1] * U) for b in o['bld'] if b[3] == 0]
+    if True:                                                                    # the casino and its hotel tower stand where the printing plant was in 2022
+        o = json.load(open(os.path.join(R, 'tools', 'mega', 'casino.json'))); ox, oy = (o['lon'] - S['lon']) * kx, (o['lat'] - S['lat']) * A.D; new_ = [(Polygon([(b[0][i] + ox, b[0][i + 1] + oy) for i in range(0, len(b[0]), 2)]), b[1] * U) for b in o['bld'] if b[3] == 0]
         g0 = A.pd(1426); gone = unary_union([Polygon([((x - S['lon']) * kx, (y - S['lat']) * A.D) for x, y in q.exterior.coords]).buffer(0) for q in A.polys_deg(g0)]); G['b'] = [q for q in G['b'] if q[0].intersection(gone).area < .5 * q[0].area] + [q for q in new_ if F.contains(q[0].centroid)]
     blocks = unary_union([g for g, _h in G['b']]).buffer(5); trees([p for p in scatter(G['green'].difference(water).difference(G['st'].buffer(3)).difference(site), 17) if not blocks.contains(Point(p))], C['tree'])
     clear = foot.buffer(3); old = []; stay = []
     for g, h in G['b']:
         cut = g.intersection(clear).area
-        if slug in ('halsted-pointe', 'river-district', 'foundry-park', 'the-78') and site.contains(g.representative_point()) and g.area > 1500: continue         # cleared since the 2022 survey: the bus garage, the printing plant, Lincoln Yards, the rail yard sheds
+        if slug in ('halsted-pointe', 'foundry-park', 'the-78') and site.contains(g.representative_point()) and g.area > 1500: continue         # cleared since the 2022 survey: the bus garage, Lincoln Yards, the rail yard sheds
         (old if cut > .12 * g.area or cut > 250 else stay).append((g, 0, h))
     solids(stay, C['gray'], 'around'); O = solids(old, C['gray'], 'old')
     base = solids([(site, 0, .3)], C['dirt'], 'dirt'); lawn = solids([(site, 0, .34)], C['lawn'], 'lawn')
@@ -98,7 +98,7 @@ def make(slug, out, W=1200, samples=48):
     KEY = {0: 'home', 1: 'other', 2: 'anchor', 3: 'built'}; new = []; now = []
     B.sort(key=lambda b: (b[3], -b[0].centroid.x * fwd.x - b[0].centroid.y * fwd.y))
     for i, (g, h, u, ph) in enumerate(B):
-        o = solids([(g, 0, h)], C[KEY.get(u, 'home')], f'p{i}'); t = u == 3 or (u == 2 and slug == 'the-78') or (slug == 'river-district' and ph == 0); (now if t else new).append(o)
+        o = solids([(g, 0, h)], C[KEY.get(u, 'home')], f'p{i}'); t = u == 3 or (u == 2 and slug == 'the-78'); (now if t else new).append(o)
         if u == 2 and slug == 'the-78':                                                            # the soccer field inside the stands
             q = g.minimum_rotated_rectangle; from shapely import affinity; f = solids([(affinity.scale(q, .56, .56), h, h + .3)], C['field'], 'field'); now.append(f)
     half = []
@@ -115,7 +115,7 @@ def make(slug, out, W=1200, samples=48):
     sc = bpy.context.scene; px = lambda x, y, z: (lambda v: [round(v.x * W, 1), round((1 - v.y) * HH, 1)])(w2c(sc, cam, Vector((x, y, z))))
     J = []
     for g, h, u, ph in B:
-        if u == 3 or (u == 2 and slug == 'the-78') or (slug == 'river-district' and ph == 0): continue
+        if u == 3 or (u == 2 and slug == 'the-78'): continue
         q = max(A.polys(g), key=lambda q: q.area).simplify(.5); L = list(q.exterior.coords)[:-1]; p0 = px(*L[0], 0); p1 = px(*L[0], h); J.append([[v for c in L for v in px(*c, 0)], round(p0[1] - p1[1], 1), u, ph])
     json.dump(dict(w=W, h=HH, mile=round(402.3 / ww * W, 1), b=J), open(os.path.join(out, slug + '.json'), 'w'), separators=(',', ':'))
 if __name__ == '__main__':

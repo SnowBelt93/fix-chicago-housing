@@ -51,7 +51,6 @@ ROOM_CLASS = None
 PROJ = [('The 78', 10000, 0, 'Under way', 'Fire stadium broke ground Mar. 3, 2026, to open for the 2028-29 season; no date yet for homes', 'Chicago Sun-Times', 'Mar. 3, 2026', 'https://chicago.suntimes.com/real-estate/2026/03/03/chicago-fire-football-club-breaks-ground-650-million-stadium-78'),
         ('1901 Project', 9463, 0, 'Under way', 'Construction began summer 2026 with a music hall due in 2028. The zoning allows 9,463 homes around the United Center; no date yet for them. <a href="https://gisapps.chicago.gov/gisimages/zoning_pds/PD522.pdf" target="_blank" rel="noopener">City zoning file</a>', 'Chicago Sun-Times', 'Sept. 18, 2026', 'https://chicago.suntimes.com/real-estate/2026/09/18/music-venue-expected-to-be-centerpiece-of-7-billion-development-project-near-united-center'),
         ('Bronzeville Lakefront', 6800, 0, 'Planning', 'On Nov. 12, 2026 the owners and Capri Investment Group pitched a $10 billion plan around a domed 75,000-seat Bears stadium, with 5,000+ homes on and near the site. An updated infrastructure plan was due to the city Dec. 14. The Bears declined to comment. The picture shows the plan the city approved, without a stadium', 'Chicago Sun-Times', 'Nov. 12, 2026', 'https://chicago.suntimes.com/bears-stadium/2026/11/12/michael-reese-hospital-developers-10-billion-stadium-bears'),
-        ('River District', 4799, 0, 'Under way', 'Bally’s casino and its 34-story hotel reached full height on Apr. 30, 2026. The casino is due to open in spring 2027; finishing the hotel was pushed to a later phase. The zoning allows 4,799 homes on the rest of the land, with no date yet. <a href="https://gisapps.chicago.gov/gisimages/zoning_pds/PD1426.pdf" target="_blank" rel="noopener">City zoning file</a>', 'Loop North News', 'Nov. 28, 2026', 'https://www.loopnorth.com/news/ballys1128.htm'),
         ('Cabrini-Green (Chicago Housing Authority)', 4080, 0, 'Planning', 'Final plan presented Oct. 2026: about 4,100 homes on 16 sites; rezoning comes next, no date yet for developers', 'Chicago YIMBY', 'Oct. 10, 2026', 'https://chicagoyimby.com/2026/10/city-presents-final-version-of-cabrini-now-framework-plan.html'),
         ('Foundry Park', 3737, 0, 'Under way', 'Broke ground Oct. 21, 2026. The first tower crane permit came in Dec., for an eight-story building with 252 homes. Council approved its $201.6M property-tax subsidy (TIF) in the fall', 'Chicago YIMBY', 'Dec. 12, 2026', 'https://chicagoyimby.com/2026/12/foundry-park-forges-ahead-with-its-first-tower-crane-permit.html'),
         ('North Union', 2656, 649, 'Partly built', '920 N. Wells (238 homes) and 868 N. Wells (411) are finished. A permit issued Dec. 9, 2026 lets work restart on 220 W. Chestnut, with 80 homes', 'Chicago YIMBY', 'Dec. 11, 2026', 'https://chicagoyimby.com/2026/12/north-unions-220-west-chestnut-lands-its-construction-permit.html'),
@@ -737,7 +736,7 @@ def streets():
 
 PCHECK = 'Dec. 24, 2026'                                                                                    # when the statuses in PROJ were last read
 def projects():
-    tot = sum(p[1] for p in PROJ); built = sum(p[2] for p in PROJ); n_ = 'Ten' if len(PROJ) == 10 else str(len(PROJ))
+    tot = sum(p[1] for p in PROJ); built = sum(p[2] for p in PROJ); n_ = {9: 'Nine', 10: 'Ten'}.get(len(PROJ), str(len(PROJ)))
     h1 = f'{n_} big projects plan {f(tot)} homes. {f(built)} are built, all at North Union.'
     cls = {'Under way': 'go', 'Stalled': 'bad', 'Partly built': 'go', 'Planning': ''}
     sid = lambda n: re.sub(r'[^a-z0-9]+', '-', n.split(' (')[0].lower()).strip('-')
@@ -754,16 +753,16 @@ def projects():
     # the latest headlines that name each project, from the news feed (refreshed every few hours; this page rebuilds every morning)
     try: NW = json.load(open(os.path.join(ROOT, 'news', 'data', 'news.json')))['items']
     except Exception: NW = []
-    KEYS = {'The 78': r'\bThe 78\b', 'Bronzeville Lakefront': r'Bronzeville Lakefront|Michael Reese', 'Cabrini-Green (Chicago Housing Authority)': r'Cabrini', 'River District': r'River District|Bally.s Chicago|River West casino', 'NOMA': r'\bNOMA\b|509 N\.? Union'}
+    KEYS = {'The 78': r'\bThe 78\b', 'Bronzeville Lakefront': r'Bronzeville Lakefront|Michael Reese', 'Cabrini-Green (Chicago Housing Authority)': r'Cabrini', 'NOMA': r'\bNOMA\b|509 N\.? Union'}
     news = []
     for n, *_ in PROJ:
         rx = re.compile(KEYS.get(n, re.escape(n)), re.I if n != 'NOMA' else 0)
         hits = sorted([it for it in NW if rx.search(it.get('t', '')) or rx.search(re.sub(r'[^.]*\b(?:blocks? from|near|next to|close to)\b[^.]*', '', it.get('x', '')))], key=lambda it: it['d'], reverse=True)[:2]
         if hits: news.append(f'<div class="pnews"><h3>{esc(n.split(" (")[0])}</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul></div>')
     c2 = card('In the news lately', '', ''.join(news)) if news else ''
-    note = ('A project makes this list with about 2,000 homes or more on one site. Smaller plans, like Riverline and Southbank in the South Loop, aren’t here, and neither are the Chicago Housing Authority’s long rebuilds that fill scattered lots, like Roosevelt Square.</p>'
+    note = ('A project makes this list with about 2,000 homes or more on one site. Smaller plans, like Riverline and Southbank in the South Loop, aren’t here, and neither is land where homes are allowed but nobody has a plan to build them, like the site around Bally’s casino. Also left out are the Chicago Housing Authority’s long rebuilds that fill scattered lots, like Roosevelt Square.</p>'
             '<p class="fine note">Home counts are what each published plan or its zoning allows; “built” counts finished homes only.</p>'
-            '<p class="fine note">Every picture follows the project’s own published plan or city zoning file, checked again on Dec. 24, 2026. Some parts are our estimates: tower heights at The 78, four tower heights in the River District, where buildings sit within each parcel at the 1901 Project, and building shapes at Bronzeville Lakefront. Cabrini-Green is read from the final plan’s aerial drawings, so spots there are approximate.</p>'
+            '<p class="fine note">Every picture follows the project’s own published plan or city zoning file, checked again on Dec. 24, 2026. Some parts are our estimates: tower heights at The 78, where buildings sit within each parcel at the 1901 Project, and building shapes at Bronzeville Lakefront. Cabrini-Green is read from the final plan’s aerial drawings, so spots there are approximate.</p>'
             '<p class="fine note">The gray buildings are Cook County’s 2022 survey, updated with OpenStreetMap, so some of the newest may be missing.')
     return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Statuses checked {PCHECK} · news updated every morning') + c0 + c1 + c2 + goal('Each project has its own plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved or proposed, says it will build.', none=True)
                 + bottom('projects', note, 'Home counts: each project’s Plan Commission approval, zoning or published plan. Status: the dated story linked on each project. North Union homes built: Power Construction project pages. Surroundings: Cook County, City of Chicago zoning map, © OpenStreetMap contributors.')
@@ -992,7 +991,7 @@ def overview():
             ('rents', f'${f(rV)}', f'typical asking rent, {rM}', spark(rS, rng=('2019', str(2018 + len(rS)))), (f'{"▲ Up" if rY >= 0 else "▼ Down"} {abs(rY)}% in a year' if rY is not None else 'Zillow’s index')),
             ('transit', '70%', 'of 2019’s CTA rides in 2025, counted the same way', spark([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], rng=('2015', '2025')), f'{"▲ Up" if tP >= 0 else "▼ Down"} {abs(tP):.1f}% in {tY} so far · {len(CTA_PROJ)} big projects tracked'),
             ('streets', f'{f(sD)} deaths', f'in traffic this year through {sT}', spark(sS, partial=True, rng=('2019', f'{sY} so far')), f'{f(sP)} by that date last year · the city’s goal for 2026 was zero'),
-            ('projects', f'{f(built)} of {f(tot)}', 'homes built in ten big projects', minisplit([(built, NAVY), (tot - built, '#d9e4f4')], 'Built · planned'), '6 of the 10 have broken ground'),
+            ('projects', f'{f(built)} of {f(tot)}', 'homes built in nine big projects', minisplit([(built, NAVY), (tot - built, '#d9e4f4')], 'Built · planned'), '5 of the 9 have broken ground'),
             ('springfield', *spr_card()),
             ('capital', '$18.1B', 'in the city’s five-year building plan, 2025–2029', minisplit([(5980, NAVY), (3673 + 1893, '#7fa3d1'), (3034 + 1447, '#b3c9e6'), (2024, '#d9e4f4')], 'Airports · water and sewers · streets · the rest'), 'Plus $1.5M a year per ward for street projects')]
     name = dict(SECTIONS)
@@ -1220,6 +1219,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 @media (max-width:640px){ .pg details.prow summary{grid-template-columns:auto minmax(0,1fr) auto}.pg details.prow .due{grid-column:2/-1;text-align:left} }
 .pg .mega{scroll-margin-top:calc(var(--sc-head) + 16px)}
 .pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:960px){.pg .mega:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.pg .mega:last-child:nth-child(odd) .mtx{align-self:center}}
 .pg .mkey{margin:0 0 14px}.pg .mview{position:relative;aspect-ratio:var(--ar);background:#d9dfe4;overflow:hidden}.pg .mview > img,.pg .mview > canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.pg .mview.live > img{visibility:hidden}
 .pg .mbar{position:absolute;left:14px;bottom:12px;width:var(--mile);min-width:max-content;font-size:12.5px;font-weight:600;color:#33414d;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff}.pg .mbar i{display:block;width:100%;height:6px;border:2px solid #33414d;border-top:0;box-sizing:border-box;margin-bottom:3px;filter:drop-shadow(0 0 2px #fff)}
 .pg .mnow{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 6px rgba(20,40,70,.22);font:600 14px/1 inherit;font-family:inherit;color:var(--sc-ink);cursor:pointer;display:none}.pg .mview.live .mnow{display:block}.pg .mnow:hover{background:#fff}.pg .mnow:focus-visible{outline:3px solid var(--sc-navy);outline-offset:2px}

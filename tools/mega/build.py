@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 DECK = 111319.49
 FILES = {"The 78": "the78", "Foundry Park": "foundry", "1901 Project": "p1901", "Bronzeville Lakefront": "bronze",
          "North Union": "nunion", "Cabrini-Green (CHA)": "cabrini",
-         "Halsted Pointe": "pointe", "Halsted Landing": "landing", "River District": "river", "NOMA": "noma"}
+         "Halsted Pointe": "pointe", "Halsted Landing": "landing", "NOMA": "noma"}
 USE = {"res": 0, "mix": 0, "office": 1, "hotel": 1, "hall": 1, "anchor": 2, "built": 3}
 sys.path.insert(0, os.path.dirname(HERE)); from prep_mega import read_area
 os.chdir(HERE)

@@ -44,7 +44,6 @@ SITES = [
          replace=(-140, -615, 100, -440)),          # the vacant rowhouses south of Chestnut (the final CHA plan restores the rows near Hudson, north of there)
     dict(n="Halsted Pointe", lon=-87.6465, lat=41.8989, pd=[1522]),
     dict(n="Halsted Landing", lon=-87.6461, lat=41.8971, pd=[1399]),
-    dict(n="River District", lon=-87.6458, lat=41.8945, pd=[1426]),
     dict(n="NOMA", lon=-87.6455, lat=41.8911, pd=[1552, 1553]),
 ]
 
