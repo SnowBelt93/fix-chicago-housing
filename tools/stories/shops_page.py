@@ -60,7 +60,9 @@ hd = open(P_('press', 'index.html')).read(); header = re.sub(r'<nav class="sc-na
 T = 'Why is the shop downstairs empty?'; DESC = f'Chicago’s new apartment buildings keep coming with a shop on the ground floor. We checked {N} of them. {len(none)} have no business today.'
 a, b = ex; hood = lambda r: round(r['ppl'], -2)
 corner = lambda r, i, t, x: (f'<figure class="cn {"ok" if r["now"] else "no"}"><canvas data-ex="{i}" role="img" aria-label="Map of the block around {nice(r["addr"])}, with cars passing on the main street and people on the sidewalks."></canvas><figcaption><h3>{t}</h3>'
-    f'<dl><div><dt>{f(r["cars"])}</dt><dd>cars a day</dd></div><div><dt>{f(hood(r))}</dt><dd>people live within a 5-minute walk</dd></div><div><dt>{r["homes"]}</dt><dd>apartments upstairs</dd></div></dl><p>{x}</p></figcaption></figure>')
+    f'<dl><div><dt>{f(r["cars"])}</dt><dd>cars a day</dd></div><div><dt>{f(hood(r))}</dt><dd>neighbors within a 5-minute walk</dd></div></dl><p>{x}</p></figcaption></figure>')
+dots = lambda k, t, l, r: (f'<div class="dc" data-by="{k}"><canvas role="img" aria-label="{t}"></canvas><div class="tip" hidden></div></div><ol class="qts">' + ''.join(f'<li{" class=hi" if i == 3 else ""}><b>{q[2]}%</b><span>{(l, "", "", r)[i] or "&nbsp;"}</span></li>' for i, q in enumerate(qc if k == 'cars' else qp)) + '</ol>')
+rest = N - need - pd - len(b2); bar = [(need, 'need a shop, or a special exception', 'a'), (pd, 'follow rules written for that one project', 'b'), (len(b2) + rest, 'allow homes on the ground floor', 'c')]
 HTML = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -82,26 +84,22 @@ HTML = f'''<!doctype html>
 <p class="sc-lede">Hundreds of Chicago’s new apartment buildings came with a shop on the ground floor. We checked {N} of them. {len(none)} have no business today.</p></div>
 <div class="gp"><img class="on" src="/shape/art/stories/shops_guess.webp" width="1538" height="851" alt="Two identical apartment buildings with ground-floor shops. Cars pass one. People walk by the other."><img id="now" src="/shape/art/stories/shops_now.webp" width="1538" height="851" alt=""></div>
 <div class="gq" id="gq"><h2>You’re opening a shop. Which building do you want?</h2><div class="gb"><button type="button" data-g="cars"><b>The one on the busy street</b><span>More cars go by every day</span></button><button type="button" data-g="people"><b>The one with people around</b><span>More neighbors and workers nearby</span></button></div></div>
-<div class="ga" id="ga" hidden><p class="gr" id="gr"></p><p>Shops with the most people nearby are rarely empty: {qp[3][2]}% have no business. Shops on the streets with the most traffic do much worse: {qc[3][2]}%.</p></div></section>
+<div class="ga" id="ga" hidden><p class="gr" id="gr"></p><p>With the most people nearby, {qp[3][2]}% of the shops are empty. On the busiest streets, {qc[3][2]}% are.</p></div></section>
 
-<section class="card pad dotc" id="dots"><div class="dth"><h2 id="dhh">Lots of cars don’t fill a shop</h2><p id="dhp"></p></div>
-<div class="swr"><div class="sc-seg" role="group" aria-label="Line the shops up by" id="by"><button type="button" aria-pressed="true" data-by="cars">By cars passing</button><button type="button" aria-pressed="false" data-by="people">By people nearby</button></div>
-<ul class="lgd"><li class="o">A business is open</li><li class="x">No business today</li></ul></div>
-<div class="dc"><canvas id="cv" role="img" aria-label="Every shop as a dot, in four groups."></canvas><div id="tip" hidden></div></div>
-<ol class="qts" id="qs" aria-live="polite"></ol></section>
+<section class="ch" aria-labelledby="h1c"><div class="hd2"><h2 id="h1c">Traffic doesn’t fill a shop</h2><p>We put all {N} shops into four equal groups, from the quietest streets to the busiest. The busiest have the most empty ones.</p></div>
+<div class="bd"><div class="cc"><ul class="lgd"><li class="x">No business today</li><li class="o">Business open</li></ul>{dots('cars', 'Every shop as a dot, in four groups by traffic. The share with no business is under each group.', 'Fewest cars', 'Most cars')}</div>{corner(a, 0, 'Western and Carmen', 'We found no business license here since the building went up in 2022.')}</div></section>
 
-<section class="cs"><h2>Take two real corners</h2>
-<p class="cap2">Both are newer apartment buildings of about the same size, each with a shop. The cars and people below are drawn in proportion.</p>
-<div class="cns">{corner(a, 0, 'Western and Carmen, Lincoln Square', 'Four times the traffic. We found no business license at this address since it was built in 2022.')}{corner(b, 1, 'Broadway near Belmont, Lake View', 'A quarter of the cars, and nearly three times the neighbors. A restaurant took the space.')}</div></section>
+<section class="ch" aria-labelledby="h2c"><div class="hd2"><h2 id="h2c">People nearby do</h2><p>Now the same shops, grouped by how many people live, work or catch a train or bus close by. The empty ones pile up where there are few. It’s a pattern, not proof: rent and size matter too.</p></div>
+<div class="bd"><div class="cc"><ul class="lgd"><li class="x">No business today</li><li class="o">Business open</li></ul>{dots('people', 'The same shops in four groups by people nearby. The share with no business is under each group.', 'Fewest people', 'Most people')}</div>{corner(b, 1, 'Broadway near Belmont', 'A quarter of the cars, nearly three times the neighbors. A restaurant took the space.')}</div></section>
 
-<section class="card pad fd" id="find"><div><h2>Find your neighborhood</h2><p class="cap2">Pick one to see every new building with a shop, and which have no business.</p>
-<select id="hood" aria-label="Neighborhood"><option value="">All of Chicago ({N})</option>{opts}</select><p class="fs" id="fs"></p><ul class="fl" id="fl"></ul></div><div class="fm"><canvas id="map" role="img" aria-label="Map of the buildings. The list beside it says the same."></canvas></div></section>
+<section class="ch ru" aria-labelledby="h3c"><div class="hd2"><h2 id="h3c">So why do we keep building them?</h2><p>Mostly because the zoning says so. Here is what the rules call for at the {N} addresses today.</p></div>
+<div class="zb" role="img" aria-label="{'; '.join(f'{n} {t}' for n, t, _ in bar)}">{''.join(f'<i class="{c}" style="flex:{n}"></i>' for n, t, c in bar)}</div><ul class="zl">{''.join(f'<li class="{c}"><b>{n}</b><span>{t}</span></li>' for n, t, c in bar)}</ul>
+<p class="ex">The rule is loosening. Since 2025, owners can ask to turn an empty shop into a home <a href="https://www.chicagocityscape.com/blog/the-zoning-codes-two-new-ways-to-convert-retail-to-residential-8623e66b31">without a public hearing</a>. In October, the Metropolitan Planning Council said the shop <a href="https://metroplanning.org/wp-content/uploads/2026/10/mpc-ZoningAssessment-Report2026.pdf">should be optional near transit</a>.</p></section>
 
-<section class="ru"><h2>So why keep building them?</h2>
-<div class="rr"><p class="bn">{need}<small>of {N}</small></p><div><p>stand on land where the zoning code says no to an apartment on the ground floor, unless the city grants <a href="https://help.chicagocityscape.com/groundfloorconversion">a special exception</a>. So the simple path is to put a shop under them, whether or not anyone wants to rent it.</p>
-<p>The rule is loosening. Since 2025, owners can ask the city to turn an empty shop into a home <a href="https://www.chicagocityscape.com/blog/the-zoning-codes-two-new-ways-to-convert-retail-to-residential-8623e66b31">without a public hearing</a>. In October the Metropolitan Planning Council <a href="https://metroplanning.org/wp-content/uploads/2026/10/mpc-ZoningAssessment-Report2026.pdf">recommended making the shop optional</a> near transit.</p></div></div></section>
+<section class="ch fd" id="find" aria-labelledby="h4c"><div><h2 id="h4c">How’s your neighborhood doing?</h2>
+<select id="hood" aria-label="Neighborhood"><option value="">All of Chicago</option>{opts}</select><p class="fs" id="fs"></p><ul class="fl" id="fl"></ul><p class="go"><a class="sc-btn primary" href="/lot/">See what your block requires</a></p></div><div class="fm"><canvas id="map" role="img" aria-label="Map of the buildings. The list beside it says the same."></canvas></div></section>
 
-<section class="card pad nxt"><h2>What does your block require?</h2><p class="cap2">Type an address to see whether its zoning calls for a shop on the ground floor.</p><p class="go"><a class="sc-btn primary" href="/lot/">Check an address</a><a class="sc-btn" href="/wards/">Tell your alderperson</a><a class="sc-btn" href="/stories/approved/">Next story: 398 yes votes</a></p></section>
+<a class="ns" href="/stories/approved/"><span>Next story</span><b>398 yes votes. Where are the homes?</b></a>
 
 <section class="tell nums" id="numbers"><h2>All the numbers</h2>
 <details><summary>Shops with no business, by cars and by people</summary><div class="nb">{table(['', 'Shops', 'No business', 'Share'], [[f'<b>Cars: {l}</b>', q[1], q[0], f'{q[2]}%'] for l, q in zip(('quietest quarter', 'second', 'third', 'busiest quarter'), qc)] + [[f'<b>People: {l}</b>', q[1], q[0], f'{q[2]}%'] for l, q in zip(('fewest', 'second', 'third', 'most'), qp)])}</div></details>
@@ -115,11 +113,10 @@ HTML = f'''<!doctype html>
 <li><b>Cars.</b> The state’s newest count for the busiest street the building faces, not counting expressways. Side streets with no state count are at the low end.</li>
 <li><b>People.</b> Residents and jobs within a quarter mile, plus riders at the CTA stations and bus stops nearby. The bus stop counts are from 2012, the last the CTA published by stop.</li>
 <li><b>Does it hold up?</b> The pattern is the same for buildings from 2021 and earlier (the half with fewer people: {half(foot, old)[0]}% empty; the half with more: {half(foot, old)[1]}%) and outside downtown ({half(foot, out)[0]}% and {half(foot, out)[1]}%). This shows where shops stay empty. It doesn’t prove why. Rent, size and parking matter too, and we have no data on them.</li>
-<li><b>The zoning count.</b> Today’s zoning at each address: B1, B3, C1, C2, DX or DC. Another {pd} are in planned developments with their own rules, and {len(b2)} are in B2, where ground-floor homes are allowed.</li></ol>
+<li><b>The zoning count.</b> Today’s zoning at each address: B1, B3, C1, C2, DX or DC. Those zones allow an apartment on the ground floor only with <a href="https://help.chicagocityscape.com/groundfloorconversion">a special exception</a>. Another {pd} are in planned developments with their own rules. The other {len(b2) + rest} are in B2 and other zones where ground-floor homes are allowed.</li></ol>
 <p>Sources: <a href="https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu">City of Chicago building permits</a> and <a href="https://data.cityofchicago.org/Community-Economic-Development/Business-Licenses/r5kz-chrr">business licenses</a>, <a href="https://idot.illinois.gov/transportation-system/network-overview/highway-system/illinois-travel-statistics.html">Illinois Department of Transportation traffic counts</a>, 2020 Census, Census LEHD jobs, CTA ridership, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Cook County building outlines.</p></div></details></section>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
-<script>window.SHOPS={json.dumps(dict(cars=[q[2] for q in qc], people=[q[2] for q in qp], n=N, x=len(none)))}</script>
 <script src="/stories/shops/shops.js" defer></script>
 </body>
 </html>

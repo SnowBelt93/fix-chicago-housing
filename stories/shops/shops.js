@@ -1,5 +1,5 @@
 (function(){
-  const $ = i => document.getElementById(i), RM = matchMedia("(prefers-reduced-motion: reduce)").matches, NAVY = "#2b5da0", RED = "#e4002b", S = window.SHOPS;
+  const $ = i => document.getElementById(i), RM = matchMedia("(prefers-reduced-motion: reduce)").matches, NAVY = "#2b5da0", RED = "#e4002b";
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, fmt = n => Number(n).toLocaleString("en-US"), esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const fit = c => { const d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)){ c.width = Math.round(w * d); c.height = Math.round(h * d); } const g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; };
 
@@ -11,37 +11,32 @@
   });
 
   fetch("scene.json").then(r => r.json()).then(D => {
-    /* ---- 1. every shop as a dot: four groups, the empty ones resting on the bottom */
-    const cv = $("cv"), tip = $("tip"), dots = D.dots, n = dots.length; let by = "cars", P = dots.map(() => [0, 0]), from = null, t0 = 0, R = 5, up = 0;
-    const TX = {cars: ["Lots of cars don’t fill a shop", "Here is every shop we checked, lined up by the traffic passing it. The emptiest group is the one on the busiest streets.", ["Quietest streets", "", "", "Busiest streets"]],
-                people: ["People fill a shop", "Now the same shops, lined up by how many people live, work or get off the bus or train nearby. The empty ones slide to one end.", ["Fewest people", "", "", "Most people"]]};
-    function spots(k){
-      const w = cv.clientWidth, h = cv.clientHeight, gap = w < 560 ? 8 : 22, qw = (w - gap * 3) / 4, ix = k === "cars" ? 5 : 6, Q = [[], [], [], []], out = [];
-      dots.forEach((d, i) => { let q = 0; while (q < 3 && d[ix] >= Math.round(n * (q + 1) / 4)) q++; Q[q].push(i); });
-      let s = 40; while (s > 4 && Math.floor(qw / s) * Math.floor((h - 6) / s) < 89) s -= .25; const cols = Math.floor(qw / s); R = s * .4;
-      Q.forEach((L, q) => { L.sort((a, b) => dots[a][4] - dots[b][4] || dots[a][ix] - dots[b][ix]); const x0 = q * (qw + gap) + (qw - cols * s) / 2; L.forEach((i, j) => { out[i] = [x0 + (j % cols + .5) * s, h - 3 - (Math.floor(j / cols) + .5) * s]; }); });
-      return out;
+    /* ---- 1. every shop as a dot, twice: grouped by cars, then by people. Each chart sorts itself once, when you get to it */
+    const dots = D.dots, n = dots.length, mix = i => (i * 7919) % n;
+    function chart(box){
+      const cv = box.querySelector("canvas"), tip = box.querySelector(".tip"), k = box.dataset.by, P = dots.map(() => [0, 0]); let from = null, to = null, t0 = 0, R = 5, up = 0, ran = RM;
+      const rank = {cars: d => d[5], people: d => d[6]};
+      function spots(m){   // m: a measure, or null for one mixed crowd
+        const w = cv.clientWidth, h = cv.clientHeight, gap = w < 460 ? 8 : 16, qw = (w - gap * 3) / 4, Q = [[], [], [], []], out = [];
+        dots.forEach((d, i) => { const r = m ? rank[m](d) : mix(i); let q = 0; while (q < 3 && r >= Math.round(n * (q + 1) / 4)) q++; Q[q].push(i); });
+        let s = 40; while (s > 4 && Math.floor(qw / s) * Math.floor((h - 6) / s) < 89) s -= .25; const cols = Math.floor(qw / s); R = s * .4;
+        Q.forEach((L, q) => { L.sort((a, b) => (m ? dots[a][4] - dots[b][4] : 0) || mix(a) - mix(b)); const x0 = q * (qw + gap) + (qw - cols * s) / 2; L.forEach((i, j) => { out[i] = [x0 + (j % cols + .5) * s, h - 3 - (Math.floor(j / cols) + .5) * s]; }); });
+        return out;
+      }
+      function draw(now){
+        const [g] = fit(cv), t = from ? Math.min(1, (now - t0) / 1600) : 1;
+        for (let i = 0; i < n; i++){ const a = from ? from[i] : to[i], b = to[i], lag = from ? rank[k](dots[i]) / n * .35 : 0, u = from ? ease(Math.max(0, Math.min(1, (t - lag) / .65))) : 1; P[i] = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - (from ? Math.sin(u * Math.PI) * 26 : 0)]; }
+        for (const e of [1, 0]) { g.fillStyle = e ? "#8db0da" : RED; g.beginPath(); dots.forEach((d, i) => { if (d[4] === e){ g.moveTo(P[i][0] + R, P[i][1]); g.arc(P[i][0], P[i][1], R, 0, 7); } }); g.fill(); }
+        if (from && t < 1) up = requestAnimationFrame(draw); else from = null;
+      }
+      const start = () => spots(k === "people" ? "cars" : null);
+      to = ran ? spots(k) : start(); draw(0); new ResizeObserver(() => { cancelAnimationFrame(up); from = null; to = ran ? spots(k) : start(); draw(0); }).observe(cv);
+      if (!ran) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)){ o.disconnect(); setTimeout(() => { ran = true; from = P.map(p => p.slice()); to = spots(k); t0 = performance.now(); box.classList.add("ran"); up = requestAnimationFrame(draw); }, 350); } }, {threshold: .6}).observe(cv);
+      const say = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let i = -1, m = Math.max(12, R * 1.6); P.forEach((p, j) => { const q = Math.hypot(p[0] - x, p[1] - y); if (q < m){ m = q; i = j; } }); if (i < 0 || from){ tip.hidden = true; return; } const d = dots[i];
+        tip.innerHTML = `<b>${esc(d[0])}</b>${d[2] ? fmt(d[2]) + " homes, " : ""}${esc(d[3])}<br>${d[4] ? "A business is open" : d[11] ? "Had a business, none today" : "We found no business, ever"}<br>${d[7] ? fmt(d[7]) + " cars a day" : "No traffic count"}`; tip.hidden = false; tip.style.left = Math.max(118, Math.min(r.width - 118, P[i][0])) + "px"; tip.style.top = P[i][1] + "px"; };
+      cv.addEventListener("pointermove", say); cv.addEventListener("pointerdown", say); cv.addEventListener("pointerleave", () => tip.hidden = true);
     }
-    let to = null; const base = c => { const [g, w, h] = fit(c); return [g, w, h]; };
-    function draw(now){
-      const [g] = base(cv), t = from ? Math.min(1, (now - t0) / 1500) : 1;
-      for (let i = 0; i < n; i++){ const a = from ? from[i] : to[i], b = to[i], lag = from ? (dots[i][by === "cars" ? 5 : 6] / n) * .35 : 0, u = from ? ease(Math.max(0, Math.min(1, (t - lag) / .65))) : 1; P[i] = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - Math.sin(u * Math.PI) * 26 * (from ? 1 : 0)]; }
-      for (const e of [1, 0]) { g.fillStyle = e ? NAVY : RED; g.beginPath(); dots.forEach((d, i) => { if (d[4] === e){ g.moveTo(P[i][0] + R, P[i][1]); g.arc(P[i][0], P[i][1], R, 0, 7); } }); g.fill(); }
-      if (from && t < 1) up = requestAnimationFrame(draw); else from = null;
-    }
-    function line(k, first){
-      by = k; const nx = spots(k); from = first || RM ? null : P.slice(); to = nx; t0 = performance.now(); cancelAnimationFrame(up); tip.hidden = true;
-      $("dhh").textContent = TX[k][0]; $("dhp").textContent = TX[k][1]; $("qs").innerHTML = S[k].map((v, i) => `<li><b>${v}%</b><span>no business</span><span>${TX[k][2][i] || "&nbsp;"}</span></li>`).join("");
-      $("by").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.by === k)); if (from) up = requestAnimationFrame(draw); else draw(t0);
-    }
-    $("by").querySelectorAll("button").forEach(b => b.onclick = () => { auto = false; line(b.dataset.by); });
-    let auto = true; line("cars", true); new ResizeObserver(() => { if (from) return; to = spots(by); draw(0); }).observe(cv);
-    /* lines itself up by people once, after the reader has had time to see the first view */
-    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)){ o.disconnect(); setTimeout(() => { if (auto && !RM) line("people"); }, 3800); } }, {threshold: .7}).observe(cv);
-    const near = (x, y, lim) => { let b = -1, m = lim; P.forEach((p, i) => { const q = Math.hypot(p[0] - x, p[1] - y); if (q < m){ m = q; b = i; } }); return b; };
-    const say = e => { const r = cv.getBoundingClientRect(), i = near(e.clientX - r.left, e.clientY - r.top, Math.max(12, R * 1.6)); if (i < 0 || from){ tip.hidden = true; return; } const d = dots[i];
-      tip.innerHTML = `<b>${esc(d[0])}</b>${d[2] ? fmt(d[2]) + " homes, " : ""}${esc(d[3])}<br>${d[4] ? "A business is open" : d[11] ? "Had a business, none today" : "We found no business, ever"}<br>${d[7] ? fmt(d[7]) + " cars a day" : "No traffic count"}`; tip.hidden = false; tip.style.left = Math.max(118, Math.min(r.width - 118, P[i][0])) + "px"; tip.style.top = P[i][1] + "px"; };
-    cv.addEventListener("pointermove", say); cv.addEventListener("pointerdown", say); cv.addEventListener("pointerleave", () => tip.hidden = true);
+    document.querySelectorAll(".dc").forEach(chart);
 
     /* ---- 2. two real blocks: buildings as they stood in 2022, cars on the main street and people on its sidewalks, both in proportion */
     document.querySelectorAll("canvas[data-ex]").forEach(c => {
@@ -69,10 +64,10 @@
     const mc = $("map"), sel = $("hood"), lake = new Path2D(D.lake), city = new Path2D(D.city), river = new Path2D(D.river), road = new Path2D(D.road), B = {}; dots.forEach(d => { const b = B[d[3]] || (B[d[3]] = [1e9, 1e9, -1e9, -1e9]); b[0] = Math.min(b[0], d[9]); b[1] = Math.min(b[1], d[10]); b[2] = Math.max(b[2], d[9]); b[3] = Math.max(b[3], d[10]); });
     let cam = null, mr = 0; const goal = k => { const w = mc.clientWidth, h = mc.clientHeight, b = k ? B[k] : [62, 0, 262, 262], p = k ? 16 : 4, bw = Math.max(k ? 34 : 0, b[2] - b[0]) + p * 2, bh = Math.max(k ? 34 : 0, b[3] - b[1]) + p * 2; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.min(w / bw, h / bh)]; };
     function mp(){ const [g, w, h] = fit(mc), [cx, cy, z] = cam, k = sel.value; g.fillStyle = "#e7ebe6"; g.fillRect(0, 0, w, h); g.save(); g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-cx, -cy); g.fillStyle = "#fbfaf6"; g.fill(city); g.fillStyle = "#bcdcee"; g.fill(lake); g.lineJoin = "round"; g.strokeStyle = "#f0d9a4"; g.lineWidth = 1.1; g.stroke(road); g.strokeStyle = "#a9cfe6"; g.lineWidth = 1; g.stroke(river); g.strokeStyle = "#c9d1d8"; g.lineWidth = .8 / z; g.stroke(city); g.restore();
-      const r = k ? 6.5 : 3.6; [...dots].sort((a, b) => b[4] - a[4]).forEach(d => { const x = (d[9] - cx) * z + w / 2, y = (d[10] - cy) * z + h / 2; g.globalAlpha = !k || d[3] === k ? 1 : .18; g.fillStyle = d[4] ? NAVY : RED; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1; g.stroke(); }); g.globalAlpha = 1; }
+      const r = k ? 6.5 : 3.6; [...dots].sort((a, b) => b[4] - a[4]).forEach(d => { const x = (d[9] - cx) * z + w / 2, y = (d[10] - cy) * z + h / 2; g.globalAlpha = !k || d[3] === k ? 1 : .18; g.fillStyle = d[4] ? "#6f9ad0" : RED; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1; g.stroke(); }); g.globalAlpha = 1; }
     function go(){ const k = sel.value, a = cam, b = goal(k), t = performance.now(); cancelAnimationFrame(mr); const L = dots.filter(d => !k || d[3] === k), x = L.filter(d => !d[4]).length;
       $("fs").textContent = k ? (x ? `${x} of ${L.length} ${x === 1 && L.length > 1 ? "has" : x === 1 ? "has" : "have"} no business.` : L.length === 1 ? "The one we checked has a business." : `All ${L.length} have a business.`) : `${x} of ${L.length} have no business.`;
-      $("fl").innerHTML = (k ? L : L.filter(d => !d[4]).sort((p, q) => q[2] - p[2]).slice(0, 12)).slice().sort((p, q) => p[4] - q[4] || q[2] - p[2]).map(d => `<li${d[4] ? "" : ' class="x"'}><div>${esc(d[0])}</div><span>${d[4] ? "Open" : d[11] ? "None today" : "Never had one"}</span></li>`).join("");
+      $("fl").innerHTML = (k ? L : L.filter(d => !d[4]).sort((p, q) => q[2] - p[2]).slice(0, 7)).slice().sort((p, q) => p[4] - q[4] || q[2] - p[2]).map(d => `<li${d[4] ? "" : ' class="x"'}><div>${esc(d[0])}</div><span>${d[4] ? "Open" : d[11] ? "None today" : "Never had one"}</span></li>`).join("");
       if (!a || RM){ cam = b; mp(); return; } const step = n => { const u = ease(Math.min(1, (n - t) / 900)); cam = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] * (b[2] / a[2]) ** u]; mp(); if (u < 1) mr = requestAnimationFrame(step); }; mr = requestAnimationFrame(step); }
     sel.onchange = go; go(); new ResizeObserver(() => { cam = goal(sel.value); mp(); }).observe(mc);
   }).catch(e => { console.error(e); });
