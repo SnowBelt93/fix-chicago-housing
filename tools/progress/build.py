@@ -49,11 +49,15 @@ ROOM_BIN = None   # filled from ROOM_FILLS below
 # empty-lot room by ward, in wards.json order, as the five map classes (0 = under 500 ... 4 = 4,000+)
 ROOM_CLASS = None
 PROJ = [('The 78', 10000, 0, 'Under way', 'Fire stadium broke ground Mar. 3, 2026, to open for the 2028-29 season; no date yet for homes', 'Chicago Sun-Times', 'Mar. 3, 2026', 'https://chicago.suntimes.com/real-estate/2026/03/03/chicago-fire-football-club-breaks-ground-650-million-stadium-78'),
-        ('Foundry Park', 3737, 0, 'Under way', 'Broke ground Oct. 21, 2026; phase one has 725+ homes. Council approved its $201.6M property-tax subsidy (TIF) in Sept. 2026', 'Chicago Sun-Times', 'Oct. 21, 2026', 'https://chicago.suntimes.com/real-estate/2026/10/21/foundry-park-developers-break-ground-3-billion-project'),
+        ('Bronzeville Lakefront', 6800, 0, 'Planning', 'On Nov. 12, 2026 the owners and Capri Investment Group pitched a $10 billion plan around a domed 75,000-seat Bears stadium, with 5,000+ homes on and near the site. An updated infrastructure plan was due to the city Dec. 14. The Bears declined to comment. The picture shows the plan the city approved, without a stadium', 'Chicago Sun-Times', 'Nov. 12, 2026', 'https://chicago.suntimes.com/bears-stadium/2026/11/12/michael-reese-hospital-developers-10-billion-stadium-bears'),
         ('1901 Project', 5000, 0, 'Under way', 'Construction began summer 2026 with a music hall due in 2028; no date yet for homes', 'Chicago Sun-Times', 'Sept. 18, 2026', 'https://chicago.suntimes.com/real-estate/2026/09/18/music-venue-expected-to-be-centerpiece-of-7-billion-development-project-near-united-center'),
-        ('Bronzeville Lakefront', 6800, 0, 'Planning', 'On Nov. 12, 2026 the owners and Capri Investment Group pitched a $10 billion plan around a domed 75,000-seat Bears stadium, with 5,000+ homes on and near the site. An updated infrastructure plan is due to the city Dec. 14. The Bears declined to comment', 'Chicago Sun-Times', 'Nov. 12, 2026', 'https://chicago.suntimes.com/bears-stadium/2026/11/12/michael-reese-hospital-developers-10-billion-stadium-bears'),
-        ('North Union', 2656, 649, 'Partly built', '920 N. Wells (238 homes) and 868 N. Wells (411) are finished; the next two buildings filed bigger plans in Oct. 2026, not yet approved', 'Chicago YIMBY', 'Oct. 30, 2026', 'https://chicagoyimby.com/2026/10/next-phases-of-north-union-receive-density-bump.html'),
-        ('Cabrini-Green (Chicago Housing Authority)', 4080, 0, 'Planning', 'Final plan presented Oct. 2026: about 4,100 homes on 16 sites; rezoning comes next, no date yet for developers', 'Chicago YIMBY', 'Oct. 10, 2026', 'https://chicagoyimby.com/2026/10/city-presents-final-version-of-cabrini-now-framework-plan.html')]
+        ('River District', 4799, 0, 'Under way', 'Bally’s casino is due to open here in spring 2027, with its hotel tower pushed to a later phase. The zoning allows 4,799 homes on the rest of the land; none are designed yet. <a href="https://gisapps.chicago.gov/gisimages/zoning_pds/PD1426.pdf" target="_blank" rel="noopener">City zoning file</a>', 'Loop North News', 'Nov. 28, 2026', 'https://www.loopnorth.com/news/ballys1128.htm'),
+        ('Cabrini-Green (Chicago Housing Authority)', 4080, 0, 'Planning', 'Final plan presented Oct. 2026: about 4,100 homes on 16 sites; rezoning comes next, no date yet for developers', 'Chicago YIMBY', 'Oct. 10, 2026', 'https://chicagoyimby.com/2026/10/city-presents-final-version-of-cabrini-now-framework-plan.html'),
+        ('Foundry Park', 3737, 0, 'Under way', 'Broke ground Oct. 21, 2026. The first tower crane permit came in Dec., for an eight-story building with 252 homes. Council approved its $201.6M property-tax subsidy (TIF) in the fall', 'Chicago YIMBY', 'Dec. 12, 2026', 'https://chicagoyimby.com/2026/12/foundry-park-forges-ahead-with-its-first-tower-crane-permit.html'),
+        ('North Union', 2656, 649, 'Partly built', '920 N. Wells (238 homes) and 868 N. Wells (411) are finished. A permit issued Dec. 9, 2026 lets work restart on 220 W. Chestnut, with 80 homes', 'Chicago YIMBY', 'Dec. 11, 2026', 'https://chicagoyimby.com/2026/12/north-unions-220-west-chestnut-lands-its-construction-permit.html'),
+        ('Halsted Pointe', 2650, 0, 'Under way', 'The first of six buildings, 46 stories with 464 homes, is going up at 931 N. Halsted, due in 2028. The developer, Onni, showed a new design for the rest on Nov. 19, 2026 and expects to finish in 2033', 'Chicago Sun-Times', 'Nov. 20, 2026', 'https://chicago.suntimes.com/real-estate/2026/11/20/towers-redesigned-onni-group-developer-exhibits-fresh-plan-goose-island'),
+        ('Halsted Landing', 2451, 0, 'Stalled', 'Also by Onni. The Zoning Committee passed it July 15, 2025, but the full City Council put off its vote and hasn’t taken it up since. Universal has a 10-year deal to use part of the site. <a href="https://gisapps.chicago.gov/gisimages/zoning_pds/PD1399.pdf" target="_blank" rel="noopener">City zoning file</a>', 'Chicago Sun-Times', 'Nov. 20, 2026', 'https://chicago.suntimes.com/real-estate/2026/11/20/towers-redesigned-onni-group-developer-exhibits-fresh-plan-goose-island'),
+        ('NOMA', 2269, 0, 'Planning', 'City Council approved four towers and a hotel in River West on Oct. 26, 2022. The lead developer sold its share to its investors in 2025; no start date yet', 'The Real Deal', 'Nov. 12, 2025', 'https://therealdeal.com/chicago/2025/11/12/jeff-shapack-exits-big-development-with-alec-litowitz-buyout/')]
 BOND = 'https://www.chicago.gov/content/dam/city/sites/business-and-neighborhood-development-strategy/pdf/Housing-and-Economic-Development-Bond-Book-(Updated-2024.07.03).pdf'
 RENT = dict(zip(range(2019, 2027), [1606, 1656, 1574, 1743, 1871, 1964, 2056, 2190]))          # Zillow ZORI, each January
 CPI = {int(k): v for k, v in json.load(open(os.path.join(ROOT, 'budget', 'data', 'budget.json')))['cpi'].items()}   # CPI-U annual averages; 2026 = months published so far
@@ -173,85 +177,6 @@ def card(title, cap, body, cls='', emb=None):
 def more(label, html): return f'<details class="all"><summary>{label}</summary><div class="mbody">{html}</div></details>'   # detail that waits behind a tap
 def prow(name, status, cls, due, text, budget, sname, sdate, url):   # one project, one line; the rest opens
     return (f'<details class="prow"><summary><b>{name}</b><span class="chip {cls}">{status}</span><span class="due">{due}</span></summary><p class="sub">{text} Budget: {budget}. <a href="{url}" target="_blank" rel="noopener">{sname}, {sdate}</a></p></details>')
-MEGA_KEY = {'The 78': 'The 78', 'Foundry Park': 'Foundry Park', '1901 Project': '1901 Project', 'Bronzeville Lakefront': 'Bronzeville Lakefront', 'North Union': 'North Union', 'Cabrini-Green (Chicago Housing Authority)': 'Cabrini-Green'}
-def plan3d(name):
-    """The project's own site plan (meta.json megaSites: real footprints and planned stories), drawn as a little model."""
-    M = json.load(open(os.path.join(ROOT, 'meta.json')))['megaSites']; k = next((k for k in M if k.lower().replace('the ', '')[:6] == MEGA_KEY.get(name, name).lower().replace('the ', '')[:6]), None)
-    if not k or not M[k].get('bld'): return ''
-    a = math.radians(28); ca, sa = math.cos(a), math.sin(a); U = 3.4                       # turn, tilt, metres a storey
-    pr = lambda x, y, z=0: ((x * ca - y * sa), -(x * sa + y * ca) * .5 - z * .86)
-    B = []; done = set()
-    for b in M[k]['bld']:
-        fl = b[0]; P = [(fl[i], fl[i + 1]) for i in range(0, len(fl), 2)] if not isinstance(fl[0], (list, tuple)) else [tuple(q) for q in fl]
-        area = sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P)))
-        if area < 0: P.reverse()
-        B.append((P, max(1, b[1]) * U, b[2]))
-    B.sort(key=lambda b: -sum(p[0] * sa + p[1] * ca for p in b[0]) / len(b[0]))              # far ones first
-    pts = [pr(x, y, z) for P, h, u in B for x, y in P for z in (0, h)]; x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts); y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
-    k_ = 300 / max(x1 - x0, (y1 - y0) * 1.5); X = lambda p: f'{(p[0] - x0) * k_ + 8:.1f} {(p[1] - y0) * k_ + 8:.1f}'
-    COL = {0: ('#7fa3d1', '#5a83b8', '#c9daf0'), 1: ('#b9c1cb', '#98a2ae', '#dfe4ea'), 2: ('#c98a8a', '#a86a6a', '#ecc9c9'), 3: ('#1f4d8f', '#163a6d', '#5f8fcc')}
-    path = lambda L: 'M' + 'L'.join(X(p) for p in L) + 'Z'
-    W_ = {}; out = ''.join(f'<path d="{path([pr(x + 6, y - 5) for x, y in P])}" fill="#1a1d21" opacity=".07"/>' for P, h, u in B)
-    for n_, (P, h, u) in enumerate(B):
-        c = COL.get(u, COL[0]); g = ''
-        for i in range(len(P)):
-            (xa, ya), (xb, yb) = P[i], P[(i + 1) % len(P)]; nx, ny = yb - ya, xa - xb                # outward normal
-            if nx * sa + ny * ca >= 0: continue                                                      # faces away
-            lit = nx * ca - ny * sa < 0; g += f'<path d="{path([pr(xa, ya), pr(xb, yb), pr(xb, yb, h), pr(xa, ya, h)])}" fill="{c[0] if lit else c[1]}"/>'
-        out += f'<g class="up" style="--i:{n_}">{g}<path d="{path([pr(x, y, h) for x, y in P])}" fill="{c[2]}"/></g>'
-    return f'<svg viewBox="0 0 {(x1 - x0) * k_ + 16:.0f} {(y1 - y0) * k_ + 16:.0f}" aria-hidden="true">{out}</svg>'
-YARD = {'The 78': 50, '1901 Project': -60, 'North Union': 28, 'Bronzeville Lakefront': -60, 'Cabrini-Green (Chicago Housing Authority)': -40, 'Foundry Park': -40}   # turn of each model, picked so they sit side by side
-def hull(P):
-    P = sorted(set(P)); H = []
-    for seq in (P, P[::-1]):
-        L = []
-        for q in seq:
-            while len(L) > 1 and (L[-1][0] - L[-2][0]) * (q[1] - L[-2][1]) - (L[-1][1] - L[-2][1]) * (q[0] - L[-2][0]) <= 0: L.pop()
-            L.append(q)
-        H += L[:-1]
-    return H
-def yard(name, status):
-    """One project on its own ground, drawn in metres: every model on the page shares one scale (--k pixels a metre)."""
-    M = json.load(open(os.path.join(ROOT, 'meta.json')))['megaSites']; k = next(k for k in M if k.lower().replace('the ', '')[:6] == MEGA_KEY.get(name, name).lower().replace('the ', '')[:6])
-    a = math.radians(YARD[name]); ca, sa = math.cos(a), math.sin(a); U = 3.4; pr = lambda x, y, z=0: (x * ca - y * sa, -(x * sa + y * ca) * .5 - z * .86); B = []
-    for b in M[k]['bld']:
-        P = [(b[0][i], b[0][i + 1]) for i in range(0, len(b[0]), 2)]
-        if sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P))) < 0: P.reverse()
-        B.append((P, max(1, b[1]) * U, b[2]))
-    B.sort(key=lambda b: -sum(p[0] * sa + p[1] * ca for p in b[0]) / len(b[0]))
-    ring = lambda L, r: hull([(round(x + dx * r, 1), round(y + dy * r, 1)) for P in L for x, y in P for dx, dy in ((1, 0), (.7, .7), (0, 1), (-.7, .7), (-1, 0), (-.7, -.7), (0, -1), (.7, -.7))])
-    GS = [ring([b[0]], 17) for b in B] if name.startswith('Cabrini') else [ring([b[0] for b in B], 26)]; G = [q for g in GS for q in g]; T = 13   # Cabrini-Green's homes sit on 16 separate sites, so each gets its own pad
-    pts = [pr(x, y, z) for P, h, _ in B for x, y in P for z in (0, h)] + [pr(x, y, z) for x, y in G for z in (0, -T)]
-    if status in ('Under way',): pts.append((pts[0][0], min(q[1] for q in pts) - 34))
-    x0, x1, y0, y1 = min(q[0] for q in pts), max(q[0] for q in pts), min(q[1] for q in pts), max(q[1] for q in pts); X = lambda q: f'{q[0] - x0:.0f} {q[1] - y0:.0f}'; path = lambda L: 'M' + 'L'.join(X(q) for q in L) + 'Z'
-    out = ''
-    for G_ in GS:
-        out += f'<path d="{path([pr(x, y, -T) for x, y in G_])}" fill="#8c8069"/>' + ''.join(f'<path d="{path([pr(*G_[i]), pr(*G_[(i + 1) % len(G_)]), pr(*G_[(i + 1) % len(G_)], -T), pr(*G_[i], -T)])}" fill="#a3967c"/>' for i in range(len(G_)) if (G_[(i + 1) % len(G_)][1] - G_[i][1]) * sa + (G_[i][0] - G_[(i + 1) % len(G_)][0]) * ca < 0)
-    out += ''.join(f'<path d="{path([pr(x, y) for x, y in G_])}" fill="#d5dfc9"/>' for G_ in GS)
-    inside = lambda x, y, P: sum((P[i][1] > y) != (P[i - 1][1] > y) and x < (P[i - 1][0] - P[i][0]) * (y - P[i][1]) / (P[i - 1][1] - P[i][1]) + P[i][0] for i in range(len(P))) % 2
-    tr = []; gx = [q[0] for q in G]; gy = [q[1] for q in G]; seed = 7
-    for _ in range(900):
-        seed = seed * 16807 % 2147483647; x = min(gx) + (max(gx) - min(gx)) * (seed / 2147483647); seed = seed * 16807 % 2147483647; y = min(gy) + (max(gy) - min(gy)) * (seed / 2147483647)
-        if len(tr) < 70 and any(inside(x, y, g_) for g_ in GS) and not any(min(q[0] for q in P) - 12 < x < max(q[0] for q in P) + 12 and min(q[1] for q in P) - 12 < y < max(q[1] for q in P) + 12 for P, _, _ in B) and all(abs(x - t[0]) + abs(y - t[1]) > 22 for t in tr): tr.append((x, y))
-    COL = {0: ('#8fb1db', '#5a83b8', '#d2e1f4'), 1: ('#c2c9d2', '#98a2ae', '#e4e8ed'), 2: ('#d99a8c', '#b06a5e', '#f1cfc6'), 3: ('#1f4d8f', '#163a6d', '#5f8fcc')}
-    items = [(-(x * sa + y * ca), f'<circle cx="{pr(x, y)[0] - x0:.0f}" cy="{pr(x, y)[1] - y0 - 6:.0f}" r="7" fill="#7fa374"/><circle cx="{pr(x, y)[0] - x0 - 2:.0f}" cy="{pr(x, y)[1] - y0 - 8:.0f}" r="4" fill="#9dbf92"/>') for x, y in tr]
-    out += ''.join(f'<path d="{path([pr(x + 9, y - 6) for x, y in P])}" fill="#1a1d21" opacity=".1"/>' for P, _, _ in B); tall = max(B, key=lambda b: b[1])
-    for P, h, u in B:
-        c = COL.get(u, COL[0]); g = ''
-        for i in range(len(P)):
-            (xa, ya), (xb, yb) = P[i], P[(i + 1) % len(P)]; nx, ny = yb - ya, xa - xb
-            if nx * sa + ny * ca >= 0: continue
-            lit = nx * ca - ny * sa < 0; g += f'<path d="{path([pr(xa, ya), pr(xb, yb), pr(xb, yb, h), pr(xa, ya, h)])}" fill="{c[0] if lit else c[1]}"/>'
-            if u != 2: g += '<path d="' + ''.join(f'M{X(pr(xa, ya, z))}L{X(pr(xb, yb, z))}' for z in (i_ * U * 2 for i_ in range(1, int(h / U / 2) + 1)) if z < h - 3) + '" stroke="#fff" stroke-opacity=".34" stroke-width="2.4" fill="none"/>'
-        g += f'<path d="{path([pr(x, y, h) for x, y in P])}" fill="{c[2]}"/>'
-        if u == 2 and name == 'The 78':                                                                               # the Fire stadium's field
-            cx, cy = sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P); g += f'<path d="{path([pr(cx + (x - cx) * .62, cy + (y - cy) * .62, h) for x, y in P])}" fill="#8fb87f"/>'
-        if status == 'Under way' and (P, h, u) == tall:
-            cx, cy = sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P); q = pr(cx, cy, h); px, py = q[0] - x0, q[1] - y0
-            g += f'<path d="M{px:.0f} {py:.0f}V{py - 30:.0f}M{px - 46:.0f} {py - 24:.0f}H{px + 20:.0f}M{px:.0f} {py - 32:.0f}L{px - 40:.0f} {py - 24:.0f}M{px:.0f} {py - 32:.0f}L{px + 17:.0f} {py - 24:.0f}M{px - 36:.0f} {py - 24:.0f}v16" stroke="#d58a1f" stroke-width="3.4" fill="none"/>'
-        items.append((-sum(q[0] * sa + q[1] * ca for q in P) / len(P), f'<g class="up" style="--i:{len(items) % 30}">{g}</g>'))
-    items.sort(key=lambda t: t[0]); W, H = x1 - x0, y1 - y0
-    return f'<svg viewBox="-2 -2 {W + 4:.0f} {H + 4:.0f}" style="--m:{W + 4:.0f}" aria-hidden="true">{out}{"".join(t[1] for t in items)}</svg>'
 def key(items): return '<div class="key">' + ''.join(f'<span><i style="background: {c};{x}"></i>{t}</span>' for t, c, x in items) + '</div>'
 def meter(p): return f'<div class="meter" role="img" aria-label="{p} percent of the homes needed by now"><i style="width: {min(100, p)}%;"></i></div>'
 def table(head, rows, right=(), cls=''):
@@ -810,32 +735,39 @@ def streets():
                 + goal('Vision Zero: no traffic deaths or serious injuries by 2026', f'The city’s 2017 Vision Zero Action Plan set 2026 as its deadline to eliminate traffic deaths and serious injuries. Through {day(dthru)}, {f(de["ytd"])} people had died this year, and {f(se["ytd"])} had been seriously hurt through {day(sthru)}.', 'The action plan', 'https://www.chicago.gov/content/dam/city/sites/complete-streets/pdfs/17_0612%20VZ%20Action%20Plan_FOR%20WEB.pdf')
                 + bottom('streets', note, 'City of Chicago Vision Zero traffic fatalities, traffic crashes, pothole repairs, and speed and red-light camera violations (Chicago Data Portal).'))
 
+PCHECK = 'Dec. 24, 2026'                                                                                    # when the statuses in PROJ were last read
 def projects():
-    tot = sum(p[1] for p in PROJ); built = sum(p[2] for p in PROJ)
-    h1 = f'Six big projects plan {f(tot)} homes. {f(built)} are built, all at North Union.'
+    tot = sum(p[1] for p in PROJ); built = sum(p[2] for p in PROJ); n_ = 'Ten' if len(PROJ) == 10 else str(len(PROJ))
+    h1 = f'{n_} big projects plan {f(tot)} homes. {f(built)} are built, all at North Union.'
     cls = {'Under way': 'go', 'Stalled': 'bad', 'Partly built': 'go', 'Planning': ''}
     sid = lambda n: re.sub(r'[^a-z0-9]+', '-', n.split(' (')[0].lower()).strip('-')
-    by = {p[0]: p for p in PROJ}
-    c0 = ('<section class="yard" aria-label="The six projects at one scale">' + ''.join(f'<a href="#{sid(n)}">{yard(n, by[n][3])}<b>{esc(n.split(" (")[0])}</b><span>{f(by[n][1])} homes</span></a>' for n in list(YARD)[:3])
-          + ''.join(f'<a href="#{sid(n)}">{yard(n, by[n][3])}<b>{esc(n.split(" (")[0])}</b><span>{f(by[n][1])} homes</span></a>' for n in list(YARD)[3:]) + f'<p class="ysc"><i></i>¼ mile · every model at the same scale</p></section>')
+    try: MD = json.load(open(os.path.join(ROOT, 'progress', 'models', 'models.json')))                        # tools/art/projects.py, packed by tools/art/projects_put.py
+    except Exception: MD = {}
+    def view(n):
+        k = sid(n); m = MD.get(k); mi = 100 * m['mile'] / m['w'] if m else 0; mi, ml = (mi / 2, '⅛ mile') if mi > 48 else (mi, '¼ mile')
+        return '' if not m else (f'<div class="mview" data-m="{k}" style="--ar:{m["w"]}/{m["h"]};--mile:{mi:.1f}%"><img src="/progress/models/{k}-plan.webp" width="{m["w"]}" height="{m["h"]}" loading="lazy" alt="{esc(n.split(" (")[0])}: the plan in color, the buildings around it today in gray">'
+                                 f'<span class="mbar"><i></i>{ml}</span><button type="button" class="mnow" aria-pressed="false">See today</button></div>')
+    c0 = key([('Planned homes', '#86aedd', ''), ('Finished homes', '#1f4d93', ''), ('Planned, no homes', '#b8c4d4', ''), ('Stadium or music hall', '#e08a78', ''), ('Standing today', '#fff', ' border: 1px solid #aeb8c1; box-sizing: border-box;')]).replace('class="key"', 'class="key mkey"')
     c1 = '<section class="mgrid">' + ''.join(
-        f'<div class="card mega" id="{sid(n)}"><div class="mdraw">{plan3d(n)}</div><div class="mtx"><h2>{esc(n.replace(" (Chicago Housing Authority)", ""))}</h2><span class="chip {cls[s]}">{s}</span><p class="mh"><b>{f(h)}</b> homes planned{f", <b>{f(b)}</b> built" if b else ""}</p>'
+        f'<div class="card mega" id="{sid(n)}">{view(n)}<div class="mtx"><div class="mhd"><h2>{esc(n.replace(" (Chicago Housing Authority)", ""))}</h2><span class="chip {cls[s]}">{s}</span></div><p class="mh"><b>{f(h)}</b> homes planned{f", <b>{f(b)}</b> built" if b else ""}</p>'
         f'{more("Where it stands", f"<p class=sub>{t}. <a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{src}, {d}</a></p>")}</div></div>' for n, h, b, s, t, src, d, u in PROJ) + '</section>'
-    st = ''
     # the latest headlines that name each project, from the news feed (refreshed every few hours; this page rebuilds every morning)
     try: NW = json.load(open(os.path.join(ROOT, 'news', 'data', 'news.json')))['items']
     except Exception: NW = []
-    KEYS = {'The 78': r'\bThe 78\b', 'Foundry Park': r'Foundry Park', '1901 Project': r'1901 Project', 'Bronzeville Lakefront': r'Bronzeville Lakefront|Michael Reese',
-            'North Union': r'North Union', 'Cabrini-Green': r'Cabrini'}
+    KEYS = {'The 78': r'\bThe 78\b', 'Bronzeville Lakefront': r'Bronzeville Lakefront|Michael Reese', 'Cabrini-Green (Chicago Housing Authority)': r'Cabrini', 'River District': r'River District|Bally.s Chicago|River West casino', 'NOMA': r'\bNOMA\b|509 N\.? Union'}
     news = []
     for n, *_ in PROJ:
-        rx = re.compile(KEYS.get(n, re.escape(n)), re.I)
+        rx = re.compile(KEYS.get(n, re.escape(n)), re.I if n != 'NOMA' else 0)
         hits = sorted([it for it in NW if rx.search(it.get('t', '')) or rx.search(re.sub(r'[^.]*\b(?:blocks? from|near|next to|close to)\b[^.]*', '', it.get('x', '')))], key=lambda it: it['d'], reverse=True)[:2]
-        if hits: news.append(f'<div class="pnews"><h3>{esc(n)}</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul></div>')
+        if hits: news.append(f'<div class="pnews"><h3>{esc(n.split(" (")[0])}</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul></div>')
     c2 = card('In the news lately', '', ''.join(news)) if news else ''
-    note = f'Each drawing uses the buildings on the project’s own published site plan, at their planned heights (assumed where a plan doesn’t give them); dark buildings are finished.</p><p class="fine note">Home counts are each project’s published plan. “Built so far” counts finished homes only. Each status comes from the dated news story linked with that project, checked {SNAP}; the news list updates every morning.'
-    return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Each project checked on the date shown · checked {SNAP} · news updated every morning') + c0 + st + c1 + c2 + goal('Each project has its own approved plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved by the Plan Commission and City Council, says it will build.', none=True)
-                + bottom('projects', note, 'Home counts: each project’s Plan Commission approval or published plan. Status: the dated story linked on each row. North Union homes built: Power Construction project pages.'))
+    note = ('A project makes this list with about 2,000 homes or more on one site. Smaller plans, like Riverline and Southbank in the South Loop, aren’t here, and neither are the Chicago Housing Authority’s long rebuilds that fill scattered lots, like Roosevelt Square.</p>'
+            '<p class="fine note">Home counts are what each published plan or its zoning allows; “built” counts finished homes only.</p>'
+            '<p class="fine note">Most pictures follow the project’s own site plan, with heights assumed where a plan doesn’t give them. Halsted Pointe, Halsted Landing and NOMA follow written descriptions of their plans, so exact spots are approximate. The River District has no building designs yet, so its towers are plain shapes that hold the homes its zoning allows.</p>'
+            '<p class="fine note">The gray buildings are Cook County’s 2022 survey, updated with OpenStreetMap, so some of the newest may be missing.')
+    return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Statuses checked {PCHECK} · news updated every morning') + c0 + c1 + c2 + goal('Each project has its own plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved or proposed, says it will build.', none=True)
+                + bottom('projects', note, 'Home counts: each project’s Plan Commission approval, zoning or published plan. Status: the dated story linked on each project. North Union homes built: Power Construction project pages. Surroundings: Cook County, City of Chicago zoning map, © OpenStreetMap contributors.')
+                + '<script src="/progress/models.js" defer></script>')
 
 # ---------------------------------------------------------------- capital spending (snapshot: the city's PDFs, read by hand)
 # The five-year Capital Improvement Program, 2025–2029: program totals from the charts on pp. 6–22 (they add to $18.1B).
@@ -1060,7 +992,7 @@ def overview():
             ('rents', f'${f(rV)}', f'typical asking rent, {rM}', spark(rS, rng=('2019', str(2018 + len(rS)))), (f'{"▲ Up" if rY >= 0 else "▼ Down"} {abs(rY)}% in a year' if rY is not None else 'Zillow’s index')),
             ('transit', '70%', 'of 2019’s CTA rides in 2025, counted the same way', spark([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], rng=('2015', '2025')), f'{"▲ Up" if tP >= 0 else "▼ Down"} {abs(tP):.1f}% in {tY} so far · {len(CTA_PROJ)} big projects tracked'),
             ('streets', f'{f(sD)} deaths', f'in traffic this year through {sT}', spark(sS, partial=True, rng=('2019', f'{sY} so far')), f'{f(sP)} by that date last year · the city’s goal for 2026 was zero'),
-            ('projects', f'{f(built)} of {f(tot)}', 'homes built in six big projects', minisplit([(built, NAVY), (tot - built, '#d9e4f4')], 'Built · planned'), '3 of the 6 have broken ground'),
+            ('projects', f'{f(built)} of {f(tot)}', 'homes built in ten big projects', minisplit([(built, NAVY), (tot - built, '#d9e4f4')], 'Built · planned'), '6 of the 10 have broken ground'),
             ('springfield', *spr_card()),
             ('capital', '$18.1B', 'in the city’s five-year building plan, 2025–2029', minisplit([(5980, NAVY), (3673 + 1893, '#7fa3d1'), (3034 + 1447, '#b3c9e6'), (2024, '#d9e4f4')], 'Airports · water and sewers · streets · the rest'), 'Plus $1.5M a year per ward for street projects')]
     name = dict(SECTIONS)
@@ -1286,12 +1218,12 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .hb > div[data-w]{cursor:pointer;border-radius:6px;padding:2px 4px;margin:-2px -4px}.pg .hb > div.on{background:#eef3fb}
 .pg details.all{border-top:1px solid var(--sc-line);padding-top:12px}.pg details.prow{border-bottom:1px solid #f1f2f4}.pg details.prow summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 150px;gap:0 12px;align-items:center;padding:12px 0;cursor:pointer;font-size:15px}.pg details.prow .due{font-size:13.5px;color:var(--sc-mute);text-align:right}.pg details.prow p{padding:0 0 14px 20px}
 @media (max-width:640px){ .pg details.prow summary{grid-template-columns:auto minmax(0,1fr) auto}.pg details.prow .due{grid-column:2/-1;text-align:left} }
-.pg .yard{--k:.47;position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:26px 30px;padding:30px 24px 58px;border-radius:18px;background:#fff;box-shadow:var(--sc-shadow,0 1px 2px rgba(20,40,70,.05),0 8px 22px rgba(20,40,70,.06))}
-.pg .yard > :not(p){display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--sc-ink) !important;text-align:center;border-radius:12px}.pg .yard svg{display:block;width:calc(var(--m) * var(--k) * 1px);height:auto;margin-bottom:8px;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.pg .yard a:hover svg{transform:translateY(-6px)}.pg .yard a:focus-visible{outline:3px solid var(--sc-navy);outline-offset:4px}
-.pg .yard b{font-size:16.5px;font-weight:600;letter-spacing:-.01em}.pg .yard span{font-size:14px;color:var(--sc-ink2)}.pg .yard .ysc{position:absolute;left:24px;bottom:16px;margin:0;font-size:13px;font-weight:600;color:var(--sc-ink2);display:flex;align-items:center;gap:9px}.pg .ysc i{width:calc(402px * var(--k));height:7px;border:2px solid var(--sc-ink2);border-top:0;box-sizing:border-box}
 .pg .mega{scroll-margin-top:calc(var(--sc-head) + 16px)}
-@media (max-width:1100px){.pg .yard{--k:.38}}@media (max-width:820px){.pg .yard{--k:.3;gap:22px 18px}}@media (max-width:560px){.pg .yard{--k:.205;gap:22px 6px;padding:20px 8px 50px;display:grid;grid-template-columns:1fr 1fr;align-items:end;justify-items:center}.pg .yard b{font-size:15px}.pg .yard .ysc{left:14px;bottom:14px;font-size:12.5px}}
-.pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}.pg .mdraw{background:linear-gradient(#e6edf6,#edf5f9);padding:14px 18px 8px;height:196px;display:grid;place-items:center}.pg .mdraw svg{max-width:100%;max-height:212px;width:100%;height:100%}
+.pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}
+.pg .mkey{margin:0 0 14px}.pg .mview{position:relative;aspect-ratio:var(--ar);background:#d9dfe4;overflow:hidden}.pg .mview > img,.pg .mview > canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.pg .mview.live > img{visibility:hidden}
+.pg .mbar{position:absolute;left:14px;bottom:12px;width:var(--mile);min-width:max-content;font-size:12.5px;font-weight:600;color:#33414d;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff}.pg .mbar i{display:block;width:100%;height:6px;border:2px solid #33414d;border-top:0;box-sizing:border-box;margin-bottom:3px;filter:drop-shadow(0 0 2px #fff)}
+.pg .mnow{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 6px rgba(20,40,70,.22);font:600 14px/1 inherit;font-family:inherit;color:var(--sc-ink);cursor:pointer;display:none}.pg .mview.live .mnow{display:block}.pg .mnow:hover{background:#fff}.pg .mnow:focus-visible{outline:3px solid var(--sc-navy);outline-offset:2px}
+.pg .mhd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pg .mhd .chip{margin:0 !important}
 .pg .mtx{padding:16px 20px 18px;display:flex;flex-direction:column;gap:8px}.pg .mtx h2{margin:0;font-size:20px}.pg .mtx .chip{margin-top:-2px}.pg .mh{margin:0;font-size:14.5px;color:var(--sc-ink2)}.pg .mh b{font-size:22px;letter-spacing:-.02em;color:var(--sc-ink)}
 .pg details.how{border-top:1px solid var(--sc-line);padding-top:14px}.pg details.how summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sc-ink2)}.pg details.how p{margin-top:12px !important}.pg details.all .mbody{padding-top:10px}@media (max-width:699px){ .pg .hd .embb{display:none} }
 .pg details.all summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sc-navy)}.pg details.all .tw{margin-top:10px;max-height:420px;overflow:auto}

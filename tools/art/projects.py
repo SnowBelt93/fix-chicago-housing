@@ -16,7 +16,7 @@ P = {'the-78': ('The 78', -112, 38, 70, [1434]), 'foundry-park': ('Foundry Park'
      'bronzeville-lakefront': ('Bronzeville Lakefront', -142, 38, 60, [1509]), 'north-union': ('North Union', -118, 38, 130, [1503]), 'cabrini-green': ('Cabrini-Green (CHA)', -112, 44, 48, []),
      'halsted-pointe': ('Halsted Pointe', -70, 38, 120, [1522]), 'halsted-landing': ('Halsted Landing', -62, 38, 130, [1399]), 'river-district': ('River District', -112, 40, 60, [1426]), 'noma': ('NOMA', -118, 38, 130, [1552, 1553])}
 M = json.load(open(os.path.join(R, 'meta.json')))['megaSites']; M.update(json.load(open(os.path.join(R, 'tools', 'mega', 'more.json'))))
-RISING = {'halsted-pointe': (0, .16), 'foundry-park': None}   # a tower already coming out of the ground: which building, how far up
+RISING = {'halsted-pointe': (1, .2)}            # a tower already coming out of the ground: which phase, how far up (a guess from October's photos)
 def paint(name, col, lines=0, rough=.85, dark=.86):
     """Clay color; lines = metres between the light floor lines on walls."""
     m = bpy.data.materials.new(name); m.use_nodes = True; T = m.node_tree; b = T.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = rough; c = kit.hexrgb(col); b.inputs['Base Color'].default_value = c
@@ -103,7 +103,7 @@ def make(slug, out, W=1200, samples=48):
             q = g.minimum_rotated_rectangle; from shapely import affinity; f = solids([(affinity.scale(q, .56, .56), h, h + .3)], C['field'], 'field'); now.append(f)
     half = []
     if RISING.get(slug):                                                                            # today's picture: the podium and first floors, with the crane
-        g, h, u, ph = B[RISING[slug][0]]; h2 = max(b[1] for b in B if b[3] == ph) ; t = [b for b in B if b[3] == ph and b[1] == h2][0]; half += [solids([(g, 0, h)], C['home'], 'half'), solids([(t[0], 0, max(h + 7, h2 * RISING[slug][1]))], C['home'], 'half2')]
+        ph = RISING[slug][0]; g, h, u, _p = min((b for b in B if b[3] == ph), key=lambda b: b[1]); h2 = max(b[1] for b in B if b[3] == ph) ; t = [b for b in B if b[3] == ph and b[1] == h2][0]; half += [solids([(g, 0, h)], C['home'], 'half'), solids([(t[0], 0, max(h + 7, h2 * RISING[slug][1]))], C['home'], 'half2')]
         c = t[0].centroid; z = h2 * RISING[slug][1] + 48; cr = [box(c.x - 1.6, c.y - 1.6, c.x + 1.6, c.y + 1.6)]; half += [solids([(cr[0], 0, z)], C['crane'], 'mast'), solids([(box(c.x - 16, c.y - 1.3, c.x + 46, c.y + 1.3), z - 6, z - 3)], C['crane'], 'jib'), solids([(box(c.x - 17, c.y - 2.4, c.x - 10, c.y + 2.4), z - 9, z - 5)], C['crane'], 'weight')]
     keep = foot.buffer(8); tr = trees(scatter(site.buffer(-5), 24, lambda x, y: not keep.contains(Point(x, y)), 260), C['ptree'], 3.8)
     kit.bpy.context.scene.render.film_transparent = False
