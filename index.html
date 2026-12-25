@@ -409,7 +409,7 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
   <!--story-->
   <section class="band story" aria-labelledby="stH"><div class="wrap">
     <a class="stc" href="/stories/two-flats/"><div class="stt"><h2 id="stH">What happened to Chicago’s two-flats?</h2><p>3,265 small apartment buildings came down in ten years. We checked every lot.</p>
-      <div class="stb" aria-hidden="true"><i style="flex:1333;background:#e09a26"></i><i style="flex:1084;background:#c2334d"></i><i style="flex:545;background:#2b5da0"></i><i style="flex:303;background:#8c97a5"></i></div>
+      <div class="stb" aria-hidden="true"><i style="flex:1333;background:#e09a2b"></i><i style="flex:1084;background:#c8354a"></i><i style="flex:545;background:#2b5da0"></i><i style="flex:303;background:#8a97a6"></i></div>
       <ul><li><b>41%</b> empty lots</li><li><b>33%</b> one house</li><li><b>17%</b> as many homes or more</li></ul>
       <span class="sc-btn primary">See your neighborhood</span></div>
       <div class="stp" id="stp"><img class="on" src="/shape/art/stories/tf_before.webp" alt="A brick two-flat on a Chicago block" width="1600" height="860"><img data-src="/shape/art/stories/tf_empty.webp" alt=""><img data-src="/shape/art/stories/tf_house.webp" alt=""></div></a>
@@ -476,10 +476,10 @@ loadPlans();
   let seen = null; try { seen = localStorage.getItem("sc-home-seen"); } catch (e){}
   function go(){
     fetch("/news/data/news.json").then(r => r.json()).then(d => {
-      /* eight cards: outlets that mostly cover planning come first, at most three from one outlet, then newest first */
+      /* four cards: outlets that mostly cover planning come first, at most two from one outlet, then newest first */
       const PLAN = ["Block Club Chicago", "Chicago YIMBY", "Streetsblog Chicago", "WTTW News", "Better Government Association", "Metropolitan Planning Council"];
       const pool = d.items.slice(0, 40), per = {};
-      const items = pool.filter(i => PLAN.includes(i.s)).concat(pool.filter(i => !PLAN.includes(i.s))).filter(i => (per[i.s] = (per[i.s] || 0) + 1) <= 3).slice(0, 8).sort((a, b) => a.d < b.d ? 1 : -1);
+      const items = pool.filter(i => PLAN.includes(i.s)).concat(pool.filter(i => !PLAN.includes(i.s))).filter(i => (per[i.s] = (per[i.s] || 0) + 1) <= 2).slice(0, 4).sort((a, b) => a.d < b.d ? 1 : -1);
       const fresh = seen ? d.items.filter(i => i.d > seen).length : 0;
       const origin = u => { try { return new URL(u).origin; } catch (e){ return ""; } };
       document.getElementById("wkNews").innerHTML = items.map(i => { const A = scNewsArt(i); return `<a href="${esc(i.u)}" target="_blank" rel="noopener"><div class="ph">${i.i ? `<img src="${esc(i.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.className='${A.cls}';this.src='${A.src}'">` : `<img class="${A.cls}" src="${A.src}" alt="" loading="lazy">`}</div><div class="tx">${seen && i.d > seen ? '<span class="new">New</span>' : ""}<b translate="no" lang="en">${esc(i.t)}</b><small>${esc(i.s)} · ${day(i.d)}</small></div></a>`; }).join("") || "<p>No stories yet.</p>";

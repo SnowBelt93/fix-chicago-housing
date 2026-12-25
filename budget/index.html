@@ -246,6 +246,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
   <div class="btns"><button class="sc-btn" id="reset" aria-label="Start over"><svg class="rsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rsl">Start over</span></button><button class="sc-btn sc-primary" id="shareOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></div>
 </section>
 <main>
+<h1 class="sc-vh">Balance the Chicago budget</h1>
   <section class="opt" aria-label="Your options">
     <h2 class="bigh step"><i>1</i>Pick your fixes</h2>
     <div class="cats" role="tablist" id="tabs" aria-label="Kinds of options"></div>
@@ -308,7 +309,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <div class="sc-seg gtabs" role="tablist" aria-label="The city's money"><button role="tab" aria-selected="true" data-c="twoCard">Two plans</button><button role="tab" aria-selected="false" data-c="whereCard">Where it goes</button><button role="tab" aria-selected="false" data-c="cmpCard">Departments</button><button role="tab" aria-selected="false" data-c="histCard">Since 2011</button></div>
     <section class="card" id="twoCard">
       <h2>The Mayor vs. the Council</h2>
-      <p class="sub">Where the two 2027 plans differ. As of Dec. 23, neither has the votes.</p>
+      <p class="sub">Where the two 2027 plans differ. As of Dec. 25, neither has the votes.</p>
       <div id="twoBody"></div>
     </section>
     <section class="card" id="whereCard">
@@ -886,7 +887,7 @@ function renderHist(){
     <details class="hy"><summary><b>2024</b><span class="g">$538 million gap</span></summary><p>The first year without federal pandemic aid to fill it. Closed in part with $49.5 million in extra TIF surplus. (${src("cf")})</p></details>
     <details class="hy"><summary><b>2025</b><span class="g">$982.4 million gap</span></summary><p>The Mayor proposed a $300 million property tax increase; the City Council rejected it 50 to 0. The final budget raised $165 million in other taxes and passed narrowly. (${src("cf", "nbc", "wttw25")})</p></details>
     <details class="hy"><summary><b>2026</b><span class="g">$1.19 billion gap</span></summary><p>The Council struck the head tax, raised the cloud tax to 15%, declared a record $1 billion TIF surplus, authorized $1.8 billion in bonds (including $283 million for police misconduct settlements) and restored the extra pension payment the Mayor had proposed cutting to $120.2 million ($238.6 million in the final budget). (${src("ov26", "budgit")})</p></details>
-    <details class="hy"><summary><b>2027</b><span class="g">$882.4 million gap</span></summary><p>The Mayor's October plan: $447.2 million in new revenue (cloud tax to 20%, a $25 head tax, betting, liquor and packaging taxes), $266 million in borrowing for settlements, $217 million in one-time money and better revenue forecasts, and $119.8 million in savings, with no property tax increase. He dropped the head tax on Dec. 11. On Dec. 21 the Finance Committee set his budget aside, 22 to 12, and a Council majority put forward its own, with no cloud tax increase. On Dec. 23 it had 28 of the 34 votes needed to bring that plan to a vote. The deadline is Dec. 31. (${src("wttw1211", "wttw1221", "bga1222")}) <a href="#" onclick="document.querySelector('[data-c=twoCard]').click();return false">See the two plans</a></p></details>`;
+    <details class="hy"><summary><b>2027</b><span class="g">$882.4 million gap</span></summary><p>The Mayor's October plan: $447.2 million in new revenue (cloud tax to 20%, a $25 head tax, betting, liquor and packaging taxes), $266 million in borrowing for settlements, $217 million in one-time money and better revenue forecasts, and $119.8 million in savings, with no property tax increase. He dropped the head tax on Dec. 11. On Dec. 21 the Finance Committee set his budget aside, 22 to 12, and a Council majority put forward its own, with no cloud tax increase. On Dec. 23 it had 28 of the 34 votes needed to bring that plan to a vote. The deadline is Dec. 29. (${src("wttw1211", "wttw1221", "bga1222")}) <a href="#" onclick="document.querySelector('[data-c=twoCard]').click();return false">See the two plans</a></p></details>`;
 }
 /* compare departments: one over time, or two years side by side */
 let cmpMode = "one", cmpDept = "57", cmpReal = true, yA = 2019, yB = 2027, cmpFund = 0;

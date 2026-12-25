@@ -493,8 +493,13 @@ def affordable():
               mapfig(wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()}), key([(t, c, '') for _, c, t in BIN])), side='<div class="blist"><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:8]], hi=range(5)) + '</div>', emb='affordable-wards', data=('affordable-by-ward', ah, ar))
     b2 = ''; items = [('All 50 wards', 'affordable-by-ward', ah, ar, '', (1,))]
     kinds = collections.Counter()
-    for r in R: kinds[r[1].strip() or 'Not stated'] += r[0]
-    if kinds: items.append(('What kind of homes they are', 'affordable-by-kind', ['Kind, as the city lists it', 'Homes'], [[esc(k), f(v)] for k, v in kinds.most_common()], '', (1,)))
+    def kind(k):                                                                  # the city's 28 spellings, put into eight groups
+        k = k.lower()
+        for words, name in ((('senior', '65+'), 'Seniors'), (('support', 'homeless', 'disab', 'veteran'), 'Supportive housing, veterans and people with disabilities'), (('sro',), 'Single rooms (SRO)'), (('aro',), 'Set aside in new market-rate buildings (ARO)'), (('artist',), 'Artists and families'), (('mul', 'mut'), 'Apartments open to anyone who qualifies')):
+            if any(w in k for w in words): return name
+        return 'Other or not stated'
+    for r in R: kinds[kind(r[1])] += r[0]
+    if kinds: items.append(('What kind of homes they are', 'affordable-by-kind', ['Kind', 'Homes'], [[esc(k), f(v)] for k, v in kinds.most_common()], '', (1,)))
     H = SRC.get('hud') or {}
     if '2025' in H:
         ys = sorted(int(y) for y in H); x, b = H[str(ys[0])], H[str(ys[-1])]; other = b['all'] - b.get('hcv', 0) - b.get('s8', 0) - b.get('ph', 0); ch = round(100 * (b['all'] / x['all'] - 1))
@@ -607,10 +612,13 @@ def lmap():
     w = 300; lon0, lon1, lat0, lat1 = -87.945, -87.52, 41.64, 42.03; k = math.cos(math.radians(41.85)); sc = w / ((lon1 - lon0) * k); h = round((lat1 - lat0) * sc); P = lambda p: ((p[0] - lon0) * k * sc, (lat1 - p[1]) * sc)
     d = lambda L: 'M' + ' '.join('{:.1f},{:.1f}'.format(*P(q)) for q in L); st = {s['name']: s['ll'] for s in NET['lStations']}
     o = ''.join(f'<path d="{"".join(d(p) for p in l["paths"])}" stroke="{l["color"]}" stroke-width="2"/>' for l in NET['lLines'])
+    size = lambda L: sum(math.dist(P(a), P(b)) for a, b in zip(L, L[1:])); runs = [(max(l['paths'], key=size), l['color']) for l in NET['lLines']]     # one train on each line, back and forth (off with reduced motion)
+    trains = ''.join(f'<g class="tr_"><rect x="-3.6" y="-1.7" width="7.2" height="3.4" rx="1.2" fill="#fff" stroke="{c}" stroke-width="1.1"/><animateMotion dur="{max(14, size(L) / 7):.0f}s" begin="-{i * 5}s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;.47;.5;.97;1" path="{d(L)}"/></g>' for i, (L, c) in enumerate(runs))
     o += ''.join('<circle cx="{:.1f}" cy="{:.1f}" r="1" fill="#fff" stroke="#1a1d21" stroke-width=".4"/>'.format(*P(s['ll'])) for s in NET['lStations'])
     rle = next(p for p in PR if p['id'] == 'rle')['shape']; hl = lambda L, c: f'<path d="{d(L)}" stroke="#1a1d21" stroke-width="6.4"/><path d="{d(L)}" stroke="#ffcf5c" stroke-width="4.6"/><path d="{d(L)}" stroke="{c}" stroke-width="2"/>'
     o += f'<path d="{d(rle)}" stroke="#1a1d21" stroke-width="6.4"/><path d="{d(rle)}" stroke="#ffcf5c" stroke-width="4.6"/><path d="{d(rle)}" stroke="#C60C30" stroke-width="2" stroke-dasharray="3 1.6" stroke-linecap="butt"/>'
     o += hl(ltrack(st['Belmont (Red/Brown/Purple)'], st['Bryn Mawr'], 'Red'), '#C60C30') + hl(ltrack(st['UIC-Halsted'], st['Illinois Medical District'], 'Blue'), '#00A1DE')
+    o += trains
     def pin(p, n, dx, dy, r=5.4):
         x, y = P(p); X, Y = x + dx, y + dy
         return f'<path d="M{x:.1f},{y:.1f}L{X:.1f},{Y:.1f}" stroke="#1a1d21" stroke-width=".9"/><circle cx="{X:.1f}" cy="{Y:.1f}" r="{r}" fill="#1a1d21"/><text x="{X:.1f}" y="{Y + 2.4:.1f}" font-size="7" font-weight="700" text-anchor="middle" fill="#fff">{n}</text>'
@@ -907,7 +915,7 @@ FOX_BUDGET = 'https://www.fox32chicago.com/news/chicago-city-council-draws-budge
 NITA_BUDGET = 'https://nita.illinois.gov/about-rta/press-releases/northern-illinois-transit-authoritys-first-regional-budget-proposal-expands-service-creates-jobs-and-improves-safety-across-six-counties'
 NITA_COMMENT = 'https://nita.illinois.gov/transit-funding/2027-regional-transit-budget'
 DECISIONS = [
-  {'slug': 'city-budget-2027', 'vote': '2026-12-29', 'what': 'Deadline', 'mon': 'DEC', 'd': '29', 'checked': 'Dec. 23, 2026',
+  {'slug': 'city-budget-2027', 'vote': '2026-12-29', 'what': 'Deadline', 'mon': 'DEC', 'd': '29', 'checked': 'Dec. 25, 2026',
    'name': 'The 2027 city budget', 'card': 'A push to force a vote failed Dec. 23 · the Council must pass a budget by Dec. 29',
    'h1': 'The City Council has until Dec. 29 to pass a 2027 budget. The Mayor and a Council majority each have a plan. Neither has passed.',
    'who': 'The Mayor proposes the budget and the City Council passes it. It takes 26 of the 50 alderpeople’s votes.',
