@@ -552,7 +552,7 @@ const L = [
 const WHO = {home:["Homeowners and renters", "#2b5da0"], biz:["Businesses and institutions", "#6a4fb0"], cons:["Shoppers, visitors and riders", "#b07a1f"], drive:["Drivers", "#9a5b3f"],
   city:["City government (efficiency)", "#1f7a45"], workers:["City workers", "#3d8f8a"], svc:["City services", "#c0392b"], state:["The state budget", "#7d8a99"],
   mid:["People earning under $200,000", "#4d7fc0"], rich:["People earning over $200,000", "#1b3f73"], cushion:["The city's reserves", "#c9a227"],
-  future:["Future taxpayers", "#e07a8b"], risk:["A bet on the economy", "#b8c0ca"], none:["Money already in hand", "#a9c3e3"], growth:["New homes and residents", "#5a8f3c"]};
+  future:["Future taxpayers", "#cf4a63"], risk:["A bet on the economy", "#76838f"], none:["Money already in hand", "#5a8ccb"], growth:["New homes and residents", "#5a8f3c"]};
 /* departments: what each does (for the (i)) and how they're grouped; dollars come from the budget data */
 const DEPT_INFO = {"57":"Patrol, detectives and 911 response. About 93% of its money pays people, so cuts mean fewer officers or less overtime.",
   "59":"Firefighting and ambulances. Staffing per truck is set by contract, so cuts mean fewer companies or slower response.",
@@ -782,7 +782,7 @@ function renderBar(){
   $("scene").setAttribute("aria-label", closed ? "A Chicago river bridge, fully closed: the budget balances" : `A Chicago river bridge standing open: ${Math.round(Math.min(100, 100 * (T.rec + T.one) / need))}% of the gap is closed`);
 }
 /* the money as bridge planks: lasting money first, then one-time, each in the color of who pays */
-function laid(){ const last = [], once = []; for (const [t, v, who, kind] of moves()) (kind === "one" ? once : last).push([v, WHO[who][1]]); return {last, once}; }
+function laid(){ const A = {}, B = {}; for (const [t, v, who, kind] of moves()){ const g = kind === "one" ? B : A; g[who] = (g[who] || 0) + v; } const row = g => Object.keys(WHO).filter(w => g[w] > 0).map(w => [g[w], WHO[w][1]]); return {last:row(A), once:row(B)}; }   // one block per payer, always in the same order
 function drawBridge(T){ const {last, once} = laid(); Bridge.draw($("scene"), {need: T.left <= 0.05 ? Math.min(T.need, T.rec + T.one) : T.need, last, once}); }
 new ResizeObserver(() => drawBridge(totals())).observe($("scene"));
 new IntersectionObserver(([e]) => $("bar").classList.toggle("past", !e.isIntersecting && e.boundingClientRect.top < 0), {rootMargin:"-120px 0px 0px"}).observe(document.querySelector(".hero"));

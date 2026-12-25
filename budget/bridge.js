@@ -1,19 +1,21 @@
 /* The budget as a Chicago river bridge (Kyle, Dec. 23, 2026: every page gets one big drawing made from its own numbers).
    The two halves stand open by the share of the gap that's left. Each fix is a plank: lasting money is laid from the left bank, one-time money (striped) from the right.
+   The planks are the bridge's side: a thick band in front of the steel, so the colors read on a phone (Kyle, Dec. 24). The road runs along its top.
    Bridge.draw(el, {need, last:[[dollars, color]], once:[[dollars, color]], mini}) ; colors are the budget page's WHO colors. */
 "use strict";
 window.Bridge = (() => {
-  const NS = "http://www.w3.org/2000/svg", still = matchMedia("(prefers-reduced-motion:reduce)").matches, MAX = 64;
+  const NS = "http://www.w3.org/2000/svg", still = matchMedia("(prefers-reduced-motion:reduce)").matches, MAX = 64, BAND = 20;
   const rnd = s => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
   const R = (x, y, w, h, f, more = "") => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" ${more}/>`;
   const P = (d, f, more = "") => `<path d="${d}" fill="${f}" ${more}/>`, n1 = v => v.toFixed(1);
   let uid = 0;
   function truss(L, k){                     // one half, lying flat, pivot at 0,0, pointing right
-    const D0 = 30 * k, D1 = 9 * k, dep = x => D0 + (D1 - D0) * Math.pow(x / L, .7), N = Math.max(5, Math.round(L / (30 * k))), s = L / N, c = "#7c3a35", hi = "#a3574f"; let g = "";
+    const D0 = (BAND + 21) * k, D1 = (BAND + 6) * k, B = BAND * k, dep = x => D0 + (D1 - D0) * Math.pow(x / L, .7), N = Math.max(5, Math.round(L / (30 * k))), s = L / N, c = "#7c3a35", hi = "#a3574f"; let g = "";
     let bot = ""; for (let i = 0; i <= N; i++) bot += `${i ? "L" : "M"}${n1(i * s)} ${n1(dep(i * s))}`; g += P(bot, "none", `stroke="${c}" stroke-width="${n1(3.4 * k)}" stroke-linejoin="round"`);
-    for (let i = 0; i <= N; i++){ const x = i * s; g += `<path d="M${n1(x)} 0V${n1(dep(x))}" stroke="${c}" stroke-width="${n1(2 * k)}"/>`; if (i < N) g += `<path d="M${n1(x)} ${n1(i % 2 ? dep(x) : 0)}L${n1(x + s)} ${n1(i % 2 ? 0 : dep(x + s))}" stroke="${hi}" stroke-width="${n1(1.7 * k)}"/>`; }
-    return g + R(-4 * k, -1 * k, L + 4 * k, 5 * k, c) + R(-4 * k, -1 * k, L + 4 * k, 1.4 * k, hi); }
-  function rail(L, k){ let g = ""; const c = "#5d6b78"; for (let x = 4 * k; x < L; x += 9 * k) g += `<path d="M${n1(x)} ${n1(-1 * k)}V${n1(-19 * k)}" stroke="${c}" stroke-width="${n1(.9 * k)}"/>`; return g + `<path d="M0 ${n1(-19 * k)}H${n1(L)}M0 ${n1(-14 * k)}H${n1(L)}" stroke="${c}" stroke-width="${n1(1.2 * k)}" fill="none"/>`; }
+    for (let i = 0; i <= N; i++){ const x = i * s; g += `<path d="M${n1(x)} ${n1(B)}V${n1(dep(x))}" stroke="${c}" stroke-width="${n1(2 * k)}"/>`; if (i < N) g += `<path d="M${n1(x)} ${n1(i % 2 ? dep(x) : B)}L${n1(x + s)} ${n1(i % 2 ? B : dep(x + s))}" stroke="${hi}" stroke-width="${n1(1.7 * k)}"/>`; }
+    return g + R(-4 * k, 0, L + 4 * k, B + 1.6 * k, c) + R(0, 2.6 * k, L, B - 3.4 * k, "#f4efe6"); }   // the pale strip is the part no money covers yet
+  const road = (L, k) => R(-4 * k, -1 * k, L + 4 * k, 3 * k, "#4a5560");
+  function rail(L, k){ let g = ""; const c = "#5d6b78"; for (let x = 4 * k; x < L; x += 13 * k) g += `<path d="M${n1(x)} 0V${n1(-9 * k)}" stroke="${c}" stroke-width="${n1(.9 * k)}"/>`; return g + `<path d="M0 ${n1(-9 * k)}H${n1(L)}" stroke="${c}" stroke-width="${n1(1.2 * k)}" fill="none"/>`; }
   function house(x, y, k, flip){            // the bridge tender's house: limestone, copper roof, a flag
     const s = v => v * k, w = 34, a = flip ? -1 : 1, X = v => x + a * v * k, box = (vx, vy, vw, vh, f, m) => R(flip ? x - (vx + vw) * k : x + vx * k, y + vy * k, vw * k, vh * k, f, m);
     let g = box(0, -58, w, 58, "#e9e1d1") + box(0, -58, 7, 58, "#d7cdb9") + box(-3, -61, w + 6, 5, "#f5efe2") + box(-2, -30, w + 4, 3, "#f5efe2");
@@ -30,7 +32,7 @@ window.Bridge = (() => {
   function boat(k){ return P(`M${-30 * k} 0H${30 * k}L${22 * k} ${9 * k}H${-22 * k}Z`, "#1f3f6d") + R(-30 * k, -1.6 * k, 60 * k, 2.4 * k, "#fff") + R(-1 * k, -74 * k, 2 * k, 74 * k, "#8a6a48") + P(`M${2.4 * k} ${-72 * k}Q${25 * k} ${-34 * k} ${23 * k} ${-7 * k}H${2.4 * k}Z`, "#fff", `stroke="#d9e0e6" stroke-width=".6"`) + P(`M${-2.6 * k} ${-64 * k}Q${-17 * k} ${-32 * k} ${-21 * k} ${-7 * k}H${-2.6 * k}Z`, "#f2f5f8", `stroke="#d9e0e6" stroke-width=".6"`) + R(4 * k, -41 * k, 17 * k, 2.6 * k, "#41b6e6") + star(11 * k, -30 * k, 4 * k, "#e4002b"); }
   function stage(el, mini){                 // everything that doesn't move
     const W = el.clientWidth, H = el.clientHeight, id = "br" + (++uid), k = mini ? Math.min(W / 330, H / 150) * .8 : W < 620 ? .82 : Math.min(1.5, W / 1000), span = mini ? W * .6 : Math.min(W * (W < 620 ? .64 : .46), 660), x0 = (W - span) / 2, x1 = x0 + span, deck = mini ? H * .62 : H * .7, water = mini ? H * .83 : H * .845; let g = "";
-    g += `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ea"/><stop offset=".75" stop-color="#eaf2f5"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa3b8"/><stop offset="1" stop-color="#3f7690"/></linearGradient><pattern id="${id}h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#fff" opacity=".62"/></pattern></defs>`;
+    g += `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ea"/><stop offset=".75" stop-color="#eaf2f5"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa3b8"/><stop offset="1" stop-color="#3f7690"/></linearGradient><pattern id="${id}h" width="${n1(11 * Math.max(.7, k))}" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${n1(2.9 * Math.max(.7, k))}" height="10" fill="#fff" opacity=".82"/></pattern></defs>`;
     g += R(0, 0, W, H, `url(#${id}s)`);
     if (!mini){ const s = W < 620 ? 1.15 : Math.max(1.5, W / 1000), iw = 1510 * s, ih = 120 * s; for (let x = -(iw - W) / 2 - (iw > W ? 0 : iw); x < W; x += iw) g += `<image href="/shape/art/row.svg" x="${n1(x)}" y="${n1(deck + 6 - ih)}" width="${n1(iw)}" height="${n1(ih)}" opacity=".8"/>`;
       g += `<g fill="#fff" opacity=".85">` + [[.16, .13, 1], [.8, .2, .8], [.62, .08, .6]].map(([a, b, c]) => `<g class="bcl" transform="translate(${n1(W * a)} ${n1(H * b)}) scale(${n1(c * k)})"><circle r="13"/><circle cx="16" cy="3" r="10"/><circle cx="-15" cy="4" r="9"/><rect x="-24" y="3" width="50" height="10" rx="5"/></g>`).join("") + "</g>"; }
@@ -53,14 +55,14 @@ window.Bridge = (() => {
     g += `<g class="cross"></g>`;
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${g}</svg>`; const Ld = span / 2 - 1;
     const q = s => el.querySelector(s); const S = {W, H, k, span, x0, x1, deck, water, Ld, id, L:q(".leaf.L"), R:q(".leaf.R"), boat:q(".boatW"), cross:q(".cross"), mini, open:null, max:Math.min(MAX, Math.asin(Math.min(1, (deck - (mini ? 6 : 16)) / Ld)) * 180 / Math.PI)};
-    for (const G of [S.L, S.R]) G.innerHTML = truss(Ld, k) + `<g class="pl"></g>` + rail(Ld, k); S.boat.setAttribute("transform", `translate(${n1(W / 2)} ${n1(water + (mini ? 6 : 13) * k)})`); return S; }
+    for (const G of [S.L, S.R]) G.innerHTML = rail(Ld, k) + truss(Ld, k) + `<g class="pl"></g>` + road(Ld, k); S.boat.setAttribute("transform", `translate(${n1(W / 2)} ${n1(water + (mini ? 6 : 13) * k)})`); return S; }
   function pose(S, o){ S.open = o; const a = o * S.max; S.L.setAttribute("transform", `translate(${n1(S.x0)} ${n1(S.deck)}) rotate(${(-a).toFixed(2)})`); S.R.setAttribute("transform", `translate(${n1(S.x1)} ${n1(S.deck)}) scale(-1 1) rotate(${(-a).toFixed(2)})`); }
   function planks(S, d){                   // money laid along the deck, bank to middle
     const k = S.k, px = S.Ld * 2 / Math.max(1, d.need), A = [], B = []; let x = 0; for (const [v, c] of d.last){ const w = Math.min(v * px, S.Ld * 2 - x); if (w > .2) A.push([x, w, c]); x += w; } let y = 0; for (const [v, c] of d.once){ const w = Math.min(v * px, S.Ld * 2 - x - y); if (w > .2) B.push([y, w, c]); y += w; }
     const cut = (list, flip) => list.map(([a, w, c]) => { const s = flip ? S.Ld * 2 - a - w : a, e = s + w, q = [Math.max(0, s), Math.min(S.Ld, e)]; return q[1] - q[0] > .2 ? [q[0], q[1] - q[0], c] : null; }).filter(Boolean);
-    const dr = (list, one) => list.map(([a, w, c]) => R(a, -9 * k, Math.max(.6, w - .8), 8 * k, c) + (one ? R(a, -9 * k, Math.max(.6, w - .8), 8 * k, `url(#${S.id}h)`) : "") + R(a, -9 * k, Math.max(.6, w - .8), 1.8 * k, "#fff", `opacity=".28"`)).join("");
+    const gap = S.mini ? .6 : 1.4, h = (BAND - 3.4) * k, dr = (list, one) => list.map(([a, w, c]) => { const q = Math.max(.6, w - (w > 4 ? gap : .4)), b = f => R(a, 2.6 * k, q, h, f); return b(c) + (one ? b(`url(#${S.id}h)`) : ""); }).join("");
     S.L.querySelector(".pl").innerHTML = dr(cut(A, false), false) + dr(cut(B, true), true); S.R.querySelector(".pl").innerHTML = dr(cut(B, false), true) + dr(cut(A, true), false); }
-  function traffic(S, on){ if (!on){ S.cross.innerHTML = ""; S.on = false; return; } if (S.on || S.mini) return; S.on = true; const k = S.k * 1.05; S.cross.innerHTML = `<g class="bus">${bus(k)}</g>`; const b = S.cross.firstChild, y = S.deck - 8.6 * S.k, T0 = performance.now(), len = S.W + 160; const put = t => b.setAttribute("transform", `translate(${n1(-90 + t * len)} ${n1(y)})`); put(still ? .5 : 0); if (still) return; const f = now => { if (!S.on || !b.isConnected) return; put(((now - T0) / 11000) % 1); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  function traffic(S, on){ if (!on){ S.cross.innerHTML = ""; S.on = false; return; } if (S.on || S.mini) return; S.on = true; const k = S.k * 1.05; S.cross.innerHTML = `<g class="bus">${bus(k)}</g>`; const b = S.cross.firstChild, y = S.deck - .9 * S.k, T0 = performance.now(), len = S.W + 160; const put = t => b.setAttribute("transform", `translate(${n1(-90 + t * len)} ${n1(y)})`); put(still ? .5 : 0); if (still) return; const f = now => { if (!S.on || !b.isConnected) return; put(((now - T0) / 11000) % 1); requestAnimationFrame(f); }; requestAnimationFrame(f); }
   function draw(el, d){
     if (!el.clientWidth) return; let S = el._S; if (!S || S.W !== el.clientWidth || S.H !== el.clientHeight){ const o = S ? S.open : null; S = el._S = stage(el, d.mini); if (o !== null) pose(S, o); }
     const got = d.last.concat(d.once).reduce((t, r) => t + r[0], 0), to = Math.max(0, Math.min(1, 1 - got / Math.max(1, d.need))) * 1, goal = to < .003 ? 0 : Math.max(.05, to); planks(S, d);
