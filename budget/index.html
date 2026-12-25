@@ -238,7 +238,7 @@ dialog.paperdlg::backdrop{background:rgba(10,14,20,.55)}
 }
 /* Nov 8: selected = solid navy */
 .tab[aria-selected="true"],.seg2 button[aria-checked="true"]{background:var(--sc-navy) !important;color:#fff !important;box-shadow:none !important}
-/* Share or save (Kyle, Nov. 16): one button in the top bar */
+/* Share or save (owner, Nov. 16): one button in the top bar */
 #shareOpen{gap:6px} #shareOpen svg{width:16px;height:16px;flex:none}
 .shdlg{max-width:min(520px,94vw)}
 .shb{padding:4px 18px 20px}
@@ -683,7 +683,7 @@ function deptInfo(d){
     <p><button class="sc-btn" id="toCmp">Compare it over the years</button></p>`);
   $("toCmp").onclick = () => { $("infoDlg").close(); cmpMode = "one"; cmpDept = d.id; $("cmpSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x.dataset.k === "one")); renderCmp(); $("cmpCard").scrollIntoView({behavior:"smooth", block:"start"}); };
 }
-/* ---- More homes get built (Kyle, Nov. 16, 2026): what new homes add to city revenue, counted conservatively ---- */
+/* ---- More homes get built (owner, Nov. 16, 2026): what new homes add to city revenue, counted conservatively ---- */
 const HB_PERMIT = 1727;                   // permit fees paid per home on 2025 new-construction permits with homes: $6.85M on 3,964 homes (city building permits data)
 const HB_PTAX = CITY_SHARE_BILL * 0.25;   // the city's part of a typical bill, counted at 25%: the levy takes in new buildings only some years (Civic Federation) and TIF districts keep the rest (assumption)
 const HB_RES = 765 * 0.5;                 // city taxes a household pays on purchases and utilities: (sales 678.1 × 60% + utilities 391.2 × 50% + amusement, soda, bag, liquor, cigarettes, gas 491.0 × 60%) ÷ 1,172,455 households ≈ $765 (2027 revenue data, this tool's resident shares), counted for half the new homes (the rest move from elsewhere in Chicago; assumption)
@@ -719,7 +719,7 @@ function totals(){
   return {rec, one, cost, back, more, by, gave, state, need:GAP + cost, left:GAP + cost - rec - one};
 }
 function update(){ renderTabs(); renderLevers(); renderBar(); renderResult(); save(); }
-/* Saved budgets (Kyle, Nov. 13): kept in this browser only. The last plan you worked on comes back when you return. */
+/* Saved budgets (owner, Nov. 13): kept in this browser only. The last plan you worked on comes back when you return. */
 const SAVES_K = "sc-budget-saves", LAST_K = "sc-budget-last";
 const getSaves = () => { try { return JSON.parse(localStorage.getItem(SAVES_K) || "[]"); } catch (e){ return []; } };
 const putSaves = v => { try { localStorage.setItem(SAVES_K, JSON.stringify(v.slice(0, 20))); } catch (e){} };
@@ -927,7 +927,7 @@ $("meInfo").onclick = () => info("How this is estimated", `<p>Every number here 
   <li>Utility and everyday taxes: the change spread over Chicago's ${HH.toLocaleString("en-US")} households (Census ACS 2024), with households paying half of utility taxes and 60% of everyday taxes (assumptions; businesses and visitors pay the rest).</li></ul>
   <p class="src">Sources: ${src("treas", "cf_cons", "dss", "acs_units")}</p>`);
 
-/* ---- Your extra money (Kyle, Nov. 16, 2026): what a surplus does if it pays down debt, goes to the pensions, sits in reserves or carries into 2028 ---- */
+/* ---- Your extra money (owner, Nov. 16, 2026): what a surplus does if it pays down debt, goes to the pensions, sits in reserves or carries into 2028 ---- */
 const DEBT_RATE = 0.056, DEBT_YEARS = 20;     // 5.6% true interest cost on the city's June 2025 GO bonds (Bond Buyer); 20 years left on the bonds retired (assumption)
 const PEN_RATE = 0.0666, PEN_YEARS = 29;      // the four funds' assumed returns, weighted by unfunded liability (6.62–6.75%); state law's 90% targets are 2055–2058, about 29 years from 2028 (assumption: savings spread evenly)
 const RESERVES = 700;                          // about $700M (Sun-Times, July 2026)

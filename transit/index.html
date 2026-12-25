@@ -251,7 +251,7 @@ dialog::backdrop{background:rgba(20,28,40,.35)}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 
 
-/* motion and hover (Kyle, Oct 28): every control answers the pointer; views and pop-ups ease in */
+/* motion and hover (owner, Oct 28): every control answers the pointer; views and pop-ups ease in */
 .view.on{animation:viewIn .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes viewIn{from{opacity:0;transform:translateX(10px)}}
 dialog[open]{animation:dlgIn .24s cubic-bezier(.2,.8,.2,1)}
@@ -287,7 +287,7 @@ dialog[open]::backdrop{animation:dlgFade .24s ease-out}
 }
 @media (max-width:1240px){ #tbar .top{display:none} }
 @media (max-width:1060px){ #tbar{gap:18px} #tbar .tplan,#tbar .sc-sep{display:none} }
-/* iPads (Kyle, Nov. 13): the numbers give way before Start over is pushed off the screen */
+/* iPads (owner, Nov. 13): the numbers give way before Start over is pushed off the screen */
 @media (min-width:860px){ #tbar > .sc-m{min-width:0;flex:0 1 auto} #tbar > .sc-m span{white-space:normal;max-width:15ch} #tbar .sc-push{flex:none;margin-left:auto} }
 @media (min-width:860px) and (max-width:1366px){ #tbar{gap:18px} #tbar .tplan{width:auto} }
 @media (min-width:860px) and (max-width:1200px){ #tbar .tco2{display:none} }
@@ -1700,7 +1700,7 @@ function evaluate(){
     const vmt = L.carTrips.map(t => t * tripMi);
     const tCO2 = () => { const vehT = M.co2 === "rail" ? elecT(KWH.rail) : M.co2 === "bus" ? busT() : M.co2 * gridMult();   // t CO2 per vehicle (car) mile; streetcar: FTA RFC West factor
       return (trips * (L.len / MI) * L.cars * vehT - busMi * busT()) * YEAR_DAYS; };                     // t a year
-    // CO2 counts only the car trips the line takes off the road; the power and fuel to run it aren't subtracted (Kyle, Oct 28)
+    // CO2 counts only the car trips the line takes off the road; the power and fuel to run it aren't subtracted (owner, Oct 28)
     const co2For = mult => () => [vmt[0] * mult[0], vmt[1] * mult[1]].map(v => v * carG() / 1e6 * YEAR_DAYS);
     L.co2Now = co2For([1, 1])(); L.transitCO2 = tCO2();
     L.co2 = co2Years(M.buildYrs, co2For([1, 1]));                       // 5–10 years after opening
@@ -1754,7 +1754,7 @@ function busSegs(){
 }
 // the bus stop-to-stop rides that run along the lane: both stops within LANE_NEAR of it
 function laneSegs(L){ return alongSegs(L); }
-// BRT and streetcar lines replace the buses on their street (Kyle, Nov. 13, 2026): every bus route that runs along the new line
+// BRT and streetcar lines replace the buses on their street (owner, Nov. 13, 2026): every bus route that runs along the new line
 // for at least 800 m (or half the line, if shorter) stops running on that stretch; its riders take the new line there.
 const REPLACE_MIN_M = 800;   // shorter overlaps (a route crossing or sharing a block or two) keep running (assumption)
 function replacedSegs(L){
@@ -2636,7 +2636,7 @@ function openLine(L){
   if (!isM && !isR && L.gainOld > 50) why += `<p>The L stations it connects to gain about ${num(L.gainOld)} riders, from people who can now reach more jobs within 45 minutes.</p>`;
   const loses = isR && L.newRiders < -50;   // a BRT or streetcar with few stations can leave bus riders worse off than today
   let h = loses ? `<div class="big-num"><span class="n">${num(-L.newRiders)}</span><span class="l">fewer transit trips a weekday<br>riders lose the bus between your stations</span>${ib("riders", "Where the riders come from", why)}</div>`
-    : isR && L.riders > 50   // two numbers side by side (Kyle, Nov. 13): everyone who'd ride it, and the part that's new to transit
+    : isR && L.riders > 50   // two numbers side by side (owner, Nov. 13): everyone who'd ride it, and the part that's new to transit
     ? `<div class="big-num two"><div><span class="n">${num(L.riders)}</span><span class="l">trips a weekday<br>would use it</span></div><div><span class="n">${num(riders)}</span><span class="l">of them new to transit<br>${hi > lo * 1.02 ? `likely ${num(lo)}–${num(hi)}` : "&nbsp;"}</span></div>${ib("riders", "Where the riders come from", why)}</div>`
     : `<div class="big-num"><span class="n">${num(riders)}</span><span class="l">${isR ? "new transit trips a weekday" : isM ? "new riders a weekday" : "riders a weekday"}<br>${hi > lo * 1.02 ? `likely ${num(lo)}–${num(hi)}` : isM ? "from Metra's counts" : "from today's bus counts"}</span>${ib("riders", "Where the riders come from", why)}</div>`;
   if (loses) h += `<p class="note">It replaces the bus on its street, and its stations are far apart, so trips from the stops in between get slower. Add stations about every half mile, or run it more often.</p>`;

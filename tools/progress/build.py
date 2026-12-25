@@ -930,7 +930,7 @@ def week():
     if nw: bits.append(f'<a href="/news/"><b>{len(nw)}</b><span>new {"story" if len(nw) == 1 else "stories"} in the news</span></a>')
     return f'<section class="wk" aria-label="This week"><span class="wkh">This week</span>{"".join(f"<span>{b}</span>" for b in bits)}</section>'
 
-# ---------------------------------------------------------------- Progress, next version (preview at /progress/preview/; Kyle asked to see it before it replaces the overview)
+# ---------------------------------------------------------------- Progress, next version (preview at /progress/preview/; the owner asked to see it before it replaces the overview)
 LAWS = [('2021-03-17', 'Demolition fee near the 606 and in Pilsen'), ('2021-04-21', 'Affordable housing rule raised (ARO)'), ('2022-07-20', 'More homes allowed near transit (ETOD)'),
         ('2025-05-21', 'Green Social Housing fund'), ('2025-10-08', 'Taller buildings on commercial streets'), ('2026-02-18', 'Coach houses in more areas')]
 def lawchart():
