@@ -44,7 +44,7 @@ for key, vid in (('ntd_monthly', '8bui-9xvu'), ('ntd_modal', '5ti2-5uiv')):
             if key == 'ntd_monthly' or len(b) < 30_000_000: gzip.open(os.path.join(OUT, key + '_chicago.csv.gz'), 'wb').write(b); print('saved', key, len(lines), flush=True)
     except Exception as e: PEEK[key] = {'error': str(e)[:300]}
 
-# 2) RTA tables: Metra by line and month (Pace data is left out: Kyle, Nov 12, 2026)
+# 2) RTA tables: Metra by line and month (Pace data is left out: the owner, Nov 12, 2026)
 b = get('https://rtams.org/sites/default/files/documents/2026-08/Metra_Monthly_Ridership_by_Line_2003_2026.csv')
 if b:
     PEEK['rtams_metra_line'] = b.decode('latin-1').splitlines()[:5]
