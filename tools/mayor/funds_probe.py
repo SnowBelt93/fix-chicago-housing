@@ -1,17 +1,21 @@
-"""One-off look at which record requests illinoissunshine.org answers. Prints field names and counts, never names."""
+"""One-off look at what the campaign money pages hold. Prints layout, never donor names."""
 import re, urllib.request, time, json
 UA='Mozilla/5.0 (compatible; ShapeChicagoBot/1.0; +https://shapechicago.city/about/)'
 def get(u):
     try:
-        r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=120); return r.read()
-    except Exception as e: print('ERR',u[25:150],e); return b''
+        r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=120); return r.read().decode('utf8','replace')
+    except Exception as e: print('ERR',u[:150],e); return ''
 B='https://illinoissunshine.org'
-for p in ('/api/receipts/?committee_id=40942&datatype=csv&limit=100000','/api/receipts/?committee_id=40942&datatype=csv','/api/receipts/?committee_id=40942&limit=50','/api/receipts/?committee_id=40942','/api/receipts/?committee_id=25185&amount__ge=50000&received_date__ge=2015-01-01','/api/committees/?id=40942','/api/committees/?name__ilike=%25pappas%25','/api/top-money/?type=receipts&limit=25&committee_id=40942','/api/advanced-search/?term=cullerton'):
-    b=get(B+p); print(len(b),p, end=' ')
-    if b[:1]==b'{': j=json.loads(b); O=j.get('objects') or j; O=O if isinstance(O,list) else [O]; print('KEYS',list(j)[:8],len(O),list(O[0])[:40] if O and isinstance(O[0],dict) else '')
-    elif b: print('CSV',b[:600].decode('utf8','replace').split('\n')[0], b.count(b'\n'))
-    time.sleep(2)
-h=get(B+'/committees/40942/').decode('utf8','replace')
-for m in re.finditer(r'(?:var\s+)?([\w\.]+)\s*=\s*(\[|\{)',h): print('VAR',m.group(1),h[m.start():m.start()+260].replace('\n',' '))
-i=h.find('quarterly report'); print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',h[i-200:i+3500])))
-h=get(B+'/mayoral-races/').decode('utf8','replace'); i=h.find('Total Funds'); print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',h[i-1500:i+1500])))
+h=get(B+'/mayoral-races/'); L=sorted(set(re.findall(r'href="(/(?:committees|candidates|contributions|mayoral)[^"]*)"',h))); print('LINKS',L); print('DATA-URL',re.findall(r"location(?:\.href)?\s*=\s*[^;]+;|data-\w+=\"[^\"]{1,80}\"",h)[:20])
+txt=lambda h: re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>','',h,flags=re.S)))
+i=h.find('Funds Raised'); print(txt(h[i:i+9000])[:1500])
+h=get(B+'/committees/19323/'); sc=re.findall(r'<script(?![^>]*src)[^>]*>(.*?)</script>',h,re.S)
+for s in sc:
+    if 'function' in s or 'var' in s: print('SCRIPT',len(s),re.sub(r"\s+",' ',s)[:3500]); print('---')
+t=txt(h); i=t.find('quarterly report'); print('TEXT',t[i-300:i+1200])
+for u in ('https://www.publicgoodpolicy.org/robots.txt','https://www.publicgoodpolicy.org/who-is-funding-the-27-mayoral-race'):
+    h=get(u); print('=====',u,len(h)); 
+    if 'robots' in u: print(h[:1200]); continue
+    print('SRC',[x for x in re.findall(r'(?:src|href)="([^"]+)"',h) if re.search(r'json|csv|embed|github|vercel|netlify|datawrapper|flourish|iframe|pages\.dev|html',x)][:30]); print('IFRAME',re.findall(r'<iframe[^>]+>',h)[:5]); t=txt(h); print(len(t),t[:300])
+    for m in ('small donors','Biggest sources','How we','Method','threshold','2,500'):
+        for k in [x.start() for x in re.finditer(m,t)][:2]: print(m,'>>',t[max(0,k-200):k+500])
