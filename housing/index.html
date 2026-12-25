@@ -326,9 +326,9 @@ body:not(.sheetmin) .mapctl button[data-cam="in"],body:not(.sheetmin) .mapctl bu
   .ticker b{font-size:19px}
   body.wide .ticker{left:50%}
 }
-.clip{display:block;text-decoration:none;color:var(--ink);background:#fbfaf6;border:1px solid #e3ded2;padding:10px 12px;border-radius:4px}
+.clip{display:block;text-decoration:none;color:var(--ink);background:#eef5f9;border:1px solid #cfe0ea;padding:12px 16px;border-radius:14px}
 .clip .src{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
-.clip b{display:block;font-family:var(--f-serif,Georgia,serif);font-size:20px;line-height:1.2;margin:3px 0}
+.clip b{display:block;font-weight:600;font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 3px}
 .clip .sub{display:block;font-size:13px;color:var(--ink-2)}
 .clip:hover b{text-decoration:underline}
 .doit{display:grid;gap:8px}
@@ -1512,7 +1512,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
 
   <header class="sc-head">
     <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-      <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Housing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/" aria-current="page">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+      <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Housing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/" aria-current="page">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/stories/two-flats/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
     <div class="sc-r"><span class="sc-fan fanline">Not affiliated with the City of Chicago.</span><button class="sc-btn" id="lookBtn" type="button">Sources</button><button class="sc-btn sc-share" id="shareTop" type="button">Share</button></div>
   </header>
   <section class="sc-bar hbar" id="hud" aria-live="polite">
@@ -1903,11 +1903,16 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
   <div class="intro" id="intro" hidden>
     <div class="card" role="dialog" aria-modal="true" aria-labelledby="introTitle">
       <h2 id="introTitle">Congrats, you run housing now. Don't screw it up.</h2>
-      <a class="clip" href="https://www.axios.com/local/chicago/2025/10/22/chicago-rent-35-percent-increase-post-pandemic" target="_blank" rel="noopener">
-        <span class="src">Axios Chicago · Oct. 22, 2025</span>
-        <b>Rent in Chicago is rising faster than in other major cities</b>
-        <span class="sub">Up 35% since before the pandemic, per Zillow. Your job: build enough homes to stop it.</span>
+      <a class="clip" id="introRent" href="/progress/rents/">
+        <b>Rent in Chicago is up 5.7% in a year</b>
+        <span class="sub">The typical asking rent is $2,254 a month. Your job: build enough homes to slow it down.</span>
       </a>
+      <script>
+      /* the newest rent, from the site's own daily file; the numbers above are what it said on Dec. 23, 2026 */
+      fetch("/tracker/rents.json").then(r => r.json()).then(d => { const S = d.rent.series, k = Object.keys(S).sort(), m = k[k.length - 1], v = S[m], p = S[(+m.slice(0, 4) - 1) + m.slice(4)]; if (!v || !p) return;
+        const c = Math.round(1000 * (v / p - 1)) / 10, a = document.getElementById("introRent"); a.querySelector("b").textContent = c > 0 ? `Rent in Chicago is up ${c}% in a year` : `Rent in Chicago is down ${-c}% in a year`;
+        a.querySelector(".sub").textContent = `The typical asking rent is $${v.toLocaleString("en-US")} a month. Your job: build enough homes to ${c > 0 ? "slow it down" : "keep it that way"}.`; }).catch(() => {});
+      </script>
       <div class="thead"><div class="eyebrow">Pick your goal for 2041</div><button type="button" class="ib" id="introInfo" aria-label="Why these goals, and why hard mode">i</button></div>
       <div class="goalpick" role="radiogroup" aria-label="Goal">
         <button type="button" class="gp" id="introNormal" role="radio" aria-checked="true"><b>Normal</b><span class="n">97,078 homes</span><span>Chicago builds its share of the region's shortage</span></button>

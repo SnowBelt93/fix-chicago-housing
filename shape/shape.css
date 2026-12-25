@@ -677,3 +677,11 @@ html body footer.sc-foot :is(nav a,.sc-fextra a,.sc-foot-extra a,p,button:not(.s
 html body footer.sc-foot .sc-fcol h2,html body footer.sc-foot a.sc-brand,html body footer.sc-foot a.sc-brand:is(:visited,:hover){color:#fff !important}
 html body footer.sc-foot .sc-fextra{border-color:#33557f !important}
 @media print{html body{background:none !important}html body footer.sc-foot{background:none !important}}
+
+/* PHONE PAGE TOPS (Dec. 25, 2026): the clay picture sits beside the page's name, not above it, so the page starts right away */
+@media (max-width:760px){
+  html body .sc-pghead:has(> .sc-pgart):not(.dlg *){position:relative;margin-top:-4px !important}
+  html body .sc-pghead > .sc-pgart{position:absolute !important;right:-8px;top:-8px;width:min(42vw,170px) !important;height:min(27vw,104px) !important;object-position:100% 50% !important;order:0 !important}
+  html body .sc-pghead:has(> .sc-pgart) > div > :is(.sc-trail,h1){max-width:calc(100% - min(42vw,170px) + 6px) !important}
+  html body .sc-pghead:has(> .sc-pgart) > div > h1{min-height:62px;font-size:28px !important;text-wrap:balance}
+}

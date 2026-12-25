@@ -176,6 +176,16 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 .mine{margin:-6px 0 14px;font-size:15px;color:var(--sc-ink2)} .mine b{color:#1f6b44}
 /* your ward (shape/ward.js) */
 .yw{padding-top:8px}
+.stc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;background:#fff;border:1px solid var(--sc-line);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--sc-ink);transition:border-color .15s,box-shadow .15s}
+.stc:hover{border-color:var(--sc-navy);box-shadow:0 6px 18px rgba(43,93,160,.14)}
+.stt{padding:30px 20px 30px 32px}.stt h2{margin:0 0 10px;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.03em;font-weight:600;text-wrap:balance}.stt p{margin:0 0 18px;font-size:17px;line-height:1.5;color:var(--sc-ink2)}
+.stb{display:flex;gap:2px;height:16px;border-radius:5px;overflow:hidden}.stt ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 22px;padding:0;font-size:14.5px;color:var(--sc-ink2)}.stt li b{color:var(--sc-ink);font-weight:600}
+.stp{position:relative;align-self:stretch;min-height:330px;background:linear-gradient(180deg,#d9ebf4,#bfdcec)}.stp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;opacity:0;transition:opacity .8s}.stp img.on{opacity:1}
+.bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bigs a{background:#fff;border:1px solid var(--sc-line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--sc-ink);transition:transform .15s,border-color .15s,box-shadow .15s}.bigs a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)}.bigs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.bigs b{display:block;font-size:17px;font-weight:600;padding:12px 16px 0}.bigs span{display:block;font-size:14px;color:var(--sc-mute);padding:2px 16px 14px}
+.ywat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:15px}.ywat b{margin-right:6px}
+@media (max-width:860px){.stc{grid-template-columns:minmax(0,1fr)}.stp{order:-1;min-height:0;aspect-ratio:1600/900}.stt{padding:18px 18px 22px}.stt p{font-size:16px}
+  .bigs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.bigs a{flex:0 0 74%;scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.stp img{transition:none}}
 .ywcard{background:#fff;border:1px solid var(--sc-line);border-radius:20px;padding:22px 24px}
 .ywlede{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--sc-ink2);max-width:44em}
 .wpick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
@@ -373,7 +383,7 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
 <body>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/projects/">Big projects</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/stories/two-flats/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main>
@@ -396,20 +406,31 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
   </section>
   <script src="/shape/live.js"></script><script src="/shape/home.js"></script>
   <div class="below" id="below">
-  <section class="band" aria-labelledby="weekH"><div class="wrap">
+  <!--story-->
+  <section class="band story" aria-labelledby="stH"><div class="wrap">
+    <a class="stc" href="/stories/two-flats/"><div class="stt"><h2 id="stH">What happened to Chicago’s two-flats?</h2><p>3,265 small apartment buildings came down in ten years. We checked every lot.</p>
+      <div class="stb" aria-hidden="true"><i style="flex:1333;background:#e09a26"></i><i style="flex:1084;background:#c2334d"></i><i style="flex:545;background:#2b5da0"></i><i style="flex:303;background:#8c97a5"></i></div>
+      <ul><li><b>41%</b> empty lots</li><li><b>33%</b> one house</li><li><b>17%</b> as many homes or more</li></ul>
+      <span class="sc-btn primary">See your neighborhood</span></div>
+      <div class="stp" id="stp"><img class="on" src="/shape/art/stories/tf_before.webp" alt="A brick two-flat on a Chicago block" width="1600" height="860"><img data-src="/shape/art/stories/tf_empty.webp" alt=""><img data-src="/shape/art/stories/tf_house.webp" alt=""></div></a>
+  </div></section>
+  <!--/story-->
+  <section class="band yw" id="ywSec" aria-labelledby="ywH"><div class="wrap">
+    <div class="sh"><h2 id="ywH">What’s happening near you</h2><span id="ywNote"></span></div>
+    <div id="yw"><div class="ywcard"><p class="ywlede">Loading…</p></div></div>
+  </div></section>
+  <section class="band" aria-labelledby="bigH"><div class="wrap">
+    <div class="sh"><h2 id="bigH">Nine projects could add 44,106 homes</h2><a href="/progress/projects/">See all nine</a></div>
+    <div class="bigs"><a href="/progress/projects/"><img src="/progress/models/the-78-plan.webp" alt="Model of the plan for The 78" loading="lazy"><b translate="no">The 78</b><span>10,000 homes planned</span></a><a href="/progress/projects/"><img src="/progress/models/1901-project-plan.webp" alt="Model of the plan for 1901 Project" loading="lazy"><b translate="no">1901 Project</b><span>9,463 homes planned</span></a><a href="/progress/projects/"><img src="/progress/models/bronzeville-lakefront-plan.webp" alt="Model of the plan for Bronzeville Lakefront" loading="lazy"><b translate="no">Bronzeville Lakefront</b><span>6,800 homes planned</span></a></div>
+  </div></section>
+  <section class="band alt" aria-labelledby="weekH"><div class="wrap">
     <div class="sh"><h2 id="weekH">This week in Chicago</h2><span id="weekNote">What changed since you last looked</span></div>
     <div class="wnews" id="wkNews"></div>
     <p class="wmore"><a href="/news/">All Chicago planning news</a></p>
   </div></section>
-  <section class="band look" aria-labelledby="lookH"><div class="wrap">
-    <div class="sh"><h2 id="lookH">Find out what’s happening near you</h2></div>
-    <div class="addrrow"><div><b>Look up your address</b></div>
-<form action="/lot/" method="get" role="search"><label class="sr" for="homeQ" style="position:absolute;left:-9999px">Your address</label><input id="homeQ" name="q" type="search" placeholder="Like 2150 N Milwaukee" autocomplete="street-address" required><button type="submit" class="sc-btn">Look it up</button></form></div>
-    <div class="more six" data-popin><a href="/wards/"><img src="/shape/art/wards.webp" alt="" loading="lazy"><span><b>Your ward</b>Votes and what’s getting built</span></a><a href="/news/"><img src="/shape/art/news.webp" alt="" loading="lazy"><span><b>News</b>How the city is changing</span></a><a href="/progress/"><img src="/shape/art/progress.webp" alt="" loading="lazy"><span><b>Progress</b>Homes, rents, transit, streets</span></a><a href="/grants/"><img src="/shape/art/grants.webp" alt="" loading="lazy"><span><b>Grants and help</b>Repairs, rent, a down payment</span></a><a href="/learn/"><img src="/shape/art/learn_head.webp" alt="" loading="lazy"><span><b>Learn</b>Guess, then see the answer</span></a><a href="/plans/"><img src="/shape/art/plans.webp" alt="" loading="lazy"><span><b>Plans people made</b>See what your neighbors would do</span></a></div>
-  </div></section>
-  <section class="band yw" id="ywSec" aria-labelledby="ywH"><div class="wrap">
-    <div class="sh"><h2 id="ywH">Your ward</h2><span id="ywNote"></span></div>
-    <div id="yw"><div class="ywcard"><p class="ywlede">Loading…</p></div></div>
+  <section class="band" aria-labelledby="lookH"><div class="wrap">
+    <div class="sh"><h2 id="lookH">More to explore</h2></div>
+    <div class="more" data-popin><a href="/progress/"><img src="/shape/art/progress.webp" alt="" loading="lazy"><span><b>Progress</b>Homes, rents, transit, streets</span></a><a href="/grants/"><img src="/shape/art/grants.webp" alt="" loading="lazy"><span><b>Grants and help</b>Repairs, rent, a down payment</span></a><a href="/learn/"><img src="/shape/art/learn_head.webp" alt="" loading="lazy"><span><b>Learn</b>Guess, then see the answer</span></a><a href="/plans/"><img src="/shape/art/plans.webp" alt="" loading="lazy"><span><b>Plans people made</b>See what your neighbors would do</span></a></div>
   </div></section>
   <section class="band alt" aria-labelledby="plansH"><div class="wrap">
     <div class="sh"><h2 id="plansH">What neighbors built</h2><span class="shl"><a href="/community/">What people picked most</a><a href="/plans/">All plans</a></span></div>
@@ -417,10 +438,6 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
     <div class="pgrid" id="plans"><div class="empty">Loading plans…</div></div>
   </div></section>
   <div class="wrap"><div data-ad="home"></div></div>
-  <section class="band alt" aria-labelledby="learnH"><div class="wrap">
-    <div class="sh"><h2 id="learnH">New to this? Start with the basics</h2><a href="/learn/">All topics</a></div>
-    <div class="learn"><a href="/learn/#zoning"><b>How many homes fit on a lot?</b><span>Zoning, in plain English</span></a><a href="/learn/#rents"><b>Does building more lower rent?</b><span>What the studies find</span></a><a href="/learn/#funding"><b>Who pays for a new line?</b><span>Federal grants, the state and NITA</span></a><a href="/learn/#prerogative"><b>Who decides what gets built?</b><span>Alderpeople, the Council and you</span></a></div>
-  </div></section>
   <p class="free">Free, no sign-up. Every number has a source.</p>
   </div>
 </main>
@@ -447,6 +464,10 @@ async function loadPlans(){
   if (fresh){ const m = document.getElementById("mine"); m.innerHTML = '<b>Your ' + (N.plans.length === 1 ? "plan has" : "plans have") + ' ' + S.fmt(fresh) + ' new ' + (fresh === 1 ? "endorsement" : "endorsements") + '</b> since you last looked. <a href="/plans/">See them</a>'; m.hidden = false; N.mark(); }
 }
 loadPlans();
+/* our story's picture shows the lot before and after, a few times, while it's on screen */
+(function(){ const im = [...document.querySelectorAll("#stp img")]; if (!im.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return; let k = 0, t = 0;
+  const step = () => { k = (k + 1) % im.length; const e = im[k]; if (e.dataset.src){ e.src = e.dataset.src; e.removeAttribute("data-src"); } e.decode().then(() => im.forEach(x => x.classList.toggle("on", x === e)), () => {}); };
+  new IntersectionObserver(e => { clearInterval(t); if (e[0].isIntersecting) t = setInterval(step, 3200); }, {threshold:.5}).observe(im[0].parentNode); })();
 
 /* This week: the newest news, zoning changes and permits, loaded when the section comes into view. */
 (function(){
@@ -509,10 +530,11 @@ loadPlans();
   const last = a => (a.name || "").split(",")[0].trim();
   function ask(){
     note.textContent = "";
-    box.innerHTML = '<div class="ywcard"><p class="ywlede"><b>Follow your ward.</b> See what changed each time you come back.</p><div id="ywPick"></div></div>';
-    S.picker(document.getElementById("ywPick"), show);
+    box.innerHTML = '<div class="ywcard"><p class="ywlede">One address shows your ward, your zoning, nearby permits and help you can apply for.</p><div id="ywPick"></div></div>';
+    S.picker(document.getElementById("ywPick"), show, "Look it up");
   }
-  async function show(n){
+  async function show(n, addr){
+    if (!addr) try { addr = localStorage.getItem("sc-addr") || ""; } catch (e) {}
     const since = S.seen();
     let D; try { D = await S.summary(n, since); } catch (e) { box.innerHTML = '<div class="ywcard"><p class="ywempty">Couldn\'t load your ward right now.</p></div>'; return; }
     const A = D.ald, f = D.fresh, origin = location.origin.replace(/^https?:/, "");
@@ -524,7 +546,8 @@ loadPlans();
     const ps = D.permits.filter(p => +p.homes >= 2).slice(0, 2).map(p => '<li><a href="/tracker/#near">' + esc(p.addr) + '</a><small>' + fmt(p.homes) + ' homes permitted · ' + day(p.date) + '</small></li>').join("");
     const zm = D.zoningMeet, tz = {timeZone:"America/Chicago"};
     const meetTxt = zm ? scFmt.date(zm.d, {weekday:"short", year:false}) + (zm.c ? ". Written comments by " + esc(zm.c.replace(/, \d{4}/, "")) : "") : "";
-    box.innerHTML = '<div class="ywcard"><div class="ywgrid"><div class="ywwho"><span class="wn">Ward ' + n + '</span>'
+    const q = encodeURIComponent(addr || ""), at = addr ? '<div class="ywat"><b translate="no">' + esc(addr) + '</b><a class="sc-btn" href="/lot/?q=' + q + '">What can be built here</a><a class="sc-btn" href="/grants/?q=' + q + '">Grants and help</a><a class="sc-btn" href="/tracker/#near">Permits nearby</a></div>' : "";
+    box.innerHTML = '<div class="ywcard">' + at + '<div class="ywgrid"><div class="ywwho"><span class="wn">Ward ' + n + '</span>'
       + (A.name ? '<div class="al">' + (A.photo ? '<img src="' + esc(A.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") + '<div><b>' + esc(name(A)) + '</b><span>Alderperson</span></div></div>' : "")
       + '<div class="ct">' + (A.email ? '<a href="mailto:' + esc(A.email) + '">' + esc(A.email) + '</a>' : "") + (A.phone ? '<a href="tel:' + esc(A.phone.replace(/[^\d+]/g, "")) + '">' + esc(A.phone) + '</a>' : "") + (A.web ? '<a href="' + esc(A.web) + '" target="_blank" rel="noopener">Ward website</a>' : "") + '</div>'
       + '<button type="button" class="chg" id="ywChange">Change ward</button></div><div>'

@@ -219,5 +219,9 @@ out = dict(through=through, last=LAST, city=dict(tally(early), stock=sum(stock.v
 if __name__ == '__main__':
     json.dump(out, open(os.path.join(ROOT, 'stories', 'two-flats', 'data.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     json.dump(pts, open(os.path.join(ROOT, 'stories', 'two-flats', 'lots.json'), 'w'), separators=(',', ':'))
+    LAB = ['Empty lot', 'One house', 'As many homes or more', 'Something else']
+    with open(os.path.join(ROOT, 'stories', 'two-flats', 'two-flats.csv'), 'w', newline='') as fh:
+        w = csv.writer(fh); w.writerow(['address', 'community_area', 'lat', 'lon', 'year_torn_down', 'homes_before', 'what_is_there', 'homes_after'])
+        for q in pts: w.writerow([q[7], NAME[q[5]], q[1], q[0], q[2], q[3], LAB[q[4]], '' if q[6] is None else q[6]])
     import pickle; pickle.dump(dict(T=T, pts=pts), open('/tmp/tf.pkl', 'wb'))
     print(json.dumps(out['city'])); print({A[n]['name']: (A[n]['n'], A[n]['out'], A[n]['conv'], round(A[n]['all'] / max(1, A[n]['stock']) * 100, 1)) for n in sorted(A, key=lambda n: -A[n]['n'])[:16]})

@@ -193,7 +193,7 @@ addEventListener("DOMContentLoaded", () => {
   window.scShowAds = () => load().then(render);
   const FOOT = [["Simulators", [["/housing/","Housing"],["/transit/","Transit"],["/budget/","Budget"],["/pensions/","Pensions"],["/bears/","Bears stadium"],["/plans/","Plans people made"]]],
     ["Your address", [["/lot/","Zoning and rules"],["/grants/","Grants and help"]]],
-    ["Follow along", [["/progress/","Progress"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
+    ["Follow along", [["/stories/two-flats/","Stories"],["/progress/","Progress"],["/progress/projects/","Big projects"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
     ["About", [["/about/","About this site"],["/press/","For media"],["/support/","Support"],["/privacy/","Privacy"],["/terms/","Terms"]]]];
   function footer(){
     /* the shared footer: <footer class="sc-foot" data-sc-foot>Not affiliated…</footer> keeps its line and gets the brand,

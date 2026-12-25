@@ -10,11 +10,11 @@ SIMS = [('/housing/', 'Housing'), ('/transit/', 'Transit'), ('/budget/', 'Budget
         None, ('/plans/', 'Plans people made')]
 # one address, three tools (they share the address through shape.js scSetAddr and show the same tab row)
 ADDR = [('/lot/', 'Zoning and rules'), ('/grants/', 'Grants and help')]   # the same names everywhere: menu, tabs, titles, footer
-PROG = [('/progress/', 'Overview'), ('/progress/homes/', 'Homes'), ('/progress/zoning/', 'Zoning'), ('/progress/affordable/', 'Affordable'),
+PROG = [('/progress/', 'Overview'), ('/progress/projects/', 'Big projects'), ('/progress/homes/', 'Homes'), ('/progress/zoning/', 'Zoning'), ('/progress/affordable/', 'Affordable'),
         ('/progress/rents/', 'Rents and prices'), ('/progress/transit/', 'Transit'), ('/progress/streets/', 'Streets'),
-        ('/progress/capital/', 'City money'), ('/progress/projects/', 'Big projects'),
+        ('/progress/capital/', 'City money'),
         None, ('/progress/springfield/', 'In Springfield'), ('/progress/decisions/', 'Decisions coming up')]
-TOP = [('/wards/', 'Your ward'), ('/news/', 'News'), ('/learn/', 'Learn')]
+TOP = [('/stories/two-flats/', 'Stories'), ('/wards/', 'Your ward'), ('/news/', 'News'), ('/learn/', 'Learn')]
 
 # pages that sit under another item: they light up that item
 ALIAS = {'/community/': '/plans/', '/tracker/': '/progress/homes/', '/progress/room/': '/progress/zoning/',

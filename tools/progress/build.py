@@ -168,9 +168,11 @@ def tiles(items, cols=4):
     return f'<section class="strip c{cols}">' + ''.join(f'<div class="card tile"><b>{b}</b><span>{s}</span></div>' for b, s in items) + '</section>'
 EMB, PINFO = {}, {}   # embeddable cards (id -> section, title, html) and each section's dates and sources, for /embed/
 def card(title, cap, body, cls='', emb=None):
+    # title: the chart's name, or (name, finding). The finding is the heading readers see; the name lists the chart on /press/ (Kyle, Dec. 25, 2026: say what the numbers mean)
+    name, title = title if isinstance(title, tuple) else (title, title)
     btn = f'<button type="button" class="embb" data-emb="{emb}" aria-label="Embed or link to this chart">Embed</button>' if emb else ''
     hd = f'<div class="hd">{btn}<h2>{title}</h2>' + (f'<p class="cap">{cap}</p>' if cap else '') + '</div>' if title else ''
-    if emb: EMB[emb] = (emb.split('-')[0], title, f'<section class="card pad {cls}"><div class="hd"><h2>{title}</h2>' + (f'<p class="cap">{cap}</p>' if cap else '') + f'</div>{body}</section>')
+    if emb: EMB[emb] = (emb.split('-')[0], name, f'<section class="card pad {cls}"><div class="hd"><h2>{title}</h2>' + (f'<p class="cap">{cap}</p>' if cap else '') + f'</div>{body}</section>')
     idat = f' id="{emb}"' if emb else ''
     return f'<section class="card pad {cls}"{idat}>{hd}{body}</section>'
 def more(label, html): return f'<details class="all"><summary>{label}</summary><div class="mbody">{html}</div></details>'   # detail that waits behind a tap
@@ -317,7 +319,8 @@ def homes():
              f'<div class="card tile sum"><b><i>=</i> about {f(net26)}</b><span>net gain this year</span></div>'
              f'<div class="card tile">{PACE}{meter(pct)}<span><b class="in">{pct}%</b> of the homes needed by now</span></div></section>')
     n25 = round((Y[2025]['homes'] - DEMO[2025]) / 10) * 10
-    c1 = card('Homes permitted each year', 'Striped tops are homes torn down that year.',
+    fy = max(y for y in YEARS if y < 2026); pk = max(YEARS[:-1], key=lambda y: Y[y]['homes']); dn = round(100 * (1 - Y[fy]['homes'] / Y[pk]['homes']))
+    c1 = card(('Homes permitted each year', f'Chicago permitted {dn}% fewer homes in {fy} than in {pk}' if dn > 5 else f'{fy} was Chicago’s best year for new homes since {YEARS[0]}'), 'Homes permitted each year. Striped tops are homes torn down that year.',
               yearchart(True, 230) + key([('Net gain', NAVY, ''), ('Torn down (estimate)', HATCH('#8a9099', '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;'), ('2026 so far', HATCH(NAVY, '#9db9de'), '')])
               , emb='homes-years')
     lostc = ('<section class="card pad" id="lost"><h2>Other ways homes come and go</h2><div class="facts">'
@@ -328,7 +331,8 @@ def homes():
         r = Y[y]; v = ytd['homes'] if y == 2026 else r['homes']; fi, ex = r['finished'], r['expired']; bu = max(0, v - fi - ex); p = lambda x: 100 * x / v
         rows += (f'<div><span class="y">{y}</span><div class="st"><i style="width: {p(fi):.1f}%; background: {NAVY};"></i><i style="width: {p(bu):.1f}%; background: #9db9de;"></i><i style="width: {p(ex):.1f}%; background: #c9ced6;"></i></div>'
                  f'<span class="v"><b>{round(p(fi))}%</b> finished<span class="vl"> of {f(v)}</span></span></div>')
-    c2 = card('A permit is not a finished home', 'Homes permitted each year that are finished today.',
+    fs = lambda y: round(100 * Y[y]['finished'] / Y[y]['homes'])
+    c2 = card(('A permit is not a finished home', f'Most homes permitted by 2022 are finished. {fs(2024)}% of 2024’s are'), 'A permit is not a finished home. This is how much of each year’s total is done today.',
               f'<div class="fin" role="img" aria-label="Share of each year\'s permitted homes that are finished today, 2019 to 2026">{rows}</div>' + key([('Finished', NAVY, ''), ('Still under way', '#9db9de', ''), ('Permit expired', '#c9ced6', '')])
               , emb='homes-finished')
     BIN = [(6, NAVY, '6 or more'), (3, '#5f8fcc', '3–6'), (1, '#a9c3e6', '1–3'), (0.0001, '#d9e4f4', 'Under 1'), (-1, '#e3e8ec', 'None')]
@@ -336,7 +340,8 @@ def homes():
     raw = sorted(WR, key=lambda r: -r[1])
     info = {r[0]: f'{f(r[1])} homes permitted in the last 12 months · {r[3]:.1f} for every 1,000 homes there' for r in WR}
     allw = table(['Ward', 'Homes permitted, last 12 months', 'Per 1,000 homes there', 'Homes in the ward (2020 Census)'], [[f'<a href="/wards/#{r[0]}">Ward {r[0]}</a>', f(r[1]), f'{r[3]:.1f}', f(r[2])] for r in raw], right=(1, 2, 3))
-    c3 = card('Where the homes are going', 'New homes in the last 12 months for every 1,000 already there.',
+    t5 = round(100 * sum(r[1] for r in raw[:5]) / max(1, sum(r[1] for r in raw)))
+    c3 = card(('Where the homes are going', f'Five of the 50 wards got {t5}% of the new homes'), 'New homes in the last 12 months for every 1,000 already there.',
               '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by homes permitted per 1,000 existing homes in the last 12 months. The highest rates are near downtown and on the Near West and Near Northwest sides.', info)
               + key([(t, c, '') for _, c, t in BIN]) + '</div><div class="lists"><div><h3>Most new homes</h3>' + hbars([(f'Ward {r[0]}', r[1], f(r[1])) for r in raw[:6]])
               + '</div><div><h3>Most for its size</h3>' + hbars([(f'Ward {r[0]}', r[3], f'{r[3]:.0f}') for r in WR[:6]])
@@ -355,7 +360,7 @@ def homes():
         rate = lambda c, y='2025': 1000 * C[c][y]['u'] / C[c][y]['pop']
         rk = sorted(C, key=lambda c: -rate(c)); pos = rk.index('Chicago') + 1; chi = C['Chicago']
         sub = (SRC['bps'].get('suburbs') or {}); st = sorted(sub.items(), key=lambda kv: -kv[1]['2025']['u'])[:13]
-        peers = card('Chicago next to other big cities', 'Homes permitted in 2025 for every 1,000 residents.',
+        peers = card(('Chicago next to other big cities', f'Of {len(C)} big cities, Chicago permits the fewest homes for its size' if pos == len(C) else f'Chicago ranks {pos} of {len(C)} big cities for new homes, by size'), 'Homes permitted in 2025 for every 1,000 residents.',
                      '<div class="pair"><div><h3>Big cities</h3>' + hbars([(c, rate(c), f'{rate(c):.1f}') for c in rk], w=96, me='Chicago')
                      + '</div><div>'
                      + '<h3>Suburbs with the most new homes, total</h3>' + hbars([(n, v['2025']['u'], f(v['2025']['u'])) for n, v in st], w=96) + '</div></div>')
@@ -380,7 +385,7 @@ def timelines_card():
     rvn = {'Self Cert': 'Self-certified by an architect', 'Standard Plan Review': 'Standard city plan review', 'Direct Developer Services': 'Developer Services (large projects)', 'Traditional Developer Services': 'Developer Services (traditional)'}
     rvt = ''.join(f'<li><b>{v["med"]} days</b> {rvn.get(k, k)} <span>({v["n"]} permits)</span></li>' for k, v in rv.items())
     a = TL['years'][cur]['all']
-    return card('How long a housing permit takes', f'Days from applying to approval, the middle case in {cur}.', hb
+    return card(('How long a housing permit takes', f'A permit for a big building takes {rows[-1][1]} days. A house takes {rows[0][1]}'), f'Days from applying to approval, the middle case in {cur}.', hb
                 + more('By type of review', f'<ul class="dot">{rvt}</ul><p class="sub">Half of all new home permits took between {a["p25"]} and {a["p75"]} days. This is only the city’s part: design, zoning changes and financing come first. The city changed how it records application dates in late 2023, so earlier years aren’t compared.</p>'), emb='homes-timelines')
 
 # ---------------------------------------------------------------- the snapshot sections
@@ -439,10 +444,11 @@ def zoning_live():
     pc = lambda t: TBD if t[0] is None else f'{t[0]}%'
     tb = table(['Year passed', 'Zoning changes with homes', 'Permit within 12 months', 'Within 24 months', 'Homes planned', 'Homes permitted so far', 'Of those, finished'],
                [[str(r['y']), f(r['n']), pc(r['s12']), pc(r['s24']), f(r['planned']), f(r['homes']), f(r['fin'])] for r in FR], right=(1, 2, 3, 4, 5, 6), cls='stack')
-    c1 = card('What followed each year’s votes', 'Zoning changes for homes that had a building permit within a year, by the year they passed.', ch + more('Every year’s numbers', tb), emb='zoning-follow')
+    vv = [(r['s12'][0], r['y']) for r in full]; lo_ = min(vv) if vv else (0, 0)
+    c1 = card(('What followed each year’s votes', f'More zoning votes are turning into permits: {vv[-1][0]}% within a year, up from {lo_[0]}% for {lo_[1]}' if vv and vv[-1][0] > lo_[0] + 5 else 'What followed each year’s votes'), 'Zoning changes for homes that had a building permit within a year, by the year they passed.', ch + more('Every year’s numbers', tb), emb='zoning-follow')
     if WJ:
         C = term_classes(); tot = sum(C.values()); none = C.get('none', 0) + C.get('other', 0)
-        c2 = card('This Council term, since May 15, 2023', f'{f(tot)} zoning changes, by what the new zoning allows.',
+        c2 = card(('This Council term, since May 15, 2023', f'This Council allowed more homes {f(C.get("up", 0))} times and fewer {f(C.get("down", 0))} times'), f'{f(tot)} zoning changes since May 15, 2023, by what the new zoning allows.',
                   split([('More homes per lot', C.get('up', 0), NAVY), ('Same', C.get('same', 0), '#9db9de'), ('Fewer', C.get('down', 0), '#c98a8a'), ('Big-site plans', C.get('pd', 0), '#c9ced6')])
                   )
     else: c2 = ''
@@ -466,11 +472,11 @@ def room_parts():
     h1 = 'Today’s zoning allows about 110,000 more homes on empty private lots outside downtown. Nearly everything else it allows would mean replacing a building.'
     fill = {w['ward']: ROOM_FILLS[i] for i, w in enumerate(WARDS)}
     lede = ''
-    c1 = card('Room for 484,000 more homes, on paper', 'Outside downtown. Only the empty lots could be built on without replacing something.',
+    c1 = card(('Room for 484,000 more homes, on paper', 'Empty lots alone have room for 110,000 homes'), 'Zoning outside downtown allows 484,000 more homes on paper. The rest would mean replacing or adding to a building.',
               split([('Empty lots', 110, NAVY, '110,000'), ('Lots with a shop or other building, no homes', 171, '#9db9de', '171,000'), ('Lots that already have homes', 203, '#d9e4f4', '203,000')])
               )
     st = tiles([('33,327', 'empty private lots outside downtown'), ('About 1 in 4', 'lots with homes hold more than today’s rules allow')], cols=2)
-    c2 = card('Room on empty lots, by ward', 'Homes today’s zoning allows on empty private lots.',
+    c2 = card(('Room on empty lots, by ward', 'Most of the room on empty lots is on the South and West sides'), 'Homes today’s zoning allows on empty private lots.',
               '<div class="mapr"><div class="mp">' + wardmap(lambda w: fill[w], 'Map of Chicago’s 50 wards shaded by how many homes today’s zoning allows on empty lots. Most room is on the South and West sides.', {w: 'room for ' + ROOM_BAND[fill[w]] + ' homes on empty lots' for w in fill})
               + key([(t, c, '') for t, c in zip(['Under 500', '500–1,000', '1,000–2,000', '2,000–4,000', '4,000+'], SEQ)]) + '</div><div class="lists"><div><h3>Most room</h3>'
               + hbars([('Ward 28', 6979, '6,979'), ('Ward 20', 6948, '6,948'), ('Ward 16', 6557, '6,557'), ('Ward 27', 5334, '5,334'), ('Ward 24', 5201, '5,201')])
@@ -513,7 +519,7 @@ def affordable():
     z = [w for w, v in sorted(AFF_WARD.items()) if v == 0]
     zw = (f'Ward {z[0]} has' if len(z) == 1 else 'Wards ' + ', '.join(map(str, z[:-1])) + f' and {z[-1]} have') if z else ''
     allw = table(['Ward', 'Homes on the city’s list'], [[f'<a href="/wards/#{w}">Ward {w}</a>', f(v)] for w, v in rk], right=(1,))
-    c1 = card('Where they are', 'Affordable rental homes on the city’s list, by ward.',
+    c1 = card(('Where they are', f'Five wards hold {round(100 * sum(v for _, v in rk[:5]) / tot)}% of the city’s affordable homes'), 'Affordable rental homes on the city’s list, by ward.',
               '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()})
               + key([(t, c, '') for _, c, t in BIN]) + '</div><div class="lists"><div><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:12]])
               + '</div><div><h3>Fewest</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[-12:]], maxv=rk[0][1])
@@ -570,10 +576,11 @@ def rents():
     two = ('<div class="pair"><div><h3>As advertised</h3>' + bars([R[y] for y in ys], [f'’{str(y)[2:]}' for y in ys], fmt=money, short=lambda v: f'${v / 1000:.1f}k', top=2500, h=170, aria='Typical asking rent each January, 2019 to 2026, as advertised: $1,606 in 2019 rising to $2,190 in 2026.')
            + '</div><div><h3>In 2026 dollars</h3>' + bars([round(real[y]) for y in ys], [f'’{str(y)[2:]}' for y in ys], fmt=money, short=lambda v: f'${v / 1000:.1f}k', top=2500, h=170, color='#5f8fcc',
                                                          aria=f'Typical asking rent each January in 2026 dollars: ${f(real[2019])} in 2019, dipping in 2021 and reaching ${f(R[ys[-1]])} in {ys[-1]}.') + '</div></div>')
-    c1 = card('Typical asking rent each January', f'Up {up}% since 2019. Take out inflation and it’s about {upr}%.', two
+    c1 = card(('Typical asking rent each January', f'Rent is up {up}% since 2019, or about {upr}% after inflation'), 'Typical asking rent each January.', two
               )
     st = tiles([(f'${f(latv)}', f'asking rent, {latm}'), ('$1,440', 'what the typical renter pays now')], cols=2)
-    c2 = card('Sale prices', 'The middle sale each year.', table(['', '2019', '2025', 'Change'],
+    SR = SALE_ROWS(SL) if SL else None; big = max(SR, key=lambda q: int(re.sub('[^0-9]', '', q[3]) or 0)) if SR else None
+    c2 = card(('Sale prices', f'{ {"House": "Houses", "Condo": "Condos", "2- to 6-flat": "Small apartment buildings"}[big[0]]} gained the most since 2019' if big else 'Sale prices'), 'The middle sale price each year.', table(['', '2019', '2025', 'Change'],
               (SALE_ROWS(SL) if SL else [['House', '$230,000', '$320,000', '<b>+39%</b>'], ['Condo', '$260,000', '$329,000', '<b>+27%</b>'], ['2- to 6-flat', '$275,000', '$450,000', '<b>+64%</b>']]), right=(1, 2, 3)))
     zc = ''
     SF = SRC.get('safmr') or {}; FH = SRC.get('fhfa') or {}
@@ -583,7 +590,7 @@ def rents():
         rk = sorted(Z, key=lambda z: -two(z)); med = sorted(two(z) for z in Z)[len(Z) // 2]
         capz = [z for z in Z if two(z) == two(rk[0])]; below = [z for z in rk if two(z) < two(rk[0])]
         zd = {z: {'r': SF[z]['2027'], 'r19': SF[z]['2019'][2], 'p': (round(100 * (FH[z]['2025'] / FH[z]['2019'] - 1)) if z in FH and '2025' in FH[z] and '2019' in FH[z] else None)} for z in Z}
-        zc = card('Rent by ZIP code', 'What HUD says a modest home rents for, utilities included.',
+        zc = card(('Rent by ZIP code', f'A two-bedroom runs from ${f(two(rk[-1]))} to ${f(two(rk[0]))}, depending on the ZIP code'), 'What HUD says a modest home rents for, utilities included.',
                   '<div class="zipr"><label for="zipSel">ZIP code</label><select id="zipSel">' + ''.join(f'<option value="{z}"{" selected" if z == "60647" else ""}>{z}</option>' for z in Z) + '</select></div>'
                   + '<div class="zmr">' + zipmap(Z, two) + '<div class="zr"><div id="zipOut" aria-live="polite"></div>'
                   + '<div class="pair"><div><h3>Highest two-bedroom</h3>' + hbars([(z, two(z), f'${f(two(z))}') for z in below[:6]], w=58, maxv=two(rk[0]))
@@ -659,7 +666,7 @@ def transit():
         h1 = f'CTA carried 70% of its 2019 rides in 2025, counted the same way. So far in {yr}, rides are {"up" if pc >= 0 else "down"} {abs(pc):.1f}%.'
         ytd_tile = (arrow(pc), f'CTA rides, {span} {yr} vs. {yr - 1}: buses {sign(ch(ysum("cta_bus", yr), ysum("cta_bus", yr - 1)))}, the L {sign(ch(ysum("cta_rail", yr), ysum("cta_rail", yr - 1)))}')
         mons = [f'{yr}-{m:02d}' for m in range(1, mo + 1)]
-        live = card('Rides so far this year', f'{span}, next to the same months of {yr - 1}.',
+        live = card(('Rides so far this year', f'CTA rides are {"up" if pc >= 0 else "down"} {abs(pc):.1f}% this year'), f'{span}, next to the same months of {yr - 1}.',
                     table(['', f'{span} {yr - 1}', f'{span} {yr}', 'Change'], rows, right=(1, 2, 3))
                     + f'<h3 style="margin-top:16px">CTA by month, millions</h3>'
                     + bars([round((se['cta_bus'].get(m, 0) + se['cta_rail'].get(m, 0)) / 1e6, 1) for m in mons], [MON[int(m[5:]) - 1].rstrip('.')[:3] for m in mons], fmt=lambda v: f'{v:.1f}', short=lambda v: f'{v:.0f}', h=150,
@@ -667,10 +674,11 @@ def transit():
         LIVE['transit'] = (pc, yr)
         thru_live = f'federal monthly count through {MON[mo - 1]} {yr}, checked every morning'
     ys = list(range(2015, 2026))
-    c1 = card('Rides a year, millions', 'CTA, Metra and Pace together.',
+    c1 = card(('Rides a year, millions', 'Transit carried 381 million rides in 2025, down from 550 million in 2019'), 'CTA, Metra and Pace together, in millions.',
               bars([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], [f'’{str(y)[2:]}' for y in ys], h=190, aria='Rides on CTA, Metra and Pace in millions a year: 626 in 2015, 550 in 2019, 231 in 2020 and 381 in 2025.'), emb='transit-rides')
     st = tiles([('70%', 'of its 2019 rides: CTA in 2025'), ('62%', 'Metra'), ('67%', 'Pace buses'), (ytd_tile[0], 'CTA so far this year')])
-    c2 = card('CTA’s big projects', 'Numbers on the map match the list. Rail cars and the fare system aren’t in one place, so they have no marker.', '<div class="mapr"><div class="mp">' + lmap() + '</div><div class="plist">' + ''.join(prow(f'<i class="pnum">{i}</i>{n}', stt, c, due, f'{t}.', b, src, d, u) for i, (n, b, stt, c, t, due, src, d, u) in enumerate(CTA_PROJ, 1)) + '</div></div>')
+    late = sum(p[3] == 'bad' for p in CTA_PROJ)
+    c2 = card(('CTA’s big projects', f'{ {1: "One", 2: "Two", 3: "Three"}.get(late, late)} of CTA’s {len(CTA_PROJ)} big projects {"is" if late == 1 else "are"} behind schedule' if late else 'CTA’s big projects are on schedule'), 'Numbers on the map match the list. Rail cars and the fare system aren’t in one place, so they have no marker.', '<div class="mapr"><div class="mp">' + lmap() + '</div><div class="plist">' + ''.join(prow(f'<i class="pnum">{i}</i>{n}', stt, c, due, f'{t}.', b, src, d, u) for i, (n, b, stt, c, t, due, src, d, u) in enumerate(CTA_PROJ, 1)) + '</div></div>')
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in NITA_DATES if (iso < TODAY) == past)
     c3 = card('The transit law’s next deadlines', '', f'<ol class="dl">{li(False)}</ol>' + more('Dates already passed', f'<ol class="dl">{li(True)}</ol><p class="fine">From the agency’s <a href="{NITA_SUM}" target="_blank" rel="noopener">summary of the law</a>. We don’t yet track whether each was met. <a href="/learn/#nita">What the law changed ›</a></p>'))
     c4 = card('What the agencies report', '', table(['', ''], [['CTA service, 2025 vs. 2024', '<b>+14%</b>'], ['Riders on frequent bus routes', '<b>+21%</b>'], ['Riders on other routes', '<b>+11%</b>']], right=(1,), cls='plain'))
@@ -696,9 +704,11 @@ def streets():
     up = lambda a, b: 'up from' if a > b else ('down from' if a < b else 'the same as')
     h1 = f'{f(de["ytd"])} people have died in traffic this year through {day(dthru)}, {up(de["ytd"], de["ytd_prev"])} {f(de["ytd_prev"])} by that date in {int(yr) - 1}.'
     LIVE['streets'] = (de['ytd'], day(dthru), de['ytd_prev'], [de['years'][y] for y in dys], yr)
-    c1 = card('Traffic deaths each year', 'The city’s official count.', bars([de['years'][y] for y in dys], [f'’{y[2:]}' for y in dys], partial=True, plabel=f'to {day(dthru)}', h=170,
+    fewest = full == min(dys[:-1], key=lambda y: de['years'][y])
+    c1 = card(('Traffic deaths each year', (f'{full} had the fewest traffic deaths since at least 2019. {yr} is running ' + ('higher' if de['ytd'] > de['ytd_prev'] else 'lower')) if fewest else 'Traffic deaths each year'), 'Traffic deaths each year, by the city’s official count.', bars([de['years'][y] for y in dys], [f'’{y[2:]}' for y in dys], partial=True, plabel=f'to {day(dthru)}', h=170,
               aria=f'Traffic deaths each year: {de["years"]["2019"]} in 2019, {de["years"].get("2021", 0)} in 2021, {de["years"].get(full, 0)} in {full} and {de["ytd"]} through {day(dthru, True)}.'), emb='streets-deaths')
-    c2 = card('People seriously hurt in crashes each year', 'From police crash reports.', bars([se['years'][y] for y in sys_], [f'’{y[2:]}' for y in sys_], partial=True, plabel=f'to {day(sthru)}', short=lambda v: f'{v / 1000:.1f}k', h=170,
+    sd = round(100 * (se['years'][full] / se['years']['2019'] - 1))
+    c2 = card(('People seriously hurt in crashes each year', f'Serious injuries are {"down" if sd < 0 else "up"} {abs(sd)}% since 2019'), 'People seriously hurt in crashes each year, from police reports.', bars([se['years'][y] for y in sys_], [f'’{y[2:]}' for y in sys_], partial=True, plabel=f'to {day(sthru)}', short=lambda v: f'{v / 1000:.1f}k', h=170,
               aria=f'People seriously hurt in crashes each year: {f(se["years"]["2019"])} in 2019, {f(se["years"].get(full, 0))} in {full} and {f(se["ytd"])} through {day(sthru, True)}.'), emb='streets-injuries')
     walk = '. 36 were people walking' if full == '2025' else ''   # from the Nov. 9 read of the 2025 list
     fewest = full == min(dys[:-1], key=lambda y: de['years'][y])
@@ -708,7 +718,7 @@ def streets():
                 (f'{pw.get("median_days", 6):g} days', f'to fix the typical pothole; 1 in {one_in} takes over 7 weeks'),
                 (f(ph['ytd']), 'potholes filled this year')])
     sp = D['speed']['years']; sy = [y for y in sorted(sp) if '2019' <= y < sthru[:4]]; rl = D['redlight']['years']
-    c3 = card('Speed camera violations, millions a year', 'The jump in 2021 is when cameras began ticketing 6 to 10 mph over.',
+    c3 = card(('Speed camera violations, millions a year', f'Speed cameras caught {sp[sy[-1]] / 1e6:.1f} million violations in {sy[-1]}'), 'Violations a year, in millions. The jump in 2021 is when cameras began ticketing 6 to 10 mph over.',
               bars([round(sp[y] / 1e6, 2) for y in sy], [f'’{y[2:]}' for y in sy], fmt=lambda v: f'{v:.2f}', h=170,
                    aria=f'Speed camera violations in millions a year: under 1 million in 2019 and 2020, {sp["2021"] / 1e6:.2f} million in 2021 and {sp[sy[-1]] / 1e6:.2f} million in {sy[-1]}.')
               + (f'<p class="fine">Red-light cameras recorded {f(rl[sy[-1]])} violations in {sy[-1]}.</p>' if sy[-1] in rl else ''))
@@ -719,7 +729,7 @@ def streets():
         for x, y, k, hu in X: w = W[at(x, y)]; w[0] += k; w[1] += hu
         tot = {w: a + b for w, (a, b) in W.items()}; K, HU = sum(r[2] for r in X), sum(r[3] for r in X)
         BIN = [(60, SEQ[4], '60 or more'), (45, SEQ[3], '45–59'), (30, SEQ[2], '30–44'), (15, SEQ[1], '15–29'), (0, SEQ[0], 'Under 15')]; rk = sorted(tot.items(), key=lambda r: -r[1]); S = CR['streets'][:12]
-        c4 = card('Where people are killed or seriously hurt', f'Each dot is one crash, {day(CR["since"], True)} to {day(CR["through"], True)}. {f(K)} people were killed and {f(HU)} seriously hurt.',
+        c4 = card(('Where people are killed or seriously hurt', f'More people are killed or seriously hurt on {street(S[0][0])} than on any other street'), f'Each dot is one crash, {day(CR["since"], True)} to {day(CR["through"], True)}. {f(K)} people were killed and {f(HU)} seriously hurt.',
                   '<div class="mapr"><div class="mp">' + wardmap(lambda w: next(c for t, c, _ in BIN if tot[w] >= t), 'Map of Chicago’s 50 wards shaded by people killed or seriously hurt in crashes in the last 12 months, with a dot for each crash.',
                           {w: f'{f(a)} killed, {f(b)} seriously hurt in 12 months' for w, (a, b) in W.items()}, spots=(X, lambda r: r[2] > 0))
                   + key([(t, c, '') for _, c, t in BIN] + [('Someone was seriously hurt', '#fff', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;'), ('Someone was killed', '#1a1d21', ' border-radius: 50%;')])
@@ -780,24 +790,24 @@ def capital():
     except Exception: M = None
     tot = sum(v for _, v in CIP)
     rows = [(n, v, f'${v / 1000:.1f}B' if v >= 1000 else f'${v:.0f}M') for n, v in CIP]
-    c1 = card('The city’s five-year building plan, 2025–2029', f'${tot / 1000:.1f} billion, by program.',
+    c1 = card(('The city’s five-year building plan, 2025–2029', f'The airports get {round(100 * CIP[0][1] / tot)}% of the city’s ${tot / 1000:.1f} billion building plan'), 'The five-year plan, 2025–2029, by program.',
               hbars(rows, w=150))
     body = ''
     if M:
         R = M['rows']; com = sum(r[2] for r in R); bud = sum(r[1] for r in R); left = sum(r[5] for r in R); items = sum(r[12] for r in R)
         cats = [(c[1], sum(r[6 + i] for r in R)) for i, c in enumerate(M['cats'])]; cats.sort(key=lambda x: -x[1])
-        c2 = card('Ward street money: what alderpeople picked', 'Every ward gets $1.5 million a year. This is 2026 through Sept. 30.',
+        c2 = card(('Ward street money: what alderpeople picked', f'Alderpeople put {round(100 * cats[0][1] / sum(v for _, v in cats))}% of their street money into {cats[0][0][0].lower() + cats[0][0][1:]}'), 'Every ward gets $1.5 million a year. This is 2026 through Sept. 30.',
                   hbars([(n, v, f'${v / 1e6:.1f}M') for n, v in cats], w=190))
         pct = {r[0]: r[2] / r[1] * 100 for r in R}
         BINS = [(99.5, '#1f4d8f', 'All of it'), (90, '#4f7cb8', '90–99%'), (70, '#9db9de', '70–89%'), (0, '#dbe6f3', 'Under 70%')]
         col = lambda w: next(c for t, c, _ in BINS if pct.get(w, 0) >= t)
         info = {r[0]: f'${r[2] / 1e6:.2f}M committed of $1.5M ({pct[r[0]]:.0f}%) · {r[12]} projects' for r in R}
         most = sorted(R, key=lambda r: -r[5])[:12]; side = sorted(R, key=lambda r: -r[7])[:12]
-        c3 = card('Ward by ward', 'How much of its 2026 money each ward had committed.',
+        c3 = card(('Ward by ward', f'{sum(1 for r in R if r[2] >= r[1] - 1)} of 50 wards had committed all their money by Sept. 30'), 'How much of its 2026 money each ward had committed.',
                   '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by the share of their 2026 street money committed by Sept. 30.', info) + key([(t, c, '') for _, c, t in BINS])
                   + '</div><div class="lists"><div><h3>Most left to commit</h3>' + hbars([(f'Ward {r[0]}', r[5], kd(r[5])) for r in most])
                   + '</div><div><h3>Most on sidewalks</h3>' + hbars([(f'Ward {r[0]}', r[7], kd(r[7])) for r in side])
-                  + f'</div><p class="call"><b>{sum(1 for r in R if r[2] >= r[1] - 1)} of 50 wards</b> had committed all $1.5 million by Sept. 30.</p></div></div>')
+                  + '</div></div></div>')
         body = c2 + c3
         tl = tiles([(f'${tot / 1000:.1f}B', 'five-year building plan'), ('$6.0B', 'of it for the airports'), (f'${com / 1e6:.1f}M', f'of ${bud / 1e6:.0f}M in ward street money committed'), (f(items), 'ward street projects')])
     else:
