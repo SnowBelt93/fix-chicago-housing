@@ -1,4 +1,5 @@
 """What each campaign site for mayor of Chicago spends its words on, and what changed since the last look. Runs daily (.github/workflows/mayor-watch.yml).
+Counted: pages about plans. Left out for everyone: news, press, events, endorsements, newsletters, blogs and biographies (still watched for changes). Never opened: admin and sign-in pages.
 Same steps for every site: start at the home page, follow links on the same site (up to PAGES pages, English only, robots.txt obeyed), keep the paragraphs,
 count each paragraph once per site, and split its words between the issues whose words appear in it. Nothing a campaign wrote is stored: only word counts and
 short fingerprints of each paragraph, so tomorrow's run can tell what is new. Output: tools/raw/mayor/sites.json."""
@@ -21,7 +22,9 @@ K = dict(
  jobs=r'jobs?\b|business\w*|employ(?:er|ers|ment|ee|ees)\b|wage\w*|worker\w*|union\w*|econom\w*|entrepreneur\w*|corridor\w*|licens\w*|contractor\w*',
  water=r'lead (?:pipe|service|water)\w*|water (?:pipe|main|bill|system)\w*|flood\w*|climate|environment\w*|pollution|air quality|clean energy|renewable|solar|comed|utility|utilities|electric\w*')
 K = {k: re.compile(v, re.I) for k, v in K.items()}
-SKIP = re.compile(r'(donat|contribut|volunteer|privacy|terms|login|cart|/tag/|/category/|/author/|/feed|/es/|/es$|espanol|/pl/|/zh/|wp-json|mailto:|tel:|\.(pdf|jpe?g|png|gif|svg|webp|mp4|mp3|zip|css|js|xml|ico)(\?|$))', re.I)
+SKIP = re.compile(r'(/admin|/badges|/account|/dashboard|sign-?in|donat|contribut|volunteer|privacy|terms|login|cart|/tag/|/category/|/author/|/feed|/es/|/es$|espanol|/pl/|/zh/|wp-json|mailto:|tel:|\.(pdf|jpe?g|png|gif|svg|webp|mp4|mp3|zip|css|js|xml|ico)(\?|$))', re.I)
+
+ASIDE = re.compile(r'(news|press|event|endorse|update|blog|article|media|about|/bio|/meet-|accomplish|contact|get-involved|register|cookie|on-the-trail|/ask$|20\d\d|/[^/]*(-[^/]*){5,}$)', re.I)   # watched for changes, not counted; a long page name (six words or more) is an article
 
 def get(u):
     r = urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': 'text/html'}); q = urllib.request.urlopen(r, timeout=30)
@@ -65,9 +68,10 @@ def crawl(k, start):
         todo += [x for x in links(h, real) if re.sub(r'^https?://(www\.)?', '', x).rstrip('/') not in seen]; time.sleep(.7)
     words, by, prints = 0, {i: 0 for i in K}, {}
     for h_, (path, p) in P.items():
-        w, s = split(p); words += w; top = max(s, key=s.get) if s else ''
-        for i, v in s.items(): by[i] += v
+        w, s = split(p); c = not ASIDE.search(path); words += w * c; top = max(s, key=s.get) if s else ''
+        for i, v in s.items(): by[i] += v * c
         prints[h_] = [w, top, path]
+    if os.environ.get('SAMPLE'): print(k, 'counted pages:', sorted({a for a, _ in P.values() if not ASIDE.search(a)})); print(k, 'left out:', sorted({a for a, _ in P.values() if ASIDE.search(a)})[:40])
     return dict(pages=n, failed=bad, words=words, by={i: round(v) for i, v in by.items()}, p=prints, js=chrome)
 
 old = json.load(open(OUT)) if os.path.exists(OUT) else {'sites': {}, 'log': []}
@@ -76,8 +80,9 @@ for k, u in SITES.items():
     try: r = crawl(k, u)
     except Exception as e: r = None; print(k, 'FAILED', repr(e)[:120])
     was = old['sites'].get(k)
-    if not r or r['words'] < 60 or (was and was['words'] > 400 and r['words'] < was['words'] * .35):       # a bad fetch, not a change: keep yesterday's
-        print(k, 'kept the last good copy' if was else 'nothing readable', r and r['words'])
+    tot = lambda x: sum(v[0] for v in x['p'].values())
+    if not r or tot(r) < 60 or (was and tot(was) > 400 and tot(r) < tot(was) * .35):       # a bad fetch, not a change: keep yesterday's
+        print(k, 'kept the last good copy' if was else 'nothing readable', r and tot(r))
         if was: new['sites'][k] = {**was, 'stale': was.get('stale', was.get('seen'))}
         continue
     r['seen'] = day; new['sites'][k] = r
@@ -86,5 +91,5 @@ for k, u in SITES.items():
         if wa >= 40 or wg >= 40:
             c = {}; [c.__setitem__(v[1], c.get(v[1], 0) + v[0]) for v in add if v[1]]; pg = {}; [pg.__setitem__(v[2], pg.get(v[2], 0) + v[0]) for v in add]
             new['log'] = [x for x in new['log'] if not (x['d'] == day and x['k'] == k)] + [dict(d=day, k=k, add=wa, gone=wg, on=sorted(c, key=c.get, reverse=True)[:2], page=max(pg, key=pg.get) if pg else '')]
-    print(f"{k:12} pages {r['pages']:3} words {r['words']:6} js {r['js']} failed {r['failed']}", {i: round(100 * v / r['words']) for i, v in r['by'].items()})
+    print(f"{k:12} pages {r['pages']:3} words {r['words']:6} js {r['js']} failed {r['failed']}", {i: round(100 * v / max(1, sum(r['by'].values()))) for i, v in r['by'].items()})
 new['log'] = new['log'][-200:]; os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(new, open(OUT, 'w'), separators=(',', ':'))

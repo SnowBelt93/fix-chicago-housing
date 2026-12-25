@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/mayor/watch.py
+      - run: SAMPLE=1 python3 tools/mayor/watch.py
       - run: |
           git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/raw/mayor && git commit -m "Update campaign site counts" || exit 0
