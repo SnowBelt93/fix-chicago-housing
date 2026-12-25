@@ -37,6 +37,17 @@ for c in D['committees'].values():                                              
     for p in c['periods']:
         if w and p[0] >= '2023-04-01': S[w]['small'] += float(p[2] or 0)
 print('moved', {w: dict(v) for w, v in MC.items()})
+
+# ---- one-off look at how organizations are recorded (organizations only, never people)
+O = collections.defaultdict(collections.Counter); sub = collections.Counter(); ind = collections.Counter(); geo = collections.Counter(); occ = collections.Counter()
+for r in D['rows']:
+    if str(val(r, 'date')) < SINCE: continue
+    c = str(val(r, 'cat')); a = float(val(r, 'amt') or 0); sub[(c, str(val(r, 'sub')))] += a
+    if c == 'ind': ind[str(val(r, 'industry'))] += a; geo[str(val(r, 'geo'))] += a
+    if c in ('labor', 'biz', 'cand', 'party', 'issue'): O[c][str(val(r, 'donor'))] += a
+    if c == 'biz': occ[str(val(r, 'industry'))] += a
+print('SUBS', {str(k): round(v) for k, v in sub.most_common(60)}); print('IND', {k: round(v) for k, v in ind.most_common(40)}); print('GEO', {k: round(v) for k, v in geo.most_common(12)}); print('BIZIND', {k: round(v) for k, v in occ.most_common(40)})
+for c in O: print('ORG', c, len(O[c]), [(k, round(v)) for k, v in O[c].most_common(45)])
 h = get('https://illinoissunshine.org/mayoral-races/'); x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h[h.find('Funds Raised'):]))); SUN = {}
 for m in KEYS:
     q = re.search(r'[A-Z][\w.]* ' + m.capitalize() + r'(?: \(i\))? \$([\d,]+\.\d\d)', x)
