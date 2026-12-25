@@ -13,7 +13,7 @@ ADDR = [('/lot/', 'Zoning and rules'), ('/grants/', 'Grants and help')]   # the 
 PROG = [('/progress/', 'Overview'), ('/progress/projects/', 'Big projects'), ('/progress/homes/', 'Homes'), ('/progress/zoning/', 'Zoning'), ('/progress/affordable/', 'Affordable'),
         ('/progress/rents/', 'Rents and prices'), ('/progress/transit/', 'Transit'), ('/progress/streets/', 'Streets'),
         ('/progress/capital/', 'City money'),
-        None, ('/progress/springfield/', 'In Springfield'), ('/progress/decisions/', 'Decisions coming up')]
+        None, ('/progress/springfield/', 'In Springfield'), ('/progress/decisions/', 'Decisions coming up'), ('/mayor/', 'Race for mayor')]
 TOP = [('/stories/', 'Stories'), ('/wards/', 'Your ward'), ('/news/', 'News'), ('/learn/', 'Learn')]
 
 # pages that sit under another item: they light up that item

@@ -1,0 +1,57 @@
+/* The race for mayor. Same look for every candidate: no photos, no party, no color of their own. */
+.my{font-family:var(--sc-font);color:var(--sc-ink)} .my .chips{display:flex;flex-wrap:wrap;gap:8px}
+.my .mc{background:#fff;border:1px solid var(--sc-line);border-radius:18px;padding:28px 30px 30px;margin:0 0 20px}
+.my .mc h2{font-size:25px;line-height:1.15;letter-spacing:-.015em;margin:0 0 6px}
+.my .sub{margin:0 0 18px;font-size:16px;line-height:1.5;color:var(--sc-ink2);max-width:62ch;text-wrap:pretty}
+.my .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.my .hn{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer}
+/* questions */
+.my .dots{display:flex;gap:7px;margin:0 0 20px}
+.my .dots button{width:100%;height:8px;border:0;border-radius:4px;background:#dfe6ee;padding:0;cursor:pointer;position:relative}
+.my .dots button::after{content:"";position:absolute;inset:-17px 0}
+.my .dots .done{background:var(--sc-c-light)} .my .dots [aria-current]{background:var(--sc-c-main)}
+.my .q h3{font-size:29px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px;max-width:22ch;text-wrap:balance}
+.my .q > p{font-size:16.5px;line-height:1.5;color:var(--sc-ink2);margin:0 0 18px;max-width:58ch}
+.my .ans{display:flex;gap:10px;flex-wrap:wrap}
+.my .ans button{flex:1 1 90px;max-width:200px;min-height:52px;border:1.5px solid #c6d2de;border-radius:14px;background:#fff;font:600 18px/1 inherit;font-family:inherit;color:var(--sc-ink);cursor:pointer;transition:border-color .15s,background .15s}
+.my .ans button:hover{border-color:var(--sc-c-main)} .my .ans button[aria-pressed=true]{background:var(--sc-c-main);border-color:var(--sc-c-main);color:#fff}
+.my .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.my .col{border-radius:14px;background:#f3f7fa;padding:16px 18px 6px}
+.my .col h4{display:flex;align-items:baseline;gap:8px;font-size:17px;margin:0 0 6px} .my .col h4 small{font-size:14px;font-weight:500;color:var(--sc-mute)}
+.my .col.mine{box-shadow:inset 0 0 0 2px var(--sc-c-main);background:#eef4fb}
+.my .col ul,.my .oth ul,.my .who,.my .how{list-style:none;margin:0;padding:0}
+.my .col li{padding:10px 0;border-top:1px solid #dde5ec;font-size:15px;line-height:1.4;animation:up .35s both} .my .col li b{display:block;font-size:16px}
+.my .col p{font-size:15px;color:var(--sc-mute);margin:0 0 12px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.my .oth{margin-top:16px} .my .oth h4{font-size:15px;margin:0 0 4px;color:var(--sc-ink2)} .my .oth li{font-size:15px;line-height:1.5;padding:3px 0}
+.my .nf{max-width:none !important;font-size:14.5px;line-height:1.5;color:var(--sc-mute);margin:14px 0 0 !important}
+.my .nx{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.my a.sl{color:var(--sc-navy);font-size:14px;text-decoration:underline;text-decoration-color:#a9c3e6;text-underline-offset:3px;font-weight:500}
+.my .rec{border-top:1px solid var(--sc-line)} .my .rec > div{display:grid;grid-template-columns:minmax(0,1.2fr) 90px minmax(0,1.6fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--sc-line);font-size:15.5px;line-height:1.45;align-items:baseline}
+.my .rec b{font-size:16px} .my .rec em{font-style:normal;font-weight:700;color:var(--sc-c-main)} .my .rec small{display:block;color:var(--sc-mute);font-size:14px}
+/* by issue */
+.my .can{font-size:16px;line-height:1.5;margin:16px 0;padding:0;color:var(--sc-ink2);max-width:70ch}
+.my .ps{columns:2;column-gap:16px} .my .ps article{break-inside:avoid;background:#f3f7fa;border-radius:14px;padding:16px 18px 8px;margin:0 0 14px;animation:up .3s both}
+.my .ps h3{font-size:17.5px;margin:0 0 4px} .my .ps ul{list-style:none;margin:0;padding:0} .my .ps li{font-size:15.5px;line-height:1.42;padding:8px 0;border-top:1px solid #dde5ec}
+.my .ps li a,.my .sbs li a{margin:0}
+.my .rv{border:0;background:none;padding:6px 0;margin:-6px 0;font:600 15.5px/1.3 inherit;font-family:inherit;color:var(--sc-navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.my .none{font-size:15.5px;line-height:1.55;color:var(--sc-ink2);margin:6px 0 0}
+/* side by side */
+.my .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:sticky;top:var(--sc-head,60px);background:#fff;padding:10px 0;z-index:2}
+.my .pick select{width:100%;font-weight:600}
+.my .sbs .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--sc-line);padding:14px 0 6px} .my .sbs h3{grid-column:1/-1;font-size:16.5px;margin:0}
+.my .sbs ul{list-style:none;margin:0;padding:0} .my .sbs li{font-size:15px;line-height:1.42;padding:0 0 10px} .my .sbs .nn{color:var(--sc-mute);font-size:15px;margin:0 0 10px}
+.my .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px} .my .two .sub{margin-bottom:14px} .my .go{margin:0}
+.my .mf{margin:26px 0 60px} .my .mf details{border-top:1px solid #c6d9e4;padding:4px 0} .my .mf details:last-of-type{border-bottom:1px solid #c6d9e4}
+.my .mf summary{font-size:18px;font-weight:600;padding:12px 0;cursor:pointer}
+.my .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px} .my .who li{padding:11px 0;border-top:1px solid #d3e1e9;font-size:15px;line-height:1.4} .my .who li b{display:block;font-size:16px} .my .who li span{display:block;color:var(--sc-ink2)} .my .who a,.my .mf .fine a,.my .how a,.my .fix a{color:var(--sc-navy)} .my .who em{font-style:normal;color:var(--sc-mute)}
+.my .how li{padding:6px 0 6px 18px;position:relative;font-size:15.5px;line-height:1.5;max-width:76ch} .my .how li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--sc-c-main)}
+.my .fine{font-size:14.5px;color:var(--sc-ink2);line-height:1.5} .my .fix{font-size:16px;margin:20px 0 0;line-height:1.5}
+@media (max-width:760px){
+ .my .mc{padding:22px 18px 22px;border-radius:16px} .my .mc h2{font-size:23px} .my .mh{flex-direction:column;gap:4px} .my .hn{margin:0 0 14px}
+ .my .q h3{font-size:25px} .my .cols,.my .two,.my .who{grid-template-columns:minmax(0,1fr)} .my .ps{columns:1} .my .two{gap:26px}
+ .my .rec > div{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px} .my .rec > div > span:last-child{grid-column:1/-1}
+ .my .pick,.my .sbs .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .my .pick > :nth-child(3),.my .sbs .row > div:nth-of-type(3){display:none} .my .sbs li{overflow-wrap:break-word} .my .sbs li a{display:block;margin:2px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.my *{animation:none !important;transition:none !important}}
+@media (pointer:coarse){.my a.sl{padding:6px 0}}

@@ -99,6 +99,16 @@ def c_shops(shut=True):
     for x in (-15.5, 12.4): tree(x, y - .2, .9)
     for i, (x, c) in enumerate(((-22, "#5f7d8c"), (-16.4, "#c9ced3"), (-11, "#2b5da0"), (-5.4, "#1f2227"), (0.4, "#c8354a"))): car(x, -D / 2 + 3.2, c)
     for x, c in ((-19, "#d8d0bd"), (-12.6, "#8a97a6"), (-7, "#a65a42")): car(x, -D / 2 + 1.0, c, flip=True)
+def c_podiums():
+    # fourteen identical podiums in two rows on a stage: nobody first, nobody bigger
+    W, D = 46, 22; box(0, 0, 0, W, D, 1.1, mat("#e9e2d3", rough=.8), bevel=.15); box(0, D / 2 - 1.2, 1.1, W - 1, .9, 13, mat("#2b5da0", rough=.75), bevel=.1)
+    for k in range(11): box(-20.5 + k * 4.1, D / 2 - 1.75, 1.1, 1.9, .5, 13, mat("#3568ad", rough=.75), bevel=.2)
+    for i in range(3): box(0, -D / 2 - .9 - i * 1.5, 0, 14, 1.6, .8 - i * .27, mat("#ded5c3", rough=.8), bevel=.05)
+    wood, top, ink = mat("#a5713f", rough=.55), mat("#c08a52", rough=.5), mat("#1f2227", rough=.5)
+    for r, (y, n) in enumerate(((4.2, 7), (-4.6, 7))):
+        for k in range(n):
+            x = (k - 3) * 5.9 + (0 if r else 0); box(x, y, 1.1, 2.5, 1.7, 3.3, wood, bevel=.08); box(x, y - .1, 4.4, 3.1, 2.3, .3, top, bevel=.06)
+            star(x, y - .92, 3.0, r=.72, m="star", thick=.16); cyl(x, y + .3, 4.7, .06, 1.3, ink, verts=10); sphere(x, y + .3, 6.1, .2, ink, sub=2)
 CARDS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("c_")}
 
 def build(name, out, samples):
@@ -109,8 +119,8 @@ def build(name, out, samples):
         if "c" not in CAM: CAM["c"] = fit(cam, w / h, margin=1.03)
         cam.data.ortho_scale, cam.data.shift_x, cam.data.shift_y = CAM["c"]
     else:
-        CARDS[name](); w, h = (1600, 860) if name.startswith("shops") else (900, 620)
-        rig(60, target=(0, 0, 3), elev=27 if not name.startswith("shops") else 24, azim=-58 if not name.startswith("shops") else -72, sun=(48, -25), sun_e=3.3, world="#eef3f8", world_e=.62); fit(bpy.context.scene.camera, w / h, margin=1.04)
+        CARDS[name](); w, h = (1600, 860) if name in ("shops", "shops_q", "podiums") else (900, 620)
+        rig(60, target=(0, 0, 3), elev=27 if not name in ("shops", "shops_q", "podiums") else 24, azim=-58 if not name in ("shops", "shops_q", "podiums") else -72, sun=(48, -25), sun_e=3.3, world="#eef3f8", world_e=.62); fit(bpy.context.scene.camera, w / h, margin=1.04)
     shadow_catcher(z=-1.25); render(os.path.abspath(out), w, h, samples=samples)
 CAM = {}
 if __name__ == "__main__":
