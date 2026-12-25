@@ -93,7 +93,7 @@ PROBE = {
     'ihda': 'https://www.ihda.org/about-ihda/data/',
     'cmap_data': 'https://datahub.cmap.illinois.gov/',
     'fta_ntd_monthly': 'https://www.transit.dot.gov/ntd/data-product/monthly-module-raw-data-release',
-    # Nov. 2026: sources Kyle approved for Progress, the lot and street tools and the reports (pages are probed for their file links first)
+    # Nov. 2026: sources the owner approved for Progress, the lot and street tools and the reports (pages are probed for their file links first)
     'fta_ntd_adjusted': 'https://www.transit.dot.gov/ntd/data-product/monthly-module-adjusted-data-release',
     'hud_picture': 'https://www.huduser.gov/portal/datasets/assthsg.html',
     'hud_lihtc': 'https://www.huduser.gov/portal/datasets/lihtc/property.html',
