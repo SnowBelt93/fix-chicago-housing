@@ -229,7 +229,7 @@ export class Community {
     // "Where Should the Bears Play?": one pick per person a day; pins rounded to ~100 m; nothing typed is stored
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bears (id INTEGER PRIMARY KEY, site TEXT NOT NULL, lon REAL NOT NULL, lat REAL NOT NULL, who TEXT NOT NULL, day TEXT NOT NULL, ts INTEGER NOT NULL)`);
     try { this.sql.exec("ALTER TABLE bears ADD COLUMN plan TEXT"); } catch (e) {}
-    // Nov 8: the site planner is gone (Kyle); drop the test picks that carried a plan
+    // Nov 8: the site planner is gone (owner); drop the test picks that carried a plan
     this.sql.exec("DELETE FROM bears WHERE plan IS NOT NULL");
     this.sql.exec(`CREATE TABLE IF NOT EXISTS splans (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, code TEXT NOT NULL, stats TEXT NOT NULL, nm INTEGER,
       likes INTEGER NOT NULL DEFAULT 0, who TEXT NOT NULL, ts INTEGER NOT NULL)`);
@@ -464,7 +464,7 @@ export class Community {
     return json({ok: true});
   }
 
-  // Email a copy to the owner (Kyle, Nov. 16, 2026). Needs the send_email binding EMAIL (Cloudflare Email Service) in wrangler.jsonc;
+  // Email a copy to the owner (owner, Nov. 16, 2026). Needs the send_email binding EMAIL (Cloudflare Email Service) in wrangler.jsonc;
   // without it, notes are only kept in the inbox at /feedback/. Plain text only: the note is whatever a visitor typed.
   async mail(subject, text){
     if (!this.env.EMAIL) return;

@@ -2,7 +2,7 @@
 <nav class="sc-nav"> in every page (with the right item marked as the current page), and tools/progress/build.py
 imports nav_for() for the pages it writes. Phones get a single Menu button built from this same markup (shape/shape.js).
 
-Top bar: Simulators ▾, Your address ▾, Progress ▾, Your ward, News, Learn (Kyle, Nov. 12, 2026).
+Top bar: Simulators ▾, Your address ▾, Progress ▾, Your ward, News, Learn (owner, Nov. 12, 2026).
 """
 import os, re, sys
 

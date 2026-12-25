@@ -158,7 +158,7 @@ def tiles(items, cols=4):
     return f'<section class="strip c{cols}">' + ''.join(f'<div class="card tile"><b>{b}</b><span>{s}</span></div>' for b, s in items) + '</section>'
 EMB, PINFO = {}, {}   # embeddable cards (id -> section, title, html) and each section's dates and sources, for /embed/
 def card(title, cap, body, cls='', emb=None):
-    # title: the chart's name, or (name, finding). The finding is the heading readers see; the name lists the chart on /press/ (Kyle, Dec. 25, 2026: say what the numbers mean)
+    # title: the chart's name, or (name, finding). The finding is the heading readers see; the name lists the chart on /press/ (owner, Dec. 25, 2026: say what the numbers mean)
     name, title = title if isinstance(title, tuple) else (title, title)
     btn = f'<button type="button" class="embb" data-emb="{emb}" aria-label="Embed or link to this chart">Embed</button>' if emb else ''
     hd = f'<div class="hd">{btn}<h2>{title}</h2>' + (f'<p class="cap">{cap}</p>' if cap else '') + '</div>' if title else ''

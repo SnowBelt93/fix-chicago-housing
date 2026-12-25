@@ -1,4 +1,4 @@
-"""Clay pictures that move (Kyle, Dec. 24, 2026: "more movement and more moving icons, high quality").
+"""Clay pictures that move (owner, Dec. 24, 2026: "more movement and more moving icons, high quality").
     python3.11 tools/art/alive.py <name|tops|icons|a,b> <outdir>
 Each scene is rendered once without its moving parts, then every moving part on its own from the same camera. The camera has no
 perspective, so anything that travels in a straight line does so on screen too, and the page (shape/alive.js) can move the parts at

@@ -1,4 +1,4 @@
-"""The row of Chicago building types that stands on the footer (Kyle, Dec. 23, 2026: "design details and not extra text").
+"""The row of Chicago building types that stands on the footer (owner, Dec. 23, 2026: "design details and not extra text").
     python3 tools/site/plat.py
 Writes shape/art/row.svg and row-train.svg."""
 import os

@@ -1,4 +1,4 @@
-"""How every Progress page tells its story (Kyle, Dec. 25, 2026: "I want every page to tell a story... I don't want to data dump on people but I do want the data to be available").
+"""How every Progress page tells its story (owner, Dec. 25, 2026: "I want every page to tell a story... I don't want to data dump on people but I do want the data to be available").
 
   question + answer   the page top: a question people ask, and the answer in one or two sentences        build.top(slug, name, thru, q, a)
   beats               three or four cards. Each: the finding, a sentence or two, one chart or map        beat(...)
