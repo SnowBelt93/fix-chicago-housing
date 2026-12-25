@@ -34,3 +34,40 @@ def area(p):   # square metres of a lon/lat ring
     return abs(sum(q[i][0] * q[i - 1][1] - q[i - 1][0] * q[i][1] for i in range(len(q)))) / 2
 FT = .3048 / 3.4                       # feet → our 3.4 m stories: heights published in feet are kept, whatever the plan's floor count
 HOME = 1026 * .092903                  # m2 of floor per home, as everywhere on the site
+
+def settle(groups, reach=26, nudge=16):
+    """Plans read off aerial pictures land a few metres out. Slide each group (everything read from one picture) together, then any building that still stands in a
+    street on its own, by the least that clears the streets that exist today (OpenStreetMap centerlines, 66 ft local and 80 ft main rights-of-way)."""
+    import json, glob, os
+    from shapely.geometry import LineString, Polygon, box
+    from shapely.ops import unary_union
+    from shapely.affinity import translate
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); D = 111319.49
+    allp = [q for g in groups for b in g for q in b['p']]; lo0, la0 = allp[0]; kx = D * math.cos(math.radians(la0)); M = lambda x, y: ((x - lo0) * kx, (y - la0) * D)
+    bb = box(min(q[0] for q in allp) - .003, min(q[1] for q in allp) - .003, max(q[0] for q in allp) + .003, max(q[1] for q in allp) + .003); R = []
+    for fn in glob.glob(root + '/street/data/t/*.json'):
+        ix, iy = map(int, os.path.basename(fn)[:-5].split('_'))
+        if not box(ix / 100 - 88, iy / 100 + 41, ix / 100 - 87.99, iy / 100 + 41.01).buffer(.01).intersects(bb): continue
+        for w in json.load(open(fn))['w']:
+            c = w[13]; L = [M(ix / 100 - 88 + c[i] / 1e6, iy / 100 + 41 + c[i + 1] / 1e6) for i in range(0, len(c), 2)]
+            if len(L) > 1 and w[1] and w[2] <= 4: R.append(LineString(L).buffer(12.2 if w[2] <= 2 else 10.06, cap_style=2))
+    road = unary_union(R); out = []
+    for g in groups:
+        P = [Polygon([M(*q) for q in b['p']]).buffer(0) for b in g]; U = unary_union(P); near = road.intersection(U.buffer(reach + 5)); best = None
+        for r in range(0, reach + 1, 2):
+            for a in range(0, 360, 15) if r else (0,):
+                dx, dy = r * math.cos(math.radians(a)), r * math.sin(math.radians(a)); c = translate(U, dx, dy).intersection(near).area + r * .004 * U.area
+                if best is None or c < best[0]: best = (c, dx, dy, r)
+        P = [translate(q, best[1], best[2]) for q in P]; moved = []
+        for i, q in enumerate(P):
+            ov = q.intersection(near).area; dx = dy = 0
+            if ov > .02 * q.area:
+                rest = unary_union([z for j, z in enumerate(P) if j != i]); base = q.intersection(rest).area; b = None
+                for r in range(0, nudge + 1):
+                    for a in range(0, 360, 15) if r else (0,):
+                        x, y = r * math.cos(math.radians(a)), r * math.sin(math.radians(a)); z = translate(q, x, y); c = z.intersection(near).area + 3 * max(0, z.intersection(rest).area - base) + r * .01 * q.area
+                        if b is None or c < b[0]: b = (c, x, y)
+                dx, dy = b[1], b[2]; P[i] = translate(q, dx, dy); moved.append(round(math.hypot(dx, dy)))
+            g[i]['p'] = [[round(x + (best[1] + dx) / kx, 7), round(y + (best[2] + dy) / D, 7)] for x, y in g[i]['p']]
+        out.append((round(best[1]), round(best[2]), moved, round(sum(q.intersection(near).area for q in P))))
+    print('settled off the streets: group shift x, y (m), single moves, m2 still in a street:', out)

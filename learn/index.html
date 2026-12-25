@@ -316,8 +316,8 @@ $("rtN").oninput = rents; rents();
 pick($("prChips"), "a", a => { $("prOut").innerHTML = a === "1" ? `<b class="good">Right: usually just one.</b> Your alderperson. The rest of the Council almost always follows the local alderperson on zoning in their ward.` : `<b class="bad">On paper, yes. In practice, usually just one:</b> your alderperson. The Council almost always defers on zoning in their ward.`; });
 
 // Who pays for an affordable building: our estimate, 50 homes, five stories, 7.2% mortgage (Nov. 2026)
-const DEAL = {9:[["Mortgage the rents can repay", 2.45, "#2b5da0"], ["Tax credit investors", 14.9, "#5f8fcf"], ["Developer waits for part of its fee", 1.25, "#a9c2e6"], ["The gap: public money it must win", 18.2, "#e4002b"]],
-              4:[["Mortgage the rents can repay", 2.45, "#2b5da0"], ["Tax credit investors", 11.6, "#5f8fcf"], ["Developer waits for part of its fee", 1.25, "#a9c2e6"], ["The gap: public money it must win", 21.6, "#e4002b"]]};
+const DEAL = {9:[["Mortgage the rents can repay", 2.45, "#2b5da0"], ["Tax credit investors", 14.9, "#7fa3d1"], ["Developer waits for part of its fee", 1.25, "#a9c3e6"], ["The gap: public money it must win", 18.2, "#e4002b"]],
+              4:[["Mortgage the rents can repay", 2.45, "#2b5da0"], ["Tax credit investors", 11.6, "#7fa3d1"], ["Developer waits for part of its fee", 1.25, "#a9c3e6"], ["The gap: public money it must win", 21.6, "#e4002b"]]};
 function drawDeal(c){ const L = DEAL[c], T = L.reduce((t, x) => t + x[1], 0);
   $("dealBar").innerHTML = L.map(x => `<span style="width:${(x[1] / T * 100).toFixed(1)}%;background:${x[2]}"></span>`).join("");
   $("dealBar").setAttribute("aria-label", L.map(x => `${x[0]}: ${Math.round(x[1] / T * 100)}%`).join(", "));

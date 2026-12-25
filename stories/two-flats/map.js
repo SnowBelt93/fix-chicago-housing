@@ -11,7 +11,7 @@
 
   const J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
   let D, L, M; try { [D, L, M] = await Promise.all([J("data.json"), J("lots.json"), J("/meta.json")]); } catch (e){ $("info").innerHTML = "<p>The map data didn’t load. Refresh to try again.</p>"; return; }
-  const LAB = ["Empty lot", "One house", "As many homes or more", "Something else"], COL = ["#e09a26", "#c2334d", "#2b5da0", "#8c97a5"], KIND = {2: "two-flat", 3: "three-flat", 4: "four-flat"};
+  const LAB = ["Empty lot", "One house", "As many homes or more", "Something else"], COL = ["#e09a2b", "#c8354a", "#2b5da0", "#8a97a6"], KIND = {2: "two-flat", 3: "three-flat", 4: "four-flat"};
   const F = n => n.toLocaleString("en-US"), ALL = Object.values(D.areas), BY = {}; ALL.forEach(a => BY[a.name] = a);
   const NUM = {}; for (const k in D.areas) NUM[D.areas[k].name] = +k;
   const four = a => [a.out[0], a.out[1], a.out[3] + a.out[4], a.out[2] + a.out[5]];

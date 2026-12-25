@@ -52,14 +52,14 @@ h1{font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:
 .bars .v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bars .track{grid-column:1/-1;height:8px;border-radius:4px;background:#eef1f4;overflow:hidden}
 .bars .track i{display:block;height:100%;background:var(--sc-navy);border-radius:4px}
-.bars li.cut .track i{background:#c4001f}
+.bars li.cut .track i{background:#c8354a}
 .bars li[data-a]{cursor:pointer;border-radius:8px;margin:-3px -6px;padding:3px 6px}
 .bars li[data-a]:hover,.bars li[data-a].on{background:#f1f5fb}
 /* two-sided bars (cut | add) */
 .dbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .dbars li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
 .dbars .l{display:flex;justify-content:flex-end;height:10px} .dbars .r{display:flex;height:10px}
-.dbars .l i{background:#c4001f;border-radius:4px 0 0 4px;height:100%} .dbars .r i{background:var(--sc-navy);border-radius:0 4px 4px 0;height:100%}
+.dbars .l i{background:#c8354a;border-radius:4px 0 0 4px;height:100%} .dbars .r i{background:var(--sc-navy);border-radius:0 4px 4px 0;height:100%}
 .dbars .l,.dbars .r{background:#f3f5f7}
 .dbars .hd{font-size:12.5px;color:var(--sc-mute)} .dbars .hd span:nth-child(2){text-align:right}
 .dbars .n{font-size:12.5px;color:var(--sc-mute);font-weight:400;display:block}
@@ -78,7 +78,7 @@ h1{font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:
 .mapw svg path.a.hl{stroke:#1a1d21;stroke-width:6}
 .cap{font-size:14px;color:var(--sc-ink2);min-height:1.5em;text-align:center;margin:0}
 .ramp{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sc-mute)}
-.ramp i{display:block;width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,#e7ebef,#9cc4e6,#2b5da0,#14335f)}
+.ramp i{display:block;width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,#e7ebef,#a9c3e6,#2b5da0,#1d4580)}
 .empty{background:#fff;border:1px dashed var(--sc-line2);border-radius:16px;padding:28px;text-align:center;color:var(--sc-ink2);font-size:15.5px;line-height:1.5}
 .empty .sc-btn{display:inline-flex;align-items:center;margin-top:12px;text-decoration:none}
 .note{font-size:13px;color:var(--sc-mute);line-height:1.5;margin:14px 0 0}
@@ -146,9 +146,9 @@ function housing(){
     return '<div class="row"><b>' + title + '</b><div class="bar" role="img" aria-label="' + title + ': ' + lg.join(", ") + '">' + b + '</div><p>' + esc(lg.join(" · ")) + '</p></div>'; };
   h += '<section class="card"><h2>How far people went</h2><p class="sub">The tallest buildings each plan allowed, by place.</p><div class="stk">' + tierBar("Near the L", lv.tod, 6) + tierBar("Near Metra", lv.metra, 4) + tierBar("On main streets", lv.corr, 4) + '</div>'
     + '<div class="lg"><span><i style="background:#dfe3e8"></i>No change</span>' + [1, 2, 3, 4, 5, 6].map(t => '<span><i style="background:' + S.COLOR[t] + '"></i>' + S.TIER[t] + '</span>').join("") + '</div>'
-    + '<h3>Other choices</h3><div class="stk">' + optBar("Old offices turned into homes", lv.office, ["None", "10%", "25%", "50%"], ["#dfe3e8", "#9cc4e6", "#2b5da0", "#14335f"])
-    + optBar("Short-term rentals", lv.str, ["No limit", "Limits", "Tight limits"], ["#dfe3e8", "#9cc4e6", "#2b5da0"])
-    + optBar("Affordable homes required", [lv.aro[3] || 0, lv.aro[0] || 0, lv.aro[1] || 0, lv.aro[2] || 0], ["None", "10%", "20% (today)", "30%"], ["#e8b7bf", "#9cc4e6", "#dfe3e8", "#2b5da0"]) + '</div></section></div>';
+    + '<h3>Other choices</h3><div class="stk">' + optBar("Old offices turned into homes", lv.office, ["None", "10%", "25%", "50%"], ["#dfe3e8", "#a9c3e6", "#2b5da0", "#1d4580"])
+    + optBar("Short-term rentals", lv.str, ["No limit", "Limits", "Tight limits"], ["#dfe3e8", "#a9c3e6", "#2b5da0"])
+    + optBar("Affordable homes required", [lv.aro[3] || 0, lv.aro[0] || 0, lv.aro[1] || 0, lv.aro[2] || 0], ["None", "10%", "20% (today)", "30%"], ["#e8b7bf", "#a9c3e6", "#dfe3e8", "#2b5da0"]) + '</div></section></div>';
   h += '<div class="more"><a class="sc-btn primary" href="/housing/">Try your own plan</a><a class="sc-btn" href="/plans/">See the plans people shared</a></div>';
   return h;
 }
@@ -243,7 +243,7 @@ function pensions(){
   const cnt = (f, k) => { const o = new Array(k).fill(0); for (const [code] of P){ const p = S.pparse(code); if (p) o[f(p)]++; } return o; };
   const opt = (title, arr, labels, cols) => { const tot = arr.reduce((s, v) => s + v, 0) || 1, lg = []; let b = ""; arr.forEach((v, i) => { if (v){ b += '<i style="width:' + (v / tot * 100).toFixed(2) + '%;background:' + cols[i] + '"></i>'; lg.push(labels[i] + " " + pctTxt(v, tot)); } });
     return '<div class="row"><b>' + title + '</b><div class="bar" role="img" aria-label="' + title + ': ' + lg.join(", ") + '">' + b + '</div><p>' + esc(lg.join(" · ")) + '</p></div>'; };
-  const C3 = ["#dfe3e8", "#2b5da0", "#c4001f"], C4 = ["#dfe3e8", "#9cc4e6", "#2b5da0", "#14335f"];
+  const C3 = ["#dfe3e8", "#2b5da0", "#c8354a"], C4 = ["#dfe3e8", "#a9c3e6", "#2b5da0", "#1d4580"];
   const pay = cnt(p => p.pay, 3), by = cnt(p => p.by, 4), bond = cnt(p => p.bond, 3), pool = cnt(p => p.pool, 3), ret = cnt(p => p.ret, 4), extra = cnt(p => p.extra > 0 ? 1 : 0, 2);
   const y = P.map(([, s]) => s && s.y90).filter(Boolean).sort((a, b) => a - b), med = y.length ? y[Math.floor(y.length / 2)] : null, broke = P.filter(([, s]) => s && s.broke).length;
   let h = '<p class="basis">Based on <b>' + fmt(n) + '</b> shared pension plans.</p>';
@@ -252,9 +252,9 @@ function pensions(){
     + opt("How much the city pays", pay, ["State law", "Pay it off fully", "Freeze at 2026"], C3)
     + opt("Reach 90% funded by", by, ["The law's dates", "2050", "2045", "2040"], C4)
     + opt("Extra money every year", extra, ["None", "Some"], ["#dfe3e8", "#2b5da0"])
-    + opt("Pension bond", bond, ["No", "$5B", "$10B"], ["#dfe3e8", "#9cc4e6", "#2b5da0"])
-    + opt("Pool the funds' investments", pool, ["No", "+0.25% a year", "+0.5% a year"], ["#dfe3e8", "#9cc4e6", "#2b5da0"])
-    + opt("What the investments earn", ret, ["4%", "5.5%", "The funds' own assumption", "8%"], ["#c4001f", "#e8b7bf", "#dfe3e8", "#2b5da0"])
+    + opt("Pension bond", bond, ["No", "$5B", "$10B"], ["#dfe3e8", "#a9c3e6", "#2b5da0"])
+    + opt("Pool the funds' investments", pool, ["No", "+0.25% a year", "+0.5% a year"], ["#dfe3e8", "#a9c3e6", "#2b5da0"])
+    + opt("What the investments earn", ret, ["4%", "5.5%", "The funds' own assumption", "8%"], ["#c8354a", "#e8b7bf", "#dfe3e8", "#2b5da0"])
     + '</div>' + (broke ? '<p class="note">' + pctTxt(broke, n) + ' of plans had a fund run out of money.</p>' : "") + '</section></div>';
   h += '<div class="more"><a class="sc-btn primary" href="/pensions/">Try your own plan</a><a class="sc-btn" href="/plans/?sim=pensions">See the plans people shared</a></div>';
   return h;

@@ -93,6 +93,6 @@ print('wrote', len(HTML))
 # the same numbers on the home page's story card
 h = os.path.join(ROOT, 'index.html'); s = open(h).read(); i, j = s.index('<!--story-->'), s.index('<!--/story-->'); b = s[i:j]
 b = re.sub(r'<p>[\d,]+ small', f'<p>{f(n)} small', b)
-b = re.sub(r'<div class="stb".*?</div>', '<div class="stb" aria-hidden="true">' + ''.join(f'<i style="flex:{v};background:{c}"></i>' for v, c in zip(S, ('#e09a26', '#c2334d', '#2b5da0', '#8c97a5'))) + '</div>', b)
+b = re.sub(r'<div class="stb".*?</div>', '<div class="stb" aria-hidden="true">' + ''.join(f'<i style="flex:{v};background:{c}"></i>' for v, c in zip(S, ('#e09a2b', '#c8354a', '#2b5da0', '#8a97a6'))) + '</div>', b)
 b = re.sub(r'<ul>.*?</ul>', f'<ul><li><b>{pc(S[0], n)}%</b> empty lots</li><li><b>{pc(S[1], n)}%</b> one house</li><li><b>{pc(S[2], n)}%</b> as many homes or more</li></ul>', b)
 open(h, 'w').write(s[:i] + b + s[j:])

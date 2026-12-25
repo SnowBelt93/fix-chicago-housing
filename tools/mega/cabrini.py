@@ -1,6 +1,7 @@
 """Cabrini NOW, the Chicago Housing Authority's final framework plan (Sept. 2026). Its four aerial massing pictures (report pages 21, 23, 25, 27) are laid on the map through the street corners
-they show, and each building's ground outline read off them; homes per building are printed on them. Stories = homes x 1,000 sq ft / footprint, with bases as drawn. Restored rowhomes aren't drawn."""
-from fit import persp, area
+they show, and each building's ground outline read off them; homes per building are printed on them. Stories = homes x 1,000 sq ft / footprint, with bases as drawn. Restored rowhomes aren't drawn.
+Reading spots off an aerial leaves each picture's buildings up to 15 m out, so settle() slides them off the streets that exist today (Dec. 25, 2026)."""
+from fit import persp, area, settle
 import json
 R = persp([((878, 990), (-87.639975, 41.898907)), ((1508, 1158), (-87.64005, 41.900464)), ((603, 893), (-87.63995, 41.898136)), ((844, 573), (-87.641890, 41.898110)), ((1655, 772), (-87.642, 41.900432)), ((1088, 628), (-87.641930, 41.898885))])
 S = persp([((226, 845), (-87.64005, 41.900464)), ((985, 1045), (-87.639975, 41.898907)), ((1150, 735), (-87.638754, 41.898924)), ((1335, 415), (-87.63727, 41.898945)), ((1052, 345), (-87.637299, 41.899716)), ((770, 287), (-87.637329, 41.900496))])
@@ -38,5 +39,8 @@ for n, ph, homes, V, parts in SITES:
             if q[1] is None: q[1] = max(3, (homes * 92.9 - used) / area(q[0]))
             elif q[1] < 0:
                 t = -q[1]; k = min(1.5, max(.5, (homes * 92.9 - used) / (t - on) / area(q[0]))); q[0] = sized(q[0], k ** .5); q[1] = max(3, min(t + 3, on + (homes * 92.9 - used) / area(q[0])))
-    for i, (p, st) in enumerate(P): B.append(dict(n=n + ('' if len(P) == 1 else f' {i + 1}'), ph=ph, st=st, use='res', p=p)); print(f"{n:16s}{i + 1} {homes!s:>4}  {area(p):6.0f} m2  {st:5.1f} st")
+    for i, (p, st) in enumerate(P): B.append(dict(n=n + ('' if len(P) == 1 else f' {i + 1}'), ph=ph, st=st, use='res', p=p, v='RSAE'[[R, S, A, E].index(V)])); print(f"{n:16s}{i + 1} {homes!s:>4}  {area(p):6.0f} m2  {st:5.1f} st")
+for b in B:                                    # block A stands on Halsted's east side with its base at the lot line; the aerial put it too far west
+    if b['v'] == 'A': b['p'] = [[round(x + (19 + 17 * b['n'].startswith('A1.2')) / 82860, 7), round(y + 6 / 111319.49, 7)] for x, y in b['p']]
+settle([[b for b in B if b['v'] == v] for v in 'RSE'])
 json.dump(B, open('cabrini.json', 'w'))

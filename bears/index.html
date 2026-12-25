@@ -59,7 +59,7 @@ a{color:var(--sc-navy)}
 .tile b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
 .tile span{display:block;font-size:12.5px;color:var(--sc-mute);line-height:1.35;margin-top:3px}
 .tile .g{position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:50%}
-.tile .g.good{background:#2e8b57} .tile .g.mid{background:#d9a400} .tile .g.bad{background:#c8102e}
+.tile .g.good{background:#2e8b57} .tile .g.mid{background:#d9a400} .tile .g.bad{background:#c8354a}
 .ib{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-mute);font:italic 600 12px Georgia,serif;cursor:pointer;vertical-align:1px;margin-left:4px;padding:0}
 .ib:hover{border-color:var(--sc-navy);color:var(--sc-navy)}
 .facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -133,7 +133,7 @@ dialog.sc-info{max-width:520px}
 .picks.vote li.mine .sc-btn{background:var(--sc-navy);color:#fff;border-color:var(--sc-navy)}
 .satbtn{width:auto !important;padding:0 10px !important;font:600 12.5px var(--sc-font) !important;color:var(--sc-ink2)}
 .satbtn[aria-pressed="true"]{background:var(--sc-navy) !important;color:#fff !important}
-.sc-btn.danger{color:#a0001b;border-color:#f4c3cc} .sc-btn.danger:hover{background:#fdecef;border-color:#c8102e}
+.sc-btn.danger{color:#a0001b;border-color:#f4c3cc} .sc-btn.danger:hover{background:#fdecef;border-color:#c8354a}
 @media (max-width:859px){
   .panel{top:auto;left:0;right:0;bottom:0;width:auto;height:52vh;border-radius:18px 18px 0 0}
   .ptop{padding:12px 16px 8px} h1{font-size:20px} .lede{display:none}
@@ -220,9 +220,9 @@ dialog.sc-info{max-width:520px}
   <h2 id="kickT">Game day</h2>
   <div class="clock" id="kickClock"></div>
   <div class="meter"><div><span>Fans by train</span><b id="kmTrain">0</b></div><div class="t"><i id="kbTrain" style="background:#2b5da0"></i></div></div>
-  <div class="meter"><div><span>Fans by car</span><b id="kmCar">0</b></div><div class="t"><i id="kbCar" style="background:#d9822b"></i></div></div>
+  <div class="meter"><div><span>Fans by car</span><b id="kmCar">0</b></div><div class="t"><i id="kbCar" style="background:#e09a2b"></i></div></div>
   <div class="meter"><div><span>Cars with a parking space</span><b id="kmPark">0</b></div><div class="t"><i id="kbPark" style="background:#6b7280"></i></div></div>
-  <div class="tlegend"><span class="tl-t"><i style="background:#2b5da0;height:5px;width:16px;border-radius:3px"></i>train</span><span class="tl-t"><i style="background:#2b5da0;height:8px;width:8px;border-radius:50%"></i>fan walking from the train</span><span><i style="background:#d9822b;height:8px;width:8px;border-radius:50%"></i>car</span><span><i style="background:#3f9c5a"></i>roads OK</span><span><i style="background:#e0a100"></i>busy</span><span><i style="background:#b3001e"></i>jammed</span></div>
+  <div class="tlegend"><span class="tl-t"><i style="background:#2b5da0;height:5px;width:16px;border-radius:3px"></i>train</span><span class="tl-t"><i style="background:#2b5da0;height:8px;width:8px;border-radius:50%"></i>fan walking from the train</span><span><i style="background:#e09a2b;height:8px;width:8px;border-radius:50%"></i>car</span><span><i style="background:#3f9c5a"></i>roads OK</span><span><i style="background:#e09a2b"></i>busy</span><span><i style="background:#b3001e"></i>jammed</span></div>
   <div class="verdict" id="kickV"></div>
   <details class="gdset"><summary>Change the game</summary>
     <label class="gds"><span>Fans</span><input type="range" id="gdSeats" min="50000" max="80000" step="1000"><b id="gdSeatsV"></b></label>
@@ -276,7 +276,7 @@ const src = (...k) => k.filter(x => SRC[x]).map(x => `<a href="${SRC[x][1]}" tar
 
 /* ---------- the proposed sites (facts as reported; centers placed on the map by hand) ---------- */
 const SITES = [
-  {id:"hammond", stand:"Next: the Bears finish checking two Wolf Lake sites. Indiana's governor wants a commitment; no decision date.", ask:"Food, hotel and admissions taxes plus toll road fees", taxes:"Indiana", kw:"Hammond|Wolf Lake|Indiana", name:"Hammond, Wolf Lake", c:"#c8102e", ll:[-87.5010, 41.6652], rot:20, where:"Hammond, Indiana", acres:null,
+  {id:"hammond", stand:"Next: the Bears finish checking two Wolf Lake sites. Indiana's governor wants a commitment; no decision date.", ask:"Food, hotel and admissions taxes plus toll road fees", taxes:"Indiana", kw:"Hammond|Wolf Lake|Indiana", name:"Hammond, Wolf Lake", c:"#c8354a", ll:[-87.5010, 41.6652], rot:20, where:"Hammond, Indiana", acres:null,
    who:"The Bears", status:"The Bears' focus; due diligence on two sites near Wolf Lake",
    facts:["The Bears' board voted in June 2026 to advance a stadium in Northwest Indiana; the team calls Hammond its focus.",
      "Two sites near Wolf Lake are under study: the Wolf Lake Terminals industrial site west of the Skyway, and Lost Marsh Golf Course, built on old industrial fill. The pin is on Lost Marsh (1001 129th St.); no final site has been picked.",
@@ -284,7 +284,7 @@ const SITES = [
      "On Nov. 7, 2026, Indiana Gov. Braun urged the Bears to “fully commit” to Hammond and said it is “nearly time” for the state to move on to other projects. The Bears said they remain committed and expect talks with both states in the coming weeks."],
    money:["The Bears say they'd put about $2 billion of private money into a stadium.", "The authority would be paid for by a Lake and Porter county food and beverage tax, a Lake County hotel tax, a Hammond admissions tax and renegotiated toll road fees.", "The Bears wouldn't pay property taxes on the site. Taxes from game days would go to Indiana, not Illinois or Chicago."],
    src:["fox59", "getin", "st27", "si1107", "cbs"]},
-  {id:"arlington", stand:"Illinois' stadium law was signed Dec. 15. Next: Arlington Heights sets up an authority and makes the Bears an offer.", ask:"Roads and infrastructure; no total published", taxes:"Arlington Heights and Illinois", kw:"Arlington", name:"Arlington Park", c:"#7a4bb3", ll:[-88.0062, 42.0915], rot:0, where:"Arlington Heights, Illinois", acres:326,
+  {id:"arlington", stand:"Illinois' stadium law was signed Dec. 15. Next: Arlington Heights sets up an authority and makes the Bears an offer.", ask:"Roads and infrastructure; no total published", taxes:"Arlington Heights and Illinois", kw:"Arlington", name:"Arlington Park", c:"#2f8f8a", ll:[-88.0062, 42.0915], rot:0, where:"Arlington Heights, Illinois", acres:326,
    who:"The Bears (they own it)", status:"One of the Bears' two options",
    facts:["The Bears bought the former Arlington International Racecourse, 326 acres, for $197.2 million in 2023.", "The 2022 master plan put a 120-acre stadium district on the west side and a mixed-use district on the rest, next to the existing Metra Arlington Park station."],
    money:["The Bears said the stadium structure itself wouldn't need public money; they've asked for help with roads and utilities.", "Illinois' new stadium law (House Bill 881, signed Dec. 15, 2026) lets a Cook County town of 70,000 or more, such as Arlington Heights, set up an authority that owns the stadium, so it would pay no property taxes; the team would pay to build it.", "Leaving Soldier Field early would leave the stadium's debt with Chicago taxpayers (see Soldier Field)."],
@@ -433,34 +433,34 @@ async function initMap(){
   // land that fits
   map.addSource("land", {type:"geojson", data:{type:"FeatureCollection", features:LAND.parts.map((p, i) => ({type:"Feature", id:i, properties:{a:p[0]}, geometry:{type:"Polygon", coordinates:p[3]}}))}});
   { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d");   // diagonal amber hatch, so it never reads as parkland
-    g.fillStyle = "rgba(224,161,0,.16)"; g.fillRect(0, 0, 16, 16); g.strokeStyle = "rgba(196,128,0,.75)"; g.lineWidth = 2;
+    g.fillStyle = "rgba(224,161,0,.16)"; g.fillRect(0, 0, 16, 16); g.strokeStyle = "rgba(224,154,43,.75)"; g.lineWidth = 2;
     for (const o of [-16, 0, 16]){ g.beginPath(); g.moveTo(o, 16); g.lineTo(o + 16, 0); g.stroke(); }
     map.addImage("hatch", g.getImageData(0, 0, 16, 16), {pixelRatio:2}); }
   map.addLayer({id:"land", type:"fill", source:"land", layout:{visibility:"none"}, paint:{"fill-pattern":"hatch", "fill-opacity":0.9}});
-  map.addLayer({id:"land-l", type:"line", source:"land", layout:{visibility:"none"}, paint:{"line-color":"#c48000", "line-width":["interpolate", ["linear"], ["zoom"], 9, 0.5, 14, 1.4]}});
+  map.addLayer({id:"land-l", type:"line", source:"land", layout:{visibility:"none"}, paint:{"line-color":"#b8761a", "line-width":["interpolate", ["linear"], ["zoom"], 9, 0.5, 14, 1.4]}});
   // rail
   if (NET){
-    const lines = [...NET.lLines.map(l => ({...l, k:"L"})), ...NET.metraLines.map(l => ({...l, k:"M", color:"#6b7280"})), ...NET.southShore.lines.map(l => ({...l, k:"S", color:"#d9822b"}))];
+    const lines = [...NET.lLines.map(l => ({...l, k:"L"})), ...NET.metraLines.map(l => ({...l, k:"M", color:"#6b7280"})), ...NET.southShore.lines.map(l => ({...l, k:"S", color:"#e09a2b"}))];
     map.addSource("rail", {type:"geojson", data:{type:"FeatureCollection", features:lines.flatMap(l => l.paths.map(p => ({type:"Feature", properties:{c:l.color || "#555", k:l.k}, geometry:{type:"LineString", coordinates:p}})))}});
     map.addLayer({id:"rail", type:"line", source:"rail", paint:{"line-color":["get", "c"], "line-width":["interpolate", ["linear"], ["zoom"], 9, 1, 14, 3], "line-opacity":0.75}});
   }
   // selected stadium, its walk ring, nearby parking and hotels, a reference district, game-day dots
   for (const id of ["ring", "near", "ref", "fp", "fans", "heat", "sites"]) map.addSource(id, {type:"geojson", data:{type:"FeatureCollection", features:[]}});
   map.addLayer({id:"ring", type:"line", source:"ring", paint:{"line-color":"#2b5da0", "line-width":1.4, "line-dasharray":[2, 2]}});
-  map.addLayer({id:"ref", type:"fill", source:"ref", paint:{"fill-color":["match", ["get", "t"], "parking", "#9aa3ad", "stadium", "#c8102e", "#6b7280"], "fill-opacity":["match", ["get", "t"], "parking", 0.45, 0.35]}});
-  map.addLayer({id:"ref-l", type:"line", source:"ref", paint:{"line-color":["match", ["get", "t"], "stadium", "#c8102e", "#6b7280"], "line-width":1.2}});
-  map.addLayer({id:"near", type:"circle", source:"near", paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 11, 2.5, 15, 6], "circle-color":["match", ["get", "t"], "hotel", "#7a4bb3", "lot", "#6b7280", "#1a1d21"], "circle-stroke-color":"#fff", "circle-stroke-width":1}});
+  map.addLayer({id:"ref", type:"fill", source:"ref", paint:{"fill-color":["match", ["get", "t"], "parking", "#9aa3ad", "stadium", "#c8354a", "#6b7280"], "fill-opacity":["match", ["get", "t"], "parking", 0.45, 0.35]}});
+  map.addLayer({id:"ref-l", type:"line", source:"ref", paint:{"line-color":["match", ["get", "t"], "stadium", "#c8354a", "#6b7280"], "line-width":1.2}});
+  map.addLayer({id:"near", type:"circle", source:"near", paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 11, 2.5, 15, 6], "circle-color":["match", ["get", "t"], "hotel", "#2f8f8a", "lot", "#6b7280", "#1a1d21"], "circle-stroke-color":"#fff", "circle-stroke-width":1}});
   map.addLayer({id:"heat", type:"heatmap", source:"heat", paint:{"heatmap-weight":["get", "n"], "heatmap-radius":["interpolate", ["linear"], ["zoom"], 8, 18, 14, 50], "heatmap-opacity":0.7}});
   map.addSource("traffic", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
   setTimeout(() => { try { map.moveLayer("traffic", "trains-case"); } catch (e) {} }, 0);
   map.addSource("trains", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
   map.addLayer({id:"trains-case", type:"line", source:"trains", layout:{"line-cap":"round"}, paint:{"line-color":"#fff", "line-width":["interpolate", ["linear"], ["zoom"], 9, 6, 14, 12]}});
   map.addLayer({id:"trains", type:"line", source:"trains", layout:{"line-cap":"round"}, paint:{"line-color":"#2b5da0", "line-width":["interpolate", ["linear"], ["zoom"], 9, 4, 14, 9]}});
-  map.addLayer({id:"traffic", type:"line", source:"traffic", layout:{"line-cap":"round"}, paint:{"line-color":["step", ["get", "v"], "#3f9c5a", 0.7, "#e0a100", 1, "#d9531e", 1.4, "#b3001e"], "line-width":["interpolate", ["linear"], ["zoom"], 9, ["case", ["==", ["get", "mw"], 1], 3, 1.6], 14, ["case", ["==", ["get", "mw"], 1], 8, 4]], "line-opacity":0.85}});
+  map.addLayer({id:"traffic", type:"line", source:"traffic", layout:{"line-cap":"round"}, paint:{"line-color":["step", ["get", "v"], "#3f9c5a", 0.7, "#e09a2b", 1, "#d9531e", 1.4, "#b3001e"], "line-width":["interpolate", ["linear"], ["zoom"], 9, ["case", ["==", ["get", "mw"], 1], 3, 1.6], 14, ["case", ["==", ["get", "mw"], 1], 8, 4]], "line-opacity":0.85}});
   map.addLayer({id:"fp", type:"fill-extrusion", source:"fp", paint:{"fill-extrusion-color":["get", "c"], "fill-extrusion-height":["get", "h"], "fill-extrusion-base":["get", "b"], "fill-extrusion-opacity":0.95}});
-  map.addLayer({id:"fans", type:"circle", source:"fans", paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 9, 2.6, 11, 3.6, 15, 6], "circle-stroke-color":"#fff", "circle-stroke-width":0.8, "circle-color":["match", ["get", "m"], "t", "#2b5da0", "#d9822b"], "circle-opacity":0.85}});
+  map.addLayer({id:"fans", type:"circle", source:"fans", paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 9, 2.6, 11, 3.6, 15, 6], "circle-stroke-color":"#fff", "circle-stroke-width":0.8, "circle-color":["match", ["get", "m"], "t", "#2b5da0", "#e09a2b"], "circle-opacity":0.85}});
   map.addSource("under", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
-  map.addLayer({id:"under", type:"line", source:"under", paint:{"line-color":"#c8102e", "line-width":2, "line-opacity":0.9}}, "fp");
+  map.addLayer({id:"under", type:"line", source:"under", paint:{"line-color":"#c8354a", "line-width":2, "line-opacity":0.9}}, "fp");
   map.addLayer({id:"sites", type:"circle", source:"sites", paint:{"circle-radius":["case", ["get", "on"], 10, 7], "circle-color":["get", "c"], "circle-stroke-color":"#fff", "circle-stroke-width":2.5,
     "circle-opacity":["interpolate", ["linear"], ["zoom"], 12.5, 1, 13.6, ["case", ["get", "on"], 0.15, 1]], "circle-stroke-opacity":["interpolate", ["linear"], ["zoom"], 12.5, 1, 13.6, ["case", ["get", "on"], 0.15, 1]]}});
   if (ownDomain()) map.addLayer({id:"sites-t", type:"symbol", source:"sites", layout:{"text-field":["get", "n"], "text-font":["Noto Sans Bold"], "text-size":12.5, "text-offset":[0, 1.3], "text-anchor":"top"}, paint:{"text-color":"#1a1d21", "text-halo-color":"#fff", "text-halo-width":1.6}});
@@ -522,7 +522,7 @@ function underCheck(){
 function clearStadium(){ UNDER = null; if (map.getSource("under")) map.getSource("under").setData({type:"FeatureCollection", features:[]}); for (const id of ["fp", "ring", "near", "ref"]) map.getSource(id).setData({type:"FeatureCollection", features:[]}); }
 function legend(){
   const lg = $("legend");
-  lg.innerHTML = '<button type="button" class="lgbtn" aria-expanded="false">Map key</button>' + '<span class="lgland"><i style="background:repeating-linear-gradient(135deg,rgba(196,128,0,.8) 0 2px,rgba(224,161,0,.18) 2px 6px);border:1px solid #c48000"></i>Land that fits a stadium</span><span><i style="background:#7a4bb3;border-radius:50%"></i>Hotel</span><span><i style="background:#6b7280;border-radius:50%"></i>Parking lot</span><span><i style="border:1.5px dashed #2b5da0;background:none;border-radius:50%"></i>15-minute walk</span>';
+  lg.innerHTML = '<button type="button" class="lgbtn" aria-expanded="false">Map key</button>' + '<span class="lgland"><i style="background:repeating-linear-gradient(135deg,rgba(224,154,43,.8) 0 2px,rgba(224,161,0,.18) 2px 6px);border:1px solid #b8761a"></i>Land that fits a stadium</span><span><i style="background:#2f8f8a;border-radius:50%"></i>Hotel</span><span><i style="background:#6b7280;border-radius:50%"></i>Parking lot</span><span><i style="border:1.5px dashed #2b5da0;background:none;border-radius:50%"></i>15-minute walk</span>';
   lg.querySelector(".lgbtn").onclick = () => { const o = lg.classList.toggle("open"); lg.querySelector(".lgbtn").setAttribute("aria-expanded", String(o)); };
 }
 

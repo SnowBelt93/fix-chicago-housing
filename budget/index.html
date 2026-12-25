@@ -143,7 +143,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .melist em{font-style:normal;font-weight:600;white-space:nowrap} .melist small{color:var(--sc-mute);margin-left:4px}
 .seats{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin:8px 0 10px;max-width:520px}
 .seats i{aspect-ratio:1;border-radius:50%;background:#d6dbe1}
-.seats i.y{background:var(--sc-green)} .seats i.n{background:var(--sc-hard)} .seats i.m{background:#e8b23a}
+.seats i.y{background:var(--sc-c-main)} .seats i.n{background:var(--sc-c-red)} .seats i.m{background:var(--sc-c-amber)}
 .vtally{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:4px 0}
 .vtally.ok{color:var(--sc-green)} .vtally.bad{color:var(--sc-hard)}
 .vwhy{font-size:13.5px;color:var(--sc-ink2);margin:6px 0 0;padding-left:18px} .vwhy li{margin:3px 0}
@@ -217,7 +217,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 .from{display:flex;align-items:center;gap:8px;padding:12px 14px 4px;font-size:13px;font-weight:600;color:var(--sc-mute)}
 .from .seg2{flex:1;display:flex;margin:0}html body .from .seg2 button{flex:1 1 auto;padding:0 6px !important;font-size:13px !important;white-space:nowrap}
 .twh{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;font-weight:600;margin:14px 0 0;text-align:center}
-.twh span:first-child{color:var(--sc-navy)}.twh span:last-child{color:#b07a1f}
+.twh span:first-child{color:var(--sc-navy)}.twh span:last-child{color:#95600f}
 .tws h3{font-size:13px;color:var(--sc-mute);font-weight:600;margin:14px 0 2px}
 .tw{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;column-gap:4px;row-gap:3px;width:100%;padding:8px 6px;border-radius:10px;cursor:pointer;border-top:1px solid var(--sc-line)}
 .tw:hover{background:#f3f6fa}.tw:focus-visible{outline:2px solid var(--sc-navy)}
@@ -247,6 +247,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 </section>
 <main>
   <section class="opt" aria-label="Your options">
+    <h2 class="bigh step"><i>1</i>Pick your fixes</h2>
     <div class="cats" role="tablist" id="tabs" aria-label="Kinds of options"></div>
     <div class="levers" id="levers"></div>
   </section>
@@ -257,7 +258,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <button class="sc-btn sc-primary" id="finish">See the picture</button>
   </aside></div>
   <section class="wide" aria-label="What your budget does">
-    <h2 class="bigh">What your budget does</h2>
+    <h2 class="bigh step" id="step2"><i>2</i><span class="hasplan">See what they do</span><span class="noplan">Need somewhere to start? Try a challenge</span></h2>
     <section class="card" id="extraCard" hidden>
       <h2 id="exH">Your extra money <button class="ib" id="exInfo" aria-label="How this is estimated">i</button></h2>
       <p class="sub" id="exSub"></p>
@@ -302,7 +303,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
       <p class="missay" id="misSay" aria-live="polite"></p>
     </section>
     </div>
-    <h2 class="bigh">The city's money</h2>
+    <h2 class="bigh step"><i>3</i>Compare it with the real thing</h2>
     <div class="group" id="gCity">
     <div class="sc-seg gtabs" role="tablist" aria-label="The city's money"><button role="tab" aria-selected="true" data-c="twoCard">Two plans</button><button role="tab" aria-selected="false" data-c="whereCard">Where it goes</button><button role="tab" aria-selected="false" data-c="cmpCard">Departments</button><button role="tab" aria-selected="false" data-c="histCard">Since 2011</button></div>
     <section class="card" id="twoCard">
@@ -349,6 +350,12 @@ const ROUND = 2.5;                         // the pieces of the Mayor's and the 
 const LEVY = 1874.1;                       // city property tax levy 2027, $M, net of abatements (sum of "Property Tax Levy" lines, 2027 Budget Recommendations revenue data)
 const CITY_SHARE_BILL = 4457 / 5;          // median Chicago residential bill $4,457 (Cook County Treasurer, tax year 2024); the city's part is about one-fifth (2027 Budget Overview)
 const S = {
+  bga1209:["BGA and Civic Federation memo on the 2027 budget (Dec. 9, 2026)", "https://www.bettergov.org/2026/12/09/bga-civic-federation-urgent-balanced-budget-2027/"],
+  wttw1231:["WTTW: what changed in the 2026 budget (Dec. 31, 2025)", "https://news.wttw.com/2025/12/31/chicago-s-2026-budget-takes-effect-forcing-chicagoans-pay-more-shopping-bags-uber-rides"],
+  ey:["Ernst & Young report for the City of Chicago (Oct. 2025, via WTTW)", "https://news.wttw.com/sites/default/files/article/file-attachments/ErnstYoungReport.pdf"],
+  cfcuts:["Civic Federation: which cuts didn't make the cut (Nov. 2025)", "https://civicfed.org/sites/default/files/2025-11/FY2026%20Efficiencies%20Report%20with%20Chart_0.pdf"],
+  mhse:["CBS Chicago: the clinic plan and its 2027 funding gap", "https://www.cbsnews.com/chicago/news/mayor-johnson-public-mental-health-center"],
+  care:["MindSite News: what a bigger CARE program would cost", "https://mindsitenews.org/?p=12299"],
   forecast:["2027 Budget Forecast and Overview (City of Chicago)", "https://www.chicago.gov/content/dam/city/depts/obm/2027_Budget/Budget_Recommendation/2027_Budget_Overview/2027_Budget_Overview%20(1).pdf"],
   wttw1216:["WTTW: How the 2027 budget debate got here (Dec. 16, 2026)", "https://news.wttw.com/2026/12/16/how-mayor-brandon-johnson-and-his-foes-lost-control-debate-over-chicago-s-2027-budget"],
   bga1222:["BGA and Civic Federation: the Council plan, piece by piece (Dec. 22, 2026)", "https://www.bettergov.org/2026/12/22/bga-civfed-response-to-budget-accountability-caucus-budget-proposal/"],
@@ -408,7 +415,7 @@ const S = {
   sp_watch:["The Center Square: S&P put Chicago on CreditWatch in November (Dec. 8, 2026)", "https://yournews.com/2026/12/08/7299415/chicagoans-will-feel-delayed-pinch-of-credit-downgrades/"],
   fitch:["CBS Chicago: Fitch downgrades Chicago to BBB+ (Feb. 2026)", "https://www.cbsnews.com/chicago/news/chicago-credit-rating-downgraded-operating-deficits"],
   wttw26:["WTTW: Council approves 2026 budget, 30–18 (Dec. 20, 2025)", "https://news.wttw.com/2025/12/20/city-council-votes-30-18-approve-final-part-2026-budget-will-mayor-veto-it"],
-  tf:["Chicago Financial Future Task Force, interim report (Sept. 2025)", "https://www.ingame.com/wp-content/uploads/2025/09/68c9742e20efecbd01ee5692_CFFTF_Interim-Report_2025.pdf"],
+  tf:["Chicago Financial Future Task Force, interim report (Sept. 2025)", "https://cdn.prod.website-files.com/68bb0c7a3993328cb1f875a6/68c9742e20efecbd01ee5692_CFFTF_Interim%20Report_2025.pdf"],
   tfip:["Illinois Policy on the task force's options (Sept. 2025)", "https://www.illinoispolicy.org/?p=76385"],
   tffinal:["Sun-Times: task force final report, June 2026", "https://chicago.suntimes.com/city-hall/2026/06/25/mayor-financial-task-force-chicago-fiscal-outlook-downtown-congestion-fee-service-tax"],
   hotel:["City of Chicago: Hotel Accommodations Tax", "https://chicago.gov/city/en/depts/fin/supp_info/revenue/tax_list/hotel_accommodationstax.html"],
@@ -493,7 +500,7 @@ const L = [
   {id:"bonds", g:"one", kind:"one", who:"future", t:"Borrow for police misconduct settlements", type:"sw", amt:266, mayor:1, info:"Sell bonds instead of paying settlements this year. The Mayor cut the amount from $480 million to $350 million on Dec. 11, which leaves $130 million to pay in 2028; the Council majority's plan keeps the $350 million. The BGA and Civic Federation say $220 million of it is borrowing for everyday costs. Future taxpayers repay it with interest; 2026 already borrowed $283 million for settlements.", pro:["Spreads a big one-time cost over years"], con:["Borrowing to pay bills that come every year", "Interest makes it cost more in the end"], s:["forecast", "trib1211", "bga1222"]},
   {id:"pens", g:"one", kind:"one", who:"future", t:"Skip the extra pension payment", type:"opts", opts:[["Make it", 0], ["Half", 162.2], ["Skip it", 324.3]], mayor:0,
    info:"This skips the extra pension payment the city chose to make on top of what the law requires. Under its own 2022 policy the city pays extra into the pensions beyond what state law requires: $364 million planned for 2027, of which $324.3 million comes from the main budget (the part this tool counts). When the Mayor proposed cutting it for 2026, S&P lowered the city's outlook and the Council restored it. Skipping payments is how the pension hole was dug. <a href=\"/pensions/\">See how long the pensions take to fix</a>.", pro:["Frees up to $324 million in the main budget this year"], con:["The pension debt grows, and costs more later", "Ratings agencies treat it as a warning sign"], s:["fc27", "release", "budgit"]},
-  {id:"garb", g:"else", sub:"The city could do it", kind:"rec", who:"home", t:"Garbage fee that covers the cost", type:"opts", opts:[["$9.50 today", 0], ["Phase in", 19.6], ["Full cost", 296.9]], mayor:0,
+  {id:"garb", g:"else", sub:"The city could do it", kind:"rec", who:"home", t:"Garbage fee that covers the cost", type:"opts", opts:[["$9.50 today", 0], ["Phase in", 19.6], ["Full cost", 296.9], ["Drop the fee", -60]], ord:[3, 0, 1, 2], mayor:0,
    info:"Chicago charges $9.50 a month per home for city pickup; the fee brings in about $60 million and doesn't cover the cost. Los Angeles, Philadelphia, Phoenix and San Antonio charge more. Task force estimates for 2026.", s:["tf", "tfip"]},
   {id:"ride", g:"else", sub:"The city could do it", kind:"rec", who:"cons", t:"Bigger rideshare surcharge downtown and at the airports", type:"opts", opts:[["No", 0], ["Low", 26], ["High", 103]], mayor:0, info:"A larger congestion fee on Uber and Lyft trips in busy zones. Task force estimate.", s:["tf"]},
   {id:"pilot", g:"else", sub:"The city could do it", kind:"rec", who:"biz", t:"Ask big nonprofits to pay in lieu of taxes", type:"sw", amt:52, mayor:0,
@@ -548,11 +555,28 @@ const L = [
   {id:"trims", g:"dept", sub:"Savings ideas", kind:"rec", who:"svc", t:"Smaller cuts in the Council's plan", type:"sw", amt:8.3, mayor:0, council:1, info:"Fleet tracking devices ($1.7M), World Business Chicago ($1.6M), Animal Care and Control ($0.9M) and three Council committees (about $0.6M). The last $3.5 million isn't itemized: it's what's left of the plan's $113.9 million in cuts after every piece the BGA and WTTW describe.", s:["bga1222", "wttw1221"]},
   {id:"smt", g:"one", kind:"one", who:"none", t:"Spend the social media tax's savings on libraries", type:"sw", amt:30.8, mayor:0, council:1, info:"How the Council majority restored the library money it had cut: $27.1 million the city saved from its 2026 social media tax, which is being challenged in court, plus $3.7 million of TIF surplus. The savings would be nearly gone after 2027.", s:["bga1222"]},
   {id:"coff", g:"add", sub:"In the Council's plan", kind:"cost", who:"none", t:"A Council budget office and 13 firefighter jobs", type:"sw", amt:4, mayor:0, council:1, info:"An independent office to check the Mayor's numbers, and 13 Fire Department jobs the Mayor's December plan would close.", s:["bga1222", "cbs1221"]},
+  /* Dec. 25, 2026: more options. Task force = its 2026 estimates (interim report, Sept. 2025); EY = first-year figures from the city's Ernst & Young report (Oct. 2025) */
+  {id:"groc", g:"tax", sub:"Taxes on what people buy", kind:"rec", who:"cons", t:"Bring back the 1% grocery tax", type:"sw", amt:40, mayor:0, council:0, info:"Illinois ended its 1% grocery tax on Jan. 1, 2026 and let towns keep their own. More than half did; Chicago didn't. It would bring in about $80 million a year, but the Oct. 1 deadline for a January start has passed, so 2027 would get half a year: about $40 million.", pro:["Steady money: people buy food in good years and bad", "Suburban shoppers pay it too"], con:["Costs most families about $115 a year", "Takes a bigger share of a small paycheck"], s:["bga1209", "wttw1231"]},
+  {id:"water", g:"tax", sub:"Taxes on what people buy", kind:"rec", who:"cons", t:"Bottled water tax", type:"opts", opts:[["5¢ today", 0], ["8¢ a bottle", 8.4], ["15¢ a bottle", 27.9]], mayor:0, council:0, info:"The tax has been 5¢ a bottle since 2008. Eight cents would catch it up with inflation. Task force estimates.", pro:["Less plastic", "Tap water stays free of it"], con:["Hits homes that buy bottled water because of lead pipes"], s:["tf"]},
+  {id:"fees2", g:"tax", sub:"Fees and old bills", kind:"rec", who:"biz", t:"Raise business and building fees that haven't kept up", type:"opts", opts:[["No", 0], ["With inflation", 3.8], ["Match the highest big city", 21.4]], mayor:0, council:0, info:"Ten fees added together: the limited business license, zoning reviews and certificates, canopy, dumpster, barricade and sign permits, food inspections and street parking permits for work crews. The first choice raises each for inflation; the second matches the most expensive comparable city. Driveway permits are left out because the Mayor's plan already raises them.", pro:["The people using a service pay for it"], con:["Small shops and small builders feel it most"], s:["tf"]},
+  {id:"cafe", g:"tax", sub:"Fees and old bills", kind:"rec", who:"biz", t:"Charge restaurants more for sidewalk seating", type:"sw", amt:3.1, mayor:0, council:0, info:"The sidewalk cafe fee has been $600 since 2000. This would charge by the square foot instead: $25, $12 or $5, depending on the neighborhood.", pro:["Public sidewalk, public rent"], con:["Could mean fewer outdoor tables"], s:["tf"]},
+  {id:"fines2", g:"tax", sub:"Fees and old bills", kind:"rec", who:"biz", t:"Bigger fines for building, food and recycling violations", type:"opts", opts:[["No", 0], ["With inflation", 1.5], ["Match the highest big city", 5.3]], mayor:0, council:0, info:"Fines for breaking the building code, failing a food inspection and not recycling. The low choice is closer to what other big cities charge on average.", s:["tf"]},
+  {id:"layers", g:"dept", sub:"Savings ideas", kind:"rec", who:"workers", t:"Fewer managers", type:"opts", opts:[["No", 0], ["Halfway in 2027", 18.5], ["All of it", 37]], mayor:0, council:0, info:"Many city managers oversee one to three people; six to eight is typical. The city's consultant put the savings from fewer layers at $37 million a year, but over a few years, not right away. Halfway is our assumption for 2027.", pro:["Saves without cutting front-line work"], con:["Slow: jobs close as people leave or move"], s:["ey", "cfcuts"]},
+  {id:"civil", g:"dept", sub:"Savings ideas", kind:"rec", who:"city", t:"Civilians do police and fire desk jobs", type:"sw", amt:7.4, mayor:0, council:0, info:"Officers and firefighters now fill some office jobs. Civilians cost less, about $89,000 a year less per fire department job. First-year savings of $3.7 million in each department, growing to about $155 million over ten years.", pro:["Puts officers back on the street"], con:["Moves jobs between unions, which takes bargaining"], s:["ey"]},
+  {id:"traf", g:"dept", sub:"Savings ideas", kind:"rec", who:"city", t:"Traffic aides, not police overtime, direct traffic", type:"sw", amt:4.3, mayor:0, council:0, info:"Hire traffic aides for games, parades and rush hour instead of paying officers overtime. $4.3 million the first year, $84 million over ten.", s:["ey"]},
+  {id:"rtw", g:"dept", sub:"Savings ideas", kind:"rec", who:"workers", t:"Help injured workers back to work sooner", type:"sw", amt:10, mayor:0, council:0, info:"Lighter duties for city workers on workers' compensation while they recover, which most big employers offer. The city's consultant estimated $10 million a year.", s:["ey", "cfcuts"]},
+  {id:"tele", g:"dept", sub:"Savings ideas", kind:"rec", who:"city", t:"A nurse by phone for minor 911 calls", type:"sw", amt:2.5, mayor:0, council:0, info:"Calls for minor and long-term health problems go to a hospital nurse line instead of an ambulance. Net of $200,000 in training. The fire union would have to agree.", s:["tf"]},
+  {id:"resale", g:"state", sub:"Needs a state law", kind:"rec", who:"cons", t:"Tax the markup on resold tickets", type:"sw", amt:35, mayor:0, council:0, info:"Fans pay the 9% amusement tax on a ticket's first sale. On StubHub and similar sites the markup and fees largely escape it. State law limits the city here, so Springfield would have to change it. Task force estimate: $35 to $38 million.", s:["tf"]},
+  {id:"deliv", g:"state", sub:"Needs a state law", kind:"rec", who:"cons", t:"A fee on home deliveries", type:"opts", opts:[["No", 0], ["10¢ each", 6.1], ["50¢ each", 30.4]], mayor:0, council:0, info:"A small charge on each package or meal delivered. Colorado and Minnesota have a statewide one. Task force estimates.", pro:["Delivery vans wear out streets and block lanes"], con:["Falls on people who can't get to a store"], s:["tf"]},
+  {id:"p911", g:"state", sub:"Needs a state law", kind:"rec", who:"cons", t:"Prepaid phones pay the same 911 fee", type:"sw", amt:12.5, mayor:0, council:0, info:"Phone plans pay $5 a month toward 911. Prepaid phones pay a percentage that comes to less.", con:["Prepaid customers tend to earn less"], s:["tf"]},
+  {id:"robot", g:"state", sub:"Needs a state law", kind:"rec", who:"biz", t:"License driverless taxis", type:"sw", amt:34.5, mayor:0, council:0, info:"Permits for companies like Waymo, after subtracting the Uber and Lyft taxes the city would lose. Illinois would have to allow driverless taxis first. The task force's first-year estimate, and a guess about a business that isn't here yet.", con:["Drivers would lose work"], s:["tf"]},
+  {id:"clinic", g:"add", sub:"Ideas from other cities", kind:"cost", who:"none", t:"Open more city mental health clinics", type:"sw", amt:19.8, mayor:0, council:0, info:"Chicago has closed 14 of its 19 city-run clinics since 1989 and reopened a few lately. A city working group's plan to keep expanding was short $19.8 million for 2027.", pro:["Free care close to home"], con:["Hard to find enough therapists to hire"], s:["mhse"]},
+  {id:"care", g:"add", sub:"Ideas from other cities", kind:"cost", who:"none", t:"Send health workers, not police, to mental health calls day and night", type:"opts", opts:[["No", 0], ["Around the clock", 7], ["With more teams", 16.8]], mayor:0, council:0, info:"CARE teams of mental health workers and medics answer some 911 calls during the day. Denver, Albuquerque and others run bigger versions. The costs were relayed by a police district council from talks with the Mayor's office, so treat them as rough.", s:["care"]}
 ];
-const WHO = {home:["Homeowners and renters", "#2b5da0"], biz:["Businesses and institutions", "#6a4fb0"], cons:["Shoppers, visitors and riders", "#b07a1f"], drive:["Drivers", "#9a5b3f"],
-  city:["City government (efficiency)", "#1f7a45"], workers:["City workers", "#3d8f8a"], svc:["City services", "#c0392b"], state:["The state budget", "#7d8a99"],
-  mid:["People earning under $200,000", "#4d7fc0"], rich:["People earning over $200,000", "#1b3f73"], cushion:["The city's reserves", "#c9a227"],
-  future:["Future taxpayers", "#cf4a63"], risk:["A bet on the economy", "#76838f"], none:["Money already in hand", "#5a8ccb"], growth:["New homes and residents", "#5a8f3c"]};
+const WHO = {home:["Homeowners and renters", "#2b5da0"], biz:["Businesses and institutions", "#2f8f8a"], cons:["Shoppers, visitors and riders", "#e09a2b"], drive:["Drivers", "#b8761a"],
+  city:["City government (efficiency)", "#5d6c7c"], workers:["City workers", "#8a97a6"], svc:["City services", "#c8354a"], state:["The state budget", "#b3bdc7"],
+  mid:["People earning under $200,000", "#7fa3d1"], rich:["People earning over $200,000", "#1d4580"], cushion:["The city's reserves", "#a9c3e6"],
+  future:["Future taxpayers", "#8e2337"], risk:["A bet on the economy", "#c3cbd4"], none:["Money already in hand", "#a9c3e6"], growth:["New homes and residents", "#57b0ab"]};   // residents blue, shoppers and drivers amber, business teal, City Hall gray, services red
 /* departments: what each does (for the (i)) and how they're grouped; dollars come from the budget data */
 const DEPT_INFO = {"57":"Patrol, detectives and 911 response. About 93% of its money pays people, so cuts mean fewer officers or less overtime.",
   "59":"Firefighting and ambulances. Staffing per truck is set by contract, so cuts mean fewer companies or slower response.",
@@ -636,16 +660,20 @@ function dNote(d, p, n){ return p ? `${p < 0 ? "About " + n.toLocaleString("en-U
 function balance(){ const box = $("levers"), G = [...box.children], two = matchMedia("(min-width:1181px)").matches && G.length > 1; if (!two) return; const col = [0, 1].map(() => Object.assign(document.createElement("div"), {className:"col"})), h = [0, 0], put = [[], []];
   G.map((g, i) => [g.offsetHeight, i]).sort((a, b) => b[0] - a[0]).forEach(([v, i]) => { const k = h[0] <= h[1] ? 0 : 1; h[k] += v + 14; put[k].push(i); }); if (put[1].includes(0)) put.reverse(); put.forEach((q, k) => q.sort((a, b) => a - b).forEach(i => col[k].append(G[i]))); box.append(...col); }
 { const q = matchMedia("(min-width:1181px)"); q.addEventListener("change", () => renderLevers()); }
+/* long groups open with the four biggest options plus anything already picked; the rest wait behind one button */
+const OPENG = new Set(), bigOf = l => l.type === "opts" ? Math.max(...l.opts.map(o => Math.abs(o[1]))) : l.type === "sw" ? Math.abs(l.amt) : 1e4;
+function shortList(sb, ls){ const k = tab + "|" + sb; if (ls.length < 7 || OPENG.has(k)) return ls.map(leverHtml).join("");
+  const top = new Set([...ls].sort((a, b) => bigOf(b) - bigOf(a)).slice(0, 4)), show = ls.filter(l => top.has(l) || amt(l)); return show.map(leverHtml).join("") + `<button type="button" class="moreg" data-g="${k}">${ls.length - show.length} more</button>`; }
 function renderLevers(){
   homesOpts();
   let h = "";
   const LS = L.filter(l => l.g === tab && !l.gone), subs = [...new Set(LS.map(l => l.sub))];   // new options join their heading
-  for (const sb of subs){ const ls = LS.filter(l => l.sub === sb); h += `<div class="grp${ls.some(l => l.type === "income") && ls.length === 1 ? " all" : ""}">${sb ? subh(sb) : ""}${ls.map(leverHtml).join("")}</div>`; }
+  for (const sb of subs){ const ls = LS.filter(l => l.sub === sb); h += `<div class="grp${ls.some(l => l.type === "income") && ls.length === 1 ? " all" : ""}">${sb ? subh(sb) : ""}${shortList(sb, ls)}</div>`; }
   if (tab === "dept"){
     if (!DATA) h += `<div class="grp"><p class="lead">Loading departments…</p></div>`;
     else for (const [g, ids] of DGROUPS){ const ds = ids.map(deptById).filter(d => d && corp27(d) >= 4); h += `<div class="grp">${subh(g)}${ds.map(deptHtml).join("")}</div>`; }
   }
-  $("levers").innerHTML = h; balance();
+  $("levers").innerHTML = h; balance(); $("levers").querySelectorAll(".moreg").forEach(b => b.onclick = () => { OPENG.add(b.dataset.g); renderLevers(); });
   $("levers").querySelectorAll(".lv[data-id]").forEach(el => {
     const l = L.find(x => x.id === el.dataset.id);
     el.querySelector(".pick")?.addEventListener("click", () => { const was = openL === l.id; openL = was ? null : l.id; $("levers").querySelectorAll(".lv").forEach(x => { const o = !was && x === el; x.classList.toggle("open", o); x.querySelector(".pick")?.setAttribute("aria-expanded", o); }); });
@@ -787,7 +815,7 @@ function drawBridge(T){ const {last, once} = laid(); Bridge.draw($("scene"), {ne
 new ResizeObserver(() => drawBridge(totals())).observe($("scene"));
 new IntersectionObserver(([e]) => $("bar").classList.toggle("past", !e.isIntersecting && e.boundingClientRect.top < 0), {rootMargin:"-120px 0px 0px"}).observe(document.querySelector(".hero"));
 $("mini").onclick = () => $("resCard").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
-function renderResult(){
+function renderResult(){ { const t = totals(); document.body.classList.toggle("blank", !t.rec && !t.one && !t.cost && !t.back); } 
   const T = totals(), left = T.left;
   const none = !(T.rec + T.one + T.cost);
   $("verdict").textContent = none ? "Every fix lowers the bridge. Close it." : left > 0.05 ? "The budget has to balance before the Council can pass it." :
@@ -813,7 +841,7 @@ function renderPlanks(T, none){
 /* where the 2027 Corporate Fund goes */
 let DATA = null;
 const FIXED = new Set(["Pensions", "Employee health care and benefits", "Debt payments", "Settlements and judgments"]);
-const HALLC = ["#2b5da0", "#6d7884", "#c0392b", "#8f9aa5", "#d59a34", "#3d8f8a", "#5a8f3c", "#7b5aa6", "#e07a8b", "#aeb7c0", "#41b6e6", "#7f8b97", "#b07a1f", "#1b3f73"];
+const HALLC = ["#2b5da0", "#7fa3d1", "#c8354a", "#8a97a6", "#e09a2b", "#2f8f8a", "#57b0ab", "#1d4580", "#e58a97", "#c3cbd4", "#a9c3e6", "#5d6c7c", "#b8761a", "#8e2337"];
 function renderWhere(){
   const rows = DATA.corp27, tot = rows.reduce((t, r) => t + r[1], 0), raw = rows.map(r => 100 * r[1] / tot), n = raw.map(Math.floor); let rest = 100 - n.reduce((a, b) => a + b, 0);
   raw.map((v, i) => [v - n[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => n[i]++);

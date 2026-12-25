@@ -76,3 +76,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:20px;padding:18p
   .bigh{font-size:22px;margin-top:10px}.nexty{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px}.nexty b{font-size:15px !important}.nexty span{font-size:12px}.nb{height:74px}.twb{height:84px}
 }
 @media (prefers-reduced-motion:reduce){ .bflag,.boat,.pl1,.lv.open .ctl.opts{animation:none} .track i,.cat :is(img,canvas){transition:none} }
+/* three steps, and nothing to read before there is a plan */
+.bigh.step{display:flex;align-items:center;gap:12px}.bigh.step i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sc-navy);color:#fff;font:600 17px/32px var(--sc-font);text-align:center;letter-spacing:0}
+.opt > .bigh.step{margin:4px 0 14px}.noplan{display:none}.blank .noplan{display:inline}.blank .hasplan{display:none}
+html body.blank #gMean > :not(#misCard){display:none !important}html body.blank #gMean > #misCard{display:block !important}
+.moreg{display:block;width:100%;text-align:left;font:600 14px/1.4 var(--sc-font);color:var(--sc-navy);background:none;border:0;border-top:1px solid var(--sc-line);padding:13px 0 4px;cursor:pointer;min-height:44px}.moreg:hover{text-decoration:underline}
