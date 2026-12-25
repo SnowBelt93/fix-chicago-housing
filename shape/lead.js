@@ -13,8 +13,8 @@
   }
   window.scDates = function(){
     if (top){ const s = document.getElementById("stA"); if (s) s.hidden = false; }
-    const e = document.getElementById("dts"); if (!e || !D.length) return;
-    e.innerHTML = D.slice(0, 4).map(x => `<a href="${esc(x.p)}"${x.k <= 7 ? ' class="soon"' : ""}><span class="n">${x.k ? x.k + `<small>${x.k === 1 ? "day" : "days"}</small>` : "Today"}</span><b>${esc(x.n)}</b><span class="x">${esc(x.c)}.</span></a>`).join("");
+    const e = document.getElementById("dts"); if (!e || !D.some(x => x !== top)) return;
+    e.innerHTML = D.filter(x => x !== top || !box).slice(0, 4).map(x => `<a href="${esc(x.p)}"${x.k <= 7 ? ' class="soon"' : ""}><span class="n">${x.k ? x.k + `<small>${x.k === 1 ? "day" : "days"}</small>` : "Today"}</span><b>${esc(x.n)}</b><span class="x">${esc(x.c)}.</span></a>`).join("");
     document.getElementById("dates").hidden = false;
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", window.scDates) : window.scDates();

@@ -196,8 +196,8 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
 </main>
 <div class="rest" id="rest">
   <section class="rc" id="voteCard"><h2>Vote for the best spot</h2><p>One vote per person a day.</p><ul class="vl" id="picks"></ul><p class="small" id="voteTot"></p><button class="sc-btn" type="button" id="heatBtn" aria-pressed="false">Show where people dropped their own pins</button></section>
-  <section class="rc"><h2>All the sites, side by side</h2><p>Every site is measured the same way.</p><div class="tw"><table class="cmp" id="cmp"></table></div></section>
-  <section class="rc"><h2>What does a stadium do for a city?</h2><p>Less than its backers say, by most of the research.</p><div class="myths" id="myths"></div><p class="src" id="mythsrc"></p>
+  <section class="rc"><h2>All the sites, side by side</h2><div class="tw"><table class="cmp" id="cmp"></table></div></section>
+  <section class="rc"><h2>What does a stadium do for a city?</h2><div class="myths" id="myths"></div><p class="src" id="mythsrc"></p>
     <details><summary>Why not just build on the lake?</summary><div id="lakeCard"></div></details>
     <details><summary>How we measure, and sources</summary><div id="how"></div></details></section>
 </div>
@@ -962,7 +962,7 @@ function renderVotes(){
   rows.push({id:"pin", name:pin ? "My own pin" : "Your own spot", n:(d.sites || {}).pin || 0, why:!pin ? "Drop a pin on the map first" : !pinOk() ? "Your pin needs land big enough for a stadium" : ""});
   rows.sort((a, b) => b.n - a.n);
   $("picks").innerHTML = rows.map(r => `<li data-id="${r.id}"${mine === r.id ? ' class="mine"' : ""}><img src="${thumb(r.id)}" alt="" loading="lazy"><span><button type="button" class="nm">${esc(r.name)}</button>${r.why ? `<span class="why">${esc(r.why)}</span>` : ""}<div class="bar"><i style="width:${r.n / top * 100}%"></i></div></span><b class="pc">${tot ? Math.round(r.n / tot * 100) + "%" : "–"}</b><button type="button" class="sc-btn vbtn"${(r.id === "pin" && !pinOk()) || (mine && mine !== r.id) ? " disabled" : ""}>${mine === r.id ? "Voted" : "Vote"}</button></li>`).join("");
-  $("voteTot").textContent = VOTES ? (tot ? `${fmt(tot)} vote${tot === 1 ? "" : "s"} so far.` : "No votes yet. Be the first.") + (mine ? " You voted today; vote again tomorrow." : "") : "Votes are counted on the live site.";
+  $("voteTot").textContent = VOTES ? (tot ? `${fmt(tot)} vote${tot === 1 ? "" : "s"} so far.` : "No votes yet. Be the first.") + (mine ? " You voted today; vote again tomorrow." : "") : "";
   $("picks").querySelectorAll("li").forEach(li => { const id = li.dataset.id;
     li.querySelector(".nm").onclick = () => { toMap(); id !== "pin" ? openSite(id) : pin ? openPin() : startPin(); };
     li.querySelector(".vbtn").onclick = () => { if (myVote() !== id) pickIt(id); }; });

@@ -571,7 +571,7 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
     <div class="vhead">
       <button class="navback" type="button" id="shareBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
       <h1>Share and save</h1>
-      <p>Send your plan, print it, or keep versions to compare.</p>
+      
     </div>
     <div class="vbody">
       <button type="button" class="btn big dark" id="shareLink">Copy a link to this plan</button>
@@ -629,7 +629,7 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
     <div class="vhead">
       <button class="navback" type="button" id="saveBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
       <h1>Who gets a faster trip</h1>
-      <p>Everything in your plan, together.</p>
+      
     </div>
     <div class="vbody"><div class="savebox" id="savePlan"></div></div>
   </section>
@@ -638,7 +638,7 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
     <div class="vhead">
       <button class="navback" type="button" id="fundBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
       <h1>Who pays, and when</h1>
-      <p>What your plan would cost each level of government, and when each line could open.</p>
+      
     </div>
     <div class="vbody" id="fundBody"></div>
   </section>
@@ -647,7 +647,7 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
     <div class="vhead">
       <button class="navback" type="button" id="cmpBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
       <h1>Compare plans</h1>
-      <p>Save versions of your plan, then put any two side by side.</p>
+      
     </div>
     <div class="vbody" id="cmpBody"></div>
   </section>
@@ -2409,7 +2409,7 @@ function setStartTab(t){
 let freshQ = "";
 function renderFresh(){
   const el = $("freshBox"); if (!el) return;
-  if (!FRESH || !NET){ el.innerHTML = NET ? `<button type="button" class="freshcta" id="freshGo"><b>Start from scratch</b><span>Switch off today's L, Metra and buses, keep what you want, and build your own system</span></button>` : ""; const g = $("freshGo"); if (g) g.onclick = () => setFresh(true); return; }
+  if (!FRESH || !NET){ el.innerHTML = NET ? `<button type="button" class="freshcta" id="freshGo"><b>Start from scratch</b><span>Switch off today's network and build your own</span></button>` : ""; const g = $("freshGo"); if (g) g.onclick = () => setFresh(true); return; }
   const on = FRESH.on, sw = (r, label, color, sub) => `<div class="frow"><span class="fdot" style="--c:${color}"></span><span class="fname"><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span><button type="button" class="sw" role="switch" aria-checked="${on.has(r)}" aria-label="${esc(label)}" data-r="${esc(r)}"></button></div>`;
   const busOn = NET.bus.filter(b => on.has("cta:" + b.id)).length, q = freshQ.toLowerCase();
   const buses = NET.bus.filter(b => !q || (b.short + " " + b.name).toLowerCase().includes(q)).sort((a, b) => (parseInt(a.short) || 999) - (parseInt(b.short) || 999) || a.short.localeCompare(b.short));
@@ -2626,7 +2626,7 @@ function renderNITA(){
 }
 function renderMyLines(){
   const el = $("myLines"), mine = lines.filter(L => !L.preset && !(L.type === "metra" && PRESETS.some(P => P.metra === L.line)));
-  if (!mine.length){ el.innerHTML = `<span class="sec">Your lines</span><p class="tlede">Lines you draw show up here, each with a switch to turn it on or off.</p>`; return; }
+  if (!mine.length){ el.innerHTML = ""; return; }
   evaluate();
   el.innerHTML = `<span class="sec">Your lines</span><div class="plist">` + mine.map(L => `<div class="prow"><button type="button" class="pt" data-id="${L.id}"><b>${esc(L.name)}</b><span>${L.type === "metra" ? "Metra upgrade" : MODES[L.mode].name} · ${miFmt(L.len || 0)} mi${!L.off && !L.waiting && L.riders != null ? " · " + num(L.type === "metra" ? (L.riders[0] + L.riders[1]) / 2 : L.riders) + " riders" : ""}</span></button><button type="button" class="sw" role="switch" aria-checked="${!L.off}" aria-label="${esc(L.name)}" data-id="${L.id}"></button></div>`).join("") + `</div>`;
   for (const b of el.querySelectorAll(".pt")) b.onclick = () => openLine(lines.find(L => L.id === b.dataset.id));

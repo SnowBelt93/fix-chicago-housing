@@ -356,7 +356,7 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
 .pis{margin-top:16px} .city:not(.zoom) .pis{display:none} .pi{animation:hhin .5s .25s cubic-bezier(.2,.8,.2,1) both}
 .city :is(.pi,.lead) a.bigbtn{background:#fff !important;color:var(--sc-navy2,#1d4580) !important;border-color:#fff !important}
 /* The rest of the page is a sheet that slides up over the picture; its top edge shows so people know to scroll. */
-.below{position:relative;z-index:1;margin-top:-24px;background:var(--sc-page,#e9f2f7);border-radius:26px 26px 0 0;box-shadow:0 -10px 36px rgba(10,20,44,.22)} .below::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#c3cad2;margin:0 auto;position:relative;top:11px} .below > .band:first-of-type{padding-top:32px} .below .band{background:none;border:0;padding-block:30px}
+.below{position:relative;z-index:1;margin-top:-24px;background:var(--sc-page,#e9f2f7);border-radius:26px 26px 0 0;box-shadow:0 -22px 30px -14px rgba(10,20,44,.26)} .below::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#c3cad2;margin:0 auto;position:relative;top:11px} .below > .band:first-of-type{padding-top:32px} .below .band{background:none;border:0;padding-block:30px}
 .veil{position:absolute;inset:0;background:#0a142c;opacity:0;pointer-events:none;z-index:4}
 .free{margin:0;padding:0 24px 40px;text-align:center;font-size:14px;color:var(--sc-ink2)}
 .city :focus-visible{outline:3px solid #41b6e6;outline-offset:2px}
@@ -394,7 +394,7 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
 .story .stt h2{font-size:clamp(26px,2.8vw,34px)}
 @media (max-width:860px){.mst{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mst a{padding:0 14px 16px}.mst :is(img,canvas){width:calc(100% + 28px);margin:0 -14px 12px;aspect-ratio:1200/620}.mst b{font-size:17px}.mst span{font-size:14px;line-height:1.35;display:block}}
 .lead .why{margin:14px 0 0;max-width:27em;color:#fff;font-size:18px;line-height:1.45;font-weight:500;text-wrap:pretty}.lead .btns2{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:20px}.lead .btns2 .bigbtn{margin-top:0}.lead .btns2 a.al{color:#fff;font-weight:600;font-size:16px;text-underline-offset:3px}
-.dts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.dts a{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--sc-line);border-radius:18px;padding:18px 20px;color:var(--sc-ink);text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}.dts .n{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}.dts .n small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--sc-ink2);margin-left:5px}.dts b{font-size:17px;line-height:1.25;letter-spacing:-.01em}.dts span.x{font-size:14px;line-height:1.45;color:var(--sc-ink2)}.dts a.soon .n{color:#c40025}
+.dts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.dts a{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--sc-line);border-radius:18px;padding:18px 20px;color:var(--sc-ink);text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}.dts .n{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}.dts .n small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--sc-ink2);margin-left:5px}.dts b{font-size:17px;line-height:1.25;letter-spacing:-.01em}.dts span.x{font-size:14px;line-height:1.45;color:var(--sc-ink2)}.dts a.soon .n{color:#c40025}
 @media (hover:hover){.dts a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 18px rgba(43,93,160,.14)}}@media (max-width:1000px){.dts{grid-template-columns:1fr 1fr}}@media (max-width:640px){.lead .why{font-size:16.5px;margin-top:12px}.lead .btns2{margin-top:16px}.dts{grid-template-columns:1fr;gap:10px}.dts a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:3px 14px;padding:15px 16px}.dts .n{grid-row:1/3;font-size:32px}.dts .n small{display:block;margin:4px 0 0;font-size:13px}.dts b{font-size:16.5px}}
 </style>
 </head>
@@ -424,7 +424,7 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
   </section>
   <script src="/shape/live.js"></script><script src="/shape/home.js"></script>
   <div class="below" id="below">
-  <section class="band datesb" id="dates" aria-labelledby="dtH" hidden><div class="wrap"><div class="sh"><h2 id="dtH">What’s about to be decided</h2><a href="/progress/decisions/">All of them, with meeting dates</a></div><div class="dts" id="dts"></div></div></section>
+  <section class="band datesb" id="dates" aria-labelledby="dtH" hidden><div class="wrap"><div class="sh"><h2 id="dtH">What’s about to be decided</h2></div><div class="dts" id="dts"></div></div></section>
   <section class="band yw" id="ywSec" aria-labelledby="ywH"><div class="wrap">
     <div class="sh"><h2 id="ywH">What’s happening near you</h2><span id="ywNote"></span></div>
     <div id="yw"><div class="ywcard"><p class="ywlede">Loading…</p></div></div>
@@ -441,12 +441,11 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
   </div></section>
   <!--/story-->
   <section class="band alt" aria-labelledby="weekH"><div class="wrap">
-    <div class="sh"><h2 id="weekH">This week in Chicago</h2><span id="weekNote">What changed since you last looked</span></div>
+    <div class="sh"><h2 id="weekH">This week in Chicago</h2><span id="weekNote"></span></div>
     <div class="wnews" id="wkNews"></div>
     <p class="wmore"><a href="/news/">All Chicago planning news</a></p>
   </div></section>
   <div class="wrap"><div data-ad="home"></div></div>
-  <p class="free">Free, no sign-up. Every number has a source.</p>
   </div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
@@ -538,7 +537,7 @@ loadPlans();
   const last = a => (a.name || "").split(",")[0].trim();
   function ask(){
     note.textContent = "";
-    box.innerHTML = '<div class="ywcard"><p class="ywlede">One address shows your ward, your zoning, nearby permits and help you can apply for.</p><div id="ywPick"></div></div>';
+    box.innerHTML = '<div class="ywcard"><p class="ywlede">See your ward, zoning, nearby permits and help you can apply for.</p><div id="ywPick"></div></div>';
     S.picker(document.getElementById("ywPick"), show, "Look it up");
   }
   async function show(n, addr){

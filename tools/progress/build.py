@@ -918,7 +918,7 @@ DECISIONS = [
   {'slug': 'city-budget-2027', 'vote': '2026-12-29', 'what': 'Deadline', 'mon': 'DEC', 'd': '29', 'checked': 'Dec. 25, 2026',
    'lead': 21, 'big': 'Chicago has {n} to pass a budget.', 'last': 'Chicago has to pass a budget today.', 'cta': 'See both plans',
    'name': 'The 2027 city budget', 'card': 'The Mayor and a Council majority each have a plan, and neither has passed',
-   'h1': 'The City Council has until Dec. 29 to pass a 2027 budget. The Mayor and a Council majority each have a plan. Neither has passed.',
+   'h1': 'The Mayor and a Council majority each have a plan. Neither has passed, and the deadline is Dec. 29.',
    'who': 'The Mayor proposes the budget and the City Council passes it. It takes 26 of the 50 alderpeople’s votes.',
    'tiles': [('28 of 34', 'votes on Dec. 23 to skip the usual steps and vote on the majority’s plan. It failed'), ('26', 'votes to pass a budget. It takes 34 to override a veto'), ('30,000+', 'city workers would go unpaid in a shutdown')],
    'sides': [('The Mayor’s revised plan', ['New on Dec. 24: raises the lease tax by 16.25%, about half of the 33% he had asked for. The full plan hasn’t been published, so the rest of this list is his Dec. 11 version', 'Drops the $25-a-month tax on big employers (Dec. 11)', 'Raised the tax on leased equipment and cloud software from 15% to 20%, about $214 million a year, with breaks for city-permitted events and for businesses under $2 million in sales', 'Raises the city’s tax on Uber and Lyft trips from $1.13 to $1.55', 'Borrows $351 million for police settlements, down from $481 million', 'Cuts 159 positions to save about $10 million']),
@@ -1057,12 +1057,12 @@ def decisions_index():
     grid = lambda L: f'<div class="strip c{3 if len(L) % 3 == 0 or len(L) == 1 else 2}">' + ''.join(map(dmini, L)) + '</div>'
     M = meetings(); rows = ''.join(f'<li data-date="{iso}"><b>{d}</b><span>{h}</span><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{a}</span></li>' for iso, d, h, n, a, u in M[:14])
     cards = (dwide(dated[0]) if dated else '') + (f'<section class="blk"><h2>After that</h2>{grid(dated[1:])}</section>' if dated[1:] else '') + (f'<section class="blk"><h2>Waiting for a vote date</h2>{grid(wait)}</section>' if wait else '')
-    cards += (card('Meetings where it happens', 'Anyone can watch, speak or send a comment. Pulled from the City Clerk’s calendar every day.', f'<ul class="mtg">{rows}</ul><p class="fine"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
+    cards += (card('Meetings where it happens', 'Anyone can watch, speak or send a comment.', f'<ul class="mtg">{rows}</ul><p class="fine"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
     cards += (f'<section class="blk"><h2>Decided</h2>{grid(shut)}</section>' if shut else '')
     n = {1: 'One vote', 2: 'Two votes', 3: 'Three votes', 4: 'Four votes', 5: 'Five votes', 6: 'Six votes', 7: 'Seven votes', 8: 'Eight votes'}.get(len(opn), f'{len(opn)} votes')
     h1 = f'{n} that will change Chicago, and how to have a say before each one.'
     body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › Decisions coming up</p><h1>What’s about to be decided?</h1><p class="sc-lede">{h1}</p></div>{art("decisions")}</div>'
-            f'{cards}<p class="fine note">Bills in Springfield have their own page: <a href="/progress/springfield/">In Springfield ›</a></p>')
+            f'{cards}<p class="fine note"><a href="/progress/springfield/">Bills in Springfield ›</a></p>')
     return page('decisions', 'Decisions coming up', h1, body)
 def home_dates():
     """The home page's copy of these dates (index.html, between <!--dates--> markers). shape/lead.js picks what to feature from the visitor's date."""
