@@ -1,7 +1,8 @@
 """The big projects on Progress, each in its real surroundings: the city around it in plain gray clay, the plan in color.
    python3.11 tools/art/projects.py <name|all> <outdir> [width samples]
+   python3.11 tools/art/projects.py <name|all> <outdir> parts        only what the page needs to raise the buildings: each planned building by itself, what stands in front of them, and the cleared site
 Two pictures from one camera, <name>-today.png and <name>-plan.png, plus <name>.json: every planned building's outline in picture pixels, so the page can
-raise them one after another (tools/mega/around.py has the surroundings, meta.json megaSites the plans, traced by tools/mega/build.py)."""
+raise them one after another, each from its own picture, back to front (Dec. 25, 2026: cutting them out of the finished picture put back roofs over front towers) (tools/mega/around.py has the surroundings, meta.json megaSites the plans, traced by tools/mega/build.py)."""
 import sys, os, math, json
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(H)); sys.path[:0] = [H, os.path.join(R, 'tools', 'mega')]
 import bpy, bmesh, kit, around as A
@@ -62,7 +63,7 @@ def scatter(g, step, keep=lambda x, y: True, n=900):
             x += step
         y += step
     return out[:n]
-def make(slug, out, W=1200, samples=48):
+def make(slug, out, W=1200, samples=48, parts=False):
     name, az, el, pad, pds = P[slug]; S = M[name]; HH = round(W * .66); kit.reset()
     B = [(Polygon([(b[0][i], b[0][i + 1]) for i in range(0, len(b[0]), 2)]).buffer(0), max(1, b[1]) * U, b[2], b[3] if len(b) > 3 else 1) for b in S['bld']]
     B = [(g.buffer(-.5, join_style=2) if any(o is not b and o[1] < b[1] and o[0].intersection(g).area > .7 * g.area for o in B) else g, h, u, ph) for b in B for g, h, u, ph in [b]]   # a tower steps in a hair from its base
@@ -110,6 +111,7 @@ def make(slug, out, W=1200, samples=48):
     def show(L, v):
         for o in L:
             if o: o.hide_render = not v
+    if parts: return pieces(slug, out, W, HH, cam, fwd, right, [(b, o) for b, o in zip([b for b in B if not (b[2] == 3 or (b[2] == 2 and slug == 'the-78'))], [o for o in new])], [q for q in now if q], [q for q in [O] + half if q], [lawn, tr], show)
     show(new + [lawn, tr], False); kit.render(os.path.join(out, slug + '-today.png'), W, HH, samples=samples, transparent=False)
     show(new + [lawn, tr], True); show([O, base] + half, False); kit.render(os.path.join(out, slug + '-plan.png'), W, HH, samples=samples, transparent=False)
     sc = bpy.context.scene; px = lambda x, y, z: (lambda v: [round(v.x * W, 1), round((1 - v.y) * HH, 1)])(w2c(sc, cam, Vector((x, y, z))))
@@ -118,6 +120,52 @@ def make(slug, out, W=1200, samples=48):
         if u == 3 or (u == 2 and slug == 'the-78'): continue
         q = max(A.polys(g), key=lambda q: q.area).simplify(.5); L = list(q.exterior.coords)[:-1]; p0 = px(*L[0], 0); p1 = px(*L[0], h); J.append([[v for c in L for v in px(*c, 0)], round(p0[1] - p1[1], 1), u, ph])
     json.dump(dict(w=W, h=HH, mile=round(402.3 / ww * W, 1), b=J), open(os.path.join(out, slug + '.json'), 'w'), separators=(',', ':'))
+def before(a, b, right, fwd):
+    """Which footprint is nearer the camera where the two overlap across the view: -1 a is behind, 1 a is in front, 0 they never cover each other."""
+    from shapely.geometry import LineString
+    r = lambda g: [Vector((x, y, 0)).dot(right) for q in A.polys(g) for x, y in q.exterior.coords]; ra, rb = r(a), r(b); lo, hi = max(min(ra), min(rb)), min(max(ra), max(rb)); v = 0
+    if hi - lo < .5: return 0
+    for k in range(9):
+        s = lo + (hi - lo) * (k + .5) / 9; L = LineString([tuple((right * s + fwd * t)[:2]) for t in (-6000, 6000)]); i, j = L.intersection(a), L.intersection(b)
+        if i.is_empty or j.is_empty: continue
+        d = lambda g: Vector((g.centroid.x, g.centroid.y, 0)).dot(fwd); v += 1 if d(i) < d(j) else -1
+    return (v > 0) - (v < 0)
+def pieces(slug, out, W, HH, cam, fwd, right, items, built, gone, late, show):
+    sc = bpy.context.scene; allo = [o for o in sc.objects if o.type == 'MESH']; px = lambda x, y, z: (lambda v: (v.x * W, (1 - v.y) * HH))(w2c(sc, cam, Vector((x, y, z)))); n = len(items); d = os.path.join(out, slug); os.makedirs(d, exist_ok=True)
+    # a tower on a base starts at the base's roof
+    base = [max((j for j in range(n) if j != i and items[j][0][1] < items[i][0][1] and items[j][0][0].intersection(items[i][0][0]).area > .7 * items[i][0][0].area), key=lambda j: items[j][0][1], default=None) for i in range(n)]
+    order, left = [], set(range(n)); behind = {i: set() for i in range(n)}                          # behind[i] = everything that has to be drawn before i
+    for i in range(n):
+        for j in range(i):
+            if base[i] == j or base[j] == i: k = 1 if base[i] == j else -1
+            else:
+                a, b = (base[i] if base[i] is not None else i), (base[j] if base[j] is not None else j); k = before(items[i][0][0], items[j][0][0], right, fwd) if a == b else before(items[a][0][0], items[b][0][0], right, fwd)
+            if k > 0: behind[i].add(j)
+            elif k < 0: behind[j].add(i)
+    while left:
+        free = [i for i in left if not behind[i] & left] or [max(left, key=lambda i: Vector((*items[i][0][0].centroid.coords[0], 0)).dot(fwd))]; i = max(free, key=lambda i: Vector((*items[i][0][0].centroid.coords[0], 0)).dot(fwd)); order.append(i); left.discard(i)
+    show(allo, False); J = []
+    for k, i in enumerate(order):
+        (g, h, u, ph), o = items[i]; z0 = items[base[i]][0][1] if base[i] is not None else 0
+        if z0: bpy.data.objects.remove(o); o = solids([(g, z0, h)], [m for m in bpy.data.materials if m.name.split('.')[0] == {0: 'home', 1: 'other', 2: 'anchor'}[u]][-1], f'q{i}'); items[i] = (items[i][0], o)
+        P = [px(x, y, z) for q in A.polys(g) for x, y in q.exterior.coords for z in (z0, h)]; x0, x1 = max(0, math.floor(min(p[0] for p in P)) - 2), min(W, math.ceil(max(p[0] for p in P)) + 2); y0, y1 = max(0, math.floor(min(p[1] for p in P)) - 2), min(HH, math.ceil(max(p[1] for p in P)) + 2)
+        if x1 - x0 < 3 or y1 - y0 < 3: continue
+        r = sc.render; r.use_border = True; r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / W, x1 / W, 1 - y1 / HH, 1 - y0 / HH
+        show([o], True); kit.render(os.path.join(d, f'{k}.png'), W, HH, samples=24, transparent=True); show([o], False)
+        q = max(A.polys(g), key=lambda q: q.area).simplify(.3); L = [px(x, y, z0) for x, y in list(q.exterior.coords)[:-1]]; J.append(dict(f=k, x=x0, y=y0, g=[round(v, 1) for c in L for v in c], h=round(L[0][1] - px(*q.exterior.coords[0], h)[1], 1), ph=ph, on=order.index(base[i]) if base[i] is not None else -1))
+    sc.render.use_border = False; sc.render.use_crop_to_border = False
+    rest = [o for o in sc.objects if o.type == 'MESH' and o not in [q for _b, q in items] and o not in gone and o not in late and not o.name.startswith('dirt')]; plan = [q for _b, q in items]
+    # what stands in front: the planned buildings in white with the city in black, less the same with the city hidden
+    def flat(v): m = bpy.data.materials.new('flat'); m.use_nodes = True; T = m.node_tree; e = T.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (v, v, v, 1); T.links.new(e.outputs[0], T.nodes['Material Output'].inputs[0]); return m
+    wh, bk = flat(1), flat(0); keepm = {o: o.data.materials[0] for o in rest + plan}; bg = sc.world.node_tree.nodes['Background']; e0 = bg.inputs[1].default_value; bg.inputs[1].default_value = 0
+    for o in plan: o.data.materials[0] = wh
+    for o in rest: o.data.materials[0] = bk
+    for name, vis in (('solo', False), ('seen', True)): show(plan, True); show(rest, vis); show([o for o in rest if o.name in ('land', 'water')], True); kit.render(os.path.join(d, name + '.png'), W, HH, samples=12, transparent=False)
+    for o, m in keepm.items(): o.data.materials[0] = m
+    bg.inputs[1].default_value = e0
+    if gone:                                                                                           # the site with today's buildings on it cleared
+        show(allo if 0 else [o for o in sc.objects if o.type == 'MESH'], True); show(plan + late + gone, False); kit.render(os.path.join(d, 'cleared.png'), W, HH, samples=40, transparent=False)
+    json.dump(J, open(os.path.join(d, 'parts.json'), 'w'), separators=(',', ':')); print('PARTS', slug, len(J), 'cleared' if gone else '', flush=True)
 if __name__ == '__main__':
     os.makedirs(sys.argv[2], exist_ok=True)
-    for s in (P if sys.argv[1] == 'all' else sys.argv[1].split(',')): make(s, os.path.abspath(sys.argv[2]), *(int(v) for v in sys.argv[3:5]))
+    for s in (P if sys.argv[1] == 'all' else sys.argv[1].split(',')): make(s, os.path.abspath(sys.argv[2]), parts=True) if sys.argv[3:4] == ['parts'] else make(s, os.path.abspath(sys.argv[2]), *(int(v) for v in sys.argv[3:5]))

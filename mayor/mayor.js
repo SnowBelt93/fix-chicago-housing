@@ -5,7 +5,7 @@
   const D = JSON.parse(document.getElementById("md").textContent), $ = id => document.getElementById(id), C = D.c, N = Object.fromEntries(C.map(c => [c[0], c])), O = Object.fromEntries(C.map((c, i) => [c[0], i])), J = Object.fromEntries(D.i.map(I => [I[0], I])), PH = matchMedia("(max-width:820px)"), CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])), nm = k => `<span translate="no">${esc(N[k][1])}</span>`, lname = k => N[k][1].split(" ").pop(), last = k => `<span translate="no">${esc(lname(k))}</span>`;
   const glue = (txt, tail) => { const w = String(txt).split(" "), z = w.pop(); return esc(w.join(" ")) + ` <span class="nb">${esc(z)}${tail}</span>`; };
-  const link = s => s.split(" ").map(s => `<a class="sl" href="${esc(D.s[s][1])}" target="_blank" rel="noopener" title="${esc(D.s[s][0])}" aria-label="Source: ${esc(D.s[s][0])}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg></a>`).join(""), PW = {M: "Mayor alone", C: "Needs Council", S: "Needs Springfield", B: "Another board", SV: "Needs Springfield and voters", CS: "Needs Council and Springfield"}, pw = t => PW[t] ? ` <span class="pw">${PW[t]}</span>` : "", ul = L => `<ul>${L.map(x => `<li>${glue(x[0], link(x[1]))}${pw(x[2])}</li>`).join("")}</ul>`;
+  const link = s => s.split(" ").map(s => `<a class="sl" href="${esc(D.s[s][1])}" target="_blank" rel="noopener" title="${esc(D.s[s][0])}" aria-label="Source: ${esc(D.s[s][0])}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg></a>`).join(""), ul = L => `<ul>${L.map(x => `<li>${glue(x[0], link(x[1]))}</li>`).join("")}</ul>`;
   const did = (k, i) => D.d[k].filter(x => i == null || x[0] === i), dl = L => `<ul>${L.map(x => `<li>${glue(x[1], link(x[2]))}</li>`).join("")}</ul>`, low = t => t.replace(/^(?!CTA)./, c => c.toLowerCase());
   const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? "," : "") + " and " + a[a.length - 1];
   const arrow = (u, t) => `<a class="sl" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Source: ${esc(t)}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg></a>`;
@@ -82,17 +82,6 @@
     $("ff").innerHTML = ["Everyone", "Gave to two or more", "Deals with City Hall"].map(t => `<button type="button">${t}</button>`).join(""); $("ff").querySelectorAll("button").forEach((b, i) => b.onclick = () => { flt = i; more = false; show(true); });
     $("fk").innerHTML = K.map(k => `<button type="button">${esc(k[0])}</button>`).join(""); $("fk").querySelectorAll("button").forEach((b, i) => b.onclick = () => { kind = i; more = false; show(true); }); $("fm").querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.v; more = false; show(true); });
     show(); if (!CALM && "IntersectionObserver" in window){ box.classList.add("wait"); const o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); box.classList.remove("wait"); } }, {threshold: .05}); o.observe(box); }
-  })();
-
-  /* ---- can a mayor do that: every promise, sorted by who has to say yes ---- */
-  (function(){
-    const box = $("ws"), out = $("wb"), has = (t, k) => t && (t === k || k !== "M" && k !== "G" && t.includes(k)), R = D.r.map(r => [...r, D.i.map(I => [I, C.flatMap(c => (I[3][c[0]] || []).filter(x => has(x[2], r[0])).map(x => [c[0], x]))]).filter(g => g[1].length)]); let at = 1;
-    function draw(move){
-      const [k, name, what, , G] = R[at]; box.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === at));
-      out.innerHTML = `<p class="ws1">${esc(what)}</p>` + G.map(([I, L]) => `<details class="wi"><summary>${ic(I)}<b>${esc(I[4])}</b><em>${L.length}</em></summary><ul>${[...new Set(L.map(y => y[0]))].map(c => `<li><b>${nm(c)}</b><div>${L.filter(y => y[0] === c).map(([, x]) => `<p>${glue(x[0], link(x[1]))}${x[2].length > 1 ? pw(x[2]) : ""}${x[3] ? `<small>${glue(x[3], arrow(x[4], "how this works"))}</small>` : ""}</p>`).join("")}</div></li>`).join("")}</ul></details>`).join("");
-      if (move && !CALM) out.querySelectorAll(".wi").forEach((e, i) => e.animate([{opacity: 0, transform: "translateY(8px)"}, {opacity: 1, transform: "none"}], {duration: 240, delay: i * 24, easing: "ease-out", fill: "backwards"}));
-    }
-    box.innerHTML = R.map(r => `<button type="button">${icon(r[3])}<b>${esc(r[1])}</b><span>${r[4].reduce((n, g) => n + g[1].length, 0)}</span></button>`).join(""); box.querySelectorAll("button").forEach((b, i) => b.onclick = () => { if (i !== at){ at = i; draw(true); } }); draw();
   })();
 
   /* ---- where gifts from people come from: one candidate or all 14, on a map of ZIP codes. Totals only ---- */

@@ -161,54 +161,6 @@ def ballot(x, y, z, w=3.0, h=3.6):
     zz = z + h * .5; a = box(x - w * .355, y - .13, zz - .02, w * .14, .06, .17, r, bevel=0); a.rotation_euler = (0, math.radians(45), 0); b = box(x - w * .225, y - .13, zz + .1, w * .3, .06, .17, r, bevel=0); b.rotation_euler = (0, math.radians(-52), 0)
 def m_vote(): tile(); walk(0, 0, T, T); ballotbox(); ballot(0, 0, 4.0)
 
-# who has to say yes to a promise (the mayor page's "Can a mayor do that?")
-def desk(x, y, w=6.0, d=2.6, h=2.3, c="#8a5a36"):
-    m, t = mat(c, rough=.5), mat("#a5713f", rough=.4); box(x, y, h, w, d, .3, t, bevel=.08); box(x, y - d / 2 + .25, .1, w - .5, .22, h, m, bevel=.05)
-    for s in (-1, 1): box(x + s * (w / 2 - .55), y, .1, .9, d - .4, h, m, bevel=.05)
-def pen(x, y, z):
-    cyl(x, y, z, .55, .22, mat("#26313d", rough=.3), verts=24, bevel=.04); o = cyl(x + .15, y, z + 1.0, .1, 2.1, mat("gold", rough=.3, metal=.6), verts=12, bevel=.02); o.rotation_euler = (0, math.radians(24), 0)
-def sheet(x, y, z, w=1.9, d=1.35, rot=0.0):
-    b = box(x, y, z, w, d, .05, mat("#fbfbf8", rough=.7), bevel=.01, rot=rot)
-    for k in range(3): box(x - .1, y + .32 - k * .3, z + .05, w * (.66 if k < 2 else .4), .07, .02, mat("#aab6c2", rough=.8), bevel=0, rot=rot)
-def w_mayor():
-    tile(); walk(0, 0, T, T); box(0, 3.5, .1, 3.0, .5, 5.8, mat("#7c2f2b", rough=.6), bevel=.5); box(0, 3.0, 2.2, 2.6, 1.6, .4, mat("#7c2f2b", rough=.6), bevel=.12)
-    import clay; clay.star(0, 3.18, 4.7, r=.62, m=mat("gold", rough=.3, metal=.6), thick=.12)
-    desk(0, 0, 7.2, 3.0); sheet(-.4, -.4, 2.62, 2.3, 1.6, .06); pen(2.4, .2, 2.62)
-    for x, c in ((-3.0, "#41b6e6"),): cyl(x, .7, 2.62, .32, .16, "steel", verts=20, bevel=.03); cyl(x, .7, 2.7, .06, 3.0, "steel", verts=8, bevel=0)
-    flag5(-3.0, .7, 4.5)
-def flag5(x, y, z, w=2.0, h=1.15):
-    """A plain white flag with two blue bars: no stars, so it isn't the city's."""
-    box(x + w / 2, y, z, w, .08, h, mat("#fbfbf8", rough=.7), bevel=.01)
-    for k in (.2, .72): box(x + w / 2, y - .02, z + h * k, w, .1, h * .14, mat("#41b6e6", rough=.6), bevel=0)
-def w_council():
-    tile(); walk(0, 0, T, T)
-    for r, (R, z, n) in enumerate(((2.5, .1, 5), (4.2, .55, 7))):
-        for k in range(n):
-            a = math.radians(8 + 164 * k / (n - 1)); x, y = R * math.cos(a), -1.5 + R * math.sin(a) * 1.02
-            fx, fy = x - .62 * math.cos(a), y - .62 * math.sin(a); person(x, y, ("navy", "star", "gold", "green", "#7a5ea8", "#5b6b7a")[(k * 2 + r) % 6], 1.5); box(fx, fy, .05, 1.35, .42, z + .85, mat("#a5713f", rough=.5), bevel=.06, rot=a - math.pi / 2)
-    lectern(0, -3.0, s=.72)
-def dome(x, y, z, r, m, g):
-    cyl(x, y, z, r, r * .75, m, verts=48, bevel=.05)
-    for k in range(14): a = k * math.tau / 14; cyl(x + math.cos(a) * r * 1.02, y + math.sin(a) * r * 1.02, z, r * .07, r * .75, m, verts=10, bevel=0)
-    cyl(x, y, z + r * .75, r * 1.12, r * .12, m, verts=48, bevel=.03); sphere(x, y, z + r * .86, r * .98, g, sub=5, sz=1.1); cyl(x, y, z + r * 1.85, r * .2, r * .4, m, verts=20, bevel=.02); sphere(x, y, z + r * 2.28, r * .2, g, sub=3); cyl(x, y, z + r * 2.4, .05, r * .95, "steel", verts=8, bevel=0)
-def w_state():
-    tile(); lawn(0, 0, T, T); walk(0, -3.4, 3.2, 3.0); w, g = mat("#eae4d6", rough=.7), mat("#9db7a6", rough=.45, metal=.25); gl = mat("#9fc7e2", rough=.15)
-    box(0, 1.0, 0, 8.6, 4.2, 2.6, w, bevel=.06); box(0, 1.0, 2.6, 8.9, 4.5, .3, w, bevel=.05); box(0, -.9, 0, 3.6, 1.6, 2.9, w, bevel=.05); pitched(0, -.9, 2.9, 4.0, 1.9, 1.0, w)
-    for x in (-1.35, -.45, .45, 1.35): cyl(x, -1.75, .3, .2, 2.4, w, verts=16, bevel=.02)
-    for k in range(3): box(0, -2.0 - k * .3, 0, 3.8, .4, .45 - k * .14, w, bevel=.02)
-    for x in (-3.5, -2.5, 2.5, 3.5): box(x, -1.12, .8, .55, .1, 1.1, gl, bevel=.02)
-    dome(0, 1.0, 2.9, 1.65, w, g)
-def w_board():
-    tile(); walk(0, 0, T, T); t = mat("#a5713f", rough=.4)
-    o = cyl(0, 0, 2.1, 3.0, .34, t, verts=64, bevel=.1); o.scale = (1.22, .78, 1); cyl(0, 0, .1, .7, 2.0, mat("#8a5a36", rough=.5), verts=24, bevel=.05)
-    for k in range(7):
-        a = math.radians(90 + k * 360 / 7); x, y = 4.25 * math.cos(a), 3.2 * math.sin(a); person(x, y, "star" if k in (1, 3, 6) else "navy", 1.5)      # seven seats, three in another color
-    for x, y, r in ((-1.7, .4, .3), (1.5, .6, -.3), (.1, -1.1, 0)): sheet(x, y, 2.45, 1.4, 1.0, r)
-def w_none():
-    """A signpost with nothing on its signs."""
-    tile(); lawn(0, 0, T, T); walk(0, -3.2, T, 2.2); cyl(0, .4, 0, .24, 8.0, "steel", verts=16, bevel=.02); sphere(0, .4, 8.1, .36, "ink", sub=3); blank(5.7, 1); blank(3.6, -1)
-def blank(z, s):
-    import clay; pts = [(-1.6 * s, .0), (2.6 * s, .0), (3.9 * s, .8), (2.6 * s, 1.6), (-1.6 * s, 1.6)]; o = clay.prism(pts if s > 0 else pts[::-1], 0, .42, mat("#d5dce3", rough=.6), bevel=.06); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, .1, z); return o
 def pin(x, y, z=.1, s=1.0, m="star"):
     r = mat(m, rough=.4); o = cyl(x, y, z, .02 * s, 2.2 * s, r, verts=40, bevel=0, r2=1.05 * s); sphere(x, y, z + 2.75 * s, 1.3 * s, r, sub=5); sphere(x, y - 1.02 * s, z + 3.0 * s, .52 * s, "white", sub=4)
 def m_from():
@@ -219,7 +171,7 @@ def m_from():
     pins()
 def pins(): pin(-2.4, .2, .3, 1.15); pin(2.5, 2.2, .3, .85, "navy"); pin(1.9, -2.6, .3, .85, "navy")
 
-ICONS = {k: v for k, v in list(globals().items()) if k[:2] in ("m_", "s_", "q_", "w_") and callable(v)}
+ICONS = {k: v for k, v in list(globals().items()) if k[:2] in ("m_", "s_", "q_") and callable(v)}
 if __name__ == "__main__":
     name, d = sys.argv[1], sys.argv[2]; size = int(sys.argv[3]) if len(sys.argv) > 3 else 256; os.makedirs(d, exist_ok=True); icons2.ICONS = ICONS
     for n in (ICONS if name == "all" else name.split(",")):
