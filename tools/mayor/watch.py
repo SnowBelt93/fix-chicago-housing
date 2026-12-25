@@ -5,7 +5,7 @@ count each paragraph once per site, and split its words between the issues whose
 short fingerprints of each paragraph, so tomorrow's run can tell what is new. Output: tools/raw/mayor/sites.json."""
 import hashlib, html, json, os, re, subprocess, sys, time, urllib.parse as U, urllib.request, urllib.robotparser
 from datetime import datetime, timezone, timedelta
-OUT = 'tools/raw/mayor/sites.json'; PAGES = 45; UA = 'Mozilla/5.0 (compatible; ShapeChicagoBot/1.0; +https://shapechicago.city/about/)'
+OUT = 'tools/raw/mayor/sites.json'; PAGES = 60; UA = 'Mozilla/5.0 (compatible; ShapeChicagoBot/1.0; +https://shapechicago.city/about/)'
 SITES = dict(kelly='https://johnkellyforchi.com/', giannoulias='https://alexiforchi.com/', brewer='https://mattbrewer.com/', wilson='https://williewilson2027.com/', quigley='https://www.quigleyforchicago.com/',
  johnson='https://brandonforchicago.com/', mendoza='https://susanamendoza.com/', nee='https://www.lisaneeforchicago.com/', quinlan='https://quinlanforchicago.com/', holberg='https://joeforchicago.com/',
  ma='https://zoemaformayor.com/', carter='https://dannicformayor.com/', cardenas='https://cardenas4chicago.com/')
@@ -24,7 +24,7 @@ K = dict(
 K = {k: re.compile(v, re.I) for k, v in K.items()}
 SKIP = re.compile(r'(/admin|/badges|/account|/dashboard|sign-?in|donat|contribut|volunteer|privacy|terms|login|cart|/tag/|/category/|/author/|/feed|/es/|/es$|espanol|/pl/|/zh/|wp-json|mailto:|tel:|\.(pdf|jpe?g|png|gif|svg|webp|mp4|mp3|zip|css|js|xml|ico)(\?|$))', re.I)
 
-ASIDE = re.compile(r'(news|press|event|endorse|update|blog|article|media|about|/bio|/meet-|accomplish|contact|get-involved|register|cookie|on-the-trail|/ask$|20\d\d|/[^/]*(-[^/]*){5,}$)', re.I)   # watched for changes, not counted; a long page name (six words or more) is an article
+ASIDE = re.compile(r'(news|press|event|endorse|update|blog|article|media|about|/bio|/meet-|accomplish|contact|get-involved|register|cookie|on-the-trail|/ask$|20\d\d|^/[^/]*(-[^/]*){5,}$)', re.I)   # watched for changes, not counted; a top-level page with a name of six words or more is an article
 
 def get(u):
     r = urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': 'text/html'}); q = urllib.request.urlopen(r, timeout=30)
