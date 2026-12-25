@@ -10,7 +10,7 @@
     const c = cv.getContext("2d"), r = Math.min(2, devicePixelRatio || 1), w = box.clientWidth, h = box.clientHeight; if (cv.width !== Math.round(w * r)){ cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
     const s = w / VB.width; c.setTransform(r * s, 0, 0, r * s, 0, 0); c.clearRect(0, 0, VB.width, VB.height);
     for (const p of P){ const a = t - p.t; if (a < 0) continue; const pop = Math.min(1, a / .12), big = a < .12 ? 1 + .7 * (1 - pop) : 1, R = Math.min(9, .9 + Math.sqrt(p.h) * .42) * big * (.4 + .6 * pop);
-      c.beginPath(); c.arc(p.x, p.y, R, 0, 7); c.fillStyle = a < 1 ? "rgba(228,0,43,.82)" : "rgba(26,29,33,.5)"; c.fill(); if (R > 2){ c.lineWidth = .5; c.strokeStyle = "#fff"; c.stroke(); } } }
+      c.beginPath(); c.arc(p.x, p.y, R, 0, 7); c.fillStyle = a < 1 ? "rgba(200,53,74,.88)" : "rgba(26,29,33,.5)"; c.fill(); if (R > 2){ c.lineWidth = .5; c.strokeStyle = "#fff"; c.stroke(); } } }
   function frame(now){ if (!t0) t0 = now; const N = P.n, t = Math.min(N, (now - t0) / 1300); draw(t); const i = Math.min(N - 1, Math.floor(t)); yr.textContent = P.y0 + i; tx.textContent = P.sum[i].toLocaleString("en-US") + " homes" + (i === N - 1 ? " so far" : ""); if (t < N) raf = requestAnimationFrame(frame); else stop(); }
   function stop(){ cancelAnimationFrame(raf); raf = 0; btn.innerHTML = PLAY; btn.setAttribute("aria-label", "Play again"); }
   async function go(){ if (raf){ stop(); return; }
@@ -20,5 +20,5 @@
         P.sort((a, b) => a.t - b.t); cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true"); box.appendChild(cv); } catch (e){ btn.disabled = false; tx.textContent = "The building list didn’t load. Try again."; return; } btn.disabled = false; }
     if (still){ draw(P.n); yr.textContent = P.y0 + "–" + (P.y0 + P.n - 1); return; }
     btn.innerHTML = STOP; btn.setAttribute("aria-label", "Stop"); t0 = 0; raf = requestAnimationFrame(frame); }
-  btn.addEventListener("click", go); addEventListener("resize", () => { if (P && !raf) draw(P.n); });
+  bar.style.cursor = "pointer"; bar.addEventListener("click", go); addEventListener("resize", () => { if (P && !raf) draw(P.n); });
 })();
