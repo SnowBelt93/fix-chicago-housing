@@ -14,152 +14,164 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.min.js"}}</script>
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
 <style>
-html,body{margin:0;height:100%;background:var(--sc-map);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
-#map{position:fixed;inset:var(--sc-head) 0 0 0}
-.panel{position:absolute;z-index:3;top:calc(var(--sc-head) + 14px);left:14px;bottom:14px;width:420px;background:#fff;border-radius:18px;box-shadow:var(--sc-shadow);display:flex;flex-direction:column;overflow:hidden}
-.ptop{padding:18px 20px 10px;border-bottom:1px solid var(--sc-line)}
-h1{font-size:24px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 4px}
-.lede{font-size:14px;line-height:1.45;color:var(--sc-ink2);margin:0 0 12px}
-.tabs{display:flex;gap:2px;padding:3px;background:var(--sc-seg);border-radius:14px}
-.tabs button{flex:1;font:600 13.5px var(--sc-font);border:0;background:transparent;color:var(--sc-ink2);padding:8px 4px;border-radius:11px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--sc-navy);color:#fff}
-.tabs button:not([aria-selected="true"]):hover{background:#e3e7ec;color:var(--sc-ink)}
-.scroll{overflow:auto;padding:14px 20px 22px;flex:1;overscroll-behavior:contain}
-.pane[hidden]{display:none}
-h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:4px 0 8px}
-h3{font-size:13px;font-weight:600;color:var(--sc-mute);margin:16px 0 8px}
-p{font-size:14px;line-height:1.5;color:var(--sc-ink2);margin:0 0 10px}
-.small{font-size:12.5px;color:var(--sc-mute);line-height:1.45}
-a{color:var(--sc-navy)}
-.sites{display:flex;flex-direction:column;gap:8px}
-.site{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;text-align:left;width:100%;font:inherit;padding:11px 12px;border:1px solid var(--sc-line);border-radius:14px;background:#fff;cursor:pointer;color:var(--sc-ink)}
-.site .dot{grid-row:1 / 3;width:12px;height:12px;border-radius:50%;background:var(--c,#2b5da0)}
-.site b{font-size:15px;font-weight:600}
-.site span:not(.dot){grid-column:2 / 4;font-size:12.5px;color:var(--sc-mute)}
-.site i{grid-row:1;grid-column:3;font-style:normal;font-size:12px;font-weight:600;color:var(--sc-mute);background:var(--sc-seg);border-radius:8px;padding:3px 7px}
-.site[aria-pressed="true"]{border-color:var(--sc-navy);box-shadow:inset 0 0 0 2px var(--sc-navy);background:#eef3fa}
-@media (hover:hover){ .site{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease} .site:not([aria-pressed="true"]):hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)} }
-.pinrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}
-.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sc-ink2);cursor:pointer}
-.chk input{width:16px;height:16px;accent-color:var(--sc-navy)}
-.back{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--sc-font);color:var(--sc-navy);background:none;border:0;padding:0;cursor:pointer;margin:0 0 10px}
-.dhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
-.dhead .dot{width:14px;height:14px;border-radius:50%;margin-top:6px;flex:none;background:var(--c,#2b5da0)}
-.dhead h2{margin:0}
-.who{font-size:13px;color:var(--sc-mute);margin:2px 0 0}
-.status{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:8px;background:var(--sc-warnbg);color:var(--sc-warn);margin-top:6px}
-.warnbox{background:#fdecef;border:1px solid #f4c3cc;color:#7d0016;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin:10px 0}
-.warnbox b{color:#a0001b}
-.okbox{background:var(--sc-greenbg);border:1px solid #cfe6d8;color:var(--sc-green);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin:10px 0}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tile{border:1px solid var(--sc-line);border-radius:12px;padding:10px 12px;position:relative}
-.tile b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
-.tile span{display:block;font-size:12.5px;color:var(--sc-mute);line-height:1.35;margin-top:3px}
-.tile .g{position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:50%}
-.tile .g.good{background:#2e8b57} .tile .g.mid{background:#d9a400} .tile .g.bad{background:#c8354a}
+html,body{margin:0;font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;height:100vh;height:100svh;min-height:600px;padding-top:var(--sc-head);box-sizing:border-box;overflow:hidden;background:var(--sc-map);display:block}
+#map{isolation:isolate;z-index:0;position:absolute;inset:var(--sc-head) 0 46px 0}
+.peek{position:absolute;z-index:4;left:0;right:0;bottom:0;height:46px;border:0;background:#fff;border-top:1px solid var(--sc-line);font:600 14.5px var(--sc-font);color:var(--sc-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+.peek svg{width:12px;height:8px;fill:none;stroke:var(--sc-navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:pk 1.8s ease-in-out infinite}
+@keyframes pk{50%{transform:translateY(3px)}}
+h1,h2,h3,p{margin:0}
+.btop{position:absolute;z-index:3;top:calc(var(--sc-head) + 14px);left:14px;width:420px;box-sizing:border-box;background:#fff;border-radius:18px;box-shadow:var(--sc-shadow);padding:16px 18px 14px;transition:opacity .25s ease,transform .25s ease}
+h1{font-size:25px;line-height:1.1;letter-spacing:-.02em;font-weight:600}
+.btop p{font-size:14px;line-height:1.4;color:var(--sc-ink2);margin:10px 0 8px}
+.wants{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.want{font:600 12.5px var(--sc-font);color:var(--sc-ink);background:#eef5fa;border:2px solid transparent;border-radius:14px;padding:4px 2px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;transition:background .15s,border-color .15s,transform .15s}
+.want :is(img,canvas){width:52px !important;height:46px !important;object-fit:contain;display:block}
+.want[aria-pressed="true"]{background:#dcecf8;border-color:var(--sc-navy)}
+@media (hover:hover){.want:hover{transform:translateY(-2px)}}
+/* the little domes on the map */
+.mk{width:0;height:0;position:relative}
+.mk .ln{position:absolute;left:0;top:0;height:2px;background:#1a1d21;opacity:.45;transform-origin:0 50%;border-radius:2px;pointer-events:none}
+.mk .pt{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#1a1d21;border:2px solid #fff;box-sizing:content-box;margin:-2px;pointer-events:none}
+.mk button{position:absolute;left:0;top:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-62% + var(--dy,0px)));background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:600 13px var(--sc-font);color:var(--sc-ink)}
+.mk button img{width:calc(68px * var(--s,1));height:auto;display:block;filter:drop-shadow(0 3px 4px rgba(20,40,60,.28));transition:width .45s cubic-bezier(.3,1.5,.5,1),filter .2s}
+.mk button b{font-weight:600;white-space:nowrap;margin-top:-3px;padding:2px 8px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(20,40,60,.25);line-height:1.3;transition:background .15s,color .15s}
+.mk.on button b,.mk.best button b{background:var(--sc-navy);color:#fff}
+/* up close the real dome takes over; your own spot keeps a handle to drag */
+.mk.mine.near3 button{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}.mk.mine.near3 button img{opacity:0;width:120px}.mk.mine.near3 button b{margin-top:-14px}
+.mk.near3:not(.mine) button,.mk.near3 .ln,.mk.near3 .pt{opacity:0;pointer-events:none}.mk button,.mk .ln{transition:opacity .3s}
+@media (hover:hover){.mk button:hover img{filter:drop-shadow(0 8px 9px rgba(20,40,60,.35)) brightness(1.03)}}
+.mk .st{position:absolute;top:-6px;right:8%;width:22px;height:22px;display:none}.mk.best .st{display:block}
+body.gameday .mk:not(.on){display:none}
+/* the row of sites */
+.strip{position:absolute;z-index:3;left:0;right:0;bottom:58px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;padding:12px 14px 8px;scrollbar-width:none;transition:opacity .25s ease,transform .3s ease}
+.strip::-webkit-scrollbar{display:none}
+.bc{flex:0 0 300px;scroll-snap-align:start;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid transparent;border-radius:18px;box-shadow:var(--sc-shadow);cursor:pointer;padding:0;overflow:hidden;display:grid;grid-template-columns:128px minmax(0,1fr);position:relative;transition:border-color .2s,transform .2s}
+.bc .pic{background:linear-gradient(#a9d3e8,#d6eaf5);display:grid;place-items:center;overflow:hidden}
+.bc .pic :is(img,canvas){width:150px !important;max-width:none !important;height:auto !important;display:block}
+.bc .tx{padding:12px 12px 11px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bc h2{font-size:16.5px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.bc .tag{font-size:12.5px;color:var(--sc-mute);line-height:1.3}
+.bc .say{font-size:13.5px;line-height:1.35;color:var(--sc-ink2);margin-top:4px}
+.bc .rk{position:absolute;left:8px;top:8px;background:var(--sc-navy);color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:3px 8px;display:none}
+.bc[data-rk] .rk{display:block}
+.bc.on{border-color:var(--sc-navy)}
+@media (hover:hover){.bc:hover{transform:translateY(-3px)}}
+.nudge{position:absolute;z-index:4;bottom:112px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sc-shadow);cursor:pointer;display:grid;place-items:center}
+.nudge svg{width:10px;height:16px;fill:none;stroke:var(--sc-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.nudge.r{right:12px}.nudge.l{left:12px;transform:scaleX(-1)}
+.nudge[hidden]{display:none}
+.allb{position:absolute;z-index:3;right:14px;top:calc(var(--sc-head) + 14px);background:#fff;border:0;border-radius:12px;box-shadow:var(--sc-shadow2);font:600 13.5px var(--sc-font);color:var(--sc-ink);padding:0 14px;height:40px;cursor:pointer}
+.allb[hidden]{display:none}
+.stage .maplibregl-ctrl-top-right{top:62px;right:4px}
+body.quiet .btop,body.quiet .strip,body.quiet .nudge{opacity:0;pointer-events:none;transform:translateY(8px)}
+body.quiet .nudge.l{transform:scaleX(-1)}
+@media (max-width:859px){body.quiet .peek{display:none}}
+/* one site */
+.sheet{position:absolute;z-index:4;left:14px;top:calc(var(--sc-head) + 14px);bottom:60px;width:420px;box-sizing:border-box;background:#fff;border-radius:18px;box-shadow:var(--sc-shadow);display:flex;flex-direction:column;overflow:hidden;animation:shin .32s cubic-bezier(.2,.8,.3,1)}
+.sheet[hidden]{display:none}
+@keyframes shin{from{opacity:0;transform:translateY(24px)}}
+.shs{overflow:auto;flex:1;overscroll-behavior:contain}
+.shpic{position:relative;background:linear-gradient(#a9d3e8,#dcedf6);display:grid;place-items:center;padding:6px 0 0}
+.shpic :is(img,canvas){width:min(88%,350px) !important;height:auto !important;max-height:230px;object-fit:contain;display:block}
+.rnd{position:absolute;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px rgba(20,40,60,.25);cursor:pointer;display:grid;place-items:center;color:var(--sc-ink);z-index:2}
+.rnd svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rnd.x{right:10px}.rnd.pv{left:10px}.rnd.nx{left:56px}
+.shb{padding:14px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.shb h2{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.shb .tag{font-size:13.5px;color:var(--sc-mute);margin-top:3px}
+.shb .say{font-size:17px;line-height:1.4;color:var(--sc-ink)}
+.ans{border:1px solid var(--sc-line);border-radius:16px;overflow:hidden}
+.an{border-bottom:1px solid var(--sc-line)}.an:last-child{border-bottom:0}
+.an > button{width:100%;font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto 14px;align-items:center;gap:10px;padding:5px 14px 5px 8px;text-align:left;min-height:54px}
+.an > button :is(img,canvas){width:50px !important;height:44px !important;object-fit:contain;display:block}
+.an > button span{font-size:15.5px;font-weight:600}
+.an > button b{font-size:14px;font-weight:600;padding:4px 10px;border-radius:9px;white-space:nowrap}
+.good{background:#e2f2e8;color:#14603a}.mid{background:#fdf0d5;color:#7a4b00}.bad{background:#fde3e6;color:#96102a}
+.an svg{width:12px;height:8px;fill:none;stroke:var(--sc-mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.an.op svg{transform:rotate(180deg)}.an.op > button{background:#f1f7fb}
+.an .d{display:none;padding:0 14px 13px 70px;font-size:14.5px;line-height:1.45;color:var(--sc-ink2);background:#f1f7fb}.an.op .d{display:block}
+.an .d b{color:var(--sc-ink)}
+@media (hover:hover){.an > button:hover{background:#f1f7fb}}
 .ib{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-mute);font:italic 600 12px Georgia,serif;cursor:pointer;vertical-align:1px;margin-left:4px;padding:0}
-.ib:hover{border-color:var(--sc-navy);color:var(--sc-navy)}
-.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--sc-navy);color:#fff;font:600 17px var(--sc-font);cursor:pointer;transition:filter .15s}
+.go:hover{filter:brightness(1.1)}.go svg{width:14px;height:16px;fill:#fff}
+.go:disabled{background:#c9d1d9;cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .sc-btn{width:100%;justify-content:center}
+.more{border-top:1px solid var(--sc-line)}
+.more summary{font-size:15px;font-weight:600;padding:12px 0;cursor:pointer}
+.facts{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
 .facts li{font-size:14px;line-height:1.45;color:var(--sc-ink2);padding-left:14px;position:relative}
 .facts li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--sc-line2)}
-.src{font-size:12.5px;color:var(--sc-mute);line-height:1.5;margin-top:8px}
-.src a{color:var(--sc-mute)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.btns .sc-btn{min-height:40px}
-select.sel{font:inherit;font-size:14px;min-height:38px;padding:0 10px;border-radius:12px;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink)}
-.w{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:6px 10px;font-size:14px;margin:6px 0}
-.w input{width:100%;accent-color:var(--sc-navy)}
-.rank{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.rank li{display:grid;grid-template-columns:22px 1fr 54px;gap:10px;align-items:center;font-size:14px;cursor:pointer;padding:6px 8px;border-radius:10px}
-.rank li:hover{background:var(--sc-chip)}
-.rank .n{font-weight:600;color:var(--sc-mute);text-align:right}
-.rank .bar{height:8px;border-radius:4px;background:var(--sc-seg);overflow:hidden;margin-top:4px}
-.rank .bar i{display:block;height:100%;background:var(--sc-navy);border-radius:4px}
-.rank .s{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-table.cmp{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
-table.cmp th,table.cmp td{padding:6px 4px;border-bottom:1px solid var(--sc-line);text-align:right;font-variant-numeric:tabular-nums}
-table.cmp th:first-child,table.cmp td:first-child{text-align:left}
-table.cmp th{font-size:12px;color:var(--sc-mute);font-weight:600}
-table.cmp td.best{color:#1e7a3e;font-weight:700;background:#ecf6ef}
-table.cmp td.txt{text-align:left;font-size:12px;line-height:1.35;font-variant-numeric:normal;vertical-align:top}
-.cmpchips{margin:8px 0 2px}
-.stand{display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--sc-line);border-radius:12px;background:#f7f9fb;font-size:13.5px;line-height:1.45}
-.stand b{display:block;font-size:12px;color:var(--sc-mute);font-weight:600;margin-bottom:2px}
-.stand a{white-space:nowrap;font-weight:600;color:var(--sc-navy)}
-.snews{list-style:none;margin:6px 0 0;padding:0}
-.snews li{padding:8px 0;border-bottom:1px solid var(--sc-line);font-size:13.5px;line-height:1.4}
-.snews li span{display:block;font-size:12px;color:var(--sc-mute);margin-top:2px}
-.under{font-size:13px;color:#8a1f2b;margin:6px 0 0}
-.myth{border:1px solid var(--sc-line);border-radius:14px;padding:12px 14px;margin:8px 0}
-.myth q{display:block;font-size:15px;font-weight:600;quotes:"\201C" "\201D";margin-bottom:6px}
-.myth .v{font-size:13.5px;font-weight:600;color:var(--sc-green);margin:0 0 6px}
-.kick{position:absolute;z-index:3;right:14px;top:calc(var(--sc-head) + 14px);width:320px;background:#fff;border-radius:16px;box-shadow:var(--sc-shadow);padding:14px 16px;display:none}
-.kick.on{display:block}
-.kick h2{font-size:16px;margin:0 0 2px}
-.kick .clock{font-size:13px;color:var(--sc-mute);margin-bottom:8px;font-variant-numeric:tabular-nums}
-.kick .meter{margin:8px 0}
-.kick .meter div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
-.kick .meter .t{height:10px;border-radius:5px;background:var(--sc-seg);overflow:hidden}
-.kick .meter .t i{display:block;height:100%;width:0;border-radius:5px;transition:width .2s linear}
-.kick .verdict{font-size:14px;line-height:1.45;margin-top:10px;color:var(--sc-ink2)}
-.gdset{margin-top:10px;border-top:1px solid var(--sc-line);padding-top:8px}
-.gdset summary{font-size:13.5px;font-weight:600;color:var(--sc-navy);cursor:pointer}
-.gds{display:grid;grid-template-columns:96px 1fr 92px;gap:8px;align-items:center;font-size:13px;margin:8px 0}
-.gds input{width:100%;accent-color:var(--sc-navy)} .gds b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.kick .tlegend{display:flex;gap:10px;font-size:12px;color:var(--sc-mute);margin-top:8px;flex-wrap:wrap}
-.kick .tlegend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
-.kick .x{position:absolute;right:10px;top:10px;border:0;background:none;font-size:20px;color:var(--sc-mute);cursor:pointer;line-height:1}
-.legend{position:absolute;z-index:2;right:14px;bottom:28px;background:rgba(255,255,255,.95);border-radius:12px;box-shadow:var(--sc-shadow2);padding:8px 12px;font-size:12.5px;color:var(--sc-ink2);display:flex;flex-direction:column;gap:4px}
-.legend span{display:flex;align-items:center;gap:7px}
-.legend .lgbtn{display:none}
-.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1a1d21;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
-.toast.on{opacity:1}
+.src,.small{font-size:12.5px;color:var(--sc-mute);line-height:1.5}.src a{color:var(--sc-mute)}
+.note{background:#eef5fa;border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.45;color:var(--sc-ink2)}.note.red{background:#fde9ec;color:#7d0016}
+.snews{list-style:none;margin:0 0 8px;padding:0}.snews li{padding:8px 0;border-bottom:1px solid var(--sc-line);font-size:14px;line-height:1.4}.snews span{display:block;font-size:12.5px;color:var(--sc-mute)}
+select.sel{font:inherit;width:100%}
+.under{font-size:13.5px;color:#8a1f2b}
+/* game day */
+.sheet.game{bottom:auto;max-height:calc(100% - var(--sc-head) - 74px)}
+.bowl{position:relative;background:linear-gradient(#a9d3e8,#dcedf6);display:grid;place-items:center;flex:none}
+.bowl canvas{width:100%;height:auto;aspect-ratio:1.42;display:block;max-height:46svh;object-fit:contain}
+.clock{position:absolute;left:14px;top:12px;font-size:14px;font-weight:600;background:#fff;border-radius:10px;padding:7px 12px;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgba(20,40,60,.2)}
+.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.how3 div{display:flex;flex-direction:column;gap:1px;font-size:13px;color:var(--sc-ink2);line-height:1.3}
+.how3 b{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--sc-ink)}
+.how3 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.end{display:flex;flex-direction:column;gap:12px;animation:shin .4s ease}.end[hidden]{display:none}
+.end .big{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.others{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}.others::-webkit-scrollbar{display:none}
+.others button{flex:0 0 106px;font:600 12.5px/1.25 var(--sc-font);color:var(--sc-ink);background:#eef5fa;border:2px solid transparent;border-radius:14px;padding:6px 6px 9px;cursor:pointer}
+.others img{width:90px;height:66px;object-fit:contain;display:block;margin:0 auto 2px}.others button:hover{border-color:var(--sc-navy)}
+.gds{display:grid;grid-template-columns:104px 1fr 92px;gap:8px;align-items:center;font-size:14px;margin:8px 0}.gds input{width:100%;accent-color:var(--sc-navy)}.gds b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#1a1d21;color:#fff;border-radius:12px;padding:11px 16px;font-size:14.5px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:86vw;box-sizing:border-box}.toast.on{opacity:1}
+.satbtn{width:auto !important;padding:0 10px !important;font:600 12.5px var(--sc-font) !important;color:var(--sc-ink2)}.satbtn[aria-pressed="true"]{background:var(--sc-navy) !important;color:#fff !important}
 dialog.sc-info{max-width:520px}
-.picks{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.picks li{display:grid;grid-template-columns:1fr 46px;gap:10px;align-items:center;font-size:14px}
-.picks .bar{height:8px;border-radius:4px;background:var(--sc-seg);overflow:hidden;margin-top:4px}
-.picks .bar i{display:block;height:100%;background:var(--sc-star)}
-.picks b{font-weight:600;text-align:right}
-.picks.vote li{grid-template-columns:1fr 40px auto;padding:8px 0;border-bottom:1px solid var(--sc-line)}
-.picks.vote li:last-child{border-bottom:0}
-.picks.vote .nm{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.picks.vote .nm:hover{color:var(--sc-navy)}
-.picks.vote .why{display:block;font-size:12px;color:var(--sc-ink2);margin-top:2px}
-.picks.vote .sc-btn{min-width:72px}
-.picks.vote li.mine .sc-btn{background:var(--sc-navy);color:#fff;border-color:var(--sc-navy)}
-.satbtn{width:auto !important;padding:0 10px !important;font:600 12.5px var(--sc-font) !important;color:var(--sc-ink2)}
-.satbtn[aria-pressed="true"]{background:var(--sc-navy) !important;color:#fff !important}
-.sc-btn.danger{color:#a0001b;border-color:#f4c3cc} .sc-btn.danger:hover{background:#fdecef;border-color:#c8354a}
+/* under the map */
+.rest{max-width:1080px;margin:0 auto;padding:44px 20px 60px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.rc{background:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 1px 2px rgba(20,40,60,.06)}
+.rc h2{font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.rc p{font-size:15.5px;line-height:1.55;color:var(--sc-ink2);margin:0 0 10px}
+.vl{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
+.vl li{display:grid;grid-template-columns:74px minmax(0,1fr) 44px auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--sc-line);font-size:15px}
+.vl img{width:74px;height:56px;object-fit:contain;display:block}
+.vl .nm{background:none;border:0;padding:0;font:600 15px var(--sc-font);color:var(--sc-ink);text-align:left;cursor:pointer}.vl .nm:hover{color:var(--sc-navy)}
+.vl .bar{height:8px;border-radius:4px;background:var(--sc-seg);overflow:hidden;margin-top:6px}.vl .bar i{display:block;height:100%;background:var(--sc-c-main);border-radius:4px;transition:width .6s ease}
+.vl b.pc{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.vl .why{display:block;font-size:12.5px;color:var(--sc-mute);margin-top:2px}
+.vl li.mine .sc-btn{background:var(--sc-navy) !important;color:#fff !important}
+.tw{overflow-x:auto;margin:12px -4px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cmp :is(th,td){padding:9px 6px;border-bottom:1px solid var(--sc-line);text-align:left;vertical-align:middle}
+table.cmp thead th{font-size:13px;color:var(--sc-ink2);font-weight:600;vertical-align:bottom}
+table.cmp thead :is(img,canvas){width:46px !important;height:40px !important;object-fit:contain;display:block}
+table.cmp tbody th{font-weight:600}table.cmp tbody th button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}table.cmp tbody th button:hover{color:var(--sc-navy)}
+table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.myths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:16px 0 8px}
+.myth q{display:block;font-size:17px;font-weight:600;line-height:1.3;quotes:"\201C" "\201D";margin-bottom:8px}.myth .v{font-weight:600;color:#14603a;margin-bottom:6px}
+.rc details{border-top:1px solid var(--sc-line)}.rc details summary{font-size:16px;font-weight:600;padding:14px 0;cursor:pointer}
 @media (max-width:859px){
-  .panel{top:auto;left:0;right:0;bottom:0;width:auto;height:52vh;border-radius:18px 18px 0 0}
-  .ptop{padding:12px 16px 8px} h1{font-size:20px} .lede{display:none}
-  .scroll{padding:12px 16px 20px}
-  .kick{left:10px;right:10px;width:auto;top:calc(var(--sc-head) + 8px)}
-  /* phones and tablets: the key folds to a "Map key" button at the top left, and the map ends where the panel starts so its
-     credit button isn't hidden under it */
-  .legend{left:10px;right:auto;bottom:auto;top:calc(var(--sc-head) + 8px);padding:0;font-size:12px;gap:0;max-width:calc(100vw - 90px)}
-  .legend .lgbtn{display:flex;align-items:center;gap:6px;background:none;border:0;font:600 12.5px var(--sc-font);color:var(--sc-ink);padding:8px 12px;cursor:pointer}
-  .legend .lgbtn::after{content:"";width:7px;height:7px;border:solid var(--sc-ink2);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 0 0 2px;transition:transform .15s}
-  .legend.open .lgbtn::after{transform:rotate(-135deg);margin-top:3px}
-  .legend > span{display:none;padding:0 12px}
-  .legend.open > span{display:flex;padding-bottom:3px} .legend.open > span:last-child{padding-bottom:10px}
-  body.gameday .legend{display:none}
-  #map{bottom:calc(52vh - 18px)}
-  .maplibregl-ctrl-bottom-right{margin-bottom:20px}
-  body.gameday .panel{height:64px} body.gameday .panel .scroll,body.gameday .panel .tabs{display:none}
-  body.gameday #map{bottom:46px}
-  body.gameday .ptop{cursor:pointer}
-  body.gameday .ptop h1::after{content:" · tap for details";font-size:13px;font-weight:500;color:var(--sc-mute)}
-  .kick{padding:10px 12px;max-height:46vh;overflow:auto}
-  .kick h2{font-size:15px;padding-right:22px} .kick .clock{margin-bottom:4px}
-  .kick .meter{margin:4px 0} .kick .meter .t{height:7px}
-  .kick .verdict{font-size:13.5px;margin-top:6px}
+  .btop{left:8px;right:8px;top:calc(var(--sc-head) + 8px);width:auto;padding:11px 12px 10px;border-radius:16px}
+  h1{font-size:20px}.btop p{margin:3px 0 6px;font-size:13.5px}
+  .want{font-size:11.5px;padding:2px 0 5px;border-radius:12px}.want :is(img,canvas){width:44px !important;height:36px !important}
+  .mk button{font-size:11.5px}.mk button img{width:calc(50px * var(--s,1))}.mk button b{padding:1px 6px;border-radius:7px}
+  .strip{padding:10px 10px 6px;scroll-padding:0 24px;bottom:50px;gap:10px}.bc{flex-basis:min(300px,80vw);scroll-snap-align:center;grid-template-columns:112px minmax(0,1fr)}.bc .pic :is(img,canvas){width:132px !important}.bc .tx{padding:9px 11px 10px;gap:1px}.bc .say{font-size:13px;margin-top:2px}.bc h2{font-size:16px}
+  .nudge{display:none}
+  .stage .maplibregl-ctrl-top-right{top:auto;bottom:0;right:0}.stage .maplibregl-ctrl-top-right .maplibregl-ctrl:has(.maplibregl-ctrl-zoom-in){display:none}
+  .stage .maplibregl-ctrl-top-right{display:none}
+  .allb{top:auto;bottom:226px;right:10px}
+  .sheet{left:0;right:0;top:auto;bottom:0;width:auto;height:64%;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(20,40,60,.18)}
+  .sheet.game{bottom:0;height:auto;max-height:76%}.bowl canvas{max-height:34svh}
+  .shpic{padding:8px 0 0}.shpic :is(img,canvas){max-height:176px;width:auto !important;max-width:74%}
+  .shb{padding:14px 16px 24px}
+  .rest{padding:28px 12px 40px}.rc{padding:20px 16px;border-radius:18px}.rc h2{font-size:22px}
+  .vl{grid-template-columns:minmax(0,1fr)}.vl li{grid-template-columns:62px minmax(0,1fr) 40px auto;gap:10px}.vl img{width:62px;height:48px}
+  .myths{grid-template-columns:minmax(0,1fr);gap:18px}
+  table.cmp{font-size:12.5px}.tw{margin:12px -8px 0}table.cmp tbody th{width:66px}table.cmp :is(th,td){padding:8px 2px}table.cmp thead :is(img,canvas){width:34px !important;height:30px !important}table.cmp td span{font-size:11.5px;padding:2px 5px;white-space:normal;line-height:1.2}table.cmp thead th{font-size:10.5px}
 }
-@media (prefers-reduced-motion:reduce){ .kick .meter .t i{transition:none} }
+@media (max-height:640px) and (min-width:860px){.btop p{display:none}.wants{margin-top:10px}}
+@media (prefers-reduced-motion:reduce){.peek svg,.sheet,.end{animation:none}.mk button img,.strip,.btop{transition:none}}
 </style>
 </head>
 <body>
@@ -168,70 +180,29 @@ dialog.sc-info{max-width:520px}
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Bears stadium<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/" aria-current="page">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a><a href="/mayor/">Race for mayor</a></div></div><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago or the Chicago Bears.</span></div>
 </header>
-<div id="map" aria-label="Map of the Chicago region"></div>
-<aside class="panel" aria-label="Stadium sites">
-  <div class="ptop">
+<main class="stage" id="stage">
+  <div id="map" role="application" aria-label="Map of the stadium sites"></div>
+  <section class="btop" aria-label="What matters to you">
     <h1>Where should the Bears play?</h1>
-    <p class="lede">Every proposed site, measured the same way: trains, parking, hotels and neighbors. Or drop your own pin.</p>
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-t="sites">Sites</button><button role="tab" aria-selected="false" data-t="rank">Ranking</button><button role="tab" aria-selected="false" data-t="picks">Vote</button><button role="tab" aria-selected="false" data-t="learn">Learn</button>
-    </div>
-  </div>
-  <div class="scroll" id="scroll">
-    <section class="pane" id="p-sites">
-      <div id="list">
-        <div class="sites" id="sites"></div>
-        <h3>Your own site</h3>
-        <p>Tap <b>Drop a pin</b>, then tap the map. Drag the pin to try other spots. While you place it, the striped areas show land big enough for a domed stadium that isn't homes, parks or water.</p>
-        <div class="pinrow"><button class="sc-btn primary" type="button" id="pinBtn">Drop a pin</button><label class="chk"><input type="checkbox" id="landChk"> Show land that fits</label></div>
-      </div>
-      <div id="detail" hidden></div>
-    </section>
-    <section class="pane" id="p-rank" hidden>
-      <h2>What matters to you?</h2>
-      <p>Slide each one. The ranking uses only the measured numbers, scored against the other sites. Nobody's choosing for you.</p>
-      <div id="weights"></div>
-      <ol class="rank" id="rank"></ol>
-      <h3 id="cmpH">Compare side by side</h3>
-      <p class="small">Pick up to three sites. The best value in each row is green.</p>
-      <div class="chips cmpchips" id="cmpPick" role="group" aria-label="Sites to compare"></div>
-      <div style="overflow-x:auto"><table class="cmp" id="cmp"></table></div>
-    </section>
-    <section class="pane" id="p-picks" hidden>
-      <h2>Vote for the best spot</h2>
-      <p>Every proposed site is on the ballot, plus your own pin if you dropped one. One vote per person a day; nothing else is stored.</p>
-      <ul class="picks vote" id="picks"><li>Loading…</li></ul>
-      <p class="small" id="voteTot"></p>
-      <label class="chk" style="margin-top:10px"><input type="checkbox" id="heatChk"> Show where people's own pins are</label>
-    </section>
-    <section class="pane" id="p-learn" hidden>
-      <h2>Stadium economics</h2>
-      <div id="myths"></div>
-      <h2 style="margin-top:18px">Why not just build on the lake?</h2>
-      <div id="lakeCard"></div>
-      <h2 style="margin-top:18px">How we measure</h2>
-      <div id="how"></div>
-    </section>
-    <p class="sc-fanline" style="padding:0 18px 16px">Not affiliated with the City of Chicago or the Chicago Bears.</p>
-  </div>
-</aside>
-<div class="kick" id="kick" role="status" aria-live="polite">
-  <button class="x" type="button" id="kickX" aria-label="Close">×</button>
-  <h2 id="kickT">Game day</h2>
-  <div class="clock" id="kickClock"></div>
-  <div class="meter"><div><span>Fans by train</span><b id="kmTrain">0</b></div><div class="t"><i id="kbTrain" style="background:#2b5da0"></i></div></div>
-  <div class="meter"><div><span>Fans by car</span><b id="kmCar">0</b></div><div class="t"><i id="kbCar" style="background:#e09a2b"></i></div></div>
-  <div class="meter"><div><span>Cars with a parking space</span><b id="kmPark">0</b></div><div class="t"><i id="kbPark" style="background:#6b7280"></i></div></div>
-  <div class="tlegend"><span class="tl-t"><i style="background:#2b5da0;height:5px;width:16px;border-radius:3px"></i>train</span><span class="tl-t"><i style="background:#2b5da0;height:8px;width:8px;border-radius:50%"></i>fan walking from the train</span><span><i style="background:#e09a2b;height:8px;width:8px;border-radius:50%"></i>car</span><span><i style="background:#3f9c5a"></i>roads OK</span><span><i style="background:#e09a2b"></i>busy</span><span><i style="background:#b3001e"></i>jammed</span></div>
-  <div class="verdict" id="kickV"></div>
-  <details class="gdset"><summary>Change the game</summary>
-    <label class="gds"><span>Fans</span><input type="range" id="gdSeats" min="50000" max="80000" step="1000"><b id="gdSeatsV"></b></label>
-    <label class="gds"><span>Take the train</span><input type="range" id="gdShare" min="0" max="60" step="1"><b id="gdShareV"></b></label>
-    <button class="sc-btn primary" type="button" id="gdRun">Run it again</button>
-  </details>
+    <p>What matters most? Pick up to three.</p>
+    <div class="wants" id="wants" role="group" aria-label="What matters most"></div>
+  </section>
+  <button class="allb" type="button" id="allBtn" hidden>All sites</button>
+  <div class="strip" id="strip" role="group" aria-label="The sites"></div>
+  <button class="nudge l" type="button" id="nuL" aria-label="Earlier sites" hidden><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></button>
+  <button class="nudge r" type="button" id="nuR" aria-label="More sites"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></button>
+  <aside class="sheet" id="sheet" aria-label="Stadium site" hidden></aside>
+  <button class="peek" type="button" id="peek">Votes, and what a stadium does for a city <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+</main>
+<div class="rest" id="rest">
+  <section class="rc" id="voteCard"><h2>Vote for the best spot</h2><p>One vote per person a day.</p><ul class="vl" id="picks"></ul><p class="small" id="voteTot"></p><button class="sc-btn" type="button" id="heatBtn" aria-pressed="false">Show where people dropped their own pins</button></section>
+  <section class="rc"><h2>All the sites, side by side</h2><p>Every site is measured the same way.</p><div class="tw"><table class="cmp" id="cmp"></table></div></section>
+  <section class="rc"><h2>What does a stadium do for a city?</h2><p>Less than its backers say, by most of the research.</p><div class="myths" id="myths"></div><p class="src" id="mythsrc"></p>
+    <details><summary>Why not just build on the lake?</summary><div id="lakeCard"></div></details>
+    <details><summary>How we measure, and sources</summary><div id="how"></div></details></section>
 </div>
-<div class="legend sc-mapkey" id="legend"></div>
-<div class="toast" id="toast"></div>
+<footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago or the Chicago Bears.</footer>
+<div class="toast" id="toast" role="status"></div>
 <dialog class="sc-info" id="infoDlg"></dialog>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -282,7 +253,7 @@ const src = (...k) => k.filter(x => SRC[x]).map(x => `<a href="${SRC[x][1]}" tar
 
 /* ---------- the proposed sites (facts as reported; centers placed on the map by hand) ---------- */
 const SITES = [
-  {id:"hammond", stand:"The Bears are still studying two Wolf Lake sites. Indiana's new stadium authority met for the first time Dec. 16. No decision date.", ask:"Food, hotel and admissions taxes plus toll road fees", taxes:"Indiana", kw:"Hammond|Wolf Lake|Indiana", name:"Hammond, Wolf Lake", c:"#c8354a", ll:[-87.5010, 41.6652], rot:20, where:"Hammond, Indiana", acres:null,
+  {id:"hammond", short:"Hammond", tag:"One of the Bears’ two options", stand:"The Bears are still studying two Wolf Lake sites. Indiana's new stadium authority met for the first time Dec. 16. No decision date.", ask:"Food, hotel and admissions taxes plus toll road fees", taxes:"Indiana", kw:"Hammond|Wolf Lake|Indiana", name:"Hammond, Wolf Lake", c:"#c8354a", ll:[-87.5010, 41.6652], rot:20, where:"Hammond, Indiana", acres:null,
    who:"The Bears", status:"The Bears' focus; due diligence on two sites near Wolf Lake",
    facts:["The Bears' board voted in June 2026 to advance a stadium in Northwest Indiana; the team calls Hammond its focus.",
      "Two sites near Wolf Lake are under study: the Wolf Lake Terminals industrial site west of the Skyway, and Lost Marsh Golf Course, built on old industrial fill. The pin is on Lost Marsh (1001 129th St.); no final site has been picked.",
@@ -290,40 +261,40 @@ const SITES = [
      "On Nov. 7, 2026, Indiana Gov. Braun urged the Bears to “fully commit” to Hammond and said it is “nearly time” for the state to move on to other projects. The Bears said they remain committed and expect talks with both states in the coming weeks."],
    money:["The Bears say they'd put about $2 billion of private money into a stadium.", "The authority would be paid for by a Lake and Porter county food and beverage tax, a Lake County hotel tax, a Hammond admissions tax and renegotiated toll road fees.", "The Bears wouldn't pay property taxes on the site. Taxes from game days would go to Indiana, not Illinois or Chicago."],
    src:["fox59", "getin", "st27", "si1107", "cbs"]},
-  {id:"arlington", stand:"Illinois' stadium law was signed Dec. 15. Next: Arlington Heights sets up an authority and makes the Bears an offer.", ask:"Roads and infrastructure; no total published", taxes:"Arlington Heights and Illinois", kw:"Arlington", name:"Arlington Park", c:"#2f8f8a", ll:[-88.0062, 42.0915], rot:0, where:"Arlington Heights, Illinois", acres:326,
+  {id:"arlington", short:"Arlington Park", tag:"One of the Bears’ two options", stand:"Illinois' stadium law was signed Dec. 15. Next: Arlington Heights sets up an authority and makes the Bears an offer.", ask:"Roads and infrastructure; no total published", taxes:"Arlington Heights and Illinois", kw:"Arlington", name:"Arlington Park", c:"#2f8f8a", ll:[-88.0062, 42.0915], rot:0, where:"Arlington Heights, Illinois", acres:326,
    who:"The Bears (they own it)", status:"One of the Bears' two options",
    facts:["The Bears bought the former Arlington International Racecourse, 326 acres, for $197.2 million in 2023.", "The 2022 master plan put a 120-acre stadium district on the west side and a mixed-use district on the rest, next to the existing Metra Arlington Park station."],
    money:["The Bears said the stadium structure itself wouldn't need public money; they've asked for help with roads and utilities.", "Illinois' new stadium law (House Bill 881, signed Dec. 15, 2026) lets a Cook County town of 70,000 or more, such as Arlington Heights, set up an authority that owns the stadium, so it would pay no property taxes; the team would pay to build it.", "Leaving Soldier Field early would leave the stadium's debt with Chicago taxpayers (see Soldier Field)."],
    src:["shaw", "bdc", "st27", "cbssp", "trd", "wttw1215", "espn1215"]},
-  {id:"southworks", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. The Bears haven't shown interest in this one.", ask:"Not set", taxes:"Chicago and Illinois", kw:"South Works|Related Midwest", name:"South Works", c:"#1f7a8c", ll:[-87.5395, 41.7375], rot:-10, where:"South Chicago, Chicago", acres:200, lake:true,
+  {id:"southworks", short:"South Works", tag:"A developer’s pitch", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. The Bears haven't shown interest in this one.", ask:"Not set", taxes:"Chicago and Illinois", kw:"South Works|Related Midwest", name:"South Works", c:"#1f7a8c", ll:[-87.5395, 41.7375], rot:-10, where:"South Chicago, Chicago", acres:200, lake:true,
    who:"Related Midwest (Nov 2026)", status:"Developer pitch; not a Bears proposal",
    facts:["Related Midwest pitched a domed stadium on about 200 acres of the former U.S. Steel South Works site near 87th Street and Lake Shore Drive, next to the Illinois Quantum and Microelectronics Park.", "The developer cites existing roads and utilities, room for parking, Metra service and boat docks, and says it could open for the 2032 season."],
    money:["Financing hasn't been set; the developer mentions a public-private partnership.", "Illinois' new stadium law (signed Dec. 15, 2026) lets Chicago set up an authority that owns a stadium, so it would pay no property taxes. The Bears have said Arlington Park and Hammond are their two options."],
    src:["cbs", "cbsveto", "wttw1215"]},
-  {id:"lakefront", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. This plan was shelved in 2025.", ask:"$900M hotel tax + $1.5B infrastructure (2024 ask)", taxes:"Chicago and Illinois", kw:"lakefront|Soldier Field", name:"South of Soldier Field", c:"#2b5da0", ll:[-87.6168, 41.8565], rot:0, where:"Museum Campus, Chicago", acres:null,
+  {id:"lakefront", short:"South lot", tag:"The Bears’ 2024 plan, shelved", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. This plan was shelved in 2025.", ask:"$900M hotel tax + $1.5B infrastructure (2024 ask)", taxes:"Chicago and Illinois", kw:"lakefront|Soldier Field", name:"South of Soldier Field", c:"#2b5da0", ll:[-87.6168, 41.8565], rot:0, where:"Museum Campus, Chicago", acres:null,
    who:"The Bears (April 2024)", status:"Shelved in 2025",
-   facts:["In April 2024 the Bears proposed a $4.7 billion domed stadium on the parking lots just south of Soldier Field, keeping the old colonnades inside 14 acres of new parkland.", "It's public lakefront land, so it drew a lawsuit threat from Friends of the Parks (see Learn)."],
+   facts:["In April 2024 the Bears proposed a $4.7 billion domed stadium on the parking lots just south of Soldier Field, keeping the old colonnades inside 14 acres of new parkland.", "It's public lakefront land, so it drew a lawsuit threat from Friends of the Parks (see below)."],
    money:["The Bears asked for about $900 million through an extension of the state hotel tax, plus $1.5 billion for roads and other infrastructure. Springfield didn't take it up."],
    src:["st24", "stfop"]},
-  {id:"soldier", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. The lease here runs through 2033.", ask:"Options cost $0.9B–$2.2B; who pays not set", taxes:"Chicago and Illinois", kw:"Soldier Field", name:"Rebuild Soldier Field", c:"#4a6fa5", ll:[-87.6167, 41.8623], rot:0, where:"Museum Campus, Chicago", acres:null,
+  {id:"soldier", short:"Soldier Field", tag:"City concepts from 2022", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. The lease here runs through 2033.", ask:"Options cost $0.9B–$2.2B; who pays not set", taxes:"Chicago and Illinois", kw:"Soldier Field", name:"Rebuild Soldier Field", c:"#4a6fa5", ll:[-87.6167, 41.8623], rot:0, where:"Museum Campus, Chicago", acres:null,
    who:"City of Chicago (2022 options); Edward Peck Design (concept)", status:"Concepts only",
    facts:["In 2022 the city floated three makeovers, from about $900 million to $2.2 billion, including a dome on new columns.", "The Bears' lease runs through 2033. Soldier Field holds about 61,500, the smallest in the NFL."],
    money:["About $534 million was still owed on the 2003 renovation as of September 2025, paid from a state hotel tax; when that falls short, Chicago's share of state income taxes covers the gap.", "The governor has said the Bears should pay off that debt if they leave."],
    src:["bb22", "trd", "bdc", "fox32"]},
-  {id:"reese", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. The Bears have called this site too narrow.", ask:"No public figure published", taxes:"Chicago and Illinois", kw:"Michael Reese|Bronzeville|Prairie Shores", name:"Michael Reese site", c:"#b5651d", ll:[-87.6118, 41.8405], rot:-22, where:"Bronzeville, Chicago", acres:48,
+  {id:"reese", short:"Michael Reese", tag:"A developer’s pitch", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. The Bears have called this site too narrow.", ask:"No public figure published", taxes:"Chicago and Illinois", kw:"Michael Reese|Bronzeville|Prairie Shores", name:"Michael Reese site", c:"#b5651d", ll:[-87.6118, 41.8405], rot:-22, where:"Bronzeville, Chicago", acres:48,
    who:"GRIT Chicago (Farpoint Development) and Capri Investment Group (Nov 2026)", status:"Developer pitch, Nov. 12, 2026; not a Bears proposal",
    facts:["On Nov. 12, 2026 the site's owners and Capri Investment Group pitched a domed, publicly owned 75,000-seat stadium on about 100 acres: the 48.6-acre Michael Reese site, the Prairie Shores apartments and air rights over McCormick Place's truck marshaling yard.",
      "The plan counts 5,000+ homes on and near the site. Phase one would replace up to 1,000 Prairie Shores apartments with about 1,500 new ones, built before the old ones come down.",
      "The Bears declined to comment. The team has called the site too narrow and raised concerns about building over an active rail line."],
    money:["The developers put the whole project at $10 billion. No public dollar figure has been published.", "They name naming rights, seat licenses and NFL financing for the stadium, and TIF, sales-tax bonds and transportation money for the roads and utilities. The stadium-authority bill in Springfield would be needed."],
    src:["st1112", "pr1112", "fox32"]},
-  {id:"bridgeport", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. This one also needs the White Sox to leave.", ask:"No public figure published", taxes:"Chicago and Illinois", kw:"Rate Field|Bridgeport|White Sox", name:"Rate Field", c:"#5b6470", ll:[-87.6338, 41.8299], rot:0, where:"Bridgeport and Armour Square, Chicago", acres:null,
+  {id:"bridgeport", short:"Rate Field", tag:"An architect’s concept", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. This one also needs the White Sox to leave.", ask:"No public figure published", taxes:"Chicago and Illinois", kw:"Rate Field|Bridgeport|White Sox", name:"Rate Field", c:"#5b6470", ll:[-87.6338, 41.8299], rot:0, where:"Bridgeport and Armour Square, Chicago", acres:null,
    who:"Skidmore, Owings & Merrill (Oct 2026)", status:"Architects' concept; not a Bears proposal",
    facts:["In October 2026 the architects Skidmore, Owings & Merrill drew a domed stadium at the White Sox's ballpark, with homes and public space around it. The drawings carried the developer Sterling Bay's name; its chief executive said it isn't leading the deal.",
      "It only works if the White Sox move to the South Loop. That ballpark needs Amtrak to move a rail yard first."],
    money:["No price or public share has been published.", "The state owns Rate Field, so the state would have to agree."],
    src:["st1028", "bis1028", "st1201"]},
-  {id:"onecentral", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. This one was pitched Nov. 30.", ask:"Sales taxes from the site would repay about $1.95B of rail work", taxes:"Chicago and Illinois", kw:"One Central|Landmark Development", name:"North end of Soldier Field", c:"#7a4f9a", ll:[-87.6168, 41.8646], rot:0, where:"Museum Campus, Chicago", acres:null,
+  {id:"onecentral", short:"North end", tag:"A developer’s pitch", stand:"Chicago's plan is due to the Bears by Jan. 19, 2027, and the city hasn't said which sites are in it. This one was pitched Nov. 30.", ask:"Sales taxes from the site would repay about $1.95B of rail work", taxes:"Chicago and Illinois", kw:"One Central|Landmark Development", name:"North end of Soldier Field", c:"#7a4f9a", ll:[-87.6168, 41.8646], rot:0, where:"Museum Campus, Chicago", acres:null,
    who:"Landmark Development (Nov 2026)", status:"Developer pitch; not a Bears proposal",
    facts:["Landmark Development drew a 70,000-seat dome just north of Soldier Field, inside the old stadium's original footprint. Soldier Field would shrink to about 16,000 seats.",
      "It goes with One Central, a 34-acre district and transit hub over the rail yards west of DuSable Lake Shore Drive. The developer says One Central doesn't depend on a team."],
@@ -331,7 +302,7 @@ const SITES = [
    src:["wttw1130", "fox1130", "ax1201", "st1201"]},
 ];
 
-/* ---------- assumptions (all listed under Learn → How we measure) ---------- */
+/* ---------- assumptions (all listed under How we measure) ---------- */
 const A = {
   seats: 65000,                 // assumption: a new dome's capacity hasn't been announced; Soldier Field holds about 61,500 (BD+C)
   foot: [290, 240], h: 62,      // assumption: stadium footprint 290 x 240 m, roof about 62 m, like recent domes
@@ -427,20 +398,25 @@ function nearLake(lon, lat){ const [x, y] = xy(lon, lat); let best = 1e9;
   return best < 1000 || NET.lake.some(r => inRing(lon, lat, r)); }
 
 /* ---------- the map ---------- */
-let map, mode = "list", cur = null, pin = null, M = {};
+let map, mode = "list", cur = null, pin = null, M = {}, S = {};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function ownDomain(){ return /(^|\.)(fixchicagohousing\.com|shapechicago\.(city|com|org)|workers\.dev)$/.test(location.hostname) || /[?&]tiles=1/.test(location.search); }
+const FC = f => ({type:"FeatureCollection", features:f || []});
+const HOME = () => { const p = pad(), W = $("map").clientWidth, H = $("map").clientHeight, ph = phone(), w = W - p.left - p.right - (ph ? 70 : 150), h = H - p.top - p.bottom - (ph ? 74 : 110);   // from Arlington Heights to Hammond, whatever room is left
+  const z = Math.min(Math.log2(w * 360 / 512 / (ph ? .56 : .5)), Math.log2(h * 360 / 512 * .745 / .437)); return {center:[ph ? -87.735 : -87.75, ph ? 41.873 : 41.88], zoom:clamp(z, 7.4, 10)}; };
 async function initMap(){
   let style = {version:8, glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf", sources:{}, layers:[{id:"bg", type:"background", paint:{"background-color":"#eef1f4"}}]};
   if (ownDomain()) try { style = await fetch("https://tiles.openfreemap.org/styles/positron").then(r => r.json()); } catch (e) {}
-  map = new maplibregl.Map({container:"map", style, center:[-87.78, 41.86], zoom:phone() ? 8.6 : 9.3, minZoom:8, maxZoom:18, maxPitch:65, attributionControl:{compact:true}});
+  map = new maplibregl.Map({container:"map", style, center:[-87.74, 41.87], zoom:8.6, minZoom:7.4, maxZoom:18, maxPitch:65, attributionControl:{compact:true}, cooperativeGestures:false});
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), "top-right");
   await new Promise(r => map.on("load", r));
   (function look(){ window.scMap ? scMap.style(map) : setTimeout(look, 150); })();   // the shared map colors (shape.js)
   if (!ownDomain() && NET){
-    map.addSource("lake", {type:"geojson", data:{type:"FeatureCollection", features:NET.lake.map(r => ({type:"Feature", geometry:{type:"Polygon", coordinates:[r]}}))}});
+    map.addSource("lake", {type:"geojson", data:FC(NET.lake.map(r => ({type:"Feature", geometry:{type:"Polygon", coordinates:[r]}})))});
     map.addLayer({id:"lake", type:"fill", source:"lake", paint:{"fill-color":"#8cc4e8"}});
-    map.addSource("city", {type:"geojson", data:{type:"FeatureCollection", features:NET.cityOutline.map(r => ({type:"Feature", geometry:{type:"Polygon", coordinates:[r]}}))}});
+    map.addSource("city", {type:"geojson", data:FC(NET.cityOutline.map(r => ({type:"Feature", geometry:{type:"Polygon", coordinates:[r]}})))});
     map.addLayer({id:"city", type:"line", source:"city", paint:{"line-color":"#9aa3ad", "line-width":1}});
+    streetsBase();
   }
   // satellite photos (USGS National Map orthoimagery, public domain), off until you turn them on
   map.addSource("sat", {type:"raster", tiles:["https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}"], tileSize:256, maxzoom:16, attribution:"Imagery: USGS The National Map"});
@@ -449,7 +425,7 @@ async function initMap(){
   if (map.getSource("openmaptiles")) map.addLayer({id:"bld3d", type:"fill-extrusion", source:"openmaptiles", "source-layer":"building", minzoom:13,
     paint:{"fill-extrusion-color":"#d5d9de", "fill-extrusion-height":["coalesce", ["get", "render_height"], 6], "fill-extrusion-base":["coalesce", ["get", "render_min_height"], 0], "fill-extrusion-opacity":0.85}});
   // land that fits
-  map.addSource("land", {type:"geojson", data:{type:"FeatureCollection", features:LAND.parts.map((p, i) => ({type:"Feature", id:i, properties:{a:p[0]}, geometry:{type:"Polygon", coordinates:p[3]}}))}});
+  map.addSource("land", {type:"geojson", data:FC(LAND.parts.map((p, i) => ({type:"Feature", id:i, properties:{a:p[0]}, geometry:{type:"Polygon", coordinates:p[3]}})))});
   { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d");   // diagonal amber hatch, so it never reads as parkland
     g.fillStyle = "rgba(224,161,0,.16)"; g.fillRect(0, 0, 16, 16); g.strokeStyle = "rgba(224,154,43,.75)"; g.lineWidth = 2;
     for (const o of [-16, 0, 16]){ g.beginPath(); g.moveTo(o, 16); g.lineTo(o + 16, 0); g.stroke(); }
@@ -459,69 +435,83 @@ async function initMap(){
   // rail
   if (NET){
     const lines = [...NET.lLines.map(l => ({...l, k:"L"})), ...NET.metraLines.map(l => ({...l, k:"M", color:"#6b7280"})), ...NET.southShore.lines.map(l => ({...l, k:"S", color:"#e09a2b"}))];
-    map.addSource("rail", {type:"geojson", data:{type:"FeatureCollection", features:lines.flatMap(l => l.paths.map(p => ({type:"Feature", properties:{c:l.color || "#555", k:l.k}, geometry:{type:"LineString", coordinates:p}})))}});
+    map.addSource("rail", {type:"geojson", data:FC(lines.flatMap(l => l.paths.map(p => ({type:"Feature", properties:{c:l.color || "#555", k:l.k}, geometry:{type:"LineString", coordinates:p}}))))});
     map.addLayer({id:"rail", type:"line", source:"rail", paint:{"line-color":["get", "c"], "line-width":["interpolate", ["linear"], ["zoom"], 9, 1, 14, 3], "line-opacity":0.75}});
   }
-  // selected stadium, its walk ring, nearby parking and hotels, a reference district, game-day dots
-  for (const id of ["ring", "near", "ref", "fp", "fans", "heat", "sites"]) map.addSource(id, {type:"geojson", data:{type:"FeatureCollection", features:[]}});
-  map.addLayer({id:"ring", type:"line", source:"ring", paint:{"line-color":"#2b5da0", "line-width":1.4, "line-dasharray":[2, 2]}});
+  for (const id of ["ring", "near", "ref", "fp", "fans", "heat", "traffic", "trains", "under"]) map.addSource(id, {type:"geojson", data:FC()});
+  map.addLayer({id:"ring-f", type:"fill", source:"ring", paint:{"fill-color":"#2b5da0", "fill-opacity":0.07}});
+  map.addLayer({id:"ring", type:"line", source:"ring", paint:{"line-color":"#2b5da0", "line-width":1.6, "line-dasharray":[2, 2]}});
   map.addLayer({id:"ref", type:"fill", source:"ref", paint:{"fill-color":["match", ["get", "t"], "parking", "#9aa3ad", "stadium", "#c8354a", "#6b7280"], "fill-opacity":["match", ["get", "t"], "parking", 0.45, 0.35]}});
   map.addLayer({id:"ref-l", type:"line", source:"ref", paint:{"line-color":["match", ["get", "t"], "stadium", "#c8354a", "#6b7280"], "line-width":1.2}});
-  map.addLayer({id:"near", type:"circle", source:"near", paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 11, 2.5, 15, 6], "circle-color":["match", ["get", "t"], "hotel", "#2f8f8a", "lot", "#6b7280", "#1a1d21"], "circle-stroke-color":"#fff", "circle-stroke-width":1}});
-  map.addLayer({id:"heat", type:"heatmap", source:"heat", paint:{"heatmap-weight":["get", "n"], "heatmap-radius":["interpolate", ["linear"], ["zoom"], 8, 18, 14, 50], "heatmap-opacity":0.7}});
-  map.addSource("traffic", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
-  setTimeout(() => { try { map.moveLayer("traffic", "trains-case"); } catch (e) {} }, 0);
-  map.addSource("trains", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+  map.addLayer({id:"heat", type:"heatmap", source:"heat", layout:{visibility:"none"}, paint:{"heatmap-weight":["get", "n"], "heatmap-radius":["interpolate", ["linear"], ["zoom"], 8, 18, 14, 50], "heatmap-opacity":0.7}});
+  map.addLayer({id:"traffic", type:"line", source:"traffic", layout:{"line-cap":"round"}, paint:{"line-color":["step", ["get", "v"], "#3f9c5a", 0.7, "#e09a2b", 1, "#d9531e", 1.4, "#b3001e"], "line-width":["interpolate", ["linear"], ["zoom"], 9, ["case", ["==", ["get", "mw"], 1], 3, 1.6], 14, ["case", ["==", ["get", "mw"], 1], 8, 4]], "line-opacity":0.85}});
+  map.addLayer({id:"near", type:"circle", source:"near", paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 10, ["*", 0.6, ["get", "r"]], 15, ["*", 1.6, ["get", "r"]]], "circle-color":["get", "c"], "circle-stroke-color":"#fff", "circle-stroke-width":1.2, "circle-opacity":["get", "o"], "circle-stroke-opacity":["get", "o"]}});
   map.addLayer({id:"trains-case", type:"line", source:"trains", layout:{"line-cap":"round"}, paint:{"line-color":"#fff", "line-width":["interpolate", ["linear"], ["zoom"], 9, 6, 14, 12]}});
   map.addLayer({id:"trains", type:"line", source:"trains", layout:{"line-cap":"round"}, paint:{"line-color":"#2b5da0", "line-width":["interpolate", ["linear"], ["zoom"], 9, 4, 14, 9]}});
-  map.addLayer({id:"traffic", type:"line", source:"traffic", layout:{"line-cap":"round"}, paint:{"line-color":["step", ["get", "v"], "#3f9c5a", 0.7, "#e09a2b", 1, "#d9531e", 1.4, "#b3001e"], "line-width":["interpolate", ["linear"], ["zoom"], 9, ["case", ["==", ["get", "mw"], 1], 3, 1.6], 14, ["case", ["==", ["get", "mw"], 1], 8, 4]], "line-opacity":0.85}});
-  map.addLayer({id:"fp", type:"fill-extrusion", source:"fp", paint:{"fill-extrusion-color":["get", "c"], "fill-extrusion-height":["get", "h"], "fill-extrusion-base":["get", "b"], "fill-extrusion-opacity":0.95}});
-  map.addLayer({id:"fans", type:"circle", source:"fans", paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 9, 2.6, 11, 3.6, 15, 6], "circle-stroke-color":"#fff", "circle-stroke-width":0.8, "circle-color":["match", ["get", "m"], "t", "#2b5da0", "#e09a2b"], "circle-opacity":0.85}});
-  map.addSource("under", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
-  map.addLayer({id:"under", type:"line", source:"under", paint:{"line-color":"#c8354a", "line-width":2, "line-opacity":0.9}}, "fp");
-  map.addLayer({id:"sites", type:"circle", source:"sites", paint:{"circle-radius":["case", ["get", "on"], 10, 7], "circle-color":["get", "c"], "circle-stroke-color":"#fff", "circle-stroke-width":2.5,
-    "circle-opacity":["interpolate", ["linear"], ["zoom"], 12.5, 1, 13.6, ["case", ["get", "on"], 0.15, 1]], "circle-stroke-opacity":["interpolate", ["linear"], ["zoom"], 12.5, 1, 13.6, ["case", ["get", "on"], 0.15, 1]]}});
-  if (ownDomain()) map.addLayer({id:"sites-t", type:"symbol", source:"sites", layout:{"text-field":["get", "n"], "text-font":["Noto Sans Bold"], "text-size":12.5, "text-offset":[0, 1.3], "text-anchor":"top"}, paint:{"text-color":"#1a1d21", "text-halo-color":"#fff", "text-halo-width":1.6}});
-  // drag your pin to a new spot
-  let drag = false;
-  const startDrag = e => { const f = e.features && e.features[0]; if (mode === "plan" || !f || f.properties.id !== "pin") return; e.preventDefault(); drag = true; map.dragPan.disable(); map.getCanvas().style.cursor = "grabbing"; };
-  map.on("mousedown", "sites", startDrag); map.on("touchstart", "sites", e => { if (e.points && e.points.length === 1) startDrag(e); });
-  const moveDrag = e => { if (!drag) return; pin.lon = e.lngLat.lng; pin.lat = e.lngLat.lat; drawSites(); showStadium(pin.lon, pin.lat, pin.rot, "#e6e9ed"); };
-  const endDrag = e => { if (!drag) return; drag = false; map.dragPan.enable(); map.getCanvas().style.cursor = ""; placePin(e.lngLat.lng, e.lngLat.lat, true); };
-  map.on("mousemove", moveDrag); map.on("touchmove", moveDrag); map.on("mouseup", endDrag); map.on("touchend", endDrag);
-  map.on("click", "sites", e => { if (mode === "plan") return; const id = e.features[0].properties.id; if (id === "pin") openPin(); else openSite(id); });
-  map.on("mouseenter", "sites", () => map.getCanvas().style.cursor = "pointer"); map.on("mouseleave", "sites", () => map.getCanvas().style.cursor = "");
-  map.on("click", e => { if (mode !== "pin") return; if (map.queryRenderedFeatures(e.point, {layers:["sites"]}).length) return; placePin(e.lngLat.lng, e.lngLat.lat); });
-  // satellite on or off (remembered)
+  map.addLayer({id:"under", type:"line", source:"under", paint:{"line-color":"#c8354a", "line-width":2, "line-opacity":0.9}});
+  map.addLayer({id:"fp", type:"fill-extrusion", source:"fp", paint:{"fill-extrusion-color":["get", "c"], "fill-extrusion-height":["get", "h"], "fill-extrusion-base":["get", "b"], "fill-extrusion-opacity":1, "fill-extrusion-vertical-gradient":false}});
+  map.addLayer({id:"fans", type:"circle", source:"fans", paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 9, 2.6, 11, 3.6, 15, 6], "circle-stroke-color":"#fff", "circle-stroke-width":0.8, "circle-color":["match", ["get", "m"], "t", "#2b5da0", "#e09a2b"], "circle-opacity":0.9}});
+  map.on("click", e => { if (mode === "pin") placePin(e.lngLat.lng, e.lngLat.lat); });
   class SatCtl { onAdd(){ const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group"; d.innerHTML = '<button type="button" class="satbtn" aria-pressed="false" title="Satellite view">Satellite</button>'; this.b = d.firstChild; this.b.onclick = () => setSat(this.b.getAttribute("aria-pressed") !== "true"); return d; } onRemove(){} }
   map.addControl(new SatCtl(), "top-right");
-  try { if (localStorage.getItem("sc-bears-sat") === "1") setSat(true); } catch (e) {}
-  drawSites(); legend();
+  makeMarks(); map.on("zoom", layMarks);
   const keys = () => window.scKeyCam && scKeyCam(scKeyCam.maplibre(map)); if (window.scKeyCam) keys(); else addEventListener("DOMContentLoaded", keys);
 }
-function setSat(on){ map.setLayoutProperty("sat", "visibility", on ? "visible" : "none"); const b = document.querySelector(".satbtn"); if (b) b.setAttribute("aria-pressed", String(on));
-  if (map.getLayer("bld3d")) map.setPaintProperty("bld3d", "fill-extrusion-opacity", on ? 0.55 : 0.85);
-  try { localStorage.setItem("sc-bears-sat", on ? "1" : "0"); } catch (e) {} }
-function drawSites(){
-  const f = SITES.map(s => ({type:"Feature", properties:{id:s.id, n:s.name, c:s.c, on:cur === s.id}, geometry:{type:"Point", coordinates:s.ll}}));
-  if (pin) f.push({type:"Feature", properties:{id:"pin", n:"Your pin", c:"#1a1d21", on:cur === "pin"}, geometry:{type:"Point", coordinates:[pin.lon, pin.lat]}});
-  map.getSource("sites").setData({type:"FeatureCollection", features:f});
+// main streets under everything where the online base map isn't available
+async function streetsBase(){ try {
+  const g = await fetch("../transit/data/geo.json").then(r => r.json()), TK = 111320 * Math.cos(41.85 * Math.PI / 180), ll = c => { const o = []; for (let i = 0; i < c.length; i += 2) o.push([-87.6278 + c[i] / TK, 41.8819 + c[i + 1] / 110574]); return o; };
+  for (const [k, col, w0, w1] of [["arterial", "#ffffff", .5, 4], ["water", "#8cc4e8", 1, 7], ["motorway", "#d5dbe2", 1.4, 8]]){ map.addSource("b-" + k, {type:"geojson", data:{type:"Feature", geometry:{type:"MultiLineString", coordinates:(g[k] || []).map(x => ll(x[1]))}}});
+    map.addLayer({id:"b-" + k, type:"line", source:"b-" + k, layout:{"line-cap":"round"}, paint:{"line-color":col, "line-width":["interpolate", ["linear"], ["zoom"], 9, w0, 14, w1]}}, "rail"); }
+} catch (e) {} }
+function setSat(on){ map.setLayoutProperty("sat", "visibility", on ? "visible" : "none"); const b = document.querySelector(".satbtn"); if (b) b.setAttribute("aria-pressed", String(on)); if (map.getLayer("bld3d")) map.setPaintProperty("bld3d", "fill-extrusion-opacity", on ? 0.55 : 0.85); }
+
+/* ---------- the domes on the map. Five sites sit within two miles, so when zoomed out they fan out from their real spots ---------- */
+const OFF = {hammond:[8, 6], arlington:[0, 0], southworks:[36, -2], lakefront:[104, 26], soldier:[122, -40], onecentral:[92, -104], reese:[-96, 34], bridgeport:[-116, -36], pin:[0, 0]};
+const OFFP = {hammond:[6, 4], arlington:[6, 0], southworks:[34, -2], lakefront:[78, 22], soldier:[80, -30], onecentral:[68, -82], reese:[-64, 32], bridgeport:[-80, -22], pin:[0, 0]};
+const MK = {};
+const STAR = '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" stroke="#fff" stroke-width="1.4" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg>';
+function mark(id, name, ll, drag){
+  const el = document.createElement("div"); el.className = "mk" + (drag ? " mine" : ""); el.innerHTML = `<i class="ln"></i><i class="pt"></i><button type="button"><img src="/shape/art/bears/mark.webp" alt=""><b>${esc(name)}</b>${STAR}</button>`;
+  el.querySelector("button").onclick = e => { e.stopPropagation(); if (mode === "pin") return; id === "pin" ? openPin() : openSite(id); };
+  MK[id] = {el, m:new maplibregl.Marker({element:el, anchor:"center", draggable:!!drag}).setLngLat(ll).addTo(map)};
+  return MK[id];
 }
-function showStadium(lon, lat, rot, color){
-  const [x, y] = xy(lon, lat), ring = footprint(x, y, rot).map(p => llOf(...p)), inner = footprint(x, y, rot).map(([px, py]) => llOf(x + (px - x) * 0.82, y + (py - y) * 0.82));
-  ring.push(ring[0]); inner.push(inner[0]);
-  map.getSource("fp").setData({type:"FeatureCollection", features:[
-    {type:"Feature", properties:{c:"#d7dbe0", h:A.h * 0.72, b:0}, geometry:{type:"Polygon", coordinates:[ring]}},
-    {type:"Feature", properties:{c:color || "#f4f6f8", h:A.h, b:A.h * 0.72}, geometry:{type:"Polygon", coordinates:[inner]}}]});
-  const walk = []; for (let i = 0; i <= 64; i++){ const u = i / 64 * 2 * Math.PI; walk.push(llOf(x + A.walk * Math.cos(u), y + A.walk * Math.sin(u))); }
-  map.getSource("ring").setData({type:"FeatureCollection", features:[{type:"Feature", geometry:{type:"LineString", coordinates:walk}}]});
-  const near = [];
-  for (const q of PL.hotels) if ((q.x - x) ** 2 + (q.y - y) ** 2 < 8047 ** 2) near.push({type:"Feature", properties:{t:"hotel"}, geometry:{type:"Point", coordinates:[q[0], q[1]]}});
-  for (const q of PL.lots) if ((q.x - x) ** 2 + (q.y - y) ** 2 < 1609 ** 2) near.push({type:"Feature", properties:{t:"lot"}, geometry:{type:"Point", coordinates:[q[0], q[1]]}});
-  map.getSource("near").setData({type:"FeatureCollection", features:near});
+function makeMarks(){ SITES.forEach(s => mark(s.id, s.short, s.ll)); layMarks(); }
+function drawPin(){
+  if (MK.pin){ MK.pin.m.remove(); delete MK.pin; } if (!pin) return;
+  const k = mark("pin", "Your spot", [pin.lon, pin.lat], true);
+  k.m.on("drag", () => { const p = k.m.getLngLat(); if (DAT){ DAT.lon = p.lng; DAT.lat = p.lat; map.triggerRepaint(); } });
+  k.m.on("dragend", () => { const p = k.m.getLngLat(); placePin(p.lng, p.lat, true); });
+  layMarks();
+}
+function layMarks(){
+  const z = map.getZoom(), f = document.body.classList.contains("gameday") ? 0 : clamp((12.4 - z) / 3, 0, 1), T = phone() ? OFFP : OFF;
+  for (const id in MK){ const {el} = MK[id], [ox, oy] = T[id] || [0, 0], x = ox * f, y = oy * f, L = Math.hypot(x, y);
+    el.style.setProperty("--dx", x.toFixed(1) + "px"); el.style.setProperty("--dy", y.toFixed(1) + "px");
+    const ln = el.querySelector(".ln"); ln.style.width = L.toFixed(1) + "px"; ln.style.transform = `rotate(${Math.atan2(y, x)}rad)`; ln.style.display = el.querySelector(".pt").style.display = L > 12 ? "" : "none";
+    el.classList.toggle("near3", cur === id && z > 12.9 && !!DAT); el.classList.toggle("on", cur === id); el.style.zIndex = cur === id ? 5 : el.classList.contains("best") ? 4 : id === "arlington" ? 1 : 2; }
+}
+
+/* the stadium itself at real size: the same clay dome as a 3D model, turned the way the site needs it (stacked slabs if 3D can't load) */
+let D3 = null, DAT = null, D3P = null;
+function dome3d(){ return D3P || (D3P = (async () => {
+  const THREE = await import("three"), {GLTFLoader} = await import("https://unpkg.com/three@0.169.0/examples/jsm/loaders/GLTFLoader.js"), gltf = await new GLTFLoader().loadAsync("data/dome.glb");
+  map.addLayer({id:"dome", type:"custom", renderingMode:"3d",
+    onAdd(m, gl){ this.camera = new THREE.Camera(); this.scene = new THREE.Scene(); this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8fa3b5, 1.7)); const sun = new THREE.DirectionalLight(0xfff2e0, 1.7); sun.position.set(-70, -40, 50); this.scene.add(sun);
+      this.o = gltf.scene; this.scene.add(this.o); this.renderer = new THREE.WebGLRenderer({canvas:m.getCanvas(), context:gl, antialias:true}); this.renderer.autoClear = false; this.V = new THREE.Vector3(); this.M = new THREE.Matrix4(); this.L = new THREE.Matrix4(); },
+    render(gl, matrix){ if (!DAT) return; const o = maplibregl.MercatorCoordinate.fromLngLat([DAT.lon, DAT.lat], 0), sc = o.meterInMercatorCoordinateUnits(), u = reduce ? 1 : Math.min(1, Math.max(0, performance.now() - DAT.t) / 900), k = 1 - Math.pow(1 - u, 3);
+      this.o.rotation.z = DAT.rot * Math.PI / 180; this.o.scale.set(1, 1, Math.max(.01, k)); if (u < 1) map.triggerRepaint();
+      this.L.makeTranslation(o.x, o.y, o.z).scale(this.V.set(sc, -sc, sc)); this.camera.projectionMatrix = this.M.fromArray(matrix).multiply(this.L); this.renderer.resetState(); this.renderer.render(this.scene, this.camera); }}, "fans");
+  D3 = true; clearLayers("fp"); map.triggerRepaint();
+})().catch(e => { console.warn("3D stadium unavailable, using the plain one", e); })); }
+function showStadium(lon, lat, rot){
+  const [x, y] = xy(lon, lat); dome3d(); DAT = {lon, lat, rot, t:performance.now() + (reduce ? 0 : 500)}; map.triggerRepaint();
+  if (!D3){ const F = footprint(x, y, rot), ring = k => { const r = F.map(([px, py]) => llOf(x + (px - x) * k, y + (py - y) * k)); r.push(r[0]); return r; }, add = (k, b, h, c) => ({type:"Feature", properties:{c, h, b}, geometry:{type:"Polygon", coordinates:[ring(k)]}});
+    map.getSource("fp").setData(FC([add(.985, 0, A.h * .55, "#e3e7ec"), add(1, A.h * .55, A.h * .65, "#2b5da0"), add(.95, A.h * .6, A.h * .8, "#f6f8fa"), add(.7, A.h * .6, A.h * .93, "#f6f8fa")])); }
   UNDER = {x, y, rot}; map.once("idle", underCheck);
 }
-// today's buildings (base map) whose middle falls inside the stadium: outlined red and counted under the site
+const circle = (x, y, r) => { const w = []; for (let i = 0; i <= 72; i++){ const u = i / 72 * 2 * Math.PI; w.push(llOf(x + r * Math.cos(u), y + r * Math.sin(u))); } return w; };
+// today's buildings (base map) whose middle falls inside the stadium: outlined red and counted
 let UNDER = null;
 function underCheck(){
   if (!UNDER || !map.getSource("openmaptiles")) return;
@@ -534,151 +524,10 @@ function underCheck(){
     const key = Math.round(cx) + "," + Math.round(cy); if (seen.has(key)) continue; seen.add(key);
     feats.push({type:"Feature", geometry:{type:"Polygon", coordinates:[ring]}});
   }
-  map.getSource("under").setData({type:"FeatureCollection", features:feats});
+  map.getSource("under").setData(FC(feats));
   const u = $("under"); if (u){ u.hidden = !feats.length; u.textContent = feats.length ? `${feats.length} of today's buildings stand where the stadium would go (outlined in red; OpenStreetMap).` : ""; }
 }
-function clearStadium(){ UNDER = null; if (map.getSource("under")) map.getSource("under").setData({type:"FeatureCollection", features:[]}); for (const id of ["fp", "ring", "near", "ref"]) map.getSource(id).setData({type:"FeatureCollection", features:[]}); }
-function legend(){
-  const lg = $("legend");
-  lg.innerHTML = '<button type="button" class="lgbtn" aria-expanded="false">Map key</button>' + '<span class="lgland"><i style="background:repeating-linear-gradient(135deg,rgba(224,154,43,.8) 0 2px,rgba(224,161,0,.18) 2px 6px);border:1px solid #b8761a"></i>Land that fits a stadium</span><span><i style="background:#2f8f8a;border-radius:50%"></i>Hotel</span><span><i style="background:#6b7280;border-radius:50%"></i>Parking lot</span><span><i style="border:1.5px dashed #2b5da0;background:none;border-radius:50%"></i>15-minute walk</span>';
-  lg.querySelector(".lgbtn").onclick = () => { const o = lg.classList.toggle("open"); lg.querySelector(".lgbtn").setAttribute("aria-expanded", String(o)); };
-}
-
-/* ---------- panel ---------- */
-const tile = (v, label, g, info) => `<div class="tile">${g ? `<span class="g ${g}"></span>` : ""}<b>${v}</b><span>${label}${info ? ` <button class="ib" type="button" data-info="${info}" aria-label="How this is measured">i</button>` : ""}</span></div>`;
-function renderList(){
-  $("sites").innerHTML = SITES.map(s => `<button class="site" type="button" data-id="${s.id}" aria-pressed="${cur === s.id}" style="--c:${s.c}"><span class="dot"></span><b>${esc(s.name)}</b><span>${esc(s.where)} · ${esc(s.who)}</span><i>${M[s.id] ? (M[s.id].lines.length ? M[s.id].lines.length + (M[s.id].lines.length === 1 ? " train line" : " train lines") : "No trains") : ""}</i></button>`).join("");
-  $("sites").querySelectorAll(".site").forEach(b => b.onclick = () => openSite(b.dataset.id));
-}
-function grade(v, good, bad){ return good > bad ? (v >= good ? "good" : v <= bad ? "bad" : "mid") : (v <= good ? "good" : v >= bad ? "bad" : "mid"); }
-function detailHtml(m, s){
-  const parkPct = m.cars ? m.parking / m.cars : 0;
-  let warn = "";
-  if (!s){
-    if (!m.land || m.fits < 0.7) warn = `<div class="warnbox"><b>This isn't land a stadium fits on.</b> ${m.hIn ? `About <b>${fmt(m.hIn)} homes</b>${m.jIn ? ` and <b>${fmt(m.jIn)} jobs</b>` : ""} sit where the stadium would go, and would have to be torn down.` : "Most of it is parks, water, a school or an airport, or the open land around it is too small."} Try a green area.</div>`;
-    else warn = `<div class="okbox">${m.land > 1000 ? `This is part of a big stretch of connected industrial, rail and commercial land (${fmt(m.land)} acres), with room for parking too.` : `This is ${m.landName ? esc(m.landName) + ", " : ""}${fmt(m.land)} acres of ${m.land >= 75 ? "land with room for parking too" : "land that fits a domed stadium, with little room for parking"}.`}${m.hIn ? ` About ${fmt(m.hIn)} homes sit inside the footprint.` : ""}</div>`;
-  } else if (m.hIn) warn = `<div class="warnbox">About <b>${fmt(m.hIn)} homes</b> sit where the stadium would go.</div>`;
-  const st = m.stations.slice(0, 4).map(x => `${esc(x.name)} (${x.kind}, ${(x.d / 1609).toFixed(1)} mi)`).join("; ");
-  return `${warn}
-  <div class="tiles">
-    ${tile(m.lines.length ? fmt(m.trainCap / 1000) + "k" : "0", `fans trains could bring in ${A.hours} hours${m.lines.length ? "" : " (no station within a 15-minute walk)"}`, grade(m.trainCap, 30000, 5000), "trains")}
-    ${tile(fmt(m.cars), `cars on game day (${Math.round((1 - m.byTrain / A.seats) * 100)}% of fans drive)`, grade(m.cars, 12000, 20000), "cars")}
-    ${tile(fmt(m.parking), `parking spaces within 1 mile (${Math.round(parkPct * 100)}% of what's needed)`, grade(parkPct, 0.9, 0.4), "parking")}
-    ${tile(m.exits ? Math.round(m.rampLoad * 100) + "%" : "None", m.exits ? `of the nearby expressway ramps' capacity (${m.exits} ${m.exits === 1 ? "exit" : "exits"} within 2 mi)` : "expressway exits within 2 miles", m.exits ? grade(m.rampLoad, 0.8, 1.3) : "bad", "ramps")}
-    ${tile(fmt(m.hotels5), `hotels within 5 miles (${m.hotels1} within 1)`, grade(m.hotels5, 60, 10), "hotels")}
-    ${tile(fmt(m.p25 / 1e6 * 10) / 10 + "M", `people within 25 miles (${(m.p10 / 1e6).toFixed(1)}M within 10)`, grade(m.p25, 4e6, 2e6), "people")}
-    ${tile(fmt(m.h05), "homes within half a mile, who'd live with game days", grade(m.h05, 1500, 8000), "neighbors")}
-    ${tile(m.loop.toFixed(0) + " mi", "from the Loop (State and Madison)", "", "")}
-  </div>
-  ${st ? `<p class="small" style="margin-top:8px">Stations within a 15-minute walk: ${st}.</p>` : ""}`;
-}
-function openSite(id){
-  const s = SITES.find(x => x.id === id); if (!s) return;
-  cur = id; mode = "site"; setPinMode(false); stopKick();
-  const m = M[id] || (M[id] = measure(s.ll[0], s.ll[1], s.rot, s));
-  $("list").hidden = true; const d = $("detail"); d.hidden = false;
-  d.innerHTML = `<button class="back" type="button" id="backBtn">← All sites</button>
-    <div class="dhead" style="--c:${s.c}"><span class="dot"></span><div><h2>${esc(s.name)}</h2><p class="who">${esc(s.where)} · Proposed by ${esc(s.who)}</p><span class="status">${esc(s.status)}</span></div></div>
-    <div class="stand"><div><b>Where it stands · checked Dec. 25, 2026</b>${esc(s.stand)} <a href="/progress/decisions/bears-stadium/">Follow the decision ›</a></div></div>
-    <ul class="facts">${s.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-    ${m.lake ? `<div class="warnbox" style="background:#eef3fa;border-color:#cfdcef;color:#1d4580"><b style="color:#1d4580">On the lakefront.</b> Lakefront projects in Chicago tend to draw public trust lawsuits. <button class="ib" type="button" data-info="lake" aria-label="More">i</button></div>` : ""}
-    <h3>Measured the same way as every site</h3>${detailHtml(m, s)}
-    <h3>Who pays, and who gets the taxes</h3><ul class="facts">${s.money.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-    <div class="btns"><button class="sc-btn primary" type="button" id="kickBtn">Run game day</button><button class="sc-btn" type="button" id="pickBtn">Vote for this site</button><button class="sc-btn" type="button" id="cmpBtn">Compare</button><button class="sc-btn" type="button" id="shareBtn">Share this site</button></div>
-    <p class="under" id="under" hidden></p>
-    <div id="snewsBox" hidden><h3>In the news</h3><ul class="snews" id="snews"></ul></div>
-    <h3>Bring another stadium here, at real scale</h3>${refPicker()}
-    <p class="src">${src(...s.src)}</p>`;
-  bindDetail(m, s.c, s.name);
-  $("cmpBtn").onclick = () => compareWith(id);
-  $("shareBtn").onclick = () => shareSite(s, m); if (myVote() === id) $("shareBtn").textContent = "Share my pick";
-  siteNews(s);
-  showStadium(s.ll[0], s.ll[1], s.rot, null);
-  fly(s.ll); drawSites(); renderList(); setHash();
-}
-function openPin(){
-  if (!pin) return; cur = "pin"; mode = "site"; setPinMode(false); stopKick();
-  const m = M.pin = measure(pin.lon, pin.lat, pin.rot, null);
-  $("list").hidden = true; const d = $("detail"); d.hidden = false;
-  d.innerHTML = `<button class="back" type="button" id="backBtn">← All sites</button>
-    <div class="dhead" style="--c:#1a1d21"><span class="dot"></span><div><h2>Your pin</h2><p class="who">${esc(m.place)} · ${m.lon.toFixed(4)}, ${m.lat.toFixed(4)}</p></div></div>
-    ${m.lake ? `<div class="warnbox" style="background:#eef3fa;border-color:#cfdcef;color:#1d4580"><b style="color:#1d4580">On the lakefront.</b> Lakefront projects in Chicago tend to draw public trust lawsuits. <button class="ib" type="button" data-info="lake" aria-label="More">i</button></div>` : ""}
-    ${detailHtml(m, null)}
-    <h3>Who would get the taxes</h3><p>${m.place === "Indiana" ? "Indiana, Lake County and the town it's in. Illinois and Chicago would lose game-day hotel, amusement and sales taxes." : m.place === "Chicago" ? "Chicago and Cook County, and the state through its hotel tax. Today, Chicago's amusement tax applies to tickets." : "The suburb it's in, its school districts and Cook County or the collar county, unless a property tax deal says otherwise."}</p>
-    <div class="btns"><button class="sc-btn primary" type="button" id="kickBtn">Run game day</button><button class="sc-btn" type="button" id="pickBtn"${!m.land || m.fits < 0.7 ? " disabled" : ""}>Vote for my pin</button><button class="sc-btn" type="button" id="moveBtn">Move the pin</button><button class="sc-btn" type="button" id="cmpBtn">Compare</button><button class="sc-btn danger" type="button" id="delPinBtn">Delete my pin</button></div>
-    <h3>Bring another stadium here, at real scale</h3>${refPicker()}`;
-  bindDetail(m, "#1a1d21", "Your pin");
-  $("delPinBtn").onclick = () => { pin = null; delete M.pin; drawSites(); back(); updateRank(); toast("Your pin is gone. Pick a site, or drop a new one."); };
-  $("moveBtn").onclick = () => { setPinMode(true); toast("Tap the map to move your pin"); };
-  $("cmpBtn").onclick = () => { updateRank(); compareWith("pin"); };
-  showStadium(pin.lon, pin.lat, pin.rot, "#e6e9ed"); drawSites(); setHash(); updateRank();
-}
-function refPicker(){ return `<select class="sel" id="refSel" aria-label="Stadium to compare"><option value="">Pick one</option>${REFS.map((r, i) => `<option value="${i}">${esc(r.name)}, ${esc(r.city)}</option>`).join("")}</select> <span class="small" id="refNote"></span>`; }
-function bindDetail(m, color, name){
-  $("backBtn").onclick = back;
-  $("kickBtn").onclick = () => kickoff(m, name);
-  $("pickBtn").onclick = () => pickIt(cur, m);
-  $("refSel").onchange = e => showRef(+e.target.value, m, e.target.value === "");
-  $("detail").querySelectorAll("[data-info]").forEach(b => b.onclick = () => info(b.dataset.info));
-  $("scroll").scrollTop = 0;
-}
-function back(){ cur = null; mode = "list"; $("detail").hidden = true; $("list").hidden = false; clearStadium(); drawSites(); renderList(); setHash(); stopKick(); map.easeTo({center:[-87.78, 41.86], zoom:phone() ? 8.6 : 9.3, pitch:0, bearing:0, duration:reduce ? 0 : 900}); }
-function fly(ll){ map.flyTo({center:ll, zoom:phone() ? 13.2 : 14.2, pitch:50, bearing:-20, duration:reduce ? 0 : 1600, padding:phone() ? {bottom:20} : {left:440}}); }
-
-/* reference stadium districts, moved onto the site */
-function showRef(i, m, none){
-  if (none){ map.getSource("ref").setData({type:"FeatureCollection", features:[]}); $("refNote").textContent = ""; return; }
-  const R = REFS[i], [x, y] = xy(m.lon, m.lat);
-  const f = R.els.filter(e => e.r).map(e => ({type:"Feature", properties:{t:e.t}, geometry:{type:"Polygon", coordinates:[e.r.map(([dx, dy]) => llOf(x + dx, y + dy)).concat([llOf(x + e.r[0][0], y + e.r[0][1])])]}}));
-  map.getSource("ref").setData({type:"FeatureCollection", features:f});
-  const park = R.els.filter(e => e.t === "parking").length, st = R.els.filter(e => e.t === "station").length;
-  $("refNote").textContent = `Red = the stadium, gray = its parking lots (${park}), as mapped in OpenStreetMap${st ? `; ${st} rail station${st === 1 ? "" : "s"} nearby there` : ""}.`;
-  map.easeTo({zoom:phone() ? 13 : 13.8, duration:reduce ? 0 : 700});
-}
-
-/* ---------- the three newest stadium stories that name the site ---------- */
-let NEWS = null;
-async function siteNews(s){
-  try { if (!NEWS) NEWS = (await fetch("/news/data/news.json").then(r => r.json())).items || []; } catch (e) { NEWS = []; }
-  if (cur !== s.id) return;
-  const rx = new RegExp(s.kw, "i");
-  const hits = NEWS.filter(i => (i.g || []).includes("bears") && rx.test(i.t)).slice(0, 3);
-  $("snewsBox").hidden = !hits.length;
-  $("snews").innerHTML = hits.map(i => `<li><a href="${esc(i.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(i.t)}</a><span>${esc(i.s)} · ${window.scFmt ? scFmt.date(i.d) : i.d.slice(0, 10)}</span></li>`).join("");
-}
-
-/* ---------- share a site ---------- */
-async function shareSite(s, m){
-  const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const g = c.getContext("2d");
-  await (document.fonts ? document.fonts.ready : Promise.resolve());
-  const F = w => `${w} ${"'Instrument Sans', system-ui, sans-serif"}`;
-  g.fillStyle = "#fff"; g.fillRect(0, 0, 1200, 630);
-  g.fillStyle = "#41b6e6"; g.fillRect(0, 0, 1200, 3); g.fillRect(0, 9, 1200, 3);
-  const star = (cx, cy, r, col) => { g.beginPath(); for (let i = 0; i < 12; i++){ const a = -Math.PI / 2 + i * Math.PI / 6, q = i % 2 ? r * 0.45 : r; g.lineTo(cx + q * Math.cos(a), cy + q * Math.sin(a)); } g.closePath(); g.fillStyle = col; g.fill(); };
-  star(84, 92, 26, "#e4002b"); g.fillStyle = "#1a1d21"; g.font = F("700 30px"); g.fillText("Shape Chicago", 124, 103);
-  g.fillStyle = "#5d6570"; g.font = F("500 30px"); g.fillText(myVote() === s.id ? "My pick for the new Bears stadium:" : "Where should the Bears play?", 60, 196);
-  g.fillStyle = s.c || "#1a1d21"; g.beginPath(); g.arc(78, 262, 16, 0, 7); g.fill();
-  g.fillStyle = "#1a1d21"; g.font = F("700 64px"); g.fillText(s.name, 110, 285);
-  const nums = [[m.lines.length ? fmt(m.trainCap) : "0", "fans by train in 2.5 hours"], [Math.round(Math.min(1, m.parking / Math.max(1, m.cars)) * 100) + "%", "of cars find parking within a mile"], [fmt(m.h05), "homes within half a mile"]];
-  nums.forEach(([v, t], i) => { const x = 60 + i * 380; g.fillStyle = "#2b5da0"; g.font = F("700 58px"); g.fillText(v, x, 420); g.fillStyle = "#3d434b"; g.font = F("500 24px"); g.fillText(t, x, 458); });
-  g.fillStyle = "#5d6570"; g.font = F("500 24px"); g.fillText("Every site measured the same way · shapechicago.city/bears", 60, 570);
-  g.fillText("Not affiliated with the City of Chicago or the Chicago Bears.", 60, 602);
-  const url = location.origin + "/bears/#s=" + s.id, blob = await new Promise(r => c.toBlob(r, "image/png"));
-  const file = new File([blob], "bears-" + s.id + ".png", {type:"image/png"});
-  try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:s.name, text:"Where should the Bears play? " + s.name, url}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-  try { await navigator.clipboard.writeText(url); toast("Picture saved and link copied"); } catch (e) { toast("Picture saved"); }
-}
-
-/* ---------- your own pin ---------- */
-function showLand(on){ if (!map || !map.getLayer("land")) return; for (const id of ["land", "land-l"]) map.setLayoutProperty(id, "visibility", on || $("landChk").checked ? "visible" : "none"); }
-function setPinMode(on){ showLand(on); mode = on ? "pin" : (cur ? "site" : "list"); $("pinBtn").textContent = on ? "Tap the map…" : "Drop a pin"; map.getCanvas().style.cursor = on ? "crosshair" : ""; }
-function placePin(lon, lat, quiet){
-  const [x, y] = xy(lon, lat), part = landAt(x, y);
-  pin = {lon, lat, rot:pin ? pin.rot : 0};
-  if (!part) toast("That spot isn't on land that fits. See what would have to go:");
-  setPinMode(false); openPin(); if (!quiet) map.easeTo({center:[lon, lat], zoom:Math.max(map.getZoom(), 13.5), pitch:45, duration:reduce ? 0 : 900, padding:phone() ? {} : {left:440}});
-}
+function clearLayers(...ids){ if (ids.includes("fp") && ids.length > 1) DAT = null; for (const id of ids) if (map.getSource(id)) map.getSource(id).setData(FC()); }
 
 /* ---------- game day: fans drive the real roads and ride the real lines ---------- */
 // roads: the transit simulator's OpenStreetMap expressways and main streets (transit/data/geo.json, meters from State & Madison)
@@ -758,27 +607,18 @@ function railIn(lineIds, sx, sy, km){
 const along = (P, cum, d) => { let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const f = Math.max(0, Math.min(1, (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1))); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f]; };
 const cumOf = P => { const c = [0]; for (let i = 1; i < P.length; i++) c.push(c[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return c; };
 
-let kickT = null, KICK = null;
+
+/* ---------- one game day, worked out once a site (the dice are fixed, so the same site always gives the same answer) ---------- */
 const GD = {seats:A.seats, share:null, perCar:A.perCar};   // what you can change for game day
-function stopKick(){ if (kickT) cancelAnimationFrame(kickT); kickT = null; $("kick").classList.remove("on"); document.body.classList.remove("gameday");
-  if (map && map.getLayer("land")){ const v = $("landChk").checked ? "visible" : "none"; for (const id of ["land", "land-l"]) map.setLayoutProperty(id, "visibility", v); map.setLayoutProperty("near", "visibility", "visible"); }
-  if (map && map.getSource("trains")) map.getSource("trains").setData({type:"FeatureCollection", features:[]});
-  if (map && map.getSource("fans")){ map.getSource("fans").setData({type:"FeatureCollection", features:[]}); map.getSource("traffic").setData({type:"FeatureCollection", features:[]}); }
-  if (phone()) setTimeout(() => map && map.resize(), 50); }
-// the numbers for one game day with your settings
+const dice = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 function plan(m){
   const share = GD.share == null ? m.share : GD.share, seats = GD.seats;
   const byTrain = Math.min(seats * share, m.trainCap), byCar = seats - byTrain, cars = byCar / GD.perCar;
   return {seats, share, byTrain, byCar, cars, short:Math.max(0, cars - m.parking)};
 }
-async function kickoff(m, name){
-  stopKick(); KICK = {m, name};
-  document.body.classList.add("gameday"); $("kick").classList.add("on"); document.querySelectorAll(".tl-t").forEach(el => el.hidden = !m.lines.length); $("kickT").textContent = "Game day at " + name; $("kickV").innerHTML = "";
-  $("kickClock").textContent = "Finding the routes fans would take…";
-  if (phone()) setTimeout(() => map.resize(), 60);
-  syncGD(m);
-  await loadRoads();
-  const P = plan(m), [x, y] = xy(m.lon, m.lat), R = ROAD;
+function sim(m){
+  const key = [m.lon.toFixed(5), m.lat.toFixed(5), GD.seats, GD.share].join(); if (S[key]) return S[key];
+  const rnd = dice(20331231), P = plan(m), [x, y] = xy(m.lon, m.lat), R = ROAD, K0 = {P};
   // fans can reach the stadium's lots from every road within 1.5 km (driving the last stretch slowly)
   const srcs = []; for (let a = Math.floor((x - 1500) / R.cell); a <= Math.floor((x + 1500) / R.cell); a++) for (let b = Math.floor((y - 1500) / R.cell); b <= Math.floor((y + 1500) / R.cell); b++){ const l = R.G.get(a + "," + b); if (l) for (const i of l){ const d = Math.hypot(R.X[i] - x, R.Y[i] - y); if (d <= 1500) srcs.push([i, d / 5]); } }
   if (!srcs.length){ const s = roadNear(x, y, 3000); if (s >= 0) srcs.push([s, 0]); }
@@ -791,8 +631,8 @@ async function kickoff(m, name){
     const carsPerDot = P.cars / NC, ROUNDS = 4, wt = Float64Array.from(R.E.t0);
     // drivers pick routes in rounds: each round sees the traffic the earlier rounds made and steers around it
     for (let k = 0; k < NC && cand.length; k++){
-      if (k && k % Math.ceil(NC / ROUNDS) === 0){ for (let e = 0; e < w.length; e++) if (load[e]) wt[e] = R.E.t0[e] * (1 + 0.15 * Math.pow(Math.min(load[e] / (R.E.cap[e] * A.hours) * ROUNDS / Math.floor(k / Math.ceil(NC / ROUNDS)), 2), 4)); tree = routeTree(srcs, 7200, wt); }
-      const r = Math.random() * tot; let lo = 0, hi = w.length - 1; while (lo < hi){ const mid = (lo + hi) >> 1; if (w[mid] < r) lo = mid + 1; else hi = mid; }
+      if (k && k % Math.ceil(NC / ROUNDS) === 0){ for (let e = 0; e < wt.length; e++) if (load[e]) wt[e] = R.E.t0[e] * (1 + 0.15 * Math.pow(Math.min(load[e] / (R.E.cap[e] * A.hours) * ROUNDS / Math.floor(k / Math.ceil(NC / ROUNDS)), 2), 4)); tree = routeTree(srcs, 7200, wt); }
+      const r = rnd() * tot; let lo = 0, hi = w.length - 1; while (lo < hi){ const mid = (lo + hi) >> 1; if (w[mid] < r) lo = mid + 1; else hi = mid; }
       const bi = cand[lo], o = roadNear(BLK.X[bi] * 10, BLK.Y[bi] * 10, 1500); if (o < 0 || !isFinite(tree.T[o])) continue;
       const pth = pathFrom(o, tree); if (pth.edges.length < 2) continue;
       for (const e of pth.edges) load[e] += carsPerDot;
@@ -805,132 +645,301 @@ async function kickoff(m, name){
   // times are seconds before kickoff (negative). Fans want to be there 10 minutes to 2½ hours early (tailgating), so each
   // leaves home early enough to make it through the traffic: everyone gets in, the question is how long it takes.
   for (const d of dots){ const ct = [0]; let free = 0; for (const e of d.edges){ ct.push(ct[ct.length - 1] + R.E.t0[e] * slow(e)); free += R.E.t0[e]; }
-    d.ct = ct; d.free = free; d.P = d.nodes.map(i => [R.X[i], R.Y[i]]); d.dep = -(10 + Math.random() * 140) * 60 - ct[ct.length - 1]; }
+    d.ct = ct; d.free = free; d.P = d.nodes.map(i => [R.X[i], R.Y[i]]); d.dep = -(10 + rnd() * 140) * 60 - ct[ct.length - 1]; }
   // train fans ride in on each line serving a station within a 15-minute walk, then walk over
   if (NT){
     const lines = [];
-    for (const l of m.lines){ let sx, sy;
-      { const sr = PL.rail.filter(r => r[3] === l.kind && (r[5] || []).includes(l.line)).map(r => ({r, d:Math.hypot(r.x - x, r.y - y)})).sort((a, b) => a.d - b.d)[0]; if (!sr) continue; sx = sr.r.x; sy = sr.r.y; }
+    for (const l of m.lines){ const sr = PL.rail.filter(r => r[3] === l.kind && (r[5] || []).includes(l.line)).map(r => ({r, d:Math.hypot(r.x - x, r.y - y)})).sort((a, b) => a.d - b.d)[0]; if (!sr) continue;
       const tph = Math.min(A.maxTph[l.kind] || 4, Math.max(2 * l.tph, 4));
-      for (const P2 of railIn([l.line], sx, sy, 12)) lines.push({P:P2, cum:cumOf(P2), kind:l.kind, tph, st:P2[P2.length - 1]}); }
+      for (const P2 of railIn([l.line], sr.r.x, sr.r.y, 12)) lines.push({P:P2, cum:cumOf(P2), kind:l.kind, tph, st:P2[P2.length - 1]}); }
     // each line runs its game-day trains toward the stadium from both directions (same frequency the counts use)
     for (const L of lines){ const hw = 3600 / L.tph, v = L.kind === "L" ? 13 : 18, ride = L.cum[L.cum.length - 1] / v;
-      for (let dep = -150 * 60 + Math.random() * hw; dep + ride + 1500 < 0; dep += hw) trains.push({P:L.P, cum:L.cum, dep, ride, st:L.st}); }
+      for (let dep = -150 * 60 + rnd() * hw; dep + ride + 1500 < 0; dep += hw) trains.push({P:L.P, cum:L.cum, dep, ride, st:L.st}); }
     // the fans each train lets off walk the last stretch to the gates
     const per = Math.max(3, Math.round(NT / Math.max(1, trains.length)));
     for (const tr of trains) for (let k = 0; k < per; k++){
-      const a = Math.random() * 6.283, r = 25 + Math.random() * 45, s0 = [tr.st[0] + Math.cos(a) * r, tr.st[1] + Math.sin(a) * r], walk = Math.hypot(x - s0[0], y - s0[1]);
-      const W2 = [s0, [x + (Math.random() - 0.5) * 120, y + (Math.random() - 0.5) * 120]];
-      dots.push({t:"t", P:W2, cum:cumOf(W2), ct:[0, walk / (1.1 + Math.random() * 0.5)], dep:tr.dep + tr.ride + Math.random() * 90}); }
+      const a = rnd() * 6.283, r = 25 + rnd() * 45, s0 = [tr.st[0] + Math.cos(a) * r, tr.st[1] + Math.sin(a) * r], walk = Math.hypot(x - s0[0], y - s0[1]);
+      const W2 = [s0, [x + (rnd() - 0.5) * 120, y + (rnd() - 0.5) * 120]];
+      dots.push({t:"t", P:W2, cum:cumOf(W2), ct:[0, walk / (1.1 + rnd() * 0.5)], dep:tr.dep + tr.ride + rnd() * 90}); }
   }
-  // traffic layer: roads fans used, colored by how full they get
-  const feats = []; for (let e = 0; e < vc.length; e++) if (vc[e] > 0.05) feats.push({type:"Feature", properties:{v:+vc[e].toFixed(2), mw:R.E.mw[e]}, geometry:{type:"LineString", coordinates:[llOf(R.X[R.E.a[e]], R.Y[R.E.a[e]]), llOf(R.X[R.E.b[e]], R.Y[R.E.b[e]])]}});
+  // roads fans used, colored by how full they get
+  K0.feats = []; for (let e = 0; e < vc.length; e++) if (vc[e] > 0.05) K0.feats.push({type:"Feature", properties:{v:+vc[e].toFixed(2), mw:R.E.mw[e]}, geometry:{type:"LineString", coordinates:[llOf(R.X[R.E.a[e]], R.Y[R.E.a[e]]), llOf(R.X[R.E.b[e]], R.Y[R.E.b[e]])]}});
   const cd = dots.filter(d => d.t === "c");
   if (cd.length){ const tt = cd.map(d => d.ct[d.ct.length - 1]).sort((a, b) => a - b), ff = cd.map(d => d.free);
-    KICK.drive = {avg:tt.reduce((a, b) => a + b, 0) / tt.length, free:ff.reduce((a, b) => a + b, 0) / ff.length, p90:tt[Math.floor(tt.length * 0.9)]}; }
+    K0.drive = {avg:tt.reduce((a, b) => a + b, 0) / tt.length, free:ff.reduce((a, b) => a + b, 0) / ff.length, p90:tt[Math.floor(tt.length * 0.9)]}; }
   let worst = -1; for (let e = 0; e < vc.length; e++) if (R.E.name[e] && (worst < 0 || vc[e] > vc[worst])) worst = e;
-  KICK.vc = vc;
-  KICK.worst = worst >= 0 ? {name:R.E.name[worst].replace(/.*Martin Luther King.*/, "King Drive").replace(/.*Lake Shore Drive.*/, "DuSable Lake Shore Drive").replace(/^(North|South|East|West) (?=\S+ )/, ""), v:vc[worst]} : null;
-  // frame the stadium and the roads coming in
-  map.easeTo({center:[m.lon, m.lat], zoom:phone() ? 11.2 : 11.9, pitch:35, bearing:0, duration:reduce ? 0 : 900, padding:phone() ? {top:170, bottom:0, left:0, right:0} : {top:0, bottom:0, left:440, right:340}});
-  for (const id of ["land", "land-l", "near"]) map.setLayoutProperty(id, "visibility", "none");
-  // run: 150 minutes before kickoff in about 15 seconds
-  const T0 = Math.min(-150 * 60, ...dots.map(d => d.dep)) - 60, dur = reduce ? 1 : 15000, t0 = performance.now() + (reduce ? 0 : 700);
-  let trafficShown = false;
+  K0.worst = worst >= 0 ? {name:R.E.name[worst].replace(/.*Martin Luther King.*/, "King Drive").replace(/.*Lake Shore Drive.*/, "DuSable Lake Shore Drive").replace(/^I (\d+);\s*I (\d+)$/, "I-$1/$2").replace(/^I (\d+)$/, "I-$1").replace(/^(North|South|East|West) (?=\S+ )/, ""), v:vc[worst]} : null;
+  const jam = cd.length ? cd.filter(d => d.edges.some(e => vc[e] > 1.25)).length / cd.length : 0;   // drivers whose route uses a road with a quarter more cars than it can carry
+  Object.assign(K0, {jam, vc, dots, trains, nc:cd.length || 1, nt:dots.length - cd.length || 1});
+  return S[key] = K0;
+}
+
+/* ---------- five plain answers ---------- */
+const Q = [["trains", "Trains", "icons/train"], ["traffic", "Traffic", "icons/s_traffic"], ["parking", "Parking", "icons/s_lot"], ["hotels", "Hotels", "icons/s_hotel"], ["neighbors", "Neighbors", "icons/s_homes"]];
+const WANT = {trains:"Trains", traffic:"Traffic", parking:"Parking", hotels:"Hotels", neighbors:"Neighbors"};
+const art = k => `<img src="/shape/art/${k}.webp" alt="">`;
+const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], cap1 = t => t[0].toUpperCase() + t.slice(1);
+const mins = s => Math.round(s / 60);
+function answers(m){
+  const n = m.lines.length, pct = m.cars ? m.parking / m.cars : 0, base = {...GD}; GD.seats = A.seats; GD.share = null; const {jam, worst:w, drive} = sim(m); Object.assign(GD, base); const st = m.stations[0], ten = Math.round(jam * 10);
+  return {
+    trains:{w:n ? cap1(NUM[n] || String(n)) + (n === 1 ? " line" : " lines") : "None", c:!n ? "bad" : m.trainCap < 30000 ? "mid" : "good", v:Math.min(m.trainCap, A.seats),
+      n:n ? `<b>${m.trainCap > A.seats ? "More fans than the stadium holds" : fmt(m.trainCap) + " fans"}</b> could ride in before kickoff. The closest stop is ${esc(st.name)}, ${(st.d / 1609).toFixed(1)} miles away.` : "No L or commuter train stops within a 15-minute walk."},
+    traffic:{w:jam < .2 ? "Light" : jam < .75 ? "Busy" : "Jammed", c:jam < .2 ? "good" : jam < .75 ? "mid" : "bad", v:-jam - (drive ? drive.avg / drive.free - 1 : 0),
+      n:jam < .05 ? "Roads fill up, but <b>none gets far past full</b>." : `About <b>${ten >= 10 ? "every driver" : ten <= 1 ? "1 in 10 drivers" : ten + " in 10 drivers"}</b> would hit a jammed road.${w ? ` The worst is ${esc(w.name)}.` : ""}`},
+    parking:{w:pct >= .9 ? "Enough" : pct < .3 ? "Almost none" : "Not enough", c:pct >= .9 ? "good" : pct < .3 ? "bad" : "mid", v:Math.min(1, pct),
+      n:`There are <b>${fmt(m.parking)} spaces</b> within a mile today, for ${fmt(m.cars)} cars. A new stadium would add its own.`},
+    hotels:{w:m.hotels5 >= 60 ? "Plenty" : m.hotels5 < 10 ? "Few" : "Some", c:m.hotels5 >= 60 ? "good" : m.hotels5 < 10 ? "bad" : "mid", v:Math.min(m.hotels5, 100),
+      n:`<b>${fmt(m.hotels5)}</b> within five miles, ${m.hotels1 ? fmt(m.hotels1) : "none"} within one.`},
+    neighbors:{w:m.h05 < 1500 ? "Few" : m.h05 < 8000 ? "Some" : "Many", c:m.h05 < 1500 ? "good" : m.h05 < 8000 ? "mid" : "bad", v:-(m.h05 + 5 * m.hIn),
+      n:`<b>${fmt(m.h05)} homes</b> within half a mile would live with game days.`},
+  };
+}
+const GOODS = {trains:"good trains", traffic:"light traffic", parking:"enough parking", hotels:"plenty of hotels", neighbors:"few neighbors"}, BADS = {trains:"no train", traffic:"jammed roads", parking:"almost no parking today", hotels:"few hotels", neighbors:"a lot of neighbors"};
+const list3 = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+function say(a){
+  const g = Q.filter(q => a[q[0]].c === "good").map(q => GOODS[q[0]]), b = Q.filter(q => a[q[0]].c === "bad").map(q => BADS[q[0]]);
+  return cap1(g.length && b.length ? `${list3(g)}, but ${list3(b)}` : g.length ? (g.length < 3 ? `${list3(g)}. The rest is in the middle` : list3(g)) : b.length ? list3(b) : "in the middle on everything") + ".";
+}
+const AN = {};                                                                    // every site's answers
+
+/* ---------- what matters to you: the best sites grow ---------- */
+let WT = []; try { WT = JSON.parse(localStorage.getItem("sc-bears-want") || "[]").filter(k => WANT[k]).slice(0, 3); } catch (e) {}
+function renderWants(){
+  $("wants").innerHTML = Q.map(([k, , ic]) => `<button class="want" type="button" data-k="${k}" aria-pressed="${WT.includes(k)}">${art(ic)}${WANT[k]}</button>`).join("");
+  $("wants").querySelectorAll("button").forEach(b => b.onclick = () => { const k = b.dataset.k;
+    if (WT.includes(k)) WT = WT.filter(x => x !== k); else { if (WT.length === 3) toast("Three at most, so we dropped " + WANT[WT[0]].toLowerCase()); WT = WT.concat(k).slice(-3); }
+    $("wants").querySelectorAll("button").forEach(q => q.setAttribute("aria-pressed", String(WT.includes(q.dataset.k))));
+    try { localStorage.setItem("sc-bears-want", JSON.stringify(WT)); } catch (e) {} rank(true); });
+}
+let ORDER = SITES.map(s => s.id);
+function rank(moved){
+  const ids = SITES.map(s => s.id).concat(pin && AN.pin ? ["pin"] : []), sc = Object.fromEntries(ids.map(i => [i, 0]));
+  for (const k of WT){ const v = ids.map(i => AN[i][k].v), lo = Math.min(...v), hi = Math.max(...v); ids.forEach(i => sc[i] += hi > lo ? (AN[i][k].v - lo) / (hi - lo) / WT.length : .5); }
+  ORDER = WT.length ? ids.slice().sort((a, b) => sc[b] - sc[a]) : ids;
+  const v = Object.values(sc), lo = Math.min(...v), hi = Math.max(...v);
+  for (const id of ids){ const el = MK[id] && MK[id].el; if (!el) continue; const u = WT.length && hi > lo ? (sc[id] - lo) / (hi - lo) : null;
+    el.style.setProperty("--s", u == null ? 1 : (.6 + u * (phone() ? .75 : .9)).toFixed(2)); el.classList.toggle("best", !!WT.length && id === ORDER[0]); }
+  renderStrip(); layMarks();
+  if (moved){ $("strip").scrollTo({left:0, behavior:reduce ? "auto" : "smooth"}); if (cur && mode === "list"){ cur = null; clearLayers("fp", "ring", "near"); } home(); }
+}
+
+/* ---------- the row of sites: swipe, and the map flies there ---------- */
+const siteOf = id => SITES.find(s => s.id === id), nm = id => id === "pin" ? "Your spot" : siteOf(id).name;
+function renderStrip(){
+  const el = $("strip"), ids = ORDER.filter(i => i !== "pin").concat("pin");
+  el.innerHTML = ids.map((id, i) => { const s = siteOf(id), r = WT.length ? ORDER.indexOf(id) : -1;
+    return `<button class="bc${cur === id ? " on" : ""}" type="button" data-id="${id}"${r >= 0 && r < 3 ? ` data-rk="${r}"` : ""}><span class="pic">${art("bears/" + id)}</span><span class="tx"><h2>${s ? esc(id === "lakefront" || id === "onecentral" || id === "hammond" ? s.name.replace("Hammond, Wolf Lake", "Hammond") : s.name) : pin ? "Your spot" : "Your own spot"}</h2><span class="tag">${s ? esc(s.tag) : pin ? "Drag the dome to move it" : "Anywhere in the region"}</span><span class="say">${AN[id] ? esc(say(AN[id])) : "Drop a stadium on the map and see how it does."}</span></span><span class="rk">${["Best match", "Second", "Third"][r] || ""}</span></button>`; }).join("");
+  el.querySelectorAll(".bc").forEach(b => b.onclick = () => { const id = b.dataset.id; id === "pin" ? (pin ? openPin() : startPin()) : openSite(id); });
+  if (window.scAlive) scAlive(el); nudges();
+}
+let swT = 0, touched = false;
+for (const ev of ["touchstart", "wheel", "pointerdown"]) $("strip").addEventListener(ev, () => touched = true, {passive:true});
+$("strip").addEventListener("scroll", () => { nudges(); clearTimeout(swT); swT = setTimeout(() => { if (!touched || mode !== "list" || !phone()) return; touched = false;
+  const box = $("strip").getBoundingClientRect(), mid = box.left + box.width / 2; let b = null, bd = 1e9; $("strip").querySelectorAll(".bc").forEach(c => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd){ bd = d; b = c; } });
+  if (b && b.dataset.id !== cur) b.dataset.id === "pin" && !pin ? home() : focusSite(b.dataset.id); }, 130); }, {passive:true});
+function nudges(){ const e = $("strip"); $("nuL").hidden = e.scrollLeft < 20; $("nuR").hidden = e.scrollLeft + e.clientWidth > e.scrollWidth - 20; }
+$("nuR").onclick = () => $("strip").scrollBy({left:624, behavior:reduce ? "auto" : "smooth"}); $("nuL").onclick = () => $("strip").scrollBy({left:-624, behavior:reduce ? "auto" : "smooth"});
+function pad(){ const sh = !$("sheet").hidden && mode !== "list"; return phone() ? (sh ? {top:20, left:0, right:0, bottom:$("sheet").offsetHeight - 40} : {top:$("wants").getBoundingClientRect().bottom - $("map").getBoundingClientRect().top, left:0, right:0, bottom:$("strip").offsetHeight}) : sh ? {left:440, top:0, right:0, bottom:0} : {left:430, top:0, right:60, bottom:$("strip").offsetHeight - 20}; }
+const go = (o, ms) => map.easeTo({...o, padding:pad(), duration:reduce ? 0 : ms || 900});
+function home(){ cur = null; $("allBtn").hidden = true; document.querySelectorAll(".bc.on").forEach(b => b.classList.remove("on")); clearLayers("fp", "ring", "near", "ref", "under", "traffic"); UNDER = null; go({...HOME(), pitch:0, bearing:0}, 1000); layMarks(); setHash(); }
+function spot(id){ return id === "pin" ? {ll:[pin.lon, pin.lat], rot:pin.rot, m:M.pin} : {ll:siteOf(id).ll, rot:siteOf(id).rot, m:M[id]}; }
+function focusSite(id){
+  cur = id; const p = spot(id); clearLayers("near", "ring", "ref", "traffic"); showStadium(p.ll[0], p.ll[1], p.rot);
+  document.querySelectorAll(".bc").forEach(b => b.classList.toggle("on", b.dataset.id === id)); $("allBtn").hidden = mode !== "list";
+  if (reduce) go({center:p.ll, zoom:14.3, pitch:56, bearing:-20}); else map.flyTo({center:p.ll, zoom:phone() ? 14.3 : 14.7, pitch:56, bearing:-20, duration:1700, curve:1.5, padding:pad()});
+  layMarks();
+}
+$("allBtn").onclick = home;
+
+/* ---------- one site ---------- */
+const X = '<svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg>', LFT = '<svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5"/></svg>', RGT = '<svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5"/></svg>', DWN = '<svg viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5"/></svg>', PLAY = '<svg viewBox="0 0 14 16"><path d="M1 1.2v13.6L13 8z"/></svg>';
+const top3 = id => `<div class="shpic">${art("bears/" + id)}</div>`, ctl = `<button class="rnd pv" type="button" data-step="-1" aria-label="The site before this one">${LFT}</button><button class="rnd nx" type="button" data-step="1" aria-label="The next site">${RGT}</button><button class="rnd x" type="button" id="shX" aria-label="Close, back to all sites">${X}</button>`;
+const five = a => `<div class="ans">${Q.map(([k, t, ic]) => `<div class="an" data-k="${k}"><button type="button" aria-expanded="false">${art(ic)}<span>${t}</span><b class="${a[k].c}">${a[k].w}</b>${DWN}</button><div class="d">${a[k].n} <button class="ib" type="button" data-info="${k}" aria-label="How this is measured">i</button></div></div>`).join("")}</div>`;
+function sheet(html, id){
+  const el = $("sheet"), was = el.hidden; stopKick(); el.classList.remove("game"); el.innerHTML = `${ctl}<div class="shs">${html}</div>`; el.hidden = false; if (!was) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
+  mode = "site"; document.body.classList.add("quiet"); $("allBtn").hidden = true;
+  $("shX").onclick = back; el.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { const L = ORDER.filter(i => i !== "pin" || pin), i = L.indexOf(id); const n = L[(i + +b.dataset.step + L.length) % L.length]; n === "pin" ? openPin() : openSite(n); });
+  el.querySelectorAll(".an > button").forEach(b => b.onclick = () => { const an = b.parentNode, op = !an.classList.contains("op"); el.querySelectorAll(".an").forEach(q => { q.classList.toggle("op", q === an && op); q.firstChild.setAttribute("aria-expanded", String(q === an && op)); }); op ? showWhy(an.dataset.k, id) : focusSite(id); });
+  el.querySelectorAll("[data-info]").forEach(b => b.onclick = () => info(b.dataset.info));
+  if (window.scAlive) scAlive(el);
+}
+// tap an answer and the map shows it
+function showWhy(k, id){
+  const p = spot(id), m = p.m, [x, y] = xy(...p.ll), pt = (q, c, r, o = .95) => ({type:"Feature", properties:{c, r, o}, geometry:{type:"Point", coordinates:q}}), within = (L, d) => L.filter(q => (q.x - x) ** 2 + (q.y - y) ** 2 < d * d);
+  clearLayers("near", "ring", "ref", "traffic"); const ring = r => map.getSource("ring").setData(FC([{type:"Feature", geometry:{type:"Polygon", coordinates:[circle(x, y, r)]}}]));
+  const cam = z => go({center:p.ll, zoom:z - (phone() ? .7 : 0), pitch:30, bearing:0}, 1100);
+  if (k === "trains"){ ring(A.walk); map.getSource("near").setData(FC(within(PL.rail, A.walk).map(q => pt([q[0], q[1]], "#2b5da0", 6)))); cam(14); }
+  if (k === "traffic"){ map.getSource("traffic").setData(FC(sim(m).feats)); cam(11.8); }
+  if (k === "parking"){ ring(1609); map.getSource("near").setData(FC(within(PL.lots, 1609).map(q => pt([q[0], q[1]], "#5b6470", clamp(Math.sqrt(q[2]) / 4, 2.5, 13), .8)))); cam(13.6); }
+  if (k === "hotels"){ ring(8047); map.getSource("near").setData(FC(within(PL.hotels, 8047).map(q => pt([q[0], q[1]], "#b4376b", 5)))); cam(11.3); }
+  if (k === "neighbors"){ ring(805); const f = []; if (BLK) for (let i = 0; i < BLK.n; i++){ const bx = BLK.X[i] * 10, by = BLK.Y[i] * 10; if (BLK.H[i] && (bx - x) ** 2 + (by - y) ** 2 <= 805 * 805) f.push(pt(llOf(bx, by), "#e09a2b", clamp(Math.sqrt(BLK.H[i]) * .7, 2.5, 16), .85)); } map.getSource("near").setData(FC(f)); cam(14.6); }
+}
+const refPicker = () => `<select class="sel" id="refSel" aria-label="Another stadium, at real size"><option value="">Pick a stadium</option>${REFS.map((r, i) => `<option value="${i}">${esc(r.name)}, ${esc(r.city)}</option>`).join("")}</select><p class="small" id="refNote" style="margin:8px 0"></p>`;
+function openSite(id){
+  const s = siteOf(id); if (!s || !AN[id]) return; const m = M[id];
+  sheet(`${top3(id)}<div class="shb"><div><h2>${esc(s.name)}</h2><p class="tag">${esc(s.tag)} · ${esc(s.where)}</p></div>
+    <p class="say">${esc(say(AN[id]))}</p>${five(AN[id])}
+    <button class="go" type="button" id="kickBtn">${PLAY} Run game day</button>
+    ${m.hIn ? `<p class="note red">About <b>${fmt(m.hIn)} homes</b> sit where the stadium would go.</p>` : ""}<p class="under" id="under" hidden></p>
+    <div><details class="more" open><summary>Where it stands</summary><p class="note" style="margin-bottom:12px">${esc(s.stand)} <a href="/progress/decisions/bears-stadium/">Follow the decision</a></p></details>
+    <details class="more"><summary>The plan</summary><ul class="facts">${s.facts.map(f => `<li>${esc(f)}</li>`).join("")}${m.lake ? `<li>It’s on the lakefront, where projects tend to draw lawsuits. <button class="ib" type="button" data-info="lake" aria-label="Building on the lakefront">i</button></li>` : ""}</ul></details>
+    <details class="more"><summary>Who pays</summary><ul class="facts"><li><b>Public money asked:</b> ${esc(s.ask)}</li><li><b>Game-day taxes go to:</b> ${esc(s.taxes)}</li>${s.money.map(f => `<li>${esc(f)}</li>`).join("")}</ul></details>
+    <details class="more" id="snewsBox" hidden><summary>In the news</summary><ul class="snews" id="snews"></ul></details>
+    <details class="more"><summary>Try another city’s stadium here</summary>${refPicker()}</details>
+    <details class="more"><summary>Sources</summary><p class="src">${src(...s.src)}<br>Checked Dec. 25, 2026.</p></details></div>
+    <div class="two"><button class="sc-btn" type="button" id="pickBtn">Vote for this one</button><button class="sc-btn" type="button" id="shareBtn">Share</button></div></div>`, id);
+  $("kickBtn").onclick = () => kickoff(m, s.name, id); $("pickBtn").onclick = () => pickIt(id, m); $("shareBtn").onclick = () => shareSite(s, m); $("refSel").onchange = e => showRef(+e.target.value, m, e.target.value === "");
+  focusSite(id); siteNews(s); setHash();
+}
+function openPin(){
+  if (!pin) return; const m = M.pin = measure(pin.lon, pin.lat, pin.rot, null); AN.pin = answers(m); rank(); const ok = m.land && m.fits >= .7;
+  sheet(`${top3("pin")}<div class="shb"><div><h2>Your spot</h2><p class="tag">${esc(m.place)}${ok ? ` · ${fmt(m.land)} acres that could fit it` : ""}. Drag the dome to move it.</p></div>
+    ${ok ? "" : `<p class="note red"><b>A stadium doesn’t fit here.</b> ${m.hIn ? `About ${fmt(m.hIn)} homes${m.jIn ? ` and ${fmt(m.jIn)} jobs` : ""} would have to go.` : "It’s a park, water, a school or an airport, or the open land is too small."} Try a striped area.</p>`}
+    <p class="say">${esc(say(AN.pin))}</p>${five(AN.pin)}
+    <button class="go" type="button" id="kickBtn">${PLAY} Run game day</button><p class="under" id="under" hidden></p>
+    <details class="more"><summary>Try another city’s stadium here</summary>${refPicker()}</details>
+    <div class="two"><button class="sc-btn" type="button" id="pickBtn"${ok ? "" : " disabled"}>Vote for my spot</button><button class="sc-btn" type="button" id="delPinBtn">Remove it</button></div></div>`, "pin");
+  $("kickBtn").onclick = () => kickoff(m, "your spot", "pin"); $("pickBtn").onclick = () => pickIt("pin", m); $("refSel").onchange = e => showRef(+e.target.value, m, e.target.value === "");
+  $("delPinBtn").onclick = () => { pin = null; delete M.pin; delete AN.pin; drawPin(); back(); rank(); };
+  drawPin(); focusSite("pin"); setHash();
+}
+function back(){ stopKick(); $("sheet").hidden = true; showLand(false); mode = "list"; document.body.classList.remove("quiet"); home(); renderStrip(); }
+/* reference stadium districts, moved onto the site */
+function showRef(i, m, none){
+  if (none){ clearLayers("ref"); $("refNote").textContent = ""; return; }
+  const R = REFS[i], [x, y] = xy(m.lon, m.lat);
+  map.getSource("ref").setData(FC(R.els.filter(e => e.r).map(e => ({type:"Feature", properties:{t:e.t}, geometry:{type:"Polygon", coordinates:[e.r.map(([dx, dy]) => llOf(x + dx, y + dy)).concat([llOf(x + e.r[0][0], y + e.r[0][1])])]}}))));
+  $("refNote").textContent = `Red is the stadium, gray is its ${R.els.filter(e => e.t === "parking").length} parking lots, at real size (OpenStreetMap).`;
+  go({center:[m.lon, m.lat], zoom:phone() ? 12.8 : 13.6, pitch:20, bearing:0}, 800);
+}
+/* the three newest stadium stories that name the site */
+let NEWS = null;
+async function siteNews(s){
+  try { if (!NEWS) NEWS = (await fetch("/news/data/news.json").then(r => r.json())).items || []; } catch (e) { NEWS = []; }
+  if (cur !== s.id || !$("snewsBox")) return;
+  const rx = new RegExp(s.kw, "i"), hits = NEWS.filter(i => (i.g || []).includes("bears") && rx.test(i.t)).slice(0, 3);
+  $("snewsBox").hidden = !hits.length;
+  $("snews").innerHTML = hits.map(i => `<li><a href="${esc(i.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(i.t)}</a><span>${esc(i.s)} · ${window.scFmt ? scFmt.date(i.d) : i.d.slice(0, 10)}</span></li>`).join("");
+}
+
+/* ---------- share a site ---------- */
+async function shareSite(s, m){
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const g = c.getContext("2d");
+  await (document.fonts ? document.fonts.ready : Promise.resolve());
+  const F = w => `${w} ${"'Instrument Sans', system-ui, sans-serif"}`;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, 1200, 630);
+  g.fillStyle = "#41b6e6"; g.fillRect(0, 0, 1200, 3); g.fillRect(0, 9, 1200, 3);
+  const star = (cx, cy, r, col) => { g.beginPath(); for (let i = 0; i < 12; i++){ const a = -Math.PI / 2 + i * Math.PI / 6, q = i % 2 ? r * 0.45 : r; g.lineTo(cx + q * Math.cos(a), cy + q * Math.sin(a)); } g.closePath(); g.fillStyle = col; g.fill(); };
+  star(84, 92, 26, "#e4002b"); g.fillStyle = "#1a1d21"; g.font = F("700 30px"); g.fillText("Shape Chicago", 124, 103);
+  g.fillStyle = "#5d6570"; g.font = F("500 30px"); g.fillText(myVote() === s.id ? "My pick for the new Bears stadium:" : "Where should the Bears play?", 60, 196);
+  g.fillStyle = s.c || "#1a1d21"; g.beginPath(); g.arc(78, 262, 16, 0, 7); g.fill();
+  g.fillStyle = "#1a1d21"; g.font = F("700 64px"); g.fillText(s.name, 110, 285);
+  const nums = [[m.lines.length ? fmt(m.trainCap) : "0", "fans by train in 2.5 hours"], [Math.round(Math.min(1, m.parking / Math.max(1, m.cars)) * 100) + "%", "of cars find parking within a mile"], [fmt(m.h05), "homes within half a mile"]];
+  nums.forEach(([v, t], i) => { const x = 60 + i * 380; g.fillStyle = "#2b5da0"; g.font = F("700 58px"); g.fillText(v, x, 420); g.fillStyle = "#3d434b"; g.font = F("500 24px"); g.fillText(t, x, 458); });
+  g.fillStyle = "#5d6570"; g.font = F("500 24px"); g.fillText("Every site measured the same way · shapechicago.city/bears", 60, 570);
+  g.fillText("Not affiliated with the City of Chicago or the Chicago Bears.", 60, 602);
+  const url = location.origin + "/bears/#s=" + s.id, blob = await new Promise(r => c.toBlob(r, "image/png"));
+  const file = new File([blob], "bears-" + s.id + ".png", {type:"image/png"});
+  try { if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:s.name, text:"Where should the Bears play? " + s.name, url}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  try { await navigator.clipboard.writeText(url); toast("Picture saved and link copied"); } catch (e) { toast("Picture saved"); }
+}
+
+
+/* ---------- your own spot ---------- */
+function showLand(on){ for (const id of ["land", "land-l"]) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
+function startPin(){ $("sheet").hidden = true; mode = "pin"; cur = null; document.body.classList.add("quiet"); showLand(true); map.getCanvas().style.cursor = "crosshair"; $("allBtn").hidden = false; $("allBtn").textContent = "Cancel"; $("allBtn").onclick = () => { endPin(); back(); };
+  go({...HOME(), pitch:0, bearing:0}, 700); toast("Tap a striped area: land big enough for a stadium", 5000); }
+function endPin(){ map.getCanvas().style.cursor = ""; $("allBtn").textContent = "All sites"; $("allBtn").onclick = home; $("allBtn").hidden = true; }
+function placePin(lon, lat, drag){ pin = {lon, lat, rot:pin ? pin.rot : 0}; endPin(); showLand(true); openPin(); }
+
+/* ---------- game day ---------- */
+let kickT = null, KICK = null, waveT = 0;
+const AT = {hammond:"in Hammond", arlington:"at Arlington Park", southworks:"at South Works", lakefront:"south of Soldier Field", soldier:"at a rebuilt Soldier Field", reese:"at Michael Reese", bridgeport:"at Rate Field", onecentral:"north of Soldier Field", pin:"at your spot"};
+function stopKick(){ if (kickT) cancelAnimationFrame(kickT); kickT = null; cancelAnimationFrame(waveT); document.body.classList.remove("gameday"); if (map){ clearLayers("trains", "fans", "traffic"); layMarks(); } }
+// the stands: every seat's place in the clay picture comes from the model itself (tools/art/stadiums.py)
+let BOWL = null;
+const loadBowl = () => BOWL || (BOWL = Promise.all([fetch("/shape/art/bears/bowl.json").then(r => r.json()), new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "/shape/art/bears/bowl.webp"; })]).then(([j, im]) => {
+  const r = dice(7), s = j.seats.map(([x, y, t, row]) => ({x:x / 1000, y:y / 1000, t:t / 1000, k:r() + row * .012 + (Math.sin(t / 1000 * 25) > .2 ? 0 : .12)})); s.sort((a, b) => a.k - b.k); return {im, s}; }));
+function stands(cv, B){
+  const V = {x:.07, y:0, w:.86, h:0}, ar = B.im.width / B.im.height; V.h = Math.min(1, V.w * ar / 1.42); const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(Math.max(320, cv.clientWidth) * dpr), H = Math.round(W / 1.42); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), N = B.s.length, P = B.s.map(s => [(s.x - V.x) / V.w * W, (s.y - V.y) / V.h * H, s.t]), kind = new Uint8Array(N), at = new Float64Array(N), r0 = W / 300; let n = 0, nt = 0;
+  const COL = ["", "#2b5da0", "#e09a2b"];
+  return {N, fill(tr, car, now){ const all = Math.min(N, Math.round((tr + car) * N)), share = tr / Math.max(1e-9, tr + car); while (n < all){ const t = nt < share * (n + 1) - .5 || (share > .999); kind[n] = t ? 1 : 2; if (t) nt++; at[n++] = now; } },
+    draw(now, wave){ g.clearRect(0, 0, W, H); g.drawImage(B.im, V.x * B.im.width, V.y * B.im.height, V.w * B.im.width, V.h * B.im.height, 0, 0, W, H);
+      for (let i = 0; i < n; i++){ const a = Math.min(1, (now - at[i]) / 260); let r = r0 * (a < 1 ? 1 + (1 - a) * 1.7 : 1), y = P[i][1]; if (wave != null){ let d = (P[i][2] - wave) % 1; if (d < 0) d += 1; if (d < .1){ const u = Math.sin(d / .1 * Math.PI); y -= u * r0 * 4.2; r *= 1 + u * .35; } } g.fillStyle = COL[kind[i]]; g.beginPath(); g.arc(P[i][0], y, r, 0, 6.3); g.fill(); } }};
+}
+async function kickoff(m, name, id){
+  stopKick(); KICK = {m, name, id}; const el = $("sheet"); el.classList.add("game"); el.hidden = false; mode = "site"; cur = id; document.body.classList.add("quiet", "gameday"); $("allBtn").hidden = true;
+  el.innerHTML = `<div class="shs"><div class="bowl"><canvas id="bowl" role="img" aria-label="The stands filling up"></canvas><span class="clock" id="clock">Finding the routes…</span><button class="rnd x" type="button" id="kX" aria-label="Close game day">${X}</button></div>
+    <div class="shb"><h2 id="kickT">Game day ${esc(AT[id])}</h2>
+    <div class="how3"><div><b id="kmTrain">0</b><span><i style="background:#2b5da0"></i>by train</span></div><div><b id="kmCar">0</b><span><i style="background:#e09a2b"></i>by car</span></div><div><b id="kmPark">0</b><span>cars with no space</span></div></div>
+    <div class="end" id="end" hidden><p class="big" id="big"></p><button class="go" type="button" id="kVote">Vote for this one</button><p class="small" id="kRes" hidden></p>
+      <h3 style="font-size:15px;font-weight:600">Try another site</h3><div class="others" id="others"></div>
+      <div><details class="more"><summary>The full result</summary><p id="kickV" style="font-size:14.5px;line-height:1.5;color:var(--sc-ink2);margin:0 0 12px"></p></details>
+      <details class="more"><summary>Change the game</summary><label class="gds"><span>Fans</span><input type="range" id="gdSeats" min="50000" max="80000" step="1000"><b id="gdSeatsV"></b></label><label class="gds"><span>By train</span><input type="range" id="gdShare" min="0" max="60" step="1"><b id="gdShareV"></b></label><button class="sc-btn primary" type="button" id="gdRun">Run it again</button></details>
+      <details class="more"><summary>About this site</summary><button class="sc-btn" type="button" id="kBack" style="margin-bottom:12px">Back to the five answers</button></details></div></div></div></div>`;
+  $("kX").onclick = back; $("kBack").onclick = () => id === "pin" ? openPin() : openSite(id); $("kVote").onclick = () => pickIt(id, m);
+  $("others").innerHTML = ORDER.filter(i => i !== id && (i !== "pin" || pin)).map(i => `<button type="button" data-id="${i}"><img src="${thumb(i)}" alt="">${esc(i === "pin" ? "Your spot" : siteOf(i).short)}</button>`).join("");
+  $("others").querySelectorAll("button").forEach(b => b.onclick = () => { const i = b.dataset.id; kickoff(M[i], i === "pin" ? "your spot" : siteOf(i).name, i); });
+  syncGD(m); clearLayers("near", "ring", "ref", "fp", "under"); showLand(false); setHash(); layMarks();
+  const [B] = await Promise.all([loadBowl(), loadRoads()]); if (KICK.id !== id || !$("bowl")) return;
+  const K0 = sim(m), {P, dots, trains} = K0; Object.assign(KICK, K0); const sd = stands($("bowl"), B); sd.draw(0);
+  go({center:[m.lon, m.lat], zoom:phone() ? 10.8 : 11.7, pitch:phone() ? 0 : 35, bearing:0}, 900);
+  // from the first fan leaving home to kickoff, in about 15 seconds
+  const T0 = Math.min(-150 * 60, ...dots.map(d => d.dep)) - 60, dur = reduce ? 1 : 15000, t0 = performance.now() + (reduce ? 0 : 700); let shown = false, last = 0;
   const step = now => {
-    const f = Math.max(0, Math.min(1, (now - t0) / dur)), T = T0 * (1 - f), out = [];
-    let carIn = 0, trainIn = 0;
-    for (const d of dots){ const tt = T - d.dep; const end = d.ct[d.ct.length - 1];
-      if (tt >= end){ if (d.t === "c") carIn++; else trainIn++; continue; }
-      if (tt <= 0) continue;
-      let pos;
-      if (d.t === "c"){ let i = 1; while (i < d.ct.length - 1 && d.ct[i] < tt) i++; const a = d.P[i - 1], b = d.P[i], g = (tt - d.ct[i - 1]) / ((d.ct[i] - d.ct[i - 1]) || 1); pos = [a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g]; }
+    if (!$("bowl") || KICK.id !== id) return;
+    const f = clamp((now - t0) / dur, 0, 1), T = T0 * (1 - f), out = []; let carIn = 0, trainIn = 0;
+    for (const d of dots){ const tt = T - d.dep, end = d.ct[d.ct.length - 1];
+      if (tt >= end){ if (d.t === "c") carIn++; else trainIn++; continue; } if (tt <= 0) continue;
+      let pos; if (d.t === "c"){ let i = 1; while (i < d.ct.length - 1 && d.ct[i] < tt) i++; const a = d.P[i - 1], b = d.P[i], g = (tt - d.ct[i - 1]) / ((d.ct[i] - d.ct[i - 1]) || 1); pos = [a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g]; }
       else pos = along(d.P, d.cum, tt / d.ct[1] * d.cum[d.cum.length - 1]);
       out.push({type:"Feature", properties:{m:d.t}, geometry:{type:"Point", coordinates:llOf(pos[0], pos[1])}}); }
-    map.getSource("fans").setData({type:"FeatureCollection", features:out});
-    const tf = [];
-    for (const tr of trains){ const tt = T - tr.dep; if (tt <= 0 || tt >= tr.ride + 40) continue;
-      const L = tr.cum[tr.cum.length - 1], dh = Math.min(L, tt / tr.ride * L), d0 = Math.max(0, dh - 180);   // a train ~180 m long (8 cars), dwelling 40 s at the station
-      const pts = [along(tr.P, tr.cum, d0)]; for (let i = 0; i < tr.cum.length; i++) if (tr.cum[i] > d0 && tr.cum[i] < dh) pts.push(tr.P[i]); pts.push(along(tr.P, tr.cum, dh));
-      tf.push({type:"Feature", properties:{}, geometry:{type:"LineString", coordinates:pts.map(q => llOf(q[0], q[1]))}}); }
-    map.getSource("trains").setData({type:"FeatureCollection", features:tf});
-    if (!trafficShown && f > 0.2){ trafficShown = true; map.getSource("traffic").setData({type:"FeatureCollection", features:feats}); }
-    const nc = dots.filter(d => d.t === "c").length || 1, nt = dots.filter(d => d.t === "t").length || 1;
-    const tr = P.byTrain * Math.min(1, trainIn / nt), car = P.byCar * Math.min(1, carIn / nc), used = Math.min(m.parking, P.cars * Math.min(1, carIn / nc));
-    $("kmTrain").textContent = fmt(tr); $("kmCar").textContent = fmt(car); $("kmPark").textContent = fmt(used) + " of " + fmt(P.cars);
-    $("kbTrain").style.width = (tr / P.seats * 100) + "%"; $("kbCar").style.width = (car / P.seats * 100) + "%"; $("kbPark").style.width = (P.cars ? used / P.cars * 100 : 0) + "%";
-    const mins = Math.round(-T / 60); $("kickClock").textContent = f < 1 ? `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, "0")} to kickoff · ${fmt(P.seats)} fans` : `Kickoff · ${fmt(P.seats)} fans`;
-    if (f < 1) kickT = requestAnimationFrame(step); else { kickT = null; map.getSource("traffic").setData({type:"FeatureCollection", features:feats}); $("kickV").innerHTML = verdict(m, P); }
+    if (f === 1 || now - last > 30){ last = now; map.getSource("fans").setData(FC(out)); const tf = [];
+      for (const tr of trains){ const tt = T - tr.dep; if (tt <= 0 || tt >= tr.ride + 40) continue;
+        const L = tr.cum[tr.cum.length - 1], dh = Math.min(L, tt / tr.ride * L), d0 = Math.max(0, dh - 180);   // a train ~180 m long (8 cars), dwelling 40 s at the station
+        const pts = [along(tr.P, tr.cum, d0)]; for (let i = 0; i < tr.cum.length; i++) if (tr.cum[i] > d0 && tr.cum[i] < dh) pts.push(tr.P[i]); pts.push(along(tr.P, tr.cum, dh));
+        tf.push({type:"Feature", properties:{}, geometry:{type:"LineString", coordinates:pts.map(q => llOf(q[0], q[1]))}}); }
+      map.getSource("trains").setData(FC(tf)); }
+    if (!shown && f > 0.2){ shown = true; map.getSource("traffic").setData(FC(K0.feats)); }
+    const tr = P.byTrain * Math.min(1, trainIn / K0.nt), car = P.byCar * Math.min(1, carIn / K0.nc), left = Math.max(0, P.cars * Math.min(1, carIn / K0.nc) - m.parking);
+    sd.fill(tr / P.seats, car / P.seats, now); sd.draw(now);
+    $("kmTrain").textContent = fmt(tr); $("kmCar").textContent = fmt(car); $("kmPark").textContent = fmt(left);
+    const mn = Math.round(-T / 60); $("clock").textContent = f < 1 ? `${Math.floor(mn / 60)}:${String(mn % 60).padStart(2, "0")} to kickoff` : "Kickoff";
+    if (f < 1) kickT = requestAnimationFrame(step); else { kickT = null; done(sd, m, P); }
   };
   kickT = requestAnimationFrame(step);
 }
+function done(sd, m, P){
+  $("big").textContent = ending(m, P); $("kickV").innerHTML = verdict(m, P); $("end").hidden = false; go({center:[m.lon, m.lat]}, 700); if (window.scBurst) scBurst($("clock"));
+  if (myVote() === KICK.id) voted();
+  if (reduce){ sd.draw(1e9); return; }
+  // the wave goes around twice
+  const w0 = performance.now(), wv = now => { if (!$("bowl") || !document.body.classList.contains("gameday")) return; const u = (now - w0) / 3200; if (u > 2.1){ sd.draw(now); return; } sd.draw(now, (u + .75) % 1); waveT = requestAnimationFrame(wv); }; waveT = requestAnimationFrame(wv);
+}
+function ending(m, P){
+  const w = KICK.worst, tr = m.lines.length > 0;
+  if (P.short / Math.max(1, P.cars) > .2) return tr ? `${fmt(P.byTrain)} fans took the train, but ${fmt(P.short)} cars had nowhere to park.` : `With no train to take, ${fmt(P.short)} cars had nowhere to park.`;
+  if (P.short > 0) return `Most fans parked or took the train, but ${fmt(P.short)} cars had nowhere to go.`;
+  if (w && w.v > 1.3) return `Everyone found a space, but ${w.name} backed up.`;
+  return "Everyone got in, found a space and made kickoff.";
+}
 function verdict(m, P){
-  const acres = P.short * A.sqm / 4046.86, W = KICK && KICK.worst, parts = [];
+  const acres = P.short * A.sqm / 4046.86, W = KICK.worst, D = KICK.drive, parts = [], hm = s => { const m = Math.round(s / 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " hr " + (m % 60) + " min"; };
   parts.push(m.lines.length ? `<b>${fmt(P.byTrain)}</b> fans came by train${P.byTrain >= m.trainCap - 1 ? ", as many as the lines here could carry" : ""}.` : "<b>No train</b> stops within a 15-minute walk, so nearly everyone drove.");
-  parts.push(P.short > 0 ? `<b>${fmt(P.short)} cars</b> had nowhere to park within a mile: about <b>${fmt(acres)} acres</b> of new parking.` : "Parking within a mile covered every car.");
-  const D = KICK && KICK.drive, hm = s => { const m = Math.round(s / 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " hr " + (m % 60) + " min"; };
-  if (D) parts.push(D.avg > D.free * 1.1 ? `The average drive took <b>${hm(D.avg)}</b> (${hm(D.free)} on empty roads), and one fan in ten needed <b>${hm(D.p90)}</b>, so plan on leaving early.` : `The average drive took <b>${hm(D.avg)}</b>, about what it takes on empty roads.`);
-  if (W) parts.push(W.v > 1 ? `Worst jam: <b>${esc(W.name)}</b>, at <b>${Math.round(W.v * 100)}%</b> of what it can carry. Red roads back up.` : `The roads coped: the busiest, ${esc(W.name)}, ran at ${Math.round(W.v * 100)}% of what it can carry.`);
+  parts.push(P.short > 0 ? `<b>${fmt(P.short)} cars</b> found no space within a mile. Parking them would take about <b>${fmt(acres)} acres</b>.` : "Parking within a mile covered every car.");
+  if (D) parts.push(D.avg > D.free * 1.1 ? `The average drive took <b>${hm(D.avg)}</b> (${hm(D.free)} on empty roads), and one fan in ten needed <b>${hm(D.p90)}</b> or more.` : `The average drive took <b>${hm(D.avg)}</b>, about what it takes on empty roads.`);
+  if (W) parts.push(W.v > 1 ? `Worst jam: <b>${esc(W.name)}</b>, with <b>${W.v >= 2 ? W.v.toFixed(1) + " times" : Math.round(W.v * 100) + "% of"}</b> the cars it can carry.` : `The roads coped: the busiest, ${esc(W.name)}, ran at ${Math.round(W.v * 100)}% of what it can carry.`);
   return parts.join(" ") + ` <button class="ib" type="button" onclick="info('kick')" aria-label="How this is measured">i</button>`;
 }
-// your game-day settings (in the game-day card)
 function syncGD(m){
-  const sh = GD.share == null ? m.share : GD.share;
-  $("gdSeats").value = GD.seats; $("gdSeatsV").textContent = fmt(GD.seats);
-  $("gdShare").value = Math.round(sh * 100); $("gdShareV").textContent = Math.round(sh * 100) + "%" + (GD.share == null ? " (typical here)" : "");
+  const sh = GD.share == null ? m.share : GD.share, s = $("gdSeats"), t = $("gdShare");
+  s.value = GD.seats; $("gdSeatsV").textContent = fmt(GD.seats); t.value = Math.round(sh * 100); $("gdShareV").textContent = Math.round(sh * 100) + "%";
+  s.oninput = e => { GD.seats = +e.target.value; $("gdSeatsV").textContent = fmt(GD.seats); }; t.oninput = e => { GD.share = +e.target.value / 100; $("gdShareV").textContent = e.target.value + "%"; };
+  $("gdRun").onclick = () => kickoff(KICK.m, KICK.name, KICK.id);
 }
-/* ---------- your ranking ---------- */
-const W = [["trains", "Trains"], ["drive", "Driving and parking"], ["fans", "Fans nearby"], ["hotels", "Hotels"], ["neighbors", "Fewer neighbors affected"], ["land", "Land to spare"]];
-let WT = {trains:2, drive:1, fans:1, hotels:1, neighbors:1, land:1};
-try { Object.assign(WT, JSON.parse(localStorage.getItem("sc-bears-w") || "{}")); } catch (e) {}
-function renderWeights(){
-  $("weights").innerHTML = W.map(([k, t]) => `<label class="w"><span>${t}</span><input type="range" min="0" max="4" step="1" value="${WT[k]}" data-k="${k}" aria-label="${t}"></label>`).join("");
-  $("weights").querySelectorAll("input").forEach(i => i.oninput = () => { WT[i.dataset.k] = +i.value; try { localStorage.setItem("sc-bears-w", JSON.stringify(WT)); } catch (e) {} updateRank(); });
-}
-function updateRank(){
-  const ids = SITES.map(s => s.id).concat(pin && M.pin ? ["pin"] : []);
-  ids.forEach(id => { if (!M[id] && id !== "pin"){ const s = SITES.find(x => x.id === id); M[id] = measure(s.ll[0], s.ll[1], s.rot, s); } });
-  const raw = id => { const m = M[id]; return {trains:m.trainCap, drive:Math.min(1, m.parking / Math.max(1, m.cars)) - Math.min(1, m.rampLoad / 2), fans:m.p25, hotels:m.hotels5, neighbors:-(m.h05 + 5 * m.hIn), land:m.acres}; };
-  const R = Object.fromEntries(ids.map(id => [id, raw(id)])), score = {};
-  // a measure we don't know for a site (a proposal's acreage that hasn't been published) scores in the middle
-  for (const [k] of W){ const v = ids.map(id => R[id][k]).filter(x => x != null && !Number.isNaN(x)), lo = Math.min(...v), hi = Math.max(...v);
-    ids.forEach(id => { const x = R[id][k]; score[id] = (score[id] || 0) + WT[k] * (x == null || Number.isNaN(x) || !(hi > lo) ? 0.5 : (x - lo) / (hi - lo)); }); }
-  const tw = W.reduce((s, [k]) => s + WT[k], 0) || 1;
-  const order = ids.slice().sort((a, b) => score[b] - score[a]);
-  $("rank").innerHTML = order.map((id, i) => { const s = SITES.find(x => x.id === id), v = Math.round(score[id] / tw * 100);
-    return `<li data-id="${id}"><span class="n">${i + 1}</span><span>${esc(s ? s.name : "Your pin")}<div class="bar"><i style="width:${v}%"></i></div></span><span class="s">${v}</span></li>`; }).join("");
-  $("rank").querySelectorAll("li").forEach(li => li.onclick = () => { tab("sites"); li.dataset.id === "pin" ? openPin() : openSite(li.dataset.id); });
-  CMPL = CMPL.filter(id => ids.includes(id)); if (!CMPL.length) CMPL = order.slice(0, 3);
-  renderCmp(order);
-}
-
-/* compare up to three sites; best value in each row is green (lower is better where it says so) */
-let CMPL = [];
-const nm = id => (SITES.find(x => x.id === id) || {name:"Your pin"}).name;
-function renderCmp(order){
-  $("cmpPick").innerHTML = order.map(id => `<button type="button" class="chip" aria-pressed="${CMPL.includes(id)}" data-id="${id}">${esc(nm(id))}</button>`).join("");
-  $("cmpPick").querySelectorAll("button").forEach(b => b.onclick = () => { const id = b.dataset.id;
-    CMPL = CMPL.includes(id) ? CMPL.filter(x => x !== id) : CMPL.concat(id).slice(-3); renderCmp(order); });
-  const site = id => SITES.find(x => x.id === id) || {};
-  const rows = [
-    ["Fans trains could bring in 2.5 h", m => m.trainCap, v => fmt(v), 1],
-    ["Cars on game day", m => m.cars, v => fmt(v), -1],
-    ["Cars without a parking space within 1 mi", m => Math.max(0, m.cars - m.parking), v => fmt(v), -1],
-    ["Expressway ramp load", m => m.exits ? m.rampLoad : null, v => v == null ? "No exits" : Math.round(v * 100) + "%", -1],
-    ["Hotels within 5 mi", m => m.hotels5, v => fmt(v), 1],
-    ["People within 25 mi", m => m.p25, v => (v / 1e6).toFixed(1) + "M", 1],
-    ["Homes within ½ mi", m => m.h05, v => fmt(v), -1],
-    ["Miles from the Loop", m => m.loop, v => v.toFixed(0), -1]];
-  const L = CMPL;
-  let h = `<tr><th></th>${L.map(id => `<th>${esc(nm(id))}</th>`).join("")}</tr>`;
-  for (const [t, f, show, dir] of rows){ const v = L.map(id => f(M[id])), ok = v.filter(x => x != null), best = ok.length > 1 ? (dir > 0 ? Math.max(...ok) : Math.min(...ok)) : null;
-    h += `<tr><td>${t}</td>${v.map(x => `<td${x != null && x === best ? ' class="best"' : ""}>${show(x)}</td>`).join("")}</tr>`; }
-  h += `<tr><td>Public money asked</td>${L.map(id => `<td class="txt">${esc(site(id).ask || "Your choice")}</td>`).join("")}</tr>`;
-  h += `<tr><td>Game-day taxes go to</td>${L.map(id => `<td class="txt">${esc(site(id).taxes || (M[id] && M[id].place) || "")}</td>`).join("")}</tr>`;
-  $("cmp").innerHTML = L.length ? h : "";
-}
-function compareWith(id){ tab("rank"); if (!CMPL.includes(id)){ CMPL = [id].concat(CMPL).slice(0, 3); updateRank(); } setTimeout(() => $("cmpH").scrollIntoView({block:"start", behavior:reduce ? "auto" : "smooth"}), 60); }
-
 /* ---------- votes (anonymous, one a day) ---------- */
 let VOTES = null;
 const today = () => new Date().toLocaleDateString("en-CA");
@@ -942,18 +951,20 @@ async function pickIt(id, m){
   const body = {site: id, lon: +(+m.lon).toFixed(3), lat: +(+m.lat).toFixed(3)};
   try { const r = await fetch("/api/bears/pick", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)}); if (!r.ok) throw r.status;
     try { localStorage.setItem("sc-bears-pick", JSON.stringify({site:id, day:today()})); } catch (e) {}
-    toast("Vote counted. Thanks!"); loadPicks(); const sb = $("shareBtn"); if (sb && cur === id) sb.textContent = "Share my pick"; }
+    toast("Vote counted. Thanks!"); await loadPicks(); voted(); const pb = $("pickBtn"); if (pb && cur === id){ pb.textContent = "You voted for it"; pb.disabled = true; } }
   catch (e) { toast(e === 429 ? "You've already voted today. Come back tomorrow." : "Couldn't count your vote right now."); }
 }
+const thumb = id => `/shape/art/bears/${id}-s.webp`;
+function shareOf(id){ const v = VOTES && VOTES.sites || {}, tot = Object.values(v).reduce((a, b) => a + b, 0); return {n:v[id] || 0, tot, pc:tot ? Math.round((v[id] || 0) / tot * 100) : 0}; }
 function renderVotes(){
-  const d = VOTES || {sites:{}}, tot = Object.values(d.sites || {}).reduce((a, b) => a + b, 0), top = Math.max(1, ...Object.values(d.sites || {})), mine = myVote();
+  const d = VOTES || {sites:{}}, tot = shareOf("").tot, top = Math.max(1, ...Object.values(d.sites || {})), mine = myVote();
   const rows = SITES.map(s => ({id:s.id, name:s.name, n:(d.sites || {})[s.id] || 0}));
-  rows.push({id:"pin", name:pin ? "My own pin" : "Your own spot", n:(d.sites || {}).pin || 0, why:!pin ? "Drop a pin on the Sites tab first" : !pinOk() ? "Your pin needs land big enough for a stadium" : "Counted with everyone else's own pins"});
+  rows.push({id:"pin", name:pin ? "My own pin" : "Your own spot", n:(d.sites || {}).pin || 0, why:!pin ? "Drop a pin on the map first" : !pinOk() ? "Your pin needs land big enough for a stadium" : ""});
   rows.sort((a, b) => b.n - a.n);
-  $("picks").innerHTML = rows.map(r => `<li data-id="${r.id}"${mine === r.id ? ' class="mine"' : ""}><span><button type="button" class="nm">${esc(r.name)}</button>${r.why ? `<span class="why">${esc(r.why)}</span>` : ""}<div class="bar"><i style="width:${r.n / top * 100}%"></i></div></span><b>${tot ? Math.round(r.n / tot * 100) + "%" : "–"}</b><button type="button" class="sc-btn vbtn"${(r.id === "pin" && !pinOk()) || (mine && mine !== r.id) ? " disabled" : ""}>${mine === r.id ? "Voted" : "Vote"}</button></li>`).join("");
+  $("picks").innerHTML = rows.map(r => `<li data-id="${r.id}"${mine === r.id ? ' class="mine"' : ""}><img src="${thumb(r.id)}" alt="" loading="lazy"><span><button type="button" class="nm">${esc(r.name)}</button>${r.why ? `<span class="why">${esc(r.why)}</span>` : ""}<div class="bar"><i style="width:${r.n / top * 100}%"></i></div></span><b class="pc">${tot ? Math.round(r.n / tot * 100) + "%" : "–"}</b><button type="button" class="sc-btn vbtn"${(r.id === "pin" && !pinOk()) || (mine && mine !== r.id) ? " disabled" : ""}>${mine === r.id ? "Voted" : "Vote"}</button></li>`).join("");
   $("voteTot").textContent = VOTES ? (tot ? `${fmt(tot)} vote${tot === 1 ? "" : "s"} so far.` : "No votes yet. Be the first.") + (mine ? " You voted today; vote again tomorrow." : "") : "Votes are counted on the live site.";
   $("picks").querySelectorAll("li").forEach(li => { const id = li.dataset.id;
-    li.querySelector(".nm").onclick = () => { if (id === "pin" && !pin) return tab("sites"); tab("sites"); id === "pin" ? openPin() : openSite(id); };
+    li.querySelector(".nm").onclick = () => { toMap(); id !== "pin" ? openSite(id) : pin ? openPin() : startPin(); };
     li.querySelector(".vbtn").onclick = () => { if (myVote() !== id) pickIt(id); }; });
 }
 async function loadPicks(){
@@ -963,14 +974,23 @@ async function loadPicks(){
   } catch (e) { VOTES = null; renderVotes(); }
 }
 
-/* ---------- learn ---------- */
+function voted(){ const b = $("kVote"), r = $("kRes"); if (!b || !KICK) return; const mine = myVote(); if (mine !== KICK.id) return; b.disabled = true; b.textContent = "You voted for this one"; const v = shareOf(KICK.id); if (VOTES && v.tot){ r.hidden = false; r.textContent = `${v.pc}% of ${fmt(v.tot)} vote${v.tot === 1 ? "" : "s"} picked it too.`; } }
+
+/* ---------- all the sites, side by side ---------- */
+function renderCmp(){
+  const ids = SITES.map(s => s.id);
+  $("cmp").innerHTML = `<thead><tr><th></th>${Q.map(([, t, ic]) => `<th scope="col">${art(ic)}${t}</th>`).join("")}</tr></thead><tbody>${ids.map(id => `<tr><th scope="row"><button type="button" data-id="${id}">${esc(phone() ? siteOf(id).short : siteOf(id).name)}</button></th>${Q.map(([k]) => `<td><span class="${AN[id][k].c}">${AN[id][k].w}</span></td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("cmp").querySelectorAll("button").forEach(b => b.onclick = () => { toMap(); openSite(b.dataset.id); });
+}
+
+/* ---------- what a stadium does, how we measure ---------- */
 const MYTHS = [
   ["A stadium will revitalize the neighborhood.", "The research says it rarely does.", "A 2023 survey of more than 130 studies found “near-universal consensus” that stadiums don't create large local economic gains. Areas next to stadiums sit empty most of the year; what does grow tends to come from new homes and offices around them, not the games."],
   ["Fans bring new money into the area.", "Mostly, they move it around.", "Money spent on tickets and beer is money not spent at other local restaurants, movie theaters and bars. Economists find most stadium spending is a transfer from other local spending, not new spending. That's why a stadium in Hammond would still pull dollars out of Illinois."],
   ["It pays for itself in taxes.", "Not when the public pays for the building.", "From 1970 to 2020, state and local governments put about $33 billion into major-league venues; the typical public share was 73% of construction. Studies find the tax gains are far smaller. Soldier Field's 2003 renovation is still being paid off from a hotel tax, with Chicago covering the shortfalls."],
 ];
 function renderLearn(){
-  $("myths").innerHTML = MYTHS.map(([q, v, b]) => `<div class="myth"><q>${esc(q)}</q><p class="v">${esc(v)}</p><p>${esc(b)}</p></div>`).join("") + `<p class="src">${src("bch", "bchpdf", "conv", "trd")}</p>`;
+  $("myths").innerHTML = MYTHS.map(([q, v, b]) => `<div class="myth"><q>${esc(q)}</q><p class="v">${esc(v)}</p><p>${esc(b)}</p></div>`).join(""); $("mythsrc").innerHTML = src("bch", "bchpdf", "conv", "trd");
   $("lakeCard").innerHTML = LAKE;
   $("how").innerHTML = HOW;
 }
@@ -982,56 +1002,50 @@ const HOW = `<ul class="facts">
 <li><b>Trains:</b> every L, Metra and South Shore line with a station within a 15-minute walk (1,200 m). On game day each line runs up to twice its usual trains, capped at 20 an hour each way for the L, 6 for Metra and 4 for the South Shore; trains carry about 800 (L), 1,200 (Metra) or 900 (South Shore) fans. All assumptions.</li>
 <li><b>Who takes the train:</b> 30% of fans where both the L and commuter rail are within a walk, 25% with the L only, 15% with commuter rail only, 5% with neither (shuttles). Assumptions; no public count of how fans get to Soldier Field exists.</li>
 <li><b>Cars and parking:</b> ${fmt(A.seats)} fans (assumption: Soldier Field holds about 61,500; a new dome's size hasn't been announced), ${A.perCar} fans a car (assumption). Parking = lots mapped in OpenStreetMap within a mile, at one space per 30 m² of lot (assumption; garages count once, so this undercounts them).</li>
-<li><b>Expressway ramps:</b> exits mapped within 2 miles, one ramp lane each taking 1,500 cars an hour (assumption), with fans arriving over 2.5 hours.</li>
-<li><b>Game-day traffic:</b> cars start from where people live, 5 to 18 km away (2020 Census blocks), and take the fastest route on expressways and main streets mapped in OpenStreetMap (the same streets the transit tool uses), at about 85 km/h on expressways and 35 km/h on main streets. Each road carries about 4,000 cars an hour each way on expressways and 1,100 on main streets (assumptions); as a road fills past that, trips on it slow down along the standard BPR curve (travel time × 1 + 0.15 × load⁴). Ramps aren't in the map data, so expressways join main streets at each exit OpenStreetMap marks, and short gaps in the mapped expressways (bridges, toll plazas) are closed (1,500 cars an hour, the same as the ramp measure). Side streets aren't in the map, so real traffic spreads out more. Fans aim to arrive 10 minutes to 2½ hours before kickoff and leave home early enough to make it, so everyone gets in; the question is how long the drive takes. Trains run on the real tracks at the game-day frequency above, and each one lets its fans off at the station to walk to the gates. The run starts when the first fans leave home and ends at kickoff, in about 15 seconds.</li>
-
+<li><b>Game-day traffic:</b> cars start from where people live, 5 to 18 km away (2020 Census blocks), and take the fastest route on expressways and main streets mapped in OpenStreetMap (the same streets the transit tool uses), at about 85 km/h on expressways and 35 km/h on main streets. Each road carries about 4,000 cars an hour each way on expressways and 1,100 on main streets (assumptions); as a road fills past that, trips on it slow down along the standard BPR curve (travel time × 1 + 0.15 × load⁴). Ramps aren't in the map data, so expressways join main streets at each exit OpenStreetMap marks, and short gaps in the mapped expressways (bridges, toll plazas) are closed (1,500 cars an hour, assumption). Side streets aren't in the map, so real traffic spreads out more. Fans aim to arrive 10 minutes to 2½ hours before kickoff and leave home early enough to make it, so everyone gets in; the question is how long the drive takes. Trains run on the real tracks at the game-day frequency above, and each one lets its fans off at the station to walk to the gates. The run starts when the first fans leave home and ends at kickoff, in about 15 seconds. Each dot in the stands is about 25 fans.</li>
 <li><b>People, homes and jobs:</b> 2020 Census blocks (six Illinois counties plus Lake and Porter counties, Indiana) and LEHD jobs; homes where the stadium would go = blocks whose center falls inside the footprint (a 290 by 240 m oval, assumption).</li>
 <li><b>Hotels:</b> hotels and motels mapped in OpenStreetMap (count only; most don't list rooms).</li>
-<li><b>Your ranking:</b> each measure is scaled from the lowest to the highest site, multiplied by your weight and added up. Money isn't scored: the public costs aren't comparable yet.</li>
+<li><b>The one-word answers</b> are ours (assumptions). Trains: how many lines stop within a walk. Traffic: in the game-day run, the share of drivers whose route uses a jammed road (one with at least a quarter more cars than it can carry): under 20% is light, 75% or more is jammed. Parking today: spaces for 90% of the cars is enough, under 30% is almost none. Hotels within 5 miles: 60 or more is plenty, under 10 is few. Homes within half a mile: under 1,500 is few, 8,000 or more is many.</li>
+<li><b>What matters to you:</b> each answer you pick is scaled from the worst site to the best and averaged. Trains beyond a full stadium don’t earn more. Money isn’t scored: the public costs aren’t comparable yet.</li>
 <li><b>Site pins</b> are placed by hand from news reports; for Hammond the pin is on Lost Marsh Golf Course, one of the two sites under study.</li></ul>
 <p class="src">${src("osm", "census", "lodes", "transit")}</p>`;
 const INFO = {
   trains:["Fans by train", "Every line with a station within a 15-minute walk, running extra trains for the game, over the 2½ hours before kickoff. It's what the trains could carry, not what fans would choose; the game-day run uses whichever is smaller."],
   cars:["Cars on game day", "Fans who don't take the train, at 2.6 to a car (assumption)."],
   parking:["Parking", "Lots mapped in OpenStreetMap within a mile, at one space per 30 m² (assumption). Multi-level garages count only their footprint, so garages are undercounted."],
-  ramps:["Expressway ramps", "Cars arriving over 2.5 hours divided by what the exits within 2 miles can take (one lane each, 1,500 cars an hour, assumption). Over 100% means backups onto the expressway."],
+  traffic:["Traffic", "The same run as game day: cars leave from where people live and take the fastest route on the mapped expressways and main streets, and roads slow down as they fill. A road counts as jammed when it has at least a quarter more cars than it can carry. Everyday traffic isn't in it, and side streets aren't in the map, so real traffic spreads out more."],
   hotels:["Hotels", "Hotels and motels mapped in OpenStreetMap. Most don't list rooms, so this is a count of places, not beds."],
   people:["Fans nearby", "Everyone within 10 and 25 miles as the crow flies, from the 2020 Census. Fans come from farther, but this is who's close."],
   neighbors:["Neighbors", "Homes within half a mile, from the 2020 Census. They get the traffic, noise and lights on game days."],
   kick:["How game day works", HOW.replace(/<p class="src">[\s\S]*$/, "")],
   lake:["Building on the lakefront", LAKE],
 };
+
 function info(k){ const v = INFO[k]; if (!v) return; const d = $("infoDlg"); d.innerHTML = `<header style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px 0"><b style="font-size:17px">${esc(v[0])}</b><button class="sc-btn" type="button" onclick="this.closest('dialog').close()">Close</button></header><div style="padding:8px 18px 18px;font-size:14.5px;line-height:1.55;color:var(--sc-ink2)">${v[1].startsWith("<") ? v[1] : "<p>" + esc(v[1]) + "</p>"}</div>`; d.showModal(); }
 window.info = info;
 
 /* ---------- misc ---------- */
-function tab(t){ document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.t === t))); ["sites", "rank", "picks", "learn"].forEach(k => $("p-" + k).hidden = k !== t); if (t === "rank") updateRank(); if (t === "picks") loadPicks(); $("scroll").scrollTop = 0; }
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => tab(b.dataset.t));
-let toastT; function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), 2600); }
-function setHash(){ const h = cur && cur !== "pin" ? "#s=" + cur : cur === "pin" && pin ? `#p=${pin.lon.toFixed(4)},${pin.lat.toFixed(4)},${pin.rot}` : ""; try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {} }
-$("pinBtn").onclick = () => { setPinMode(mode !== "pin"); if (mode === "pin") toast("Tap anywhere on the map"); };
-$("landChk").onchange = () => showLand(mode === "pin");
-$("heatChk").onchange = e => map.setLayoutProperty("heat", "visibility", e.target.checked ? "visible" : "none");
-$("kickX").onclick = stopKick;
-document.querySelector(".ptop").addEventListener("click", e => { if (document.body.classList.contains("gameday") && phone() && !e.target.closest(".tabs")){ document.body.classList.remove("gameday"); setTimeout(() => map.resize(), 60); } });
-$("gdSeats").oninput = e => { GD.seats = +e.target.value; $("gdSeatsV").textContent = fmt(GD.seats); };
-$("gdShare").oninput = e => { GD.share = +e.target.value / 100; $("gdShareV").textContent = e.target.value + "%"; };
-$("gdRun").onclick = () => { if (KICK) kickoff(KICK.m, KICK.name); };
-addEventListener("keydown", e => { if (e.key === "Escape") stopKick(); });
+const toMap = () => scrollTo({top:0, behavior:reduce ? "auto" : "smooth"});
+$("peek").onclick = () => $("rest").scrollIntoView({block:"start", behavior:reduce ? "auto" : "smooth"});
+$("heatBtn").onclick = () => { const on = $("heatBtn").getAttribute("aria-pressed") !== "true"; $("heatBtn").setAttribute("aria-pressed", String(on)); $("heatBtn").textContent = on ? "Hide people's pins" : "Show where people dropped their own pins"; map.setLayoutProperty("heat", "visibility", on ? "visible" : "none"); if (on){ if (mode !== "list") back(); toMap(); } };
+let toastT; function toast(t, ms){ const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), ms || 2600); }
+function setHash(){ const h = cur && cur !== "pin" && mode !== "list" ? "#s=" + cur : cur === "pin" && pin ? `#p=${pin.lon.toFixed(4)},${pin.lat.toFixed(4)},${pin.rot}` : ""; try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {} }
+addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]") && mode !== "list"){ if (mode === "pin") endPin(); back(); } });
+addEventListener("resize", () => { if (map){ layMarks(); nudges(); } });
 
 (async function boot(){
-  await loadAll();
-  await initMap();
-  map.setLayoutProperty("heat", "visibility", "none");
+  const hash = location.hash; renderWants(); renderLearn();
+  await loadAll(); await initMap();
   SITES.forEach(s => M[s.id] = measure(s.ll[0], s.ll[1], s.rot, s));
-  renderList(); renderWeights(); renderLearn();
-  const h = location.hash;
-  let m;
-  if ((m = h.match(/^#s=(\w+)/))) openSite(m[1]);
-  else if ((m = h.match(/^#p=(-?[\d.]+),(-?[\d.]+),?(\d*)/))){ pin = {lon:+m[1], lat:+m[2], rot:+m[3] || 0}; openPin(); map.jumpTo({center:[pin.lon, pin.lat], zoom:13.5, pitch:45}); }
-  window.__bears = {road: () => ROAD, kick: () => KICK, M, measure, SITES, openSite, openPin, placePin, kickoff, tab, map: () => map};
+  map.jumpTo({...HOME(), padding:pad()});
+  await loadRoads();
+  for (const s of SITES){ AN[s.id] = answers(M[s.id]); await new Promise(r => setTimeout(r, 0)); }
+  rank(); renderCmp(); loadPicks(); loadBowl().catch(() => {}); document.body.classList.add("ready");
+  if (!cur) map.jumpTo({...HOME(), padding:pad()});
+  let m; if ((m = hash.match(/^#s=(\w+)/))) openSite(m[1]);
+  else if ((m = hash.match(/^#p=(-?[\d.]+),(-?[\d.]+),?(\d*)/))){ pin = {lon:+m[1], lat:+m[2], rot:+m[3] || 0}; openPin(); }
+  window.__bears = {road: () => ROAD, kick: () => KICK, M, AN, measure, SITES, openSite, openPin, placePin, startPin, kickoff, back, sim, map: () => map};
 })();
 </script>
-<script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("bears", {title:"Where should the Bears play?", body:'<p>Compare the sites that have been floated for a new stadium, or drop your own pin. See how fans would get there, what the land holds today and what each deal asks of taxpayers. Then cast your vote.</p>', art:"/shape/art/stadium.webp"}));</script>
 </body>
 </html>

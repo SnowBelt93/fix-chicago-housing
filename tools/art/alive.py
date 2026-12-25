@@ -1,5 +1,5 @@
 """Clay pictures that move (owner, Dec. 24, 2026: "more movement and more moving icons, high quality").
-    python3.11 tools/art/alive.py <name|tops|icons|a,b> <outdir>
+    python3.11 tools/art/alive.py <name|tops|icons|bears|a,b> <outdir>
 Each scene is rendered once without its moving parts, then every moving part on its own from the same camera. The camera has no
 perspective, so anything that travels in a straight line does so on screen too, and the page (shape/alive.js) can move the parts at
 full frame rate. Writes <name>.webp (one sheet: the still scene, what stands in front of each lane, the parts) and <name>.json.
@@ -366,6 +366,46 @@ CARDS = {"learn/cards/" + k: card(k, a) for k, a in dict(shortage=lambda: cranes
     aro=lambda: walkers(-7.9, 11.8, 5, z=.12, seed=3), deal=coins_at_later((-9.4, -3.4), (-3.6, -3.4), (2.2, -3.4)), megaprojects=lambda: walkers(-10.8, 16.8, 6, z=.12, seed=2), history=lambda: walkers(-7.6, 12.8, 3, z=.12, seed=4), modes=c_modes_, funding=c_funding_, nita=c_nita_, riders=c_riders_).items()}
 TOPS.update(CARDS)
 
+# ---------- where the Bears could play: one clay scene a site (stadiums.py), and the thing that moves there ----------
+import stadiums as B
+def st_cam(fitted=None):
+    rig(60, target=(0, 0, 3), elev=31, azim=-58, sun=(48, -25), sun_e=3.3, world="#eef3f8", world_e=.62); c = bpy.context.scene.camera
+    if fitted: c.data.ortho_scale, c.data.shift_x, c.data.shift_y = fitted
+    else: fit(c, 1000 / 740, margin=1.05)
+def boats(*P):
+    """Sailboats that rock and drift a little."""
+    for i, (x, y, s, d) in enumerate(P):
+        n = part(f"boat{i}", new(lambda: B.boat(x, y, s)), (x, y, .1), (.2, x, y, 9 * s, 7 * s)); T = 26 + i * 9
+        item(k="run", s=n, a=rnd(px(x, y, .1)), v=rnd(vec(0, 1)), K=[[0, -d], [T / 2, d, "io"], [T, -d, "io"]], T=T, o=i * 7, b=[.17 + i * .03, 1.6])
+def laneY(x, z, Y, parts, T, back=False, off=0, h=5, pad=6, hw=1.0):
+    """Things driving up or down the picture, along y."""
+    s = -1 if back else 1; C = [[round(v, 1) for v in px(*p)] for p in ((x + hw, -Y, z), (x + hw, -Y, z + h), (x - hw - 9, -Y, z + h), (x - hw - 9, Y, z + h), (x + hw, Y, z + h), (x + hw, Y, z))]
+    for i, n in enumerate(parts): item(k="run", s=n, a=rnd(px(x, 0, z)), v=rnd(vec(0, 1)), K=[[0, -s * (Y + pad)], [T, s * (Y + pad)]], T=T, o=round(i * T / len(parts) + off, 2), c=C)
+def carsY(x, cols, T=11, back=False, off=0, Y=29.4):
+    laneY(x, .13, Y, [part(f"cy{x}{i}", new(lambda: B.carY(x, 0, c)), (x, 0, .13), (.14, x, 0, 5.4, 9)) for i, c in enumerate(cols)], T, back, off)
+def s_hammond(): front(22, "fgy", lo=6); lane(21.4, 7.6, 40.4, carparts(21.4, (0, 2, 3, 4), z=7.6), 15, 4, h=4); item(k="fg", s="fgy"); boats((-32, -13, .95, 3)); walkers(-26.5, 40, 5, h=1.5, seed=2)
+def s_arlington(): lane(26.4, .2, 40.4, [part("train", new(lambda: clay.commuter(-9.75, 26.4, .2, cars=2)), (0, 26.4, .2), (.23, 6, 26.4, 80, 6))], 19, 1, stop=0, dwell=4, h=9, pad=30, near=1.6); front(26.4, "fgt", lo=.3); walkers(-26.8, 40, 5, h=1.5, seed=3)
+def s_southworks(): boats((27, -13, 1.3, 3), (33, 7, 1.6, 4)); walkers(-27.8, 13, 3, h=1.5, seed=4)
+def s_lakefront(): boats((30, -10, 1.6, 4), (35, 14, 1.2, 3)); carsY(-35, ("#c8354a", "#2f3a46", "#e09a2b"), 10); carsY(-31, ("#e6e8eb", "#2b5da0"), 12, back=True, off=2)
+def s_soldier(): boats((33, -13, 1.5, 3), (34, 11, 1.1, 4)); walkers(-27, 24, 5, h=1.5, seed=5)
+def s_reese(): laneY(24, .7, 29.4, [part("tr", new(lambda: B.trainY(24, 9.75)), (24, 0, .7), None)], 17, h=5, pad=24, hw=1.6); front_x(24, "fgx"); walkers(-27.8, 15, 4, h=1.5, seed=1)
+def front_x(x, name):
+    """What stands in front of a lane that runs along y."""
+    S = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.is_shadow_catcher and not o.hide_render and (lambda b: (b[0] + b[3]) / 2 > x + 2 and b[5] > 1)(bb(o))]
+    if S: E["fronts"].append((name, S)); item(k="fg", s=name)
+def s_bridgeport(): lane(23, 7.2, 40.4, [part("ltr", new(lambda: clay.ltrain(-7.65, 23, 7.2, cars=2, stripe="star")), (0, 23, 7.2), None)], 16, 1, stop=17, dwell=3.2, h=6, pad=19, near=1.5); front(23, "fgl", lo=6.6); walkers(-27.5, 40, 5, h=1.5, seed=3)
+def s_onecentral(): boats((34, -8, 1.4, 4)); carsY(-20.8, ("#c8354a", "#2f3a46", "#e09a2b"), 10); carsY(-17.2, ("#e6e8eb", "#2b5da0"), 12, back=True, off=3)
+def s_pin(): hop(new(B.redpin), (22, -17, 0), up=3.2, T=5, catcher=(.11, 22, -17, 16, 14), name="pin")
+def st(name, act):
+    def go(out):
+        def still():
+            B.LIVE[0] = True
+            try: B.SITES[name]()
+            finally: B.LIVE[0] = False
+        start(name, 1000, 740, still, B.SITES[name], st_cam, -1.95, 1.0); act(); save(out)
+    return go
+BEARS = {"bears/" + k[2:]: st(k[2:], f) for k, f in dict(s_hammond=s_hammond, s_arlington=s_arlington, s_southworks=s_southworks, s_lakefront=s_lakefront, s_soldier=s_soldier, s_reese=s_reese, s_bridgeport=s_bridgeport, s_onecentral=s_onecentral, s_pin=s_pin).items()}
+
 # ---------- icons ----------
 def visit(objs, y, z, X=4.95, pad=9, T=8.5, catcher=None, h=6, half=None, name="v", off=0, back=False):
     """Something that waits in the middle of its tile, drives off the end and comes back in from the other side."""
@@ -426,8 +466,8 @@ ICONS = {k: icon(k, (I3 if k[1] == "_" else I2)[k], a) for k, a in dict(build=i_
 
 if __name__ == "__main__":
     what, out = sys.argv[1], sys.argv[2]; bad = 0
-    for k in (TOPS if what == "tops" else LEARN if what == "learn" else CARDS if what == "cards" else ICONS if what == "icons" else what.split(",")):
+    for k in (BEARS if what == "bears" else TOPS if what == "tops" else LEARN if what == "learn" else CARDS if what == "cards" else ICONS if what == "icons" else what.split(",")):
         d = out if k in TOPS and "/" not in k else os.path.join(out, "icons") if k in ICONS else os.path.join(out, os.path.dirname(k))
-        try: (TOPS.get(k) or ICONS[k])(d)
+        try: (TOPS.get(k) or BEARS.get(k) or ICONS[k])(d)
         except Exception as ex: import traceback; traceback.print_exc(); print("FAILED", k, ex, flush=True); bad = 1
     sys.exit(bad)
