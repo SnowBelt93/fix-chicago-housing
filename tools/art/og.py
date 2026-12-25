@@ -23,6 +23,7 @@ PAGES = [
     ("learn", "zoning.png", "Learn", "Short, hands-on explainers on how Chicago builds homes, runs transit and pays for it."),
     ("news", "news.png", "Chicago planning news", "Headlines on housing, transit and the budget from Chicago outlets, every few hours."),
     ("wards", "wards.png", "Your ward", "Your alderperson's votes, the rezonings and permits in your ward, and meetings coming up."),
+    ("two-flats", "tf_empty.png", "What happened to Chicago’s two-flats?", "3,265 came down in ten years. We checked what stands on every lot now."),
     ("plans", "plans.png", "Plans people made", "Housing, transit, budget and pension plans Chicagoans built and shared."),
 ]
 ONLY = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None

@@ -184,7 +184,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 .bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bigs a{background:#fff;border:1px solid var(--sc-line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--sc-ink);transition:transform .15s,border-color .15s,box-shadow .15s}.bigs a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)}.bigs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.bigs b{display:block;font-size:17px;font-weight:600;padding:12px 16px 0}.bigs span{display:block;font-size:14px;color:var(--sc-mute);padding:2px 16px 14px}
 .ywat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:15px}.ywat b{margin-right:6px}
 @media (max-width:860px){.stc{grid-template-columns:minmax(0,1fr)}.stp{order:-1;min-height:0;aspect-ratio:1600/900}.stt{padding:18px 18px 22px}.stt p{font-size:16px}
-  .bigs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.bigs a{flex:0 0 74%;scroll-snap-align:start}}
+  .bigs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px;scrollbar-width:none}.bigs a{flex:0 0 74%;scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){.stp img{transition:none}}
 .ywcard{background:#fff;border:1px solid var(--sc-line);border-radius:20px;padding:22px 24px}
 .ywlede{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--sc-ink2);max-width:44em}
@@ -534,7 +534,7 @@ loadPlans();
     S.picker(document.getElementById("ywPick"), show, "Look it up");
   }
   async function show(n, addr){
-    if (!addr) try { addr = localStorage.getItem("sc-addr") || ""; } catch (e) {}
+    if (!addr) try { addr = +localStorage.getItem("sc-addr-w") === n ? localStorage.getItem("sc-addr") || "" : ""; } catch (e) {}
     const since = S.seen();
     let D; try { D = await S.summary(n, since); } catch (e) { box.innerHTML = '<div class="ywcard"><p class="ywempty">Couldn\'t load your ward right now.</p></div>'; return; }
     const A = D.ald, f = D.fresh, origin = location.origin.replace(/^https?:/, "");

@@ -387,7 +387,7 @@ window.scMap = {
     document.body.appendChild(d);
   }
   // Pages translated in full; on any other page a reader in another language gets one short note (once per page per visit).
-  const FULL = ["/", "/index.html", "/wards/", "/news/", "/press/", "/progress/", "/grants/", "/404.html", "/about/", "/learn/", "/privacy/", "/terms/", "/support/", "/plans/", "/community/", "/tracker/", "/lot/", "/budget/", "/pensions/", "/bears/", "/history/", "/housing/", "/transit/", "/advertise/"];
+  const FULL = ["/", "/stories/two-flats/", "/index.html", "/wards/", "/news/", "/press/", "/progress/", "/grants/", "/404.html", "/about/", "/learn/", "/privacy/", "/terms/", "/support/", "/plans/", "/community/", "/tracker/", "/lot/", "/budget/", "/pensions/", "/bears/", "/history/", "/housing/", "/transit/", "/advertise/"];
   const fullAt = p => FULL.includes(p) || /^\/progress\//.test(p) || /^\/embed\//.test(p);
   function partial(){
     if (lang === "en" || fullAt(location.pathname) || document.querySelector(".sc-err404")) return;
@@ -492,6 +492,7 @@ window.scMap = {
       const b = h.querySelector(".sc-brand span"), r = h.querySelector(".sc-r"); if (!b || !r) return;
       h.classList.remove("sc-tight");
       if (r.offsetWidth && b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6) h.classList.add("sc-tight");
+      const nv = h.querySelector(".sc-nav"); if (nv && nv.offsetWidth && nv.scrollWidth > nv.clientWidth + 4) h.classList.add("sc-tight");   // the page tabs would be cut off: the star alone makes room
     });
   }
   const go = () => { fit(); setTimeout(fit, 400); };

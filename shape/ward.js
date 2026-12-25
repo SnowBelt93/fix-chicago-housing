@@ -38,10 +38,10 @@
   // the picker: address, location, or the list of 50
   async function picker(el, done, label){
     el.innerHTML = '<form class="wpick"><label class="wpaddr"><span>Your address</span><input type="text" name="a" placeholder="2200 N Milwaukee Ave" autocomplete="street-address"></label><button class="sc-btn primary" type="submit">' + (label || 'Find my ward') + '</button>'
-      + '<button class="sc-btn" type="button" data-loc>Use my location</button><select aria-label="Or pick a ward"><option value="">Or pick from the list</option></select><p class="wmsg" aria-live="polite"></p></form>';
+      + '<button class="sc-btn" type="button" data-loc>Use my location</button><select aria-label="Or pick a ward"><option value="">Or pick a ward</option></select><p class="wmsg" aria-live="polite"></p></form>';
     const f = el.querySelector("form"), msg = el.querySelector(".wmsg"), sel = el.querySelector("select");
     load("/wards/data/wards.json").then(D => { sel.innerHTML += D.wards.map(w => '<option value="' + w.w + '">Ward ' + w.w + (w.ald && w.ald.name ? " · " + esc(w.ald.name.split(",").reverse().join(" ").trim()) : "") + '</option>').join(""); }).catch(() => { sel.innerHTML += Array.from({length:50}, (_, i) => '<option value="' + (i + 1) + '">Ward ' + (i + 1) + '</option>').join(""); });
-    const pick = (w, addr) => { set(w); if (addr && window.scSetAddr) scSetAddr(addr); done && done(w, addr); };
+    const pick = (w, addr) => { set(w); if (addr) addr = addr.split(" ").map((x, i) => i && x.length > 1 && /^[A-Z]+$/.test(x) ? x[0] + x.slice(1).toLowerCase() : x).join(" "); if (addr && window.scSetAddr) scSetAddr(addr); try { addr ? localStorage.setItem("sc-addr-w", w) : localStorage.removeItem("sc-addr-w"); } catch (e){} done && done(w, addr); };
     f.addEventListener("submit", async e => { e.preventDefault(); const v = f.a.value.trim(); if (!v) return; msg.textContent = "Looking it up…"; const r = await wardOfAddress(v).catch(() => ({err:"Couldn't look that up right now."})); if (r.err) msg.textContent = r.err; else pick(r.ward, r.addr); });
     sel.addEventListener("change", () => { if (sel.value) pick(+sel.value); });
     el.querySelector("[data-loc]").addEventListener("click", () => {
