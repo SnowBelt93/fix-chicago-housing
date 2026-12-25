@@ -153,7 +153,7 @@ def save(out, samples=44, quality=82, pad=6):
         if it["k"] == "spin": y0 = min(y0, min(it["a"][1] - E["parts"][n][2] for n in it["s"]) - 3)
         if it["k"] == "run" and it.get("up"): y0 = min(y0, it["up"])
         if it["k"] == "run" and it.get("c") and it["v"][0]:                       # room for a train at the high end of the base
-            for X in (it["c"][0][0], it["c"][-1][0]): y0 = min(y0, it["a"][1] + (X - it["a"][0]) / it["v"][0] * it["v"][1] - E["parts"][it["s"]][2] - 2)
+            for X in (it["c"][0][0], it["c"][-1][0]): y0 = min(y0, it["a"][1] + (X - it["a"][0]) / it["v"][0] * it["v"][1] - E["parts"][it["s"] if isinstance(it["s"], str) else it["s"][0]][2] - 2)
     if W == H: x0, y0, x1, y1 = 0, 0, W, H                                   # icons keep their full square
     x0, y0, x1, y1 = int(max(0, x0)), int(max(0, y0)), int(min(W, x1 + 1)), int(min(H, y1 + 1)); w, h = x1 - x0, y1 - y0
     boxes = [(n, c[0], None) for n, c in cuts.items()] + sorted([(n, p[0], p) for n, p in E["parts"].items()], key=lambda t: -t[1].size[1])
@@ -463,6 +463,93 @@ I2, I3 = icons2.ICONS, icons3.ICONS
 ICONS = {k: icon(k, (I3 if k[1] == "_" else I2)[k], a) for k, a in dict(build=i_build, train=i_train, stadium=i_stadium, elevated=i_elevated, streetcar=i_streetcar, brt=i_brt, metra=i_metra, infill=i_infill, subway=i_subway,
     b_drive=i_drive, b_safety=i_safety, b_services=i_services, b_spend=i_spend, b_buy=i_buy, b_people=i_people, b_civic=i_civic, b_state=i_civic, p_cut=i_civic, p_returns=i_returns, p_pay=i_pay,
     b_property=coins_at((3.2, -1.6)), b_sales=coins_at((3.4, -3.0)), b_biz=coins_at((3.4, -2.6)), b_savings=coins_at((-2.8, .4), (0, -.2), (2.8, -.8)), p_bond=coins_at((2.6, 2.6)), p_extra=coins_at((-1.2, .6))).items()}
+
+# ---------- the race for mayor: a ballot box at the top, and an icon for every issue, question and section ----------
+import icons5 as M
+def mayor():
+    """A polling place: a big ballot box between two voting booths."""
+    clay.slab(47, 25); clay.paved(0, 0, 46.4, 24.4); M.ballotbox(0, 1.4, 17, 9, 11)
+    for s in (-1, 1):
+        x, y = s * 16.6, 5.0; w = mat("#f4f6f8", rough=.5); c = mat("#41b6e6", rough=.7)
+        for dx in (-4.1, 4.1): clay.box(x + dx, y, .13, .4, 5, 10.4, w, bevel=.06)
+        clay.box(x, y + 2.4, .13, 8.2, .3, 10.4, w, bevel=.03); clay.box(x, y, 10.5, 8.9, 5.4, .45, w, bevel=.1)
+        for j in range(8): clay.cyl(x - 3.5 + j, y - 2.4, 4.9, .55, 5.6, c, verts=16, bevel=.05)
+        person(x + .2, y - 1.2, ["gold", "#7a5ea8"][s > 0], z=.13)
+def slip(name, y, zs, make, up, T, o, drop):
+    """Something dropped through a slot: it comes down, waits a moment and slides in."""
+    n = part(name, new(make), (0, y, zs)); L_, R_ = px(-30, y, zs), px(30, y, zs)
+    item(k="run", s=n, a=rnd(px(0, y, zs)), v=rnd(vec(0, 0, 1)), K=[[0, up], [T * .17, drop * .16, "out"], [T * .27, drop * .16], [T * .48, -drop, "io"], [T, -drop]], T=T, o=o, f=[up * .55, up], c=[rnd(L_), rnd(R_), (R_[0], -400), (L_[0], -400)], up=px(0, y, zs + up * .8 + drop)[1])
+def a_mayor():
+    slip("bal", 1.4, 11.68, lambda: M.ballot(0, 1.4, 11.68, 7.6, 8.6), 9, 4.4, 1.4, 9.4)
+    walkers(-9.6, 23.2, 4, seed=2, z=.13); walkers(-6.6, 23.2, 3, seed=5, z=.13)
+    E["items"].append(E["items"].pop(0))
+def mayor_cam(fitted=None): return street_cam(fitted, target=(0, 0, 3), elev=23, azim=-66, sun=(48, -25))
+TOPS["mayor"] = top("mayor", mayor, a_mayor, ps=2.3, cam=mayor_cam, size=(1240, 760))
+def frames(sets, c, T, order=None, pre="q", samples=20):
+    """Hand-made frames: each set is a list of objects, drawn one after another at the same spot."""
+    N = []; q = px(*c); al = {o for S in sets for o in S}
+    for i, S in enumerate(sets):
+        if callable(S): S = S()
+        im, b = shot(S, f"{pre}{i}", samples=samples); E["parts"][f"{pre}{i}"] = (im, q[0] - b[0], q[1] - b[1]); N.append(f"{pre}{i}")
+    for o in al: o.hide_render = True
+    item(k="spin", s=[N[i] for i in order] if order else N, a=rnd(q), T=T)
+def pivot(O, c):
+    e = bpy.data.objects.new("piv", None); bpy.context.scene.collection.objects.link(e); e.location = c; bpy.context.view_layer.update()
+    for o in O: o.parent = e; o.matrix_parent_inverse = e.matrix_world.inverted()
+    return e
+def turn(jobs, show, c, T, poses, pre="q", order=None):
+    """Frames of things turning in place: jobs = [(pivot, how many degrees per unit)], poses = the units."""
+    N = []; q = px(*c)
+    for i, u in enumerate(poses):
+        for e, k in jobs: e.rotation_euler = (0, 0, math.radians(k * u))
+        bpy.context.view_layer.update(); im, b = shot(show, f"{pre}{i}", samples=20); E["parts"][f"{pre}{i:02d}"] = (im, q[0] - b[0], q[1] - b[1]); N.append(f"{pre}{i:02d}")
+    for o in show: o.hide_render = True
+    item(k="spin", s=[N[i] for i in order] if order else N, a=rnd(q), T=T)
+def i_mpolice():
+    O = pick(-4.6, 4.6, -3, .7, .3); L_ = sorted([o for o in O if bb(o)[2] > 2.9], key=lambda o: bb(o)[1]); on = [o.data.materials[0] for o in L_]; off = [mat("#7d2733", rough=.4), mat("#3d6f8c", rough=.4)]
+    L_[1].data.materials[0] = off[1]; visit(O, -1, .05, back=True, catcher=(.055, -.4, -1, 13, 4.6), pad=9.5, T=9)
+    L_[1].data.materials[0] = on[1]; L_[0].data.materials[0] = off[0]; part("v2", O, (0, -1, .05), (.055, -.4, -1, 13, 4.6)); E["items"][-1].update(s=["v", "v2"], r=4)
+def i_mcare():
+    O = pick(-2, 2, 0, 1, 4.6); n = part("heart", O, (0, .3, 4.1)); item(k="beat", s=n, a=rnd(px(0, .3, 4.1)), T=1.5, z=.13); stroll(-3.6, 2, seed=1)
+def i_mschool(): visit(pick(-2, 5.2, -4.4, -2.2, .3), -3.1, .1, half=-3.1, catcher=(.105, 2.2, -3.1, 11, 2.4), pad=8.5, T=9)
+def i_mglobe():
+    O = pick(-3, 3, -3, 3, 2.2, 6.2); R = [o for o in O if bb(o)[5] - bb(o)[2] > 5.1]; G = [o for o in O if o not in R]; turn([(pivot(G, (0, 0, 3.6)), 9)], O, (0, 0, 3.6), 11, range(40))
+def i_mwater():
+    for o in pick(.2, 3.5, -1.6, -1, .2, 3.6):
+        if bb(o)[3] - bb(o)[0] < 1.1 and bb(o)[5] - bb(o)[2] < 1.1: o.hide_render = True
+    w = mat("#6db7e8", rough=.08, spec=.7); S = []
+    for f in range(8):
+        def arc(f=f):
+            for i in range(-1, 14):
+                u = (i + f / 8) / 12
+                if 0 <= u <= 1.0: kit.sphere(.35 + u * 2.9, -1.2 - .1 * u, 2.45 + 1.0 * u - 3.2 * u * u, (.3 + .2 * u) * (1.16 if i % 3 == 0 else .92), w, sub=3)
+            kit.cyl(3.15, -1.35, .2, .5 + f * .14, .05, mat("#a9d5f2", rough=.1), verts=32, bevel=0)
+        S.append(new(arc))
+    frames(S, (0, 0, 0), .72)
+def i_qshot():
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH" and bb(o)[2] > 3.5 and abs((bb(o)[0] + bb(o)[3]) / 2) > 1.5: o.hide_render = True
+    A = [new(lambda k=k: M.ring(k)) for k in range(3)]; tip = pick(-.3, .3, .3, .9, 7.6)
+    frames([tip, A[0], A[0] + A[1], A[0] + A[1] + A[2], A[1] + A[2], A[2]], (0, .6, 6), 3.2, [0, 1, 2, 3, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0]); [setattr(o, "hide_render", False) for o in tip]
+def i_qcops(): hop(pick(-3, 3, -2, 3, 1.74), (0, .5, 1.75), up=1.3, T=5)
+def i_qhead():
+    for k, x in enumerate((-3.4, -1.7, 0, 1.7, 3.4)): hop(pick(x - .5, x + .5, -3.7, -2.7, .2), (x, -3.2, 0), up=.7, T=5, o=-.16 * k)
+def i_qflats():
+    for i, x in enumerate((-3.05, 0, 3.05)): hop(pick(x - 1.5, x + 1.5, -1.8, 3.5, .12), (x, .8, 0), up=.8, T=6, o=-.22 * i)
+def i_mvs():
+    for i, x in enumerate((-2.35, 2.35)): hop(pick(x - 1.6, x + 1.6, -2, .6, .11), (x, -.6, 0), up=.65, T=4, o=-2 * i)
+def i_msplit():
+    O = pick(-4, 4, -.6, .4, 3.4, 7.4); O = [o for o in O if bb(o)[5] - bb(o)[2] < 2]; O.sort(key=lambda o: bb(o)[2]); post = pick(-.3, .3, .3, .5, 3)
+    P = [pivot([o], (0, .4, 0)) for o in O]; n = 10; turn([(P[0], 1), (P[1], -1)], O + post, (0, .4, 5), 5, [9 * math.sin(math.pi * (i / (n - 1) - .5)) for i in range(n)], order=[*range(n), *[n - 1] * 6, *range(n - 1, -1, -1), *[0] * 6])
+def i_mfund():
+    g = mat("#f0b323", rough=.35, metal=.35)
+    def c(): o = M.cyl(0, 0, 5.7, 1.0, .32, g, verts=32, bevel=.03); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, 0, 6.7)
+    slip("coin", 0, 5.68, c, 4.2, 3.2, .6, 2.3)
+def i_mvote():
+    for o in pick(-1.6, 1.6, -.3, .3, 4.5, 8):
+        if bb(o)[4] - bb(o)[1] < .3 and bb(o)[5] > 5.32: o.hide_render = True
+    slip("bal", 0, 5.3, lambda: M.ballot(0, 0, 5.3), 4.4, 4.2, 1.2, 3.8)
+ICONS.update({k: icon(k, M.ICONS[k], a) for k, a in dict(m_police=i_mpolice, m_care=i_mcare, m_school=i_mschool, m_globe=i_mglobe, m_water=i_mwater, q_shot=i_qshot, q_cops=i_qcops, q_head=i_qhead, q_flats=i_qflats, m_vs=i_mvs, m_split=i_msplit, m_fund=i_mfund, m_vote=i_mvote).items()})
 
 if __name__ == "__main__":
     what, out = sys.argv[1], sys.argv[2]; bad = 0

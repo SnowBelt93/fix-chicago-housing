@@ -6,7 +6,9 @@ import bpy
 from kit import *
 from icons import tile, lawn, walk, pitched, T
 from learn import person
-import icons2
+import icons2, importlib.util, kit as _k
+_sp = importlib.util.spec_from_file_location("kit_own", os.path.join(os.path.dirname(os.path.abspath(__file__)), "kit.py")); K0 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(K0); K0.mat = _k.mat
+box, cyl, sphere = K0.box, K0.cyl, K0.sphere                       # kit's own builders: clay.py swaps in faster ones whose parts can't be turned in place
 WH = lambda x, y, z=.55, r=.55, w=.3: setattr(cyl(x, y, z, r, w, "ink", verts=20, bevel=0.02), "rotation_euler", (math.pi / 2, 0, 0))
 
 def m_police():
@@ -45,7 +47,7 @@ def m_globe():
     cyl(0, 0, 0, 1.9, .35, w, verts=40, bevel=.08); cyl(0, 0, .35, .28, 1.1, w, verts=16, bevel=.02)
     sphere(0, 0, 3.6, 2.35, mat("#5fa6d8", rough=.35), sub=5)
     g = mat("#7fb069", rough=.7)                                                                        # soft land shapes, no real borders
-    for a, e, s in ((-95, 22, 1.15), (-60, 38, .85), (-120, -8, .8), (-52, -14, 1.05), (-30, 12, .8), (-150, 25, 1.0), (-85, -38, .7), (10, 10, 1.0), (-80, 5, .55)):
+    for a, e, s in ((-95, 22, 1.15), (-60, 38, .85), (-120, -8, .8), (-52, -14, 1.05), (-30, 12, .8), (-150, 25, 1.0), (-85, -38, .7), (10, 10, 1.0), (-80, 5, .55), (60, 28, 1.15), (95, 5, .9), (120, -22, .95), (150, 30, 1.0), (175, 0, .8), (40, -25, .8), (200, -30, .7)):
         a, e = math.radians(a), math.radians(e); sphere(2.35 * .7 * math.cos(e) * math.cos(a) * 1.0, 2.35 * .7 * math.cos(e) * math.sin(a), 3.6 + 2.35 * .7 * math.sin(e), .76 * s, g, sub=4)
     bpy.ops.mesh.primitive_torus_add(location=(0, 0, 3.6), major_radius=2.72, minor_radius=.12, rotation=(math.pi / 2, 0, math.radians(38)), major_segments=64); bpy.context.object.data.materials.append(mat("gold", rough=.3, metal=.7))
     b = mat("star", rough=.5); box(3.4, -2.6, 0, 1.9, 1.0, 1.5, b, bevel=.15); box(3.4, -2.6, 1.5, .7, .2, .3, "ink", bevel=.05)
@@ -98,7 +100,65 @@ def s_homes():
     for x in (-1.6, 1.6): cyl(x, -2.4, 0, .1, .8, "trunk", verts=8, bevel=0); sphere(x, -2.4, 1.25, .62, mat("#7fa36b", rough=.9), sub=3)
     person(-3.4, -3.8); person(-2.7, -3.9); person(2.6, -3.8)
 
-ICONS = {k: v for k, v in list(globals().items()) if k[:2] in ("m_", "s_") and callable(v)}
+# the seven yes-or-no questions, and the page's own sections (alive.py moves them)
+def sensor(rings=3):
+    """A listening post: a light pole with a small microphone box. rings = how many sound rings show."""
+    cyl(0, .6, 0, .75, .3, "steel", verts=24, bevel=.04); cyl(0, .6, .3, .2, 6.2, "steel", verts=16, bevel=.02); box(0, .3, 5.4, 2.0, 1.5, 1.5, mat("#f4f6f8", rough=.35), bevel=.22); cyl(0, .6, 6.9, .1, .9, "ink", verts=10, bevel=0); sphere(0, .6, 7.9, .2, mat("star", emit=.8), sub=3)
+    for x in (-.5, .5):
+        o = cyl(x, -.46, 5.85, .36, .12, "ink", verts=24, bevel=.02); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (x, -.46, 6.15)
+def ring(k, m="navy"):
+    for s in (-1, 1):
+        a0 = 0 if s > 0 else math.pi; R = 1.9 + k * 1.05; pts = [(R * math.cos(a0 + t * .1), 6.15 + R * math.sin(a0 + t * .1)) for t in range(-7, 8)]
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            o = box((x0 + x1) / 2, .3, (z0 + z1) / 2 - .15, math.hypot(x1 - x0, z1 - z0) + .06, .3, .3, m, bevel=.03); o.rotation_euler = (0, -math.atan2(z1 - z0, x1 - x0), 0)
+def q_shot():
+    tile(); walk(0, -3.4, T, 2.0); lawn(0, 1.4, T, 6.6); sensor()
+    for k in range(3): ring(k)
+def cap(x, y, z, s=1.0):
+    n = mat("#22477f", rough=.6); a = cyl(x, y, z, 1.5 * s, .7 * s, n, verts=40, bevel=.04); b = cyl(x, y, z + .7 * s, 1.55 * s, .75 * s, n, verts=40, bevel=.1, r2=2.1 * s); cyl(x, y, z + 1.42 * s, 2.05 * s, .22 * s, n, verts=40, bevel=.1)
+    cyl(x, y, z + .08 * s, 1.56 * s, .34 * s, mat("ink", rough=.4), verts=40, bevel=.02); v = cyl(x, y - .95 * s, z - .02, 1.35 * s, .16 * s, mat("ink", rough=.15), verts=40, bevel=.04); v.scale = (1, .85, 1)
+    import clay; clay.star(x, y - 1.92 * s, z + 1.02 * s, r=.62 * s, m=mat("gold", rough=.3, metal=.6), thick=.18)
+def q_cops():
+    tile(); walk(0, 0, T, T); cyl(0, .5, .1, 2.5, 1.5, mat("#efe6d2", rough=.7), verts=48, bevel=.1); cap(0, .5, 1.75, 1.35)
+def tower(x, y, w, d, n, fh=1.25):
+    box(x, y, 0, w, d, n * fh + .5, mat("#8fb3d3", rough=.25), bevel=.08); box(x, y, n * fh + .5, w + .25, d + .25, .3, "white", bevel=.05)
+    for k in range(n + 1): box(x, y - d / 2 - .02, .35 + k * fh, w + .06, .12, .2, "white", bevel=.02); box(x + w / 2 + .02, y, .35 + k * fh, .12, d + .06, .2, "white", bevel=.02)
+def q_head():
+    tile(); lawn(0, 1.6, T, 6.4); walk(0, -3.1, T, 3.4); tower(-1.2, 1.6, 5.2, 4.2, 5); box(-1.2, -.55, .1, 1.5, .12, 1.5, "navy", bevel=.02)
+    for k, x in enumerate((-3.4, -1.7, 0, 1.7, 3.4)): person(x, -3.2, ("navy", "star", "gold", "green", "#7a5ea8")[k], 1.55)
+def q_flats():
+    tile(); lawn(0, .6, T, 7.4); walk(0, -3.9, T, 1.5); gl = mat("#9fc7e2", rough=.15); lit = mat("#ffd98a", rough=.4, emit=.6)
+    for x, c, n in ((-3.05, "#d8d0bd", 2), (0, "#a65a42", 3), (3.05, "#c9a06a", 4)):
+        h = n * 1.65; box(x, .8, 0, 2.6, 4.8, h, mat(c, rough=.75), bevel=.05); box(x, .8, h, 2.85, 5.05, .32, "stone", bevel=.05); box(x + .68, -1.65, .15, .66, .1, 1.25, "navy", bevel=.02)
+        for f in range(n): box(x - .45, -1.65, .5 + f * 1.65, 1.1, .1, .85, lit if (f + n) % 3 == 0 else gl, bevel=.02); f and box(x + .7, -1.65, .5 + f * 1.65, .6, .1, .85, gl, bevel=.02)
+def lectern(x, y, c="#a5713f", s=1.0, z=.1):
+    w, t = mat(c, rough=.5), mat("#c08a52", rough=.45); box(x, y, z, 2.6 * s, 1.7 * s, 3.3 * s, w, bevel=.1); box(x, y - .05, z + 3.3 * s, 3.1 * s, 2.2 * s, .3 * s, t, bevel=.07)
+    import clay; clay.star(x, y - .92 * s, z + 1.9 * s, r=.78 * s, m="star", thick=.18); cyl(x, y + .3, z + 3.6 * s, .09 * s, 1.2 * s, "ink", verts=10, bevel=0); sphere(x, y + .3, z + 5.0 * s, .32 * s, "ink", sub=3)
+def m_vs():
+    tile(); walk(0, 0, T, T); box(0, 3.9, .1, T - .6, .5, 6.4, mat("#2b5da0", rough=.7), bevel=.1)
+    for k in range(4): box(-3.3 + k * 2.2, 3.55, .1, 1.1, .3, 6.4, mat("#3a70b8", rough=.7), bevel=.12)
+    lectern(-2.35, -.6); lectern(2.35, -.6)
+def m_split():
+    """Two signs on one post, pointing opposite ways."""
+    tile(); lawn(0, 0, T, T); walk(0, -3.2, T, 2.2); cyl(0, .4, 0, .24, 8.0, "steel", verts=16, bevel=.02); sphere(0, .4, 8.1, .36, "star", sub=3)
+    for z, s, c in ((5.7, 1, "#2b5da0"), (3.6, -1, "#e09a2b")):
+        import clay; pts = [(-1.6 * s, .0), (2.6 * s, .0), (3.9 * s, .8), (2.6 * s, 1.6), (-1.6 * s, 1.6)]; o = clay.prism(pts if s > 0 else pts[::-1], 0, .42, mat(c, rough=.45), bevel=.06); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, .1, z)
+def jar():
+    g = mat("#f0b323", rough=.35, metal=.35)
+    for k in range(8): a = k * 2.4; cyl(math.cos(a) * .95, math.sin(a) * .95, .35 + (k % 4) * .42, .92, .3, g, verts=28, bevel=.03)
+    cyl(0, 0, .1, 2.5, 5.0, mat("#e9f4fb", rough=.03, spec=.5, alpha=.05), verts=56, bevel=.1); cyl(0, 0, 5.1, 2.15, .55, mat("#d7dbe0", rough=.3, metal=.6), verts=56, bevel=.05); cyl(0, 0, 5.62, 1.3, .06, mat("ink", rough=.6), verts=40, bevel=0)
+    import clay; clay.star(0, -2.62, 2.7, r=1.0, m="star", thick=.16)
+def m_fund(): tile(); walk(0, 0, T, T); jar()
+def ballotbox(x=0, y=0, w=6.6, d=4.6, h=4.6):
+    import clay; box(x, y, .1, w, d, h, mat("#2b5da0", rough=.5), bevel=.14); box(x, y, h + .1, w + .5, d + .5, .55, mat("#f4f6f8", rough=.45), bevel=.1); box(x, y, h + .66, w * .62, .42, .03, "ink", bevel=0); clay.star(x, y - d / 2 - .1, h * .52, r=h * .27, m="star", thick=.22)
+def ballot(x, y, z, w=3.0, h=3.6):
+    """A ballot standing up: three lines and one check mark. No words."""
+    p = "white"; box(x, y, z, w, .1, h, mat("#fbfbf8", rough=.7), bevel=.02); r = mat("star", rough=.5); g = mat("#aab6c2", rough=.8)
+    for k in range(3): zz = z + h * (.72 - k * .23); box(x + w * .16, y - .07, zz, w * .46, .05, h * .055, g, bevel=0); box(x - w * .3, y - .07, zz - h * .025, w * .13, .05, w * .13, mat("#dfe6ec", rough=.8), bevel=0)
+    zz = z + h * .5; a = box(x - w * .355, y - .13, zz - .02, w * .14, .06, .17, r, bevel=0); a.rotation_euler = (0, math.radians(45), 0); b = box(x - w * .225, y - .13, zz + .1, w * .3, .06, .17, r, bevel=0); b.rotation_euler = (0, math.radians(-52), 0)
+def m_vote(): tile(); walk(0, 0, T, T); ballotbox(); ballot(0, 0, 4.0)
+
+ICONS = {k: v for k, v in list(globals().items()) if k[:2] in ("m_", "s_", "q_") and callable(v)}
 if __name__ == "__main__":
     name, d = sys.argv[1], sys.argv[2]; size = int(sys.argv[3]) if len(sys.argv) > 3 else 256; os.makedirs(d, exist_ok=True); icons2.ICONS = ICONS
     for n in (ICONS if name == "all" else name.split(",")):
