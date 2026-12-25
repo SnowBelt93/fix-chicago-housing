@@ -29,7 +29,7 @@
 <script>
 /* "In N days" on the decisions coming up */
 /* ward maps: point at or tap a ward (or a ward in the lists beside it) */
-document.querySelectorAll(".mapr").forEach(box => {
+document.querySelectorAll(".mapr").forEach(mp => { const box = mp.closest(".beat") || mp.closest(".card") || mp;
   const info = box.querySelector(".winfo"), svg = box.querySelector(".wmap"); if (!svg) return; let pinned = null;
   const show = w => { const p = svg.querySelector('path[data-w="' + w + '"]'); if (!p) return;
     svg.querySelectorAll("path.on").forEach(e => e.classList.remove("on")); box.querySelectorAll(".hb .on").forEach(e => e.classList.remove("on"));
@@ -51,6 +51,8 @@ document.querySelectorAll("ol.dl li[data-date]").forEach((e, i, all) => { const 
   const Z = [...document.querySelectorAll(".zmap [data-z]")], mark = () => Z.forEach(p => { const on = p.dataset.z === sel.value; p.classList.toggle("on", on); if (on) p.parentNode.appendChild(p); }); let tap = null;
   Z.forEach(p => { const go = () => { sel.value = p.dataset.z; show(); mark(); }; p.addEventListener("click", go); p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); });
   sel.addEventListener("change", () => { show(); mark(); }); show(); mark(); })();
+/* two ways to see one chart */
+document.querySelectorAll(".tog").forEach(t => t.querySelectorAll(".sc-seg button").forEach(b => b.addEventListener("click", () => { t.querySelectorAll(".sc-seg button").forEach(x => x.setAttribute("aria-checked", String(x === b))); t.querySelectorAll("[data-v]").forEach(v => v.hidden = v.dataset.v !== b.dataset.k); })));
 /* Embed: copy an iframe or a link for this chart */
 document.querySelectorAll(".embb").forEach(b => b.addEventListener("click", () => {
   const id = b.dataset.emb, card = b.closest(".card"), src = location.origin + "/embed/" + id + "/", h = Math.max(320, Math.round(card.offsetHeight + 70));

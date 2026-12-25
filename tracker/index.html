@@ -205,11 +205,6 @@ body.next .previewnote{display:block}
 .hn b{display:block;font-size:26px;line-height:1.1;color:var(--sc-ink,#1a1d21)}
 .hn span{display:block;font-size:13.5px;color:var(--sc-ink2,#3d434b);margin-top:4px;line-height:1.35}
 .hn.bad b{color:#b3261e}.hn.good b{color:#1f7a45}
-.secnav{position:sticky;top:var(--sc-head);z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--sc-line,#e3e7ec)}
-.secnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
-.secnav .wrap::-webkit-scrollbar{display:none}
-.secnav a{flex:none;padding:7px 12px;border-radius:14px;color:var(--sc-ink2,#3d434b);font-weight:500;font-size:14px;text-decoration:none}
-.secnav a:hover{background:#f1f3f6}
 section[id]{scroll-margin-top:56px}
 .neartools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 4px}
 .neartools label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sc-ink2,#3d434b)}
@@ -232,8 +227,6 @@ body.next #app > section h2 + .lede{font:400 14.5px/1.5 var(--sc-font);color:var
 body.next #app > section h3.srch{font:600 16px/1.35 var(--sc-font);margin:22px 0 8px}
 body.next #app > section .card{border:0 !important;padding:0 !important;box-shadow:none !important;border-radius:0 !important}
 body.next #app .notes{font-size:15px;line-height:1.55;max-width:76ch}
-body.next .secnav{background:rgba(222,237,245,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0;border-radius:0 0 14px 14px}
-body.next .secnav a:hover{background:#fff}
 @media (max-width:760px){ body.next .hero{padding:20px 0 8px !important} }
 @media (max-width:860px){ body.next #app > section{padding:0 16px;margin-top:12px} body.next #app > section > .wrap{padding:18px 16px} }
 details.how > summary{font-size:20px;font-weight:600;cursor:pointer;padding:4px 0}details.how[open] > summary{margin-bottom:14px}
@@ -284,39 +277,14 @@ function render(D){
   const app = $('#app');
   app.innerHTML = `
   <div class="hero"><div class="wrap">
-    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/homes/">Homes</a> › Every permit</p>
-    <h1>Permit tracker</h1>
-    <p class="sc-lede">Every permit and zoning approval for new homes. Look up any ward, street or address.</p>
+    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/homes/">Homes</a> › Permit tracker</p>
+    <h1>What’s being built near you?</h1>
+    <p class="sc-lede">Chicago permitted <b>${fmt(D.last12.homes)}</b> homes in the last 12 months. Find the ones on your street, in your ward or anywhere else.</p>
     <p class="sc-updated">Permits issued through ${dstr(D.through)}. Updated every morning from the City of Chicago's open data.</p></div><img class="sc-pgart" src="/shape/art/tracker.webp" width="1209" height="601" alt="" decoding="async"></div>
-    <div class="hnums">
-      <div class="hn ${behind > 0 ? 'bad' : 'good'}"><b>${behind > 0 ? 'Behind' : 'On pace'}</b><span>${behind > 0 ? `${fmt(behind)} homes short of the pace for ${now.year}` : `ahead of the pace for ${now.year}`}</span></div>
-      <div class="hn"><b>${fmt(D.last12.homes)}</b><span>homes permitted in the last 12 months</span></div>
-      <div class="hn"><b>${fmt(G.close)}</b><span>homes a year to close the gap by 2041 (${lastFull ? fmt(lastFull.homes) + ' in ' + lastFull.year : ''})</span></div>
-    </div>
   </div></div>
-  <nav class="secnav" aria-label="On this page"><div class="wrap">
-    <a href="#pipeline">Pipeline</a><a href="#where">By ward</a><a href="#near">Near you</a><a href="#years">By year</a><a href="#projects">Buildings</a>${D.zoning && D.zoning.recent && D.zoning.recent.length ? '<a href="#zoning">Zoning</a>' : ''}<a href="#method">How we count</a>
-  </div></nav>
-  <section id="pipeline"><div class="wrap">
-    <h2>From zoning to keys</h2>
-        ${pipeline(D)}
-  </div></section>
-  <section id="where"><div class="wrap">
-    <h2>Where the homes are going</h2>
-    <p class="lede">Every dot is a building permitted since ${now.year - 3}. Bigger dots hold more homes.</p>
-    <div class="two">
-      <div><canvas id="map" aria-label="Map of permitted homes in Chicago"></canvas>
-        <div class="legend"><span><i style="background:var(--good);border-radius:50%"></i>Finished</span><span><i style="background:var(--nav);border-radius:50%"></i>Under way</span><span><i style="background:var(--ink-3);border-radius:50%"></i>Permit expired</span></div>
-      </div>
-      <div>
-        <div class="tools"><span class="seg" role="group" aria-label="Group by"><button type="button" data-g="ward" aria-pressed="true">Wards</button><button type="button" data-g="area" aria-pressed="false">Neighborhoods</button></span></div>
-        <div class="scroll" id="placeTable"></div>
-      </div>
-    </div>
-  </div></section>
   <section id="near"><div class="wrap">
-    <h2>Near you</h2>
-    <p class="lede">Your location stays on your device.</p>
+    <h2>Look up a place</h2>
+    <p class="lede">Use your location, pick a ward or type a street. Your location stays on your device.</p>
     <div class="neartools">
       <button type="button" class="nbtn" id="nearGeo">Use my location</button>
       <label>or pick a ward <select id="nearWard"><option value="">Ward</option>${Array.from({length:50}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label>
@@ -324,24 +292,34 @@ function render(D){
     </div>
     <div id="nearOut"></div>
   </div></section>
-  <div class="wrap"><div data-ad="tracker"></div></div>
-  <section id="years"><div class="wrap">
-    <h2>Every year since 2010</h2>
-        <div class="card">${yearChart(Y, G, now)}
-      <div class="legend"><span><i style="background:var(--nav)"></i>5+ homes per building</span><span><i style="background:var(--flag)"></i>1 to 4 homes</span><span><i style="background:none;border-top:2px dashed var(--star);height:0"></i>Pace to close the gap by 2041</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Pace to stop it growing</span></div>
+  <section id="where"><div class="wrap">
+    <h2>Every building on one map</h2>
+    <p class="lede">Every dot is a building permitted since ${now.year - 3}. Bigger dots hold more homes.</p>
+    <div class="two">
+      <div><canvas id="map" aria-label="Map of permitted homes in Chicago"></canvas>
+        <div class="legend"><span><i style="background:var(--sc-c-main);border-radius:50%"></i>Finished</span><span><i style="background:#7fa3d1;border-radius:50%"></i>Under way</span><span><i style="background:var(--sc-c-gray);border-radius:50%"></i>Permit expired</span></div>
+      </div>
+      <div>
+        <div class="tools"><span class="seg" role="group" aria-label="Group by"><button type="button" data-g="ward" aria-pressed="true">Wards</button><button type="button" data-g="area" aria-pressed="false">Neighborhoods</button></span></div>
+        <div class="scroll" id="placeTable"></div>
+      </div>
     </div>
   </div></section>
+  <div class="wrap"><div data-ad="tracker"></div></div>
   <section id="projects"><div class="wrap">
-    <h2>Buildings with 5 or more homes</h2>
+    <h2>The newest big buildings</h2><p class="lede">Permits for buildings with 5 or more homes, newest first.</p>
         <div class="tools"><label>Ward <select id="wardSel"><option value="">All wards</option>${Array.from({length:50}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label><span id="projCount" class="what"></span></div>
     <div id="projTable"></div>
     <button class="more" id="moreBtn" type="button">Show more</button>
   </div></section>
   ${D.zoning && D.zoning.recent && D.zoning.recent.length ? `<section id="zoning"><div class="wrap">
-    <h2>Recent zoning approvals with homes</h2>
+    <h2>What could come next</h2><p class="lede">Zoning changes the City Council passed for buildings with homes. Most don’t have a permit yet.</p>
         <div class="scroll" id="zoneTable"></div>
   </div></section>` : ''}
   <section id="method"><div class="wrap">
+    <details class="how"><summary>Every year since 2010</summary><div class="card">${yearChart(Y, G, now)}
+      <div class="legend"><span><i style="background:var(--nav)"></i>5+ homes per building</span><span><i style="background:var(--sc-c-light)"></i>1 to 4 homes</span><span><i style="background:none;border-top:2px dashed var(--star);height:0"></i>Pace to close the gap by 2041</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Pace to stop it growing</span></div>
+    </div><p class="lede" style="margin:14px 0 0"><a href="/progress/homes/">Is Chicago building enough homes? ›</a></p></details></div></section><section><div class="wrap">
     <details class="how"><summary>How we count, and how accurate it is</summary>
     <p class="lede">The city's permit data doesn't have a "number of homes" field, so the tracker reads it from each permit's written description ("erect a 4-story, 12 dwelling unit building"). We check that two ways.</p>
     ${accuracy(D)}
@@ -389,7 +367,7 @@ function yearChart(Y, G, now){
     const x = L + i * step + (step - bw) / 2, part = r.year === now.year;
     s += `<g><title>${r.year}${part ? ' (so far)' : ''}: ${fmt(r.homes)} homes${r.census ? `; Census survey ${fmt(r.census)}` : ''}</title>`;
     s += `<rect x="${x}" y="${y(r.big)}" width="${bw}" height="${y(0) - y(r.big)}" fill="var(--nav)" ${part ? 'fill-opacity=".55"' : ''}/>`;
-    s += `<rect x="${x}" y="${y(r.big + r.small)}" width="${bw}" height="${y(r.big) - y(r.big + r.small)}" fill="var(--flag)" ${part ? 'fill-opacity=".55"' : ''}/></g>`;
+    s += `<rect x="${x}" y="${y(r.big + r.small)}" width="${bw}" height="${y(r.big) - y(r.big + r.small)}" fill="var(--sc-c-light)" ${part ? 'fill-opacity=".55"' : ''}/></g>`;
     const every = W < 600 ? 4 : (Y.length > 14 ? 2 : 1);
     if (i % every === 0 || part) s += `<text x="${x + bw / 2}" y="${H - 14}" text-anchor="middle">${part ? r.year + '*' : r.year}</text>`;
   });
@@ -399,23 +377,7 @@ function yearChart(Y, G, now){
   return s;
 }
 
-function pipeline(D){
-  const Z = D.zoning || {}, zy = Z.years || [], now = D.ytd.year;
-  const z2 = zy.filter(r => r.year >= now - 1);
-  const passed = z2.reduce((a, r) => a + r.passed, 0), zhomes = z2.reduce((a, r) => a + r.homes, 0), zc = z2.reduce((a, r) => a + r.with_count, 0);
-  const cohort = D.years.filter(r => r.year >= now - 5 && r.year <= now - 3);
-  const ch = cohort.reduce((a, r) => a + r.homes, 0), cf = cohort.reduce((a, r) => a + r.finished, 0), ce = cohort.reduce((a, r) => a + r.expired, 0);
-  const lag = Z.lag_days_median != null ? Math.round(Z.lag_days_median / 30.4) : null;
-  return `<div class="pipe">
-    <div class="step"><h3>1. Zoning approved</h3><div class="n">${fmt(passed)}</div>
-      <p>zoning changes since January ${now - 1}${zc ? `, with ${fmt(zhomes)} homes planned where stated` : ''}</p></div>
-    <div class="step"><h3>2. Permitted</h3><div class="n">${fmt(D.last12.homes)}</div>
-      <p>homes in the last 12 months, in ${fmt(D.last12.projects)} buildings</p></div>
-    <div class="step"><h3>3. Finished</h3><div class="n">${pct(cf, ch)}</div>
-      <p>of the homes permitted in ${now - 5}–${now - 3}</p>
-      <div class="split" aria-hidden="true"><i style="width:${cf / ch * 100}%;background:var(--good)"></i><i style="width:${(ch - cf - ce) / ch * 100}%;background:var(--nav)"></i><i style="width:${ce / ch * 100}%;background:var(--ink-3)"></i></div></div>
-  </div>`;
-}
+
 
 let placeSort = {k: 'homes', d: -1};
 function places(D, by){
@@ -529,7 +491,7 @@ function drawMap(D){
   g.lineWidth = .7; g.strokeStyle = '#c9ccc2'; g.fillStyle = '#fbfaf6';
   (D.geo || []).forEach(([num, rings]) => rings.forEach(ring => { g.beginPath(); ring.forEach(([a, b], i) => { const [x, y] = P(a, b); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); g.stroke(); }));
   if (MB.ok) g.drawImage(MB[1], mx0, my0, mx1 - mx0, my1 - my0);
-  const y0 = D.ytd.year - 3, col = ['#1f7a45', '#2b5da0', '#9aa3ae'];
+  const y0 = D.ytd.year - 3, col = ['#2b5da0', '#7fa3d1', '#8a97a6'];
   const pts = D.points.filter(p => p[3] >= y0).sort((a, b) => b[2] - a[2]);
   const hits = [];
   pts.forEach(p => { const [x, y] = P(p[0], p[1]); const rad = Math.min(16, Math.max(1.6, Math.sqrt(p[2]) * 0.55 * Math.min(1.3, s / 900))); g.beginPath(); g.arc(x, y, rad, 0, 6.283); g.fillStyle = col[p[4]]; g.globalAlpha = p[2] >= 5 ? .85 : .6; g.fill(); if (p[2] >= 5){ g.globalAlpha = 1; g.lineWidth = .8; g.strokeStyle = '#fff'; g.stroke(); } hits.push([x, y, rad, p]); });

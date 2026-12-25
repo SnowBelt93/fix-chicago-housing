@@ -10,12 +10,13 @@ Every figure here was checked in the Nov. 9 review (Claude Docs "Shape Chicago -
 import math, json, math, os, re, struct, sys, collections, datetime as dt
 
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from mapbase import CSS as MAP_CSS, MORE_CSS   # the look of the ward maps
+import story; from story import NAVY, LIGHT, AMBER, RED3, GRAY, SEQ, nxt   # the page form and the site's one chart palette
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'progress')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'checks')); import clean; clean.run()   # known mistakes in the source data, fixed before anything reads it
 T = json.load(open(os.path.join(ROOT, 'tracker', 'data.json')))
 WARDS = json.load(open(os.path.join(ROOT, 'wards.json')))
-NAVY, MUTE, INK, INK2, RED = '#2b5da0', '#5a6069', '#1a1d21', '#3d434b', '#b3001e'
+MUTE, INK, INK2, RED = '#5a6069', '#1a1d21', '#3d434b', '#b3001e'
 f = lambda n: f'{n:,.0f}'
 MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
 def day(iso, year=False):
@@ -102,25 +103,14 @@ CITY = 1000 * sum(r[1] for r in WR) / sum(r[2] for r in WR); LOW = sum(1 for r i
 SECTIONS = [('homes', 'Homes'), ('zoning', 'Zoning'), ('affordable', 'Affordable'),
             ('rents', 'Rents and prices'), ('transit', 'Transit'), ('streets', 'Streets'), ('capital', 'City money'), ('projects', 'Big projects'), ('springfield', 'In Springfield')]
 HATCH = lambda c, bg: f'repeating-linear-gradient(135deg, {c} 0 3px, {bg} 3px 6px)'
-SEQ = ['#dbe6f3', '#b3c9e6', '#7fa3d1', '#4f7cb8', '#1f4d8f']
 
-TONES = {'zoning': '#765caa', 'affordable': '#2f7d4f', 'rents': '#b0641a', 'transit': '#0f7c86', 'streets': '#b5432f', 'capital': '#a03a6c'}   # homes, big projects and Springfield stay navy
-BLUES = ['#1f4d8f', '#2b5da0', '#4f7cb8', '#5f8fcc', '#7fa3d1', '#9db9de', '#a9c3e6', '#b3c9e6', '#c5d4ea', '#d9e4f4', '#dbe6f3']
-def tone(html, slug):
-    """The navy family in a section's charts, moved to that section's color; each shade keeps its lightness, so contrast doesn't change much."""
-    if slug not in TONES: return html
-    import colorsys
-    rgb = lambda c: [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l0, s0 = colorsys.rgb_to_hls(*rgb(TONES[slug])); lb = colorsys.rgb_to_hls(*rgb('#2b5da0'))[1]
-    for c in BLUES:
-        l = colorsys.rgb_to_hls(*rgb(c))[1]; n = l0 * l / lb if l <= lb else 1 - (1 - l0) * (1 - l) / (1 - lb); t = colorsys.hls_to_rgb(h, n, s0 if l < .6 else s0 * .72)
-        html = html.replace(c, '#' + ''.join(f'{round(v * 255):02x}' for v in t))
-    return html
-def bars(vals, labels, fmt=f, short=None, refs=(), partial=False, plabel='', top=None, caps=None, aria='', h=210, color=NAVY):
-    """Vertical bars with the value on every bar. caps = a hatched cap on each bar (homes torn down); refs = dashed lines."""
+def bars(vals, labels, fmt=f, short=None, refs=(), partial=False, plabel='', top=None, caps=None, aria='', h=210, color=NAVY, hi=None):
+    """Vertical bars with the value on every bar. hi = the bars the heading talks about; the others go light. caps = a hatched cap on each bar (homes torn down); refs = dashed lines."""
     top = top or max(vals) * 1.12; n = len(vals); cols = ''
     for i, v in enumerate(vals):
         last = partial and i == n - 1
-        solid = HATCH(color, '#9db9de') if last else color
+        c_ = color if hi is None or i in hi else LIGHT
+        solid = HATCH(c_, '#fff' if hi is None or i in hi else '#e3edf7') if last else c_
         ht = lambda x: f'calc(var(--ch) * {x / top:.4f})'
         lab = f'<span class="bv"><span class="vl">{fmt(v)}</span><span class="vs">{(short or fmt)(v)}</span></span>'
         if caps: body = f'<i class="cap" style="height: {ht(caps[i])};"></i><i style="height: {ht(v - caps[i])}; background: {solid};"></i>'
@@ -130,9 +120,9 @@ def bars(vals, labels, fmt=f, short=None, refs=(), partial=False, plabel='', top
     labs = ''.join(f'<span>{l}</span>' for l in labels[:-1]) + f'<span>{labels[-1]}{"<br>" + plabel if partial and plabel else ""}</span>'
     return f'<div class="chart" role="img" aria-label="{esc(aria)}" style="--n: {n}; --ch: {h}px;"><div class="plot">{rf}{cols}</div><div class="xl">{labs}</div></div>'
 
-def hbars(rows, unit='', maxv=None, w=62, me=None):
+def hbars(rows, unit='', maxv=None, w=62, me=None, hi=None):
     m = maxv or max(abs(r[1]) for r in rows)
-    return '<div class="hb">' + ''.join(f'<div{(" data-w=" + n[5:]) if n.startswith("Ward ") else ""}{" class=me" if n == me else ""} style="grid-template-columns: minmax(0, {w}px) minmax(0, 1fr) auto;"><span>{esc(n)}</span><div class="tr"><i style="width: {max(1.5, 100 * abs(v) / m) if v else 0:.0f}%;"></i></div><b>{t}</b></div>' for n, v, t in rows) + '</div>'
+    return '<div class="hb">' + ''.join(f'<div{(" data-w=" + n[5:]) if n.startswith("Ward ") else ""}{" class=me" if n == me else ""}{" class=lo" if hi is not None and k_ not in hi else ""} style="grid-template-columns: minmax(0, {w}px) minmax(0, 1fr) auto;"><span>{esc(n)}</span><div class="tr"><i style="width: {max(1.5, 100 * abs(v) / m) if v else 0:.0f}%;"></i></div><b>{t}</b></div>' for k_, (n, v, t) in enumerate(rows)) + '</div>'
 
 def split(parts, labels=True):
     tot = sum(p[1] for p in parts)
@@ -175,6 +165,27 @@ def card(title, cap, body, cls='', emb=None):
     if emb: EMB[emb] = (emb.split('-')[0], name, f'<section class="card pad {cls}"><div class="hd"><h2>{title}</h2>' + (f'<p class="cap">{cap}</p>' if cap else '') + f'</div>{body}</section>')
     idat = f' id="{emb}"' if emb else ''
     return f'<section class="card pad {cls}"{idat}>{hd}{body}</section>'
+CSVS = {}   # chart -> its spreadsheet file
+def mapfig(m, k, extra=''):
+    """A map with its reading, legend and controls in a column beside it."""
+    svg, _, info = m.partition('<p class="winfo"'); return f'<div class="mapr mapb"><div class="mp"><div class="wrapm">{svg}</div></div><div class="mside">{"<p class=" + chr(34) + "winfo" + chr(34) + info if info else ""}{k}{extra}</div></div>'
+def beat(title, say, fig, emb=None, data=None, cls='', side=''):
+    """One step of the story: the finding, a sentence or two, one chart. title may be (name, finding); data = (file name, head, rows) puts a CSV next to it. side = a short list under the words."""
+    name, title = title if isinstance(title, tuple) else (title, title); a = ''
+    if data: a += f'<a href="{story.csv_file(ROOT, data[0], data[1], data[2])}" download>Download the data</a>'
+    if emb:
+        a += f'<button type="button" class="embb" data-emb="{emb}" aria-label="Embed or link to this chart">Embed</button>'
+        EMB[emb] = (emb.split('-')[0], name, f'<section class="card pad"><div class="hd"><h2>{title}</h2><p class="cap">{say}</p></div>{fig}{side}</section>')
+    return (f'<section class="card pad beat {cls}"' + (f' id="{emb}"' if emb else '') + f'><div class="btx"><h2>{title}</h2><p class="say">{say}</p>{side}' + (f'<p class="bacts">{a}</p>' if a else '') + f'</div><div class="bf">{fig}</div></section>')
+def numbers(items, go=''):
+    """Everything behind the page, closed. items = (label, file name or '', head, rows, note or extra html, right-aligned columns)."""
+    o = ''
+    for label, fn, head, rows, extra, right in items:
+        t = table(head, rows, right=right) if head else ''
+        o += f'<details><summary>{label}' + (f'<span>{f(len(rows))} rows</span>' if head and len(rows) > 12 else '') + f'</summary><div class="nb">{t}{extra}' + (f'<a class="sc-btn csv" href="{story.csv_file(ROOT, fn, head, rows)}" download>Download as CSV</a>' if fn else '') + '</div></details>'
+    return f'<section class="card pad nums" id="numbers"><div class="hd"><h2>All the numbers</h2><p class="cap">Every table behind this page. Each one downloads as a spreadsheet file.</p></div>{o}{go}</section>'
+def toggle(a, b):   # the same chart two ways: (label, html) twice
+    return (f'<div class="tog"><div class="sc-seg" role="group"><button type="button" aria-checked="true" role="radio" data-k="0">{a[0]}</button><button type="button" aria-checked="false" role="radio" data-k="1">{b[0]}</button></div><div data-v="0">{a[1]}</div><div data-v="1" hidden>{b[1]}</div></div>')
 def more(label, html): return f'<details class="all"><summary>{label}</summary><div class="mbody">{html}</div></details>'   # detail that waits behind a tap
 def prow(name, status, cls, due, text, budget, sname, sdate, url):   # one project, one line; the rest opens
     return (f'<details class="prow"><summary><b>{name}</b><span class="chip {cls}">{status}</span><span class="due">{due}</span></summary><p class="sub">{text} Budget: {budget}. <a href="{url}" target="_blank" rel="noopener">{sname}, {sdate}</a></p></details>')
@@ -205,9 +216,7 @@ def header(slug):
 def pills(slug):
     return ('<nav class="pills" aria-label="Progress sections"><a class="back" href="/progress/">‹ Progress</a>'
             + ''.join(f'<a href="/progress/{s}/"{" aria-current=page" if s == slug else ""}>{t}</a>' for s, t in SECTIONS) + '</nav>')
-def tv(slug): return f' style="--tone:{TONES[slug]}"' if slug in TONES else ''
 def page(slug, title, desc, main):
-    main = tone(main, slug)
     path = '/progress/' + (slug + '/' if slug else '')
     return f'''<!doctype html>
 <html lang="en">
@@ -226,7 +235,7 @@ def page(slug, title, desc, main):
 <link rel="stylesheet" href="/shape/shape.css">
 <link rel="stylesheet" href="/progress/progress.css">
 </head>
-<body class="pg"{tv(slug)}>
+<body class="pg">
 {header(slug)}
 <main class="sc-main">
 {main}
@@ -236,7 +245,7 @@ def page(slug, title, desc, main):
 <script>
 /* "In N days" on the decisions coming up */
 /* ward maps: point at or tap a ward (or a ward in the lists beside it) */
-document.querySelectorAll(".mapr").forEach(box => {{
+document.querySelectorAll(".mapr").forEach(mp => {{ const box = mp.closest(".beat") || mp.closest(".card") || mp;
   const info = box.querySelector(".winfo"), svg = box.querySelector(".wmap"); if (!svg) return; let pinned = null;
   const show = w => {{ const p = svg.querySelector('path[data-w="' + w + '"]'); if (!p) return;
     svg.querySelectorAll("path.on").forEach(e => e.classList.remove("on")); box.querySelectorAll(".hb .on").forEach(e => e.classList.remove("on"));
@@ -258,6 +267,8 @@ document.querySelectorAll("ol.dl li[data-date]").forEach((e, i, all) => {{ const
   const Z = [...document.querySelectorAll(".zmap [data-z]")], mark = () => Z.forEach(p => {{ const on = p.dataset.z === sel.value; p.classList.toggle("on", on); if (on) p.parentNode.appendChild(p); }}); let tap = null;
   Z.forEach(p => {{ const go = () => {{ sel.value = p.dataset.z; show(); mark(); }}; p.addEventListener("click", go); p.addEventListener("keydown", e => {{ if (e.key === "Enter" || e.key === " "){{ e.preventDefault(); go(); }} }}); }});
   sel.addEventListener("change", () => {{ show(); mark(); }}); show(); mark(); }})();
+/* two ways to see one chart */
+document.querySelectorAll(".tog").forEach(t => t.querySelectorAll(".sc-seg button").forEach(b => b.addEventListener("click", () => {{ t.querySelectorAll(".sc-seg button").forEach(x => x.setAttribute("aria-checked", String(x === b))); t.querySelectorAll("[data-v]").forEach(v => v.hidden = v.dataset.v !== b.dataset.k); }})));
 /* Embed: copy an iframe or a link for this chart */
 document.querySelectorAll(".embb").forEach(b => b.addEventListener("click", () => {{
   const id = b.dataset.emb, card = b.closest(".card"), src = location.origin + "/embed/" + id + "/", h = Math.max(320, Math.round(card.offsetHeight + 70));
@@ -288,13 +299,14 @@ def art(slug):
     if not ART.get(slug): return ''
     w, h = webp_size(os.path.join(ROOT, 'shape', 'art', 'progress', slug + '.webp'))
     return f'<img class="sc-pgart" src="/shape/art/progress/{slug}.webp" width="{w}" height="{h}" alt="" decoding="async">'
-NOART = set()   # sections whose own drawing opens the page
-def top(slug, name, h1, thru):
-    PINFO.setdefault(slug, {}).update(name=name, thru=thru)
-    t = (f'<p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › {name}</p><h1>{name}</h1>'
-         f'<p class="sc-lede">{h1}</p><p class="sc-updated">{thru}</p>')
-    a = '' if slug in NOART else art(slug)
-    return f'<div class="top sc-pghead"><div>{t}</div>{a}</div>' if a else f'<div class="top sc-pghead noart"><div>{t}</div></div>'
+def top(slug, name, q, a, thru):
+    """The page top: the question the page answers, and the answer."""
+    PINFO.setdefault(slug, {}).update(name=name, thru=thru); QA[slug] = q
+    t = (f'<p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › {name}</p><h1>{q}</h1>'
+         f'<p class="sc-lede">{a}</p><p class="sc-updated">{thru}</p>')
+    pic = art(slug)
+    return f'<div class="top sc-pghead"><div>{t}</div>{pic}</div>' if pic else f'<div class="top sc-pghead noart"><div>{t}</div></div>'
+QA = {}   # section -> its question, for the overview
 def bottom(slug, note, src):
     PINFO.setdefault(slug, {}).update(src=src)
     i = [s for s, _ in SECTIONS].index(slug); prv = SECTIONS[i - 1] if i else None; nxt = SECTIONS[i + 1] if i + 1 < len(SECTIONS) else None
@@ -313,80 +325,76 @@ def yearchart(net, h=210):
 PACE = f'<span class="chip {"bad" if behind else "good"}">{"▼ Behind pace" if behind else "▲ On pace"}</span>'
 def homes():
     d26 = round(DEMO[2026] / 10) * 10
-    strip = ('<section class="strip c4 eq">'
-             f'<div class="card tile"><b>{f(ytd["homes"])}</b><span>homes permitted</span></div>'
-             f'<div class="card tile"><b><i>−</i> about {f(d26)}</b><span>torn down (estimate)</span></div>'
-             f'<div class="card tile sum"><b><i>=</i> about {f(net26)}</b><span>net gain this year</span></div>'
-             f'<div class="card tile">{PACE}{meter(pct)}<span><b class="in">{pct}%</b> of the homes needed by now</span></div></section>')
-    n25 = round((Y[2025]['homes'] - DEMO[2025]) / 10) * 10
     fy = max(y for y in YEARS if y < 2026); pk = max(YEARS[:-1], key=lambda y: Y[y]['homes']); dn = round(100 * (1 - Y[fy]['homes'] / Y[pk]['homes']))
-    c1 = card(('Homes permitted each year', f'Chicago permitted {dn}% fewer homes in {fy} than in {pk}' if dn > 5 else f'{fy} was Chicago’s best year for new homes since {YEARS[0]}'), 'Homes permitted each year. Striped tops are homes torn down that year.',
-              yearchart(True, 230) + key([('Net gain', NAVY, ''), ('Torn down (estimate)', HATCH('#8a9099', '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;'), ('2026 so far', HATCH(NAVY, '#9db9de'), '')])
-              , emb='homes-years')
-    lostc = ('<section class="card pad" id="lost"><h2>Other ways homes come and go</h2><div class="facts">'
-             '<div><b>At least 688</b><span>homes lost to renovations since 2019</span></div><div><b>At least 379</b><span>homes added by renovations since 2019</span></div>'
-             '<div><b>3,767</b><span>registered short-term rentals</span></div><div><b>580</b><span>coach houses and basement homes past the city’s first step</span></div></div></section>')
+    held = [y for y in YEARS if y <= fy and Y[y]['homes'] >= goal_['hold']]
+    a = (f'{"Not yet" if behind else "Yes, this year"}. The city has permitted <b>{f(ytd["homes"])}</b> homes so far in 2026. Closing the housing shortage by 2041 would take about <b>{f(goal_["close"])}</b> a year.')
+    say1 = (f'It takes about {f(goal_["hold"])} homes a year just to keep the shortage from growing' + (f', and Chicago last did that in {held[-1]}.' if held else '.')
+            + f' Homes also come down: about {f(d26)} this year, which leaves a net gain of about {f(net26)}.')
+    yh = ['Year', 'Homes permitted', 'Torn down (estimate)', 'Finished so far', 'Permit expired']
+    yr = [[str(y), f(ytd['homes'] if y == 2026 else Y[y]['homes']), f(DEMO[y]) if y in DEMO else '', f(Y[y]['finished']), f(Y[y]['expired'])] for y in sorted(Y)]
+    b1 = beat(('Homes permitted each year', f'Chicago permitted {dn}% fewer homes in {fy} than in {pk}' if dn > 5 else f'{fy} was Chicago’s best year for new homes since {YEARS[0]}'), say1,
+              yearchart(True, 260) + key([('Net gain', NAVY, ''), ('Torn down (estimate)', HATCH('#8a9099', '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;'), ('2026 so far', HATCH(NAVY, '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;')]),
+              emb='homes-years', data=('homes-by-year', yh, yr))
+    # where
+    BIN = [(6, SEQ[4], '6 or more'), (3, SEQ[3], '3–6'), (1, SEQ[2], '1–3'), (0.0001, SEQ[0], 'Under 1'), (-1, '#eceff2', 'None')]
+    rate = {r[0]: r[3] for r in WR}; col = lambda w: next(c for t, c, _ in BIN if rate[w] >= t)
+    raw = sorted(WR, key=lambda r: -r[1]); t5 = round(100 * sum(r[1] for r in raw[:5]) / max(1, sum(r[1] for r in raw)))
+    info = {r[0]: f'{f(r[1])} homes permitted in the last 12 months · {r[3]:.1f} for every 1,000 homes there' for r in WR}
+    wh = ['Ward', 'Homes permitted, last 12 months', 'Per 1,000 homes there', 'Homes in the ward (2020 Census)']; wr = [[f'<a href="/wards/#{r[0]}">Ward {r[0]}</a>', f(r[1]), f'{r[3]:.1f}', f(r[2])] for r in raw]
+    b2 = beat(('Where the homes are going', f'Five of the 50 wards got {t5}% of the new homes'), f'{LOW} wards permitted less than one new home for every 1,000 they already have, and {len(ZERO)} permitted none. Darker wards are adding homes faster for their size.',
+              mapfig(wardmap(col, 'Map of Chicago’s 50 wards shaded by homes permitted per 1,000 existing homes in the last 12 months. The highest rates are near downtown and on the Near West and Near Northwest sides.', info), key([(t, c, '') for _, c, t in BIN])), side='<div class="blist"><h3>Most new homes, last 12 months</h3>' + hbars([(f'Ward {r[0]}', r[1], f(r[1])) for r in raw[:8]], hi=range(5)) + '</div>',
+              emb='homes-wards', data=('homes-by-ward', wh, wr))
+    # finished
     rows = ''
     for y in range(2019, 2027):
         r = Y[y]; v = ytd['homes'] if y == 2026 else r['homes']; fi, ex = r['finished'], r['expired']; bu = max(0, v - fi - ex); p = lambda x: 100 * x / v
-        rows += (f'<div><span class="y">{y}</span><div class="st"><i style="width: {p(fi):.1f}%; background: {NAVY};"></i><i style="width: {p(bu):.1f}%; background: #9db9de;"></i><i style="width: {p(ex):.1f}%; background: #c9ced6;"></i></div>'
+        rows += (f'<div><span class="y">{y}</span><div class="st"><i style="width: {p(fi):.1f}%; background: {NAVY};"></i><i style="width: {p(bu):.1f}%; background: {LIGHT};"></i><i style="width: {p(ex):.1f}%; background: #d3d9df;"></i></div>'
                  f'<span class="v"><b>{round(p(fi))}%</b> finished<span class="vl"> of {f(v)}</span></span></div>')
-    fs = lambda y: round(100 * Y[y]['finished'] / Y[y]['homes'])
-    c2 = card(('A permit is not a finished home', f'Most homes permitted by 2022 are finished. {fs(2024)}% of 2024’s are'), 'A permit is not a finished home. This is how much of each year’s total is done today.',
-              f'<div class="fin" role="img" aria-label="Share of each year\'s permitted homes that are finished today, 2019 to 2026">{rows}</div>' + key([('Finished', NAVY, ''), ('Still under way', '#9db9de', ''), ('Permit expired', '#c9ced6', '')])
-              , emb='homes-finished')
-    BIN = [(6, NAVY, '6 or more'), (3, '#5f8fcc', '3–6'), (1, '#a9c3e6', '1–3'), (0.0001, '#d9e4f4', 'Under 1'), (-1, '#e3e8ec', 'None')]
-    rate = {r[0]: r[3] for r in WR}; col = lambda w: next(c for t, c, _ in BIN if rate[w] >= t)
-    raw = sorted(WR, key=lambda r: -r[1])
-    info = {r[0]: f'{f(r[1])} homes permitted in the last 12 months · {r[3]:.1f} for every 1,000 homes there' for r in WR}
-    allw = table(['Ward', 'Homes permitted, last 12 months', 'Per 1,000 homes there', 'Homes in the ward (2020 Census)'], [[f'<a href="/wards/#{r[0]}">Ward {r[0]}</a>', f(r[1]), f'{r[3]:.1f}', f(r[2])] for r in raw], right=(1, 2, 3))
-    t5 = round(100 * sum(r[1] for r in raw[:5]) / max(1, sum(r[1] for r in raw)))
-    c3 = card(('Where the homes are going', f'Five of the 50 wards got {t5}% of the new homes'), 'New homes in the last 12 months for every 1,000 already there.',
-              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by homes permitted per 1,000 existing homes in the last 12 months. The highest rates are near downtown and on the Near West and Near Northwest sides.', info)
-              + key([(t, c, '') for _, c, t in BIN]) + '</div><div class="lists"><div><h3>Most new homes</h3>' + hbars([(f'Ward {r[0]}', r[1], f(r[1])) for r in raw[:6]])
-              + '</div><div><h3>Most for its size</h3>' + hbars([(f'Ward {r[0]}', r[3], f'{r[3]:.0f}') for r in WR[:6]])
-              + f'</div><p class="call"><b>{LOW} of 50 wards</b> permitted less than 1 new home for every 1,000 they have. {len(ZERO)} permitted none.</p>'
-              + '<div class="big5"><h3>Biggest projects this year</h3>' + hbars([(p['addr'] + ', ' + p['ca'], p['homes'], f(p['homes'])) for p in sorted((p for p in T['projects'] if p['date'][:4] == '2026'), key=lambda p: -p['homes'])[:5]], w=230) + '</div></div></div>'
-              + f'<details class="all"><summary>All 50 wards</summary>{allw}</details>', emb='homes-wards')
-    c4 = '<a class="card tile row go" href="/tracker/"><span><b class="t">Every project, ward and zoning approval</b></span><em>Search ›</em></a>'
-    g = goal('The city has not set a citywide target for new homes', f'The pace on this page is our own yardstick: Chicago’s share of the region’s housing shortage, closed by 2041 ({f(goal_["close"])} homes a year). The nearest official plan is the 2024–2028 Housing and Economic Development Bond, which projects 600 to 1,000 affordable rental homes, 750 homes on empty lots in neighborhoods and 600 or more mixed-income homes every five years from a new city fund.', 'The bond plan', BOND, none=True)
+    fs = lambda y: round(100 * Y[y]['finished'] / Y[y]['homes']); tl = TL['years'][sorted(TL['years'])[-1]] if TL and TL.get('years') else None
+    b3 = beat(('A permit is not a finished home', f'Most homes permitted by 2022 are finished. {fs(2024)}% of 2024’s are'), 'A permit isn’t a home yet.' + (f' Getting the permit takes about {tl["1"]["med"]} days for a house and {tl["50+"]["med"]} for a building with 50 or more homes. Then construction starts.' if tl and '50+' in tl and '1' in tl else ''),
+              f'<div class="fin" role="img" aria-label="Share of each year\'s permitted homes that are finished today, 2019 to 2026">{rows}</div>' + key([('Finished', NAVY, ''), ('Still under way', LIGHT, ''), ('Permit expired', '#d3d9df', '')]), emb='homes-finished')
+    # other cities
+    b4 = ''; N = []; cnote = ''
+    C = (SRC.get('bps') or {}).get('cities') or {}
+    if 'Chicago' in C:
+        rt = lambda c, y='2025': 1000 * C[c][y]['u'] / C[c][y]['pop']
+        rk = sorted(C, key=lambda c: -rt(c)); pos = rk.index('Chicago') + 1; x = rt(rk[0]) / rt('Chicago')
+        ch = ['City', 'Homes permitted per 1,000 residents, 2025', 'Homes permitted, 2025', 'Residents']; cr = [[c, f'{rt(c):.1f}', f(C[c]['2025']['u']), f(C[c]['2025']['pop'])] for c in rk]
+        b4 = beat(('Chicago next to other big cities', f'Of {len(C)} big cities, Chicago permits the fewest homes for its size' if pos == len(C) else f'Chicago ranks {pos} of {len(C)} big cities for new homes, by size'),
+                  f'Homes permitted in 2025 for every 1,000 residents. {rk[0]} permitted about {round(x)} times as many as Chicago.', hbars([(c, rt(c), f'{rt(c):.1f}') for c in rk], w=96, me='Chicago', hi=[pos - 1]), emb='homes-cities', data=('homes-by-city', ch, cr))
+        sub = (SRC['bps'].get('suburbs') or {}); st = sorted(sub.items(), key=lambda kv: -kv[1]['2025']['u'])
+        N.append(('Suburbs, homes permitted in 2025', 'homes-by-suburb', ['Suburb', 'Homes permitted'], [[n, f(v['2025']['u'])] for n, v in st], '', (1,)))
+        cnote = ' The city comparison covers Chicago and 12 of the other 14 largest U.S. cities and uses the Census Building Permits Survey’s yearly place file and the population it carries for each place; Jacksonville, Indianapolis and Charlotte are filed under their county governments there and are left out. New York is its five boroughs added together. Suburbs are Illinois places of 25,000 or more people in the Chicago metro area.'
+    big = sorted((p for p in T['projects'] if p['date'][:4] == '2026'), key=lambda p: -p['homes'])[:25]
+    items = [('Every year since 2010', 'homes-by-year', yh, yr[::-1], '', (1, 2, 3, 4)), ('All 50 wards', 'homes-by-ward', wh, wr, '', (1, 2, 3)),
+             ('The biggest projects permitted this year', 'homes-biggest', ['Address', 'Neighborhood', 'Homes', 'Permitted'], [[esc(p['addr']), esc(p['ca']), f(p['homes']), day(p['date'], True)] for p in big], '<p class="fine"><a href="/tracker/">Search every permit ›</a></p>', (2, 3))]
+    if tl:
+        B = [('1', 'Single-family homes'), ('2-4', '2 to 4 homes'), ('5-49', '5 to 49 homes'), ('50+', '50 or more homes')]
+        items.append(('How long a permit takes', 'homes-permit-days', ['Building', 'Middle case, days', 'Permits counted'], [[l, str(tl[k]['med']), f(tl[k].get('n', 0))] for k, l in B if k in tl], timelines_more(), (1, 2)))
+        timelines_card()
+    lost = [['Homes lost to renovations since 2019', 'at least 688'], ['Homes added by renovations since 2019', 'at least 379'], ['Registered short-term rentals', '3,767'], ['Coach houses and basement homes past the city’s first step', '580']]
+    items += N + [('Other ways homes come and go', 'homes-other', ['', 'Homes'], lost, '', (1,))]
+    goal('The city has not set a citywide target for new homes', f'The pace on this page is our own yardstick: Chicago’s share of the region’s housing shortage, closed by 2041 ({f(goal_["close"])} homes a year). The nearest official plan is the 2024–2028 Housing and Economic Development Bond, which projects 600 to 1,000 affordable rental homes, 750 homes on empty lots in neighborhoods and 600 or more mixed-income homes every five years from a new city fund.', 'The bond plan', BOND, none=True)
     note = ('The pace is the housing simulator’s goal, an estimate: Chicago’s share of the regional shortage, closed by 2041. Over 2010–2025 our permit total is within 1% of the Census permit survey; single years differ by 8% on average. '
             f'Torn-down homes are an estimate, counted every morning through the newest demolition permit ({TD_THRU}): each permit is matched to the building at its address in the city’s 2013 footprints (the one its point falls in, or the nearest within 12 m) to read how many homes it held. Permits for only a garage or porch are left out, and so are matches to a building much bigger than the one the permit describes. Looser or tighter matching moves a year’s figure by about a tenth. Most teardowns are followed by a new building, which the permit count includes. '
             'Renovation figures come from permits whose wording states the change (for example “convert from 3 units to 2”), leaving out permits that expired or were cancelled. We catch roughly half of the cuts and fewer of the additions, so both are floors, and neither is subtracted or added in the net figure. '
-            'In all, at least 525 buildings lost homes (374 became single-family homes; 331 had been two-flats) and at least 281 gained them. About 1 in 4 demolition permits mention fire damage, a court order or a vacant building. Homes per ward come from the 2020 Census. “Finished” means the city marked the permit complete or issued a certificate of occupancy. Coach house applications are counted from Mar. 31, 2026; the 2021–2025 pilot cleared 907; cleared is not built.')
-    peers = ''
-    C = (SRC.get('bps') or {}).get('cities') or {}
-    if 'Chicago' in C:
-        rate = lambda c, y='2025': 1000 * C[c][y]['u'] / C[c][y]['pop']
-        rk = sorted(C, key=lambda c: -rate(c)); pos = rk.index('Chicago') + 1; chi = C['Chicago']
-        sub = (SRC['bps'].get('suburbs') or {}); st = sorted(sub.items(), key=lambda kv: -kv[1]['2025']['u'])[:13]
-        peers = card(('Chicago next to other big cities', f'Of {len(C)} big cities, Chicago permits the fewest homes for its size' if pos == len(C) else f'Chicago ranks {pos} of {len(C)} big cities for new homes, by size'), 'Homes permitted in 2025 for every 1,000 residents.',
-                     '<div class="pair"><div><h3>Big cities</h3>' + hbars([(c, rate(c), f'{rate(c):.1f}') for c in rk], w=96, me='Chicago')
-                     + '</div><div>'
-                     + '<h3>Suburbs with the most new homes, total</h3>' + hbars([(n, v['2025']['u'], f(v['2025']['u'])) for n, v in st], w=96) + '</div></div>')
-        note += ' The city comparison covers Chicago and 12 of the other 14 largest U.S. cities and uses the Census Building Permits Survey’s yearly place file and the population it carries for each place; Jacksonville, Indianapolis and Charlotte are filed under their county governments there and are left out. New York is its five boroughs added together. Suburbs are Illinois places of 25,000 or more people in the Chicago metro area.'
-    h1 = f'So far this year: {f(ytd["homes"])} homes permitted, about {f(d26)} torn down, a net gain of about {f(net26)}.'
-    return page('homes', 'Homes', h1, top('homes', 'Homes', h1, f'Permits through {THRU}, 2026, updated every morning · teardowns through {TD_THRU}') + strip + c1 + c2 + c3 + timelines_card() + peers + lostc + c4 + g
-                + bottom('homes', note, 'City of Chicago building permits (new construction, demolition and renovation); City of Chicago 2013 building footprints; Census Building Permits Survey; 2020 Census housing counts by block; City of Chicago ADU pre-approval applications and shared housing registrations.'))
+            'In all, at least 525 buildings lost homes (374 became single-family homes; 331 had been two-flats) and at least 281 gained them. About 1 in 4 demolition permits mention fire damage, a court order or a vacant building. Homes per ward come from the 2020 Census. “Finished” means the city marked the permit complete or issued a certificate of occupancy. Coach house applications are counted from Mar. 31, 2026; the 2021–2025 pilot cleared 907; cleared is not built.' + cnote)
+    d1 = f'So far this year: {f(ytd["homes"])} homes permitted, about {f(d26)} torn down, a net gain of about {f(net26)}.'
+    return page('homes', 'Homes', d1, top('homes', 'Homes', 'Is Chicago building enough homes?', a, f'Permits through {THRU}, 2026, updated every morning · teardowns through {TD_THRU}') + b1 + b2 + b3 + b4
+                + nxt('What would it take?', 'Allow more homes near the L, on main streets or in your own neighborhood, then watch 15 years go by and see how close you get.', [('Open the housing simulator', '/housing/'), ('See your ward', '/wards/')], 'learn/cards/shortage.webp')
+                + '<a id="lost"></a>' + numbers(items)
+                + bottom('homes', note, 'City of Chicago building permits (new construction, demolition and renovation); City of Chicago 2013 building footprints; Census Building Permits Survey; 2020 Census housing counts by block; City of Chicago ADU pre-approval applications and shared housing registrations.') + '<script src="/progress/homesmap.js" defer></script>')
 
-def timelines_card():
-    """How long a housing permit takes, from tracker/timelines.json (main's daily job)."""
-    if not TL or not TL.get('years'): return ''
-    ys = sorted(TL['years']); cur, prv = ys[-1], (ys[-2] if len(ys) > 1 else None)
-    B = [('1', 'Single-family homes'), ('2-4', '2 to 4 homes'), ('5-49', '5 to 49 homes'), ('50+', '50 or more homes')]
-    rows = []
-    for k, lab in B:
-        c = TL['years'][cur].get(k); p = TL['years'][prv].get(k) if prv else None
-        if not c: continue
-        rows.append((lab, c['med'], f"{c['med']} days", c))
-    mx = max(r[1] for r in rows)
-    hb = '<div class="hb">' + ''.join(f'<div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>{esc(l)}</span><div class="tr"><i style="width: {max(2, 100 * m / mx):.0f}%;"></i></div><b>{t}</b></div>' for l, m, t, c in rows) + '</div>'
-    rv = TL.get('review') or {}
+def timelines_more():
+    ys = sorted(TL['years']); a = TL['years'][ys[-1]]['all']; rv = TL.get('review') or {}
     rvn = {'Self Cert': 'Self-certified by an architect', 'Standard Plan Review': 'Standard city plan review', 'Direct Developer Services': 'Developer Services (large projects)', 'Traditional Developer Services': 'Developer Services (traditional)'}
     rvt = ''.join(f'<li><b>{v["med"]} days</b> {rvn.get(k, k)} <span>({v["n"]} permits)</span></li>' for k, v in rv.items())
-    a = TL['years'][cur]['all']
-    return card(('How long a housing permit takes', f'A permit for a big building takes {rows[-1][1]} days. A house takes {rows[0][1]}'), f'Days from applying to approval, the middle case in {cur}.', hb
-                + more('By type of review', f'<ul class="dot">{rvt}</ul><p class="sub">Half of all new home permits took between {a["p25"]} and {a["p75"]} days. This is only the city’s part: design, zoning changes and financing come first. The city changed how it records application dates in late 2023, so earlier years aren’t compared.</p>'), emb='homes-timelines')
+    return f'<h3>By type of review</h3><ul class="dot">{rvt}</ul><p class="sub">Half of all new home permits took between {a["p25"]} and {a["p75"]} days. This is only the city’s part: design, zoning changes and financing come first. The city changed how it records application dates in late 2023, so earlier years aren’t compared.</p>'
+def timelines_card():
+    """How long a housing permit takes, from tracker/timelines.json (main's daily job): the embeddable chart."""
+    cur = sorted(TL['years'])[-1]; B = [('1', 'Single-family homes'), ('2-4', '2 to 4 homes'), ('5-49', '5 to 49 homes'), ('50+', '50 or more homes')]
+    rows = [(l, TL['years'][cur][k]['med'], f"{TL['years'][cur][k]['med']} days") for k, l in B if k in TL['years'][cur]]
+    return card(('How long a housing permit takes', f'A permit for a big building takes {rows[-1][1]} days. A house takes {rows[0][1]}'), f'Days from applying to approval, the middle case in {cur}.', hbars(rows, w=150), emb='homes-timelines')
 
 # ---------------------------------------------------------------- the snapshot sections
 def follow_rows():
@@ -412,81 +420,47 @@ def term_classes():
     return C
 
 def zoning():
-    if ZF: return zoning_live()
-    h1 = 'At least 46% of new homes went up on land the City Council had rezoned in the five years before. Counting big-site plans, it is about two-thirds.'
-    st = tiles([('At least 46%', 'of the 69,927 homes permitted 2014–2025 were on land rezoned in the 5 years before'), ('56%', 'were in big-site plans (planned developments), which the Council approves one by one'),
-                ('53% vs. 12%', 'homes in buildings of 5+ vs. 1–4 homes that were on recently rezoned land'), ('3 in 10', 'zoning changes for a new building had a building permit within a year; 4 in 10 within two')])
-    ch = bars([31, 20, 12, 35, 45], ['2021', '2022', '2023', '2024', '2025'], fmt=lambda v: f'{v}%', top=60, h=190, aria='Share of zoning changes for a new building that had a building permit within 12 months, by the year the change passed: 31% for 2021, 20% for 2022, 12% for 2023, 35% for 2024 and 45% for 2025.')
-    tb = table(['Year passed', 'Zoning changes for a new building', 'Permit within 12 months', 'Within 24 months', 'Homes permitted so far on those sites', 'Of those, finished'],
-               [['2021', '42', '31%', '43%', '4,926', '4,142'], ['2022', '51', '20%', '35%', '2,073', '1,300'], ['2023', '57', '12%', '33%', '1,320', '374'], ['2024', '63', '35%', '46%', '1,327', '124'],
-                ['2025', '71', '45%', '<span class="tbd">too early to tell</span>', '721', '28'], ['2026', '57', '<span class="tbd">too early to tell</span>', '<span class="tbd">too early to tell</span>', '97', '0']], right=(1, 2, 3, 4, 5), cls='stack')
-    c1 = card('What followed each year’s votes', 'Zoning changes passed for a new residential building, by the year they passed: the share with a building permit within 12 months. Our copies of the applications start in 2021, so earlier years can’t be counted yet.', ch + tb, emb='zoning-follow')
-    c2 = card('This Council term, since May 2023', '787 zoning changes sorted so far by what the new zoning allows on the lot.',
-              split([('More homes per lot', 468, NAVY), ('Same', 217, '#9db9de'), ('Fewer', 72, '#c98a8a'), ('Big-site plans', 30, '#c9ced6')])
-              + '<p class="sub">385 more, a third of the term’s total, aren’t sorted yet because the before-and-after zoning couldn’t be read from the paperwork. “More homes per lot” compares what the zoning allows, not what was proposed.</p>')
-    c3 = card('Newest approvals', 'Passed by the City Council on Oct. 14, 2026.', hbars([('537–547 W Oak St', 78, '78 homes'), ('2648–2658 W Lawrence Ave', 37, '37 homes'), ('1745–1759 N Cicero Ave', 36, '36 homes'), ('3244–3250 W Bryn Mawr Ave', 30, '30 homes')], w=190)
-              + '<p class="sub"><a href="/wards/">See every zoning change in your ward ›</a></p>')
-    note = ('A zoning change is the Council changing what can be built on a lot. Why “at least”: the zoning map keeps only the latest change on each site, so earlier ones are lost and the true share is higher. '
-            'The table counts the 341 zoning changes since 2021 (of 2,093) whose application clearly describes a new residential building and no conversion of an existing one. A permit counts if it is for new construction inside the rezoned area on the zoning map, or at the same address, on or after the vote. '
-            'Among those that got a permit, half got it within 9 months. For 2025, the 12-month figure covers the 60 passed by early November 2025.')
-    rbody, rnote, rsrc = room_parts()
-    return page('zoning', 'Zoning', h1, top('zoning', 'Zoning', h1, f'Permits through Nov. 6, 2026 · zoning votes through Oct. 14 · zoning map and Assessor lots, 2026 · checked {SNAP}') + st + c1 + '<section class="strip c2 cards">' + c2 + c3 + '</section>' + rbody
-                + goal('The city has no target for how fast a rezoning turns into homes', 'Its Cut the Tape initiative, begun in 2024, is the program meant to speed approvals and permits. It reports steps taken, not a number to hit.', 'Cut the Tape', 'https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2025/may/Cut-the-Tape-Year-of-Progress.html', none=True)
-                + bottom('zoning', note + ' Room to grow: ' + rnote, 'City Clerk legislation records and zoning applications; Chicago zoning map (the ordinance number and date on each district); City of Chicago building permits. ' + rsrc))
-
-def zoning_live():
     FR = follow_rows(); TBD = '<span class="tbd">too early to tell</span>'
-    full = [r for r in FR if r['s12'][0] is not None]; lastfull = full[-1] if full else None
-    h1 = (f'Of the zoning changes the City Council passed in {lastfull["y"]} for buildings with homes, {lastfull["s12"][0]}% had a building permit within a year.' if lastfull else 'How fast zoning changes turn into building permits.')
-    st = tiles([(f'{lastfull["s12"][0]}%' if lastfull else '–', f'of {lastfull["y"]}’s zoning changes for homes got a permit within a year' if lastfull else 'not enough data yet'), ('At least 46%', 'of new homes, 2014–2025, are on land rezoned in the 5 years before')], cols=2)
-    ch = bars([r['s12'][0] for r in full], [str(r['y']) for r in full], fmt=lambda v: f'{v}%', top=max([r['s12'][0] for r in full] + [0]) + 6, h=170,
-              aria='Share of zoning changes for homes with a building permit within 12 months, by year passed: ' + ', '.join(f'{r["s12"][0]}% for {r["y"]}' for r in full) + '.') if full else ''
+    full = [r for r in FR if r['s12'][0] is not None]; vv = [(r['s12'][0], r['y']) for r in full]; last = vv[-1]; lo_ = min(vv)
+    better = last[0] > lo_[0] + 5
+    a = (f'{"More often than before" if better else "Not often"}. <b>{last[0]}%</b> of the zoning changes for homes that the City Council passed in {last[1]} had a building permit within a year' + (f', up from {lo_[0]}% for {lo_[1]}.' if better else '.'))
     pc = lambda t: TBD if t[0] is None else f'{t[0]}%'
-    tb = table(['Year passed', 'Zoning changes with homes', 'Permit within 12 months', 'Within 24 months', 'Homes planned', 'Homes permitted so far', 'Of those, finished'],
-               [[str(r['y']), f(r['n']), pc(r['s12']), pc(r['s24']), f(r['planned']), f(r['homes']), f(r['fin'])] for r in FR], right=(1, 2, 3, 4, 5, 6), cls='stack')
-    vv = [(r['s12'][0], r['y']) for r in full]; lo_ = min(vv) if vv else (0, 0)
-    c1 = card(('What followed each year’s votes', f'More zoning votes are turning into permits: {vv[-1][0]}% within a year, up from {lo_[0]}% for {lo_[1]}' if vv and vv[-1][0] > lo_[0] + 5 else 'What followed each year’s votes'), 'Zoning changes for homes that had a building permit within a year, by the year they passed.', ch + more('Every year’s numbers', tb), emb='zoning-follow')
+    fh = ['Year passed', 'Zoning changes with homes', 'Permit within 12 months', 'Within 24 months', 'Homes planned', 'Homes permitted so far', 'Of those, finished']
+    fr = [[str(r['y']), f(r['n']), pc(r['s12']), pc(r['s24']), f(r['planned']), f(r['homes']), f(r['fin'])] for r in FR]
+    b1 = beat(('What followed each year’s votes', f'More zoning votes are turning into permits: {last[0]}% within a year, up from {lo_[0]}% for {lo_[1]}' if better else 'What followed each year’s votes'),
+              'A zoning change allows a building. It doesn’t build one. We follow every change the Council passes until a permit shows up at that address.',
+              bars([r['s12'][0] for r in full], [str(r['y']) for r in full], fmt=lambda v: f'{v}%', top=max(v for v, _ in vv) + 6, h=210, hi=[len(full) - 1],
+                   aria='Share of zoning changes for homes with a building permit within 12 months, by year passed: ' + ', '.join(f'{r["s12"][0]}% for {r["y"]}' for r in full) + '.'), emb='zoning-follow', data=('zoning-follow-through', fh, fr))
+    rec = (T.get('zoning') or {}).get('recent') or []; lastd = rec[0]['final'] if rec else None
+    newest = sorted([r for r in rec if r['final'] == lastd], key=lambda r: -r['homes'])[:5]; b2 = ''
     if WJ:
-        C = term_classes(); tot = sum(C.values()); none = C.get('none', 0) + C.get('other', 0)
-        c2 = card(('This Council term, since May 15, 2023', f'This Council allowed more homes {f(C.get("up", 0))} times and fewer {f(C.get("down", 0))} times'), f'{f(tot)} zoning changes since May 15, 2023, by what the new zoning allows.',
-                  split([('More homes per lot', C.get('up', 0), NAVY), ('Same', C.get('same', 0), '#9db9de'), ('Fewer', C.get('down', 0), '#c98a8a'), ('Big-site plans', C.get('pd', 0), '#c9ced6')])
-                  )
-    else: c2 = ''
-    rec = (T.get('zoning') or {}).get('recent') or []
-    lastd = rec[0]['final'] if rec else None
-    newest = sorted([r for r in rec if r['final'] == lastd], key=lambda r: -r['homes'])[:5]
-    c3 = card('Newest approvals', f'Passed by the City Council on {day(lastd, True)}.' if lastd else '', hbars([(esc(r['title'][:40]), r['homes'], f'{f(r["homes"])} homes') for r in newest], w=190)
-              + '<p class="sub"><a href="/wards/">See every zoning change in your ward ›</a></p>') if newest else ''
-    note = ('Over 2014–2025, 69,927 homes were permitted and 56% of those on rezoned land were in planned developments, which the Council approves one by one. In this Council term’s count, changes whose before-and-after zoning couldn’t be read from the paperwork are left out; “more homes per lot” compares what the zoning allows, not what was proposed.</p><p class="fine note">A zoning change is the Council changing what can be built on a lot. Why “at least” in the second figure: the zoning map keeps only the latest change on each site, so earlier ones are lost and the true share is higher; that figure and the 56% come from our Nov. 9, 2026 analysis of permits 2014–2025. '
-            'The table counts zoning changes since 2021 whose application gives a number of homes. A permit counts if it is for new homes inside the area the change rezoned (from the city’s zoning map, matched by ordinance number), or on the same street within 8 house numbers of the rezoned address on the same side, on or after the vote. '
-            'A year shows a share only once at least half its zoning changes are 12 (or 24) months old; the share counts only those.')
-    rbody, rnote, rsrc = room_parts()
-    thru = dt.date.fromisoformat(T['through'][:10])
-    return page('zoning', 'Zoning', h1, top('zoning', 'Zoning', h1, f'Permits through {THRU} · zoning votes through {day(lastd) if lastd else "–"} · updated every morning') + st + c1 + '<section class="strip c2 cards">' + c2 + c3 + '</section>' + rbody
-                + goal('The city has no target for how fast a rezoning turns into homes', 'Its Cut the Tape initiative, begun in 2024, is the program meant to speed approvals and permits. It reports steps taken, not a number to hit.', 'Cut the Tape', 'https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2025/may/Cut-the-Tape-Year-of-Progress.html', none=True)
-                + bottom('zoning', note + ' Room to grow: ' + rnote, 'City Clerk legislation records and zoning applications; City of Chicago building permits; ward records on this site. ' + rsrc))
+        C = term_classes(); tot = sum(C.values()); up, dn_ = C.get('up', 0), C.get('down', 0)
+        b2 = beat(('This Council term, since May 15, 2023', f'This Council allowed more homes {f(up)} times and fewer {f(dn_)} times'),
+                  f'That’s out of {f(tot)} zoning changes since May 15, 2023. The rest allow the same number, are plans for one big site, or don’t say.',
+                  split([('More homes per lot', up, NAVY), ('Same', C.get('same', 0), LIGHT), ('Fewer', dn_, RED3), ('Big-site plans', C.get('pd', 0), GRAY)])
+                  + (f'<div class="plain2"><h3>Newest approvals, {day(lastd, True)}</h3>' + hbars([(esc(r['title'][:40]), r['homes'], f'{f(r["homes"])} homes') for r in newest], w=190) + '</div>' if newest else ''))
+    fill = {w['ward']: ROOM_FILLS[i] for i, w in enumerate(WARDS)}
+    b3 = beat(('Room on empty lots, by ward', 'Empty lots have room for 110,000 homes, mostly on the South and West sides'),
+              'That is what today’s zoning allows on the 33,327 empty private lots outside downtown. No vote needed.',
+              mapfig(wardmap(lambda w: fill[w], 'Map of Chicago’s 50 wards shaded by how many homes today’s zoning allows on empty lots. Most room is on the South and West sides.', {w: 'room for ' + ROOM_BAND[fill[w]] + ' homes on empty lots' for w in fill}), key([(t, c, '') for t, c in zip(['Under 500', '500–1,000', '1,000–2,000', '2,000–4,000', '4,000+'], SEQ)])), side='<div class="blist"><h3>Most room</h3>' + hbars([(f'Ward {w}', n, f(n)) for w, n in ROOM_TOP[:5]]) + '</div>')
+    items = [('Every year’s votes', 'zoning-follow-through', fh, fr, '<p class="fine">At least 46% of the homes permitted from 2014 to 2025 are on land rezoned in the five years before.</p>', (1, 2, 3, 4, 5, 6)),
+             ('Recent zoning changes with homes', 'zoning-recent', ['Passed', 'Where', 'Homes planned'], [[day(r['final'], True), esc(r['title'][:60]), f(r['homes'])] for r in rec[:60]], '<p class="fine"><a href="/wards/">See every zoning change in your ward ›</a></p>', (2,)),
+             ('Room under today’s zoning, outside downtown', 'zoning-room', ['Kind of lot', 'More homes allowed, on paper'], [['Empty lots', '110,000'], ['Lots with a shop or other building, no homes', '171,000'], ['Lots that already have homes', '203,000']], '<p class="fine">About 1 in 4 lots with homes hold more than today’s rules allow.</p>', (1,)),
+             ('Room on empty lots: most and least', 'zoning-room-wards', ['Ward', 'Homes allowed on empty private lots'], [[f'Ward {w}', f(n)] for w, n in ROOM_TOP], '', (1,))]
+    goal('The city has no target for how fast a rezoning turns into homes', 'Its Cut the Tape initiative, begun in 2024, is the program meant to speed approvals and permits. It reports steps taken, not a number to hit.', 'Cut the Tape', 'https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2025/may/Cut-the-Tape-Year-of-Progress.html', none=True)
+    note = ('Over 2014–2025, 69,927 homes were permitted and 56% of those on rezoned land were in planned developments, which the Council approves one by one. In this Council term’s count, changes whose before-and-after zoning couldn’t be read from the paperwork are left out; “more homes per lot” compares what the zoning allows, not what was proposed.</p><p class="fine note">A zoning change is the Council changing what can be built on a lot. Why “at least 46%”: the zoning map keeps only the latest change on each site, so earlier ones are lost and the true share is higher; that figure and the 56% come from our Nov. 9, 2026 analysis of permits 2014–2025. '
+            'The yearly chart counts zoning changes since 2021 whose application gives a number of homes. A permit counts if it is for new homes inside the area the change rezoned (from the city’s zoning map, matched by ordinance number), or on the same street within 8 house numbers of the rezoned address on the same side, on or after the vote. '
+            'A year shows a share only once at least half its zoning changes are 12 (or 24) months old; the share counts only those. Room to grow: ' + ROOM_NOTE)
+    d1 = f'Of the zoning changes the City Council passed in {last[1]} for buildings with homes, {last[0]}% had a building permit within a year.'
+    return page('zoning', 'Zoning', d1, top('zoning', 'Zoning', 'Do zoning votes turn into homes?', a, f'Permits through {THRU} · zoning votes through {day(lastd) if lastd else "–"} · updated every morning') + b1 + b2 + '<a id="room"></a>' + b3
+                + nxt('What does the zoning allow on your block?', 'Type an address to see how many homes fit there today, and what one zoning step up would change.', [('Check a lot', '/lot/'), ('Read: what happened to the two-flats', '/stories/two-flats/')], 'learn/cards/zoning.webp')
+                + numbers(items) + bottom('zoning', note, 'City Clerk legislation records and zoning applications; City of Chicago building permits; ward records on this site. Chicago zoning map; Chicago Zoning Ordinance §17-2-0303 and downtown floor-area rules; Cook County Assessor parcels and characteristics; City of Chicago building footprints.'))
 
 ROOM_FILLS = ['#7fa3d1', '#7fa3d1', '#1f4d8f', '#7fa3d1', '#4f7cb8', '#1f4d8f', '#4f7cb8', '#4f7cb8', '#1f4d8f', '#4f7cb8', '#7fa3d1', '#b3c9e6', '#b3c9e6', '#b3c9e6', '#4f7cb8', '#1f4d8f', '#1f4d8f', '#b3c9e6', '#b3c9e6', '#1f4d8f', '#4f7cb8', '#4f7cb8', '#b3c9e6', '#1f4d8f', '#7fa3d1', '#7fa3d1', '#1f4d8f', '#1f4d8f', '#4f7cb8', '#b3c9e6', '#dbe6f3', '#b3c9e6', '#dbe6f3', '#4f7cb8', '#dbe6f3', '#b3c9e6', '#4f7cb8', '#dbe6f3', '#b3c9e6', '#b3c9e6', '#b3c9e6', '#dbe6f3', '#b3c9e6', '#b3c9e6', '#b3c9e6', '#b3c9e6', '#b3c9e6', '#b3c9e6', '#7fa3d1', '#b3c9e6']
 ROOM_BAND = dict(zip(SEQ, ['under 500', '500 to 1,000', '1,000 to 2,000', '2,000 to 4,000', 'more than 4,000']))
-def room_parts():
-    h1 = 'Today’s zoning allows about 110,000 more homes on empty private lots outside downtown. Nearly everything else it allows would mean replacing a building.'
-    fill = {w['ward']: ROOM_FILLS[i] for i, w in enumerate(WARDS)}
-    lede = ''
-    c1 = card(('Room for 484,000 more homes, on paper', 'Empty lots alone have room for 110,000 homes'), 'Zoning outside downtown allows 484,000 more homes on paper. The rest would mean replacing or adding to a building.',
-              split([('Empty lots', 110, NAVY, '110,000'), ('Lots with a shop or other building, no homes', 171, '#9db9de', '171,000'), ('Lots that already have homes', 203, '#d9e4f4', '203,000')])
-              )
-    st = tiles([('33,327', 'empty private lots outside downtown'), ('About 1 in 4', 'lots with homes hold more than today’s rules allow')], cols=2)
-    c2 = card(('Room on empty lots, by ward', 'Most of the room on empty lots is on the South and West sides'), 'Homes today’s zoning allows on empty private lots.',
-              '<div class="mapr"><div class="mp">' + wardmap(lambda w: fill[w], 'Map of Chicago’s 50 wards shaded by how many homes today’s zoning allows on empty lots. Most room is on the South and West sides.', {w: 'room for ' + ROOM_BAND[fill[w]] + ' homes on empty lots' for w in fill})
-              + key([(t, c, '') for t, c in zip(['Under 500', '500–1,000', '1,000–2,000', '2,000–4,000', '4,000+'], SEQ)]) + '</div><div class="lists"><div><h3>Most room</h3>'
-              + hbars([('Ward 28', 6979, '6,979'), ('Ward 20', 6948, '6,948'), ('Ward 16', 6557, '6,557'), ('Ward 27', 5334, '5,334'), ('Ward 24', 5201, '5,201')])
-              + '</div><div><h3>Least room</h3>' + hbars([('Ward 31', 486, '486'), ('Ward 35', 428, '428'), ('Ward 33', 352, '352'), ('Ward 38', 334, '334'), ('Ward 42', 0, '0')], maxv=6979) + '</div><div class="facts rmf"><div><b>33,327</b><span>empty private lots outside downtown</span></div><div><b>About 1 in 4</b><span>lots with homes hold more than today’s rules allow</span></div>'
-              + '</div></div></div>')
-    c3 = ''
-    note = ('This counts homes per lot only: height limits, parking rules and what is worth building all cut the real number. Downtown zoning limits floor area instead, and its unused floor area works out to roughly 46,000 to 80,000 more homes at 900 sq ft each; Ward 42 shows no empty-lot room because nearly all of it is downtown zoning. For each lot: the homes its zoning district allows (lot size ÷ the district’s minimum lot area per home) minus the homes there now. Lot sizes are the Cook County Assessor’s; 51,854 of the 110,000 are on lots with a measured size and the rest assume a standard 3,125 sq ft lot. '
-            'City-owned and other tax-exempt land, railroads, planned developments, manufacturing districts and parks are left out. Two-flats that an exception allows in some single-family districts are counted as over.')
-    body = (f'<section class="blk sub2" id="room"><h2 class="h2big">Room to grow under today’s zoning</h2></section>' + lede + c1 + c2 + c3)
-    return body, note, 'Chicago zoning map; Chicago Zoning Ordinance §17-2-0303 and downtown floor-area rules; Cook County Assessor parcels and characteristics; City of Chicago building footprints.'
+ROOM_TOP = [(28, 6979), (20, 6948), (16, 6557), (27, 5334), (24, 5201), (31, 486), (35, 428), (33, 352), (38, 334), (42, 0)]   # the five wards with the most room and the five with the least
+ROOM_NOTE = ('This counts homes per lot only: height limits, parking rules and what is worth building all cut the real number. Downtown zoning limits floor area instead, and its unused floor area works out to roughly 46,000 to 80,000 more homes at 900 sq ft each; Ward 42 shows no empty-lot room because nearly all of it is downtown zoning. For each lot: the homes its zoning district allows (lot size ÷ the district’s minimum lot area per home) minus the homes there now. Lot sizes are the Cook County Assessor’s; 51,854 of the 110,000 are on lots with a measured size and the rest assume a standard 3,125 sq ft lot. '
+             'City-owned and other tax-exempt land, railroads, planned developments, manufacturing districts and parks are left out. Two-flats that an exception allows in some single-family districts are counted as over.')
 
 AFF_WARD = {1: 490, 2: 202, 3: 3921, 4: 2390, 5: 436, 6: 382, 7: 280, 8: 308, 9: 885, 10: 257, 11: 287, 12: 30, 13: 87, 14: 239, 15: 196, 16: 766, 17: 308, 18: 250, 19: 0, 20: 1877, 21: 462, 22: 180, 23: 89, 24: 1063, 25: 359,
             26: 1212, 27: 3427, 28: 2051, 29: 480, 30: 0, 31: 412, 32: 344, 33: 187, 34: 242, 35: 199, 36: 175, 37: 133, 38: 131, 39: 477, 40: 110, 41: 85, 42: 34, 43: 68, 44: 333, 45: 208, 46: 1016, 47: 229, 48: 842, 49: 1178, 50: 233}   # homes on the city list (dated Dec. 30, 2024) by 2023 ward
@@ -503,44 +477,40 @@ def ward_at(lon, lat):
             if in_ring(lon, lat, poly[0]) and not any(in_ring(lon, lat, h) for h in poly[1:]): return w['ward']
 def affordable():
     global AFF_WARD
-    tot, nb, sen, aro_b, aro_h, upd = 29550, 598, 10759, 156, 1727, 'Dec. 30, 2024'
+    tot, nb, sen, upd = 29550, 598, 10759, 'Dec. 30, 2024'; aro_h = 1727; R = []
     if AFF and AFF.get('rows'):
         R = AFF['rows']; tot = sum(r[0] for r in R); nb = len(R)
-        sen = sum(r[0] for r in R if 'senior' in r[1].lower() or '65+' in r[1]); aro = [r for r in R if r[1].strip().upper() == 'ARO']; aro_b, aro_h = len(aro), sum(r[0] for r in aro)
+        sen = sum(r[0] for r in R if 'senior' in r[1].lower() or '65+' in r[1]); aro_h = sum(r[0] for r in R if r[1].strip().upper() == 'ARO')
         if AFF.get('updated', '')[:4].isdigit(): upd = day(AFF['updated'], True)
-        W = {int(w): n for w, n in AFF['wards'].items()}   # added up in tools/checks/clean.py
-        AFF_WARD = W
+        AFF_WARD = {int(w): n for w, n in AFF['wards'].items()}   # added up in tools/checks/clean.py
     LIVE['affordable'] = (tot, sen, upd)
-    h1 = f'The city’s list shows {f(tot)} affordable rental homes in {f(nb)} buildings. It was last updated {upd}.'
-    st = tiles([(f(tot), 'homes on the city’s list'), (f'1 in {round(tot / sen)}' if sen else '–', 'are for seniors'), (f(aro_h), 'come from the rule for bigger new buildings (the ARO)')], cols=3)
-    BIN = [(2000, SEQ[4], '2,000 or more'), (1000, SEQ[3], '1,000–2,000'), (250, SEQ[2], '250–1,000'), (1, SEQ[1], 'Under 250'), (0, '#e3e8ec', 'None')]
+    BIN = [(2000, SEQ[4], '2,000 or more'), (1000, SEQ[3], '1,000–2,000'), (250, SEQ[2], '250–1,000'), (1, SEQ[0], 'Under 250'), (0, '#eceff2', 'None')]
     col = lambda w: next(c for t, c, _ in BIN if AFF_WARD[w] >= t)
-    rk = sorted(AFF_WARD.items(), key=lambda r: -r[1])
-    z = [w for w, v in sorted(AFF_WARD.items()) if v == 0]
-    zw = (f'Ward {z[0]} has' if len(z) == 1 else 'Wards ' + ', '.join(map(str, z[:-1])) + f' and {z[-1]} have') if z else ''
-    allw = table(['Ward', 'Homes on the city’s list'], [[f'<a href="/wards/#{w}">Ward {w}</a>', f(v)] for w, v in rk], right=(1,))
-    c1 = card(('Where they are', f'Five wards hold {round(100 * sum(v for _, v in rk[:5]) / tot)}% of the city’s affordable homes'), 'Affordable rental homes on the city’s list, by ward.',
-              '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()})
-              + key([(t, c, '') for _, c, t in BIN]) + '</div><div class="lists"><div><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:12]])
-              + '</div><div><h3>Fewest</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[-12:]], maxv=rk[0][1])
-              + '</div></div></div>'
-              + f'<details class="all"><summary>All 50 wards</summary>{allw}</details>', emb='affordable-wards')
-    c2 = card('Is the number growing?', '', f'<p class="sub">The city’s list cannot say. It gives each building’s address and number of homes but not the year it opened, and the city keeps only its current version (last updated {upd}), so there is no older copy to compare. We check it every day and will show the change when it moves.</p>')
+    rk = sorted(AFF_WARD.items(), key=lambda r: -r[1]); t5 = round(100 * sum(v for _, v in rk[:5]) / tot); LIVE['aff5'] = t5
+    a = f'Mostly in a few places. The city’s list has <b>{f(tot)}</b> affordable rental homes, and five of the 50 wards hold <b>{t5}%</b> of them.' if t5 >= 35 else f'The city’s list has <b>{f(tot)}</b> affordable rental homes in {f(nb)} buildings.'
+    ah = ['Ward', 'Homes on the city’s list']; ar = [[f'<a href="/wards/#{w}">Ward {w}</a>', f(v)] for w, v in rk]
+    b1 = beat(('Where they are', f'Five wards hold {t5}% of the city’s affordable homes'), f'The list covers buildings the city helped pay for. About 1 in {round(tot / sen)} homes on it are for seniors. The city last updated it {upd}.',
+              mapfig(wardmap(col, 'Map of Chicago’s 50 wards shaded by affordable rental homes on the city’s list. The most are on the Near South, Near West and West sides.', {w: f'{f(v)} homes on the city’s list' for w, v in AFF_WARD.items()}), key([(t, c, '') for _, c, t in BIN])), side='<div class="blist"><h3>Most homes on the list</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:8]], hi=range(5)) + '</div>', emb='affordable-wards', data=('affordable-by-ward', ah, ar))
+    b2 = ''; items = [('All 50 wards', 'affordable-by-ward', ah, ar, '', (1,))]
+    kinds = collections.Counter()
+    for r in R: kinds[r[1].strip() or 'Not stated'] += r[0]
+    if kinds: items.append(('What kind of homes they are', 'affordable-by-kind', ['Kind, as the city lists it', 'Homes'], [[esc(k), f(v)] for k, v in kinds.most_common()], '', (1,)))
     H = SRC.get('hud') or {}
     if '2025' in H:
-        ys = sorted(int(y) for y in H); a, b = H[str(ys[0])], H[str(ys[-1])]; other = b['all'] - b.get('hcv', 0) - b.get('s8', 0) - b.get('ph', 0)
-        ch = round(100 * (b['all'] / a['all'] - 1)); dv = b['hcv'] - a['hcv']; dp = b['ph'] - a['ph']
-        c2 = card(f'Homes with federal rent help are {"up" if ch > 0 else "down"} {abs(ch)}% since {ys[0]}', f'Public housing, rent vouchers and subsidized buildings, counted by HUD.',
-                  bars([H[str(y)]['all'] for y in ys], [f'’{str(y)[2:]}' for y in ys], short=lambda v: f'{v / 1000:.0f}k', h=170,
-                       aria=f'Homes with federal rent help in Chicago each year: {f(a["all"])} in {ys[0]} and {f(b["all"])} in {ys[-1]}.')
-                  + f'<h3 style="margin-top:16px">What they are, {ys[-1]}</h3>'
-                  + split([('Rent vouchers', b['hcv'], NAVY), ('Subsidized buildings', b['s8'], '#5f8fcc'), ('Public housing', b['ph'], '#9db9de'), ('Other', other, '#c9ced6')])
-                  )
-    g = goal('The 2024–2028 housing bond', 'The city’s Housing and Economic Development Bond plan projects 600 to 1,000 affordable rental homes built or preserved, and 600 or more mixed-income homes every five years from its new Green Social Housing fund. The city has not published a running count against those figures.', 'The bond plan', "https://www.chicago.gov/content/dam/city/sites/business-and-neighborhood-development-strategy/pdf/Housing-and-Economic-Development-Bond-Book-(Updated-2024.07.03).pdf")
+        ys = sorted(int(y) for y in H); x, b = H[str(ys[0])], H[str(ys[-1])]; other = b['all'] - b.get('hcv', 0) - b.get('s8', 0) - b.get('ph', 0); ch = round(100 * (b['all'] / x['all'] - 1))
+        hh = ['Year', 'All homes with federal rent help', 'Rent vouchers', 'Subsidized buildings', 'Public housing']; hr = [[str(y), f(H[str(y)]['all']), f(H[str(y)].get('hcv', 0)), f(H[str(y)].get('s8', 0)), f(H[str(y)].get('ph', 0))] for y in ys[::-1]]
+        b2 = beat(('Homes with federal rent help', f'Homes with federal rent help are {"up" if ch > 0 else "down"} {abs(ch)}% since {ys[0]}'), f'About {f(round(b["all"], -2))} Chicago homes get it: rent vouchers, public housing and subsidized buildings. Over the same years, the kinds have shifted from public housing to vouchers.' if b['ph'] < x['ph'] and b['hcv'] > x['hcv'] else f'About {f(round(b["all"], -2))} Chicago homes get it: rent vouchers, public housing and subsidized buildings.',
+                  bars([H[str(y)]['all'] for y in ys], [f'’{str(y)[2:]}' for y in ys], short=lambda v: f'{v / 1000:.0f}k', h=190, hi=[0, len(ys) - 1],
+                       aria=f'Homes with federal rent help in Chicago each year: {f(x["all"])} in {ys[0]} and {f(b["all"])} in {ys[-1]}.')
+                  + f'<h3 style="margin-top:8px">What they are, {ys[-1]}</h3>' + split([('Rent vouchers', b['hcv'], NAVY), ('Subsidized buildings', b['s8'], LIGHT), ('Public housing', b['ph'], AMBER), ('Other', other, GRAY)]), data=('federal-rent-help', hh, hr))
+        items.append(('Federal rent help, every year', 'federal-rent-help', hh, hr, '', (1, 2, 3, 4)))
     note = ('The city says its list is not complete. It leaves out public housing (CHA) and rent vouchers, gives no opening dates, and keeps only its current version, so it can’t show growth by itself. A ward with none on the list can still have affordable homes.</p><p class="fine note">The list is the Department of Housing’s “Affordable Rental Housing Developments”: buildings the city financed, plus those built under its affordable requirements rule. The city describes it as among the thousands of homes it supports and provides it as a courtesy. '
             f'Ward totals place each building by its map location on the 2023 ward map. The city’s file repeats {(AFF or {}).get("repeats", 3)} buildings; we count each once. One building has no number of homes on the list. '
             'The federal count is HUD’s “Picture of Subsidized Households” for Chicago: homes under contract or available in each federal program at the end of each year. A voucher counts as one home wherever it is used. It leaves out buildings financed only with tax credits or city money, so it overlaps the city’s list but is not the same thing.')
-    return page('affordable', 'Affordable', h1, top('affordable', 'Affordable', h1, f'City list last updated {upd} · federal count through 2025 · checked {day(TODAY, True) if AFF else SNAP}') + st + c1 + c2 + g
+    d1 = f'The city’s list shows {f(tot)} affordable rental homes in {f(nb)} buildings. It was last updated {upd}.'
+    g = goal('600 to 1,000 more affordable rentals by 2028', 'That is what the city’s Housing and Economic Development Bond plan projects, built or preserved, plus 600 or more mixed-income homes every five years from its Green Social Housing fund. The city hasn’t published a running count.', 'The bond plan', BOND)
+    return page('affordable', 'Affordable', d1, top('affordable', 'Affordable', 'Where are the affordable homes?', a, f'City list last updated {upd} · federal count through 2025 · checked {day(TODAY, True) if AFF else SNAP}') + b1 + b2 + g
+                + nxt('Looking for help with rent or a down payment?', 'Answer a few questions and see which city, county and state programs you likely fit. Nothing you type leaves your browser.', [('Find programs', '/grants/'), ('How the affordable rule works', '/learn/#aro')], 'grants.webp') + numbers(items)
                 + bottom('affordable', note, 'City of Chicago Department of Housing, Affordable Rental Housing Developments (Chicago Data Portal, updated ' + upd + '); 2023 ward boundaries; Housing and Economic Development Bond Book (July 2024); U.S. Department of Housing and Urban Development, Picture of Subsidized Households, 2014–2025.'))
 
 LIVE = {}   # each section leaves its newest headline figures here, so the overview can't fall behind the section pages (Dec. 21, 2026)
@@ -573,16 +543,18 @@ def rents():
     ys = [y for y in range(2019, 2027) if y in R]; real = {y: R[y] * CPI[2026] / CPI[y] for y in ys}
     up = round(100 * (R[2026] / R[2019] - 1)); upr = round(100 * (real[2026] / real[2019] - 1))
     money = lambda v: f'${f(v)}'
-    two = ('<div class="pair"><div><h3>As advertised</h3>' + bars([R[y] for y in ys], [f'’{str(y)[2:]}' for y in ys], fmt=money, short=lambda v: f'${v / 1000:.1f}k', top=2500, h=170, aria='Typical asking rent each January, 2019 to 2026, as advertised: $1,606 in 2019 rising to $2,190 in 2026.')
-           + '</div><div><h3>In 2026 dollars</h3>' + bars([round(real[y]) for y in ys], [f'’{str(y)[2:]}' for y in ys], fmt=money, short=lambda v: f'${v / 1000:.1f}k', top=2500, h=170, color='#5f8fcc',
-                                                         aria=f'Typical asking rent each January in 2026 dollars: ${f(real[2019])} in 2019, dipping in 2021 and reaching ${f(R[ys[-1]])} in {ys[-1]}.') + '</div></div>')
-    c1 = card(('Typical asking rent each January', f'Rent is up {up}% since 2019, or about {upr}% after inflation'), 'Typical asking rent each January.', two
-              )
-    st = tiles([(f'${f(latv)}', f'asking rent, {latm}'), ('$1,440', 'what the typical renter pays now')], cols=2)
+    rb = lambda v, aria: bars(v, [f'’{str(y)[2:]}' for y in ys], fmt=money, short=lambda v: f'${v / 1000:.1f}k', top=2500, h=230, hi=[0, len(ys) - 1], aria=aria)
+    rh = ['January', 'Typical asking rent', 'In 2026 dollars']; rr = [[str(y), money(R[y]), money(round(real[y]))] for y in ys]
+    b1 = beat(('Typical asking rent each January', f'Rent is up {up}% since 2019, or about {upr}% after inflation'), f'Most of the increase is prices rising everywhere. Switch the chart to 2026 dollars and rent today is about {abs(upr)}% {"higher" if upr >= 0 else "lower"} than in 2019.',
+              toggle(('As advertised', rb([R[y] for y in ys], f'Typical asking rent each January, 2019 to 2026, as advertised: {money(R[2019])} in 2019 rising to {money(R[ys[-1]])} in {ys[-1]}.')),
+                     ('In 2026 dollars', rb([round(real[y]) for y in ys], f'Typical asking rent each January in 2026 dollars: {money(round(real[2019]))} in 2019, dipping in 2021 and reaching {money(round(real[ys[-1]]))} in {ys[-1]}.'))))
     SR = SALE_ROWS(SL) if SL else None; big = max(SR, key=lambda q: int(re.sub('[^0-9]', '', q[3]) or 0)) if SR else None
-    c2 = card(('Sale prices', f'{ {"House": "Houses", "Condo": "Condos", "2- to 6-flat": "Small apartment buildings"}[big[0]]} gained the most since 2019' if big else 'Sale prices'), 'The middle sale price each year.', table(['', '2019', '2025', 'Change'],
-              (SALE_ROWS(SL) if SL else [['House', '$230,000', '$320,000', '<b>+39%</b>'], ['Condo', '$260,000', '$329,000', '<b>+27%</b>'], ['2- to 6-flat', '$275,000', '$450,000', '<b>+64%</b>']]), right=(1, 2, 3)))
-    zc = ''
+    sr = SR or [['House', '$230,000', '$320,000', '<b>+39%</b>'], ['Condo', '$260,000', '$329,000', '<b>+27%</b>'], ['2- to 6-flat', '$275,000', '$450,000', '<b>+64%</b>']]
+    sh = ['', '2019', '2025', 'Change']; n_ = {'House': 'Houses', 'Condo': 'Condos', '2- to 6-flat': 'Small apartment buildings'}
+    pcx = lambda r: int(re.sub('[^0-9]', '', r[3]) or 0) * (-1 if '−' in r[3] else 1); sb = sorted(sr, key=lambda r: -pcx(r))
+    c2 = beat(('Sale prices', f'{n_[sb[0][0]]} gained the most since 2019'), f'The middle price of a 2- to 6-flat went from {next(r for r in sr if r[0].startswith("2-"))[1]} in 2019 to {next(r for r in sr if r[0].startswith("2-"))[2]} in 2025. They are also the buildings Chicago keeps tearing down.',
+              hbars([(n_[r[0]], pcx(r), r[3].replace('<b>', '').replace('</b>', '')) for r in sb], w=190, hi=[0]) + '<p class="fine">Change in the middle sale price, 2019 to 2025. <a href="/stories/two-flats/">What happened to Chicago’s two-flats ›</a></p>', data=('sale-prices', sh, sr))
+    zc = ''; zi = []
     SF = SRC.get('safmr') or {}; FH = SRC.get('fhfa') or {}
     Z = sorted(z for z, v in SF.items() if v.get('2027') and v.get('2019') and v['2027'][2] and v['2019'][2])
     if Z:
@@ -590,16 +562,21 @@ def rents():
         rk = sorted(Z, key=lambda z: -two(z)); med = sorted(two(z) for z in Z)[len(Z) // 2]
         capz = [z for z in Z if two(z) == two(rk[0])]; below = [z for z in rk if two(z) < two(rk[0])]
         zd = {z: {'r': SF[z]['2027'], 'r19': SF[z]['2019'][2], 'p': (round(100 * (FH[z]['2025'] / FH[z]['2019'] - 1)) if z in FH and '2025' in FH[z] and '2019' in FH[z] else None)} for z in Z}
-        zc = card(('Rent by ZIP code', f'A two-bedroom runs from ${f(two(rk[-1]))} to ${f(two(rk[0]))}, depending on the ZIP code'), 'What HUD says a modest home rents for, utilities included.',
+        zh = ['ZIP code', 'Studio', 'One bedroom', 'Two bedrooms', 'Three bedrooms', 'Four bedrooms', 'Two bedrooms, 2019', 'House price change, 2019–2025']
+        zrw = [[z] + [f'${f(v)}' if v else '–' for v in zd[z]['r']] + [f'${f(zd[z]["r19"])}', '–' if zd[z]['p'] is None else f'{zd[z]["p"]:+d}%'.replace('-', '−')] for z in rk]
+        zc = beat(('Rent by ZIP code', f'A two-bedroom runs from ${f(two(rk[-1]))} to ${f(two(rk[0]))}, depending on the ZIP code'), 'This is what HUD says a modest home rents for, with utilities. Pick yours from the menu or tap the map.',
                   '<div class="zipr"><label for="zipSel">ZIP code</label><select id="zipSel">' + ''.join(f'<option value="{z}"{" selected" if z == "60647" else ""}>{z}</option>' for z in Z) + '</select></div>'
-                  + '<div class="zmr">' + zipmap(Z, two) + '<div class="zr"><div id="zipOut" aria-live="polite"></div>'
-                  + '<div class="pair"><div><h3>Highest two-bedroom</h3>' + hbars([(z, two(z), f'${f(two(z))}') for z in below[:6]], w=58, maxv=two(rk[0]))
-                  + '</div><div><h3>Lowest</h3>' + hbars([(z, two(z), f'${f(two(z))}') for z in rk[-6:]], w=58, maxv=two(rk[0])) + f'</div></div><p class="fine">{len(capz)} ZIP codes sit at HUD’s ceiling, ${f(two(rk[0]))}, and aren’t in this list.</p></div></div>'
-                  + f'<script type="application/json" id="zipData">{json.dumps(zd, separators=(",", ":"))}</script>')
+                  + '<div class="zmr">' + zipmap(Z, two) + '<div class="zr"><div id="zipOut" aria-live="polite"></div></div></div>'
+                  + f'<script type="application/json" id="zipData">{json.dumps(zd, separators=(",", ":"))}</script>', data=('rent-by-zip', zh, zrw))
+        zi = [('Rent and price change in every ZIP code', 'rent-by-zip', zh, zrw, f'<p class="fine">{len(capz)} ZIP codes sit at HUD’s ceiling, ${f(two(rk[0]))}.</p>', tuple(range(1, 8)))]
     note = ('ZIP code rents are HUD’s Small Area Fair Market Rents for fiscal 2027 and 2019: for each ZIP code, the rent plus utilities that 40% of recently rented standard homes come in under. HUD builds them from Census surveys a few years old plus a trend, so they trail the market; no ZIP code can be set above 150% of the metro area’s figure or below the state’s minimum (HUD, fiscal 2027 Small Area Fair Market Rent methodology). ZIP code price changes are the Federal Housing Finance Agency’s yearly house price index, which follows repeat sales and refinancings of the same homes and is published only where there are enough of them. '
             'Asking rent is Zillow’s Observed Rent Index for the city: rents advertised for homes on the market, all sizes, smoothed. It runs above what sitting tenants pay. The 2026-dollar figures use the national Consumer Price Index (yearly averages; 2026 is the average of the months published so far, so the last step is an estimate). '
             'Sale prices are the median of what sold that year, not the same homes. They come from the Cook County Assessor’s sales in Chicago, leaving out sales under $10,000, resales within a year, unusual deeds and multi-parcel sales.')
-    return page('rents', 'Rents and prices', h1, top('rents', 'Rents and prices', h1, f'Rents through {latm} · sales through 2025 · ' + ('updated every morning' if RN else f'checked {SNAP}')) + st + c1 + zc + c2 + goal('No city program sets a target for rents or sale prices', 'Rents and prices are the result the other sections add up to, so this section is a readout, not a scorecard.', none=True)
+    goal('No city program sets a target for rents or sale prices', 'Rents and prices are the result the other sections add up to.', none=True)
+    a = f'The typical asking rent is <b>${f(latv)}</b> a month' + (f', {"up" if yoy >= 0 else "down"} {abs(yoy)}% in a year' if yoy is not None else '') + '. The typical renter, counting people who’ve stayed put, pays <b>$1,440</b>.'
+    items = [('Asking rent, every January', '', rh, rr[::-1], '<p class="fine">Zillow publishes the <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener">full series</a>.</p>', (1, 2))] + zi + [('Sale prices', 'sale-prices', sh, sr, '', (1, 2, 3))]
+    return page('rents', 'Rents and prices', h1, top('rents', 'Rents and prices', 'What does it cost to live in Chicago?', a, f'Rents through {latm} · sales through 2025 · ' + ('updated every morning' if RN else f'checked {SNAP}')) + b1 + zc + c2
+                + nxt('Do new buildings lower rents?', 'One minute, one slider: what the research says happens to rent nearby when more homes go up.', [('Try the rent slider', '/learn/#rents'), ('Test it on the whole city', '/housing/')], 'learn/cards/rents.webp') + numbers(items)
                 + bottom('rents', note, 'Zillow Observed Rent Index (city of Chicago); Census American Community Survey 2024; Cook County Assessor parcel sales; Bureau of Labor Statistics CPI-U; HUD Small Area Fair Market Rents, fiscal 2019 and 2027; Federal Housing Finance Agency house price index by ZIP code.'))
 
 PMO = 'https://nita.illinois.gov/uploads/files/general/Transit-Funding/Improving-the-System/2026-06-Report-on-Project-Management-Oversight-1.pdf'
@@ -646,7 +623,7 @@ def lmap():
             f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{o}</g><g class="nm" aria-hidden="true">{nm}</g></svg>')
 def transit():
     h1 = 'CTA carried 70% of its 2019 rides in 2025, counted the same way. So far in 2026, rides are up 2.6%.'
-    ytd_tile = ('▲ 2.6%', 'CTA rides, Jan.–Aug. 2026 vs. 2025: buses +1.9%, the L +3.7%'); live = ''; thru_live = 'CTA through Aug. 2026'
+    ytd_tile = ('▲ 2.6%', 'CTA rides, Jan.–Aug. 2026 vs. 2025: buses +1.9%, the L +3.7%'); live = ''; titems = []; pc = None; thru_live = 'CTA through Aug. 2026'
     try: TR = json.load(open(os.path.join(ROOT, 'tracker', 'transit.json')))
     except Exception: TR = None
     if TR and TR.get('series', {}).get('cta_bus'):
@@ -666,27 +643,36 @@ def transit():
         h1 = f'CTA carried 70% of its 2019 rides in 2025, counted the same way. So far in {yr}, rides are {"up" if pc >= 0 else "down"} {abs(pc):.1f}%.'
         ytd_tile = (arrow(pc), f'CTA rides, {span} {yr} vs. {yr - 1}: buses {sign(ch(ysum("cta_bus", yr), ysum("cta_bus", yr - 1)))}, the L {sign(ch(ysum("cta_rail", yr), ysum("cta_rail", yr - 1)))}')
         mons = [f'{yr}-{m:02d}' for m in range(1, mo + 1)]
-        live = card(('Rides so far this year', f'CTA rides are {"up" if pc >= 0 else "down"} {abs(pc):.1f}% this year'), f'{span}, next to the same months of {yr - 1}.',
-                    table(['', f'{span} {yr - 1}', f'{span} {yr}', 'Change'], rows, right=(1, 2, 3))
-                    + f'<h3 style="margin-top:16px">CTA by month, millions</h3>'
-                    + bars([round((se['cta_bus'].get(m, 0) + se['cta_rail'].get(m, 0)) / 1e6, 1) for m in mons], [MON[int(m[5:]) - 1].rstrip('.')[:3] for m in mons], fmt=lambda v: f'{v:.1f}', short=lambda v: f'{v:.0f}', h=150,
-                           aria=f'CTA rides each month of {yr} in millions, {MON[0]} through {MON[mo - 1]}.'))
+        chg = sorted(((nm_, ch(sum(ysum(k, yr) for k in ks), sum(ysum(k, yr - 1) for k in ks))) for nm_, ks in (('CTA buses', ['cta_bus']), ('The L', ['cta_rail']), ('Metra', ['metra']), ('Pace buses', ['pace_bus']))), key=lambda r: -r[1])
+        RH = ['', f'{span} {yr - 1}', f'{span} {yr}', 'Change']; best = chg[0]
+        allm = sorted(se['cta_bus'], reverse=True); mh = ['Month', 'CTA buses', 'The L', 'Metra', 'Pace buses']; mr = [[f'{MON[int(m[5:]) - 1]} {m[:4]}'] + [f(se[k].get(m, 0)) if se[k].get(m) else '–' for k in ('cta_bus', 'cta_rail', 'metra', 'pace_bus')] for m in allm]
+        live = beat(('Rides so far this year', f'{"The L is" if best[0] == "The L" else best[0] + (" is" if best[0] == "Metra" else " are")} gaining riders fastest this year' if best[1] > 0 else 'Rides are down this year'),
+                    f'{span} {yr}, next to the same months of {yr - 1}. CTA as a whole is {"up" if pc >= 0 else "down"} {abs(pc):.1f}%, to {cta[1] / 1e6:.0f} million rides.',
+                    hbars([(n, max(0, v), sign(v)) for n, v in chg], w=110, hi=[0]) + f'<h3 style="margin-top:8px">CTA rides by month, millions</h3>'
+                    + bars([round((se['cta_bus'].get(m, 0) + se['cta_rail'].get(m, 0)) / 1e6, 1) for m in mons], [MON[int(m[5:]) - 1].rstrip('.')[:3] for m in mons], fmt=lambda v: f'{v:.1f}', short=lambda v: f'{v:.0f}', h=130,
+                           aria=f'CTA rides each month of {yr} in millions, {MON[0]} through {MON[mo - 1]}.'), data=('transit-rides-by-month', mh, mr))
+        titems = [('This year against last year', 'transit-this-year', RH, rows, '', (1, 2, 3)), ('Every month since 2019', 'transit-rides-by-month', mh, mr, '<p class="fine">CTA changed how it counts in January 2025, so compare months only from then on.</p>', (1, 2, 3, 4))]
         LIVE['transit'] = (pc, yr)
         thru_live = f'federal monthly count through {MON[mo - 1]} {yr}, checked every morning'
     ys = list(range(2015, 2026))
-    c1 = card(('Rides a year, millions', 'Transit carried 381 million rides in 2025, down from 550 million in 2019'), 'CTA, Metra and Pace together, in millions.',
-              bars([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], [f'’{str(y)[2:]}' for y in ys], h=190, aria='Rides on CTA, Metra and Pace in millions a year: 626 in 2015, 550 in 2019, 231 in 2020 and 381 in 2025.'), emb='transit-rides')
-    st = tiles([('70%', 'of its 2019 rides: CTA in 2025'), ('62%', 'Metra'), ('67%', 'Pace buses'), (ytd_tile[0], 'CTA so far this year')])
+    RV = [626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381]
+    c1 = beat(('Rides a year, millions', 'Transit carried 381 million rides in 2025, down from 550 million in 2019'), 'That is CTA, Metra and Pace together, in millions. Against 2019, CTA is back to 70%, Pace buses to 67% and Metra to 62%.',
+              bars(RV, [f'’{str(y)[2:]}' for y in ys], h=220, hi=[4, 10], aria='Rides on CTA, Metra and Pace in millions a year: 626 in 2015, 550 in 2019, 231 in 2020 and 381 in 2025.'), emb='transit-rides', data=('transit-rides-by-year', ['Year', 'Rides on CTA, Metra and Pace, millions'], [[str(y), str(v)] for y, v in zip(ys, RV)]))
     late = sum(p[3] == 'bad' for p in CTA_PROJ)
-    c2 = card(('CTA’s big projects', f'{ {1: "One", 2: "Two", 3: "Three"}.get(late, late)} of CTA’s {len(CTA_PROJ)} big projects {"is" if late == 1 else "are"} behind schedule' if late else 'CTA’s big projects are on schedule'), 'Numbers on the map match the list. Rail cars and the fare system aren’t in one place, so they have no marker.', '<div class="mapr"><div class="mp">' + lmap() + '</div><div class="plist">' + ''.join(prow(f'<i class="pnum">{i}</i>{n}', stt, c, due, f'{t}.', b, src, d, u) for i, (n, b, stt, c, t, due, src, d, u) in enumerate(CTA_PROJ, 1)) + '</div></div>')
+    c2 = beat(('CTA’s big projects', f'{ {1: "One", 2: "Two", 3: "Three"}.get(late, late)} of CTA’s {len(CTA_PROJ)} big projects {"is" if late == 1 else "are"} behind schedule' if late else 'CTA’s big projects are on schedule'), 'The numbers on the map match the list. Tap a project to see where it stands and what it costs. Rail cars and the fare system aren’t in one place, so they have no marker.', cls='wide', fig='<div class="mapr"><div class="mp">' + lmap() + '</div><div class="plist">' + ''.join(prow(f'<i class="pnum">{i}</i>{n}', stt, c, due, f'{t}.', b, src, d, u) for i, (n, b, stt, c, t, due, src, d, u) in enumerate(CTA_PROJ, 1)) + '</div></div>')
+    nd = [x for x in NITA_DATES if x[0] >= TODAY][:4]
+    c3 = beat('What riders get next', 'The 2025 transit law set up one agency for CTA, Metra and Pace, and gave it dates to hit.', '<ol class="tl">' + ''.join(f'<li class="{"next" if i == 0 else "later"}"><b>{d}</b><span>{t}</span>{"<em>Next</em>" if i == 0 else ""}</li>' for i, (iso, d, t) in enumerate(nd)) + '</ol>')
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in NITA_DATES if (iso < TODAY) == past)
-    c3 = card('The transit law’s next deadlines', '', f'<ol class="dl">{li(False)}</ol>' + more('Dates already passed', f'<ol class="dl">{li(True)}</ol><p class="fine">From the agency’s <a href="{NITA_SUM}" target="_blank" rel="noopener">summary of the law</a>. We don’t yet track whether each was met. <a href="/learn/#nita">What the law changed ›</a></p>'))
-    c4 = card('What the agencies report', '', table(['', ''], [['CTA service, 2025 vs. 2024', '<b>+14%</b>'], ['Riders on frequent bus routes', '<b>+21%</b>'], ['Riders on other routes', '<b>+11%</b>']], right=(1,), cls='plain'))
-    g = goal('The 2025 transit law', 'There is no official ridership target. What the law does set is the list of deadlines above, plus a rule that fares and other income cover 25% of running costs from 2028 and 20% from 2029.', 'The agency’s summary', NITA_SUM)
+    titems += [('Rides every year since 2015', 'transit-rides-by-year', ['Year', 'Rides on CTA, Metra and Pace, millions'], [[str(y), str(v)] for y, v in list(zip(ys, RV))[::-1]], '', (1,)),
+               ('What the agencies report', '', ['', ''], [['CTA service, 2025 vs. 2024', '+14%'], ['Riders on frequent bus routes', '+21%'], ['Riders on other routes', '+11%']], '', (1,)),
+               ('The transit law’s dates so far', '', None, None, f'<ol class="dl">{li(True)}</ol><p class="fine">From the agency’s <a href="{NITA_SUM}" target="_blank" rel="noopener">summary of the law</a>. We don’t yet track whether each was met. <a href="/learn/#nita">What the law changed ›</a></p>', ())]
+    goal('There is no official ridership target', 'What the 2025 transit law does set is a list of deadlines, plus a rule that fares and other income cover 25% of running costs from 2028 and 20% from 2029.', 'The agency’s summary', NITA_SUM, none=True)
+    a = 'Slowly. CTA carried <b>70%</b> of its 2019 rides in 2025, counted the same way' + (f', and rides are {"up" if pc >= 0 else "down"} <b>{abs(pc):.1f}%</b> so far this year.' if pc is not None else '.')
     note = ('In 2025 CTA changed how it counts riders: new fareboxes and passenger counters, and rides the old system missed. That added 5.9% to its 2025 total (8.5% on buses, 2.4% on the L). '
             'On the new count 2025 was 338.0 million rides; on the old count, 319.2 million, which is the figure compared with 2019 here. The 2026 gain compares two years on the new count. '
             'Frequent routes come every 10 minutes or better and were chosen because they were already busy. Project budgets, percentages and due dates are from the regional agency’s June 2026 oversight report unless a project links elsewhere; it rates the Red Line Extension on schedule. Project budgets are as of March 2026 and status as of late May 2026, except where a row cites a later story.')
-    return page('transit', 'Transit', h1, top('transit', 'Transit', h1, f'Rides: {thru_live} · yearly totals through 2025 · projects as of June to Aug. 2026 · checked {SNAP}') + st + live + c1 + c2 + '<section class="strip c2 cards">' + c3 + c4 + '</section>' + g
+    return page('transit', 'Transit', h1, top('transit', 'Transit', 'Are riders coming back to transit?', a, f'Rides: {thru_live} · yearly totals through 2025 · projects as of June to Aug. 2026 · checked {SNAP}') + c1 + live + c2 + c3
+                + nxt('Where would you put the next line?', 'Draw a rail or bus line on the map and see who would ride it, what it would cost and how much faster trips get.', [('Draw a line', '/transit/'), ('Why new lines cost so much', '/learn/#modes')], 'learn/cards/modes.webp') + numbers(titems)
                 + bottom('transit', note + ' This year’s month-by-month rides come from the Federal Transit Administration’s National Transit Database, which counts every boarding; CTA changed how it counts in January 2025, so those months are compared only with the same months a year earlier.', 'Federal Transit Administration, National Transit Database, Complete Monthly Ridership; CTA ridership restatement memo (Mar. 20, 2026); CTA annual ridership reports 2019 and 2025; CTA daily ridership (Chicago Data Portal); RTA regional ridership; NITA 2025 ridership release (Jan. 30, 2026); NITA Report on Project Management Oversight (June 2026); NITA Act summary (June 2026).'))
 
 STR0 = {'deaths': {'years': dict(zip(map(str, range(2019, 2027)), [120, 153, 186, 160, 136, 130, 100, 82])), 'through': '2026-09-27', 'ytd': 82, 'ytd_prev': 71},
@@ -705,23 +691,18 @@ def streets():
     h1 = f'{f(de["ytd"])} people have died in traffic this year through {day(dthru)}, {up(de["ytd"], de["ytd_prev"])} {f(de["ytd_prev"])} by that date in {int(yr) - 1}.'
     LIVE['streets'] = (de['ytd'], day(dthru), de['ytd_prev'], [de['years'][y] for y in dys], yr)
     fewest = full == min(dys[:-1], key=lambda y: de['years'][y])
-    c1 = card(('Traffic deaths each year', (f'{full} had the fewest traffic deaths since at least 2019. {yr} is running ' + ('higher' if de['ytd'] > de['ytd_prev'] else 'lower')) if fewest else 'Traffic deaths each year'), 'Traffic deaths each year, by the city’s official count.', bars([de['years'][y] for y in dys], [f'’{y[2:]}' for y in dys], partial=True, plabel=f'to {day(dthru)}', h=170,
-              aria=f'Traffic deaths each year: {de["years"]["2019"]} in 2019, {de["years"].get("2021", 0)} in 2021, {de["years"].get(full, 0)} in {full} and {de["ytd"]} through {day(dthru, True)}.'), emb='streets-deaths')
+    worse = de['ytd'] > de['ytd_prev']; sp = D['speed']['years']; sy = [y for y in sorted(sp) if '2019' <= y < sthru[:4]]; rl = D['redlight']['years']
+    a = ((f'They were. {full} had the fewest traffic deaths since at least 2019. ' if fewest else '') + (f'This year is worse: <b>{f(de["ytd"])}</b> people had died by {day(dthru)}, up from <b>{f(de["ytd_prev"])}</b> by then last year.' if worse else f'This year, <b>{f(de["ytd"])}</b> people had died by {day(dthru)}, {up(de["ytd"], de["ytd_prev"])} <b>{f(de["ytd_prev"])}</b> by then last year.'))
+    yh = ['Year', 'Traffic deaths', 'Seriously hurt', 'Speed camera violations', 'Red-light camera violations']; yall = sorted(set(dys) | set(sys_), reverse=True)
+    yr_ = [[y + (' so far' if y == yr else ''), f(de['years'].get(y, 0)), f(se['years'].get(y, 0)), f(sp[y]) if y in sp else '–', f(rl[y]) if y in rl else '–'] for y in yall]
+    c1 = beat(('Traffic deaths each year', (f'{full} had the fewest traffic deaths since at least 2019. {yr} is running ' + ('higher' if worse else 'lower')) if fewest else 'Traffic deaths each year'), 'In 2017 the city promised no traffic deaths or serious injuries by 2026. <a href="https://www.chicago.gov/content/dam/city/sites/complete-streets/pdfs/17_0612%20VZ%20Action%20Plan_FOR%20WEB.pdf" target="_blank" rel="noopener">The plan was called Vision Zero ›</a>', bars([de['years'][y] for y in dys], [f'’{y[2:]}' for y in dys], partial=True, plabel=f'to {day(dthru)}', h=220, hi=[len(dys) - 2, len(dys) - 1],
+              aria=f'Traffic deaths each year: {de["years"]["2019"]} in 2019, {de["years"].get("2021", 0)} in 2021, {de["years"].get(full, 0)} in {full} and {de["ytd"]} through {day(dthru, True)}.'), emb='streets-deaths', data=('streets-by-year', yh, yr_))
     sd = round(100 * (se['years'][full] / se['years']['2019'] - 1))
-    c2 = card(('People seriously hurt in crashes each year', f'Serious injuries are {"down" if sd < 0 else "up"} {abs(sd)}% since 2019'), 'People seriously hurt in crashes each year, from police reports.', bars([se['years'][y] for y in sys_], [f'’{y[2:]}' for y in sys_], partial=True, plabel=f'to {day(sthru)}', short=lambda v: f'{v / 1000:.1f}k', h=170,
+    c2 = beat(('People seriously hurt in crashes each year', f'Serious injuries are {"down" if sd < 0 else "up"} {abs(sd)}% since 2019'), f'{f(se["ytd"])} people have been seriously hurt this year through {day(sthru)}, next to {f(se["ytd_prev"])} by then last year. These come from police reports.', bars([se['years'][y] for y in sys_], [f'’{y[2:]}' for y in sys_], partial=True, plabel=f'to {day(sthru)}', short=lambda v: f'{v / 1000:.1f}k', h=200, hi=[0, len(sys_) - 2],
               aria=f'People seriously hurt in crashes each year: {f(se["years"]["2019"])} in 2019, {f(se["years"].get(full, 0))} in {full} and {f(se["ytd"])} through {day(sthru, True)}.'), emb='streets-injuries')
-    walk = '. 36 were people walking' if full == '2025' else ''   # from the Nov. 9 read of the 2025 list
-    fewest = full == min(dys[:-1], key=lambda y: de['years'][y])
     sh = pw.get('share_over_7_weeks', 0.1); one_in = round(1 / sh) if sh else 0
-    st = tiles([(f'{f(de["years"].get(full, 0))} deaths', f'in {full}' + (', the fewest since at least 2019' if fewest else '')),
-                (f(se['ytd']), f'seriously hurt this year ({f(se["ytd_prev"])} by this date last year)'),
-                (f'{pw.get("median_days", 6):g} days', f'to fix the typical pothole; 1 in {one_in} takes over 7 weeks'),
-                (f(ph['ytd']), 'potholes filled this year')])
-    sp = D['speed']['years']; sy = [y for y in sorted(sp) if '2019' <= y < sthru[:4]]; rl = D['redlight']['years']
-    c3 = card(('Speed camera violations, millions a year', f'Speed cameras caught {sp[sy[-1]] / 1e6:.1f} million violations in {sy[-1]}'), 'Violations a year, in millions. The jump in 2021 is when cameras began ticketing 6 to 10 mph over.',
-              bars([round(sp[y] / 1e6, 2) for y in sy], [f'’{y[2:]}' for y in sy], fmt=lambda v: f'{v:.2f}', h=170,
-                   aria=f'Speed camera violations in millions a year: under 1 million in 2019 and 2020, {sp["2021"] / 1e6:.2f} million in 2021 and {sp[sy[-1]] / 1e6:.2f} million in {sy[-1]}.')
-              + (f'<p class="fine">Red-light cameras recorded {f(rl[sy[-1]])} violations in {sy[-1]}.</p>' if sy[-1] in rl else ''))
+    sitems = [('Every year since 2019', 'streets-by-year', yh, yr_, '<p class="fine">Speed cameras began ticketing 6 to 10 mph over in 2021, which is why violations jump that year.</p>', (1, 2, 3, 4)),
+              ('Potholes', '', ['', ''], [['Filled this year', f(ph['ytd'])], ['Filled by this date last year', f(ph['ytd_prev'])], ['Typical wait', f'{pw.get("median_days", 6):g} days'], ['Take over 7 weeks', f'1 in {one_in}']], '', (1,))]
     c4 = ''
     CR = _load('crashes')
     if CR and CR.get('rows'):
@@ -729,19 +710,17 @@ def streets():
         for x, y, k, hu in X: w = W[at(x, y)]; w[0] += k; w[1] += hu
         tot = {w: a + b for w, (a, b) in W.items()}; K, HU = sum(r[2] for r in X), sum(r[3] for r in X)
         BIN = [(60, SEQ[4], '60 or more'), (45, SEQ[3], '45–59'), (30, SEQ[2], '30–44'), (15, SEQ[1], '15–29'), (0, SEQ[0], 'Under 15')]; rk = sorted(tot.items(), key=lambda r: -r[1]); S = CR['streets'][:12]
-        c4 = card(('Where people are killed or seriously hurt', f'More people are killed or seriously hurt on {street(S[0][0])} than on any other street'), f'Each dot is one crash, {day(CR["since"], True)} to {day(CR["through"], True)}. {f(K)} people were killed and {f(HU)} seriously hurt.',
-                  '<div class="mapr"><div class="mp">' + wardmap(lambda w: next(c for t, c, _ in BIN if tot[w] >= t), 'Map of Chicago’s 50 wards shaded by people killed or seriously hurt in crashes in the last 12 months, with a dot for each crash.',
-                          {w: f'{f(a)} killed, {f(b)} seriously hurt in 12 months' for w, (a, b) in W.items()}, spots=(X, lambda r: r[2] > 0))
-                  + key([(t, c, '') for _, c, t in BIN] + [('Someone was seriously hurt', '#fff', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;'), ('Someone was killed', '#1a1d21', ' border-radius: 50%;')])
-                  + '</div><div class="lists"><div><h3>Streets with the most</h3>' + hbars([(street(n), k + hu, f(k + hu)) for n, k, hu, _ in S], w=104)
-                  + '</div><div><h3>Wards with the most</h3>' + hbars([(f'Ward {w}', v, f(v)) for w, v in rk[:12]]) + '</div><p class="call">People killed or seriously hurt. The longest streets cross the whole city, so they collect more crashes.</p></div></div>'
-                  + f'<details class="all"><summary>All 50 wards</summary>' + table(['Ward', 'Killed', 'Seriously hurt'], [[f'<a href="/wards/#{w}">Ward {w}</a>', f(W[w][0]), f(W[w][1])] for w, _ in rk], right=(1, 2)) + '</details>', emb='streets-crashes')
+        ch = ['Street', 'Killed', 'Seriously hurt']; crw = [[street(n), f(k), f(hu)] for n, k, hu, _ in CR['streets']]; wh = ['Ward', 'Killed', 'Seriously hurt']; wr = [[f'<a href="/wards/#{w}">Ward {w}</a>', f(W[w][0]), f(W[w][1])] for w, _ in rk]
+        c4 = beat(('Where people are killed or seriously hurt', f'More people are killed or seriously hurt on {street(S[0][0])} than on any other street'), f'Each dot is one crash from {day(CR["since"], True)} to {day(CR["through"], True)}. {f(K)} people were killed and {f(HU)} seriously hurt. The longest streets cross the whole city, so they collect more crashes.',
+                  mapfig(wardmap(lambda w: next(c for t, c, _ in BIN if tot[w] >= t), 'Map of Chicago’s 50 wards shaded by people killed or seriously hurt in crashes in the last 12 months, with a dot for each crash.',
+                          {w: f'{f(a_)} killed, {f(b_)} seriously hurt in 12 months' for w, (a_, b_) in W.items()}, spots=(X, lambda r: r[2] > 0)), key([(t, c, '') for _, c, t in BIN] + [('Someone was seriously hurt', '#fff', ' border: 1px solid #1a1d21; border-radius: 50%; box-sizing: border-box;'), ('Someone was killed', '#1a1d21', ' border-radius: 50%;')])), side='<div class="blist"><h3>Streets with the most people killed or hurt</h3>' + hbars([(street(n), k + hu, f(k + hu)) for n, k, hu, _ in S[:8]], w=104, hi=[0]) + '</div>', emb='streets-crashes', data=('streets-by-ward', wh, wr))
+        sitems[1:1] = [('Crashes by ward, last 12 months', 'streets-by-ward', wh, wr, '', (1, 2)), ('Crashes by street, last 12 months', 'streets-by-street', ch, crw, '', (1, 2))]
     note = ('Deaths are the city’s reviewed Vision Zero list, which is published about a month behind. Serious injuries come from police crash reports, which count a little differently '
             f'(they show {f(cd.get("ytd", 0))} deaths through {day(cd.get("through", sthru))}, against {f(cd.get("ytd_prev", 0))} a year earlier). '
             'The crash map uses the same police reports; the few without a location are left off, and a street’s total counts everyone killed or seriously hurt anywhere along it. Pothole figures cover finished repairs only; open requests are not in the data, and counts follow the winter as much as the crews. The repair time covers requests finished in the last 12 months.')
     chk = day(TODAY, True) if D is STR else SNAP
-    return page('streets', 'Streets', h1, top('streets', 'Streets', h1, f'Deaths through {day(dthru, True)} · crashes through {day(sthru)} · potholes through {day(pthru)} · updated daily, checked {chk}') + st + '<section class="strip c2 cards">' + c1 + c2 + '</section>' + c4 + c3
-                + goal('Vision Zero: no traffic deaths or serious injuries by 2026', f'The city’s 2017 Vision Zero Action Plan set 2026 as its deadline to eliminate traffic deaths and serious injuries. Through {day(dthru)}, {f(de["ytd"])} people had died this year, and {f(se["ytd"])} had been seriously hurt through {day(sthru)}.', 'The action plan', 'https://www.chicago.gov/content/dam/city/sites/complete-streets/pdfs/17_0612%20VZ%20Action%20Plan_FOR%20WEB.pdf')
+    return page('streets', 'Streets', h1, top('streets', 'Streets', 'Are Chicago’s streets getting safer?', a, f'Deaths through {day(dthru, True)} · crashes through {day(sthru)} · potholes through {day(pthru)} · updated daily, checked {chk}') + c1 + c4 + c2
+                + nxt('Know a street that needs fixing?', 'Your alderperson has $1.5 million a year for streets and picks how to spend it. See what they picked and how to reach them.', [('Find your ward', '/wards/'), ('Weigh in on bus lanes', 'https://www.transitchicago.com/betterstreetsforbuses/')], 'progress/capital.webp') + numbers(sitems)
                 + bottom('streets', note, 'City of Chicago Vision Zero traffic fatalities, traffic crashes, pothole repairs, and speed and red-light camera violations (Chicago Data Portal).'))
 
 PCHECK = 'Dec. 24, 2026'                                                                                    # when the statuses in PROJ were last read
@@ -757,24 +736,27 @@ def projects():
         return '' if not m else (f'<div class="mview" data-m="{k}" style="--ar:{m["w"]}/{m["h"]};--mile:{mi:.1f}%"><img src="/progress/models/{k}-plan.webp" width="{m["w"]}" height="{m["h"]}" loading="lazy" alt="{esc(n.split(" (")[0])}: the plan in color, the buildings around it today in gray">'
                                  f'<span class="mbar"><i></i>{ml}</span><button type="button" class="mnow" aria-pressed="false">See today</button></div>')
     c0 = key([('Planned homes', '#86aedd', ''), ('Finished homes', '#1f4d93', ''), ('Planned, no homes', '#b8c4d4', ''), ('Stadium or music hall', '#e08a78', ''), ('Standing today', '#fff', ' border: 1px solid #aeb8c1; box-sizing: border-box;')]).replace('class="key"', 'class="key mkey"')
-    c1 = '<section class="mgrid">' + ''.join(
-        f'<div class="card mega" id="{sid(n)}">{view(n)}<div class="mtx"><div class="mhd"><h2>{esc(n.replace(" (Chicago Housing Authority)", ""))}</h2><span class="chip {cls[s]}">{s}</span></div><p class="mh"><b>{f(h)}</b> homes planned{f", <b>{f(b)}</b> built" if b else ""}</p>'
-        f'{more("Where it stands", f"<p class=sub>{t}. <a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{src}, {d}</a></p>")}</div></div>' for n, h, b, s, t, src, d, u in PROJ) + '</section>'
     # the latest headlines that name each project, from the news feed (refreshed every few hours; this page rebuilds every morning)
     try: NW = json.load(open(os.path.join(ROOT, 'news', 'data', 'news.json')))['items']
     except Exception: NW = []
     KEYS = {'The 78': r'\bThe 78\b', 'Bronzeville Lakefront': r'Bronzeville Lakefront|Michael Reese', 'Cabrini-Green (Chicago Housing Authority)': r'Cabrini', 'NOMA': r'\bNOMA\b|509 N\.? Union'}
-    news = []
-    for n, *_ in PROJ:
+    def lately(n):
         rx = re.compile(KEYS.get(n, re.escape(n)), re.I if n != 'NOMA' else 0)
         hits = sorted([it for it in NW if rx.search(it.get('t', '')) or rx.search(re.sub(r'[^.]*\b(?:blocks? from|near|next to|close to)\b[^.]*', '', it.get('x', '')))], key=lambda it: it['d'], reverse=True)[:2]
-        if hits: news.append(f'<div class="pnews"><h3>{esc(n.split(" (")[0])}</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul></div>')
-    c2 = card('In the news lately', '', ''.join(news)) if news else ''
+        return '' if not hits else '<h3>In the news</h3><ul class="dot">' + ''.join(f'<li><a href="{esc(it["u"])}" target="_blank" rel="noopener" translate="no">{esc(it["t"])}</a> <span class="fine">{esc(it["s"])}, {day(it["d"][:10], True)}</span></li>' for it in hits) + '</ul>'
+    c1 = '<section class="mgrid">' + ''.join(
+        f'<div class="card mega" id="{sid(n)}">{view(n)}<div class="mtx"><div class="mhd"><h2>{esc(n.replace(" (Chicago Housing Authority)", ""))}</h2><span class="chip {cls[s]}">{s}</span></div><p class="mh"><b>{f(h)}</b> homes planned{f", <b>{f(b)}</b> built" if b else ""}</p>'
+        f'{more("Where it stands", f"<p class=sub>{t}. <a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{src}, {d}</a></p>" + lately(n))}</div></div>' for n, h, b, s, t, src, d, u in PROJ) + '</section>'
     note = ('A project makes this list with about 2,000 homes or more on one site. Smaller plans, like Riverline and Southbank in the South Loop, aren’t here, and neither is land where homes are allowed but nobody has a plan to build them, like the site around Bally’s casino. Also left out are the Chicago Housing Authority’s long rebuilds that fill scattered lots, like Roosevelt Square.</p>'
             '<p class="fine note">Home counts are what each published plan or its zoning allows; “built” counts finished homes only.</p>'
             '<p class="fine note">Every picture follows the project’s own published plan or city zoning file, checked again on Dec. 24, 2026. Some parts are our estimates: tower heights at The 78, where buildings sit within each parcel at the 1901 Project, and building shapes at Bronzeville Lakefront. Cabrini-Green is read from the final plan’s aerial drawings, so spots there are approximate.</p>'
             '<p class="fine note">The gray buildings are Cook County’s 2022 survey, updated with OpenStreetMap, so some of the newest may be missing.')
-    return page('projects', 'Big projects', h1, top('projects', 'Big projects', h1, f'Statuses checked {PCHECK} · news updated every morning') + c0 + c1 + c2 + goal('Each project has its own plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved or proposed, says it will build.', none=True)
+    goal('Each project has its own plan', 'There is no citywide target for these sites. The home counts here are what each plan, approved or proposed, says it will build.', none=True)
+    n_go = sum(1 for p in PROJ if p[3] in ('Under way', 'Partly built'))
+    a = f'Some, slowly. {n_} projects plan <b>{f(tot)}</b> homes, and <b>{f(built)}</b> are finished. Work has started on {n_go} of them.'
+    ph_ = ['Project', 'Homes planned', 'Homes built', 'Status', 'Status source', 'Date']; pr_ = [[esc(n.split(' (')[0]), f(h), f(b), s_, src_, d_] for n, h, b, s_, t, src_, d_, u in PROJ]
+    return page('projects', 'Big projects', h1, top('projects', 'Big projects', 'Will Chicago’s big projects get built?', a, f'Statuses checked {PCHECK} · news updated every morning') + c0 + c1
+                + nxt('What if all of them got built?', 'Switch on the big projects in the housing simulator and see how much of the shortage they would close.', [('Open the housing simulator', '/housing/'), ('How megaprojects get paid for', '/learn/#megaprojects')], 'learn/cards/megaprojects.webp') + numbers([('Every project', 'big-projects', ph_, pr_, '', (1, 2))])
                 + bottom('projects', note, 'Home counts: each project’s Plan Commission approval, zoning or published plan. Status: the dated story linked on each project. North Union homes built: Power Construction project pages. Surroundings: Cook County, City of Chicago zoning map, © OpenStreetMap contributors.')
                 + '<script src="/progress/models.js" defer></script>')
 
@@ -789,34 +771,35 @@ def capital():
     try: M = json.load(open(os.path.join(ROOT, 'wards', 'data', 'menu.json')))
     except Exception: M = None
     tot = sum(v for _, v in CIP)
-    rows = [(n, v, f'${v / 1000:.1f}B' if v >= 1000 else f'${v:.0f}M') for n, v in CIP]
-    c1 = card(('The city’s five-year building plan, 2025–2029', f'The airports get {round(100 * CIP[0][1] / tot)}% of the city’s ${tot / 1000:.1f} billion building plan'), 'The five-year plan, 2025–2029, by program.',
-              hbars(rows, w=150))
+    d = dict(CIP); air = d['O’Hare and Midway airports']; wat = d['Water system'] + d['Sewers']; stv = d['Streets, bridges and transit'] + d['Neighborhood streets, alleys and lights']; rest = tot - air - wat - stv
+    big = lambda v: f'${v / 1000:.1f}B' if v >= 1000 else f'${v:.0f}M'
+    ch_ = ['Program', '$ millions, 2025–2029']; cr_ = [[n, f'{v:,.1f}'] for n, v in CIP]
+    c1 = beat(('The city’s five-year building plan, 2025–2029', f'Airports, water and sewers get {round(100 * (air + wat) / tot)}% of the city’s ${tot / 1000:.1f} billion building plan'), 'About 40% of the whole plan is borrowed and then repaid from airport fees and water and sewer bills, not city taxes. Streets, bridges, alleys and lights are the next biggest piece.',
+              hbars([('O’Hare and Midway', air, big(air)), ('Water and sewers', wat, big(wat)), ('Streets, bridges and alleys', stv, big(stv)), ('Everything else', rest, big(rest))], w=190, hi=[0, 1]), data=('city-building-plan', ch_, cr_))
+    items = [('The five-year plan by program', 'city-building-plan', ch_, cr_, '', (1,))]
     body = ''
     if M:
-        R = M['rows']; com = sum(r[2] for r in R); bud = sum(r[1] for r in R); left = sum(r[5] for r in R); items = sum(r[12] for r in R)
+        R = M['rows']; com = sum(r[2] for r in R); bud = sum(r[1] for r in R); left = sum(r[5] for r in R)
         cats = [(c[1], sum(r[6 + i] for r in R)) for i, c in enumerate(M['cats'])]; cats.sort(key=lambda x: -x[1])
-        c2 = card(('Ward street money: what alderpeople picked', f'Alderpeople put {round(100 * cats[0][1] / sum(v for _, v in cats))}% of their street money into {cats[0][0][0].lower() + cats[0][0][1:]}'), 'Every ward gets $1.5 million a year. This is 2026 through Sept. 30.',
-                  hbars([(n, v, f'${v / 1e6:.1f}M') for n, v in cats], w=190))
+        c2 = beat(('Ward street money: what alderpeople picked', f'Alderpeople put {round(100 * cats[0][1] / sum(v for _, v in cats))}% of their street money into {cats[0][0][0].lower() + cats[0][0][1:]}'), 'Each of the 50 gets $1.5 million a year to spend on streets in the ward, and picks the projects. This is 2026 through Sept. 30.',
+                  hbars([(n, v, f'${v / 1e6:.1f}M') for n, v in cats], w=190, hi=[0]))
         pct = {r[0]: r[2] / r[1] * 100 for r in R}
-        BINS = [(99.5, '#1f4d8f', 'All of it'), (90, '#4f7cb8', '90–99%'), (70, '#9db9de', '70–89%'), (0, '#dbe6f3', 'Under 70%')]
+        BINS = [(99.5, SEQ[4], 'All of it'), (90, SEQ[3], '90–99%'), (70, SEQ[1], '70–89%'), (0, SEQ[0], 'Under 70%')]
         col = lambda w: next(c for t, c, _ in BINS if pct.get(w, 0) >= t)
         info = {r[0]: f'${r[2] / 1e6:.2f}M committed of $1.5M ({pct[r[0]]:.0f}%) · {r[12]} projects' for r in R}
         most = sorted(R, key=lambda r: -r[5])[:12]; side = sorted(R, key=lambda r: -r[7])[:12]
-        c3 = card(('Ward by ward', f'{sum(1 for r in R if r[2] >= r[1] - 1)} of 50 wards had committed all their money by Sept. 30'), 'How much of its 2026 money each ward had committed.',
-                  '<div class="mapr"><div class="mp">' + wardmap(col, 'Map of Chicago’s 50 wards shaded by the share of their 2026 street money committed by Sept. 30.', info) + key([(t, c, '') for _, c, t in BINS])
-                  + '</div><div class="lists"><div><h3>Most left to commit</h3>' + hbars([(f'Ward {r[0]}', r[5], kd(r[5])) for r in most])
-                  + '</div><div><h3>Most on sidewalks</h3>' + hbars([(f'Ward {r[0]}', r[7], kd(r[7])) for r in side])
-                  + '</div></div></div>')
+        wh = ['Ward', 'Budget 2026', 'Committed', 'Still to commit, with past years', 'Projects'] + [c[1] for c in M['cats']]; wr = [[f'<a href="/wards/#{r[0]}">Ward {r[0]}</a>', f'${f(r[1])}', f'${f(r[2])}', f'${f(r[5])}', str(r[12])] + [f'${f(r[6 + i])}' for i in range(len(M['cats']))] for r in R]
+        c3 = beat(('Ward by ward', f'{sum(1 for r in R if r[2] >= r[1] - 1)} of 50 wards had committed all their money by Sept. 30'), 'What a ward doesn’t commit carries over to next year. Tap a ward to see where it stands.',
+                  mapfig(wardmap(col, 'Map of Chicago’s 50 wards shaded by the share of their 2026 street money committed by Sept. 30.', info), key([(t, c, '') for _, c, t in BINS])), side='<div class="blist"><h3>Most left to commit</h3>' + hbars([(f'Ward {r[0]}', r[5], kd(r[5])) for r in most[:8]]) + '</div>', data=('ward-street-money', wh, wr))
+        items.append(('Every ward’s street money', 'ward-street-money', wh, wr, '', tuple(range(1, 5 + len(M['cats'])))))
         body = c2 + c3
-        tl = tiles([(f'${tot / 1000:.1f}B', 'five-year building plan'), ('$6.0B', 'of it for the airports'), (f'${com / 1e6:.1f}M', f'of ${bud / 1e6:.0f}M in ward street money committed'), (f(items), 'ward street projects')])
-    else:
-        tl = tiles([(f'${tot / 1000:.1f}B', 'in the city’s five-year building plan, 2025–2029')], cols=1)
     h1 = f'Chicago plans ${tot / 1000:.1f} billion in building and repairs over five years. Each ward also gets $1.5 million a year for street projects its alderperson picks.'
     note = ('About 40% of the five-year plan is borrowing repaid from airport, water and sewer revenue; the rest comes from city bonds, TIF, federal, state and other money. Information technology isn’t printed as its own total; it is the rest. Money left to commit includes past years.</p><p class="fine note">Program totals are the five-year plan’s own charts. Ward street money is the city’s third-quarter report: we read each project’s type and estimated cost and grouped the types. Our totals match each ward’s committed total except Ward 16, where the listed projects add up to $7,730 more. '
             'The plan lists what the city intends to spend, not what it spent.')
     g = goal('The plan is the city’s own list of intended projects', 'There is no outside target for capital spending. The five-year plan says what the city intends to build and how it expects to pay; the ward money has to be committed by each alderperson, and what isn’t committed carries over.', 'The 2025–2029 plan (PDF)', CIP_URL, none=True)
-    return page('capital', 'City money', h1, top('capital', 'City money', h1, f'Five-year plan 2025–2029 · ward street money through Sept. 30, 2026 · checked Nov. 11, 2026') + tl + c1 + body + g
+    a = f'Mostly under the ground and at the airports. The city plans <b>${tot / 1000:.1f} billion</b> in building and repairs over five years. On top of that, each ward picks <b>$1.5 million</b> a year in street projects.'
+    return page('capital', 'City money', h1, top('capital', 'City money', 'What is Chicago building with its money?', a, f'Five-year plan 2025–2029 · ward street money through Sept. 30, 2026 · checked Nov. 11, 2026') + c1 + body
+                + nxt('This is the building budget. The yearly budget is another fight.', 'The city starts 2027 about $919 million short. Pick the taxes, cuts and other fixes yourself and see who pays.', [('Balance the budget', '/budget/'), ('See your ward’s projects', '/wards/')], 'budget.webp') + numbers(items)
                 + bottom('capital', note, f'{src("City of Chicago, 2025–2029 Capital Improvement Program", CIP_URL)} · {src("City of Chicago, 2026 Q3 Aldermanic Menu Report", M["url"]) if M else ""}'))
 
 # ---------------------------------------------------------------- In Springfield (daily: tracker/bills.json from the bill job on main)
@@ -862,20 +845,19 @@ def spr_card():
     try: L = json.load(open(os.path.join(ROOT, 'tracker', 'bills.json')))['bills']
     except Exception: L = []
     law = sum(1 for b in L if b['st'] == 6); moving = sum(1 for b in L if 3 <= b['st'] < 6 and b['lab'] != 'Vetoed')
-    return (f(len(L)), 'bills in Springfield on Chicago’s housing, transit and money this session', minisplit([(law, NAVY), (moving, '#7fa3d1'), (max(0, len(L) - law - moving), '#d9e4f4')], 'Law · passed a chamber · still waiting'), f'{f(law)} became law; the session ends in January')
+    return (f(len(L)), 'bills in Springfield on Chicago’s housing, transit and money this session', minisplit([(law, NAVY), (moving, LIGHT), (max(0, len(L) - law - moving), '#dfe5ea')], 'Law · passed a chamber · still waiting'), f'{f(law)} became law; the session ends in January')
 def springfield():
     try: B = json.load(open(os.path.join(ROOT, 'tracker', 'bills.json')))
     except Exception: B = None
     if not B or not B.get('bills'):
         h1 = 'Bills in Springfield that would change Chicago’s housing, transit and budget.'
-        return page('springfield', 'In Springfield', h1, top('springfield', 'In Springfield', h1, 'The bill list is being gathered') + '<p class="sub">The first download of bill statuses hasn’t finished yet. Check back tomorrow.</p>' + bottom('springfield', '', ''))
+        return page('springfield', 'In Springfield', h1, top('springfield', 'In Springfield', 'What did Springfield change for Chicago?', h1, 'The bill list is being gathered') + '<p class="sub">The first download of bill statuses hasn’t finished yet. Check back tomorrow.</p>' + bottom('springfield', '', ''))
     L = B['bills']; n = len(L)
     cnt = lambda st: sum(1 for b in L if b['st'] == st)
     law, sent, both, one, out, com = cnt(6), cnt(5) , cnt(4), cnt(3), cnt(2), cnt(1) + cnt(0)
     vet = sum(1 for b in L if b['lab'] == 'Vetoed'); sent -= vet
     made = B.get('made', '')
     h1 = f'{f(n)} bills this session would change how Chicago builds, rides or pays. {f(law)} became law.'
-    tl = tiles([(f(law), 'became law'), (f(sent + both), 'passed both chambers, waiting on the governor'), (f(one), 'passed one chamber'), (f(com + out), 'still in committee or waiting for a vote')])
     def row(b):
         name = WATCH.get(b['id']) or bill_title(b['t'])
         cls = 'good' if b['st'] == 6 else 'go' if b['st'] >= 3 else ''
@@ -895,16 +877,23 @@ def springfield():
             + '</div></div><div class="bsels"><label><span>Topic</span><select data-f="t"><option value="">All (' + str(len(L)) + ')</option>'
             + ''.join(f'<option value="{k}">{v} ({cnt[k]})</option>' for k, v in TOPIC.items())
             + '</select></label><label><span>Stage</span><select data-f="s">' + ''.join(f'<option value="{k}">{v}</option>' for k, v in STAGES) + '</select></label></div></div>')
-    c1 = card('Every bill on these topics', '',
+    c1 = card('Look up a bill', f'All {f(n)} bills on housing, transit, the city budget, pensions and property taxes.',
               filt + f'<ol class="bills" id="bills">{"".join(row(b) for b in order)}</ol><p class="fine" id="bcount"></p><button type="button" class="sc-btn" id="bmore" hidden>Show more</button>')
+    pick = [b for b in order if b['id'] in WATCH]
+    laws = [b for b in pick if b['st'] == 6]; wait = [b for b in pick if b['st'] < 6]
+    one_ = lambda b: f'<li><a href="{b["url"]}" target="_blank" rel="noopener">{b["id"][:2]} {b["id"][2:]}</a><b>{esc(WATCH[b["id"]])}</b><span class="chip {"good" if b["st"] == 6 else "go" if b["st"] >= 3 else ""}">{esc(b["lab"])}</span></li>'
+    b1 = beat('Two of the new laws change what Chicago can do' if len(laws) == 2 else 'New laws that change what Chicago can do', f'{f(law)} of the {f(n)} bills became law. These reach furthest.', '<ol class="bl">' + ''.join(map(one_, laws)) + '</ol>') if laws else ''
+    b2 = beat('Most housing bills are running out of time', 'This legislature’s term ends in January 2027. A bill that hasn’t passed both chambers by then has to start over. These are the ones to know.', '<ol class="bl">' + ''.join(map(one_, wait[:6])) + '</ol>') if wait else ''
     g = goal('Bills die when the session ends', 'This General Assembly’s term ends in January 2027. Bills that haven’t passed both chambers by then have to be filed again and start over. The governor said in October that his housing plan may wait until the new session.', 'Vandalia Radio, Oct. 19, 2026', VANDALIA, none=True)
     note = ('A bill is listed if what it amends (the Illinois Compiled Statutes sections) or its synopsis is about zoning and housing, the transit agencies, Chicago’s taxes and budget, the four city pension funds, or property taxes in Cook County. '
             'Some listed bills only touch a topic in passing; bills that change only a title or make technical changes are left out. Stages come from each bill’s list of actions.')
     js = ('<script>(function(){const L=[...document.querySelectorAll("#bills .bill")],F=document.querySelectorAll(".bfilt button");let t="",s=0;'
-          'let lim=10;const M=document.getElementById("bmore");const go=()=>{let n=0;L.forEach(e=>{const ok=(!t||e.dataset.tp.split(" ").includes(t))&&+e.dataset.st>=s;e.hidden=!ok||n>=lim;if(ok)n++;});document.getElementById("bcount").textContent="Showing "+Math.min(n,lim)+" of "+n+" bills";M.hidden=n<=lim;};M.addEventListener("click",()=>{lim+=20;go();});'
-          'const S=document.querySelectorAll(".bsels select");const sync=()=>{F.forEach(x=>x.setAttribute("aria-pressed",String("t" in x.dataset?x.dataset.t===t:+x.dataset.s===s)));S.forEach(x=>x.value=x.dataset.f==="t"?t:String(s));lim=10;go();};'
+          'let lim=5;const M=document.getElementById("bmore");const go=()=>{let n=0;L.forEach(e=>{const ok=(!t||e.dataset.tp.split(" ").includes(t))&&+e.dataset.st>=s;e.hidden=!ok||n>=lim;if(ok)n++;});document.getElementById("bcount").textContent="Showing "+Math.min(n,lim)+" of "+n+" bills";M.hidden=n<=lim;};M.addEventListener("click",()=>{lim+=20;go();});'
+          'const S=document.querySelectorAll(".bsels select");const sync=()=>{F.forEach(x=>x.setAttribute("aria-pressed",String("t" in x.dataset?x.dataset.t===t:+x.dataset.s===s)));S.forEach(x=>x.value=x.dataset.f==="t"?t:String(s));lim=5;go();};'
           'F.forEach(b=>b.addEventListener("click",()=>{if("t" in b.dataset)t=b.dataset.t;else s=+b.dataset.s;sync();}));S.forEach(x=>x.addEventListener("change",()=>{if(x.dataset.f==="t")t=x.value;else s=+x.value;sync();}));go();})();</script>')
-    return page('springfield', 'In Springfield', h1, top('springfield', 'In Springfield', h1, f'Bill statuses from the Illinois General Assembly, updated every morning · last updated {day(made, True) if made else ""}') + tl + c1 + g
+    a = f'<b>{f(law)}</b> of the <b>{f(n)}</b> bills that touch how Chicago builds, rides or pays became law this session. The rest have until January.'
+    bh = ['Bill', 'What it is', 'Topics', 'Stage', 'Last action', 'Link']; br = [[b['id'], esc(WATCH.get(b['id']) or bill_title(b['t'])), ', '.join(TOPIC[t] for t in b['tp']), esc(b['lab']), b['last'][0] or '', b['url']] for b in order]
+    return page('springfield', 'In Springfield', h1, top('springfield', 'In Springfield', 'What did Springfield change for Chicago?', a, f'Bill statuses from the Illinois General Assembly, updated every morning · last updated {day(made, True) if made else ""}') + b1 + b2 + c1.replace('</section>', f'<p class="fine"><a href="{story.csv_file(ROOT, "springfield-bills", bh, br)}" download>Download the list</a></p></section>') + g
                 + bottom('springfield', note, src('Illinois General Assembly bill status files', 'https://www.ilga.gov/ftp/legislation/104/BillStatus/')) + js)
 
 # ---------------------------------------------------------------- decisions coming up
@@ -991,34 +980,24 @@ def decisions_index():
 # ---------------------------------------------------------------- overview
 def overview():
     built = sum(p[2] for p in PROJ); tot = sum(p[1] for p in PROJ)
-    zfull = [r for r in follow_rows() if r['s12'][0] is not None] if ZF else []
-    zsec = (('zoning', f'{zfull[-1]["s12"][0]}%', f'of {zfull[-1]["y"]}’s zoning changes for new homes had a building permit within a year', spark([r['s12'][0] for r in zfull], rng=(f'Passed {zfull[0]["y"]}', str(zfull[-1]["y"]))),
-             ('The highest' if zfull[-1]['s12'][0] >= max(r['s12'][0] for r in zfull) else 'The best year was ' + str(max(zfull, key=lambda r: r['s12'][0])['y'])) + ' since 2021')
-            if zfull else ('zoning', '3 in 10', 'zoning changes for a new building get a permit within a year', spark([31, 20, 12, 35, 45], rng=('Passed 2021', '2025')), '45% for 2025’s votes, the most in five years'))
-    aT, aS, aU = LIVE['affordable']; rV, rM, rY, rS = LIVE['rents']; tP, tY = LIVE.get('transit', (2.6, 2026)); sD, sT, sP, sS, sY = LIVE['streets']
-    SECS = [zsec,
-            ('affordable', f(aT), 'homes on the city’s affordable rental list', minisplit([(aS, NAVY), (aT - aS, '#d9e4f4')], 'For seniors · everyone else'), f'About 1 in {round(aT / aS)} are for seniors · list dated {aU}'),
-            ('rents', f'${f(rV)}', f'typical asking rent, {rM}', spark(rS, rng=('2019', str(2018 + len(rS)))), (f'{"▲ Up" if rY >= 0 else "▼ Down"} {abs(rY)}% in a year' if rY is not None else 'Zillow’s index')),
-            ('transit', '70%', 'of 2019’s CTA rides in 2025, counted the same way', spark([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], rng=('2015', '2025')), f'{"▲ Up" if tP >= 0 else "▼ Down"} {abs(tP):.1f}% in {tY} so far · {len(CTA_PROJ)} big projects tracked'),
-            ('streets', f'{f(sD)} deaths', f'in traffic this year through {sT}', spark(sS, partial=True, rng=('2019', f'{sY} so far')), f'{f(sP)} by that date last year · the city’s goal for 2026 was zero'),
-            ('projects', f'{f(built)} of {f(tot)}', 'homes built in nine big projects', minisplit([(built, NAVY), (tot - built, '#d9e4f4')], 'Built · planned'), '5 of the 9 have broken ground'),
-            ('springfield', *spr_card()),
-            ('capital', '$18.1B', 'in the city’s five-year building plan, 2025–2029', minisplit([(5980, NAVY), (3673 + 1893, '#7fa3d1'), (3034 + 1447, '#b3c9e6'), (2024, '#d9e4f4')], 'Airports · water and sewers · streets · the rest'), 'Plus $1.5M a year per ward for street projects')]
-    name = dict(SECTIONS)
-    head = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Progress</p><h1>Progress</h1><p class="sc-lede">What Chicago built, rezoned and ran, from public records, every day.</p>'
+    zf = [r for r in follow_rows() if r['s12'][0] is not None]; zl, z0 = zf[-1]['s12'][0], min(r['s12'][0] for r in zf)
+    aT, aS, aU = LIVE['affordable']; rV, rM, rY, rS = LIVE['rents']; tP, tY = LIVE.get('transit', (2.6, 2026)); sD, sT, sP, sS, sY = LIVE['streets']; sc = spr_card()
+    air = CIP[0][1] + CIP[1][1] + CIP[3][1]; ctot = sum(v for _, v in CIP)
+    Q = [('homes', 'Not yet' if behind else 'On pace this year', f'{f(ytd["homes"])} permitted this year. It takes {f(goal_["close"])} a year.', spark([Y[y]['homes'] if y < 2026 else ytd['homes'] for y in YEARS], partial=True, rng=('2016', '2026 so far'))),
+         ('zoning', 'More often than before' if zl > z0 + 5 else 'Not often', f'{zl}% of {zf[-1]["y"]}’s votes had a building permit within a year.', spark([r['s12'][0] for r in zf], rng=(f'Passed {zf[0]["y"]}', str(zf[-1]['y'])))),
+         ('affordable', 'Mostly in a few places' if LIVE['aff5'] >= 35 else 'Spread across the city', f'Five of the 50 wards hold {LIVE["aff5"]}% of the {f(aT)} homes on the city’s list.', minisplit([(LIVE['aff5'], NAVY), (100 - LIVE['aff5'], LIGHT)], 'Five wards · the other 45')),
+         ('rents', f'${f(rV)} a month', f'The typical asking rent, {rM}' + (f', {"up" if rY >= 0 else "down"} {abs(rY)}% in a year.' if rY is not None else '.'), spark(rS, rng=('2019', str(2018 + len(rS))))),
+         ('transit', 'Slowly' if tP >= 0 else 'Not this year', f'CTA is at 70% of 2019, and {"up" if tP >= 0 else "down"} {abs(tP):.1f}% so far this year.', spark([626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381], rng=('2015', '2025'))),
+         ('streets', 'Not this year' if sD > sP else 'So far, yes', f'{f(sD)} people had died in traffic by {sT}, {"up from" if sD > sP else "down from" if sD < sP else "the same as"} {f(sP)} by then last year.', spark(sS, partial=True, rng=('2019', f'{sY} so far'))),
+         ('capital', 'Airports, water and sewers first', f'They get {round(100 * air / ctot)}% of the ${ctot / 1000:.1f} billion five-year plan.', minisplit([(air, NAVY), (ctot - air, LIGHT)], 'Airports, water, sewers · everything else')),
+         ('projects', 'Some, slowly', f'{f(built)} of {f(tot)} planned homes are finished.', minisplit([(max(built, tot * .015), NAVY), (tot - built, LIGHT)], 'Built · planned')),
+         ('springfield', f'{sc[3].split(" ")[0]} new laws', f'{sc[0]} bills touched housing, transit or city money this session.', sc[2])]
+    head = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Progress</p><h1>How is Chicago doing?</h1><p class="sc-lede">Nine questions, answered from public records every morning. Open one for the story behind it.</p>'
             f'<p class="sc-updated">Updated {UPDATED}</p></div><img class="sc-pgart" src="/shape/art/progress.webp" width="800" height="380" alt="" decoding="async"></div>')
-    lead = (f'<a class="card lead" href="/progress/homes/"><div class="l"><span class="lab">Homes permitted in 2026</span><div class="n"><b>{f(ytd["homes"])}</b>{PACE}</div>'
-            f'<p class="sub">Chicago needed <b>{f(ytd["needed_so_far"])}</b> by {THRU} to stay on pace to end its share of the housing shortage by 2041.</p>'
-            f'<div class="m">{meter(pct)}<p class="fine"><span><b>{pct}%</b> of the pace</span><span>{f(ytd["needed_so_far"])} needed by now</span></p></div>'
-            f'<div class="mini"><div><b>{"About even" if vs == 0 else ("▼" if vs < 0 else "▲") + f" {abs(vs)}%"}</b><span>vs. this date last year ({f(ytd["prev"])})</span></div><div><b>About {f(net26)}</b><span>net gain after homes torn down</span></div></div>'
-            f'<span class="go">Homes added ›</span></div><div class="r"><span class="cap">Homes permitted each year</span>{yearchart(False, 190)}</div></a>')
+    cards = ''.join(f'<a class="card q" href="/progress/{k}/"><span class="t">{QA[k]}</span><span class="n">{n}</span><span class="d">{d}</span>{g}</a>' for k, n, d, g in Q)
     up = sorted([D for D in DECISIONS if dopen(D)], key=lambda D: D['vote'] or '9999')
-    decs = ('<section class="blk"><h2>Decisions coming up <a class="more" href="/progress/decisions/">All ›</a></h2><div class="strip c2">'
-            + ''.join(map(dcard, up[:2])) + '</div></section>') if up else ''
-    cards = ''.join(f'<a class="card sec"{tv(k)} href="/progress/{k}/"><span class="t">{name[k]}<span aria-hidden="true">›</span></span><span class="n{" sm" if len(n) > 9 else ""}">{n}</span><span class="d">{d}</span>{tone(g, k)}<span class="ch">{c}</span></a>' for k, n, d, g, c in SECS)
-    grid = f'<section class="blk"><h2>Everything else we count</h2><div class="grid4">{cards}</div></section>'
-    foot = ''
-    return page('', 'Progress', 'What Chicago built, rezoned and ran, and where its big projects stand, counted from public records.', head + week() + lead + decs + grid + foot)
+    decs = ('<section class="blk"><h2>Votes coming up <a class="more" href="/progress/decisions/">All ›</a></h2><div class="strip c2">' + ''.join(map(dcard, up[:2])) + '</div></section>') if up else ''
+    return page('', 'Progress', 'How Chicago is doing on homes, rents, transit and streets, answered from public records every morning.', head + f'<section class="qs">{cards}</section>' + decs + week())
 
 def week():
     # what changed in the last seven days, so a return visit shows movement first
@@ -1038,84 +1017,9 @@ def week():
     if bl: bits.append(f'<a href="/progress/springfield/"><b>{len(bl)}</b><span>Chicago {"bill" if len(bl) == 1 else "bills"} moved in Springfield</span></a>')
     if nw: bits.append(f'<a href="/news/"><b>{len(nw)}</b><span>new {"story" if len(nw) == 1 else "stories"} in the news</span></a>')
     if len(bits) < 2: return ''
-    return f'<section class="wk" aria-label="This week"><span class="wkh">This week</span>{"".join(f"<span>{b}</span>" for b in bits)}</section>'
+    return f'<section class="wk" aria-label="This week"><span class="wkh">New this week</span>{"".join(f"<span>{b}</span>" for b in bits)}</section>'
 
-# ---------------------------------------------------------------- Progress, next version (preview at /progress/preview/; Kyle asked to see it before it replaces the overview)
-LAWS = [('2021-03-17', 'Demolition fee near the 606 and in Pilsen'), ('2021-04-21', 'Affordable housing rule raised (ARO)'), ('2022-07-20', 'More homes allowed near transit (ETOD)'),
-        ('2025-05-21', 'Green Social Housing fund'), ('2025-10-08', 'Taller buildings on commercial streets'), ('2026-02-18', 'Coach houses in more areas')]
-def lawchart():
-    """Homes permitted each year since 2013, with the dates citywide housing laws passed marked on the timeline."""
-    ys = list(range(2013, 2027)); vals = [ytd['homes'] if y == 2026 else Y[y]['homes'] for y in ys]
-    W, H, L, R_, T_, B_ = 1000, 300, 46, 16, 64, 34; top = 12000
-    xw = (W - L - R_) / len(ys); yv = lambda v: T_ + (H - T_ - B_) * (1 - v / top)
-    g = ''.join(f'<line x1="{L}" x2="{W - R_}" y1="{yv(v):.1f}" y2="{yv(v):.1f}" stroke="#e3e8ec"/><text x="{L - 6}" y="{yv(v) + 4:.1f}" text-anchor="end" font-size="12" fill="#6a7079">{v // 1000}k</text>' for v in (0, 4000, 8000, 12000))
-    for i, (y, v) in enumerate(zip(ys, vals)):
-        x = L + i * xw + xw * 0.18; w = xw * 0.64; fill = HATCH(NAVY, '#fff') if y == 2026 else NAVY
-        g += f'<rect x="{x:.1f}" y="{yv(v):.1f}" width="{w:.1f}" height="{yv(0) - yv(v):.1f}" rx="3" fill="{NAVY if y < 2026 else "url(#hp)"}"/>'
-        g += f'<text x="{x + w / 2:.1f}" y="{H - 12}" text-anchor="middle" font-size="12" fill="#3d434b">{"’" + str(y)[2:]}</text>'
-    rows = []
-    for k, (iso, name) in enumerate(LAWS):
-        yy, mm, dd = map(int, iso.split('-')); fx = L + (yy - 2013 + (mm - 1 + dd / 31) / 12) * xw
-        lane = k % 2; ly = 12 + lane * 22
-        g += f'<line x1="{fx:.1f}" x2="{fx:.1f}" y1="{ly + 6}" y2="{yv(0):.1f}" stroke="{RED}" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="{fx:.1f}" cy="{ly + 2}" r="8" fill="{RED}"/><text x="{fx:.1f}" y="{ly + 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">{k + 1}</text>'
-        rows.append(f'<li><span class="lk">{k + 1}</span><span>{name}</span><span class="ld">{MON[mm - 1]} {yy}</span></li>')
-    svg = (f'<svg class="lawsvg" viewBox="0 0 {W} {H}" role="img" aria-label="Homes permitted each year from 2013 to 2026, with the dates six citywide housing laws passed. Permits fell from 9,000–10,000 a year before 2020 to about 4,000 since.">'
-           f'<defs><pattern id="hp" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="3" height="6" fill="{NAVY}"/></pattern></defs>{g}</svg>')
-    return '<div class="lawwrap">' + svg + '</div>' + f'<ol class="laws">{"".join(rows)}</ol>'
-def funnel():
-    """Rezonings for a new building → a permit within 12 and 24 months, by the year the Council passed them (the Zoning page's table)."""
-    data = [(2021, 42, 31, 43), (2022, 51, 20, 35), (2023, 57, 12, 33), (2024, 63, 35, 46)]
-    out = ''
-    for y, n, p12, p24 in data:
-        out += (f'<div class="fn"><span class="fy">{y}</span><div class="fb"><i style="width:100%;background:#d9e4f4"></i><i style="width:{p24}%;background:#7fa3d1"></i><i style="width:{p12}%;background:{NAVY}"></i></div>'
-                f'<span class="fv"><b>{p12}%</b> in a year · <b>{p24}%</b> in two · of {n}</span></div>')
-    return f'<div class="funnel">{out}</div>' + key([('Permit within 12 months', NAVY, ''), ('Within 24 months', '#7fa3d1', ''), ('No permit yet after 24 months', '#d9e4f4', '')])
-def preview():
-    hold, close, gap0, gr = goal_['hold'], goal_['close'], goal_['gap_now'], goal_['gap_growth']
-    pace = l12['homes']; yrs = 2041 - int(T['through'][:4])
-    if pace > hold: verdict = f'At the last 12 months’ pace, Chicago closes its share of the shortage in about {round(gap0 / (pace - hold))} years.'
-    else: verdict = f'At the last 12 months’ pace, the gap doesn’t close: it grows from {f(gap0)} homes today to about {f(round((gap0 + yrs * (hold - pace)) / 1000) * 1000)} by 2041.'
-    h1 = f'Chicago permitted {f(pace)} homes in the last 12 months. Closing its share of the shortage by 2041 takes {f(close)} a year.'
-    # report card rows: what, now, a year earlier, the official goal, status, trend
-    D = STR or STR0; de, se = D['deaths'], D['serious']
-    TRS = json.load(open(os.path.join(ROOT, 'tracker', 'transit.json'))) if os.path.exists(os.path.join(ROOT, 'tracker', 'transit.json')) else None
-    rows = []
-    def chip(t, kind): return f'<span class="chip {kind}">{t}</span>'
-    ys = list(range(2016, 2027))
-    rows.append(('<a href="/progress/homes/">Homes permitted</a>', f'{f(pace)} <small>last 12 months</small>', f(Y[2025]['homes']) + ' <small>in 2025</small>', f'{f(close)} a year <small>(our estimate, not the city’s)</small>', chip('▼ Behind' if pace < close else '▲ On pace', 'bad' if pace < close else 'good'), spark([Y[y]['homes'] for y in ys[:-1]] + [ytd['homes']], partial=True, rng=('2016', '2026'))))
-    n25, n24 = Y[2025]['homes'] - DEMO[2025], Y[2024]['homes'] - DEMO[2024]
-    rows.append(('<a href="/progress/homes/#lost">Homes added after teardowns</a>', f'about {f(round(n25, -1))} <small>in 2025</small>', f'about {f(round(n24, -1))} <small>in 2024</small>', '<span class="tbd">no official target</span>', chip('▲ Up' if n25 > n24 else '▼ Down', 'good' if n25 > n24 else 'bad'), spark([Y[y]['homes'] - DEMO[y] for y in ys[:-1]], rng=('2016', '2025'))))
-    if TL and len(TL.get('years', {})) >= 2:
-        ty = sorted(TL['years']); tc, tp = TL['years'][ty[-1]]['all'], TL['years'][ty[-2]]['all']
-        rows.append(('<a href="/progress/homes/#homes-timelines">Days from application to permit</a>', f'{tc["med"]} days <small>{ty[-1]}, middle permit</small>', f'{tp["med"]} days <small>{ty[-2]}</small>', '<span class="tbd">no official target</span>',
-                     chip('▼ Faster' if tc['med'] < tp['med'] else '▲ Slower', 'good' if tc['med'] < tp['med'] else 'bad'), ''))
-    rows.append(('<a href="/progress/zoning/">Rezonings built within a year</a>', '45% <small>of 2025’s</small>', '35% <small>of 2024’s</small>', '<span class="tbd">no official target</span>', chip('▲ Up', 'good'), spark([31, 20, 12, 35, 45], rng=('2021', '2025'))))
-    if AFF and AFF.get('rows'):
-        H = SRC.get('hud') or {}
-        rows.append(('<a href="/progress/affordable/">Homes with federal rent help</a>', f(H['2025']['all']) + ' <small>in 2025</small>', f(H['2024']['all']) + ' <small>in 2024</small>', '<span class="tbd">no official target</span>',
-                     chip('▼ Down' if H['2025']['all'] < H['2024']['all'] else '▲ Up', 'bad' if H['2025']['all'] < H['2024']['all'] else 'good'), spark([H[str(y)]['all'] for y in range(2014, 2026)], rng=('2014', '2025'))))
-    real = {y: RENT[y] * CPI[2026] / CPI[y] for y in RENT}
-    rows.append(('<a href="/progress/rents/">Typical asking rent</a>', f'${f(RENT[2026])} <small>Jan. 2026</small>', f'${f(RENT[2025])} <small>Jan. 2025</small>', '<span class="tbd">no official target</span>',
-                 chip(f'▲ Up {round(100 * (RENT[2026] / RENT[2025] - 1))}%', 'bad'), spark([RENT[y] for y in range(2019, 2027)], rng=('2019', '2026'))))
-    if TRS:
-        ser = TRS['series']; thru = TRS['through']; yy, mm = int(thru[:4]), int(thru[5:7])
-        tot = lambda y: sum(ser[k].get(f'{y}-{m:02d}', 0) for k in ('cta_bus', 'cta_rail') for m in range(1, mm + 1))
-        a, b = tot(yy), tot(yy - 1)
-        rows.append(('<a href="/progress/transit/">CTA rides</a>', f'{a / 1e6:.0f}M <small>{MON[0]}–{MON[mm - 1]} {yy}</small>', f'{b / 1e6:.0f}M <small>same months {yy - 1}</small>', '<span class="tbd">no official target</span>',
-                     chip(f'{"▲ Up" if a >= b else "▼ Down"} {abs(round(100 * (a / b - 1), 1))}%', 'good' if a >= b else 'bad'), spark([sum(ser[k].get(f'{y}-{m:02d}', 0) for k in ('cta_bus', 'cta_rail') for m in range(1, mm + 1)) for y in range(2019, yy + 1)], partial=True, rng=('2019', str(yy)))))
-    rows.append(('<a href="/progress/streets/">Traffic deaths</a>', f'{f(de["ytd"])} <small>through {day(de["through"])}</small>', f'{f(de["ytd_prev"])} <small>same dates last year</small>', 'zero <small>(Vision Zero, by 2026)</small>',
-                 chip('▲ More' if de['ytd'] > de['ytd_prev'] else '▼ Fewer', 'bad' if de['ytd'] > de['ytd_prev'] else 'good'), spark([de['years'][str(y)] for y in range(2019, 2027)], partial=True, rng=('2019', '2026'))))
-    card_rows = ''.join(f'<tr><th scope="row">{a}</th><td class="n">{b}</td><td class="n">{c}</td><td>{d}</td><td>{e}</td><td class="sp">{g}</td></tr>' for a, b, c, d, e, g in rows)
-    rc = card('The scoreboard', 'Each line: where it stands now, a year earlier, the goal, and the trend. The city has an official goal only for traffic deaths; the homes goal is ours, from the housing simulator.',
-              f'<div class="tw"><table class="rc"><thead><tr><th>What we count</th><th class="n">Now</th><th class="n">A year earlier</th><th>Goal</th><th>Direction</th><th>Trend</th></tr></thead><tbody>{card_rows}</tbody></table></div>')
-    pace_c = card('At this pace', '', f'<p class="big">{verdict}</p><p class="sub">Holding the gap where it is takes {f(hold)} homes a year (the {f(goal_["built_anyway"])} built in a normal year plus the {f(gr)} a year the shortage grows); closing it by 2041 takes {f(close)}. The pace and the goal are the housing simulator’s, an estimate.</p>')
-    laws = card('What happened after each law', 'Homes permitted each year, with the dates the City Council passed citywide housing laws. A chart like this shows timing, not cause: interest rates, the pandemic and costs moved at the same time.', lawchart())
-    fun = card('From zoning vote to building permit', 'Zoning changes passed for a new residential building, by the year they passed: how many had a building permit within one and two years.', funnel() + '<p class="sub"><a href="/progress/zoning/">Every year and the finished homes ›</a></p>')
-    nxt = card('Also coming with this version', '', '<ul class="dot"><li>A page for each of the 50 wards and 77 neighborhoods: homes permitted, rezonings, teardowns, affordable homes, crashes and transit, against the city.</li><li>“What changed this week” at the top, written automatically from the daily data.</li><li>A CSV download under each chart, next to Embed.</li></ul>')
-    body = (f'<div class="top"><p class="eyebrow"><a href="/progress/">Progress</a> <span aria-hidden="true">›</span> Preview of the next version</p><h1>{h1}</h1><p class="fine">Updated {UPDATED} · a preview: the current Progress overview stays until you approve this one</p></div>'
-            + pace_c + rc + laws + fun + nxt)
-    return page('preview', 'Progress preview', h1, body)
-
+# ---------------------------------------------------------------- styles
 CSS = '''/* Progress pages (written by tools/progress/build.py) */
 *{box-sizing:border-box}
 html{background:var(--sc-page)}
@@ -1199,7 +1103,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .hb{display:flex;flex-direction:column;gap:8px}.pg .hb > div{display:grid;gap:10px;align-items:center;font-size:13.5px}
 .pg .hb > div > span{min-width:0;overflow-wrap:anywhere}
 @media (max-width:420px){ .pg .hb > div{gap:8px;font-size:13px} }
-.pg .hb .tr{height:9px;background:#e3edf3;border-radius:5px}.pg .tile > b:first-child,.pg .card.sec .n{color:var(--tone,var(--sc-navy2))}.pg .hb .tr i{display:block;height:100%;background:var(--tone,var(--sc-navy));border-radius:5px}.pg .hb b{text-align:right;white-space:nowrap}
+.pg .hb .tr{height:9px;background:#e3edf3;border-radius:5px}.pg .tile > b:first-child{color:var(--sc-ink)}.pg .hb .tr i{display:block;height:100%;background:var(--sc-navy);border-radius:5px}.pg .hb b{text-align:right;white-space:nowrap}
 .pg .split{display:flex;gap:2px;height:16px;border-radius:5px;overflow:hidden}
 .pg .fin{display:flex;flex-direction:column;gap:9px}.pg .fin > div{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:10px;align-items:center}
 .pg .fin .y{font-size:13.5px;font-weight:600}.pg .fin .st{display:flex;height:16px;border-radius:4px;overflow:hidden;gap:1px}.pg .fin .v{font-size:13px;color:var(--sc-ink2);white-space:nowrap}.pg .fin .v b{color:var(--sc-ink)}
@@ -1221,7 +1125,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .wmap path{stroke:#fff;stroke-width:.7;stroke-linejoin:round;cursor:pointer;outline:none}
 .pg .wmap path.on,.pg .wmap path:focus-visible{stroke:#1a1d21;stroke-width:1.8}
 .pg .winfo{margin:0;font-size:13px;line-height:18px;color:var(--sc-ink2);min-height:36px}.pg .winfo b{color:var(--sc-ink)}
-.pg .hb > div.me span,.pg .hb > div.me b{font-weight:700}.pg .hb > div.me .tr i{background:var(--sc-ink)}
+.pg .hb > div.me span,.pg .hb > div.me b{font-weight:700}.pg .hb > div.me .tr i{background:var(--sc-navy)}
 .pg .zipr{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}.pg .zipr select{font:inherit;font-size:15px;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink)}
 .pg .zipr label{font-weight:600;font-size:15px}
 .pg .hb > div[data-w]{cursor:pointer;border-radius:6px;padding:2px 4px;margin:-2px -4px}.pg .hb > div.on{background:#eef3fb}
@@ -1338,7 +1242,6 @@ def write_embeds(pages):
     E = os.path.join(ROOT, 'embed'); os.makedirs(E, exist_ok=True)
     rows = ''
     for eid, (sec, title, html) in EMB.items():
-        html = tone(html, sec)
         P = PINFO.get(sec, {}); name = P.get('name', sec.title())
         thru = re.sub('<[^>]+>', '', P.get('thru', '')); src = P.get('src', '')
         doc = f'''<!doctype html>
@@ -1351,7 +1254,7 @@ def write_embeds(pages):
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shape/shape.css"><link rel="stylesheet" href="/progress/progress.css">
 </head>
-<body class="pg emb"{tv(sec)}>
+<body class="pg emb">
 <main>
 {html}
 <p class="embf"><a href="/progress/{sec}/#{eid}">Shape Chicago · Progress › {name}</a> · {esc(thru)}<br>Sources: {re.sub('<[^>]+>', '', src)} Not affiliated with the City of Chicago.</p>
@@ -1364,7 +1267,7 @@ def write_embeds(pages):
 '''
         os.makedirs(os.path.join(E, eid), exist_ok=True); open(os.path.join(E, eid, 'index.html'), 'w').write(doc)
         code = esc(f'<iframe src="{SITE}/embed/{eid}/" title="{re.sub("<[^>]+>", "", title)} (Shape Chicago)" width="100%" height="520" style="border:0;max-width:820px" loading="lazy"></iframe>')
-        rows += (f'<li{tv(sec)}>{thumb(html)}<b>{title}</b><span>Progress › {name}</span><span class="acts"><a class="sc-btn" href="/embed/{eid}/" target="_blank" rel="noopener">See it</a>'
+        rows += (f'<li>{thumb(html)}<b>{title}</b><span>Progress › {name}</span><span class="acts"><a class="sc-btn" href="/embed/{eid}/" target="_blank" rel="noopener">See it</a>'
                  f'<button type="button" class="sc-btn primary" data-code="{code}">Copy code</button></span></li>')
     return rows
 
@@ -1421,11 +1324,11 @@ document.querySelectorAll("[data-code]").forEach(b => b.addEventListener("click"
     os.makedirs(os.path.join(ROOT, 'press'), exist_ok=True); open(os.path.join(ROOT, 'press', 'index.html'), 'w').write(doc)
 
 def main():
-    pages = {'decisions': decisions_index(), **{'decisions/' + D['slug']: decision(D) for D in DECISIONS}, 'homes': homes(), 'zoning': zoning(), 'room': MOVED_ROOM, 'lost': MOVED, 'affordable': affordable(), 'rents': rents(), 'transit': transit(), 'streets': streets(), 'projects': projects(), 'capital': capital(), 'springfield': springfield(), 'preview': preview()}; pages[''] = overview()
+    pages = {'decisions': decisions_index(), **{'decisions/' + D['slug']: decision(D) for D in DECISIONS}, 'homes': homes(), 'zoning': zoning(), 'room': MOVED_ROOM, 'lost': MOVED, 'affordable': affordable(), 'rents': rents(), 'transit': transit(), 'streets': streets(), 'projects': projects(), 'capital': capital(), 'springfield': springfield()}; pages[''] = overview()
     for slug, html in pages.items():
         d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(html)
-    open(os.path.join(OUT, 'progress.css'), 'w').write(CSS + MAP_CSS + MORE_CSS)
+    open(os.path.join(OUT, 'progress.css'), 'w').write(CSS + MAP_CSS + MORE_CSS + story.CSS)
     press(write_embeds(pages))
     print('progress:', len(pages), 'pages;', f(ytd['homes']), 'homes through', THRU, f'({pct}% of pace)')
 

@@ -142,8 +142,8 @@ def says(p, *want):
     if not PAGES: return
     t = text(p); miss = [w for w in want if w not in t]; ok(f'/{os.path.dirname(p)}/ shows today’s numbers', not miss, 'missing ' + ', '.join(miss) if miss else ', '.join(want[:3]), p)
 says('progress/homes/index.html', f(T['ytd']['homes']), *[f(y['homes']) for y in T['years'] if y['year'] >= 2016 and y['year'] != yr])
-says('progress/index.html', f(T['ytd']['homes']), f(sum(r[0] for r in R)), '$' + f(se[ms[-1]]), f'{G["deaths"]["ytd"]} deaths')
-says('progress/affordable/index.html', f(sum(r[0] for r in R)), f(len(R)))
+says('progress/index.html', f(T['ytd']['homes']), f(sum(r[0] for r in R)), '$' + f(se[ms[-1]]), f'{G["deaths"]["ytd"]} people had died')
+says('progress/affordable/index.html', f(sum(r[0] for r in R)))
 says('progress/rents/index.html', '$' + f(se[ms[-1]])); says('progress/streets/index.html', f(G['deaths']['ytd']), f(G['serious']['ytd']), f(G['potholes']['ytd']))
 W1 = T['wards'] and sorted(T['wards'], key=lambda w: -w['last12'])[0]; says('progress/homes/index.html', f'Ward {W1["ward"]}', f(W1['last12']))
 

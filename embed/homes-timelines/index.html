@@ -10,13 +10,13 @@
 </head>
 <body class="pg emb">
 <main>
-<section class="card pad "><div class="hd"><h2>A permit for a big building takes 216 days. A house takes 68</h2><p class="cap">Days from applying to approval, the middle case in 2026.</p></div><div class="hb"><div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>Single-family homes</span><div class="tr"><i style="width: 31%;"></i></div><b>68 days</b></div><div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>2 to 4 homes</span><div class="tr"><i style="width: 34%;"></i></div><b>74 days</b></div><div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>5 to 49 homes</span><div class="tr"><i style="width: 48%;"></i></div><b>104 days</b></div><div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>50 or more homes</span><div class="tr"><i style="width: 100%;"></i></div><b>216 days</b></div></div><details class="all"><summary>By type of review</summary><div class="mbody"><ul class="dot"><li><b>56 days</b> Self-certified by an architect <span>(428 permits)</span></li><li><b>99 days</b> Standard city plan review <span>(323 permits)</span></li><li><b>166 days</b> Developer Services (large projects) <span>(40 permits)</span></li></ul><p class="sub">Half of all new home permits took between 45 and 133 days. This is only the city’s part: design, zoning changes and financing come first. The city changed how it records application dates in late 2023, so earlier years aren’t compared.</p></div></details></section>
+<section class="card pad "><div class="hd"><h2>A permit for a big building takes 216 days. A house takes 68</h2><p class="cap">Days from applying to approval, the middle case in 2026.</p></div><div class="hb"><div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>Single-family homes</span><div class="tr"><i style="width: 31%;"></i></div><b>68 days</b></div><div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>2 to 4 homes</span><div class="tr"><i style="width: 34%;"></i></div><b>74 days</b></div><div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>5 to 49 homes</span><div class="tr"><i style="width: 48%;"></i></div><b>104 days</b></div><div style="grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto;"><span>50 or more homes</span><div class="tr"><i style="width: 100%;"></i></div><b>216 days</b></div></div></section>
 <p class="embf"><a href="/progress/homes/#homes-timelines">Shape Chicago · Progress › Homes</a> · Permits through Dec. 22, 2026, updated every morning · teardowns through Dec. 18<br>Sources: City of Chicago building permits (new construction, demolition and renovation); City of Chicago 2013 building footprints; Census Building Permits Survey; 2020 Census housing counts by block; City of Chicago ADU pre-approval applications and shared housing registrations. Not affiliated with the City of Chicago.</p>
 </main>
 <script>
 /* "In N days" on the decisions coming up */
 /* ward maps: point at or tap a ward (or a ward in the lists beside it) */
-document.querySelectorAll(".mapr").forEach(box => {
+document.querySelectorAll(".mapr").forEach(mp => { const box = mp.closest(".beat") || mp.closest(".card") || mp;
   const info = box.querySelector(".winfo"), svg = box.querySelector(".wmap"); if (!svg) return; let pinned = null;
   const show = w => { const p = svg.querySelector('path[data-w="' + w + '"]'); if (!p) return;
     svg.querySelectorAll("path.on").forEach(e => e.classList.remove("on")); box.querySelectorAll(".hb .on").forEach(e => e.classList.remove("on"));
@@ -38,6 +38,8 @@ document.querySelectorAll("ol.dl li[data-date]").forEach((e, i, all) => { const 
   const Z = [...document.querySelectorAll(".zmap [data-z]")], mark = () => Z.forEach(p => { const on = p.dataset.z === sel.value; p.classList.toggle("on", on); if (on) p.parentNode.appendChild(p); }); let tap = null;
   Z.forEach(p => { const go = () => { sel.value = p.dataset.z; show(); mark(); }; p.addEventListener("click", go); p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); });
   sel.addEventListener("change", () => { show(); mark(); }); show(); mark(); })();
+/* two ways to see one chart */
+document.querySelectorAll(".tog").forEach(t => t.querySelectorAll(".sc-seg button").forEach(b => b.addEventListener("click", () => { t.querySelectorAll(".sc-seg button").forEach(x => x.setAttribute("aria-checked", String(x === b))); t.querySelectorAll("[data-v]").forEach(v => v.hidden = v.dataset.v !== b.dataset.k); })));
 /* Embed: copy an iframe or a link for this chart */
 document.querySelectorAll(".embb").forEach(b => b.addEventListener("click", () => {
   const id = b.dataset.emb, card = b.closest(".card"), src = location.origin + "/embed/" + id + "/", h = Math.max(320, Math.round(card.offsetHeight + 70));
