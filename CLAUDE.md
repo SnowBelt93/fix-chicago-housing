@@ -4,7 +4,7 @@ A free, browser-based game on a real 3D model of Chicago's ~485,000 buildings. P
 
 **Goals, in order:** teach people the real causes of the housing crisis, let them try to fix it, and make it fun. It's a for-fun project, not a policy tool. It must never feel bloated.
 
-**Owner:** Kyle (urban planner / housing finance background; doesn't code; directs Claude to build).
+**Owner:** not named here (urban planner / housing finance background; doesn't code; directs Claude to build).
 
 **Live version:** a private claude.ai artifact at https://claude.ai/artifact/XHPMwjqFSW9C4Rbmg8Xe81. Republishing needs the claude.ai Artifact tool. Otherwise host the folder anywhere static: it's plain HTML plus data files, with no build step.
 
@@ -13,11 +13,11 @@ A free, browser-based game on a real 3D model of Chicago's ~485,000 buildings. P
 - **Name:** "Fix Chicago Housing."
 - **Voice:** witty, a little edgy, mild language at most. Myth cards and public comments carry the humor; numbers stay straight and sourced.
 - **Devices:** phone and desktop equally.
-- **Look:** "City Hall" only (Kyle picked it over Ballpark Scoreboard and Lakefront at Night). It's a civic look inspired by chicago.gov: nav blue #2b5da0, flag blue #41b6e6, red six-point stars #e4002b, blue score band, Big Shoulders Display + Public Sans + Source Serif 4. Guardrails: no city seal, logo or "official" banner, and the line "Not affiliated with the City of Chicago." stays visible. The old "Playful" look and Style button are gone (`setLook("model")` is still called once to set legend colors). The three prototypes live in a claude.ai design canvas: https://claude.ai/artifact/HnniCGdUrGZfhKYKB7qgAR (artboard "Main" = A).
+- **Look:** "City Hall" only (the owner picked it over Ballpark Scoreboard and Lakefront at Night). It's a civic look inspired by chicago.gov: nav blue #2b5da0, flag blue #41b6e6, red six-point stars #e4002b, blue score band, Big Shoulders Display + Public Sans + Source Serif 4. Guardrails: no city seal, logo or "official" banner, and the line "Not affiliated with the City of Chicago." stays visible. The old "Playful" look and Style button are gone (`setLook("model")` is still called once to set legend colors). The three prototypes live in a claude.ai design canvas: https://claude.ai/artifact/HnniCGdUrGZfhKYKB7qgAR (artboard "Main" = A).
 - **Citations:** every number in the game is either linked to a source or listed under "Game assumptions (not measured)" in The math tab. Keep it that way: no new number without a link or an assumption label.
 - **Accounts:** none. Saving is browser storage plus share links and plan codes that encode the whole plan.
 - **Not included, on purpose:**
-  - A transfer tax / "mansion tax" as a pro-housing lever (Kyle: shown to reduce development, as in LA). Since Oct 12, 2026 it appears only in "Ones that cut supply," as an example of what not to do.
+  - A transfer tax / "mansion tax" as a pro-housing lever (owner: shown to reduce development, as in LA). Since Oct 12, 2026 it appears only in "Ones that cut supply," as an example of what not to do.
   - Per-lot developer pro formas. They would look precise and be wrong lot by lot. The single illustrative interest-rate card on the results screen replaces them.
   - Leaderboards.
 - **Anti-bloat:** the main screen stays map + goal meter + simulate button. Everything else is progressive.
