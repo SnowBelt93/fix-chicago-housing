@@ -1,0 +1,22 @@
+# What the campaign sites for mayor talk about, and what changed (tools/mayor/watch.py). Daily. Counts and fingerprints only, no text.
+name: Mayor sites
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 11 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/mayor/watch.py', '.github/workflows/mayor-watch.yml']
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/mayor/watch.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/raw/mayor && git commit -m "Update campaign site counts" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done; exit 1
