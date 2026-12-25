@@ -480,11 +480,11 @@ def slip(name, y, zs, make, up, T, o, drop):
     n = part(name, new(make), (0, y, zs)); L_, R_ = px(-30, y, zs), px(30, y, zs)
     item(k="run", s=n, a=rnd(px(0, y, zs)), v=rnd(vec(0, 0, 1)), K=[[0, up], [T * .17, drop * .16, "out"], [T * .27, drop * .16], [T * .48, -drop, "io"], [T, -drop]], T=T, o=o, f=[up * .55, up], c=[rnd(L_), rnd(R_), (R_[0], -400), (L_[0], -400)], up=px(0, y, zs + up * .8 + drop)[1])
 def a_mayor():
-    slip("bal", 1.4, 11.68, lambda: M.ballot(0, 1.4, 11.68, 7.6, 8.6), 9, 4.4, 1.4, 9.4)
+    slip("bal", 1.4, 11.68, lambda: M.ballot(0, 1.4, 11.68, 7.6, 8.6), 4.5, 4.4, 1.4, 9.4)
     walkers(-9.6, 23.2, 4, seed=2, z=.13); walkers(-6.6, 23.2, 3, seed=5, z=.13)
     E["items"].append(E["items"].pop(0))
 def mayor_cam(fitted=None): return street_cam(fitted, target=(0, 0, 3), elev=23, azim=-66, sun=(48, -25))
-TOPS["mayor"] = top("mayor", mayor, a_mayor, ps=2.3, cam=mayor_cam, size=(1240, 760))
+TOPS["mayor"] = top("mayor", mayor, a_mayor, ps=2.3, cam=mayor_cam, size=(1240, 900))
 def frames(sets, c, T, order=None, pre="q", samples=20):
     """Hand-made frames: each set is a list of objects, drawn one after another at the same spot."""
     N = []; q = px(*c); al = {o for S in sets for o in S}
@@ -544,11 +544,11 @@ def i_msplit():
 def i_mfund():
     g = mat("#f0b323", rough=.35, metal=.35)
     def c(): o = M.cyl(0, 0, 5.7, 1.0, .32, g, verts=32, bevel=.03); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, 0, 6.7)
-    slip("coin", 0, 5.68, c, 4.2, 3.2, .6, 2.3)
+    slip("coin", 0, 5.68, c, 2.6, 3.2, .6, 2.3)
 def i_mvote():
     for o in pick(-1.6, 1.6, -.3, .3, 4.5, 8):
         if bb(o)[4] - bb(o)[1] < .3 and bb(o)[5] > 5.32: o.hide_render = True
-    slip("bal", 0, 5.3, lambda: M.ballot(0, 0, 5.3), 4.4, 4.2, 1.2, 3.8)
+    slip("bal", 0, 5.3, lambda: M.ballot(0, 0, 5.3), 2, 4.2, 1.2, 3.8)
 ICONS.update({k: icon(k, M.ICONS[k], a) for k, a in dict(m_police=i_mpolice, m_care=i_mcare, m_school=i_mschool, m_globe=i_mglobe, m_water=i_mwater, q_shot=i_qshot, q_cops=i_qcops, q_head=i_qhead, q_flats=i_qflats, m_vs=i_mvs, m_split=i_msplit, m_fund=i_mfund, m_vote=i_mvote).items()})
 
 if __name__ == "__main__":

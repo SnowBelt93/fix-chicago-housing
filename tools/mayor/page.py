@@ -65,7 +65,7 @@ open(P('mayor', 'index.html'), 'w').write(f'''<!doctype html>
 <body class="my">
 {header}
 <main class="sc-main">
-<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Race for mayor</p><h1>{T}</h1><p class="sc-lede">Fourteen people, one election on Feb. 23.</p></div><img class="sc-pgart" src="/shape/art/mayor.webp" width="1207" height="666" alt="A ballot box between two voting booths"></div>
+<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Race for mayor</p><h1>{T}</h1><p class="sc-lede">Fourteen people, one election on Feb. 23.</p></div><img class="sc-pgart" src="/shape/art/mayor.webp" width="1207" height="731" alt="A ballot box between two voting booths"></div>
 
 {SPLIT}
 
