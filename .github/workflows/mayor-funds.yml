@@ -1,4 +1,5 @@
-# Campaign money for the race for mayor (tools/mayor/funds.py). Totals by type only: no donor names are stored or printed.
+# Campaign money for the race for mayor (tools/mayor/funds.py). Unions, businesses and political groups are named; people never are.
+# Then tools/mayor/cityhall.py looks those named givers up in the city's contracts, lobbying and zoning files.
 name: Mayor funds
 on:
   workflow_dispatch:
@@ -6,16 +7,24 @@ on:
     - cron: '17 12 * * *'
   push:
     branches: [main]
-    paths: ['tools/mayor/funds.py', '.github/workflows/mayor-funds.yml']
+    paths: ['tools/mayor/funds.py', 'tools/mayor/cityhall.py', '.github/workflows/mayor-funds.yml']
 permissions:
   contents: write
 jobs:
   funds:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: timeout 400 python3 tools/mayor/funds.py
+      # Zoning applications name private people, so their texts stay in this cache and never reach the repo.
+      - uses: actions/cache/restore@v4
+        with:
+          path: tools/raw/tracker/elms_text
+          key: elms-text-none
+          restore-keys: elms-text-
+      - run: timeout 1200 python3 tools/mayor/cityhall.py
+      - run: rm -rf tools/raw/tracker/elms_text
       - run: |
           git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/raw/mayor && git commit -m "Update campaign money totals" || exit 0

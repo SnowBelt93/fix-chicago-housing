@@ -73,6 +73,15 @@ for r in D['rows']:
     elif c == 'ind': WORK[w][str(val(r, 'industry'))] += a; GEO[w][str(val(r, 'geo'))] += a; CNT[w]['pe'].add(val(r, 'donor_id'))
     elif c == 'self': OWN[w]['self'] += a
     elif c == 'loan': n = str(val(r, 'donor')); OWN[w][clean(n) if str(val(r, 'sub')) == 'biz' and not named_after_person(n) else '?biz' if str(val(r, 'sub')) == 'biz' else '?'] += a
+ZIP = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, set()]))      # gifts from people by Chicago ZIP code; a ZIP code with fewer than FEW givers to a person is folded into 'few', so no sum points at anyone
+FEW = 5
+for r in D['rows']:
+    if str(val(r, 'date')) < SINCE or str(val(r, 'cat')) != 'ind': continue
+    w, z = who.get(str(val(r, 'cand'))), str(val(r, 'zip') or '')[:5]; a = float(val(r, 'amt') or 0)
+    if str(val(r, 'geo')) != 'Chicago': continue
+    for k in (w, 'all'): ZIP[k][z if re.match(r'60[67]\d\d$', z) else '?'][0] += a; ZIP[k][z if re.match(r'60[67]\d\d$', z) else '?'][1].add(val(r, 'donor_id'))
+zips = {k: dict({z: [round(a), len(g)] for z, (a, g) in v.items() if z != '?' and len(g) >= FEW}, few=[round(sum(a for z, (a, g) in v.items() if z == '?' or len(g) < FEW)), sum(len(g) for z, (a, g) in v.items() if z == '?' or len(g) < FEW)]) for k, v in ZIP.items()}
+print('ZIP codes', {k: (len(v) - 1, v['few']) for k, v in zips.items()}); print('ALLZIP', sorted(zips['all'].items(), key=lambda x: -x[1][0])[:15])
 orgs = [[k, n, {w: round(v) for w, v in c.items()}] for (k, n), c in ORG.items() if sum(c.values()) >= 2500]; orgs.sort(key=lambda o: -sum(o[2].values()))
 print('organizations named', len(orgs), {k: (sum(o[0] == k for o in orgs), round(sum(sum(o[2].values()) for o in orgs if o[0] == k))) for k in ('un', 'bz', 'ot')}, 'businesses counted but not named', len(hid), round(sum(hid.values())))
 print('NAMED', [(o[0], o[1], sum(o[2].values())) for o in orgs if sum(o[2].values()) >= 6000])
@@ -81,6 +90,6 @@ for m in KEYS:
     q = re.search(r'[A-Z][\w.]* ' + m.capitalize() + r'(?: \(i\))? \$([\d,]+\.\d\d)', x)
     if q: SUN[m] = round(float(q.group(1).replace(',', '')))
 now = datetime.now(timezone(timedelta(hours=-6))).strftime('%Y-%m-%d')
-R = dict(date=now, since=SINCE, last=last, c={m: dict(total=round(sum(S[m].values())), **{k: round(S[m][k]) for k in ('small', 'people', 'own', 'loan', 'union', 'biz', 'other')}, moved=round(M[m]), givers=len(N[m])) for m in KEYS}, check=SUN, unnamed={m: round(HID[m]) for m in KEYS}, orgs=orgs, count={m: {k: len(v) for k, v in CNT[m].items()} for m in KEYS}, work={m: {k: round(v) for k, v in WORK[m].most_common()} for m in KEYS}, place={m: {k: round(v) for k, v in GEO[m].most_common()} for m in KEYS}, own={m: {k: round(v) for k, v in OWN[m].most_common()} for m in KEYS})
+R = dict(date=now, since=SINCE, last=last, c={m: dict(total=round(sum(S[m].values())), **{k: round(S[m][k]) for k in ('small', 'people', 'own', 'loan', 'union', 'biz', 'other')}, moved=round(M[m]), givers=len(N[m])) for m in KEYS}, check=SUN, zips=zips, unnamed={m: round(HID[m]) for m in KEYS}, orgs=orgs, count={m: {k: len(v) for k, v in CNT[m].items()} for m in KEYS}, work={m: {k: round(v) for k, v in WORK[m].most_common()} for m in KEYS}, place={m: {k: round(v) for k, v in GEO[m].most_common()} for m in KEYS}, own={m: {k: round(v) for k, v in OWN[m].most_common()} for m in KEYS})
 for m, v in R['c'].items(): print(m, v, 'state site:', SUN.get(m))
 os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(R, open(OUT, 'w'), separators=(',', ':'))
