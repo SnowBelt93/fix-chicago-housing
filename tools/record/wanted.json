@@ -123,5 +123,20 @@
 "name": "TIF-funded projects with affordable homes and dates, without developer names",
 "save_as": "tif_projects",
 "select": "id,project_name,address,ward,community_area,tif_district,approved_amount,total_project_cost,affordable_units,cdc_date,coc_date,tif_subsidy_percentage,latitude,longitude"
+},
+{
+"id": "ydr8-5enu",
+"name": "Building permits on existing buildings since 2015, no contacts or descriptions (house resale story)",
+"save_as": "permits_existing",
+"select": "permit_type,work_type,issue_date,reported_cost,pin_list,street_number,street_direction,street_name,latitude,longitude",
+"where": "issue_date >= '2015-01-01' AND permit_type not like '%SIGN%' AND permit_type not like '%NEW CONSTRUCTION%' AND permit_type not like '%SCAFFOLD%' AND permit_type not like '%ELEVATOR%'"
+},
+{
+"id": "22u3-xenr",
+"name": "Building violations since 2017, counted by address and day, no comments or inspectors (house resale story)",
+"save_as": "violations_days",
+"select": "violation_date,address,latitude,longitude,count(*) as n",
+"where": "violation_date >= '2017-01-01'",
+"group": "violation_date,address,latitude,longitude"
 }
 ]
