@@ -91,24 +91,28 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 #facts{list-style:none;margin:18px 0 0;padding:0}#facts li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--sc-line)}
 #facts b{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums}#facts span{font-size:14.5px;line-height:1.4;color:var(--sc-ink2)}#facts em{display:block;font-style:normal;color:var(--sc-mute)}
 .wact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13.5px;color:var(--sc-mute);align-items:center}
-.wmapw{position:relative;border-radius:18px;box-shadow:var(--sc-shadow2);min-height:600px;background:#e7ebe6;overflow:hidden}
-#map{position:absolute;inset:0}#map svg{display:block;width:100%;height:100%;max-width:none}
+.wmapw{position:relative;border-radius:18px;box-shadow:var(--sc-shadow2);min-height:680px;background:#e7ebe6;overflow:hidden;display:flex;flex-direction:column}
+#map{position:relative;flex:1 1 auto;min-height:0}#map svg{position:absolute;inset:0}#map svg{display:block;width:100%;height:100%;max-width:none}
 #map .bs path{vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}#map .bs .city{fill:#fbfaf6}#map .bs .lake{fill:#bfdcec}#map .bs .park{fill:#c3dfb4}#map .bs .riv{stroke:#8fc3de;stroke-width:5}#map .bs .ms{stroke:#d9d5c8;stroke-width:2.4}#map .bs .xw{stroke:#e0b45c;stroke-width:5}#map .bs .xw.in{stroke:#ffe3a1;stroke-width:3}.noward #map .bs :is(.riv,.xw){stroke-width:2.6}.noward #map .bs .xw.in{stroke-width:1.4}.noward #map .bs .ms{stroke-width:1}
 #map path.w{fill:#fff;fill-opacity:0;stroke:#8e9aa6;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .2s}#map path.w:hover{fill:#2b5da0;fill-opacity:.18}.noward #map path.w{stroke:#6d7b89}
 #map .st circle{pointer-events:none}#map .st text,#map .up text{font-family:var(--sc-font);font-weight:500;pointer-events:none}#map .up,#map .up *{pointer-events:none}#map .up .d{cursor:default;pointer-events:auto}
-#mapall[hidden]{display:none !important}#mapall{position:absolute;right:20px;top:20px}
-#mapyr{position:absolute;left:20px;top:22px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--sc-ink);opacity:0;transition:opacity .3s;font-variant-numeric:tabular-nums}#mapyr.on{opacity:1}
-#mapk{position:absolute;left:20px;bottom:14px;right:20px;margin:0;font-size:13px;color:var(--sc-ink2)}
-.rackw{background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:20px 22px}.rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:18px}.rh h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.015em}
-#rackBy{display:flex;flex-wrap:wrap;gap:8px}
-.rack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:26px 18px}.rk{all:unset;box-sizing:border-box;cursor:pointer;min-width:0}
-.rk svg{display:block;width:100%;aspect-ratio:1/1;height:auto}.rk svg path{transition:fill .15s}.rk span{display:block;margin-top:8px;font-size:13.5px;color:var(--sc-ink2);font-variant-numeric:tabular-nums;line-height:1.3}.rk span b{display:block;font-size:14px;font-weight:600;color:var(--sc-ink)}.rk:hover svg path{fill:#e4002b}.rk:focus-visible{outline:3px solid var(--sc-navy);outline-offset:4px}.rk.me span b{color:#e4002b}
+#mapall[hidden]{display:none !important}
+#mapyr{position:absolute;left:20px;top:72px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--sc-ink);opacity:0;transition:opacity .3s;font-variant-numeric:tabular-nums}#mapyr.on{opacity:1}
+#mapk{flex:none;margin:0;padding:11px 18px 12px;font-size:13.5px;line-height:1.45;color:var(--sc-ink2);background:#fff;border-top:1px solid var(--sc-line)}
+.rackw{background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:4px 22px}
+.rackw .tfold{margin:0;border:0}.rackw .tfold > summary{color:var(--sc-ink)}
+/* the map's own filters: what the shading and the dots show */
+.mtop{position:absolute;z-index:2;left:16px;right:16px;top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none}.mtop > *{pointer-events:auto}#rackBy{display:flex;flex-wrap:wrap;gap:8px}#rackBy button{box-shadow:0 1px 4px rgba(20,30,50,.16)}html body #rackBy button .x{color:inherit !important;font:inherit !important;opacity:1}
+#map .lb text{font-family:var(--sc-font);font-weight:600;pointer-events:none;text-anchor:middle}
+#maptip{position:absolute;z-index:3;margin:0;padding:7px 11px;background:var(--sc-ink);color:#fff;border-radius:9px;font-size:13.5px;line-height:1.35;pointer-events:none;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}#maptip[hidden]{display:none}#maptip b{display:block}
+.kk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.kk i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}.kk .rp{display:inline-flex;align-items:center;gap:7px}.kk .rp s{display:block;width:26px;height:11px;text-decoration:none}.kk .rp s:first-of-type{border-radius:5px 0 0 5px}.kk .rp s:last-of-type{border-radius:0 5px 5px 0}.kk .rp span{display:flex}
 .tfold{margin-top:20px;border-top:1px solid var(--sc-line)}.tfold > summary{padding:14px 0;font-size:15px;font-weight:600;color:var(--sc-ink2);cursor:pointer}.tfold .wrap{padding:0}
 .noward #rackCard{order:1}.noward #calCard{order:2}.noward [data-ad],.noward #srcs{order:3}
 .shpic{display:block;width:100%;height:auto;border:1px solid var(--sc-line)}
-@media (max-width:1080px){.rack{grid-template-columns:repeat(7,minmax(0,1fr))}.wtop{grid-template-columns:320px minmax(0,1fr);gap:14px}}
-@media (max-width:800px){.wtop{grid-template-columns:minmax(0,1fr);gap:14px}.wtop h1{font-size:38px}.wmapw{min-height:0;height:min(100vw,480px)}.find select{flex:0 0 136px}.find #geo{flex:1 1 auto}.find input{flex:1 1 100%;order:3}#map{bottom:52px}#mapk{left:0;right:0;bottom:0;height:52px;box-sizing:border-box;padding:9px 16px 0;background:#fff;line-height:1.35}}
-@media (max-width:620px){.rack{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px}.rk span{font-size:12px;margin-top:5px}.wact .sc-btn{flex:1 1 auto}}
+@media (max-width:1080px){.wtop{grid-template-columns:320px minmax(0,1fr);gap:14px}}
+@media (max-width:800px){.wtop{grid-template-columns:minmax(0,1fr);gap:14px}.wtop h1{font-size:38px}.wmapw{min-height:0;height:auto;display:flex;flex-direction:column;background:#fff}.mtop{position:static;inset:auto;padding:14px 14px 12px}#map{flex:none;height:min(112vw,560px);background:#e7ebe6}#mapk{border:0}.find select{flex:0 0 136px}.find #geo{flex:1 1 auto}.find input{flex:1 1 100%;order:3}#mapyr{top:76px}}
+@media (max-width:620px){.wact .sc-btn{flex:1 1 auto}}
+@media (max-width:520px){.mtop{padding:12px 12px 10px;gap:6px;flex-wrap:nowrap}#rackBy{gap:6px;flex-wrap:nowrap}html body #rackBy button{padding:0 11px;font-size:13px}#rackBy .x{display:none}.mtop{position:relative;inset:auto}#mapall{position:absolute;right:12px;top:64px;padding:0 12px !important;font-size:13px !important;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -132,7 +136,9 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
       <ul id="facts"></ul>
       <div class="wact wardonly"><button class="sc-btn" type="button" id="followBtn">Follow this ward</button><button class="sc-btn" type="button" id="shareBtn">Share</button><span id="followNote"></span></div>
     </div>
-    <div class="wmapw" id="mapbox"><div id="map"></div><span id="mapyr" aria-hidden="true"></span><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button><p id="mapk"></p></div>
+    <div class="wmapw" id="mapbox">
+      <div class="mtop"><div class="chips" id="rackBy" role="radiogroup" aria-label="What the map shows"><button type="button" role="radio" aria-checked="true" data-k="homes">New homes</button><button type="button" role="radio" aria-checked="false" data-k="aff" aria-label="Affordable homes">Affordable<span class="x"> homes</span></button><button type="button" role="radio" aria-checked="false" data-k="n" aria-label="Zoning changes">Zoning<span class="x"> changes</span></button></div><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button></div>
+      <div id="map"></div><span id="mapyr" aria-hidden="true"></span><p id="maptip" hidden></p><div id="mapk"></div></div>
   </section>
   <section class="card sc-beat wardonly" id="votesCard">
     <div class="btx"><h2 id="vH">How your alderperson votes</h2><p class="say" id="vS"></p><p class="bacts"><button type="button" data-i="votes">About these votes</button></p></div>
@@ -154,11 +160,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
     <ul class="cal" id="cal"></ul>
     <div class="subcal"><span>Get every meeting in your own calendar. It updates itself.</span><a class="sc-btn" id="calApple" href="/api/calendar.ics">Apple or Outlook</a><a class="sc-btn" id="calGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
   </section>
-  <section class="rackw" id="rackCard">
-    <div class="rh"><h2>All 50 wards <button class="ib" data-i="nums" aria-label="About these numbers">i</button></h2><div class="chips" id="rackBy" role="radiogroup" aria-label="What to compare"><button type="button" role="radio" aria-checked="true" data-k="homes">New homes</button><button type="button" role="radio" aria-checked="false" data-k="aff">Affordable homes</button><button type="button" role="radio" aria-checked="false" data-k="n">Zoning changes</button></div></div>
-    <div class="rack" id="rack"></div>
-    <details class="tfold"><summary>Compare them in a table</summary><div class="wrap"><table class="all" id="all"></table></div></details>
-  </section>
+  <section class="rackw" id="rackCard"><details class="tfold"><summary>Compare all 50 wards in a table</summary><div class="wrap"><table class="all" id="all"></table></div></details></section>
   <div data-ad="wards"></div>
   <p class="fine" id="srcs"></p>
 </main>
@@ -197,23 +199,24 @@ function wmap(){
     WM.d = {}; WM.bb = {}; WM.q = {};
     for (const [w, rs] of rings){ const Q = rs.map(r => r.map(WM.P)), all = Q.flat(), xs = all.map(p => p[0]), ys = all.map(p => p[1]); WM.q[w] = Q;
       WM.d[w] = Q.map(r => "M" + r.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join("L") + "Z").join(""); WM.bb[w] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
-    box.innerHTML = `<svg aria-hidden="true"><g class="bs"></g><g class="ws">${rings.map(([w]) => `<path class="w" d="${WM.d[w]}" data-w="${w}"><title>Ward ${w}</title></path>`).join("")}</g><g class="st"></g><g class="up"></g><g class="st nm"></g></svg>`;
-    WM.svg = box.firstChild; box.querySelectorAll("path.w").forEach(p => p.onclick = () => go(+p.dataset.w));
+    box.innerHTML = `<svg aria-hidden="true"><g class="bs"></g><g class="ws">${rings.map(([w]) => `<path class="w" d="${WM.d[w]}" data-w="${w}"><title>Ward ${w}</title></path>`).join("")}</g><g class="lb"></g><g class="st"></g><g class="up"></g><g class="st nm"></g></svg>`;
+    WM.svg = box.firstChild; box.querySelectorAll("path.w").forEach(p => { p.onclick = () => go(+p.dataset.w); p.onpointermove = e => tip(e, +p.dataset.w); p.onpointerleave = () => tip(); p.querySelector("title").remove(); });
     base(); WM.vb = city(); setVB(WM.vb);
-    let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; WM.vb = W && WM.on ? view(W) : city(); setVB(WM.vb); if (WM.on) streets(W, true); });
+    let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; WM.vb = W && WM.on ? view(W) : city(); setVB(WM.vb); if (WM.on) streets(W, true); else shade(); });
   }
   const run = ++wmRun, up = box.querySelector(".up"), st = box.querySelectorAll(".st"); $("mapyr").classList.remove("on"); $("mapk").textContent = "";
-  $("mapall").hidden = !W; WM.on = !!W; st.forEach(g => { g.innerHTML = ""; });
-  if (!W){ up.innerHTML = ""; fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; return; }
+  $("mapall").hidden = !W; WM.on = !!W; WM.at = 0; st.forEach(g => { g.innerHTML = ""; });
+  if (!W){ up.innerHTML = ""; fly(city(), run); shade(); return; }
+  shade();
   const v = view(W);
   /* the ward keeps its streets and parks in full color; the wards around it fade back */
   const od = edge(W); up.innerHTML = `<path d="M-900-900H1500V1500H-900Z${od}" fill="#eef1f4" fill-opacity=".72" fill-rule="evenodd"/><path d="${od}" fill="none" stroke="#2b5da0" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g class="ds"></g>`;
-  fly(v, run, null, () => { streets(W); land(W, run, up.querySelector(".ds")); });
+  fly(v, run, null, () => { WM.at = W; streets(W); land(W, run, up.querySelector(".ds")); });
   if (!STILL) document.querySelectorAll("#votes .vote").forEach((r, i) => { r.animate([{opacity: 0, transform: "translateX(18px)"}, {opacity: 1, transform: "none"}], {duration: 420, delay: 250 + i * 55, easing: "cubic-bezier(.22,.8,.24,1)", fill: "backwards"});
     r.querySelector(".v").animate([{transform: "scale(.4)", opacity: 0}, {transform: "scale(1.08)", opacity: 1, offset: .7}, {transform: "none", opacity: 1}], {duration: 380, delay: 480 + i * 55, fill: "backwards"}); });
 }
 function fitVB([x0, y0, x1, y1], pad){ const r = $("map").clientWidth / $("map").clientHeight || 1; let w = (x1 - x0) * pad, h = (y1 - y0) * pad; if (w / h < r) w = h * r; else h = w / r; return [(x0 + x1 - w) / 2, (y0 + y1 - h) / 2, w, h]; }
-const shift = (v, x, y) => [v[0] + v[2] * x, v[1] + v[3] * y, v[2], v[3]], city = () => fitVB([0, 0, 300, WM.H], 1.08), view = w => fitVB(WM.bb[w], 1.32),
+const shift = (v, x, y) => [v[0] + v[2] * x, v[1] + v[3] * y, v[2], v[3]], city = () => { const t = innerWidth > 800 ? 74 / $("map").clientHeight : .02; return fitVB([0, -WM.H * t / (1 - t), 300, WM.H * 1.02], 1.04); }, view = w => fitVB(WM.bb[w], 1.32),
   setVB = v => WM.svg.setAttribute("viewBox", v.map(x => x.toFixed(3)).join(" "));
 function fly(to, run, step, done){
   const a = WM.vb.slice(), t0 = performance.now(), D = STILL ? 0 : 950;
@@ -246,18 +249,51 @@ function streets(w, still){                         /* main streets for bearings
   nm.innerHTML = names;
   if (!STILL && !still) [g, nm].forEach(e => e.animate([{opacity: 0}, {opacity: 1}], {duration: 400}));
 }
-function land(w, run, g){                     /* each new building lands in the order it was permitted, with the year ticking by */
-  if (!PTS || !G) return; const me = G.find(x => x.ward === w), v = view(w), h = v[3] * .014, pts = PTS.filter(p => p[3] >= SINCE && me.polys.some(q => inPoly(p[0], p[1], q))).sort((a, b) => a[3] - b[3] || b[2] - a[2]);
-  if (!pts.length){ $("mapk").textContent = "No new buildings permitted here since 2023."; return; }
-  const R = n => v[2] * Math.min(.045, .0065 + .0032 * Math.sqrt(n)), D = STILL ? 0 : 1900, yrs = [...new Set(pts.map(p => p[3]))], yr = $("mapyr");
-  g.innerHTML = [...pts].map((p, i) => { const [x, y] = WM.P(p); return `<circle class="d" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R(p[2]).toFixed(3)}" fill="#2b5da0" fill-opacity=".85" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"><title>${p[2].toLocaleString("en-US")} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}</title></circle>`; }).join("");
-  if (!STILL){ [...g.children].forEach((c, i) => { const [x, y] = [c.getAttribute("cx"), c.getAttribute("cy")]; c.style.transformBox = "view-box"; c.style.transformOrigin = `${x}px ${y}px`; const at = (yrs.indexOf(pts[i][3]) + (i - pts.findIndex(p => p[3] === pts[i][3])) / pts.filter(p => p[3] === pts[i][3]).length) / yrs.length * D;
-      c.animate([{transform: `translateY(${-v[3] * .05}px) scale(.2)`, opacity: 0}, {transform: "translateY(0) scale(1.15)", opacity: 1, offset: .75}, {transform: "none", opacity: 1}], {duration: 360, delay: at, easing: "ease-out", fill: "backwards"}); });
-    yr.classList.add("on"); yrs.forEach((y, i) => setTimeout(() => { if (run === wmRun) yr.textContent = y; }, i * D / yrs.length)); setTimeout(() => { if (run === wmRun) yr.classList.remove("on"); }, D + 900); }
-  $("mapk").textContent = "Each dot is a building permitted since 2023. Bigger dots have more homes.";
+/* what the map shows. Whole city: the wards shaded by the picked number. One ward: a dot for each building or zoning change behind it. */
+let BY = "homes", ZP = null, AFFR = null;
+const UNIT = {homes: ["homes permitted since 2023", "New homes permitted since 2023"], aff: ["affordable homes on the city’s list", "Affordable homes on the city’s list"], n: ["zoning changes this term", "Zoning changes passed since May 2023"]},
+  STEP = ["--sc-m1", "--sc-m2", "--sc-m3", "--sc-m4", "--sc-m5"].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+function cuts(k){ const v = D.wards.map(NUM[k]).sort((a, b) => a - b); return [10, 20, 30, 40].map(i => v[i]); }
+const stepOf = (v, c) => c.filter(x => v >= x).length;
+function shade(){
+  if (!WM.svg || !D) return; const city_ = !WM.on, c = cuts(BY), lb = $("map").querySelector(".lb");
+  $("map").querySelectorAll("path.w").forEach(p => { const v = NUM[BY](D.wards[p.dataset.w - 1]); p.style.fill = city_ ? STEP[stepOf(v, c)] : ""; p.style.fillOpacity = city_ ? .9 : ""; p.style.stroke = city_ ? "#fff" : ""; });
+  if (!city_){ lb.innerHTML = ""; return; }
+  const u = city()[2] / $("map").clientWidth, ph = innerWidth <= 800, fs = (ph ? 10.5 : 13) * u;
+  lb.innerHTML = D.wards.map(w => { const p = mid(w.w), s = stepOf(NUM[BY](w), c); if (p[2] < fs * .62) return ""; return `<text x="${p[0].toFixed(2)}" y="${(p[1] + fs * .35).toFixed(2)}" font-size="${fs.toFixed(2)}" fill="${s > 1 ? "#fff" : "#1a1d21"}" translate="no">${w.w}</text>`; }).join("");
+  const top = [...D.wards].sort((a, b) => NUM[BY](b) - NUM[BY](a)).slice(0, 3);
+  $("mapk").innerHTML = `<div class="kk"><b>${UNIT[BY][1]}</b><span class="rp">Fewest<span>${STEP.map(x => `<s style="background:${x}"></s>`).join("")}</span>Most</span></div><div>Most: ${top.map(w => `Ward ${w.w} (${N0(NUM[BY](w))})`).join(", ")}. Tap a ward to open it.</div>`;
 }
-$("mapall").onclick = () => { WM.on = false; const run = ++wmRun; $("mapall").hidden = true; $("map").querySelectorAll(".st").forEach(g => { g.innerHTML = ""; }); const d = $("map").querySelector(".ds"); if (d) d.innerHTML = ""; $("mapyr").classList.remove("on"); fly(city(), run); $("mapk").textContent = "Tap a ward to open it."; };
-fetch("/tracker/data.json").then(r => r.json()).then(t => { PTS = t.points; const g = $("map").querySelector(".ds"); if (W && WM.on && g && !g.children.length && WM.vb[2] === view(W)[2]) land(W, wmRun, g); }).catch(() => {});
+/* the roomiest spot inside a ward, for its number */
+const MID = {}; function mid(w){
+  if (MID[w]) return MID[w]; const Q = WM.q[w], [x0, y0, x1, y1] = WM.bb[w], S = Q.flatMap(r => r.map((p, i) => [p, r[(i + 1) % r.length]])); let best = [0, 0, -1];
+  const inside = (x, y) => { let k = false; for (const [a, b] of S) if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) k = !k; return k; };
+  const far = (x, y) => { let d = 1e9; for (const [a, b] of S){ const vx = b[0] - a[0], vy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1))); d = Math.min(d, Math.hypot(x - a[0] - t * vx, y - a[1] - t * vy)); } return d; };
+  const n = 16; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++){ const x = x0 + (x1 - x0) * (i + .5) / n, y = y0 + (y1 - y0) * (j + .5) / n; if (inside(x, y)){ const d = far(x, y); if (d > best[2]) best = [x, y, d]; } }
+  return MID[w] = best; }
+function tip(e, w){ const t = $("maptip"); if (!e || WM.on || e.pointerType === "touch"){ t.hidden = true; return; } const b = $("mapbox").getBoundingClientRect(); t.innerHTML = `<b>Ward ${w}</b>${N0(NUM[BY](D.wards[w - 1]))} ${UNIT[BY][0]}`; t.hidden = false; t.style.left = Math.max(110, Math.min(b.width - 110, e.clientX - b.left)) + "px"; t.style.top = e.clientY - b.top + "px"; }
+function land(w, run, g){                     /* each dot lands in order, with the year ticking by */
+  if (!G || !g) return; const me = G.find(x => x.ward === w), v = view(w), yr = $("mapyr"); let pts, note, key = "";
+  const here = (x, y) => me.polys.some(q => inPoly(x, y, q)), col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  if (BY === "homes"){ if (!PTS) return; pts = PTS.filter(p => p[3] >= SINCE && here(p[0], p[1])).map(p => ({x: p[0], y: p[1], n: p[2], yr: p[3], c: "#2b5da0", t: `${N0(p[2])} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}`})); note = pts.length ? "Each dot is a building permitted since 2023. Bigger dots have more homes." : "No new buildings permitted here since 2023."; }
+  else if (BY === "aff"){ if (!AFFR) return; pts = AFFR.filter(r => here(r[3], r[2])).map(r => ({x: r[3], y: r[2], n: r[0], yr: 0, c: "#2b5da0", t: `${N0(r[0])} affordable ${r[0] === 1 ? "home" : "homes"}`})); note = pts.length ? "Each dot is a building on the city’s affordable housing list. Bigger dots have more affordable homes." : "The city’s list has no affordable buildings here."; }
+  else { if (!ZP) return; const C = {1: "#2b5da0", 0: col("--sc-c-light"), "-1": col("--sc-c-red")}, gray = col("--sc-c-gray"), L = {1: "allowed more homes", 0: "same number of homes", "-1": "allowed fewer homes"};
+    pts = ZP.filter(p => p[2] === w).map(p => ({x: p[0], y: p[1], n: 0, yr: +p[5].slice(0, 4), c: p[3] === null ? gray : C[p[3]], t: `${p[4]}: ${p[3] === null ? "homes not stated" : L[p[3]]}, ${p[5].slice(0, 4)}`})); note = "";
+    key = pts.length ? `<div class="kk"><b>Zoning changes since May 2023</b><span><i style="background:${C[1]}"></i>More homes</span><span><i style="background:${C[0]}"></i>Same</span><span><i style="background:${C["-1"]}"></i>Fewer</span><span><i style="background:${gray}"></i>Not stated</span></div>` : "No zoning changes passed here this term."; }
+  pts.sort((a, b) => a.yr - b.yr || b.n - a.n); $("mapk").innerHTML = key || note; if (!pts.length){ g.innerHTML = ""; return; }
+  const R = n => v[2] * (n ? Math.min(.045, .0065 + .0032 * Math.sqrt(n)) : .0115), T = STILL ? 0 : 1500, yrs = [...new Set(pts.map(p => p.yr))];
+  g.innerHTML = pts.map(p => { const [x, y] = WM.P([p.x, p.y]); return `<circle class="d" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R(p.n).toFixed(3)}" fill="${p.c}" fill-opacity=".88" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"><title>${p.t.replace(/</g, "&lt;")}</title></circle>`; }).join("");
+  if (STILL) return;
+  [...g.children].forEach((c, i) => { c.style.transformBox = "view-box"; c.style.transformOrigin = `${c.getAttribute("cx")}px ${c.getAttribute("cy")}px`;
+    c.animate([{transform: `translateY(${-v[3] * .05}px) scale(.2)`, opacity: 0}, {transform: "translateY(0) scale(1.15)", opacity: 1, offset: .75}, {transform: "none", opacity: 1}], {duration: 360, delay: i / pts.length * T, easing: "ease-out", fill: "backwards"}); });
+  if (yrs[0]){ yr.classList.add("on"); yrs.forEach(y => setTimeout(() => { if (run === wmRun) yr.textContent = y; }, pts.findIndex(p => p.yr === y) / pts.length * T)); setTimeout(() => { if (run === wmRun) yr.classList.remove("on"); }, T + 900); } else yr.classList.remove("on");
+}
+/* late data: redraw whatever is on screen */
+function redo(){ if (!WM.svg || !D) return; shade(); const g = $("map").querySelector(".ds"); if (W && WM.on && g && WM.at === W) land(W, wmRun, g); }
+$("rackBy").querySelectorAll("button").forEach(b => b.onclick = () => { BY = b.dataset.k; $("rackBy").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); redo(); });
+$("mapall").onclick = () => { WM.on = false; WM.at = 0; const run = ++wmRun; $("mapall").hidden = true; $("map").querySelectorAll(".st").forEach(g => { g.innerHTML = ""; }); const d = $("map").querySelector(".ds"); if (d) d.innerHTML = ""; $("mapyr").classList.remove("on"); $("map").querySelector(".up").innerHTML = ""; fly(city(), run); shade(); };
+fetch("/tracker/data.json").then(r => r.json()).then(t => { PTS = t.points; if (BY === "homes") redo(); }).catch(() => {});
+fetch("data/zpts.json").then(r => r.json()).then(z => { ZP = z.p; if (BY === "n") redo(); }).catch(() => {});
 fetch("data/around.json").then(r => r.json()).then(a => { AROUND = a; base(); if (W && WM.on && WM.vb[2] === view(W)[2]) streets(W); }).catch(() => {});
 function go(w){ W = w; try { history.replaceState(null, "", "#" + w); localStorage.setItem("sc-ward", String(w)); } catch (e){} render(); }
 function render(){
@@ -292,13 +328,6 @@ function factList(){
   return F;
 }
 function facts(){ if (!D) return; $("facts").innerHTML = factList().map(([a, b, c]) => `<li><b>${a}</b><span><i style="font-style:normal">${b}</i>${c ? ` <em>${c}</em>` : ""}</span></li>`).join(""); }
-let rackK = "homes";
-function rack(){
-  if (!D || !WM.d) return; const mx = Math.max(...D.wards.map(NUM[rackK]), 1), mix = t => { const a = [214, 226, 243], b = [31, 70, 120]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join()})`; };
-  $("rack").innerHTML = D.wards.map(w => { const [x0, y0, x1, y1] = WM.bb[w.w], z = Math.max(x1 - x0, y1 - y0) * 1.16, v = NUM[rackK](w); return `<button type="button" class="rk${w.w === W ? " me" : ""}" data-w="${w.w}" aria-label="Ward ${w.w}: ${N0(v)}"><svg viewBox="${((x0 + x1 - z) / 2).toFixed(2)} ${((y0 + y1 - z) / 2).toFixed(2)} ${z.toFixed(2)} ${z.toFixed(2)}" aria-hidden="true"><path d="${WM.d[w.w]}" fill="${mix(Math.sqrt(v / mx))}" /></svg><span><b translate="no">${w.w}</b>${N0(v)}</span></button>`; }).join("");
-  $("rack").querySelectorAll(".rk").forEach(b => b.onclick = () => { go(+b.dataset.w); document.querySelector(".wtop").scrollIntoView({behavior: STILL ? "auto" : "smooth"}); });
-}
-$("rackBy").querySelectorAll("button").forEach(b => b.onclick = () => { rackK = b.dataset.k; $("rackBy").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); rack(); });
 /* the map as a picture to share, with the same facts under it */
 async function picture(){
   const c = document.createElement("canvas"), W0 = 1500, H0 = 1000; c.width = W0; c.height = H0; const x = c.getContext("2d"), tx = t => window.scTr ? scTr(t) : t, HM = 720, F0 = (w, s) => `${w} ${s}px "Instrument Sans", system-ui, sans-serif`; try { await document.fonts.load(F0(600, 60)); } catch (e){}
@@ -320,7 +349,7 @@ $("shareBtn").onclick = async () => {
   $("pcS").onclick = async () => { if (phone && navigator.canShare && navigator.canShare({files: [p.file]})){ try { await navigator.share({files: [p.file]}); return; } catch (e){ if (e.name === "AbortError") return; } } const a = document.createElement("a"); a.href = p.url; a.download = p.file.name; a.click(); };
   $("pcC").onclick = async () => { try { await navigator.clipboard.writeText(location.origin + "/wards/#" + W); $("pcC").textContent = "Copied"; } catch (e){ $("pcC").textContent = "Copy failed"; } setTimeout(() => { if ($("pcC")) $("pcC").textContent = "Copy link"; }, 1600); };
 };
-fetch("/tracker/affordable.json").then(r => r.json()).then(a => { AFF = Object.fromEntries(Object.entries(a.wards).map(([w, n]) => [+w, n])); facts(); rack(); if (W && $("facts")) facts(); }).catch(() => {});
+fetch("/tracker/affordable.json").then(r => r.json()).then(a => { AFF = Object.fromEntries(Object.entries(a.wards).map(([w, n]) => [+w, n])); AFFR = a.rows; facts(); redo(); }).catch(() => {});
 function followUI(){
   const f = window.SCWard && SCWard.get() === W, b = $("followBtn");
   b.textContent = f ? "Following Ward " + W : "Follow Ward " + W; b.classList.toggle("primary", f); b.setAttribute("aria-pressed", String(f));
@@ -359,7 +388,6 @@ function renderM(){
 }
 fetch("data/menu.json").then(r => r.json()).then(m => { M = m; if (D) { renderM(); facts(); renderAll(); } }).catch(() => {});
 function renderAll(){
-  rack();
   const cols = [["w", "Ward"], ["name", "Alderperson"], ["n", "Zoning changes this term"], ["up", "Allowed more homes"], ["down", "Allowed fewer homes"], ["homes", "Homes permitted"], ["menu", "Street money committed, 2026"]];
   const rows = D.wards.map(w => { const t = w.z.filter(z => z.d >= "2023-05-15"), ok = t.filter(z => z.hf != null && z.ht != null);
     return {w: w.w, name: w.ald.name.split(",")[0], n: t.length, up: ok.filter(z => z.ht > z.hf).length, down: ok.filter(z => z.ht < z.hf).length, homes: w.permits?.homes || 0, menu: M ? (M.rows.find(x => x[0] === w.w) || [])[2] || 0 : 0}; });

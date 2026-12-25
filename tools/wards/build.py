@@ -241,3 +241,8 @@ if os.path.exists(mp):
     out.sort(key=lambda m: m['d'])
     json.dump({'updated': max((m['d'] for m in out), default=None), 'meetings': out}, open(os.path.join(OUT, 'meetings.json'), 'w'), separators=(',', ':'))
     print('meetings', len(out))
+
+# where each zoning change is, for the ward page's map (wards/data/zpts.json)
+if __name__ == '__main__':
+    import subprocess, sys as _s
+    subprocess.run([_s.executable, os.path.join(ROOT, 'tools', 'wards', 'points.py')], check=False)
