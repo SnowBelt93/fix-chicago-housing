@@ -35,6 +35,10 @@ for c in D['committees'].values():                                              
     w = who.get(c['cand'])
     for p in c['periods']:
         if w and p[0] >= '2023-04-01': S[w]['small'] += float(p[2] or 0)
+CM = collections.Counter()
+for r in D['rows']:
+    if str(val(r, 'date')) >= SINCE and str(val(r, 'cand')) == 'cardenas': CM[(str(val(r, 'comm')), str(val(r, 'cat')), str(val(r, 'date'))[:4])] += float(val(r, 'amt') or 0)
+print('cardenas by committee, type, year', {k: round(v) for k, v in sorted(CM.items())})
 print('moved', {w: dict(v) for w, v in MC.items()})
 h = get('https://illinoissunshine.org/mayoral-races/'); x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h[h.find('Funds Raised'):]))); SUN = {}
 for m in KEYS:
