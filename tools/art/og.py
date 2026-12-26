@@ -1,5 +1,5 @@
 """Link-preview images (1200x630) for each Shape Chicago page: the page's render on the right, its name and one line on the left.
-python3 tools/art/og.py <renders dir> <Instrument Sans .woff dir> [only these keys, comma-separated] → shape/art/og-*.jpg"""
+python3 tools/art/og.py <renders dir, or shape/art for the newer ones> <Instrument Sans .woff dir> [only these keys, comma-separated] → shape/art/og-*.jpg"""
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -17,13 +17,18 @@ PAGES = [
     ("progress", "progress.png", "Progress", "What Chicago built, rezoned and ran, counted from public records and updated daily."),
     ("budget", "budget.png", "Balance the Chicago Budget", "Close the 2027 gap your way: every tax, cut and one-time option, with what it costs you."),
     ("pensions", "pensions.png", "Pay Down Chicago's Pensions", "See what it takes to fill the four city pension funds, and what each path costs."),
-    ("bears", "stadium.png", "Where Should the Bears Play?", "Compare every proposed site on trains, parking, hotels and what's in the way."),
+    ("bears", "bears/soldier.webp", "Where Should the Bears Play?", "Eight sites, five questions: trains, traffic, parking, hotels and neighbors. Then run game day."),
     ("lot", "lot.png", "Zoning and rules", "Look up any Chicago address: what its zoning allows, the rules on it and what sells nearby."),
     ("grants", "grants.png", "Grants and help", "City, county, state and federal programs you might qualify for, and where to apply."),
     ("learn", "zoning.png", "Learn", "Short, hands-on explainers on how Chicago builds homes, runs transit and pays for it."),
     ("news", "news.png", "Chicago planning news", "Headlines on housing, transit and the budget from Chicago outlets, every few hours."),
     ("wards", "wards.png", "Your ward", "Your alderperson's votes, the rezonings and permits in your ward, and meetings coming up."),
     ("two-flats", "tf_empty.png", "What happened to Chicago’s two-flats?", "3,265 came down in ten years. We checked what stands on every lot now."),
+    ("mayor", "race.webp", "Who’s paying for the race for mayor?", "See who gave to each of the 14 candidates, and who also deals with City Hall."),
+    ("stories", "stories/tf_before.webp", "Stories", "Questions we answered ourselves, from the city’s own records."),
+    ("shops", "stories/shops_now.webp", "Why is the shop downstairs empty?", "We checked 350 new buildings. 78 have no business today."),
+    ("approved", "progress/zoning.webp", "The City Council said yes. Then what?", "398 housing plans got a yes. 111 have nothing to show for it."),
+    ("decisions", "progress/decisions.webp", "What’s about to be decided?", "The votes coming up in Chicago, and how to have a say before each one."),
     ("plans", "plans.png", "Plans people made", "Housing, transit, budget and pension plans Chicagoans built and shared."),
 ]
 ONLY = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None

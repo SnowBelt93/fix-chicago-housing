@@ -70,7 +70,7 @@ HTML = f'''<!doctype html>
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{T} · Shape Chicago</title>
 <meta name="description" content="{DESC}">
-<meta property="og:title" content="{T}"><meta property="og:description" content="{DESC}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{T}"><meta property="og:description" content="{DESC}"><meta property="og:type" content="article"><meta property="og:image" content="https://shapechicago.city/shape/art/og-shops.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://shapechicago.city/stories/shops/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
