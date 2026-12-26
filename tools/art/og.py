@@ -24,7 +24,7 @@ PAGES = [
     ("news", "news.png", "Chicago planning news", "Headlines on housing, transit and the budget from Chicago outlets, every few hours."),
     ("wards", "wards.png", "Your ward", "Your alderperson's votes, the rezonings and permits in your ward, and meetings coming up."),
     ("two-flats", "tf_empty.png", "What happened to Chicago’s two-flats?", "3,265 came down in ten years. We checked what stands on every lot now."),
-    ("mayor", "race.webp", "Who’s paying for the race for mayor?", "See who gave to each of the 14 candidates, and who also deals with City Hall."),
+    ("mayor", "mayor.webp", "Who’s running for mayor of Chicago?", "All 14 candidates side by side: background, record, plans, backers and money. And where to vote."),
     ("stories", "stories/tf_before.webp", "Stories", "Questions we answered ourselves, from the city’s own records."),
     ("shops", "stories/shops_now.webp", "Why is the shop downstairs empty?", "We checked 350 new buildings. 78 have no business today."),
     ("approved", "progress/zoning.webp", "The City Council said yes. Then what?", "398 housing plans got a yes. 111 have nothing to show for it."),
