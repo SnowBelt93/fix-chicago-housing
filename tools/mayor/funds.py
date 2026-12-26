@@ -89,7 +89,18 @@ h = get('https://illinoissunshine.org/mayoral-races/'); x = re.sub(r'\s+', ' ', 
 for m in KEYS:
     q = re.search(r'[A-Z][\w.]* ' + m.capitalize() + r'(?: \(i\))? \$([\d,]+\.\d\d)', x)
     if q: SUN[m] = round(float(q.group(1).replace(',', '')))
+# ---- money out: what each campaign has spent since April 2023, what is left, what it owes (from the quarterly reports, so it stands still between them)
+def cash(m):
+    q = next((v for k, v in D.get('cash', {}).items() if who.get(k) == m or m in k.replace('-', '')), None)
+    return q and dict(spent=round(q['spent_cycle']), left=round(q['cash']), owes=round(q['debts']), asof=q['asof'])
+CASH = {m: cash(m) for m in KEYS}; print('CASH', CASH)
+# money spent by outside groups for or against someone (independent expenditures), as listed on illinoissunshine.org/mayoral-races
+OUTS = {}; pos = sorted((q.start(), m) for m in KEYS for q in [re.search(r'[A-Z][\w.]* ' + m.capitalize() + r'(?: \(i\))? \$[\d,]+\.\d\d', x)] if q)
+for i, (at, m) in enumerate(pos):
+    b = x[at:pos[i + 1][0] if i + 1 < len(pos) else at + 600]; f, g = re.search(r'Supporting:? \$([\d,.]+\d)', b), re.search(r'Opposing:? \$([\d,.]+\d)', b)
+    if f or g: OUTS[m] = [round(float(q.group(1).replace(',', ''))) if q else 0 for q in (f, g)]
+print('OUTSIDE', OUTS, '| sample', x[pos[0][0]:pos[0][0] + 400] if pos else '')
 now = datetime.now(timezone(timedelta(hours=-6))).strftime('%Y-%m-%d')
-R = dict(date=now, since=SINCE, last=last, c={m: dict(total=round(sum(S[m].values())), **{k: round(S[m][k]) for k in ('small', 'people', 'own', 'loan', 'union', 'biz', 'other')}, moved=round(M[m]), givers=len(N[m])) for m in KEYS}, check=SUN, zips=zips, unnamed={m: round(HID[m]) for m in KEYS}, orgs=orgs, count={m: {k: len(v) for k, v in CNT[m].items()} for m in KEYS}, work={m: {k: round(v) for k, v in WORK[m].most_common()} for m in KEYS}, place={m: {k: round(v) for k, v in GEO[m].most_common()} for m in KEYS}, own={m: {k: round(v) for k, v in OWN[m].most_common()} for m in KEYS})
+R = dict(date=now, since=SINCE, last=last, c={m: dict(total=round(sum(S[m].values())), **{k: round(S[m][k]) for k in ('small', 'people', 'own', 'loan', 'union', 'biz', 'other')}, moved=round(M[m]), givers=len(N[m])) for m in KEYS}, check=SUN, cash=CASH, outside=OUTS, zips=zips, unnamed={m: round(HID[m]) for m in KEYS}, orgs=orgs, count={m: {k: len(v) for k, v in CNT[m].items()} for m in KEYS}, work={m: {k: round(v) for k, v in WORK[m].most_common()} for m in KEYS}, place={m: {k: round(v) for k, v in GEO[m].most_common()} for m in KEYS}, own={m: {k: round(v) for k, v in OWN[m].most_common()} for m in KEYS})
 for m, v in R['c'].items(): print(m, v, 'state site:', SUN.get(m))
 os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(R, open(OUT, 'w'), separators=(',', ':'))
