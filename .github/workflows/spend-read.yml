@@ -1,0 +1,13 @@
+name: Look at how campaign spending is published, once
+on:
+  push:
+    branches: [spend-read]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/mayor/spend_read.py
