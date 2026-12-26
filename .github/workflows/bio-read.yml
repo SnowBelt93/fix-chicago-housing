@@ -1,0 +1,13 @@
+name: Read public biographies once
+on:
+  push:
+    branches: [bio-read]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/mayor/bio_read.py
