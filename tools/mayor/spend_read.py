@@ -1,16 +1,12 @@
 import re, urllib.request, urllib.error, html, json
-UA = 'Mozilla/5.0 (compatible; ShapeChicagoBot/1.0; +https://shapechicago.city/about/)'
-def get(u, n=None):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=60) as r: b = r.read(n) if n else r.read(); return r.status, r.headers.get('content-type'), b.decode('utf8', 'replace')
-    except urllib.error.HTTPError as x: return x.code, '', x.read(300).decode('utf8', 'replace')
-    except Exception as x: return 0, '', repr(x)
+exec(open('tools/mayor/_get.py').read())
 S = 'https://illinoissunshine.org'
-print('ROBOTS', get(S + '/robots.txt')[2][:600])
-s, c, t = get(S + '/committees/19323/'); print('COMMITTEE', s, len(t)); x = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S); print('LINKS', sorted(set(re.findall(r'(?:href|src|url)[=:]\s*["\']([^"\']*(?:expend|api|csv|download|receipt)[^"\']*)', t)))[:40])
-for m in re.finditer(r'<table.*?</table>', x, re.S): h = re.findall(r'<th[^>]*>(.*?)</th>', m[0], re.S); print('TABLE', [re.sub(r'<[^>]+>|\s+', ' ', q).strip() for q in h][:12], m[0].count('<tr'))
-print('SCRIPT', re.findall(r'(?:ajax|fetch|getJSON|\$\.get)[^;]{0,200}', t)[:8])
-for u in ('/api/expenditures/?committee_id=19323&limit=2', '/api/expenditures/?committee_id=19323&limit=2&order_by=expended_date', '/api-documentation/', '/api/committees/?id=19323', '/api/filed-docs/?committee_id=19323&limit=2', '/committees/19323/expenditures/', '/expenditures/?committee_id=19323'):
-    s, c, b = get(S + u); b = re.sub(r'"(last_name|first_name|address1|address2|employer|occupation)": "[^"]*"', r'"\1": "x"', b); print('URL', u, s, c, len(b), re.sub(r'\s+', ' ', b)[:500])
-t = get('https://publicgoodpolicy.github.io/mayoral-money/mayoral-money-data.js')[2]; i = t.index('__MM_DATA__'); D, _ = json.JSONDecoder().raw_decode(t, t.index('{', i)); print('MM keys', list(D), D['fields']); k, v = next(iter(D['committees'].items())); print('committee', k, {a: (b if not isinstance(b, list) else b[-2:]) for a, b in v.items()})
-print('other scripts', re.findall(r'src="([^"]+)"', get('https://publicgoodpolicy.github.io/mayoral-money/')[2])[:20])
+t = get(S + '/mayoral-races/')[2]; L = sorted(set(re.findall(r'href="([^"]*(?:committees|candidates)/[^"]*)"', t))); print('HREFS', L[:30])
+d = get(S + '/api-documentation/')[2]; x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>|<style.*?</style>', ' ', d, flags=re.S)))); print('DOC links', sorted(set(re.findall(r'href="([^"]*api[^"]*)"', d)))[:60])
+i = x.lower().find('expenditures'); print('DOC', [x[m.start() - 200:m.start() + 500] for m in re.finditer(r'xpenditures? ', x)][:6])
+for u in [S + l if l.startswith('/') else l for l in L if '19323' in l][:2]:
+    s, c, t = get(u); print('COMMITTEE', u, s, len(t)); y = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S)
+    for m in re.finditer(r'<table.*?</table>', y, re.S): print('TABLE', [re.sub(r'<[^>]+>|\s+', ' ', q).strip() for q in re.findall(r'<th[^>]*>(.*?)</th>', m[0], re.S)][:12], m[0].count('<tr'))
+    print('LINKS', sorted(set(re.findall(r'(?:href|src|url|sAjaxSource)["\']?\s*[=:]\s*["\']([^"\']*(?:expend|api|csv|download|receipt|d2)[^"\']*)', t)))[:40])
+    z = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', y))); j = z.lower().find('spen'); print('TEXT', z[:1500])
+t = get('https://publicgoodpolicy.github.io/mayoral-money/mayoral-money-data.js')[2]; i = t.index('__MM_DATA__'); D, _ = json.JSONDecoder().raw_decode(t, t.index('{', i)); print('CASH', json.dumps(D['cash'])[:3000], D['vintage']); print('COMMS', {k: (v['cand'], v['name']) for k, v in D['committees'].items()})
