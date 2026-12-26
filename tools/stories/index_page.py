@@ -2,7 +2,8 @@
 import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.join(ROOT, 'tools', 'site')); from nav import nav_for
 P = lambda *a: os.path.join(ROOT, *a)
-S = [('/stories/shops/', 'Why is the shop downstairs empty?', 'We checked 350 new apartment buildings with a shop on the ground floor. 78 have no business today, and more traffic doesn’t help.', '/shape/art/stories/shops_now.webp', 'Which building would you pick?'),
+S = [('/mayor/', 'Who’s paying for the race for mayor?', 'Fourteen people are running. We sorted their money by who gave it, then checked who also deals with City Hall.', '/shape/art/race.webp', 'Follow the money'),
+     ('/stories/shops/', 'Why is the shop downstairs empty?', 'We checked 350 new apartment buildings with a shop on the ground floor. 78 have no business today, and more traffic doesn’t help.', '/shape/art/stories/shops_now.webp', 'Which building would you pick?'),
      ('/stories/approved/', '398 housing plans got a yes. What happened next?', 'We followed every one from the City Council’s vote to the building site. 111 have nothing to show for it.', '/shape/art/progress/zoning.webp', 'Follow them down the page'),
      ('/stories/two-flats/', 'What happened to Chicago’s two-flats?', '3,265 small apartment buildings came down in ten years. We checked what stands on every lot now.', '/shape/art/stories/tf_before.webp', 'See your neighborhood')]
 hd = open(P('press', 'index.html')).read(); header = re.sub(r'<nav class="sc-nav".*?</nav>', lambda m: nav_for('/stories/'), re.search(r'<header class="sc-head">.*?</header>', hd, re.S).group(0), flags=re.S)

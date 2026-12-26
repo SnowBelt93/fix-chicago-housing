@@ -9,6 +9,9 @@ NEW, AVG, DET, CLERK = 65862, 111782, 137982, 61690      # 2027 budget: a new of
 BEN = 1.4                             # benefits on top of pay; an assumption, the same one the budget tool uses
 def off(n): return round(n * NEW * BEN / 1e6), round(n * AVG * BEN / 1e6)
 SRC = {
+ 'termstart': ('WTTW on the 2027 city elections', 'https://news.wttw.com/node/54511'),
+ 'trades30': ('Chicago Sun-Times on the trades contract', 'https://chicago.suntimes.com/2023/9/7/23863160/city-workers-labor-contracts-approved-committee-sick-parental-leave'),
+ 'fopcba': ('The city’s contract with police officers', 'https://www.chicago.gov/content/dam/city/depts/dol/Collective%20Bargaining%20Agreements/BU-91-Chicago-John-Dineen-Lodge-No.-7-CBA-2017-2027-Final.pdf'),
  'jh_5': ('His book, chapter 5', 'https://joeforchicago.com/the-holberg-plan/read/chapter-5-the-fiscal-flywheel'),
  'fc': ('City of Chicago 2027 budget forecast', 'https://news.wttw.com/sites/default/files/article/file-attachments/2027%20Chicago%20Budget%20Forecast.pdf'),
  'pos': ('City budget, every job and its pay', 'https://data.cityofchicago.org/d/t952-rj49'),

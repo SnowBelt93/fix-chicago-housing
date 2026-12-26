@@ -485,6 +485,21 @@ def a_mayor():
     E["items"].append(E["items"].pop(0))
 def mayor_cam(fitted=None): return street_cam(fitted, target=(0, 0, 3), elev=23, azim=-66, sun=(48, -25))
 TOPS["mayor"] = top("mayor", mayor, a_mayor, ps=2.3, cam=mayor_cam, size=(1240, 900))
+GOLD = lambda: mat("#f0b323", rough=.35, metal=.4)
+def race():
+    """The same ballot box with stacks of coins where the booths were: money on its way into an election. The stacks aren't a chart."""
+    clay.slab(47, 25); clay.paved(0, 0, 46.4, 24.4); M.ballotbox(0, 1.4, 17, 9, 11); g = GOLD(); rim = mat("#d99a12", rough=.5, metal=.3)
+    for x, y, n in ((-19.2, 5.4, 9), (-13.6, 6.6, 6), (-17.0, .2, 4), (13.4, 6.4, 5), (18.9, 5.6, 8), (16.2, .4, 3)):
+        for k in range(n): ox, oy = ((k * 37) % 9 - 4) * .035, ((k * 53) % 9 - 4) * .035; clay.cyl(x + ox, y + oy, .14 + k * .98, 2.45, .9, g, verts=48, bevel=.09); clay.cyl(x + ox, y + oy, .14 + k * .98 + .9, 1.9, .03, rim, verts=48, bevel=0)
+def a_race():
+    def c():
+        g = GOLD(); L = [M.cyl(0, 0, 0, 3.9, .95, g, verts=64, bevel=.09), M.cyl(0, 0, .955, 3.05, .04, mat("#d99a12", rough=.5, metal=.3), verts=64, bevel=0), M.cyl(0, 0, -.04, 3.05, .04, mat("#d99a12", rough=.5, metal=.3), verts=64, bevel=0)]
+        for o in L: z = o.location.z; o.rotation_euler = (math.pi / 2, 0, 0); o.location = (0, 1.4 + .5 - z, 11.68 + 3.95)
+    slip("coin", 1.4, 11.68, c, 4.2, 3.8, 1.0, 8.6)
+    for i, (x, y) in enumerate(((-19.2, 5.4), (18.9, 5.6))): coin_top(x, y, r=2.6, k=2, T=6, o=-.4 - 1.7 * i)
+    walkers(-9.6, 23.2, 4, seed=2, z=.13); walkers(-6.6, 23.2, 3, seed=5, z=.13)
+    E["items"].append(E["items"].pop(0))
+TOPS["race"] = top("race", race, a_race, ps=2.3, cam=mayor_cam, size=(1240, 900))
 def frames(sets, c, T, order=None, pre="q", samples=20):
     """Hand-made frames: each set is a list of objects, drawn one after another at the same spot."""
     N = []; q = px(*c); al = {o for S in sets for o in S}

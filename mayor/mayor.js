@@ -1,8 +1,7 @@
-/* The race for mayor. /mayor/: the 14 people, then the big questions with what each person would do sorted into groups (plain HTML from tools/mayor/page.py; groups in groups.py).
-   Tap a group for everyone's words; open a person (#kelly) for everything on them: plans, record, money, what changed. /mayor/money/: who gave.
-   No totals, no match score, no ranking: people are always in ballot order, except where money is sorted largest first. */
+/* The race for mayor. /mayor/: a story about who pays for the campaigns (flow.js draws it), then the 14 people; open one (#kelly) for plans, record, money and what changed.
+   /mayor/money/: look up who gave (#hall opens the givers that deal with City Hall, #two the ones that backed two or more). No match score, no ranking of people: ballot order, except where money is sorted largest first. */
 (function(){
-  const D = JSON.parse(document.getElementById("md").textContent), $ = id => document.getElementById(id), C = D.c, N = Object.fromEntries(C.map(c => [c[0], c])), J = Object.fromEntries((D.i || []).map(I => [I[0], I])), CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const D = JSON.parse(document.getElementById("md").textContent), $ = id => document.getElementById(id), C = D.c, N = Object.fromEntries(C.map(c => [c[0], c])), CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])), nm = k => `<span translate="no">${esc(N[k][1])}</span>`, lname = k => N[k][1].split(" ").pop(), last = k => `<span translate="no">${esc(lname(k))}</span>`;
   const glue = (txt, tail) => { const w = String(txt).split(" "), z = w.pop(); return esc(w.join(" ")) + ` <span class="nb">${esc(z)}${tail}</span>`; };
   const arrow = (u, t) => `<a class="sl" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t)}" aria-label="Source: ${esc(t)}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg></a>`, link = s => s.split(" ").map(s => arrow(D.s[s][1], D.s[s][0])).join("");
@@ -62,19 +61,11 @@
     }
     $("ff").innerHTML = ["Everyone", "Gave to two or more", "Deals with City Hall"].map(t => `<button type="button">${t}</button>`).join(""); $("ff").querySelectorAll("button").forEach((b, i) => b.onclick = () => { flt = i; more = false; show(true); });
     $("fk").innerHTML = K.map(k => `<button type="button">${esc(k[0])}</button>`).join(""); $("fk").querySelectorAll("button").forEach((b, i) => b.onclick = () => { kind = i; more = false; show(true); }); $("fm").querySelectorAll("button").forEach(b => b.onclick = () => { want = b.dataset.v; more = false; show(true); });
-    show(); if (!CALM && "IntersectionObserver" in window){ box.classList.add("wait"); const o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); box.classList.remove("wait"); } }, {threshold: .05}); o.observe(box); }
+    flt = {"#two": 1, "#hall": 2}[location.hash] || 0; show(); if (!CALM && "IntersectionObserver" in window){ box.classList.add("wait"); const o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); box.classList.remove("wait"); } }, {threshold: .05}); o.observe(box); }
   })();
 
 
   if (!$("all")) return;
-  /* ---- the questions: switch topic; each group is a plain <details> ---- */
-  function topic(i){ const p = document.querySelector(`.ip[data-i="${i}"]`), q = p.closest(".qc"); q.querySelectorAll(".ip").forEach(x => x.hidden = x !== p); q.querySelectorAll(".sc-seg button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.i === i); if (b.dataset.i === i) q.querySelector(".ic").innerHTML = icon(b.dataset.f); }); return p; }
-  document.querySelectorAll(".qc .sc-seg button").forEach(b => b.onclick = () => { if (b.getAttribute("aria-pressed") === "true") return; const p = topic(b.dataset.i); rise([...p.querySelectorAll(".gr")]); });
-  document.querySelectorAll(".ip").forEach(p => {
-    const w = p.querySelector(".wy"), ib = p.querySelector(".ib"); ib.onclick = () => { w.hidden = !w.hidden; ib.setAttribute("aria-expanded", !w.hidden); };
-  });
-  document.querySelectorAll(".qc").forEach(q => q.querySelector("summary").addEventListener("click", () => { if (q.open || CALM) return; q.classList.add("wait"); requestAnimationFrame(() => requestAnimationFrame(() => q.classList.remove("wait"))); }));      // bars grow as a card opens
-
   /* ---- one person ---- */
   function person(k){
     const c = N[k], x = i => D.x[i] && D.x[i][k] ? [D.x[i][k]] : [], L = D.i.filter(I => I[3][k]), no = D.i.filter(I => !L.includes(I)), ch = D.ch[k], n = C.indexOf(c), side = (m, d) => `<a class="${d}" href="#${m[0]}"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="${d === "pr" ? "M8 2 2 8l6 6" : "m2 2 6 6-6 6"}"/></svg>${last(m[0])}</a>`;
@@ -94,7 +85,7 @@
       if (!at && !first){ pos = scrollY; came = true; from = document.activeElement; } at = k; $("one").innerHTML = person(k); $("all").hidden = true; $("one").hidden = false; document.title = N[k][1] + " · " + T;
       $("one").querySelector(".bk").onclick = () => { const p = came ? pos : 0, f = came ? "pushState" : "replaceState"; came = false; try { history[f](null, "", location.pathname + location.search); } catch (e) {} home(p); };
       if (m[2]) land($("pm"), first); else scrollTo({top: 0, behavior: "instant"}); if (!first) $("one").querySelector("h1").focus({preventScroll: true}); rise([...$("one").querySelectorAll(".pt,.pv > *")], 60);
-    } else { if (at) home(came ? pos : 0); if (J[h]){ const p = topic(h); p.closest(".qc").open = true; land(p.closest(".qc"), first); } else if (first && h && $(h)){ if ($(h).matches("details")) $(h).open = true; land($(h), first); } }
+    } else { if (at) home(came ? pos : 0); if (first && h && $(h)) land($(h), first); }
   }
   function home(y){ at = null; $("one").hidden = true; $("one").innerHTML = ""; $("all").hidden = false; document.title = T; if (from && from.focus) from.focus({preventScroll: true}); from = null; scrollTo({top: y, behavior: "instant"}); }
   if ("scrollRestoration" in history && N[location.hash.slice(1).split("-")[0]]) history.scrollRestoration = "manual";

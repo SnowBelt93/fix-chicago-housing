@@ -1,10 +1,11 @@
-"""Writes /mayor/index.html from tools/mayor/data.py (what they say), money.py (records, changes), and two files made daily on main: sites.json (campaign site changes, watch.py) and funds.json (campaign money, funds.py).
+"""The race for mayor is a story about the money (owner, Dec. 25: the side by side waits until there is something solid to compare).
+Writes /mayor/index.html from tools/mayor/data.py (what they say), money.py (records, changes), and two files made daily on main: sites.json (campaign site changes, watch.py) and funds.json (campaign money, funds.py).
 The promises' prices in money.py are not shown (owner, Dec. 25: "I don't think we have enough data for the budget piece").   python3 tools/mayor/page.py"""
 import html, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H)); sys.path[:0] = [H, os.path.join(ROOT, 'tools', 'site')]
 from nav import nav_for
 from data import C, S, I, CHECKED
-import money as Z, hall, groups as R
+import money as Z, hall, groups as R      # groups.py (plans sorted into groups) is only used for its extra answers now; it waits for the side by side
 P = lambda *a: os.path.join(ROOT, *a); e = html.escape
 hd = open(P('press', 'index.html')).read(); header = re.sub(r'<nav class="sc-nav".*?</nav>', lambda m: nav_for('/mayor/'), re.search(r'<header class="sc-head">.*?</header>', hd, re.S).group(0), flags=re.S)
 SHORT = dict(housing='Housing', taxes='Taxes', pensions='Pensions', police='Police', care='Mental health', cta='CTA', schools='Schools', immigration='Immigration', jobs='Jobs', water='Water and air')
@@ -18,6 +19,7 @@ glue = lambda txt, tail: (e(txt.rpartition(' ')[0]) + ' ' if ' ' in txt else '')
 ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg>'
 src = lambda k: f'<a class="sl" href="{e(S[k][1])}" target="_blank" rel="noopener" title="{e(S[k][0])}" aria-label="Source: {e(S[k][0])}">{ARROW}</a>'
 lst = lambda a: a[0] if len(a) == 1 else ', '.join(a[:-1]) + (',' if len(a) > 2 else '') + ' and ' + a[-1]
+js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 # ---- who is paying for the campaigns (sums by type of giver, read daily by funds.py)
 FN = next((p for p in (P('tools', 'raw', 'mayor', 'funds.json'), os.path.join(ROOT, '..', 'fch-main', 'tools', 'raw', 'mayor', 'funds.json')) if os.path.exists(p)), None); F = json.load(open(FN))
 def fund(k): c = F['c'][k]; return [c['small'], c['people'], c['union'], c['biz'], c['own'] + c['loan'], c['other'] + c['moved']]      # small gifts, bigger gifts, unions, businesses, own money and loans, politicians and other funds
@@ -29,47 +31,50 @@ FUND = f"""<section class="mc" id="gave"><div class="fk" id="fk" role="group" ar
 <div class="sc-seg" id="fm" role="group" aria-label="Show as"><button type="button" data-v="w" aria-pressed="true">Who gave</button><button type="button" data-v="d" aria-pressed="false">By candidate</button><button type="button" data-v="s" aria-pressed="false">Their share</button></div>
 <div class="fk ff" id="ff" role="group" aria-label="Which givers" hidden></div><div class="frs" id="frs"></div><div class="frs" id="fw" hidden></div><p class="none" id="fz"></p>
 <p class="nt">State reports from April 2023 to {dd(F["last"])}. <a href="https://www.publicgoodpolicy.org/who-is-funding-the-27-mayoral-race" target="_blank" rel="noopener">Institute for the Public Good</a>, <a href="https://illinoissunshine.org/mayoral-races/" target="_blank" rel="noopener">Illinois Sunshine</a>.</p></section>"""
-# ---- the questions: every line in data.py sits in a group or under "other ideas"
+# ---- the 14 people (each name opens their own page: plans, record, money)
 JOB = dict(kelly='Lobbyist and business owner', giannoulias='Illinois secretary of state', brewer='Attorney, former housing authority chair', wilson='Medical supply company founder', quigley='Member of Congress', johnson='Mayor since 2023', mendoza='Illinois comptroller', nee='Cardiologist', quinlan='Attorney', pappas='Cook County treasurer', holberg='Financial advice company founder', ma='Real estate developer', carter='Small business owner', cardenas='County Board of Review commissioner')
-assert set(JOB) == set(N); ORD = [c[0] for c in C]; BY = {i[0]: i[3] for i in I}; WORD = 'No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen'.split()
-def look(r, i):      # a reference in groups.py -> who, words, source
-    a = r.split(':'); k = a[0]
-    if a[1] == 'x': return (k, *R.X[i][k])
-    return (k, *BY[a[1] if len(a) == 3 else i][k][int(a[-1])])
+assert set(JOB) == set(N); ORD = [c[0] for c in C]
 ph = all(os.path.exists(P('mayor', 'photos', k + '.webp')) for k in N); pic = lambda k, z: f'<img class="pf" src="/mayor/photos/{k}.webp" alt="" width="{z}" height="{z}" loading="lazy">' if ph else ''
-ln = lambda k: f'<span class="nb">{e(last(k))}</span>' if '-' in last(k) else e(last(k))
-CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'
-def words(rows):      # who said what: a name that opens their page, then each thing they said in this group
-    by = {}; [by.setdefault(k, []).append(glue(t, src(s))) for k, t, s in rows]
-    return '<ul class="wd">' + ''.join(f'<li><a href="#{k}" translate="no">{pic(k, 26)}{ln(k)}</a><div>{"".join(f"<p>{x}</p>" for x in L)}</div></li>' for k, L in by.items()) + '</ul>'
-SAY = {}; names = lambda a: a[0] if len(a) == 1 else ', '.join(a[:-1]) + ' and ' + a[-1]
-def panel(i, first, hint):
-    say, gs = R.G[i]; W = {x[0]: x for x in I}[i][2]; used, rows, seen = set(), [], set()
-    for label, refs in gs:
-        rs = refs.split(); [look(r, i) for r in rs]; used |= {r for r in rs if r.count(':') == 1 and not r.endswith(':x')}; who = [k for k in ORD if any(r.split(':')[0] == k for r in rs)]; seen |= set(who)
-        rows.append((len(who), f'<details class="gr"><summary><h3>{e(label)}</h3><b>{len(who)}{CHEV}</b><span class="gb"><i style="width:{100 * len(who) / len(C):.1f}%"></i></span><span class="wn" translate="no">{", ".join(ln(k) for k in who)}</span></summary>{words([look(r, i) for k in who for r in rs if r.split(":")[0] == k])}</details>'))
-    n = [r[0] for r in rows]; assert n == sorted(n, reverse=True), (i, n)
-    taken = {r for j in R.G for _, rs in R.G[j][1] for r in rs.split()}; every = {f'{k}:{x}' for k, L in BY[i].items() for x in range(len(L))} | {f'{k}:x' for k in R.X.get(i, {})}
-    left = [r for k in ORD for r in sorted(every) if r.split(':')[0] == k and r not in used and r not in {x for _, rs in gs for x in rs.split()} and f'{k}:{i}:{r.split(":")[1]}' not in taken]
-    none = [k for k in ORD if k not in BY[i]]; say = say.format(*[WORD[x] for x in n]); say = re.sub(r'([^.] )([A-Z][a-z]+)( would)', lambda m: m[1] + m[2].lower() + m[3], say)
-    SAY[i] = say
-    return f'<div class="ip" data-i="{i}"{"" if first else " hidden"}><p class="fd">{e(say)} <button type="button" class="ib" aria-expanded="false" aria-label="What the mayor controls">i</button></p><p class="wy" hidden>{e(W)}</p>' + ('<p class="ht">Tap a group to read what they said.</p>' if hint else '') + f'<div class="gs">{"".join(r[1] for r in rows)}</div>' + \
-        (f'<details class="ot"><summary>{len(left)} other idea{"" if len(left) == 1 else "s"}</summary>{words([look(r, i) for r in left])}</details>' if left else '') + (f'<p class="none">We found nothing from {names([f"""<span translate="no">{e(last(k))}</span>""" for k in none])}.</p>' if none else '') + '</div>'
-assert [i for q in R.QS for i in q[2]] and {i for q in R.QS for i in q[2]} == set(BY) == set(R.G)
-icon = lambda f: f'<img src="/shape/art/icons/{f}.webp" alt="" width="64" height="64">'
-def card(id, f, t, body, say, op=False):      # a question: closed it shows the short answer, open it shows everything
-    return f'<details class="mc qc" id="{id}"{" open" if op else ""}><summary><span class="ic">{icon(f)}</span><span class="qt"><h2>{e(t)}</h2><span class="qa">{say}</span></span>{CHEV}</summary><div class="qb">{body}</div></details>\n'
-QH = ''
-for q, t, L in R.QS:
-    body = ''.join(panel(i, n == 0, q == 'budget' and n == 0) for n, i in enumerate(L))
-    seg = '<div class="sc-seg" role="group" aria-label="Topic">' + ''.join(f'<button type="button" data-i="{i}" data-f="{ICON[i]}" aria-pressed="{"true" if n == 0 else "false"}">{e(R.TAB[i])}</button>' for n, i in enumerate(L)) + '</div>' if len(L) > 1 else ''
-    QH += card(q, ICON[L[0]], t, seg + body, e(SAY[L[0]]), q == 'budget')
-WHO = '<ul class="who">' + ''.join(f'<li><a href="#{k}">{pic(k, 44)}<b translate="no">{e(N[k])}</b><span>{e(JOB[k])}</span></a></li>' for k in ORD) + '</ul>'
 usd = lambda v: f'${v / 1e6:.1f}'.replace('.0', '') + ' million' if v >= 999500 else f'${round(v, -3) if v >= 1e4 else v:,.0f}'
-TOT = sorted(((sum(fund(k)), k) for k in N), reverse=True); rest = sum(t for t, _ in TOT[1:]); nh = sum(o[1] in HF for o in F['orgs'])
-MSAY = f"""<span translate="no">{e(N[TOT[0][1]])}</span> has raised {usd(TOT[0][0])}, {'more than the other 13 combined' if TOT[0][0] > rest else 'the most of the 14'}."""
-FUND1 = card('money', 'm_fund', 'Who’s paying for the campaigns?', f"""<p class="fd">{MSAY}</p><ul class="mr">{''.join(f'<li><a href="#{k}-money"><b translate="no">{e(N[k])}</b><span class="gb"><i style="width:{max(.6, 100 * t / TOT[0][0]):.1f}%"></i></span><em>{usd(t)}</em></a></li>' for t, k in TOT)}</ul>
-<p class="mo"><a class="sc-btn primary" href="/mayor/money/">See who gave</a><span>{len(F['orgs'])} unions, businesses and groups by name. {nh} also deal with City Hall.</span></p>""", MSAY)
+WORD = 'no one two three four five six seven eight nine ten eleven twelve thirteen fourteen'.split()
+names = lambda a: a[0] if len(a) == 1 else ', '.join(a[:-1]) + ' and ' + a[-1]
+WHO = '<ul class="who">' + ''.join(f'<li><a href="#{k}">{pic(k, 44)}<b translate="no">{e(N[k])}</b><span>{e(JOB[k])}</span></a></li>' for k in ORD) + '</ul>'
+# ---- the flow: five kinds of giver on the left, 14 people on the right. Part of each stream can light up: groups that backed two or more people, groups that deal with City Hall
+FROM = ['People', 'Unions', 'Businesses', 'Own money and loans', 'Political funds']
+five = lambda k: (lambda f: [f[0] + f[1], f[2], f[3], f[4], f[5]])(fund(k)); SRCI = dict(un=1, bz=2, ot=4)
+def part(test):      # how much of each stream comes from the named givers that pass a test
+    out = {k: [0] * 5 for k in N}
+    for o in F['orgs']:
+        if test(o):
+            for k, v in o[2].items(): out[k][SRCI[o[0]]] += v
+    return out
+gave = lambda o: sum(v >= 1 for v in o[2].values()); cash = lambda L: sum(sum(o[2].values()) for o in L)
+TWO = [o for o in F['orgs'] if gave(o) > 1]; DEAL = [o for o in F['orgs'] if o[1] in HF]; CON = [o for o in DEAL if 'u' in HF[o[1]][0]]
+TOT = sorted(((sum(fund(k)), k) for k in N), reverse=True); ALL = sum(t for t, _ in TOT); SUMS = [sum(five(k)[i] for k in N) for i in range(5)]; groups = SUMS[1] + SUMS[2] + sum(F['c'][k]['other'] for k in N)
+per = lambda v: round(100 * v / ALL); small = sum(F['c'][k]['small'] for k in N) / ALL; top = TOT[0]
+three = max((o for o in TWO if gave(o) == 3), key=lambda o: sum(o[2].values())); share = cash(TWO) / groups; assert .5 < share < .62 and .004 < small < .0074 and SUMS[0] > SUMS[1] > SUMS[2]
+lnm = lambda k: f'<span translate="no">{e(last(k))}</span>'
+ASK = [('top', 'Who raised the most?', f'{lnm(top[1])} has raised {usd(top[0])}, {"more than the other 13 combined" if 2 * top[0] > ALL else "the most of the 14"}.', 'This counts everything since the 2023 election for mayor, including money some of them raised for other offices.'),
+       ('all', 'Where did it come from?', f'Of every $100, people gave ${per(SUMS[0])}, unions ${per(SUMS[1])} and businesses ${per(SUMS[2])}.', f'About {round(100 * 100 * small / 5) * 5} cents of it came in gifts of $150 or less.'),
+       ('two', 'Who backed more than one?', f'{len(TWO)} unions, companies and groups gave to two or more people.', f'That’s {usd(cash(TWO))}, more than half of what groups gave. The <span translate="no">{e(three[1])}</span> split {usd(sum(three[2].values()))} between three.'),
+       ('hall', 'Who deals with City Hall?', f'{len(DEAL)} of the givers also deal with City Hall. They gave at least {usd(cash(DEAL))}.', 'They have a labor contract with the city, get paid by it or have hired lobbyists to work on it. A gift doesn’t prove a favor.')]
+FLOW = js(dict(a=[dict(k=a, h=h, p=p) for a, _, h, p in ASK], f=FROM, r=[[k, last(k), N[k], [round(x) for x in five(k)]] for _, k in TOT], two=part(lambda o: gave(o) > 1), hall=part(lambda o: o[1] in HF)))
+FLOWCARD = f"""<section class="mc fw" id="flow"><div class="ask" role="group" aria-label="Pick a question">{''.join(f'<button type="button" data-a="{a}" aria-pressed="{"true" if i == 0 else "false"}">{q}</button>' for i, (a, q, _, _) in enumerate(ASK))}</div>
+<div class="say" id="say" aria-live="polite"><h2>{ASK[0][2]}</h2><p>{ASK[0][3]}</p></div>
+<div class="fl0" id="fl0"><svg id="fs0" aria-hidden="true"></svg></div>
+<p class="tp">Tap a name to follow their money.</p></section>"""
+# ---- the contracts: 21 of the givers are unions that bargain with the city
+G2 = {k: sum(o[2].get(k, 0) for o in CON) for k in N}; GOT = sorted(((v, k) for k, v in G2.items() if v >= 1), reverse=True); NOT = [k for k in ORD if G2[k] < 1]
+bar = lambda n, v, m, extra='': f'<li>{n}<span class="gb am"><i style="width:{max(1, 100 * v / m):.1f}%"></i></span><em>{usd(v)}</em>{extra}</li>'
+TALKS = f"""<section class="mc"><h2>The next mayor will bargain with {len(CON)} of the givers</h2>
+<p class="bd">They’re unions with city workers, and they’ve given {usd(cash(CON))} so far.</p>
+<ol class="tl"><li><b>Feb. 23</b><span>Chicago votes. A runoff, if needed, is April 6.</span></li><li><b>May 17</b><span>{glue('The new term starts.', src('termstart'))}</span></li><li class="am"><b>June 30</b><span>Contracts with 30 city trade unions {glue('run out.', src('trades30'))} So does {glue('the police contract.', src('fopcba'))}</span></li></ol>
+<h3>Who got their money</h3>
+<ul class="br">{''.join(bar(f'<a href="#{k}-money" translate="no">{e(last(k))}</a>', v, GOT[0][0]) for v, k in GOT)}</ul><p class="none">We found nothing from them to the other {WORD[len(NOT)]}.</p></section>"""
+BIG = sorted(DEAL, key=lambda o: -sum(o[2].values()))[:5]
+def line(o): w = HF[o[1]][1]; return f'<small>{e(w)}</small>'
+GIVE = f"""<section class="mc"><h2>The biggest givers that deal with City Hall</h2><ul class="br tall">{''.join(bar(f'<b translate="no">{e(o[1])}</b>', sum(o[2].values()), sum(BIG[0][2].values()), line(o)) for o in BIG)}</ul>
+<p class="mo"><a class="sc-btn primary" href="/mayor/money/#hall">See all {len(DEAL)}</a><a class="sc-btn" href="/mayor/money/">Look up anyone who gave</a></p></section>"""
 # ---- what changed on their websites (read daily by watch.py)
 RAW = next((p for p in (P('tools', 'raw', 'mayor', 'sites.json'), os.path.join(ROOT, '..', 'fch-main', 'tools', 'raw', 'mayor', 'sites.json')) if os.path.exists(p)), None); W = json.load(open(RAW)) if RAW else None
 mo = {'%02d' % (i + 1): m for i, m in enumerate('Jan. Feb. March April May June July Aug. Sept. Oct. Nov. Dec.'.split())}; day = lambda d: f"{mo[d[5:7]]} {int(d[8:])}"
@@ -79,9 +84,8 @@ else: auto = []
 URL = {c[0]: c[3] for c in C}; CHP = {}      # who: [day, what changed, link, its label], newest first; shown on that person's page
 for d, k, t_, s, pg in sorted([(d, k, t_, s, '') for d, k, t_, s in Z.CH] + auto, key=lambda x: x[0], reverse=True): CHP.setdefault(k, []).append([day(d), t_, S[s][1] if s else URL[k].rstrip('/') + pg, S[s][0] if s else 'Campaign site'])
 MD = dict(ph=ph, f={k: fund(k) for k in N}, g=[[dict(un=3, bz=4, ot=6)[o[0]], o[1], o[2]] for o in F['orgs']], w=F['work'], p=F['place'], o=F['own'], u=F['unnamed'], n=F['count'], c=[[k, n, j, u] for k, n, j, u in C])
-js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 D = js(dict(MD, s=S, i=IT, x=R.X, ch=CHP, d={k: [list(x) for x in v] for k, v in Z.DID.items()}))
-T = 'Who’s running for mayor?'; DESC = 'Fourteen people are running for mayor of Chicago. See what each would do about the budget, crime, housing, schools and more, what they’ve done, and who pays for their campaigns.'
+T = 'Who’s paying for the race for mayor?'; DESC = f'Fourteen people running for mayor of Chicago have raised ${round(ALL / 1e6)} million. We sorted it by who gave, then checked who also deals with City Hall.'
 HEAD = lambda T, DESC, at: f'''<!doctype html>
 <html lang="en">
 <head>
@@ -100,25 +104,28 @@ HEAD = lambda T, DESC, at: f'''<!doctype html>
 <main class="sc-main">
 '''
 open(P('mayor', 'index.html'), 'w').write(HEAD(T, DESC, '/mayor/') + f'''<div id="all">
-<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Race for mayor</p><h1>{T}</h1><p class="sc-lede">Fourteen people, one election on Feb. 23.</p></div><img class="sc-pgart" src="/shape/art/mayor.webp" width="1207" height="731" alt="A ballot box between two voting booths"></div>
+<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Race for mayor</p><h1>{T}</h1><p class="sc-lede">Fourteen people have raised ${round(ALL / 1e6)} million. We sorted it by who gave, then checked who also deals with City Hall.</p><p class="sc-updated">A Shape Chicago analysis · state reports through {dd(F["last"])}</p></div><img class="sc-pgart" src="/shape/art/race.webp" width="1207" height="731" alt="A ballot box between stacks of coins"></div>
+{FLOWCARD}
+<div class="pair">{TALKS}{GIVE}</div>
+<h2 class="h14" id="people">Meet the 14</h2><p class="sub14">Everyone’s plans, record and money.</p>
 {WHO}
-{QH}{FUND1}
 <ul class="when"><li><img src="/shape/art/icons/m_vs.webp" alt="" width="64" height="64"><div><b>Jan. 25</b><span>All the candidates are invited to <a href="https://news.wttw.com/2026/12/17/wttw-news-host-chicago-mayoral-forum-featuring-all-candidates" target="_blank" rel="noopener">WTTW’s forum</a>, 8&nbsp;p.m. on Channel&nbsp;11.</span></div></li><li><img src="/shape/art/icons/m_vote.webp" alt="" width="64" height="64"><div><b>Feb. 23</b><span>Election day. <a href="/progress/decisions/city-election-2027/">How to register and vote</a>, and what else is on the ballot.</span></div></li></ul>
-<section class="mf"><details><summary>How we did this</summary><ul class="how"><li>Each line is our short version of something they said or did. The arrow opens the original. Last read {CHECKED}.</li><li>Everyone is in ballot order, except in the money charts, where the largest amount comes first. There are at most three lines an issue. “Nothing found” doesn’t mean they have no opinion.</li><li>We sorted what they said into groups of similar ideas. A person can be in more than one. Groups with the most people come first. An idea only one person has is listed under “other ideas,” unless it’s the direct opposite of a group.</li><li>We don’t check whether a promise would work. We don’t endorse or score anyone, and no campaign has paid for or reviewed this page.</li><li>The names come from the <a href="https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf" target="_blank" rel="noopener">Board of Elections’ list of Dec. 22</a>. Challenges could still take names off.</li><li>Joe Holberg’s answer on the employer tax comes from <a href="https://playpotus.com/il/chicago/joe-holberg" target="_blank" rel="noopener">a candidate guide</a> that quotes The Real Deal. We couldn’t open the original.</li></ul></details>
+<section class="mf"><details><summary>How we did this</summary><ul class="how"><li>Campaign money comes from reports filed with the state, sorted by type of giver by the Institute for the Public Good. It starts the day after the 2023 election for mayor, so it includes money raised for other offices. Unions, businesses and political groups are named as they were reported. People aren’t, and neither is a business that carries a person’s or family’s name. Loans may be from the candidate, family or others. We leave out interest and refunds, so our totals run up to 6% below Illinois Sunshine’s. <span translate="no">Cardenas</span>’s is higher because we count both of his committees.</li><li>“Deals with City Hall” means one of three things: a labor contract covering <a href="{hall.CBA}" target="_blank" rel="noopener">city workers</a>, at least $20,000 <a href="{hall.PAY}" target="_blank" rel="noopener">paid</a> under a city contract since April 2023, or a <a href="{hall.LOB}" target="_blank" rel="noopener">registered lobbyist</a> since 2023. We matched names by hand. Law firms the city has paid are left out, because a settlement goes to the client’s lawyer first. Projects are often filed under a company made for that one building, so some ties won’t show.</li><li>“Groups” are the unions, companies, trade groups and political funds named in the reports. Money <span translate="no">Quigley</span> moved over from his fund for Congress is counted under political funds.</li><li>On each person’s page, a line is our short version of something they said or did, with a link to the original. There are at most three an issue. “Nothing found” doesn’t mean they have no opinion. Last read {CHECKED}.</li><li>People are in ballot order, except in the money charts, where the largest amount comes first. The names come from the <a href="https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf" target="_blank" rel="noopener">Board of Elections’ list of Dec. 22</a>. Challenges could still take names off.</li><li>We don’t endorse or score anyone, and no campaign has paid for or reviewed this page.</li><li>Joe Holberg’s answer on the employer tax comes from <a href="https://playpotus.com/il/chicago/joe-holberg" target="_blank" rel="noopener">a candidate guide</a> that quotes The Real Deal. We couldn’t open the original.</li></ul></details>
 <p class="fix">Something wrong or missing? Write to <a href="mailto:hello@shapechicago.city?subject=Race%20for%20mayor">hello@shapechicago.city</a> with a link.</p></section>
 </div>
 <div id="one" hidden></div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script id="md" type="application/json">{D}</script>
-<script src="/mayor/mayor.js"></script>
+<script id="fd" type="application/json">{FLOW}</script>
+<script src="/mayor/mayor.js"></script><script src="/mayor/flow.js"></script>
 </body>
 </html>
 ''')
-os.makedirs(P('mayor', 'money'), exist_ok=True); T2 = 'Who’s paying for the campaigns?'; DESC2 = 'Every union, business and political group that gave to Chicago’s candidates for mayor, by name and amount.'
-open(P('mayor', 'money', 'index.html'), 'w').write(HEAD(T2, DESC2, '/mayor/money/') + f'''<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/mayor/">Race for mayor</a> › Money</p><h1>{T2}</h1><p class="sc-lede">Unions, businesses and groups by name.</p></div><img class="sc-pgart" src="/shape/art/mayor.webp" width="1207" height="731" alt="A ballot box between two voting booths"></div>
+os.makedirs(P('mayor', 'money'), exist_ok=True); T2 = 'Look up who gave'; DESC2 = 'Every union, business and political group that gave to Chicago’s candidates for mayor, by name and amount.'
+open(P('mayor', 'money', 'index.html'), 'w').write(HEAD(T2, DESC2, '/mayor/money/') + f'''<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/mayor/">Race for mayor</a> › Who gave</p><h1>{T2}</h1><p class="sc-lede">Unions, businesses and groups by name.</p></div><img class="sc-pgart" src="/shape/art/race.webp" width="1207" height="731" alt="A ballot box between stacks of coins"></div>
 {FUND}
-<section class="mf"><details><summary>How we did this</summary><ul class="how"><li>Campaign money comes from reports filed with the state, sorted by type of giver by the Institute for the Public Good. It starts the day after the 2023 election for mayor, so it includes money raised for other offices. Unions, businesses and political groups are named as they were reported. People aren’t, and neither is a business that carries a person’s or family’s name. Loans may be from the candidate, family or others. Totals can differ a little from the state’s because of timing.</li><li>“Deals with City Hall” means one of three things: a labor contract covering <a href="{hall.CBA}" target="_blank" rel="noopener">city workers</a>, at least $20,000 <a href="{hall.PAY}" target="_blank" rel="noopener">paid</a> under a city contract since April 2023, or a <a href="{hall.LOB}" target="_blank" rel="noopener">registered lobbyist</a> since 2023. We matched names by hand. Law firms the city has paid are left out, because a settlement goes to the client’s lawyer first. Projects are often filed under a company made for that one building, so some ties won’t show.</li></ul></details>
+<section class="mf"><details><summary>How we did this</summary><ul class="how"><li>Campaign money comes from reports filed with the state, sorted by type of giver by the Institute for the Public Good. It starts the day after the 2023 election for mayor, so it includes money raised for other offices. Unions, businesses and political groups are named as they were reported. People aren’t, and neither is a business that carries a person’s or family’s name. Loans may be from the candidate, family or others. We leave out interest and refunds, so our totals run up to 6% below Illinois Sunshine’s. <span translate="no">Cardenas</span>’s is higher because we count both of his committees.</li><li>“Deals with City Hall” means one of three things: a labor contract covering <a href="{hall.CBA}" target="_blank" rel="noopener">city workers</a>, at least $20,000 <a href="{hall.PAY}" target="_blank" rel="noopener">paid</a> under a city contract since April 2023, or a <a href="{hall.LOB}" target="_blank" rel="noopener">registered lobbyist</a> since 2023. We matched names by hand. Law firms the city has paid are left out, because a settlement goes to the client’s lawyer first. Projects are often filed under a company made for that one building, so some ties won’t show.</li></ul></details>
 <p class="fix">Something wrong or missing? Write to <a href="mailto:hello@shapechicago.city?subject=Race%20for%20mayor">hello@shapechicago.city</a> with a link.</p></section>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
