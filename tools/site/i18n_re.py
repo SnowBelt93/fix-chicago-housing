@@ -41,3 +41,6 @@ def Q(en, *tr):
         for k in range(n, 0, -1): t = t.replace('{' + str(k) + '}', '[[$' + str(k) + ']]')
         out.append(t)
     return [pat] + out
+
+# rows(text): one line per entry, "English | Spanish | Chinese | Polish"; "~" keeps a space at the start or end of a piece.
+def rows(t): return {a.strip(): tuple(x.strip('~') for x in b) for a, *b in (l.split(' | ') for l in t.strip().split('\n') if l.strip())}

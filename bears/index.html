@@ -755,7 +755,7 @@ $("allBtn").onclick = home;
 /* ---------- one site ---------- */
 const X = '<svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg>', LFT = '<svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5"/></svg>', RGT = '<svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5"/></svg>', DWN = '<svg viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5"/></svg>', PLAY = '<svg viewBox="0 0 14 16"><path d="M1 1.2v13.6L13 8z"/></svg>';
 const top3 = id => `<div class="shpic">${art("bears/" + id)}</div>`, ctl = `<button class="rnd pv" type="button" data-step="-1" aria-label="The site before this one">${LFT}</button><button class="rnd nx" type="button" data-step="1" aria-label="The next site">${RGT}</button><button class="rnd x" type="button" id="shX" aria-label="Close, back to all sites">${X}</button>`;
-const five = a => `<div class="ans">${Q.map(([k, t, ic]) => `<div class="an" data-k="${k}"><button type="button" aria-expanded="false">${art(ic)}<span>${t}</span><b class="${a[k].c}">${a[k].w}</b>${DWN}</button><div class="d">${a[k].n} <button class="ib" type="button" data-info="${k}" aria-label="How this is measured">i</button></div></div>`).join("")}</div>`;
+const five = a => `<div class="ans">${Q.map(([k, t, ic]) => `<div class="an" data-k="${k}"><button type="button" aria-expanded="false">${art(ic)}<span>${t}</span><b class="${a[k].c}" data-i="Answer: ${a[k].w}">${a[k].w}</b>${DWN}</button><div class="d">${a[k].n} <button class="ib" type="button" data-info="${k}" aria-label="How this is measured">i</button></div></div>`).join("")}</div>`;
 function sheet(html, id){
   const el = $("sheet"), was = el.hidden; stopKick(); el.classList.remove("game"); el.innerHTML = `${ctl}<div class="shs">${html}</div>`; el.hidden = false; if (!was) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
   mode = "site"; document.body.classList.add("quiet"); $("allBtn").hidden = true;
@@ -979,7 +979,7 @@ function voted(){ const b = $("kVote"), r = $("kRes"); if (!b || !KICK) return; 
 /* ---------- all the sites, side by side ---------- */
 function renderCmp(){
   const ids = SITES.map(s => s.id);
-  $("cmp").innerHTML = `<thead><tr><th></th>${Q.map(([, t, ic]) => `<th scope="col">${art(ic)}${t}</th>`).join("")}</tr></thead><tbody>${ids.map(id => `<tr><th scope="row"><button type="button" data-id="${id}">${esc(phone() ? siteOf(id).short : siteOf(id).name)}</button></th>${Q.map(([k]) => `<td><span class="${AN[id][k].c}">${AN[id][k].w}</span></td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("cmp").innerHTML = `<thead><tr><th></th>${Q.map(([, t, ic]) => `<th scope="col">${art(ic)}${t}</th>`).join("")}</tr></thead><tbody>${ids.map(id => `<tr><th scope="row"><button type="button" data-id="${id}">${esc(phone() ? siteOf(id).short : siteOf(id).name)}</button></th>${Q.map(([k]) => `<td><span class="${AN[id][k].c}" data-i="Answer: ${AN[id][k].w}">${AN[id][k].w}</span></td>`).join("")}</tr>`).join("")}</tbody>`;
   $("cmp").querySelectorAll("button").forEach(b => b.onclick = () => { toMap(); openSite(b.dataset.id); });
 }
 

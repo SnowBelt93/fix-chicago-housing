@@ -7,7 +7,7 @@
   const sum = a => a.reduce((x, y) => x + y, 0), R = D.r, S = D.f.map((_, i) => sum(R.map(r => r[3][i])));
   let mode = D.a[0].k, G = null, wide = 0;
   const lab = R.map(r => { const b = document.createElement("button"); b.type = "button"; b.className = "to"; b.innerHTML = `<b translate="no">${esc(r[1])}</b><i>${tiny(sum(r[3]))}</i>`; b.setAttribute("aria-label", `${r[2]}, ${usd(sum(r[3]))}. Show where it came from`); b.onclick = () => pick(mode === r[0] ? D.a[0].k : r[0]); box.appendChild(b); return b; });
-  const src = D.f.map((t, i) => { const d = document.createElement("div"); d.className = "fr0"; d.innerHTML = `<b>${esc(t)}</b><span>${usd(S[i])}</span>`; box.appendChild(d); return d; });
+  const src = D.f.map((t, i) => { const d = document.createElement("div"); d.className = "fr0"; d.innerHTML = `<b data-i="Givers: ${esc(t)}">${esc(t)}</b><span>${usd(S[i])}</span>`; box.appendChild(d); return d; });
 
   /* where everything sits: names get at least a line each; the sources spread out beside them */
   function lay(){
@@ -37,8 +37,8 @@
     const u = r[3][i] / t; return `<h2>${n} has raised ${usd(t)}.</h2><p>${u > .995 ? "All of it" : (u > .985 ? "Nearly all of it, " : u > .5 ? "Most of it, " : "The largest part, ") + pct(u) + ","} ${i === 3 ? "is their own money or loans" : "came from " + what}. ${h >= 1 ? `At least ${usd(h)}, ${pct(h / t)}, came from groups that deal with City Hall.` : "We found nothing from groups that deal with City Hall."} <a href="#${k}">Plans, record and money</a></p>`;
   }
   function pick(k, first){ mode = k; say.innerHTML = words(k); document.querySelectorAll("#flow .ask button").forEach(b => b.setAttribute("aria-pressed", b.dataset.a === k)); if (!CALM && !first) [...say.children].forEach((e, i) => e.animate([{opacity: 0, transform: "translateY(8px)"}, {opacity: 1, transform: "none"}], {duration: 320, delay: i * 60, easing: "ease-out", fill: "backwards"})); light(!first); }
-  function still(){ const p = say.cloneNode(); p.removeAttribute("id"); p.removeAttribute("aria-live"); p.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${say.clientWidth}px`; say.parentNode.appendChild(p); let h = 0; D.a.map(a => a.k).concat(R.map(r => r[0])).forEach(k => { p.innerHTML = words(k); h = Math.max(h, p.offsetHeight); }); p.remove(); say.style.minHeight = h + "px"; }      // the drawing never jumps when the words change
+  function still(){ const p = say.cloneNode(); p.removeAttribute("id"); p.removeAttribute("aria-live"); p.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${say.clientWidth}px`; say.parentNode.appendChild(p); let h = 0; D.a.map(a => a.k).concat(R.map(r => r[0])).forEach(k => { p.innerHTML = words(k); if (window.scWalk) scWalk(p); h = Math.max(h, p.offsetHeight); }); p.remove(); say.style.minHeight = h + "px"; }      // the drawing never jumps when the words change
   document.querySelectorAll("#flow .ask button").forEach(b => b.onclick = () => { pick(b.dataset.a); });
-  const size = () => { const w = box.clientWidth; if (!w || w === wide) return; wide = w; lay(); still(); }; size(); new ResizeObserver(size).observe(box); if (document.fonts) document.fonts.ready.then(still);
+  const size = () => { const w = box.clientWidth; if (!w || w === wide) return; wide = w; lay(); still(); }; size(); new ResizeObserver(size).observe(box); if (document.fonts) document.fonts.ready.then(still); addEventListener("sc-tr", still);
   if (!CALM && "IntersectionObserver" in window){ let once = false; new IntersectionObserver(e => { box.classList.toggle("idle", !e[0].isIntersecting); if (e[0].isIntersecting && !once){ once = true; light(true); } }, {threshold: .15}).observe(box); }
 })();

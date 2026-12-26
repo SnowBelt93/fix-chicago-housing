@@ -387,7 +387,7 @@ window.scMap = {
     document.body.appendChild(d);
   }
   // Pages translated in full; on any other page a reader in another language gets one short note (once per page per visit).
-  const FULL = ["/", "/stories/two-flats/", "/index.html", "/wards/", "/news/", "/press/", "/progress/", "/grants/", "/404.html", "/about/", "/learn/", "/privacy/", "/terms/", "/support/", "/plans/", "/community/", "/tracker/", "/lot/", "/budget/", "/pensions/", "/bears/", "/history/", "/housing/", "/transit/", "/advertise/"];
+  const FULL = ["/", "/stories/", "/stories/two-flats/", "/stories/shops/", "/stories/approved/", "/mayor/", "/mayor/money/", "/index.html", "/wards/", "/news/", "/press/", "/progress/", "/grants/", "/404.html", "/about/", "/learn/", "/privacy/", "/terms/", "/support/", "/plans/", "/community/", "/tracker/", "/lot/", "/budget/", "/pensions/", "/bears/", "/history/", "/housing/", "/transit/", "/advertise/"];
   const fullAt = p => FULL.includes(p) || /^\/progress\//.test(p) || /^\/embed\//.test(p);
   function partial(){
     if (lang === "en" || fullAt(location.pathname) || document.querySelector(".sc-err404")) return;
@@ -406,14 +406,18 @@ window.scMap = {
   let W = {};   // words used inside patterns: "{{Nov}}" in a replacement becomes W.Nov (month and day names)
   let depth = 0;   // [[text]] in a replacement: translate that piece too (exact text, then patterns, at most 3 levels deep)
   const words = v => v.replace(/\{\{([^}]+)\}\}/g, (m, w) => W[w] != null ? W[w] : w).replace(/\[\[(.*?)\]\]/g, (m, w) => { if (!w.trim()) return w; if (depth > 2) return w; depth++; const t = tr(w); depth--; return t != null ? t : w; });
+  const YI = {million:1e6, billion:1e9};   // Chinese counts in 万 and 亿: $25.8 million is 2580万美元
   function tr(s){ const k = norm(s); if (!k) return null; if (T[k] != null) return T[k];
+    if (lang === "zh"){ const m = k.match(/^\$([\d.,]+) (million|billion)$/); if (m){ const v = parseFloat(m[1].replace(/,/g, "")) * YI[m[2]]; return v >= 1e8 ? +(v / 1e8).toFixed(3) + "亿美元" : Math.round(v / 1e4) + "万美元"; } }
     for (const [re, to] of R) if (re.test(k)){ const v = words(k.replace(re, to)); if (v !== k) return v; } return null; }
   window.scTr = s => { const v = T && tr(s); return v == null ? s : v; };   // for words drawn into pictures
-  function text(n){ const v = tr(n.nodeValue); if (v != null && v !== norm(n.nodeValue)){ const m = n.nodeValue.match(/^\s*/)[0], e = n.nodeValue.match(/\s*$/)[0]; n.nodeValue = m + v + e; } }
+  function text(n){ const k = n.parentElement && n.parentElement.dataset.i, v = (k && !n.done && T[norm(k)]) || tr(n.nodeValue); if (k) n.done = true;   // data-i: a word that means something else here has its own entry
+    if (v != null && v !== norm(n.nodeValue)){ const m = n.nodeValue.match(/^\s*/)[0], e = n.nodeValue.match(/\s*$/)[0]; n.nodeValue = m + v + e; } }
   function attrs(el){ for (const a of ["aria-label", "placeholder", "title", "alt", "data-t"]){ const v = el.getAttribute && el.getAttribute(a); if (v){ const t = tr(v); if (t != null) el.setAttribute(a, t); } } }
   function walk(root){
     if (root.nodeType === 3){ if (!root.parentElement || !root.parentElement.closest(SKIP)) text(root); return; }
     if (root.nodeType !== 1 || root.closest(SKIP)) return;
+    root.querySelectorAll(".nb > a.sl").forEach(a => { const nb = a.parentNode, w = nb.firstChild, p = nb.previousSibling; if (w.nodeType !== 3) return; if (p && p.nodeType === 3){ p.nodeValue += w.nodeValue; w.remove(); } else nb.before(w); });   // "…last word[arrow]": the sentence goes back in one piece
     const it = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {acceptNode: n => n.nodeType === 1 && n.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
     const todo = []; let n = root;
     do { todo.push(n); } while ((n = it.nextNode()));
@@ -426,12 +430,13 @@ window.scMap = {
           if (v != null){ x.innerHTML = v; x.querySelectorAll("*").forEach(c => done.add(c)); x.childNodes.forEach(c => done.add(c)); done.add(x); continue; } }
       } else if (!done.has(x) && !(x.parentElement && done.has(x.parentElement))) text(x);
     }
+    if (root.nodeType === 1) root.querySelectorAll(".nb > a.sl:first-child").forEach(a => { const p = a.parentNode.previousSibling; if (!p || p.nodeType !== 3) return; const s = p.nodeValue.trimEnd(), i = lang === "zh" ? s.length - 2 : s.lastIndexOf(" ") + 1; if (i > 0){ p.nodeValue = s.slice(0, i); a.before(s.slice(i)); } });
   }
   function translate(){
     fetch("/shape/" + lang + ".json").then(r => r.json()).then(d => {
       T = d.t || {}; H = d.h || {}; R = (d.r || []).map(([a, b]) => [new RegExp(a), b]); HR = (d.hr || []).map(([a, b]) => [new RegExp(a), b]); W = d.w || {};
       if (document.title){ const t = tr(document.title); if (t) document.title = t; }
-      walk(document.body);
+      walk(document.body); window.scWalk = walk; dispatchEvent(new Event("sc-tr"));   // scWalk: translate something a page just built, before it is measured
       let q = new Set(), busy = false;
       new MutationObserver(ms => { for (const m of ms){ if (m.type === "characterData") q.add(m.target); else m.addedNodes.forEach(x => q.add(x)); }
         if (!busy){ busy = true; requestAnimationFrame(() => { busy = false; const L = [...q]; q = new Set(); L.forEach(x => x.isConnected && walk(x)); }); } })
