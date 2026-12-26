@@ -171,7 +171,7 @@ function transit(){
   for (const [code] of T){
     const t = S.tparse(code), seenN = new Set(t.named), seenM = new Set(t.metra), seenC = new Set(t.clean);
     seenN.forEach(x => named[x] = (named[x] || 0) + 1); seenM.forEach(x => metra[x] = (metra[x] || 0) + 1); seenC.forEach(x => clean[x] = (clean[x] || 0) + 1);
-    if (t.fresh) fresh++;
+    if (t.fresh) fresh++; if (t.allEl) clean["Electric Metra"] = (clean["Electric Metra"] || 0) + 1;
     for (const kk in t.n) modes[kk] = (modes[kk] || 0) + 1;   // lines people drew (not one of the site's proposals)
   }
   const sort = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
@@ -191,7 +191,7 @@ function transit(){
     + '<div class="lg"><span><i style="background:' + S.TCOL[0] + '"></i>Rail</span><span><i style="background:' + S.TCOL[2] + '"></i>Streetcar</span><span><i style="background:' + S.TCOL[3] + '"></i>Bus rapid transit</span><span><i style="background:' + S.TCOL[4] + '"></i>Metra</span><span><i style="background:' + S.TCOL[5] + '"></i>Bus lane</span></div></div></section>';
   h += '<section class="card"><h2>Proposals added most</h2><p class="sub">Share of plans that switched each one on.</p><ul class="bars">' + (N.length ? N.slice(0, 12).map(([t, c]) => bar(t, c, n)).join("") : "<li>None yet.</li>") + '</ul>'
     + (Mo.length ? '<h3>Lines people drew themselves</h3><ul class="bars">' + Mo.map(([kk, c]) => bar(MN[kk], c, n)).join("") + '</ul>' : "") + '</section>';
-  h += '<section class="card"><h2>Metra upgrades</h2><p class="sub">Share of plans that run each line all day.</p><ul class="bars">' + (M.length ? M.map(([t, c]) => bar(t.replace(/ all-day trains$/, ""), c, n)).join("") : "<li>None yet.</li>") + '</ul></section>';
+  h += '<section class="card"><h2>Metra upgrades</h2><p class="sub">Share of plans with each one.</p><ul class="bars">' + (M.length ? M.map(([t, c]) => bar(t.replace(/ (all-day|faster) trains$/, ""), c, n)).join("") : "<li>None yet.</li>") + '</ul></section>';
   h += '<section class="card"><h2>Cleaner transit</h2><p class="sub">Share of plans with each switch on.</p><ul class="bars">' + ["Electric buses", "Electric Metra", "Clean power grid"].map(t => bar(t, clean[t] || 0, n)).join("") + '</ul>'
     + (fresh ? '<p class="note">' + pctTxt(fresh, n) + ' of plans started from scratch, redrawing the network.</p>' : "") + '</section></div>';
   h += '<div class="more"><a class="sc-btn primary" href="/transit/">Draw your own line</a><a class="sc-btn" href="/plans/?sim=transit">See the plans people shared</a></div>';

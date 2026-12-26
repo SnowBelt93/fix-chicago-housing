@@ -158,6 +158,9 @@ dialog.info p{font-size:14px;line-height:1.5;color:var(--ink2);margin:0 0 10px}
 .mbtn small{margin-left:auto;color:var(--faint);font-size:12.5px}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0}
 .toggle input{width:20px;height:20px;accent-color:var(--ink)}
+#planMini:empty{display:none !important}
+.five .seg button{padding-inline:2px !important;white-space:nowrap}@media (max-width:360px){.five .seg button{padding-inline:0 !important;font-size:13px !important;letter-spacing:-.01em}}
+.mfast{display:flex;flex-direction:column;gap:2px}.mfast .sec{display:flex;align-items:center;gap:6px}
 .more{border-top:1px solid #eef0f2;padding-top:10px}
 .more summary{font-size:14px;font-weight:600;cursor:pointer;color:var(--ink2);min-height:32px;display:flex;align-items:center}
 .more table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
@@ -730,6 +733,7 @@ const BUS_SPEED = 9.06, BUS_HR = 197.88;   // CTA bus (NTD 2024)
 // long run: total drop in driving ÷ the driving a line replaces directly, as homes and jobs grow near transit
 const LANDUSE_MULT = [1.9, 6.59];  // APTA 2009 national default (Bailey et al. 2008) to median of 28 US regions (Sabouri, Ewing & Kalantari 2024)
 const OCC = 1.5;             // people per car trip (NHTS 2022)
+const isThru = L => L.type === "draw" && MODES[L.mode].kind === "thru";
 const tripsPer = L => L.trip ? 1 : L.type !== "metra" && MODES[L.mode].kind === "rail" ? 2 : 1;   // trips per counted rider (station entries are one way; the trip model counts trips)
 const CAR_OCC_NEW = [1.1, 1.25];   // people per car on the commute trips that switch (assumption, ACS-style carpool share)
 const CIRCUITY = 1.2;        // road miles per straight-line mile for a rail rider's trip to the Loop (assumption)
@@ -759,7 +763,8 @@ const CLEAN = {
   evShare: 156000 / 10230000,  // ~156,000 electric cars (Illinois SOS, 2025) of 10.23M registered vehicles
   evKwhMi: 1 / 3.6,     // 3.6 miles per kWh (DOE AFDC)
 };
-let clean = {bus:false, metra:false, grid:false};
+let clean = {bus:false, metra:false, grid:false};   // metra: always false since Dec. 26, 2026 (see allLine)
+const cleanSw = () => clean;
 // CO2 in a future year: the grid's CO2 per kWh and the cars on the road both change. CO2_YEAR = null means today.
 let CO2_YEAR = null;
 const NOW_YEAR = 2026;
@@ -816,7 +821,18 @@ const MODES = {
   lane:     {name:"Bus lane", blurb:"Give buses their own lane, all day, on streets they already use. Tap where the lane starts and ends; it follows the streets", kind:"lane", cost:[100e3,500e3], costYear:[2021,2021], buildYrs:1, heads:[], head:0,
              speed:0, cars:1, perHr:0, tripMi:2.47, co2:"bus", years:"under 1", spacing:"Tap where the lane starts, then where it ends (add points to follow a turn).", unit:"", vehicle:"bus",
              icon:'<path d="M5 2v20M19 2v20"/><path d="M12 3v3M12 10v4M12 18v3"/>', color:"#c8102e"},
+  // Dec. 26, 2026: proposals that join Metra lines (kind "thru"; tools/transit/through.py). They come from the proposal list, not the draw card.
+  // Trains average the L's 16.98 mph in the tunnel (assumption) and today's schedule elsewhere. Years to build: assumptions.
+  tunnel:   {name:"Commuter rail tunnel", kind:"thru", cost:[0, 0], costYear:[2024, 2024], buildYrs:10, heads:[15, 30, 60], head:30, speed:16.98, cars:4, perHr:656.28, tripMi:21.7, co2:"rail", years:"about 10", unit:"On each route, a train every", vehicle:"train", icon:'<path d="M2 21V12a10 10 0 0 1 20 0v9"/><rect x="8" y="9" width="8" height="9" rx="1.5"/>', color:"#1a1d21"},
+  thru:     {name:"Through trains", kind:"thru", cost:[0, 0], costYear:[2026, 2026], buildYrs:5, heads:[15, 30, 60], head:30, speed:29.28, cars:4, perHr:656.28, tripMi:21.7, co2:"rail", years:"about 5", unit:"A train every", vehicle:"train", icon:'<path d="M2 12h20M16 6l6 6-6 6M8 6l-6 6 6 6"/>', color:"#1a1d21"},
 };
+/* faster Metra trains (Dec. 26, 2026): minutes saved at each stop, never faster than the track allows
+   E_STOP: Caltrain's local trains took 100 minutes San Francisco to San Jose with diesels and 75 to 77 with electric trains (21 stops after the first), about 1.1 a stop.
+   LV_STOP: level boarding saves 30 to 60 seconds a stop for commuter trains (NYU Transit Costs Project, 2025); the low end.
+   Floor for a stretch between two stops: 79 mph, plus 45 seconds lost slowing and speeding up (TransitMatters, 2021) and 30 seconds at a level platform or 45 at a low one; 1.75 minutes in all for a diesel train at a level platform (assumption). */
+const E_STOP = 1.1, LV_STOP = 0.5, TOP_MPM = 79 * 1609.34 / 60, IVT_E = [0.4, 0.65, 0.9];   // riders gained per 1% less riding time: 0.4 to 0.9 for regional rail (TRL593, 2004); the middle is ours
+const PLATFORM = [600e6 / 31, 193e6 / 6], PLATFORM_YEAR = [2024, 2026];   // $ a station: Caltrain's level boarding program ($600M, 31 stations) to Connecticut's Metro-North upgrades ($193M, six stations)
+const METRA_PLAN = {60:2.7e9, 30:9.1e9};   // Metra's draft network plan (Oct. 2026): $2.7B for trains every 30 to 60 minutes on every line, $6.4B more for every 15 to 30
 const LANE_GAIN = [0.05, 0.15, 0.25], LANE_NEAR = 45, LANE_HOURS = 18;   // bus speed gain where the lane runs; stops this close count as on it; service hours a day (assumption)
 const METRA_ICON = '<path d="M2 3h20M12 3v4"/><rect x="4" y="7" width="16" height="11" rx="2"/><path d="M7 22l2-4M17 22l-2-4"/>';
 const L_NAMES = {Red:"Red", Blue:"Blue", Brn:"Brown", G:"Green", Org:"Orange", P:"Purple", Pink:"Pink", Y:"Yellow"};
@@ -833,6 +849,7 @@ const KX = 111320 * Math.cos(41.85 * Math.PI / 180), KY = 110574, O = [41.8819, 
 const toXY = (lon, lat) => [(lon - O[1]) * KX, (lat - O[0]) * KY];
 const toLL = (x, y) => [O[1] + x / KX, O[0] + y / KY];
 const MI = 1609.34;
+const mlOf = id => id === "ALL" ? NET.metraAll : NET.metraLines.find(l => l.id === id);
 
 /* ---------- formatting ---------- */
 function round2(n){ if (!isFinite(n)) return 0; const a = Math.abs(n); const p = a >= 100000 ? 1000 : a >= 10000 ? 100 : a >= 1000 ? 100 : a >= 100 ? 10 : 1; return Math.round(n / p) * p; }
@@ -853,9 +870,10 @@ async function load(){
     fetch("data/blocks.bin").then(r => r.arrayBuffer())]);
   NET = net; MODEL = model;
   fetch("data/network.json").then(r => r.json()).then(buildNet).then(() => fetch("data/trip.json")).then(r => r.json()).then(t => { TRIPM = t; tripRefresh(); }).catch(e => console.warn("network", e));
+  fetch("data/solo.json").then(r => r.json()).then(r => { READY = r; }).catch(() => {});
   fetch("data/presets.json").then(r => r.json()).then(p => { PRESETS = p;
     // a plan restored before the proposals loaded: read it again so its lines pick up their proposal (alignment, official cost)
-    if (lines.length && typeof restore === "function"){ restore(); AFTER = null; if (map && map.getSource && map.getSource("plan")) renderPlan(); renderBar(); }
+    if ((lines.length || PEND.length) && typeof restore === "function"){ restore(); AFTER = null; if (map && map.getSource && map.getSource("plan")) renderPlan(); renderBar(); }
     if ($("vStart").classList.contains("on")) openStart(); }).catch(() => {});
   fetch("data/costindex.json").then(r => r.json()).then(c => { COSTIX = c; if (cur) openLine(cur); else renderBar(); }).catch(() => {});
   const n = new DataView(buf).getUint32(0, true);
@@ -883,6 +901,7 @@ async function load(){
     // downtown terminals serve several lines, so a line's riders = 2 × boardings at its stations outside downtown (each rider boards once each way)
     l.boards = 2 * l.stations.filter(s => Math.hypot(s.x, s.y) > 2500).reduce((a, s) => a + (s.boards || 0) / s.lines.length, 0);
   }
+  const all = NET.metraLines.filter(l => l.trips > 0); NET.metraAll = {id:"ALL", name:"Every Metra line", color:"#2b5da0", paths:all.flatMap(l => l.paths), stations:MST.filter(s => s.lines.length), trips:all.reduce((a, l) => a + l.trips, 0), boards:all.reduce((a, l) => a + l.boards, 0), lenM:(CLEAN.metraDieselRouteMi + 38) * MI};   // 419 diesel + 38 electric route miles
 }
 function grid(n, fx, fy, cell){
   const g = new Map();
@@ -933,17 +952,53 @@ function buildNet(net){
 }
 // The plan's network: new lines as extra stops and patterns, Metra upgrades as shorter headways. Cached until the plan changes.
 let AFTER = null;
+const thruSig = () => NW.nS + "/" + NW.net.pats.length;   // the joined services hold stop numbers from this network
+// minutes a faster train saves between two stops d meters apart that take it run minutes today
+function segSave(d, run, el, lv){ let t = run; if (el) t = Math.max(run - E_STOP, d / TOP_MPM + 1.5); if (lv) t = Math.max(t - LV_STOP, d / TOP_MPM + (el ? 1.25 : 1.75)); return Math.max(0, run - t); }
+// Joined Metra lines are compared with Metra's average service across the day, not midday: most Metra riders travel at rush hour, when trains already come more
+// often, so a midday-only comparison would give the new trains too much credit. Minutes between trains at a stop = 36 hours of service (18 each way) / trains a weekday.
+// Checked against the frequency studies used for single lines: trains every 20 minutes on the UP North, BNSF, Electric and Rock Island add 8,600 riders this way, 7,000 that way.
+let HWDAY = null;
+function dayG(g){
+  if (!HWDAY){ HWDAY = NW.hw.slice(); for (let i = 0; i < HWDAY.length; i++){ const r = NW.posRoute[i]; if (!r.startsWith("metra:") || HWDAY[i] >= 999) continue; const q = NW.posStop[i]; let s = null, d = 200;
+    for (const m of MST){ const e = Math.hypot(m.x - NW.sx[q], m.y - NW.sy[q]); if (e < d){ d = e; s = m; } } HWDAY[i] = Math.min(HWDAY[i], 2 * METRA_HOURS * 60 / (s && s.lines.length === 1 && s.deps ? s.deps : mlOf(r.slice(6)).trips)); } }
+  const G = g || {key:"day", extra:new Map(), ns:[], next:NW.N, zExtra:new Map(), posName:new Map(), off:null, stopSet:new Set(), hw:NW.hw}; return {...G, hw:G.hw.map((h, i) => Math.min(h, HWDAY[i]))};
+}
+const MFAST = new Map();
+function metraFast(id, el, lv){   // one line: f = share of riding time saved, from/to = minutes end to end on its longest trip, seg = [ride node, stop, next stop, minutes saved]
+  const k = id + (el ? 1 : 0) + (lv ? 1 : 0); if (MFAST.has(k)) return MFAST.get(k); let a = 0, b = 0, from = 0, to = 0, n = 0; const seg = [];
+  for (const p of NW.net.pats){ if (p.r !== "metra:" + id) continue; let r = 0, sv = 0;
+    for (let i = 0; i < p.s.length - 1; i++){ const u = p.s[i], v = p.s[i + 1], run = Math.max(p.m[i + 1] - p.m[i], 0.2), x = segSave(Math.hypot(NW.sx[u] - NW.sx[v], NW.sy[u] - NW.sy[v]), run, el, lv); r += run; sv += x; if (x > 0) seg.push([p.base + i, u, v, x]); }
+    a += r; b += sv; if (p.s.length > n){ n = p.s.length; from = r; to = r - sv; } }
+  const o = {f:a ? b / a : 0, from, to, seg}; MFAST.set(k, o); return o;
+}
+const hasBoth = id => id === "ME";   // the Metra Electric already has wires and level platforms
+function fasterMetra(Ls){   // which lines have electric trains or level platforms in this plan, and the minutes that saves on each stretch
+  const F = new Map(); for (const L of Ls) if (L.type === "metra" && (L.electric || L.level)) for (const ml of L.line === "ALL" ? NET.metraLines : [mlOf(L.line)]){ if (hasBoth(ml.id)) continue; const o = F.get(ml.id) || [false, false]; F.set(ml.id, [o[0] || !!L.electric, o[1] || !!L.level]); }
+  if (!F.size) return null; const node = new Float32Array(NW.N - NW.nS), pair = new Map();
+  for (const [id, [el, lv]] of F) for (const [v, a, b, x] of metraFast(id, el, lv).seg){ node[v - NW.nS] = x; pair.set(a + ">" + b, x); }
+  return {node, pair};
+}
 const SOLOG = new Map();   // after-graphs for one line at a time (the trip model credits each line on its own)
 function afterGraph(only){
   const key = (only ? "solo:" + only.map(lineKey).join("/") : encodePlan()) + "|" + freshKey();
   if (only){ if (SOLOG.has(key)) return SOLOG.get(key); } else if (AFTER && AFTER.key === key) return AFTER;
   const W = NW.net.walk, extra = new Map(), hw = NW.hw.slice(), ns = [], posName = new Map();   // new stops: {x, y}; posName: a new line's ride nodes → its name
   const add = (a, b, w) => { let l = extra.get(a); if (!l) extra.set(a, l = []); l.push(b, w); };
+  const faster = fasterMetra(only || active());
   let next = NW.N, cut = null; const extraHw = [];   // cut: bus rides (ride node → next stop) that no longer run
   for (const L of only || active()){
     if (L.type === "metra"){
-      const r = "metra:" + L.line;
-      for (let i = 0; i < hw.length; i++) if (NW.posRoute[i] === r) hw[i] = Math.min(hw[i], L.head);
+      if (L.head) for (let i = 0; i < hw.length; i++) if (L.line === "ALL" ? NW.posRoute[i].startsWith("metra:") : NW.posRoute[i] === "metra:" + L.line) hw[i] = Math.min(hw[i], L.head);
+      continue;
+    }
+    if (isThru(L)){   // trains that run through downtown: riders stay on board
+      if (!L.thru || L.thru.sig !== thruSig()) continue;
+      const id = L.pts.map((p, k) => { if (L.mode !== "tunnel") return null; const v = next++; ns.push({id:v, x:p.x, y:p.y, name:p.name, own:true}); return v; });
+      for (const P of L.thru.pats){
+        const st = P.s.map(q => q < 0 ? id[-1 - q] : q), pos = st.map(() => next++); pos.forEach(v => posName.set(v, {name:L.name, mine:true}));
+        st.forEach((v, k) => { if (k < st.length - 1){ add(v, pos[k], L.head / P.h / 2); add(pos[k], pos[k + 1], Math.max(0.5, P.m[k + 1] - P.m[k] - (faster && faster.pair.get(P.s[k] + ">" + P.s[k + 1]) || 0))); } if (k > 0) add(pos[k], v, 0); });
+      }
       continue;
     }
     if (L.type === "draw" && L.mode === "infill"){
@@ -1005,7 +1060,7 @@ function afterGraph(only){
     for (const o of ns) if (o !== q){ const d = Math.hypot(o.x - q.x, o.y - q.y); if (d <= NW.net.xferM) add(q.id, o.id, d / W); }
     near(NW.zg, q.x, q.y, NW.net.accessM, z => NW.Z.x[z], z => NW.Z.y[z], (z, d2) => { let l = zExtra.get(z); if (!l) zExtra.set(z, l = []); l.push(q.id, Math.sqrt(d2) / W); });
   }
-  const G = {key, extra, hw, ns, next, zExtra, posName, off:freshOff(), cut, stopSet:new Set(ns.map(q => q.id))};
+  const G = {key, extra, hw, ns, next, zExtra, posName, off:freshOff(), cut, fast:faster && faster.node, stopSet:new Set(ns.map(q => q.id))};
   if (only){ if (SOLOG.size > 40) SOLOG.clear(); SOLOG.set(key, G); return G; }
   return AFTER = G;
 }
@@ -1018,13 +1073,13 @@ function search(x, y, g, cutoff, ovt = 1){
   const W = NW.net.walk, A = NW.net.accessM;
   near(NW.sg, x, y, A, k => NW.sx[k], k => NW.sy[k], (k, d2) => push(k, ovt * Math.sqrt(d2) / W));
   if (g) for (const q of g.ns){ const d = Math.hypot(q.x - x, q.y - y); if (d <= A) push(q.id, ovt * d / W); }
-  const hw = g ? g.hw : NW.hw, nS = NW.nS, N = NW.N, off = g && g.off, cut = g && g.cut;   // off: today's routes switched off (start from scratch); cut: bus rides a new line replaced
+  const hw = g ? g.hw : NW.hw, nS = NW.nS, N = NW.N, off = g && g.off, cut = g && g.cut, fast = g && g.fast;   // off: today's routes switched off (start from scratch); cut: bus rides a new line replaced
   const isStop = v => v < nS || (g && g.stopSet && g.stopSet.has(v));
   while (heap.length){
     const [d, v] = pop(); if (d > dist[v]) continue;
     if (v < N){
       const a = NW.adj[v], vs = v < nS;
-      for (let i = 0; i < a.length; i += 2){ const to = a[i]; if (off && to >= nS && off[to - nS]) continue; if (cut && to === v + 1 && !vs && cut[v - nS]) continue; let w = a[i + 1]; if (w < 0) w = ovt * hw[to - nS] / 2; else if (vs && to < nS) w *= ovt; push(to, d + w); }
+      for (let i = 0; i < a.length; i += 2){ const to = a[i]; if (off && to >= nS && off[to - nS]) continue; if (cut && to === v + 1 && !vs && cut[v - nS]) continue; let w = a[i + 1]; if (w < 0) w = ovt * hw[to - nS] / 2; else if (vs && to < nS) w *= ovt; else if (fast && !vs && to === v + 1) w -= fast[v - nS]; push(to, d + w); }
     }
     const e = g && g.extra.get(v);
     if (e){ const vs = ovt !== 1 && isStop(v);
@@ -1165,13 +1220,17 @@ const TRIPS = new Map(), T0C = new Map();   // results by line; today's transit 
 const TRIP_R = 2414;         // zones within 1.5 miles of a new station (walk or a short bus ride; assumption)
 let TRIP_R2 = 1609, TRIP_SAMPLE = 4;   // and within a mile of any station on an L or Metra line it connects to, every fourth place (assumption)
 function carMin(d){ const km = 1.3 * d / 1000, v = 30 + 15 * Math.min(1, km / 30); return 5 + 60 * km / v; }   // same as tripmodel.py
-function lineKey(L){ return freshKey() + "|" + (L.mode || L.type) + "|" + (L.head || 0) + "|" + (L.pts || []).map(p => Math.round(p.x) + "," + Math.round(p.y)).join(";") + "|" + (L.shape ? L.shape.length : 0); }
+function lineKey(L){ return freshKey() + "|" + (L.mode || L.type) + (L.type === "metra" ? ":" + L.line + (L.electric ? 1 : 0) + (L.level ? 1 : 0) : "") + "|" + (L.head || 0) + "|" + (L.pts || []).map(p => Math.round(p.x) + "," + Math.round(p.y)).join(";") + "|" + (L.shape ? L.shape.length : 0); }
 function tripResult(L){
   if (!TRIPM || !NW) return null;
   const key = lineKey(L); let r = TRIPS.get(key);
+  if (!r && !FRESH && READY && READY.sig === readySig() && READY.r[keyHash(key)]){ const [a, b, c, d] = READY.r[keyHash(key)]; TRIPS.set(key, r = {pending:false, new:a, gross:b, carMi:c, zones:d}); }
   if (!r){ r = {pending:true}; TRIPS.set(key, r); tripQ.push({L:{...L, pts:L.pts.slice()}, r}); pumpTrips(); }
   return r.pending ? null : r;
 }
+let READY = null;   // solo.json: {sig, r: {hash: [new, gross, car miles, zones]}}
+const readySig = () => thruSig() + "/" + TRIPM.scale + "/" + TRIPM.mode.const;
+const keyHash = k => { let a = 5381, b = 52711; for (let i = 0; i < k.length; i++){ const c = k.charCodeAt(i); a = (a * 33 ^ c) >>> 0; b = (b * 31 + c) >>> 0; } return a.toString(36) + b.toString(36); };
 const tripQ = []; let tripBusy = false;
 function pumpTrips(){
   if (tripBusy || !tripQ.length) return;
@@ -1192,7 +1251,7 @@ function tripRefresh(){   // re-draw whatever is showing once a line's trips are
 }
 function tripCompute(L, r, done){
   const T = TRIPM, P = T.mode, nz = NW.nz, Z = NW.Z, Wk = T.zones.workers, NC = T.zones.nocar, LND = T.zones.lnd, LNJ = T.zones.lnj, S = T.zones.S, TM = T.tmax;
-  const g = afterGraph([L]);
+  const day = isThru(L), g = day ? dayG(afterGraph([L])) : afterGraph([L]), g0 = day ? dayG(baseG()) : baseG();
   const pts = L.mode === "lane" ? samplePath(laneShape(L), 600) : L.pts.map(p => [p.x, p.y]), inA = new Uint8Array(nz), A = [], wt = new Float32Array(nz);
   for (const [x, y] of pts) near(NW.zg, x, y, TRIP_R, z => Z.x[z], z => Z.y[z], z => { if (!inA[z]){ inA[z] = 1; A.push(z); wt[z] = 1; } });
   // A line that connects to the L or Metra also speeds up trips that start and end far from it (Blue Line riders reaching the
@@ -1204,6 +1263,7 @@ function tripCompute(L, r, done){
       for (const st of LST) if (Math.hypot(st.x - x, st.y - y) < 400) st.lines.forEach(l => met.add("L:" + l));
       for (const st of MST) if (Math.hypot(st.x - x, st.y - y) < 400) st.lines.forEach(l => met.add("M:" + l));
     }
+    if (L.thru) L.thru.lines.forEach(l => met.add("M:" + l));
     if (met.size){
       const far = [...LST.filter(st => st.lines.some(l => met.has("L:" + l))), ...MST.filter(st => st.lines.some(l => met.has("M:" + l)))];
       for (const st of far) near(NW.zg, st.x, st.y, TRIP_R2, z => Z.x[z], z => Z.y[z], z => { if (!inA[z]){ inA[z] = 2; if (z % TRIP_SAMPLE === 0){ A.push(z); wt[z] = TRIP_SAMPLE; } } });
@@ -1215,7 +1275,7 @@ function tripCompute(L, r, done){
     const t0 = performance.now();
     while (i < A.length && performance.now() - t0 < 90){
       const z = A[i++];
-      let b = T0C.get(z); if (!b){ b = zoneTimes(Z.x[z], Z.y[z], baseG(), TM, T.ovt || 1); if (T0C.size > 1500) T0C.clear(); T0C.set(z, b); }
+      const zk = day ? "d" + z : z; let b = T0C.get(zk); if (!b){ b = zoneTimes(Z.x[z], Z.y[z], g0, TM, T.ovt || 1); if (T0C.size > 1500) T0C.clear(); T0C.set(zk, b); }
       const a = zoneTimes(Z.x[z], Z.y[z], g, TM, T.ovt || 1);
       for (let d = 0; d < nz; d++){
         const t1 = Math.min(a[d], TM), t0v = Math.min(b[d], TM); if (Math.abs(t1 - t0v) <= 0.25) continue;   // only trips the line changes: faster,
@@ -1245,16 +1305,18 @@ function tripCompute(L, r, done){
 // For one line: jobs within 45 min for people near it, before and after, and minutes saved per rider (async, cached)
 const TT = new Map();
 function travelReport(L, done){
-  const g = afterGraph(), key = g.key + "|" + L.id; if (TT.has(key)) return TT.get(key);
-  const pts = L.type === "metra" ? NET.metraLines.find(l => l.id === L.line).stations.map(s => [s.x, s.y]) : L.pts.map(p => [p.x, p.y]);
+  const ag = afterGraph(), key = ag.key + "|" + L.id; if (TT.has(key)) return TT.get(key);
+  const day = isThru(L), g = day ? dayG(ag) : ag, g0 = day ? dayG(baseG()) : baseG();
+  const pts = L.type === "metra" ? mlOf(L.line).stations.map(s => [s.x, s.y]) : L.pts.map(p => [p.x, p.y]);
   const origins = []; for (const [x, y] of pts) near(NW.zg, x, y, WALK_M, z => NW.Z.x[z], z => NW.Z.y[z], z => { if (!origins.includes(z)) origins.push(z); });
+  if (origins.length > 260){ const k = Math.ceil(origins.length / 200); for (let i = origins.length - 1; i >= 0; i--) if (i % k) origins.splice(i, 1); }   // the whole system: a sample of them
   const CUT = 75, res = {pending:true}; TT.set(key, res);
   let i = 0, popSum = 0, accB = 0, accA = 0, saveW = 0, saveN = 0;
   (function step(){
     const t0 = performance.now();
     while (i < origins.length && performance.now() - t0 < 30){
       const z = origins[i++], x = NW.Z.x[z], y = NW.Z.y[z], p = NW.Z.pop[z];
-      const b = zoneTimes(x, y, baseG(), CUT), a = zoneTimes(x, y, g, CUT);
+      const b = zoneTimes(x, y, g0, CUT), a = zoneTimes(x, y, g, CUT);
       let jb = 0, ja = 0, sj = 0, ss = 0;
       for (let k = 0; k < NW.nz; k++){
         const J = NW.Z.jobs[k]; if (!J) continue;
@@ -1287,13 +1349,14 @@ function saveReport(Ls, g, key){
   const Z = NW.Z, T = TRIPM, P = T.mode, nz = NW.nz, NC = T.zones.nocar, LND = T.zones.lnd, LNJ = T.zones.lnj, W = NW.net.walk, best = new Map(), base = baseG();
   const see = (x, y, R, pen) => near(NW.zg, x, y, R, z => Z.x[z], z => Z.y[z], (z, d2) => { const d = Math.sqrt(d2) + pen; if (Z.pop[z] && !(best.get(z) <= d) && (!pen || best.has(z) || z % 2 === 0)) best.set(z, d); });
   for (const L of Ls){
-    const pts = L.type === "metra" ? NET.metraLines.find(l => l.id === L.line).stations.map(s => [s.x, s.y]) : L.mode === "lane" ? samplePath(laneShape(L), 600) : L.pts.map(p => [p.x, p.y]), met = new Set();
+    const pts = L.type === "metra" ? mlOf(L.line).stations.map(s => [s.x, s.y]) : L.mode === "lane" ? samplePath(laneShape(L), 600) : L.pts.map(p => [p.x, p.y]), met = new Set();
     for (const [x, y] of pts){ see(x, y, TRIP_R, 0); if (L.mode === "lane") continue;
       for (const st of LST) if (Math.hypot(st.x - x, st.y - y) < 400) st.lines.forEach(l => met.add("L:" + l)); for (const st of MST) if (Math.hypot(st.x - x, st.y - y) < 400) (st.lines || []).forEach(l => met.add("M:" + l)); }
+    if (L.thru) L.thru.lines.forEach(l => met.add("M:" + l));
     const from = st => Math.min(...pts.map(p => Math.hypot(st.x - p[0], st.y - p[1])));
     if (L.type !== "metra") for (const [arr, k] of [[LST, "L:"], [MST, "M:"]]) for (const st of arr) if ((st.lines || []).some(l => met.has(k + l))) see(st.x, st.y, TRIP_R2, 2000 + from(st));
   }
-  const U = [...best].sort((a, b) => a[1] - b[1]); r.all = U.length; r.t0 = performance.now(); let i = 0, dull = 0;
+  let U = [...best].sort((a, b) => a[1] - b[1]); if (Ls.some(L => L.line === "ALL")){ const k = Math.ceil(U.length / 900); if (k > 1){ U = U.filter(([z]) => z % k === 0); r.k = k; } } r.all = U.length; r.t0 = performance.now(); let i = 0, dull = 0;
   const step = () => {
     const t0 = performance.now(); if (r.stop) return;
     while (i < U.length && performance.now() - t0 < 40){
@@ -1301,7 +1364,7 @@ function saveReport(Ls, g, key){
       const a = zoneTimes(x, y, g, SV_CAP); let sw = 0, up = 0, um = 0, dn = 0, dm = 0;
       for (let d = 0; d < nz; d++){ if (!Z.jobs[d]) continue; const ds = Math.hypot(x - Z.x[d], y - Z.y[d]), wk = Math.min(SV_CAP, 1.3 * ds / W), t1 = Math.min(a[d], wk), t0v = Math.min(b[d], wk); if (t1 >= SV_CAP && t0v >= SV_CAP) continue;
         const c = carMin(ds), w = Z.jobs[d] * Math.exp(-T.gamma * c) / (1 + Math.exp(-(P.const + P.no_car * NC[z] + P.ln_jobs_density * LNJ[d] + P.ln_density * LND[z] + P.per_min * (Math.min(t0v, t1) - c)))); const q = t0v - t1; sw += w; if (q >= SV_MIN){ up += w; um += w * q; } else if (q <= -SV_MIN){ dn += w; dm += w * q; } }
-      const good = up >= dn; r.z.push(z); r.v.push(good ? (up ? um / up : 0) : dm / dn); r.s.push(sw ? (good ? up : dn) / sw : 0); r.w.push(d0 > TRIP_R ? 2 : 1); dull = r.s[r.s.length - 1] < SV_SHARE / 2 ? dull + 1 : 0;
+      const good = up >= dn; r.z.push(z); r.v.push(good ? (up ? um / up : 0) : dm / dn); r.s.push(sw ? (good ? up : dn) / sw : 0); r.w.push((d0 > TRIP_R ? 2 : 1) * (r.k || 1)); dull = r.s[r.s.length - 1] < SV_SHARE / 2 ? dull + 1 : 0;
       if (d0 > TRIP_R && dull > 110){ i = U.length; break; }   // past the reach of the line: nothing more to find
     }
     r.got = i;
@@ -1335,7 +1398,7 @@ function saveMap(r){
   if (!r){ if (map.getLayer("saves")) map.setLayoutProperty("saves", "visibility", "none"); return; }
   const Z = NW.Z; if (!saveCv){ let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let z = 0; z < NW.nz; z++){ a = Math.min(a, Z.x[z]); b = Math.max(b, Z.x[z]); c = Math.min(c, Z.y[z]); d = Math.max(d, Z.y[z]); } a -= 2000; c -= 2000; b += 2000; d += 2000;
     const cv = document.createElement("canvas"); cv.width = Math.ceil((b - a) / SV_CELL); cv.height = Math.ceil((d - c) / SV_CELL); saveCv = {cv, x0:a, y1:c + cv.height * SV_CELL, box:[toLL(a, c + cv.height * SV_CELL), toLL(a + cv.width * SV_CELL, c + cv.height * SV_CELL), toLL(a + cv.width * SV_CELL, c), toLL(a, c)]}; }
-  const {cv, x0, y1} = saveCv, w = cv.width, h = cv.height, g = cv.getContext("2d"), sum = new Float32Array(w * h), den = new Float32Array(w * h), shr = new Float32Array(w * h), R = SV_R / SV_CELL, img = g.createImageData(w, h), RM = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(); let k = 0, last = 0;
+  const {cv, x0, y1} = saveCv, w = cv.width, h = cv.height, g = cv.getContext("2d"), sum = new Float32Array(w * h), den = new Float32Array(w * h), shr = new Float32Array(w * h), R = SV_R * Math.sqrt(r.k || 1) / SV_CELL, img = g.createImageData(w, h), RM = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(); let k = 0, last = 0;
   g.clearRect(0, 0, w, h);
   if (!map.getSource("saves")){ map.addSource("saves", {type:"canvas", canvas:cv, coordinates:saveCv.box, animate:false}); map.addLayer({id:"saves", type:"raster", source:"saves", paint:{"raster-opacity":.88, "raster-fade-duration":0, "raster-resampling":"linear"}}, "dens-anchor"); }
   map.setLayoutProperty("saves", "visibility", "visible");
@@ -1627,7 +1690,7 @@ function evaluate(){
   const railSt = []; // all new (not snapped) rail stations across lines
   for (const L of active()){
     if (L.type !== "draw") continue;
-    L.st = L.pts.map((p, i) => ({x:p.x, y:p.y, snap:p.snap, i}));
+    L.st = L.pts.map((p, i) => ({x:p.x, y:p.y, snap:p.snap, name:p.name, i}));
     if (MODES[L.mode].kind === "rail") for (const s of L.st) if (!(s.snap && s.snap.kind === "L")) railSt.push({s, L});
   }
   // catchments: blocks near new rail stations may switch to them from today's L stations
@@ -1654,6 +1717,7 @@ function evaluate(){
   for (const L of active()){
     if (L.type === "metra"){ evalMetra(L); continue; }
     if (L.mode === "lane"){ evalLane(L); continue; }
+    if (isThru(L)){ evalThru(L); continue; }
     const M = MODES[L.mode], st = L.st, n = st.length;
     const xy = L.shape ? L.shape.map(q => toXY(q[0], q[1])) : onStreets(L.mode) && ROADS ? routeXY(st) : st.map(s => [s.x, s.y]);
     L.len = pathLen(xy);
@@ -1840,10 +1904,15 @@ function fleetCO2(c){
   const metra = (c.metra ? e(METRA_DIESEL_CAR_MI * KWH.me) : NTD.metraGal * DIESEL_KG_GAL / 1000) + e(NTD.metraKwh);
   return {bus, rail, metra, total:bus + rail + metra};
 }
+const allName = (el, lv) => el && lv ? "Faster trains on every line" : lv ? "Level boarding on every line" : el ? "Electric trains on every line" : "All-day trains on every line";
+const allLine = (el, lv) => ({type:"metra", id:"mALL", line:"ALL", head:0, electric:el, level:lv, name:allName(el, lv)});
+function setAllElectric(on){ const L = lines.find(l => l.type === "metra" && l.line === "ALL");
+  if (on && L){ L.electric = true; L.off = false; } else if (on) lines.push(allLine(true, false)); else if (L && (L.level || L.head)) L.electric = false; else lines = lines.filter(l => l !== L);
+  const M = lines.find(l => l.line === "ALL"); if (M && !M.preset) M.name = allName(M.electric, M.level); renderPlan(); }
 function cleanReport(){
-  const now = fleetCO2({}), pick = fleetCO2(clean);
+  const sys = sysLine(), clean = {...cleanSw(), metra:!!(sys && sys.electric)}, now = fleetCO2({}), pick = fleetCO2(clean);
   const one = k => now.total - fleetCO2({[k]:true}).total;
-  return {now, pick, saved:now.total - pick.total, one:{bus:one("bus"), metra:one("metra"), grid:one("grid")},
+  return {now, pick, pick_:clean, saved:now.total - pick.total, one:{bus:one("bus"), metra:one("metra"), grid:one("grid")},
     cost:[0, 1].map(i => (clean.bus ? today$(CLEAN.ebusCost[i], 2022) : 0) + (clean.metra ? today$(CLEAN.metraDieselRouteMi * CLEAN.wirePerMi, 2024) : 0))};
 }
 
@@ -1942,40 +2011,61 @@ function laneBody(L){
     <span class="sec">What it takes</span>${take}`;
 }
 
+// the whole-system line, when it's on: its electric trains or platforms cover every line, so a single line doesn't count them again
+const sysLine = () => lines.find(x => x.type === "metra" && x.line === "ALL" && !x.off);
 function evalMetra(L){
-  const ml = NET.metraLines.find(l => l.id === L.line);
-  L.len = ml.lenM; L.st = ml.stations;
-  const now = ml.trips, want = 2 * METRA_HOURS * 60 / L.head, add = Math.max(0, want - now);
-  L.base = ml.boards; L.tripsNow = now; L.tripsNew = Math.max(now, want);
-  const headNow = 2 * METRA_HOURS * 60 / Math.max(now, 1);   // average minutes between trains each way today
-  L.e = headNow > 50 ? METRA_E.rare : METRA_E.frequent;
-  L.ratio = Math.min(L.tripsNew / now, METRA_MAX_RATIO); L.capped = L.tripsNew / now > METRA_MAX_RATIO;
-  const more = add > 0 ? ml.boards * (Math.pow(L.ratio, L.e) - 1) : 0;
-  L.riders = [more, more];
-  const mid = more;
-  const isElectric = ml.id === "ME"; L.alreadyElectric = isElectric; if (isElectric) L.electric = false;
-  const carHrs = add * (L.len / MI) / METRA_SPEED * METRA_CARS_NEW;
-  L.opYear = carHrs * METRA_CAR_HR * YEAR_DAYS;
-  L.capital = L.electric ? [ELECTRIFY_PER_MI * L.len / MI, ELECTRIFY_PER_MI * L.len / MI] : [0, 0];
-  L.capitalToday = L.capital.map(v => today$(v, 2024));
-  const OP = officialCost(L); L.costOfficial = !!OP;   // a Metra proposal CMAP has priced: its improvements, plus wires if picked
-  if (OP) L.capitalToday = L.capitalToday.map(v => v + OP);
+  const all = L.line === "ALL", ml = mlOf(L.line), sys = all ? null : sysLine(), hrs = METRA_HOURS * 60;
+  L.len = ml.lenM; L.st = ml.stations; L.base = ml.boards; L.tripsNow = ml.trips; L.alreadyElectric = hasBoth(ml.id);
+  if (L.alreadyElectric) L.electric = L.level = false;
+  const el = L.electric && !(sys && sys.electric), lv = L.level && !(sys && sys.level); L.byAll = [!!(sys && sys.electric), !!(sys && sys.level)];
+  L.waiting = (el || lv) && !NW;
+  let addMi = 0, r = [0, 0, 0], sp = 0, tn = 0; L.capped = false; L.fast = null;
+  for (const m of all ? NET.metraLines.filter(l => l.trips > 0) : [ml]){
+    const own = all && lines.some(x => x.type === "metra" && x.line === m.id && !x.off && x.head), head = own ? 0 : L.head;   // a line with its own upgrade counts its extra trains there
+    const now = m.trips, want = head ? 2 * hrs / head : 0, headNow = 2 * hrs / Math.max(now, 1);   // average minutes between trains each way today
+    const e = headNow > 50 ? METRA_E.rare : METRA_E.frequent, big = Math.max(1, want / now), ratio = Math.min(big, METRA_MAX_RATIO); if (big > METRA_MAX_RATIO) L.capped = true;
+    const F = (el || lv) && NW && !hasBoth(m.id) ? metraFast(m.id, el, lv) : null, f = F ? F.f : 0; if (F && !all) L.fast = F;
+    IVT_E.forEach((x, i) => r[i] += m.boards * (Math.pow(ratio, e) * Math.pow(1 - f, -x) - 1));
+    sp += m.boards * f * METRA_TRIP_MI / METRA_SPEED;   // hours a weekday today's riders save on board
+    addMi += Math.max(0, want - now) * m.lenM / MI; tn += Math.max(now, want); if (!all){ L.e = e; L.ratio = ratio; }
+    if (all) L.fast = L.fast || {f:0}, L.fast.f += f * m.boards / ml.boards;
+  }
+  if (all && !(el || lv)) L.fast = null;
+  L.tripsNew = tn; L.addMi = addMi; L.speedHours = sp; L.riders = [r[1], r[1]]; L.rr = [r[0], r[2]];
+  L.opYear = addMi / METRA_SPEED * METRA_CARS_NEW * METRA_CAR_HR * YEAR_DAYS;
+  // build: wires and trains by the mile, platforms by the station, and what the plan for more trains costs
+  const wires = el ? today$((all ? CLEAN.metraDieselRouteMi : L.len / MI) * ELECTRIFY_PER_MI, 2024) : 0; L.nPlat = lv ? ml.stations.filter(q => q.lines.some(i => !hasBoth(i))).length : 0;
+  const plat = PLATFORM.map((v, i) => L.nPlat * today$(v, PLATFORM_YEAR[i])), OP = officialCost(L); L.costOfficial = !!OP;   // a Metra proposal CMAP has priced: its improvements, plus wires and platforms if picked
+  const trains = OP || (all && L.head ? today$(METRA_PLAN[L.head === 60 ? 60 : 30], 2026) - (L.head < 60 && lines.some(x => x.preset === "through" && !x.off) ? 610e6 : 0) : 0);
+  L.capital = [wires, wires]; L.capParts = {wires, plat, trains}; L.capitalToday = [wires + plat[0] + trains, wires + plat[1] + trains].sort((a, b) => a - b);
   L.carTrips = [L.riders[0] * DIVERT[0] / OCC, L.riders[1] * DIVERT[1] / OCC];
-  const elec = L.electric || isElectric || clean.metra;
-  const perTrain = cars => cars * (elec ? elecT(KWH.me) : METRA_DIESEL_T);   // t CO2 per train-mile
-  const parts = () => ({add:add * (L.len / MI) * perTrain(METRA_CARS_NEW) * YEAR_DAYS,
-    save:L.electric && !clean.metra ? now * (L.len / MI) * METRA_CARS_NOW * (METRA_DIESEL_T - elecT(KWH.me)) * YEAR_DAYS : 0});   // with Metra-wide electrification on, that saving is counted under Cleaner transit
-  const co2For = mult => () => { const P = parts(); return [L.carTrips[0] * mult[0], L.carTrips[1] * mult[1]].map(t => t * METRA_TRIP_MI * carG() / 1e6 * YEAR_DAYS + P.save); };   // cars off the road, plus diesel trains switched to wires; added trains' own emissions aren't counted
-  const by = L.electric ? 7 : 2;   // years until the added trains run: 2 (assumption); with wires 7, like Caltrain (contract 2017, electric service 2024)
-  L.co2Now = co2For([1, 1])();
-  L.co2 = co2Years(by, co2For([1, 1]));
-  L.elecSave = parts().save;
-  L.co2Long = co2Years(by, co2For(LANDUSE_MULT), 20, 20);
-  // walk shed of the line's stations
-  const walk = new Set();
-  for (const s of ml.stations) near(BGRID, s.x, s.y, WALK_M, i => B.x[i], i => B.y[i], i => walk.add(i));
+  const parts = () => el ? (all ? METRA_DIESEL_CAR_MI : ml.trips * (L.len / MI) * METRA_CARS_NOW * YEAR_DAYS) * (METRA_DIESEL_T - elecT(KWH.me)) : 0;   // t CO2 a year the wires save on today's trains
+  const co2For = mult => () => { const P = parts(); return [L.carTrips[0] * mult[0], L.carTrips[1] * mult[1]].map(t => t * METRA_TRIP_MI * carG() / 1e6 * YEAR_DAYS + P); };   // cars off the road, plus diesel trains switched to wires; added trains' own emissions aren't counted
+  // years until it opens: more trains 2; wires 7 on one line, like Caltrain (contract 2017, electric service 2024); platforms 10 (Caltrain: "10+ years"); every line 20 (assumption)
+  const by = L.buildYrs = all ? (el || lv ? 20 : 10) : lv ? 10 : el ? 7 : 2;
+  L.co2Now = co2For([1, 1])(); L.co2 = co2Years(by, co2For([1, 1])); L.elecSave = parts(); L.co2Long = co2Years(by, co2For(LANDUSE_MULT), 20, 20);
+  const walk = new Set();   // walk shed of the line's stations
+  for (const q of ml.stations) near(BGRID, q.x, q.y, WALK_M, i => B.x[i], i => B.y[i], i => walk.add(i));
   L.pop = 0; L.jobs = 0; for (const i of walk){ L.pop += B.pop[i]; L.jobs += B.jobs[i]; }
-  L.perRide = mid > 0 ? (L.capitalToday[0] / 30 + L.opYear) / (mid * YEAR_DAYS) : 0;
+  L.perRide = r[1] > 0 ? ((L.capitalToday[0] + L.capitalToday[1]) / 2 / 30 + L.opYear) / (r[1] * YEAR_DAYS) : 0;
+}
+// lines joined through downtown: riders come from the trip model, costs from whoever proposed it
+function evalThru(L){
+  const M = MODES[L.mode], st = L.st, T = L.thru, sh = L.shape || L.pts.map(p => p.ll); L.len = pathLen(sh.map(q => toXY(q[0], q[1]))); L.buildYrs = M.buildYrs;
+  const walk = new Set(), xL = new Set(), xM = new Set(), xB = new Set();
+  for (const q of st){ near(BGRID, q.x, q.y, WALK_M, i => B.x[i], i => B.y[i], i => walk.add(i)); near(LGRID, q.x, q.y, 400, k => LST[k].x, k => LST[k].y, k => LST[k].lines.forEach(l => xL.add(l)));
+    near(MGRID, q.x, q.y, METRA_XFER_M, k => MST[k].x, k => MST[k].y, k => MST[k].lines.forEach(l => xM.add(l))); q.busRoutes = busTripsNear(q.x, q.y); q.busRoutes.forEach(r => xB.add(r)); }
+  (T ? T.lines : []).forEach(l => xM.add(l)); L.xferL = [...xL]; L.xferM = [...xM]; L.xferBus = [...xB];
+  L.pop = 0; L.jobs = 0; for (const i of walk){ L.pop += B.pop[i]; L.jobs += B.jobs[i]; }
+  const OP = officialCost(L) || 0; L.costOfficial = true; L.capital = L.capitalToday = [OP, OP]; L.cars = METRA_CARS_NEW; L.close = 0; L.gainOld = 0; L.shifted = 0;
+  const want = 2 * METRA_HOURS * 60 / L.head; L.addMi = T ? T.parts.reduce((a, [mi, today]) => a + Math.max(0, want * mi - today), 0) : 0;   // train-miles a weekday, less today's trains it takes over from
+  L.opYear = L.addMi / METRA_SPEED * METRA_CARS_NEW * METRA_CAR_HR * YEAR_DAYS;
+  L.band = MODEL.rail.band_20_80; L.waiting = !NW; const TR = NW && T && T.sig === thruSig() ? tripResult(L) : null; L.trip = TR;
+  if (!TR){ L.waiting = true; L.riders = L.newRiders = 0; } else { L.riders = TR.gross; L.newRiders = TR.new; } L.lost = Math.max(0, L.riders - L.newRiders);
+  L.carTrips = [L.newRiders / CAR_OCC_NEW[1], L.newRiders / CAR_OCC_NEW[0]]; L.tripMi = TR && TR.carMi > 0 ? TR.carMi : M.tripMi;
+  const vmt = L.carTrips.map(t => t * L.tripMi), co2For = mult => () => [vmt[0] * mult[0], vmt[1] * mult[1]].map(v => v * carG() / 1e6 * YEAR_DAYS);
+  L.co2Now = co2For([1, 1])(); L.transitCO2 = L.addMi * METRA_CARS_NEW * elecT(KWH.me) * YEAR_DAYS; L.transitCO2Fut = L.transitCO2; L.co2 = co2Years(L.buildYrs, co2For([1, 1])); L.co2Long = co2Years(L.buildYrs, co2For(LANDUSE_MULT), 20, 20);
+  L.perRide = ((L.capitalToday[0] + L.capitalToday[1]) / 2 / 30 + L.opYear) / Math.max(1, L.riders * YEAR_DAYS);
 }
 
 /* ---------- map ---------- */
@@ -2329,12 +2419,13 @@ function renderPlan(){
   const feats = [], st = [], walk = [];
   for (const L of active()){
     if (L.type === "metra"){
-      const ml = NET.metraLines.find(l => l.id === L.line);
+      const ml = mlOf(L.line);
       feats.push({type:"Feature", properties:{color:ml.color, sel:L === cur, metra:true}, geometry:{type:"MultiLineString", coordinates:L._grow != null ? ml.paths.map(p => sliceLL(p, L._grow)) : ml.paths}});
       if (L === cur) for (const s of ml.stations) walk.push({type:"Feature", geometry:{type:"Point", coordinates:s.ll}});
       continue;
     }
     if (drawing && drawing.editing === L) continue;
+    if (L.mode === "tunnel" && L.thru) for (const id of L.thru.lines){ const ml = mlOf(id); feats.push({type:"Feature", properties:{color:ml.color, sel:false, metra:true}, geometry:{type:"MultiLineString", coordinates:L._grow != null ? ml.paths.map(q => sliceLL(q, L._grow)) : ml.paths}}); }
     const shape = L.shape || shapeLL(L.mode, L.pts), grown = L._grow != null ? sliceLL(shape, L._grow) : shape;
     if (L.pts.length > 1) feats.push({type:"Feature", properties:{color:MODES[L.mode].color, sel:L === cur, metra:false}, geometry:{type:"LineString", coordinates:grown}});
     for (const p of L._grow != null ? L.pts.filter((p, i) => i === 0 || stationReached(shape, grown, p)) : L.pts){ st.push({type:"Feature", properties:{x:!!p.snap}, geometry:{type:"Point", coordinates:p.ll}}); if (L === cur) walk.push({type:"Feature", geometry:{type:"Point", coordinates:p.ll}}); }
@@ -2396,7 +2487,7 @@ let nav = {view:"start"};   // where the line view's back button goes
 const GROUPS = [
   {id:"rail", title:"New L lines and extensions", sub:"From CTA studies and the regional plan (CMAP 2026). Switch on as many as you like.", mode:"elevated"},
   {id:"bus", title:"Bus rapid transit", sub:"Corridors CTA, CDOT and the regional plan have studied. Switch on as many as you like.", mode:"brt"},
-  {id:"metra", title:"Metra all-day trains", sub:"Trains in both directions all day, from the regional plan's Metra projects.", mode:"metra"}];
+  {id:"metra", title:"Metra", sub:"A downtown tunnel, through trains, faster trains, and trains all day on every line.", mode:"metra"}];
 // the start view's four sections, like the housing tool's tabs (remembered per browser)
 let START_TAB = lsGet("sc-ttab", "draw");
 function setStartTab(t){
@@ -2436,10 +2527,10 @@ function sharedPlan(){
   const r = planStats(null), A = active(), IDX = {subway:0, elevated:1, streetcar:2, brt:3, infill:1, lane:5};
   const thin = (pts, n) => { if (pts.length <= n) return pts; const o = []; for (let i = 0; i < n; i++) o.push(pts[Math.round(i * (pts.length - 1) / (n - 1))]); return o; };
   const shape = A.filter(L => L.type === "metra" || (L.pts && L.pts.length > 1)).slice(0, 40).map(L => {
-    const pts = L.type === "metra" ? (NET.metraLines.find(l => l.id === L.line).paths.slice().sort((a, b) => b.length - a.length)[0] || []) : (L.shape || shapeLL(L.mode, L.pts));
-    return [L.type === "metra" ? 4 : IDX[L.mode] ?? 1].concat(thin(pts, 80).flatMap(q => [+q[0].toFixed(4), +q[1].toFixed(4)])); });
-  return {code, stats:{n:A.length, rail:A.filter(L => L.type !== "metra" && MODES[L.mode].kind === "rail").length, bus:A.filter(L => L.type !== "metra" && MODES[L.mode].kind !== "rail").length,
-    metra:A.filter(L => L.type === "metra").length, riders:Math.round(r.riders), cap:Math.round((r.capLo + r.capHi) / 2), op:Math.round(r.op), cars:Math.round(r.cars), shape}};
+    const pts = L.type === "metra" ? (mlOf(L.line).paths.slice().sort((a, b) => b.length - a.length)[0] || []) : (L.shape || shapeLL(L.mode, L.pts));
+    return [L.type === "metra" || isThru(L) ? 4 : IDX[L.mode] ?? 1].concat(thin(pts, 80).flatMap(q => [+q[0].toFixed(4), +q[1].toFixed(4)])); });
+  return {code, stats:{n:A.length, rail:A.filter(L => L.type !== "metra" && MODES[L.mode].kind === "rail").length, bus:A.filter(L => L.type !== "metra" && !isThru(L) && MODES[L.mode].kind !== "rail").length,
+    metra:A.filter(L => L.type === "metra" || isThru(L)).length, riders:Math.round(r.riders), cap:Math.round((r.capLo + r.capHi) / 2), op:Math.round(r.op), cars:Math.round(r.cars), shape}};
 }
 function openShare(){ cur = null; renderPlan(); show("vShare");
   if (window.SCPlans && !$("nbBox").firstChild) SCPlans.shareBox($("nbBox"), "transit", sharedPlan); $("shareLink").textContent = navigator.share && matchMedia("(pointer:coarse)").matches ? "Share a link to this plan" : "Copy a link to this plan"; }
@@ -2447,7 +2538,7 @@ const WIDE_ICON = {open:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 function setWide(on){ document.body.classList.toggle("wide", !!on); const b = $("wideBtn"); b.setAttribute("aria-pressed", String(!!on)); b.innerHTML = on ? WIDE_ICON.shut : WIDE_ICON.open; b.title = on ? "Shrink the panel" : "Expand the panel"; b.setAttribute("aria-label", b.title); lsSet("sc-twide", !!on); padMap.last = null; padMap(); setTimeout(padMap, 320); }
 function openStart(){
   cur = null; nav = {view:"start"}; renderPlan(); show("vStart"); setStartTab(START_TAB); renderFresh();
-  const modes = Object.entries(MODES).filter(([k]) => k !== "lane").map(([k, M]) => `<button type="button" data-mode="${k}"><img class="di art" src="../shape/art/icons/${k}.webp" width="56" height="56" alt=""><span>${M.name === "Bus rapid transit" ? "BRT" : M.name}<small>${moneyRange(...[today$(M.cost[0], M.costYear[0]), today$(M.cost[1], M.costYear[1])].sort((a, b) => a - b))} ${M.perStation ? "each" : "a mile"}</small></span></button>`).join("");
+  const modes = Object.entries(MODES).filter(([k, M]) => k !== "lane" && M.kind !== "thru").map(([k, M]) => `<button type="button" data-mode="${k}"><img class="di art" src="../shape/art/icons/${k}.webp" width="56" height="56" alt=""><span>${M.name === "Bus rapid transit" ? "BRT" : M.name}<small>${moneyRange(...[today$(M.cost[0], M.costYear[0]), today$(M.cost[1], M.costYear[1])].sort((a, b) => a - b))} ${M.perStation ? "each" : "a mile"}</small></span></button>`).join("");
   $("drawCard").innerHTML = `<span class="sec">Draw your own line</span><div class="dmodes" data-popin>${modes}</div>`;
   for (const b of $("drawCard").querySelectorAll("button")) b.onclick = () => startDraw(b.dataset.mode);
   renderMyLines(); renderGroups(); renderBar();
@@ -2456,7 +2547,7 @@ function renderGroups(){
   const el = $("groupCards"); if (!PRESETS.length){ el.innerHTML = ""; return; }
   el.innerHTML = GROUPS.map(G => {
     const ps = PRESETS.filter(P => (P.group || "rail") === G.id), on = ps.filter(presetOn).length;
-    const names = ps.slice(0, 3).map(P => P.name.replace(/ (all-day trains|bus priority|BRT)$/, "")).join(", ") + (ps.length > 3 ? "…" : "");
+    const names = ps.slice(0, 3).map(P => P.name.replace(/ (all-day trains|bus priority|BRT)$/, "").replace(/ on every line$| at Union Station$/, "")).join(", ") + (ps.length > 3 ? "…" : "");
     return `<button type="button" class="gcard" data-g="${G.id}"><span class="ico" ${G.mode === "metra" ? 'style="background:#e8ecf0"' : ""}>${icon(G.mode, G.mode === "metra")}</span><span class="gt"><b>${G.title}</b><span>${esc(names)}</span></span><span class="gn">${on ? `<em>${on} on</em> · ` : ""}${ps.length} ›</span></button>`;
   }).join("");
   for (const b of el.querySelectorAll(".gcard")) b.onclick = () => openGroup(b.dataset.g);
@@ -2466,7 +2557,9 @@ let PRESETS = [];
 const presetLine = P => P.metra ? lines.find(l => l.type === "metra" && l.line === P.metra) : lines.find(l => l.preset === P.id);
 const presetOn = P => { const L = presetLine(P); return !!L && !L.off; };
 function presetToLine(P){
-  if (P.metra) return {type:"metra", id:"m" + P.metra, line:P.metra, head:P.head, electric:false, name:P.name, preset:P.id};
+  if (P.metra) return {type:"metra", id:"m" + P.metra, line:P.metra, head:P.head, electric:!!P.electric, level:!!P.level, name:P.name, preset:P.id};
+  if (P.thru) return {type:"draw", id:"p" + P.id, mode:P.mode, head:P.head, name:P.name, preset:P.id, thru:P.thru, shape:P.shape, buildMi:P.buildMi,
+    pts:P.pts.map((ll, i) => { const [x, y] = toXY(ll[0], ll[1]); return {x, y, ll, snap:null, name:P.names ? P.names[i] : placeName(x, y).split(" (")[0]}; })};
   const pts = P.pts.map(ll => {   // join an existing L or Metra station within 150 m
     const [x, y] = toXY(ll[0], ll[1]); let snap = null, bd = 150;
     for (const [arr, kind] of [[LST, "L"], [MST, "M"]]) for (const s of arr){ const d = Math.hypot(s.x - x, s.y - y); if (d < bd){ bd = d; snap = {kind, ref:s}; } }
@@ -2502,7 +2595,7 @@ function setPreset(P, on){
 }
 // switching a proposal on: fly to it and lay the line down quickly
 function lineCoords(L){
-  if (L.type === "metra"){ const ml = NET.metraLines.find(l => l.id === L.line); return ml ? ml.paths : []; }
+  if (L.type === "metra"){ const ml = mlOf(L.line); return ml ? ml.paths : []; }
   return [L.shape || shapeLL(L.mode, L.pts)];
 }
 function stationReached(shape, grown, p){   // a station shows once the growing line has passed it
@@ -2578,8 +2671,8 @@ function openGroup(g){
   $("gTitle").textContent = G.title; $("gSub").textContent = G.sub;
   const ps = PRESETS.filter(P => (P.group || "rail") === g);
   const draw = () => {
-    $("gList").innerHTML = ps.map(P => { const r = soloRiders(P); return `<div class="prow"><button type="button" class="pt" data-p="${P.id}"><b>${esc(P.name)}</b><span>${r != null ? num(r) + (g === "metra" ? " more riders a weekday" : " new transit trips a weekday") + " · " : "… · "}${esc(P.status.split(";")[0].split(" (")[0])}</span></button><button type="button" class="sw" role="switch" aria-checked="${presetOn(P)}" aria-label="${esc(P.name)}" data-p="${P.id}"></button></div>`; }).join("") +
-      (g === "metra" ? `<div class="prow"><button type="button" class="pt" id="anyMetra"><b>Any Metra line</b><span>Pick a line and how often trains run</span></button></div>` : "");
+    $("gList").innerHTML = ps.map(P => { const r = soloRiders(P); return `<div class="prow"><button type="button" class="pt" data-p="${P.id}"><b>${esc(P.name)}</b><span>${r != null ? num(r) + (P.metra ? " more riders a weekday" : " new transit trips a weekday") + " · " : "… · "}${esc(P.status.split(";")[0].split(" (")[0])}</span></button><button type="button" class="sw" role="switch" aria-checked="${presetOn(P)}" aria-label="${esc(P.name)}" data-p="${P.id}"></button></div>`; }).join("") +
+      (g === "metra" ? `<div class="prow"><button type="button" class="pt" id="anyMetra"><b>Any Metra line</b><span>Pick how often trains run, and make them faster</span></button></div>` : "");
     for (const b of $("gList").querySelectorAll(".pt[data-p]")) b.onclick = () => loadPreset(PRESETS.find(p => p.id === b.dataset.p));
     for (const b of $("gList").querySelectorAll(".sw")) b.onclick = () => { const on = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", on); setPreset(PRESETS.find(p => p.id === b.dataset.p), on); };
     if ($("anyMetra")) $("anyMetra").onclick = () => openMetra();
@@ -2590,13 +2683,13 @@ function openGroup(g){
 function goBack(){ if (nav.view === "group") openGroup(nav.g); else openStart(); }
 function renderClean(){
   const R = cleanReport(), el = $("cleanBox"), pct = v => Math.round(v / R.now.total * 100);
-  const row = (k, title) => `<label class="toggle crow"><span><b>${title}</b><span class="note">${num(R.one[k])} t less CO₂ a year</span></span><input type="checkbox" data-k="${k}" ${clean[k] ? "checked" : ""}></label>`;
-  el.innerHTML = `<h2 class="sec" style="display:flex;align-items:center;justify-content:space-between">Cleaner transit ${ib("clean", "Cleaner transit", `<p>The CTA and Metra put out about ${num(R.now.total)} t of CO₂ a year running today's buses and trains, from their own 2024 fuel and power use.</p><p><b>Electric CTA buses:</b> every bus battery-powered; the CTA plans an all-electric fleet by 2040. <b>Electric Metra:</b> overhead wires on every diesel line. <b>Clean power grid:</b> Illinois law calls for clean power by 2045–2050.</p><p>Lines you draw use the cleaner buses, trains and power too. Details and sources are under All sources.</p>`)}</h2>
+  const row = (k, title) => `<label class="toggle crow"><span><b>${title}</b><span class="note">${num(R.one[k])} t less CO₂ a year</span></span><input type="checkbox" data-k="${k}" ${R.pick_[k] ? "checked" : ""}></label>`;
+  el.innerHTML = `<h2 class="sec" style="display:flex;align-items:center;justify-content:space-between">Cleaner transit ${ib("clean", "Cleaner transit", `<p>The CTA and Metra put out about ${num(R.now.total)} t of CO₂ a year running today's buses and trains, from their own 2024 fuel and power use.</p><p><b>Electric CTA buses:</b> every bus battery-powered; the CTA plans an all-electric fleet by 2040. <b>Electric Metra:</b> overhead wires on every diesel line. It also makes trains faster, so it shows up in your plan as its own line, with its riders and cost. <b>Clean power grid:</b> Illinois law calls for clean power by 2045–2050.</p><p>Lines you draw use the cleaner buses, trains and power too. Details and sources are under All sources.</p>`)}</h2>
     ${row("bus", "Electric CTA buses")}
     ${row("metra", "Electric Metra")}
     ${row("grid", "Clean power grid")}
     ${R.saved > 0 ? `<div class="stat g"><div class="v">${num(R.saved)} t less CO₂ a year</div><div class="k">${pct(R.saved)}% of today's transit CO₂${R.cost[1] > 0 ? ` · ${R.cost[0] === R.cost[1] ? money(R.cost[0]) : moneyRange(R.cost[0], R.cost[1])} to build` : ""}</div></div>` : ""}`;
-  for (const i of el.querySelectorAll("input")) i.onchange = () => { clean[i.dataset.k] = i.checked; save(); renderClean(); renderBar(); };
+  for (const i of el.querySelectorAll("input")) i.onchange = () => { if (i.dataset.k === "metra") setAllElectric(i.checked); else clean[i.dataset.k] = i.checked; save(); renderClean(); renderBar(); };
   bindInfo(el);
 }
 function nitaCut(){   // the 2025 warning: about 40% less service. Every route running 60% as often (headways ÷ 0.6).
@@ -2628,7 +2721,7 @@ function renderMyLines(){
   const el = $("myLines"), mine = lines.filter(L => !L.preset && !(L.type === "metra" && PRESETS.some(P => P.metra === L.line)));
   if (!mine.length){ el.innerHTML = ""; return; }
   evaluate();
-  el.innerHTML = `<span class="sec">Your lines</span><div class="plist">` + mine.map(L => `<div class="prow"><button type="button" class="pt" data-id="${L.id}"><b>${esc(L.name)}</b><span>${L.type === "metra" ? "Metra upgrade" : MODES[L.mode].name} · ${miFmt(L.len || 0)} mi${!L.off && !L.waiting && L.riders != null ? " · " + num(L.type === "metra" ? (L.riders[0] + L.riders[1]) / 2 : L.riders) + " riders" : ""}</span></button><button type="button" class="sw" role="switch" aria-checked="${!L.off}" aria-label="${esc(L.name)}" data-id="${L.id}"></button></div>`).join("") + `</div>`;
+  el.innerHTML = `<span class="sec">Your lines</span><div class="plist">` + mine.map(L => `<div class="prow"><button type="button" class="pt" data-id="${L.id}"><b>${esc(L.name)}</b><span>${L.type === "metra" || isThru(L) ? "Metra upgrade" : MODES[L.mode].name} · ${miFmt(L.len || 0)} mi${!L.off && !L.waiting && L.riders != null ? " · " + num(L.type === "metra" ? (L.riders[0] + L.riders[1]) / 2 : L.riders) + " riders" : ""}</span></button><button type="button" class="sw" role="switch" aria-checked="${!L.off}" aria-label="${esc(L.name)}" data-id="${L.id}"></button></div>`).join("") + `</div>`;
   for (const b of el.querySelectorAll(".pt")) b.onclick = () => openLine(lines.find(L => L.id === b.dataset.id));
   for (const b of el.querySelectorAll(".sw")) b.onclick = () => { const L = lines.find(x => x.id === b.dataset.id); L.off = !L.off; save(); renderPlan(); renderMyLines(); renderBar(); };
 }
@@ -2701,7 +2794,7 @@ function openMetra(){
   for (const b of $("metraList").querySelectorAll(".mbtn")){
     b.onclick = () => {
       let L = lines.find(x => x.type === "metra" && x.line === b.dataset.id);
-      if (!L){ const ml = NET.metraLines.find(l => l.id === b.dataset.id); L = {type:"metra", id:"m" + ml.id, line:ml.id, head:15, electric:false, name:ml.name + " all-day trains"}; lines.push(L); }
+      if (!L){ const ml = mlOf(b.dataset.id); L = {type:"metra", id:"m" + ml.id, line:ml.id, head:15, electric:false, level:false, name:ml.name + " all-day trains"}; lines.push(L); }
       openLine(L);
     };
     b.onmouseenter = b.onfocus = () => { const ml = NET.metraLines.find(l => l.id === b.dataset.id); map.setFilter("metra-hi", ["==", ["get", "id"], ml.id]); fitTo(ml.paths.flat()); };
@@ -2725,18 +2818,19 @@ function openLine(L){
   $("lName").value = L.name; $("lName").oninput = e => { L.name = e.target.value; save(); };
   const isI = !isM && L.mode === "infill";
   $("lSub").textContent = !isM && L.mode === "lane" ? `Bus lane · ${miFmt(L.len)} mi · all day` : isM ? `Metra · ${miFmt(L.len)} mi · ${L.st.length} stations` : isI ? `New station · ${L.onLines && L.onLines.length ? lineNames(L.onLines) : "not on an L line"}` : `${M.name} · ${miFmt(L.len)} mi · ${L.pts.length} stations`;
-  $("lineEdit").style.display = isM ? "none" : "";
+  $("lineEdit").style.display = isM || isThru(L) ? "none" : "";
   const isR = !isM && !!L.trip;   // the trip model: the headline is new transit trips; trips that just get faster are shown underneath
   const riders = isM ? (L.riders[0] + L.riders[1]) / 2 : isR ? Math.max(0, L.newRiders) : L.riders;
-  const lo = isM ? L.riders[0] : riders * Math.exp(L.band[0]), hi = isM ? L.riders[1] : riders * Math.exp(L.band[1]);
-  const heads = isM ? [15, 20, 30, 60] : M.heads;
+  const lo = isM ? L.rr[0] : riders * Math.exp(L.band[0]), hi = isM ? L.rr[1] : riders * Math.exp(L.band[1]);
+  const heads = isM ? [0, 15, 20, 30, 60] : M.heads, FAST = isM && L.fast, isT = isThru(L);
   const cars = (L.carTrips[0] + L.carTrips[1]) / 2, co2 = (L.co2[0] + L.co2[1]) / 2;
   if (L.waiting){ $("lBody").innerHTML = `<p class="note">${NW ? "Working out whose trips this " + (L.mode === "lane" ? "lane" : "line") + " makes faster…" : "Loading the transit network…"}</p>`; return; }
   if (!isM && L.mode === "lane"){ $("lBody").innerHTML = laneBody(L).replace('<span class="sec">Buses that use it', '<div class="savebox" id="saveHere"></div><span class="sec">Buses that use it') + `<div class="lfoot"><a href="#" id="srcLink2">All sources</a></div>`; bindInfo($("lBody")); if ($("saveHere")) showSaves($("saveHere"), [L], afterGraph([L]), lineKey(L) + (L.line || ""), 5); const sl = $("srcLink2"); if (sl) sl.onclick = e => { e.preventDefault(); openSources(); }; return; }
   // riders, with what goes into them behind (i)
   let why = "";
-  if (isM) why += `<p>${L.line} riders today: about ${num(L.base)} a weekday on ${L.tripsNow} trains. ${L.tripsNew > L.tripsNow ? `This runs ${Math.round(L.tripsNew)} trains a weekday.` : "It already runs that often."} Riders come from Metra's 2018 station counts scaled to today, and how riders responded to more trains in Boston.</p>`;
-  else if (isR) why += `<p>Trips a weekday that move to transit because this ${isI ? "station" : "line"} gets people there faster. The tool looks at every neighborhood within 1.5 miles of ${isI ? "it" : "its stations"}, plus places near the L and Metra lines it connects to: where the people who live there work, and where the people who work there live (fit to Census home-to-work flows), and how long each trip takes by transit today, by transit with ${isI ? "the new stop" : "this line"}, and by car. How many switch for a given time saving comes from how people actually get to work in each census tract today (the fit explains ${Math.round(TRIPM.fit.tract_r2 * 100)}% of the difference between tracts). A trip that isn't faster counts for nothing, so a line next to one Chicago already has adds almost no one. Trips that aren't commutes are scaled from today's ridership.</p><p>About ${num(L.riders)} trips a weekday would use it${L.riders - riders > 50 ? `; ${num(L.riders - riders)} of them already go by transit${M.kind === "bus" && NW && replacedSegs(L).length ? ", many on the bus it replaces" : " and just get there faster"}` : ""}. The range is the model's typical miss for a single station (about a third either way).</p>`;
+  if (isM) why += `<p>${L.line === "ALL" ? "Metra" : L.line} riders today: about ${num(L.base)} a weekday on ${Math.round(L.tripsNow)} trains. ${L.tripsNew > L.tripsNow + 1 ? `This runs ${Math.round(L.tripsNew)} trains a weekday.` : L.head ? "It already runs that often." : "This runs the same number of trains."} Riders come from Metra's 2018 station counts scaled to today, and how riders responded to more trains in Boston.</p>` +
+    (FAST ? `<p>Faster trains bring more riders too: studies of regional rail find 0.4% to 0.9% more for each 1% cut from the time on board (<a href="https://discovery-pp.ucl.ac.uk/1349/1/2004_42.pdf" target="_blank" rel="noopener">TRL 2004</a>). We use 0.65%, and the range shows both ends. Here time on board falls ${Math.round(FAST.f * 100)}%.</p>` : "");
+  else if (isR) why += `<p>Trips a weekday that move to transit because this ${isI ? "station" : "line"} gets people there faster. The tool looks at every neighborhood within 1.5 miles of ${isI ? "it" : "its stations"}, plus places near the L and Metra lines it connects to: where the people who live there work, and where the people who work there live (fit to Census home-to-work flows), and how long each trip takes by transit today, by transit with ${isI ? "the new stop" : "this line"}, and by car. How many switch for a given time saving comes from how people actually get to work in each census tract today (the fit explains ${Math.round(TRIPM.fit.tract_r2 * 100)}% of the difference between tracts). A trip that isn't faster counts for nothing, so a line next to one Chicago already has adds almost no one. Trips that aren't commutes are scaled from today's ridership.</p>${isT ? "<p>Metra counts at its average service across the day, since most of its riders travel at rush hour. The estimate looks at time, not fares, and a Metra trip costs more than the L.</p>" : ""}<p>${isT ? `About ${num(L.riders)} transit trips a weekday get faster` : `About ${num(L.riders)} trips a weekday would use it`}${L.riders - riders > 50 ? `; ${num(L.riders - riders)} of them already go by transit${M.kind === "bus" && NW && replacedSegs(L).length ? ", many on the bus it replaces" : " and just get there faster"}` : ""}. The range is the model's typical miss for a single station (about a third either way).</p>`;
   else if (isI) why += `<p>People entering the new station on a weekday, from the same model of today's L stations, with the trains that already pass by (${L.near ? "as many as stop at " + esc(L.near.name.split(" (")[0]) : "the line's service"}). Only the people and jobs nearby that aren't already within a 10-minute walk of an L or Metra station (${Math.round((L.newShare || 0) * 100)}% here) count as new riders; the rest would have walked to a station on either side. A single station's estimate is typically off by about 37%.</p>`;
   else if (M.kind === "rail") why += `<p>New riders a weekday. A model of today's L stations (the people and jobs near each, its buses, how often trains come, and how many jobs you can reach in 45 minutes) says about ${num(L.riders)} people would board at its stations. Most people near a new station already have one: only those with no L station within a 10-minute walk count as new riders (half of them where a Metra station is that close), plus the share the model ties to faster trips (more jobs within 45 minutes). The rest would just switch from a station they already use. A single station's estimate is typically off by about 37%.</p>`;
   else if (L.fromModel) why += `<p>No bus runs along this line today, so riders come from a model of CTA bus routes, given the people and jobs along them and how often buses come. Typically off by about 37%.</p>`;
@@ -2751,12 +2845,12 @@ function openLine(L){
   const loses = isR && L.newRiders < -50;   // a BRT or streetcar with few stations can leave bus riders worse off than today
   let h = loses ? `<div class="big-num"><span class="n">${num(-L.newRiders)}</span><span class="l">fewer transit trips a weekday<br>riders lose the bus between your stations</span>${ib("riders", "Where the riders come from", why)}</div>`
     : isR && L.riders > 50   // two numbers side by side (Nov. 13): everyone who'd ride it, and the part that's new to transit
-    ? `<div class="big-num two"><div><span class="n">${num(L.riders)}</span><span class="l">trips a weekday<br>would use it</span></div><div><span class="n">${num(riders)}</span><span class="l">of them new to transit<br>${hi > lo * 1.02 ? `likely ${num(lo)}–${num(hi)}` : "&nbsp;"}</span></div>${ib("riders", "Where the riders come from", why)}</div>`
+    ? `<div class="big-num two"><div><span class="n">${num(L.riders)}</span><span class="l">${isT ? "transit trips a weekday<br>get faster" : "trips a weekday<br>would use it"}</span></div><div><span class="n">${num(riders)}</span><span class="l">of them new to transit<br>${hi > lo * 1.02 ? `likely ${num(lo)}–${num(hi)}` : "&nbsp;"}</span></div>${ib("riders", "Where the riders come from", why)}</div>`
     : `<div class="big-num"><span class="n">${num(riders)}</span><span class="l">${isR ? "new transit trips a weekday" : isM ? "new riders a weekday" : "riders a weekday"}<br>${hi > lo * 1.02 ? `likely ${num(lo)}–${num(hi)}` : isM ? "from Metra's counts" : "from today's bus counts"}</span>${ib("riders", "Where the riders come from", why)}</div>`;
   if (loses) h += `<p class="note">It replaces the bus on its street, and its stations are far apart, so trips from the stops in between get slower. Add stations about every half mile, or run it more often.</p>`;
   else if (isR && L.riders > 50 && L.riders - riders > 50) h += `<p class="note">The other ${num(L.riders - riders)} already go by transit${M && M.kind === "bus" && replacedSegs(L).length ? ", many on the bus it replaces" : " and just get there faster"}. The plan's total counts only the new ones.</p>`;
   if (isI) h += `<p class="note">Trains stop as often as they do at ${L.near ? esc(L.near.name.split(" (")[0]) : "the next station"}: about every ${L.head} minutes.</p>`;
-  else h += `<div style="display:flex;flex-direction:column;gap:8px"><span class="sec">${isM ? "A train every" : M.unit}</span><div class="seg" role="radiogroup" aria-label="How often">${heads.map(x => `<button type="button" role="radio" aria-checked="${x === L.head}" data-h="${x}">${x} min</button>`).join("")}</div></div>`;
+  else h += `<div class="${heads.length > 4 ? "five" : ""}" style="display:flex;flex-direction:column;gap:8px"><span class="sec">${isM ? "A train every" : M.unit}</span><div class="seg" role="radiogroup" aria-label="How often">${heads.map(x => `<button type="button" role="radio" aria-checked="${x === L.head}" data-h="${x}">${x ? x + " min" : "Today"}</button>`).join("")}</div></div>`;
   // things to watch, one line each; the explanation is behind the line
   const warns = [];
   if (!isM && L.matchBus) warns.push([`Runs as often as today's ${L.onStreet.join(" and ")} bus${L.onStreet.length > 1 ? "es" : ""}`, `The buses on this street already come more often than every ${L.head} minutes. A new line that replaces them keeps at least their ${num(L.baseTrips)} trips a weekday, so nobody loses service; riders, cost and travel times use that.`]);
@@ -2774,20 +2868,24 @@ function openLine(L){
     }
   }
   if (warns.length) h += `<div class="warns">${warns.map((w, i) => `<button type="button" class="warn" data-info="${regInfo("w" + i, w[0], `<p>${w[1]}</p>`)}">${w[0]}</button>`).join("")}</div>`;
-  if (isM && !L.alreadyElectric && !clean.metra) h += `<label class="toggle">Electric trains (overhead wires) <input type="checkbox" id="elec" ${L.electric ? "checked" : ""}></label>`;
+  if (isM && L.alreadyElectric) h += `<p class="note">This line already has electric trains and level boarding.</p>`;
+  else if (isM && L.byAll[0] && L.byAll[1]) h += `<p class="note">Your plan already gives every line electric trains and level boarding.</p>`;
+  else if (isM) h += `<div class="mfast"><span class="sec">Make trains faster ${ib("mfast", "How trains get faster", `<p><b>Electric trains</b> speed up and slow down faster. When Caltrain switched in 2024, its local trains went from 100 minutes to about 75 between San Francisco and San Jose (<a href="https://www.metro-magazine.com/news/caltrain-celebrates-first-anniversary-of-electrified-service-with-record-ridersh" target="_blank" rel="noopener">Metro Magazine</a>), about 1.1 minutes a stop.</p><p><b>Level boarding</b> means platforms even with the train floor, so nobody climbs steps. It saves 30 to 60 seconds a stop (<a href="https://transitcosts.com/momentum" target="_blank" rel="noopener">NYU Transit Costs Project</a>); we use 30.</p><p>No stretch gets faster than 79 mph allows, counting the time to stop and start.</p>`)}</span>
+    ${L.byAll[0] ? "" : `<label class="toggle">Electric trains <input type="checkbox" id="elec" ${L.electric ? "checked" : ""}></label>`}${L.byAll[1] ? "" : `<label class="toggle">Level boarding <input type="checkbox" id="lvl" ${L.level ? "checked" : ""}></label>`}</div>`;
   if (NW && TRIPM) h += `<div class="savebox" id="saveHere"></div>`;
   // the numbers
   const veh = isM ? "trains" : M.vehicle === "bus" ? "buses" : M.vehicle + "s";
-  const openY = NOW_YEAR + (isM ? (L.electric ? 7 : 2) : M.buildYrs);
+  const openY = NOW_YEAR + (L.buildYrs || M.buildYrs);
   const co2Why = `<p>Lower CO₂ from fewer car trips: ${num(L.carTrips[0])}–${num(L.carTrips[1])} car trips a day that people no longer make. Surveys of new rail and BRT lines find 10–31% of riders used to drive (more on BRT lines, where most riders already took the bus), and their car trips would have been ${isM ? METRA_TRIP_MI : (L.tripMi || M.tripMi).toFixed(1)} miles${!isM && M.kind === "rail" ? " (at least each station's distance to the Loop by road)" : ""}.${isM && L.electric ? " Wires also replace the diesel on today's trains." : ""}</p><p>Averaged over ${openY + 5}–${openY + 10}, 5 to 10 years after it would open in ${openY}, when more cars are electric (about ${Math.round(lerpYear(EV_PATH_US, openY + 7) * CLEAN.evShare / EV_PATH_US[2025] * 100)}% of cars here, from 1.5% today). The power or fuel to run the new ${veh} isn't counted.</p>`;
   const longWhy = `<p>Over decades, homes and jobs grow near stations and people drive less overall, not just on trips they'd take by train. Studies measure that as 1.9 to 6.6 times the driving a line replaces directly (APTA; Sabouri, Ewing &amp; Kalantari 2024). Shown with the cars of 20 years after opening. Range: ${co2LongWord(L.co2Long[0])} to ${co2LongWord(L.co2Long[1])}. It only happens if zoning lets homes go up near the stations.</p>`;
-  const B = L.hoursSaved != null ? benefitCost(L, isM ? 2 : M.buildYrs) : null;
+  const B = L.hoursSaved != null ? benefitCost(L, L.buildYrs || M.buildYrs) : null;
   const pay = payInfo(L);
   h += `<div class="stats">
     ${tile(num(L.pop), "people within a 10-min walk")}
     ${tile(num(L.jobs), "jobs within a 10-min walk")}
-    ${tile(L.capitalToday[1] > 0 ? (isM ? money(L.capitalToday[0]) : moneyRange(L.capitalToday[0], L.capitalToday[1])) : "$0", isM ? (L.electric ? "to put up wires" : "to build (uses today's tracks)") : `to build, ${M.years} years`, "build", "Cost to build", `<p>${isI ? `From Chicago's recent new stations: Morgan on the Green and Pink Lines, $38 million (opened 2012; <a href="https://ggwash.org/view/39328" target="_blank" rel="noopener">GGWash</a>), to Damen on the Green Line, $80 million (opened 2024; <a href="https://abc7chicago.com/post/new-cta-damen-station-opens/15145575/" target="_blank" rel="noopener">ABC7</a>), in ${COSTIX ? COSTIX.latest : "today's"} dollars.` : L.costOfficial ? (() => { const o = PRESETS.find(q => q.id === L.preset).official; return o.yoe && o.costYear >= NOW_YEAR - 3 ? `The official estimate for this proposal (see below), as published: year-of-spending dollars, so it already includes inflation through construction.` : `The official estimate for this proposal (see below), brought from ${o.costYear} to today's dollars.`; })() + (isM ? "" : " Edit its stations and it switches to the per-mile range.") : `From the cost per mile of recent projects of this kind, in ${COSTIX ? COSTIX.latest : "today's"} dollars (FHWA's highway construction cost index).`} ${pay.grants}</p>`)}
-    ${isI ? tile("Same trains", "no new service to run", "run", "Cost to run", "<p>The trains already run past; the station's own upkeep and staffing aren't counted.</p>") : tile(money(Math.abs(L.opYear)), L.opYear < 0 ? "a year saved on buses" : "a year to run", "run", "Cost to run", `<p>${!isM && L.baseBusMi > 0 ? "After the buses it replaces. " : ""}${pay.fares}</p>`)}
+    ${FAST ? tile(L.line === "ALL" ? `${Math.round(FAST.f * 100)}% faster` : `${Math.round(FAST.from)} → ${Math.round(FAST.to)} min`, L.line === "ALL" ? "time on board, all lines" : "end to end, on a train that makes every stop") : ""}
+    ${tile(L.capitalToday[1] > 0 ? moneyRange(L.capitalToday[0], L.capitalToday[1]) : "$0", isM ? (L.capParts.wires || L.capParts.plat[0] ? `to build, about ${L.buildYrs} years` : "to build (uses today's tracks)") : `to build, ${M.years} years`, "build", "Cost to build", `${isM ? metraCost(L) : ""}<p>${isM && !L.costOfficial ? "" : isI ? `From Chicago's recent new stations: Morgan on the Green and Pink Lines, $38 million (opened 2012; <a href="https://ggwash.org/view/39328" target="_blank" rel="noopener">GGWash</a>), to Damen on the Green Line, $80 million (opened 2024; <a href="https://abc7chicago.com/post/new-cta-damen-station-opens/15145575/" target="_blank" rel="noopener">ABC7</a>), in ${COSTIX ? COSTIX.latest : "today's"} dollars.` : isT ? `${esc(PRESETS.find(q => q.id === L.preset).official.costNote)}. Shown in today's dollars.` : L.costOfficial ? (() => { const o = PRESETS.find(q => q.id === L.preset).official; return o.yoe && o.costYear >= NOW_YEAR - 3 ? `The official estimate for this proposal (see below), as published: year-of-spending dollars, so it already includes inflation through construction.` : `The official estimate for this proposal (see below), brought from ${o.costYear} to today's dollars.`; })() + (isM || isT ? "" : " Edit its stations and it switches to the per-mile range.") : `From the cost per mile of recent projects of this kind, in ${COSTIX ? COSTIX.latest : "today's"} dollars (FHWA's highway construction cost index).`} ${pay.grants}</p>`)}
+    ${isI ? tile("Same trains", "no new service to run", "run", "Cost to run", "<p>The trains already run past; the station's own upkeep and staffing aren't counted.</p>") : tile(money(Math.abs(L.opYear)), L.opYear < 0 ? "a year saved on buses" : "a year to run", "run", "Cost to run", `<p>${!isM && L.baseBusMi > 0 ? "After the buses it replaces. " : ""}${isT ? `About ${num(L.addMi)} more train-miles a weekday, 18 hours a day. Today's trains that the through trains take over from aren't counted twice. ` : ""}${pay.fares}${FAST ? " Faster trains also need fewer crew hours; that saving isn't counted." : ""}</p>`)}
     ${!isM && !L.waiting && costPerNew(L) != null ? tile(costPerNew(L) <= 0 ? "Saves money" : cptFmt(costPerNew(L)), costPerNew(L) <= 0 ? "bus savings outweigh the build cost" : "cost per new transit trip", "cpt", "Cost per new trip", "<p>The build cost (middle of its range) spread evenly over 30 years with no interest, plus a year's running cost, divided by a year of new transit trips (" + YEAR_DAYS + " weekday-equivalents). It only counts trips that are new to transit, so a line people mostly switch to looks expensive. For scale: a CTA trip costs about $" + CTA_COST_PER_TRIP.toFixed(2) + " to run today.</p>") : ""}
     ${cars >= 0 ? tile(num(cars), "fewer car trips a day", "", "", "", "g") : tile(num(-cars), "more car trips a day (fewer buses than today)")}
     ${tile(co2Word(co2), "CO₂ a year from fewer car trips", "co2", "Lower CO₂ from fewer car trips", co2Why, co2 >= 0 ? "g" : "")}
@@ -2808,12 +2906,19 @@ function openLine(L){
   $("lBody").innerHTML = h;
   bindInfo($("lBody")); if ($("saveHere")) showSaves($("saveHere"), [L], afterGraph([L]), lineKey(L) + (L.line || ""), 5);
   for (const b of $("lBody").querySelectorAll(".seg button")) b.onclick = () => { L.head = +b.dataset.h; save(); openLine(L); };
-  if ($("elec")) $("elec").onchange = e => { L.electric = e.target.checked; save(); openLine(L); };
-  const coords = isM ? NET.metraLines.find(l => l.id === L.line).paths.flat() : L.pts.map(p => p.ll);
+  for (const [id, k] of [["elec", "electric"], ["lvl", "level"]]) if ($(id)) $(id).onchange = e => { L[k] = e.target.checked; save(); openLine(L); };
+  const coords = isM ? mlOf(L.line).paths.flat() : L.mode === "tunnel" ? [[-87.74, 42.05], [-87.57, 41.75]] : L.pts.map(p => p.ll);   // the tunnel: from Evanston to Hyde Park, where its trains help
   if (!L._fitted){ if (coords.length === 1) map.flyTo({center:coords[0], zoom:Math.max(map.getZoom(), 13.5)}); else fitTo(coords); L._fitted = true; }
   save();
 }
 const CO2_LABEL = "5–10 years after opening";
+function metraCost(L){   // what a Metra upgrade's build cost is made of
+  const C = L.capParts, a = []; if (!L.capitalToday[1]) return "<p>More trains on today's tracks. Some lines would need more track or signals first; the priced plans for each line are in the proposal list.</p>";
+  if (C.wires) a.push(`<p><b>Wires and trains: ${money(C.wires)}.</b> $47 million a mile in 2024, what Caltrain paid ($2.44 billion for 52 miles). Metra hasn't priced its lines.</p>`);
+  if (C.plat[1]) a.push(`<p><b>Platforms: ${moneyRange(...C.plat.slice().sort((x, y) => x - y))}</b> for ${L.nPlat} stations. The low end is Caltrain's $600 million program for its 31 stations (<a href="https://www.greencaltrain.com/2024/11/caltrain-moves-forward-with-plans-for-level-boarding/" target="_blank" rel="noopener">Green Caltrain</a>); the high end is Connecticut's $193 million for six (<a href="https://www.progressiverailroading.com/passenger_rail/news.aspx?id=76891" target="_blank" rel="noopener">Progressive Railroading</a>).</p>`);
+  if (L.line === "ALL" && C.trains) a.push(`<p><b>Track, yards and trains for more service: ${money(C.trains)}.</b> Metra's October 2026 draft plan: $2.7 billion for trains every 30 to 60 minutes on every line, $6.4 billion more for every 15 to 30 (<a href="https://www.metro-magazine.com/news/metra-draft-plan-outlines-costs-service-improvements-for-regional-rail" target="_blank" rel="noopener">Metro Magazine</a>).</p>`);
+  return a.join("");
+}
 const co2Mid = L => (L.co2[0] + L.co2[1]) / 2;
 const co2Word = v => `${num(Math.abs(v))} t ${v >= 0 ? "less" : "more"}`;
 const co2LongWord = co2Word;
@@ -2837,7 +2942,7 @@ function fedShare(L, cap){
     return {share:v / cap, kind:v === CIG_CAP.smallStarts * cap ? "small" : v === 150e6 ? "smallcap" : "new"}; }
   return {share:CIG_CAP.newStarts, kind:"new"};
 }
-const fareOf = L => L.type === "metra" ? METRA_FARE_PER_TRIP : FARE_PER_TRIP;
+const fareOf = L => L.type === "metra" || isThru(L) ? METRA_FARE_PER_TRIP : FARE_PER_TRIP;
 function payInfo(L){
   const isM = L.type === "metra";
   const riders = isM ? L.riders[0] : Math.max(0, L.newRiders), fares = tripsPer(L) * riders * YEAR_DAYS * fareOf(L);   // new fares come from new riders, both ways
@@ -2845,17 +2950,17 @@ function payInfo(L){
   return {
     grants: F.kind === "none" ? (cap > 0 ? "Federal Capital Investment Grants pay for new lines and extensions, not a single new station, so this counts none." : "") :
       `Federal grants can cover up to ${Math.round(F.share * 100)}% (${F.kind === "small" ? "Small Starts: up to 80% of a project under $400 million" : F.kind === "smallcap" ? "Small Starts caps grants at $150 million" : "New Starts: up to 60%"}); the Red Line Extension got 34%.`,
-    fares: L.opYear > 0 ? `Fares from new riders: about ${money(fares)} a year (${Math.round(fares / L.opYear * 100)}% of running costs) at ${isM ? "Metra's average of about $5.32" : "the CTA's average of $1.15"} a trip. NITA's law asks fares to cover ${Math.round(NITA_FAREBOX[0] * 100)}% of running costs across the whole system, ${Math.round(NITA_FAREBOX[1] * 100)}% from 2029. The other ${money(L.opYear - fares)} a year is ${(Math.max(0, L.opYear - fares) / NITA_NEW_OP * 100).toFixed(1)}% of the new operating money NITA expects in 2027 (about $1.3 billion).` : "Running the line costs less than the buses it replaces."
+    fares: L.opYear > 0 ? `Fares from new riders: about ${money(fares)} a year (${Math.round(fares / L.opYear * 100)}% of running costs) at ${isM || isThru(L) ? "Metra's average of about $5.32" : "the CTA's average of $1.15"} a trip. NITA's law asks fares to cover ${Math.round(NITA_FAREBOX[0] * 100)}% of running costs across the whole system, ${Math.round(NITA_FAREBOX[1] * 100)}% from 2029. The other ${money(L.opYear - fares)} a year is ${(Math.max(0, L.opYear - fares) / NITA_NEW_OP * 100).toFixed(1)}% of the new operating money NITA expects in 2027 (about $1.3 billion).` : L.opYear < 0 ? "Running the line costs less than the buses it replaces." : "It runs today's trains, so it adds no running cost."
   };
 }
 function officialHtml(L){
-  const P = L.preset && PRESETS.find(p => p.id === L.preset); if (!P) return "";
+  const P = L.preset && PRESETS.find(p => p.id === L.preset); if (!P || !P.official) return "";
   const O = P.official, c = O.cost ? money(O.yoe ? O.cost : today$(O.cost, O.costYear)) : "no estimate";
   const more = `<p>${esc(P.status)}.</p><p><b>Cost:</b> ${c}${O.cost ? (O.yoe ? ` (${esc(O.costNote)})` : ` in ${COSTIX ? COSTIX.latest : O.costYear} dollars (${money(O.cost)} ${esc(O.costNote)})`) : ` (${esc(O.costNote)})`}.${O.opYear ? ` Running it: ${money(O.opYear)} a year.` : ""}</p>
-    <p><b>Riders:</b> ${num(O.riders)} ${esc(O.ridersNote)}. The tool counts riders on the line itself, so the two measure different things.</p>
+    ${O.riders ? `<p><b>Riders:</b> ${num(O.riders)} ${esc(O.ridersNote)}. The tool counts riders on the line itself, so the two measure different things.</p>` : "<p><b>Riders:</b> no forecast has been published.</p>"}
     ${P.gap ? `<p>${esc(P.gap)}</p>` : ""}${P.approx ? `<p>${esc(P.approx)}</p>` : ""}
     <p>${P.sources.map(sv => `<a href="${sv[1]}" target="_blank" rel="noopener">${esc(sv[0])}</a>`).join(" · ")}</p>`;
-  return `<div class="official">${ib("official", "The official numbers", more)}<span class="ok">Official estimate</span><span><b>${c}</b> to build · <b>${num(O.riders)}</b> ${O.ridersNote.startsWith("more weekday transit trips") ? "more trips across the region" : "riders"}</span></div>`;
+  return `<div class="official">${ib("official", P.by ? "The proposal" : "The official numbers", more)}<span class="ok">${P.by || "Official estimate"}</span><span><b>${c}</b> to build${O.riders ? ` · <b>${num(O.riders)}</b> ${O.ridersNote.startsWith("more weekday transit trips") ? "more trips across the region" : "riders"}` : ""}</span></div>`;
 }
 function travelTiles(L){
   if (!NW) return tile("…", "loading travel times");
@@ -2864,8 +2969,8 @@ function travelTiles(L){
   // time saved: riders already on transit get the full saving, riders new to transit half (USDOT rule of half);
   // Metra upgrades count only their added riders, since the saving is in midday waits and most of today's riders ride at peak
   const isM = L.type === "metra", newR = isM ? L.riders[0] : Math.max(0, L.newRiders), oldR = isM ? 0 : Math.max(0, L.riders - newR);
-  L.hoursSaved = tripsPer(L) * (oldR + (isM ? newR : newR / 2)) * T.minSaved / 60; L.travel = T;
-  const why = "<p>For people within a 10-minute walk of the " + (isM ? "stations" : "line") + ": jobs they can reach by transit in 45 minutes, door to door, on today's midday schedules plus this line (walk up to ½ mile, wait half the time between trains or buses).</p>";
+  L.hoursSaved = tripsPer(L) * (oldR + (isM ? newR : newR / 2)) * T.minSaved / 60 + (isM ? L.speedHours || 0 : 0); L.travel = T;   // faster Metra trains also save time for everyone already riding
+  const why = "<p>For people within a 10-minute walk of the " + (isM ? "stations" : "line") + ": jobs they can reach by transit in 45 minutes, door to door, on today's midday schedules plus this line (walk up to ½ mile, wait half the time between trains or buses).</p>" + (isThru(L) ? "<p>Metra counts at its average service across the day.</p>" : "");
   return tile(`${num(T.before)} → ${num(T.after)}`, "jobs within 45 min by transit", "acc", "Jobs within 45 minutes", why)
     + tile(num(L.hoursSaved), `hours saved a weekday (${Math.round(T.minSaved)} min a trip)`, "hrs", "Hours saved", "<p>Riders already on transit save the full time; riders new to transit count half, as USDOT directs. Rail riders count both ways.</p>");
 }
@@ -2873,9 +2978,10 @@ function detailsHtml(L){
   const isM = L.type === "metra", M = isM ? null : MODES[L.mode];
   const rows = [];
   if (isM){
-    rows.push(["Trains a weekday now → with your plan", `${L.tripsNow} → ${Math.round(L.tripsNew)}`]);
-    rows.push(["Riders gained per 1% more trains", L.e + "% (Boston commuter rail, trains every " + (L.e === 0.76 ? "50+" : "10–50") + " min before)"]);
-    rows.push(["Added train hours a weekday", num((L.tripsNew - L.tripsNow) * (L.len / MI) / METRA_SPEED)]);
+    rows.push(["Trains a weekday now → with your plan", `${Math.round(L.tripsNow)} → ${Math.round(L.tripsNew)}`]);
+    if (L.fast) rows.push(["Less time on board", Math.round(L.fast.f * 100) + "%"], ["Riders gained per 1% less time on board", "0.65% (0.4–0.9%)"], ["Hours today's riders save a weekday", num(L.speedHours)]);
+    if (L.head && L.line !== "ALL") rows.push(["Riders gained per 1% more trains", L.e + "% (Boston commuter rail, trains every " + (L.e === 0.76 ? "50+" : "10–50") + " min before)"]);
+    rows.push(["Added train hours a weekday", num(L.addMi / METRA_SPEED)]);
     if (L.electric) rows.push([L.elecSave >= 0 ? "CO₂ saved by going electric" : "Extra CO₂ from going electric (today's regional grid)", num(Math.abs(L.elecSave)) + " t a year"]);
   } else {
     const trips = tripsPerDay(L.head);
@@ -2938,10 +3044,10 @@ function searchPath(x, y, g, cutoff){
   const W = NW.net.walk, A = NW.net.accessM;
   near(NW.sg, x, y, A, k => NW.sx[k], k => NW.sy[k], (k, d2) => push(k, Math.sqrt(d2) / W, -1));
   if (g) for (const q of g.ns){ const d = Math.hypot(q.x - x, q.y - y); if (d <= A) push(q.id, d / W, -1); }
-  const hw = g ? g.hw : NW.hw, nS = NW.nS, N = NW.N, off = g && g.off, cut = g && g.cut;
+  const hw = g ? g.hw : NW.hw, nS = NW.nS, N = NW.N, off = g && g.off, cut = g && g.cut, fast = g && g.fast;
   while (heap.length){
     const [d, v] = pop(); if (d > dist[v]) continue;
-    if (v < N){ const a = NW.adj[v]; for (let i = 0; i < a.length; i += 2){ const to = a[i]; if (off && to >= nS && off[to - nS]) continue; if (cut && v >= nS && to === v + 1 && cut[v - nS]) continue; let w = a[i + 1]; if (w < 0) w = hw[to - nS] / 2; push(to, d + w, v); } }
+    if (v < N){ const a = NW.adj[v]; for (let i = 0; i < a.length; i += 2){ const to = a[i]; if (off && to >= nS && off[to - nS]) continue; if (cut && v >= nS && to === v + 1 && cut[v - nS]) continue; let w = a[i + 1]; if (w < 0) w = hw[to - nS] / 2; else if (fast && v >= nS && to === v + 1) w -= fast[v - nS]; push(to, d + w, v); } }
     const e = g && g.extra.get(v);
     if (e) for (let i = 0; i < e.length; i += 2){ const to = e[i]; if (off && to >= nS && to < N && off[to - nS]) continue; if (cut && v >= nS && v < N && to === v + 1 && cut[v - nS]) continue; push(to, d + e[i + 1], v); }
   }
@@ -2969,7 +3075,7 @@ function tripPlan(a, b, g){
   const isPos = v => (v >= NW.nS && v < NW.N) || (g && g.posName.has(v));
   const routeOf = v => { if (v < NW.N) return ROUTE_NAME(NW.posRoute[v - NW.nS]); const q = g.posName.get(v); return {name:q.name, color:q.color || "#1a1d21", mine:q.mine}; };
   const xyOf = v => v < NW.nS ? [NW.sx[v], NW.sy[v]] : null;
-  const nameOf = v => { const p = xyOf(v); if (p) return placeName(p[0], p[1]); const q = g.ns.find(o => o.id === v); return (q && (placeName(q.x, q.y) || q.name)) || "new station"; };
+  const nameOf = v => { const p = xyOf(v); if (p) return placeName(p[0], p[1]); const q = g.ns.find(o => o.id === v); return (q && (q.own ? q.name : placeName(q.x, q.y) || q.name)) || "new station"; };
   const legs = [{kind:"walk", min:dist[path[0]]}]; let ride = null;
   for (let i = 1; i < path.length; i++){
     const u = path[i - 1], v = path[i], dt = dist[v] - dist[u];
@@ -2989,7 +3095,7 @@ function openSavePlan(){
     $("svDraw").onclick = () => { openStart(); setStartTab("draw"); }; $("svProp").onclick = () => { openStart(); setStartTab("prop"); }; return; }
   if (!NW || !TRIPM){ el.innerHTML = `<p class="note">Loading the transit network…</p>`; setTimeout(() => { if ($("vSave").classList.contains("on")) openSavePlan(); }, 500); return; }
   showSaves(el, active(), afterGraph(), "plan|" + encodePlan(), 12);
-  fitTo(active().flatMap(L => L.type === "metra" ? NET.metraLines.find(l => l.id === L.line).paths.flat() : L.pts.map(p => p.ll)));
+  fitTo(active().flatMap(L => L.type === "metra" ? mlOf(L.line).paths.flat() : L.pts.map(p => p.ll)));
 }
 // home and work: addresses from the lot tool's index (Chicago), L and Metra stations by name, or a tap on the map
 function tripSuggest(f){
@@ -3093,7 +3199,7 @@ function fundOf(L){   // call evaluate() first
   const actual = intact && P.official.federal != null;   // a funded project: the share it actually got
   const share = actual ? P.official.federal : fedShare(L, cap).share;
   const riders = isM ? L.riders[0] : Math.max(0, L.newRiders), fares = tripsPer(L) * riders * YEAR_DAYS * fareOf(L);
-  let years = isM ? (L.electric ? 7 : 2) : M.buildYrs, opens = START_YEAR + years;
+  let years = L.buildYrs || M.buildYrs, opens = START_YEAR + years;
   const official = intact && P.official.opens ? P.official.opens : null;
   if (official){ const m = official.match(/(\d{4})(?:–(\d{2}))?/); if (m){ opens = m[2] ? +(m[1].slice(0, 2) + m[2]) : +m[1]; years = Math.max(1, opens - START_YEAR); } }
   return {cap, fedMax:cap * share, share, actual, local:cap * (1 - share), fares, netOp:Math.max(0, L.opYear - fares), saveOp:L.opYear < 0 ? -L.opYear : 0, years, opens, official, small};
@@ -3114,7 +3220,7 @@ function renderFund(){
     <tfoot><tr><td>Total</td><td>${money(t.cap)}</td><td>${money(t.fed)}</td><td>${money(t.local)}</td><td></td></tr></tfoot></table>`;
   h += `<span class="sec">When each line could open</span><div class="tl">${F.map(({L, f}) => `<div class="tlrow"><span class="nm">${esc(L.name)}</span><div class="tlbar" style="--n:${n}"><i class="${L.type === "metra" ? "m" : ""}" style="left:0;width:${f.years / n * 100}%" title="${START_YEAR}–${f.opens}"></i></div></div>`).join("")}</div>
     <div class="tlaxis"><span>${y0}</span><span>${Math.round((y0 + y1) / 2)}</span><span>${y1}</span></div>`;
-  h += `<p class="fnote">Bars run from approval to opening, if work were approved in ${START_YEAR} (an assumption), using how long similar projects took: subway 8 years, elevated 6, streetcar 4, BRT 2, a new station 3, more Metra trains 2, Metra wires 7. Real projects usually spend years in study and design before that.${F.some(({f}) => f.official) ? " * The agency's own opening date." : ""}${F.some(({f}) => f.actual) ? " “Awarded” is the federal share a funded project actually got." : ""}</p>`;
+  h += `<p class="fnote">Bars run from approval to opening, if work were approved in ${START_YEAR} (an assumption), using how long similar projects took: subway 8 years, elevated 6, streetcar 4, BRT 2, a new station 3, more Metra trains 2, wires on a Metra line 7, level platforms or a Metra tunnel 10, wires on every line 20. Real projects usually spend years in study and design before that.${F.some(({f}) => f.official) ? " * The agency's own opening date." : ""}${F.some(({f}) => f.actual) ? " “Awarded” is the federal share a funded project actually got." : ""}</p>`;
   el.innerHTML = h; bindInfo(el);
 }
 
@@ -3171,7 +3277,7 @@ function renderCompare(){
 /* ---------- one-page summary ---------- */
 function snapMap(done){
   const A = active(); const coords = [];
-  for (const L of A) coords.push(...(L.type === "metra" ? NET.metraLines.find(l => l.id === L.line).paths.flat() : (L.shape || L.pts.map(p => p.ll))));
+  for (const L of A) coords.push(...(L.type === "metra" ? mlOf(L.line).paths.flat() : (L.shape || L.pts.map(p => p.ll))));
   // frame the whole plan in a 16:10 window at the middle of the canvas (the side panel and bars aren't in the picture),
   // crop to that window, then put the padding back
   const pad = map.getPadding(), c = map.getCanvas(), W = c.clientWidth, H = c.clientHeight, R = 16 / 10;
@@ -3195,7 +3301,7 @@ function openSummary(){
   const title = (() => { try { return localStorage.getItem("sc-sum-title") || "My Chicago transit plan"; } catch (e){ return "My Chicago transit plan"; } })();
   const today = scFmt.date(new Date());
   const rows = F.map(({L, f}) => { const isM = L.type === "metra", r = isM ? L.riders[0] : Math.max(0, L.newRiders || 0);   // added riders, as in the headline
-    return `<tr><td>${esc(L.name)}</td><td>${isM ? "Metra all-day trains" : MODES[L.mode].name}</td><td>${num(r)}</td><td>${f.cap ? money(f.cap) : "$0"}</td><td>${f.official ? esc(f.official) : f.opens}</td></tr>`; }).join("");
+    return `<tr><td>${esc(L.name)}</td><td>${isM ? "Metra upgrade" : MODES[L.mode].name}</td><td>${num(r)}</td><td>${f.cap ? money(f.cap) : "$0"}</td><td>${f.official ? esc(f.official) : f.opens}</td></tr>`; }).join("");
   $("sumBody").innerHTML = `<div class="sumtop"><input id="sumTitle" value="${esc(title)}" aria-label="Plan title" maxlength="70"><div class="sbtns"><button class="btn" type="button" id="sumCopy">Copy link</button><button class="btn dark" type="button" id="sumPrint">Print or save as PDF</button><button class="btn" type="button" id="sumClose">Close</button></div></div>
     <div class="summeta">Expand Chicago Transit · ${today} · ${A.length} line${A.length > 1 ? "s" : ""}</div>
     <img class="sumimg" id="sumImg" alt="Map of the plan">
@@ -3251,7 +3357,7 @@ function tip(f, pt){
     for (const l of lines) if (l.type === "draw" && l.st) for (const q of l.st) if (Math.abs(toLL(q.x, q.y)[0] - c[0]) < 1e-6 && Math.abs(toLL(q.x, q.y)[1] - c[1]) < 1e-6){ s = q; L = l; }
     if (!s) return t.style.display = "none";
     let p = 0; near(BGRID, s.x, s.y, WALK_M, i => B.x[i], i => B.y[i], i => p += B.pop[i]);
-    h = `<b>${s.snap ? esc(s.snap.ref.name.split(" (")[0]) : "Station " + (s.i + 1)}</b>` + (s.snap ? `<span>Transfer to ${s.snap.kind === "L" ? s.snap.ref.lines.map(l => L_NAMES[l] || l).join(", ") + " Line" : "Metra " + s.snap.ref.lines.join(", ")}</span>` : "") +
+    h = `<b>${s.snap ? esc(s.snap.ref.name.split(" (")[0]) : s.name ? esc(s.name) : "Station " + (s.i + 1)}</b>` + (s.snap ? `<span>Transfer to ${s.snap.kind === "L" ? s.snap.ref.lines.map(l => L_NAMES[l] || l).join(", ") + " Line" : "Metra " + s.snap.ref.lines.join(", ")}</span>` : "") +
       `<span>${num(p)} people within a 10-min walk</span>` + (s.riders ? `<span>About ${num(s.riders)} riders a weekday${s.snap && s.snap.kind === "L" ? " added here" : ""}</span>` : "") +
       (s.busRoutes && s.busRoutes.size ? `<span>${s.busRoutes.size} bus route${s.busRoutes.size > 1 ? "s" : ""} within ¼ mile</span>` : "");
   }
@@ -3284,17 +3390,19 @@ function setLayer(k, on){
 }
 
 /* ---------- save + share ---------- */
+let PEND = [];   // joined Metra services in a plan code read before the proposals loaded
 function decode(s){
-  const out = [], mk = {s:"subway", e:"elevated", b:"brt", i:"infill", l:"lane"};
+  PEND = []; const out = [], mk = {s:"subway", e:"elevated", b:"brt", i:"infill", l:"lane"};
   FRESH = null;
   for (let part of s.split("~")){
     try {
       const off = part[0] === "x"; if (off) part = part.slice(1);
       const n0 = out.length;
-      if (/^C[01]{3}$/.test(part)){ clean = {bus:part[1] === "1", metra:part[2] === "1", grid:part[3] === "1"}; continue; }
+      if (/^C[01]{3}$/.test(part)){ clean = {bus:part[1] === "1", metra:false, grid:part[3] === "1"}; if (part[2] === "1" && !/(^|~)x?MALL\./.test(s)) out.push(allLine(true, false)); continue; }   // older codes: electric Metra was a switch
+      if (/^X[uh]\.\d+$/.test(part)){ const P = PRESETS.find(q => q.thru && q.mode[1] === part[1]); if (!P){ if (!PRESETS.length) PEND.push((off ? "x" : "") + part); continue; } out.push({...presetToLine(P), head:+part.slice(3) || 30, ...(off ? {off:true} : {})}); continue; }
       if (/^F[0-9a-z]+\.[0-9a-z]+\.[anof]/.test(part)){ decodeFresh(part); continue; }
-      if (part[0] === "M"){ const [id, h0, e, pid] = part.slice(1).split("."), h = h0.replace("_", "."); const ml = NET.metraLines.find(l => l.id === id), pre = pid && PRESETS.find(q => q.id === pid && q.metra === id);
-        if (ml) out.push({type:"metra", id:"m" + id, line:id, head:+h, electric:e === "1", name:pre ? pre.name : ml.name + " all-day trains", ...(pre ? {preset:pre.id} : {}), ...(off ? {off:true} : {})}); continue; }
+      if (part[0] === "M"){ const [id, h0, e, pid] = part.slice(1).split("."), h = h0.replace("_", "."); const ml = mlOf(id), pre = pid && PRESETS.find(q => q.id === pid && q.metra === id);
+        if (ml) out.push({type:"metra", id:"m" + id, line:id, head:+h, electric:!!(+e & 1), level:!!(+e & 2), name:pre ? pre.name : id === "ALL" ? allName(+e & 1, +e & 2) : ml.name + (+h ? " all-day trains" : " faster trains"), ...(pre ? {preset:pre.id} : {}), ...(off ? {off:true} : {})}); continue; }
       const mode = part.startsWith("st") ? "streetcar" : mk[part[0]]; if (!mode) continue;
       const body = mode === "streetcar" ? part.slice(2) : part.slice(1);
       const [h0, ptsS, nm] = body.split("."), h = h0.replace("_", ".");
@@ -3326,8 +3434,8 @@ function decodeFresh(part){
   FRESH = {on};
 }
 function encodePlan(){ const c = encodeFresh().concat((clean.bus || clean.metra || clean.grid) ? ["C" + [clean.bus, clean.metra, clean.grid].map(v => v ? 1 : 0).join("")] : []);
-  return c.concat(lines.map(L => (L.off ? "x" : "") + (L.type === "metra" ? `M${L.line}.${String(L.head).replace(".", "_")}.${L.electric ? 1 : 0}${L.preset ? "." + L.preset : ""}` :
-    (L.mode === "streetcar" ? "st" : L.mode[0]) + String(L.head).replace(".", "_") + "." + L.pts.map(p => Math.round(p.x / 10).toString(36) + "," + Math.round(p.y / 10).toString(36) + (p.snap ? "," + p.snap.kind + p.snap.ref.id : "")).join(";") + "." + encodeURIComponent(L.name).replace(/\./g, "%2E").replace(/~/g, "%7E")))).join("~"); }
+  return c.concat(lines.map(L => (L.off ? "x" : "") + (L.type === "metra" ? `M${L.line}.${String(L.head).replace(".", "_")}.${(L.electric ? 1 : 0) + (L.level ? 2 : 0)}${L.preset ? "." + L.preset : ""}` : isThru(L) ? `X${L.mode[1]}.${L.head}` :
+    (L.mode === "streetcar" ? "st" : L.mode[0]) + String(L.head).replace(".", "_") + "." + L.pts.map(p => Math.round(p.x / 10).toString(36) + "," + Math.round(p.y / 10).toString(36) + (p.snap ? "," + p.snap.kind + p.snap.ref.id : "")).join(";") + "." + encodeURIComponent(L.name).replace(/\./g, "%2E").replace(/~/g, "%7E"))), PEND).join("~"); }
 function restore(){
   let s = (location.hash.match(/#p=(.+)/) || [])[1];
   if (!s){ try { s = localStorage.getItem("sc-transit"); } catch (e) {} }
@@ -3369,6 +3477,11 @@ function openSources(){
   <p>In the travel-time network and the trip model, a BRT or streetcar takes the place of every CTA bus route that runs along it for at least 800 m (or half the line, if it's shorter; an assumption): those buses stop running on that stretch, and the new line runs at least as often as they did together. Trips that get slower without them, like ones from a stop between two of the new stations or ones that now change vehicles twice, count against the line.</p>
   <h3>Metra upgrades</h3>
   <p>Station boardings from Metra's fall 2018 counts (<a href="${S.metra_counts ? S.metra_counts.page : "#"}" target="_blank" rel="noopener">Illinois data hub</a>), scaled to today by Metra's trips in 2024 vs. 2018 (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50118.pdf" target="_blank" rel="noopener">NTD 2024</a>: 35.1M; <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2018/50118.pdf" target="_blank" rel="noopener">NTD 2018</a>: 68.4M) and 2025's 8% growth (<a href="https://www.progressiverailroading.com/passenger_rail/news/CTA-Metra-logged-rail-ridership-growth-in-2025--76274" target="_blank" rel="noopener">Progressive Railroading</a>): ×${NET.metraScale}. Each line's riders are twice its boardings outside downtown, since downtown terminals serve several lines. Riders rise 0.41% per 1% more trains where trains came every 10–50 minutes and 0.76% where they came less often, from Boston's commuter rail experiments (<a href="https://doi.org/10.17226/23433" target="_blank" rel="noopener">TCRP Report 95, ch. 9</a>, Table 9-5, p. 9-12). Studies cover service increases up to about double (Tri-Rail +60% trains, Boston &amp; Maine +77%), so the tool doesn't go past double. Wires: Caltrain's electrification, $2.44B for 52 miles (<a href="https://masstransitmag.com/rail/infrastructure/article/21249277/caltrain-electrification-project-cost-increases-but-still-on-schedule-for-2024" target="_blank" rel="noopener">Mass Transit</a>).</p>
+  <h3>Faster Metra trains, the tunnel and through trains</h3>
+  <p><b>Electric trains</b> save up to 1.1 minutes a stop: Caltrain's local trains went from 100 minutes to about 75 when it switched in 2024. <b>Level boarding</b> saves 30 seconds, the low end of what NYU's Transit Costs Project found. No stretch gets faster than 79 mph, plus the time to stop and start. Together they cut 13% to 24% from the time on board, depending on the line. TransitMatters expects about 40% in Boston, so ours leans low.</p>
+  <p><b>Riders on faster trains</b> rise 0.65% for each 1% less time on board, the middle of the 0.4% to 0.9% that studies of regional rail found.</p>
+  <p><b>The tunnel and through trains</b> use the same trip model as new L lines, with Metra at its average service across the day. We checked it against the Boston studies: trains every 20 minutes on four Metra lines bring 8,600 new riders in the trip model and 7,000 by the studies. In the tunnel, trains average the L's 16.98 mph. The group behind the tunnel doesn't say where its four routes end, so we chose.</p>
+  <p><a href="https://www.metro-magazine.com/news/caltrain-celebrates-first-anniversary-of-electrified-service-with-record-ridersh" target="_blank" rel="noopener">Caltrain, via Metro Magazine</a> · <a href="https://transitcosts.com/momentum" target="_blank" rel="noopener">NYU Transit Costs Project</a> · <a href="https://la.streetsblog.org/2018/03/01/bostons-best-bet-for-better-transit-modernizing-commuter-rail" target="_blank" rel="noopener">TransitMatters, via Streetsblog</a> · <a href="https://discovery-pp.ucl.ac.uk/1349/1/2004_42.pdf" target="_blank" rel="noopener">TRL 2004</a> · <a href="https://buildthetunnelchicago.org/vision" target="_blank" rel="noopener">Star:Line Chicago</a></p>
   <h3>Cost to build, per mile</h3>
   <table><tr><th>Type</th><th>Low</th><th>High</th></tr>
   <tr><td>Subway</td><td>$965M: LA Purple Line Section 2, $2.5B for 2.59 mi (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/2024-03/CA-Los-Angeles-Westside-Purple-Line-Extension-Section-2-Profile-AR25.pdf" target="_blank" rel="noopener">FTA</a>)</td><td>$1.41B: LA Purple Line Section 3, $3.6B for 2.56 mi (<a href="https://transit.dot.gov/sites/fta.dot.gov/files/2024-03/CA-Los-Angeles-Westside-Purple-Line-Extension-Section-3-Profile-AR25.pdf" target="_blank" rel="noopener">FTA</a>)</td></tr>

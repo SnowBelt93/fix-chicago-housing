@@ -5,7 +5,7 @@
    - Pinned libraries (unpkg, Google Fonts files): kept, since their URLs never change.
    - Pages and the site's own scripts and styles: network first, with the saved copy as a fallback when offline.
    - /api/* and map tiles: never touched. */
-const V = "v1";
+const V = "v2";
 const C_DATA = "sc-data-" + V, C_LIB = "sc-lib-" + V, C_PAGE = "sc-page-" + V, C_META = "sc-meta-" + V;
 
 self.addEventListener("install", () => self.skipWaiting());

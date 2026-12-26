@@ -86,3 +86,13 @@ Subway: RLE ~6.5 yr; Second Ave Ph 2 ~9 yr; Purple Line Sec. 1 ~10 yr. Elevated/
 - CEJA (2021): private gas plants zero emissions by 2045, coal/oil by 2030, policy 100% clean energy by 2050 (State of Illinois summary).
 - EVs: ~156,000 BEVs registered in Illinois (SOS via Chicago Tribune, ~Nov 2025) of 10.23M vehicles (Alliance for Automotive Innovation, Dec 2024) ≈ 1.5%. DOE AFDC: 3.6 mi/kWh.
 - Results: CTA + Metra ≈ 588,000 t CO2/yr today (buses 150k, L 150k, Metra 288k). Electric buses −77k; electric Metra −122k; clean grid −171k; all three −588k. Western subway flips from ~13–14k t more to ~0.8–2.5k t less with all three.
+
+## Metra: faster trains, the tunnel, through trains (Dec. 26, 2026)
+- Electric trains: Caltrain local trains San Francisco–San Jose 100 → 75 min (Metro Magazine, Sept. 2025; Trains: 99 → 77), 22 stops → 1.1 min a stop. https://www.metro-magazine.com/news/caltrain-celebrates-first-anniversary-of-electrified-service-with-record-ridersh
+- Level boarding: 30–60 seconds a stop for commuter trains (NYU Transit Costs Project, Momentum, July 2025) https://transitcosts.com/momentum ; we use 30.
+- Floor: 45 s lost slowing and speeding up, 30 s at a level platform (TransitMatters, Regional Rail Electrification, 2021).
+- Riders: in-vehicle time elasticity −0.4 to −0.9 for urban or regional rail (TRL593, 2004, exec. summary) https://discovery-pp.ucl.ac.uk/1349/1/2004_42.pdf ; −0.65 used.
+- Platforms: Caltrain $600M program (Green Caltrain, Nov. 2024) ÷ 31 stations; Connecticut DOT $193M for six Metro-North stations (Progressive Railroading, May 2026).
+- More trains on every line: Metra draft Systemwide Network Plan, Oct. 2026: $2.7B (every 30–60 min) + $6.4B (every 15–30) (Metro Magazine, Oct. 29, 2026). Union Station $610M (Sun-Times, Oct. 16, 2026). The plan's PDF refused automated reading on Dec. 26.
+- Tunnel: https://buildthetunnelchicago.org/vision : 3.1 miles of tunnel under Clinton and Roosevelt, four half-hourly routes, $4.5B tunnel and stations + $1.0B trains (2024 dollars). No rider forecast.
+- Check of the trip model against Metra (all-day average service): trains every 20 min on UP-N / BNSF / ME / RI → 1,736 / 2,128 / 1,833 / 2,868 new trips, vs. 3,940 / 1,426 / 0 / 1,609 by the Boston elasticities. The model understates how many ride Metra today (UP-N 4,000 vs. 21,000), so treat it as a comparison, not a count.

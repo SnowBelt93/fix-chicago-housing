@@ -178,7 +178,8 @@
       if (!part || part[0] === "x") continue;
       if (/^C[01]{3}$/.test(part)){ if (part[1] === "1") o.clean.push("Electric buses"); if (part[2] === "1") o.clean.push("Electric Metra"); if (part[3] === "1") o.clean.push("Clean power grid"); continue; }
       if (part[0] === "F"){ o.fresh = true; continue; }
-      if (part[0] === "M"){ const id = part.slice(1).split(".")[0]; o.metra.push((METRA[id] || id) + " all-day trains"); continue; }
+      if (part[0] === "X"){ o.metra.push(part[1] === "u" ? "Downtown tunnel" : "Through trains at Union Station"); continue; }
+      if (part[0] === "M"){ const [id, h, e] = part.slice(1).split("."), el = +e & 1, lv = +e & 2; if (id === "ALL"){ o.allEl = !!el; o.metra.push((el && lv ? "Faster" : lv ? "Level boarding" : el ? "Electric" : "All-day") + (lv && !el ? "" : " trains") + " on every line"); } else o.metra.push((METRA[id] || id) + (h === "0" ? " faster trains" : " all-day trains")); continue; }
       const k = part.startsWith("st") ? "st" : part[0]; if (!TMODE[k]) continue;
       if (k === "s" || k === "e" || k === "i") o.rail++; else o.bus++;
       let nm = ""; try { nm = decodeURIComponent(part.slice(part.lastIndexOf(".") + 1)); } catch (e) {}

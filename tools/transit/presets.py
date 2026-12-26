@@ -558,6 +558,7 @@ def main():
             print(p['id'], len(p['pts']), 'stations', file=sys.stderr)
     align(P)
     json.dump(P, open(os.path.join(OUT, 'presets.json'), 'w'), indent=0)
+    print('now run through.py (the tunnel, through trains and faster trains), then solo.cjs', file=sys.stderr)
 
 
 if __name__ == '__main__':

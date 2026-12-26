@@ -20,7 +20,7 @@ const GRADES = new Set(["A+","A","B","C","D","F","–"]);
 // proposal names (cleanTransit): they aren't checked, so they never reach the page.
 const T_PT = "-?[0-9a-z]{1,6},-?[0-9a-z]{1,6}(?:,[LM][A-Za-z0-9_-]{1,40})?";
 const T_DRAW = new RegExp("^x?(?:st|[sebil])(?:\\d{1,3}(?:_\\d)?|undefined|NaN)\\.(?:" + T_PT + ")(?:;" + T_PT + "){0,79}\\.");
-const T_OTHER = /^(?:C[01]{3}|F[0-9a-z]{1,12}\.[0-9a-z]{1,12}\.(?:a|n|[of][0-9A-Za-z-]{1,900})|x?M[A-Z-]{1,6}\.\d{1,3}(?:_\d)?\.[01](?:\.[a-z0-9-]{1,16})?)$/;
+const T_OTHER = /^(?:C[01]{3}|F[0-9a-z]{1,12}\.[0-9a-z]{1,12}\.(?:a|n|[of][0-9A-Za-z-]{1,900})|x?M[A-Z-]{1,6}\.\d{1,3}(?:_\d)?\.[0-3](?:\.[a-z0-9-]{1,16})?|x?X[uh]\.\d{1,3})$/;
 const SIM = {
   transit: {ok: c => c.length <= 8000 && c.split("~").every(p => { if (T_OTHER.test(p)) return true; const m = p.match(T_DRAW); return !!m && /^[A-Za-z0-9%]{0,120}$/.test(p.slice(m[0].length)); }),
     num: {n:[0, 80], rail:[0, 80], bus:[0, 80], metra:[0, 20], riders:[0, 5e6], cap:[0, 1e12], op:[-2e10, 5e10], cars:[0, 5e6]}},
