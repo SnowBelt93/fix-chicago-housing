@@ -1,6 +1,6 @@
-"""The row of Chicago building types that stands on the footer (owner, Dec. 23, 2026: "design details and not extra text").
+"""The row of Chicago building types behind the Budget bridge and the Pensions tanks. (It stood on the footer until Dec. 26, 2026; that is now the clay block, tools/art/skyline/.)
     python3 tools/site/plat.py
-Writes shape/art/row.svg and row-train.svg."""
+Writes shape/art/row.svg."""
 import os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 
@@ -33,4 +33,3 @@ def cars(x, k=3):
 x = 10; bungalow(x); tree(64); flat(76, 2); flat(106, 3, True); tree(142, 20); court(154); tree(250); corner(262); six(312); bungalow(370); tree(424, 18); steeple(436); flat(490, 3); flat(520, 3, True)
 crane(566); tank(626); setback(682); deco(724); marina(776); tubes(852); x_tower(904); setback(950); deco(994); tank(1040); train(1090, 1300); six(1306); tree(1368, 20); flat(1380, 3); flat(1410, 2, True); tree(1448); bungalow(1456)
 open(os.path.join(R, 'shape', 'art', 'row.svg'), 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1510 120">{"".join(s)}</svg>')
-s = []; cars(1); open(os.path.join(R, 'shape', 'art', 'row-train.svg'), 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 72 124 15">{"".join(s)}</svg>')

@@ -81,11 +81,13 @@ addEventListener("DOMContentLoaded", () => {
   addEventListener("scroll", () => { if (scrollY < 60) mark(secs[0].id); }, {passive: true});
 });
 
-/* The row of Chicago buildings on the footer (Dec. 23, 2026, tools/site/plat.py), whose L train pulls in once when you reach it. Decoration only: no words, hidden from screen readers. */
+/* The block on the footer (Dec. 26, 2026, tools/art/skyline/): a Chicago street in clay with downtown behind it, whose road is the footer's top edge. The L stops at the station, a bus and a car drive by, and
+   everything holds still while it's off screen or motion is off. Decoration only: no words, hidden from screen readers. */
 addEventListener("DOMContentLoaded", () => {
-  const f = document.querySelector("footer.sc-foot"); if (!f) return;
-  const r = document.createElement("div"); r.className = "sc-row"; r.setAttribute("aria-hidden", "true"); r.innerHTML = '<div><img class="b" src="/shape/art/row.svg" alt="" width="1510" height="120" loading="lazy"><span><img src="/shape/art/row-train.svg" alt="" loading="lazy"></span></div>'; f.before(r);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){ r.classList.add("wait"); new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting){ r.classList.remove("wait"); io.disconnect(); } }), {threshold: .6}).observe(r); }
+  const f = document.querySelector("footer.sc-foot"); if (!f) return; const pic = (n, w, h, c) => `<img${c ? ` class="${c}"` : ""} src="/shape/art/block/${n}.webp" alt="" width="${w}" height="${h}" loading="lazy">`;
+  const r = document.createElement("div"); r.className = "sc-row"; r.setAttribute("aria-hidden", "true");
+  r.innerHTML = `<div>${pic("west", 2400, 251, "sb-we")}${pic("back", 3400, 580, "sb-bk")}<span class="sb-tr">${pic("train", 1422, 94)}</span>${pic("front", 3400, 580, "sb-fr")}<i></i><span class="sb-cr">${pic("car", 125, 45)}</span><span class="sb-bu">${pic("bus", 290, 87)}</span></div>`; f.before(r);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => r.classList.toggle("on", es[es.length - 1].isIntersecting)).observe(r);
 });
 
 /* Sticky top bar: on every page that scrolls (not the map tools, whose header sits over a full-screen map) */

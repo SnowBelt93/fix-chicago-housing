@@ -630,14 +630,27 @@ html body main :is(.card,.lvg,.sec) h3:not(.lv *):not(.paper *){font-size:16px}
 
 /* DESIGN DETAILS (Dec. 23, 2026): made from Chicago, no extra words. A row of Chicago buildings
    on the footer, an L line for page navigation, the flag's two stripes on pop-ups and its star on anything that opens. */
-.sc-row{overflow:hidden;margin-top:36px;pointer-events:none}
-.sc-row > div{position:relative;width:max(100%,1510px);left:50%;transform:translateX(-50%)}
-.sc-row .b{display:block;width:100%;height:auto}
-.sc-row span{position:absolute;left:72.2%;width:13.9%;top:60%;height:12.6%;overflow:hidden}
-.sc-row span img{position:absolute;height:100%;width:auto;left:16%;transition:left 2.6s cubic-bezier(.15,.7,.2,1)}
-.sc-row.wait span img{left:-62%}
+.sc-row{overflow:hidden;margin-top:14px;padding-top:40px;pointer-events:none}
+.sc-row > div{position:relative;width:max(100%,1440px);left:50%;transform:translateX(-50%)}
+.sc-row img{display:block;height:auto}
+.sc-row .sb-fr{position:relative;width:100%}
+.sc-row .sb-bk,.sc-row .sb-we,.sc-row span{position:absolute;left:0;width:100%}
+.sc-row .sb-bk{top:0}
+.sc-row .sb-we{width:112%;left:-22%;top:-.2%;transform:translateY(-9%);max-width:none}
+.sc-row i{display:block;height:0;padding-top:2.2%;margin-top:-1px;background:#17375e;position:relative}      /* the road: the footer's own navy */
+.sc-row i::after{content:"";position:absolute;left:0;right:0;top:44%;height:max(1.500px,.11vw);background:repeating-linear-gradient(90deg,#5e7fa3 0 24px,transparent 24px 50px)}
+.sc-row .sb-tr{bottom:54.500%;transform:translateX(43%)}.sc-row .sb-tr img{width:40.500%}
+.sc-row .sb-cr{bottom:7.600%;transform:translateX(104%)}.sc-row .sb-cr img{width:2.950%}
+.sc-row .sb-bu{bottom:1.200%;transform:translateX(30%)}.sc-row .sb-bu img{width:8.200%}
+@media (prefers-reduced-motion:no-preference){
+  .sc-row span{animation:sc-tr 27s infinite}.sc-row:not(.on) span{animation-play-state:paused !important}
+  .sc-row .sb-bu{animation:sc-bu 25s linear 3s infinite backwards}.sc-row .sb-cr{animation:sc-cr 31s linear 8s infinite backwards}
+}
+@keyframes sc-tr{0%{transform:translateX(-46%);animation-timing-function:cubic-bezier(.2,.6,.3,1)}24%,42%{transform:translateX(43%);animation-timing-function:cubic-bezier(.6,0,.8,.4)}64%,100%{transform:translateX(112%)}}
+@keyframes sc-bu{0%{transform:translateX(-10%)}52%,100%{transform:translateX(104%)}}
+@keyframes sc-cr{0%{transform:translateX(104%)}34%,100%{transform:translateX(-6%)}}
 html body .sc-row + footer.sc-foot{margin-top:0 !important}
-@media (max-width:760px){ .sc-row > div{width:1130px;left:0;transform:translateX(calc(-1130px * .53))} }
+@media (max-width:760px){ .sc-row > div{width:1400px;left:0;transform:translateX(-562px)} }
 html body .involve a{background:#fff !important}
 /* a picture that acts something out once; tap to see it again */
 
@@ -661,7 +674,7 @@ html body dialog.sc-info > header{padding-top:24px !important}
 html :is(main,dialog) summary{list-style:none}html :is(main,dialog) summary::-webkit-details-marker{display:none}
 html :is(main,dialog) summary::before{content:"";display:inline-block;flex:none;width:12px;height:12px;margin-right:8px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 :is(main,dialog) details[open] > summary::before{transform:rotate(120deg) scale(1.15)}
-@media (prefers-reduced-motion:reduce){ .sc-row span img,html :is(main,dialog) summary::before,nav.toc li::after{transition:none} }
+@media (prefers-reduced-motion:reduce){ html :is(main,dialog) summary::before,nav.toc li::after{transition:none} }
 @media print{ .sc-row{display:none !important} }
 
 /* COLOR (Dec. 23, 2026: "more colors so it's not so white and gray"). Three big areas, the same on every page: a lake-blue band behind
