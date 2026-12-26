@@ -96,3 +96,6 @@ Subway: RLE ~6.5 yr; Second Ave Ph 2 ~9 yr; Purple Line Sec. 1 ~10 yr. Elevated/
 - More trains on every line: Metra draft Systemwide Network Plan, Oct. 2026: $2.7B (every 30–60 min) + $6.4B (every 15–30) (Metro Magazine, Oct. 29, 2026). Union Station $610M (Sun-Times, Oct. 16, 2026). The plan's PDF refused automated reading on Dec. 26.
 - Tunnel: https://buildthetunnelchicago.org/vision : 3.1 miles of tunnel under Clinton and Roosevelt, four half-hourly routes, $4.5B tunnel and stations + $1.0B trains (2024 dollars). No rider forecast.
 - Check of the trip model against Metra (all-day average service): trains every 20 min on UP-N / BNSF / ME / RI → 1,736 / 2,128 / 1,833 / 2,868 new trips, vs. 3,940 / 1,426 / 0 / 1,609 by the Boston elasticities. The model understates how many ride Metra today (UP-N 4,000 vs. 21,000), so treat it as a comparison, not a count.
+
+## Bus priority corridors (Dec. 26, 2026)
+- CTA/CDOT Bus Priority Corridor Study, answers to questions, Dec. 2025: https://www.transitchicago.com/assets/1/6/BPCS_Virtual_Meeting_Q_A_Responses_12.22.25.pdf (routing expected to stay about the same; stops every 1/8 to 1/4 mile; BRT or express service not decided). The five corridors are modeled as today's buses running 15% faster (`LANE_GAIN`), not as new lines.

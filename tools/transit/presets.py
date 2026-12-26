@@ -452,13 +452,13 @@ def main():
                            'riders': 13600, 'ridersNote': 'more weekday transit trips across the region in 2050 (CMAP model); CTA 2013: up to 29% more riders on the corridor (29–41% in its modeling)'},
               'sources': [['CMAP 2026 plan benefits report', CMAP_RTP], ['CTA Ashland BRT handout (stops)', 'https://lapi.transitchicago.com/assets/1/6/Ashland_BRT_EA_Handout_-_text_document.pdf'],
                           ['Streetsblog, 2013', 'https://chi.streetsblog.org/2013/04/19/cta-officials-share-details-of-the-plan-for-gold-standard-brt-on-ashland/']]})
-    P.append({'id': 'western', 'group': 'bus', 'name': 'Western Avenue bus priority', 'mode': 'brt', 'head': 5, 'pts': along('Western Avenue', WESTERN_X, (41.87, -87.6866)),
-              'status': 'In CMAP’s 2026 regional plan', 'approx': 'Extent follows today’s #49 bus; CMAP doesn’t give stop locations.',
+    P.append({'id': 'western', 'group': 'bus', 'name': 'Western Avenue bus priority', 'mode': 'lane', 'head': 0, 'pts': along('Western Avenue', WESTERN_X, (41.87, -87.6866)),
+              'status': 'In CMAP’s 2026 regional plan', 'approx': 'It follows today’s #49 bus. The city expects the routes to stay about the same, so the tool keeps today’s buses and stops and runs them 15% faster along the corridor.',
               'official': {'cost': 339e6, 'costYear': 2025, 'costNote': '2025 dollars, CMAP 2026 plan',
                            'riders': 22700, 'ridersNote': 'more weekday transit trips across the region in 2050 (CMAP model), the most of any project'},
               'sources': [['CMAP 2026 plan benefits report', CMAP_RTP]]})
-    P.append({'id': 'pulaski', 'group': 'bus', 'name': 'Pulaski Road bus priority', 'mode': 'brt', 'head': 5, 'pts': along('Pulaski Road', PULASKI_X, (41.87, -87.7259)),
-              'status': 'In CMAP’s 2026 regional plan', 'approx': 'Extent follows today’s #53 bus; CMAP doesn’t give stop locations.',
+    P.append({'id': 'pulaski', 'group': 'bus', 'name': 'Pulaski Road bus priority', 'mode': 'lane', 'head': 0, 'pts': along('Pulaski Road', PULASKI_X, (41.87, -87.7259)),
+              'status': 'In CMAP’s 2026 regional plan', 'approx': 'It follows today’s #53 bus. The city expects the routes to stay about the same, so the tool keeps today’s buses and stops and runs them 15% faster along the corridor.',
               'official': {'cost': 323e6, 'costYear': 2025, 'costNote': '2025 dollars, CMAP 2026 plan',
                            'riders': 17700, 'ridersNote': 'more weekday transit trips across the region in 2050 (CMAP model)'},
               'sources': [['CMAP 2026 plan benefits report', CMAP_RTP]]})
@@ -519,8 +519,8 @@ def main():
     gar = along(['55th Street', 'Garfield Boulevard'], ['Cicero Avenue', 'Pulaski Road', 'Kedzie Avenue', 'California Avenue', 'Western Avenue', 'Damen Avenue',
                  'Ashland Avenue', 'Racine Avenue', 'Halsted Street', 'State Street', 'Martin Luther King Drive', 'Cottage Grove Avenue', 'Ellis Avenue',
                  'Woodlawn Avenue', 'Lake Park Avenue'], (41.794, -87.66), {'Ellis Avenue': [-87.6013, 41.7950], 'Woodlawn Avenue': [-87.5966, 41.7951]})
-    P.append({'id': 'garfield', 'group': 'bus', 'name': '55th/Garfield bus priority', 'mode': 'brt', 'head': 6, 'pts': gar,
-              'status': 'Studied by CTA and CDOT (Better Streets for Buses); in CMAP’s 2026 plan', 'approx': 'Cicero to Hyde Park, as studied; CMAP doesn’t give stop locations.',
+    P.append({'id': 'garfield', 'group': 'bus', 'name': '55th/Garfield bus priority', 'mode': 'lane', 'head': 0, 'pts': gar,
+              'status': 'Studied by CTA and CDOT (Better Streets for Buses); in CMAP’s 2026 plan', 'approx': 'Cicero to Hyde Park, as studied. The city expects the routes to stay about the same, so the tool keeps today’s buses and stops and runs them 15% faster along the corridor.',
               'official': {'cost': 150e6, 'costYear': 2025, 'costNote': '2025 dollars, CMAP 2026 plan', 'riders': 3200, 'ridersNote': 'more weekday transit trips across the region in 2050 (CMAP model)'},
               'sources': [['CMAP 2026 plan benefits report', CMAP_RTP], BSB]})
     c0 = crossing('Fullerton Avenue', 'Cicero Avenue', (41.925, -87.7465))
@@ -528,14 +528,14 @@ def main():
     ful_w = {nm: [round(c0[0] - (no - 4800) / 800 * mi_lon, 6), c0[1]] for nm, no in [('Narragansett Avenue', 6400), ('Central Avenue', 5600), ('Laramie Avenue', 5200)]}
     ful = along('Fullerton Avenue', ['Narragansett Avenue', 'Central Avenue', 'Laramie Avenue', 'Cicero Avenue', 'Kostner Avenue', 'Pulaski Road', 'Kedzie Avenue',
                                      'California Avenue', 'Western Avenue', 'Damen Avenue', 'Ashland Avenue', 'Racine Avenue', 'Halsted Street'], (41.925, -87.70), ful_w)
-    P.append({'id': 'fullerton', 'group': 'bus', 'name': 'Fullerton bus priority', 'mode': 'brt', 'head': 8, 'pts': ful,
-              'status': 'Studied by CTA and CDOT (Better Streets for Buses); in CMAP’s 2026 plan', 'approx': 'Near Grand Avenue to Halsted, as studied; CMAP doesn’t give stop locations.',
+    P.append({'id': 'fullerton', 'group': 'bus', 'name': 'Fullerton bus priority', 'mode': 'lane', 'head': 0, 'pts': ful,
+              'status': 'Studied by CTA and CDOT (Better Streets for Buses); in CMAP’s 2026 plan', 'approx': 'Near Grand Avenue to Halsted, as studied. The city expects the routes to stay about the same, so the tool keeps today’s buses and stops and runs them 15% faster along the corridor.',
               'official': {'cost': 145e6, 'costYear': 2025, 'costNote': '2025 dollars, CMAP 2026 plan', 'riders': 4600, 'ridersNote': 'more weekday transit trips across the region in 2050 (CMAP model)'},
               'sources': [['CMAP 2026 plan benefits report', CMAP_RTP], BSB]})
     cg = along('Cottage Grove Avenue', ['35th Street', 'Pershing Road', '43rd Street', '47th Street', '51st Street', '55th Street', '63rd Street', '67th Street',
                                         '71st Street', '75th Street', '79th Street', '83rd Street', '87th Street', '95th Street', '103rd Street', '111th Street', '115th Street'], (41.75, -87.6055))
-    P.append({'id': 'cottage', 'group': 'bus', 'name': 'Cottage Grove bus priority', 'mode': 'brt', 'head': 8, 'pts': cg,
-              'status': 'Studied by CTA and CDOT (Better Streets for Buses); in CMAP’s 2026 plan', 'approx': '35th to 115th, as studied; CMAP doesn’t give stop locations.',
+    P.append({'id': 'cottage', 'group': 'bus', 'name': 'Cottage Grove bus priority', 'mode': 'lane', 'head': 0, 'pts': cg,
+              'status': 'Studied by CTA and CDOT (Better Streets for Buses); in CMAP’s 2026 plan', 'approx': '35th to 115th, as studied. The city expects the routes to stay about the same, so the tool keeps today’s buses and stops and runs them 15% faster along the corridor.',
               'official': {'cost': 181e6, 'costYear': 2025, 'costNote': '2025 dollars, CMAP 2026 plan', 'riders': 2600, 'ridersNote': 'more weekday transit trips across the region in 2050 (CMAP model)'},
               'sources': [['CMAP 2026 plan benefits report', CMAP_RTP], BSB]})
     # ---- Metra: CMAP's line projects, shown as all-day trains ----
@@ -557,6 +557,8 @@ def main():
         if 'pts' in p:
             print(p['id'], len(p['pts']), 'stations', file=sys.stderr)
     align(P)
+    for p in P:   # today's buses made faster, not BRT that replaces them (the city keeps the routes; Dec. 26, 2026)
+        if p.get('mode') == 'lane': p['sources'].append(['CTA: Bus Priority Corridor Study questions, Dec. 2025', 'https://www.transitchicago.com/assets/1/6/BPCS_Virtual_Meeting_Q_A_Responses_12.22.25.pdf'])
     json.dump(P, open(os.path.join(OUT, 'presets.json'), 'w'), indent=0)
     print('now run through.py (the tunnel, through trains and faster trains), then solo.cjs', file=sys.stderr)
 

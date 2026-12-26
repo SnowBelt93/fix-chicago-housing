@@ -1917,7 +1917,13 @@ function cleanReport(){
 }
 
 /* ---------- bus lanes (v55) ---------- */
-function laneShape(L){ return L.pts.length > 1 && ROADS ? routeXY(L.pts) : L.pts.map(p => [p.x, p.y]); }
+function laneShape(L){
+  if (!(L.pts.length > 1 && ROADS)) return L.pts.map(p => [p.x, p.y]);
+  if (!L.preset) return routeXY(L.pts);
+  const out = [[L.pts[0].x, L.pts[0].y]];   // a studied corridor stays on its street: where the map's streets have a gap, go straight instead of around the block
+  for (let i = 1; i < L.pts.length; i++){ const a = L.pts[i - 1], b = L.pts[i], leg = routeXY([a, b]); out.push(...(pathLen(leg) > 1.2 * Math.hypot(b.x - a.x, b.y - a.y) ? [[b.x, b.y]] : leg.slice(1))); }
+  return out;
+}
 function samplePath(path, step){ const out = [path[0]]; for (let k = 1; k < path.length; k++){ const [ax, ay] = path[k - 1], [bx, by] = path[k], d = Math.hypot(bx - ax, by - ay), n = Math.floor(d / step); for (let t = 1; t <= n; t++) out.push([ax + (bx - ax) * t * step / d, ay + (by - ay) * t * step / d]); out.push([bx, by]); } return out; }
 function distToPath(x, y, path){ return nearOnPath(x, y, path).d; }
 function nearOnPath(x, y, path){   // distance to the path, and how far along it the nearest point is
@@ -1977,7 +1983,7 @@ function evalLane(L){
   L.busesOnLane = L.laneRoutes.reduce((a, r) => a + r.trips, 0);
   L.capital = [M.cost[0] * L.len / MI, M.cost[1] * L.len / MI];
   L.capitalToday = L.capital.map(v => today$(v, M.costYear[0]));
-  L.costOfficial = false; L.cars = 1; L.close = 0;
+  const OP = officialCost(L); L.costOfficial = !!OP; if (OP) L.capitalToday = [OP, OP]; L.buildYrs = OP ? 2 : M.buildYrs; L.cars = 1;   // a studied bus priority corridor: its own cost, and 2 years like BRT (assumption) L.close = 0;
   L.opYear = -hrsSaved * BUS_HR * YEAR_DAYS;   // the same schedule takes fewer bus hours (a saving)
   L.band = [Math.log(LANE_GAIN[0] / LANE_GAIN[1]), Math.log(LANE_GAIN[2] / LANE_GAIN[1])];   // new trips scale roughly with the speed gain
   L.waiting = !NW;
@@ -1990,25 +1996,25 @@ function evalLane(L){
   L.tripMi = TR && TR.carMi > 0 ? TR.carMi : M.tripMi;
   const vmt = L.carTrips.map(t => t * L.tripMi), co2For = mult => () => [vmt[0] * mult[0], vmt[1] * mult[1]].map(v => v * carG() / 1e6 * YEAR_DAYS);
   L.co2Now = co2For([1, 1])(); L.transitCO2 = 0; L.transitCO2Fut = 0;
-  L.co2 = co2Years(M.buildYrs, co2For([1, 1])); L.co2Long = co2Years(M.buildYrs, co2For(LANDUSE_MULT), 20, 20);
+  L.co2 = co2Years(L.buildYrs, co2For([1, 1])); L.co2Long = co2Years(L.buildYrs, co2For(LANDUSE_MULT), 20, 20);
   L.perRide = (L.capitalToday.reduce((a, b) => a + b) / 2 / 30 + L.opYear) / Math.max(1, (L.riders || 0) * YEAR_DAYS);
 }
 function laneBody(L){
   const M = MODES.lane, n = Math.max(0, L.newRiders), lo = n * Math.exp(L.band[0]), hi = n * Math.exp(L.band[1]);
   if (!L.laneRoutes.length) return `<p class="note">No CTA bus${FRESH ? " in your network" : ""} runs along this stretch, so a bus lane here wouldn't speed anything up. Try a street with a bus route, like Western, Ashland or Chicago Avenue.</p>`;
   const why = `<p>Trips a weekday that move to transit because buses on this street get faster. Where the lane runs, buses go ${Math.round(LANE_GAIN[1] * 100)}% faster (studies of bus lanes find 5% to 25%; <a href="https://www.movemn.org/wp-content/uploads/2021/05/Boost-The-Bus_Technical-Fact-Sheet.pdf" target="_blank" rel="noopener">Move Minnesota, citing UCLA ITS</a>; Chicago's Halsted pilot lane ran 35–65% faster than traffic at rush hour, <a href="https://www.transitchicago.com/assets/1/6/Halsted_Bus-Bike_Lane_Summary_Report_-_April_2019.pdf" target="_blank" rel="noopener">CTA 2019</a>). Then the trip model works out who gets somewhere faster and how many switch from driving, like it does for a new line.</p><p>About ${num(L.riders)} trips a weekday would ride through the lane; ${num(L.lost)} of them already take the bus and just get there faster.</p><p>The model uses midday schedules, when lanes help less than at rush hour, so this leans low.</p>`;
-  const routes = L.laneRoutes.slice(0, 6).map(r => { const n2 = ROUTE_NAME(r.r); return `<div class="lnrow"><span class="lchip">${esc(n2.name.replace(/ \(.*\)/, ""))}</span><span>${r.save < 1 ? Math.round(r.save * 60) + " sec" : r.save.toFixed(1) + " min"} faster a trip</span><span>${Math.round(r.trips)} buses a day</span></div>`; }).join("");
+  const routes = L.laneRoutes.filter(r => Math.round(r.trips) > 0).slice(0, 6).map(r => { const n2 = ROUTE_NAME(r.r); return `<div class="lnrow"><span class="lchip">${esc(n2.name.replace(/ \(.*\)/, ""))}</span><span>${r.save < 1 ? Math.round(r.save * 60) + " sec" : r.save.toFixed(1) + " min"} faster a trip</span><span>${Math.round(r.trips)} buses a day</span></div>`; }).join("");
   const take = `<p>A bus lane takes the curb lane or a travel lane. Where the curb lane is parking, that parking goes (or moves to side streets) during the hours the lane is in force. Where it's a travel lane, cars share the lanes that are left, which the tool doesn't model.</p>`;
   return `<div class="big-num"><span class="n">${num(n)}</span><span class="l">new transit trips a weekday<br>${hi > lo * 1.02 ? `likely ${num(lo)}–${num(hi)}` : ""}</span>${ib("lanewhy", "Where the riders come from", why)}</div>
     <p class="note">${num(L.riders)} trips a weekday would ride through it; ${num(L.lost)} of them already take the bus and just get there faster.</p>
     <span class="sec">Buses that use it</span><div class="lroutes">${routes}</div>
     <div class="stats">
-      ${tile(`${miFmt(L.len)} mi`, "of bus lane")}
-      ${tile(moneyRange(...L.capitalToday), "to paint and sign", "lanecost", "What it costs", `<p>Bus lanes cost about $100,000 to $500,000 a mile, mostly depending on whether they're painted red (<a href="https://www.movemn.org/wp-content/uploads/2021/05/Boost-The-Bus_Technical-Fact-Sheet.pdf" target="_blank" rel="noopener">Move Minnesota</a>). Cameras to keep cars out cost extra and aren't included.</p>`)}
+      ${tile(`${miFmt(L.len)} mi`, L.costOfficial ? "of faster buses" : "of bus lane")}
+      ${L.costOfficial ? tile(money(L.capitalToday[0]), "to build", "lanecost", "What it costs", `<p>The regional plan's estimate for this corridor, in today's dollars.</p>`) : tile(moneyRange(...L.capitalToday), "to paint and sign", "lanecost", "What it costs", `<p>Bus lanes cost about $100,000 to $500,000 a mile, mostly depending on whether they're painted red (<a href="https://www.movemn.org/wp-content/uploads/2021/05/Boost-The-Bus_Technical-Fact-Sheet.pdf" target="_blank" rel="noopener">Move Minnesota</a>). Cameras to keep cars out cost extra and aren't included.</p>`)}
       ${tile(money(Math.abs(L.opYear)), "a year saved running the buses", "lanesave", "Why it saves money", `<p>Faster buses run the same schedule with fewer bus hours. About ${num(L.busesOnLane)} bus trips a day use this stretch; each saves time on it, at about $${BUS_HR.toFixed(0)} an hour to run a CTA bus (NTD 2024).</p>`, "g")}
       ${tile(num((L.carTrips[0] + L.carTrips[1]) / 2), "fewer car trips a day", "", "", "", "g")}
     </div>
-    <span class="sec">What it takes</span>${take}`;
+    <span class="sec">What it takes</span>${take}${officialHtml(L)}`;
 }
 
 // the whole-system line, when it's on: its electric trains or platforms cover every line, so a single line doesn't count them again
@@ -2426,7 +2432,7 @@ function renderPlan(){
     }
     if (drawing && drawing.editing === L) continue;
     if (L.mode === "tunnel" && L.thru) for (const id of L.thru.lines){ const ml = mlOf(id); feats.push({type:"Feature", properties:{color:ml.color, sel:false, metra:true}, geometry:{type:"MultiLineString", coordinates:L._grow != null ? ml.paths.map(q => sliceLL(q, L._grow)) : ml.paths}}); }
-    const shape = L.shape || shapeLL(L.mode, L.pts), grown = L._grow != null ? sliceLL(shape, L._grow) : shape;
+    const shape = L.shape || (L.mode === "lane" ? laneShape(L).map(q => toLL(q[0], q[1])) : shapeLL(L.mode, L.pts)), grown = L._grow != null ? sliceLL(shape, L._grow) : shape;
     if (L.pts.length > 1) feats.push({type:"Feature", properties:{color:MODES[L.mode].color, sel:L === cur, metra:false}, geometry:{type:"LineString", coordinates:grown}});
     for (const p of L._grow != null ? L.pts.filter((p, i) => i === 0 || stationReached(shape, grown, p)) : L.pts){ st.push({type:"Feature", properties:{x:!!p.snap}, geometry:{type:"Point", coordinates:p.ll}}); if (L === cur) walk.push({type:"Feature", geometry:{type:"Point", coordinates:p.ll}}); }
   }
@@ -2486,7 +2492,7 @@ const active = () => lines.filter(L => !L.off);
 let nav = {view:"start"};   // where the line view's back button goes
 const GROUPS = [
   {id:"rail", title:"New L lines and extensions", sub:"From CTA studies and the regional plan (CMAP 2026). Switch on as many as you like.", mode:"elevated"},
-  {id:"bus", title:"Bus rapid transit", sub:"Corridors CTA, CDOT and the regional plan have studied. Switch on as many as you like.", mode:"brt"},
+  {id:"bus", title:"Faster buses", sub:"Corridors CTA, CDOT and the regional plan have studied. Ashland is bus rapid transit; the others speed up today’s buses.", mode:"brt"},
   {id:"metra", title:"Metra", sub:"A downtown tunnel, through trains, faster trains, and trains all day on every line.", mode:"metra"}];
 // the start view's four sections, like the housing tool's tabs (remembered per browser)
 let START_TAB = lsGet("sc-ttab", "draw");
@@ -2561,7 +2567,7 @@ function presetToLine(P){
   if (P.thru) return {type:"draw", id:"p" + P.id, mode:P.mode, head:P.head, name:P.name, preset:P.id, thru:P.thru, shape:P.shape, buildMi:P.buildMi,
     pts:P.pts.map((ll, i) => { const [x, y] = toXY(ll[0], ll[1]); return {x, y, ll, snap:null, name:P.names ? P.names[i] : placeName(x, y).split(" (")[0]}; })};
   const pts = P.pts.map(ll => {   // join an existing L or Metra station within 150 m
-    const [x, y] = toXY(ll[0], ll[1]); let snap = null, bd = 150;
+    const [x, y] = toXY(ll[0], ll[1]); let snap = null, bd = 150; if (P.mode === "lane") return {x, y, ll, snap};
     for (const [arr, kind] of [[LST, "L"], [MST, "M"]]) for (const s of arr){ const d = Math.hypot(s.x - x, s.y - y); if (d < bd){ bd = d; snap = {kind, ref:s}; } }
     return snap ? {x:snap.ref.x, y:snap.ref.y, ll:snap.ref.ll, snap} : {x, y, ll, snap:null};
   });
@@ -2596,7 +2602,7 @@ function setPreset(P, on){
 // switching a proposal on: fly to it and lay the line down quickly
 function lineCoords(L){
   if (L.type === "metra"){ const ml = mlOf(L.line); return ml ? ml.paths : []; }
-  return [L.shape || shapeLL(L.mode, L.pts)];
+  return [L.shape || (L.mode === "lane" ? laneShape(L).map(q => toLL(q[0], q[1])) : shapeLL(L.mode, L.pts))];
 }
 function stationReached(shape, grown, p){   // a station shows once the growing line has passed it
   const last = grown[grown.length - 1]; let best = Infinity, bi = 0;
@@ -2817,7 +2823,7 @@ function openLine(L){
   $("lIco").innerHTML = icon(isM ? "metra" : L.mode, isM); $("lIco").style.background = isM ? "#e8ecf0" : "";
   $("lName").value = L.name; $("lName").oninput = e => { L.name = e.target.value; save(); };
   const isI = !isM && L.mode === "infill";
-  $("lSub").textContent = !isM && L.mode === "lane" ? `Bus lane · ${miFmt(L.len)} mi · all day` : isM ? `Metra · ${miFmt(L.len)} mi · ${L.st.length} stations` : isI ? `New station · ${L.onLines && L.onLines.length ? lineNames(L.onLines) : "not on an L line"}` : `${M.name} · ${miFmt(L.len)} mi · ${L.pts.length} stations`;
+  $("lSub").textContent = !isM && L.mode === "lane" ? `${L.costOfficial ? "Bus priority" : "Bus lane"} · ${miFmt(L.len)} mi · all day` : isM ? `Metra · ${miFmt(L.len)} mi · ${L.st.length} stations` : isI ? `New station · ${L.onLines && L.onLines.length ? lineNames(L.onLines) : "not on an L line"}` : `${M.name} · ${miFmt(L.len)} mi · ${L.pts.length} stations`;
   $("lineEdit").style.display = isM || isThru(L) ? "none" : "";
   const isR = !isM && !!L.trip;   // the trip model: the headline is new transit trips; trips that just get faster are shown underneath
   const riders = isM ? (L.riders[0] + L.riders[1]) / 2 : isR ? Math.max(0, L.newRiders) : L.riders;
@@ -2937,7 +2943,7 @@ function bindInfo(root){
 // the most federal Capital Investment Grants could pay (FTA): Small Starts = projects under $400M asking under $150M, up to 80%;
 // anything bigger goes to New Starts, up to 60%. A single new station on an existing line isn't eligible (new lines and extensions only).
 function fedShare(L, cap){
-  if (!(cap > 0) || (L.type === "draw" && (L.mode === "infill" || L.mode === "lane"))) return {share:0, kind:"none"};
+  if (!(cap > 0) || (L.type === "draw" && (L.mode === "infill" || (L.mode === "lane" && !L.costOfficial)))) return {share:0, kind:"none"};
   if (cap < 400e6){ const v = Math.max(Math.min(CIG_CAP.smallStarts * cap, 150e6), CIG_CAP.newStarts * cap);
     return {share:v / cap, kind:v === CIG_CAP.smallStarts * cap ? "small" : v === 150e6 ? "smallcap" : "new"}; }
   return {share:CIG_CAP.newStarts, kind:"new"};
@@ -3410,6 +3416,8 @@ function decode(s){
         let snap = null; if (sn){ const kind = sn[0], id = sn.slice(1); const ref = (kind === "L" ? LST : MST).find(z => z.id === id); if (ref) snap = {kind, ref}; }
         const ll = snap ? snap.ref.ll : toLL(x, y); const [sx, sy] = snap ? [snap.ref.x, snap.ref.y] : [x, y]; return {x:sx, y:sy, ll, snap}; });
       const pre = PRESETS.find(q => q.name === decodeURIComponent(nm || ""));
+      // a proposal as proposed (codes round stations to 10 m): use its exact stations, so its numbers are ready. Bus priority was modeled as BRT until Dec. 26, 2026
+      if (pre && pre.pts && pre.pts.length === pts.length && (pre.mode === mode || (pre.mode === "lane" && mode === "brt"))){ const Q = presetToLine(pre); if (Q.pts.every((q, i) => Math.hypot(q.x - pts[i].x, q.y - pts[i].y) < (mode === pre.mode ? 20 : 200))){ out.push({...Q, ...(pre.mode === "lane" ? {} : {head:+h}), ...(off ? {off:true} : {})}); continue; } }
       if (pts.length > 1 || (mode === "infill" && pts.length === 1)){ const L = {type:"draw", id:Math.random().toString(36).slice(2), mode, head:+h, pts, name:decodeURIComponent(nm || "") || MODES[mode].name, preset:pre ? pre.id : undefined}; attachShape(L, pre); out.push(L); }
       if (off && out.length > n0) out[out.length - 1].off = true;
     } catch (e) {}
