@@ -29,7 +29,7 @@ if __name__ == '__main__':
     for w in json.load(open(os.path.join(ROOT, 'wards/data/wards.json')))['wards']:
         for z in w['z']:
             if z['d'] < SINCE: continue
-            q = spot(z['a']); h = None if z['hf'] is None or z['ht'] is None else (z['ht'] > z['hf']) - (z['ht'] < z['hf'])
+            q = spot(z['a']); h = {'up': 1, 'down': -1, 'same': 0}.get(z['k'])
             if q: out.append([*q, w['w'], h, z['a'][:60], z['d']])
             else: miss += 1
     json.dump({'since': SINCE, 'p': out, 'missing': miss}, open(os.path.join(ROOT, 'wards/data/zpts.json'), 'w'), separators=(',', ':'))

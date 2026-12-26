@@ -44,7 +44,7 @@ let ALL = [], page = "", KEY = "";
 async function remove(kind, id){
   $("rmMsg").textContent = "Removing…";
   try { const r = await fetch("/api/admin/remove", {method:"POST", headers:{"content-type":"application/json", "x-feedback-key": KEY}, body: JSON.stringify({kind, id})});
-    $("rmMsg").textContent = r.ok ? `Removed ${kind} plan #${id}.` : "Couldn't remove it (" + r.status + ")."; } catch (e){ $("rmMsg").textContent = "Couldn't reach the site."; }
+    $("rmMsg").textContent = r.ok ? `Removed ${kind} plan #${id}.` : "Couldn’t remove it (" + r.status + ")."; } catch (e){ $("rmMsg").textContent = "Couldn’t reach the site."; }
 }
 function draw(){
   const pages = [...new Set(ALL.map(f => f.page || "/"))].sort();
@@ -60,13 +60,13 @@ async function load(key){
   $("msg").textContent = "Loading…";
   try { const r = await fetch("/api/feedback", {headers:{"x-feedback-key": key}});
     if (r.status === 403){ const e = ((await r.json().catch(() => ({}))).error) || ""; try { localStorage.removeItem("sc-fb-key"); } catch (x){}
-      $("msg").textContent = e === "no key set" ? "The site has no key yet. In Cloudflare, add FEEDBACK_KEY as a Secret on the shape-chicago Worker (Settings → Variables and Secrets), then try again." : "That key doesn't match the one set on the site. Check for a typo, or clear the box and paste it again (your browser may have filled in an old one)."; $("rmForm").hidden = true; $("list").innerHTML = ""; return; }
+      $("msg").textContent = e === "no key set" ? "The site has no key yet. In Cloudflare, add FEEDBACK_KEY as a Secret on the shape-chicago Worker (Settings → Variables and Secrets), then try again." : "That key doesn’t match the one set on the site. Check for a typo, or clear the box and paste it again (your browser may have filled in an old one)."; $("rmForm").hidden = true; $("list").innerHTML = ""; return; }
     ALL = (await r.json()).feedback || []; KEY = key; $("rmForm").hidden = false; try { localStorage.setItem("sc-fb-key", key); } catch (e){}
     draw();
-  } catch (e){ $("msg").textContent = "Couldn't load the notes."; }
+  } catch (e){ $("msg").textContent = "Couldn’t load the notes."; }
 }
 $("rmForm").onsubmit = e => { e.preventDefault(); const m = $("rm").value.match(/#(?:(transit|budget|pensions)-)?(\d+)\s*$/);
-  if (!m){ $("rmMsg").textContent = "Paste the plan's link from Plans people made, ending in #12 or #transit-12."; return; } remove(m[1] || "housing", +m[2]); };
+  if (!m){ $("rmMsg").textContent = "Paste the plan’s link from Plans people made, ending in #12 or #transit-12."; return; } remove(m[1] || "housing", +m[2]); };
 $("keyForm").onsubmit = e => { e.preventDefault(); const k = $("key").value.trim(); if (k) load(k); };
 try { const k = localStorage.getItem("sc-fb-key"); if (k){ $("key").value = k; load(k); } } catch (e){}
 </script>

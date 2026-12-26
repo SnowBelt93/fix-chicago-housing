@@ -5,9 +5,9 @@
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chicago then and now · Shape Chicago</title>
-<meta name="description" content="Watch Chicago's buildings go up year by year since the Great Fire, see how each neighborhood's population rose and fell, and find old photos of buildings that still stand or are gone.">
+<meta name="description" content="Watch Chicago’s buildings go up year by year since the Great Fire, see how each neighborhood’s population rose and fell, and find old photos of buildings that still stand or are gone.">
 <meta property="og:title" content="Chicago then and now">
-<meta property="og:description" content="Every Chicago building by the year it went up, and each neighborhood's population since 1930.">
+<meta property="og:description" content="Every Chicago building by the year it went up, and each neighborhood’s population since 1930.">
 <meta property="og:image" content="https://shapechicago.city/shape/art/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,13 +82,13 @@ svg.pop{width:100%;height:auto;display:block}
     <div class="ticks"><span>1870</span><span>1900</span><span>1930</span><span>1960</span><span>1990</span><span>2026</span></div>
   </div>
   <div class="pb" tabindex="0">
-    <div class="stat"><div><b id="sPop">2,746,388</b><span id="sPopL">Chicagoans, 2020 census</span></div><div><b id="sBld">…</b><span id="sBldL">of today's buildings were up by then</span></div></div>
+    <div class="stat"><div><b id="sPop">2,746,388</b><span id="sPopL">Chicagoans, 2020 census</span></div><div><b id="sBld">…</b><span id="sBldL">of today’s buildings were up by then</span></div></div>
     <p class="era" id="era"></p>
     <div class="key" id="key"></div>
-    <h2>Chicago's population, 1870–2020</h2>
+    <h2>Chicago’s population, 1870–2020</h2>
     <div id="popChart"></div>
     <div id="areaCard"><p class="hint">Tap a neighborhood on the map to see its population since 1930 and how old its buildings are.</p></div>
-    <p class="fine">Buildings: City of Chicago footprints (2013) and Cook County's 2022 footprints, with year built from the Cook County Assessor for 427,000 of 500,000 (gray = unknown; the Assessor's oldest years are often estimates). This map shows only buildings that still stand: many thousands that came down are missing, which is why early decades look thin. Population: U.S. Census. Old photos: Historic American Buildings Survey, Library of Congress (public domain).</p>
+    <p class="fine">Buildings: City of Chicago footprints (2013) and Cook County’s 2022 footprints, with year built from the Cook County Assessor for 427,000 of 500,000 (gray = unknown; the Assessor’s oldest years are often estimates). This map shows only buildings that still stand: many thousands that came down are missing, which is why early decades look thin. Population: U.S. Census. Old photos: Historic American Buildings Survey, Library of Congress (public domain).</p>
     <p class="sc-fanline">Not affiliated with the City of Chicago.</p>
   </div>
 </section>
@@ -145,7 +145,7 @@ function popAt(y){ let best = CITY[0]; for (const c of CITY) if (c[0] <= y) best
 function setYear(y){
   YEAR = y; $("yrN").textContent = y >= 2026 ? "Today" : y; $("yr").value = y;
   const [cy, cp] = popAt(Math.min(y, 2020)); $("sPop").textContent = cp.toLocaleString("en-US"); $("sPopL").textContent = "Chicagoans, " + cy + " census";
-  if (HIST && TOTAL){ const n = HIST[Math.min(2029, y)]; $("sBld").textContent = Math.round(100 * n / TOTAL) + "%"; $("sBldL").textContent = `of today's buildings (with a known year) were up by ${y >= 2026 ? "now" : y}: ${n.toLocaleString("en-US")}`; }
+  if (HIST && TOTAL){ const n = HIST[Math.min(2029, y)]; $("sBld").textContent = Math.round(100 * n / TOTAL) + "%"; $("sBldL").textContent = `of today’s buildings (with a known year) were up by ${y >= 2026 ? "now" : y}: ${n.toLocaleString("en-US")}`; }
   let e = ERAS[0][1]; for (const [k, t] of ERAS) if (y >= k) e = t; $("era").innerHTML = e;
   drawPop(); render();
 }

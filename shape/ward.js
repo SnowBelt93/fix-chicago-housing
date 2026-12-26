@@ -26,13 +26,13 @@
     const L = (await load("/lot/data/streets.json").catch(() => [])).map(([s, c]) => ({s, c, n:s.replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1")}));
     let best = null, bs = -1;
     for (const st of L){ const parts = st.n.split(" "); let ok = true, sc = 0; for (const w of words){ const i = parts.findIndex(p => p.startsWith(w)); if (i < 0){ ok = false; break; } sc += parts[i] === w ? 2 : 1; } if (ok){ const v = sc + Math.log10(st.c + 1) - st.n.length / 100; if (v > bs){ bs = v; best = st.s; } } }
-    if (!best) return {err:"Couldn't find that street."};
+    if (!best) return {err:"Couldn’t find that street."};
     const sh = (best.replace(/^[NSEW] /, "").replace(/[^A-Z0-9]/g, "").slice(0, 2)) || "_";
-    const R = (await load("/lot/data/a/" + sh + ".json").catch(() => ({})))[best]; if (!R || !R.length) return {err:"Couldn't find that street."};
+    const R = (await load("/lot/data/a/" + sh + ".json").catch(() => ({})))[best]; if (!R || !R.length) return {err:"Couldn’t find that street."};
     let r = R[0], bd = 1e9; for (const x of R){ const d = Math.abs(x[0] - num); if (d < bd){ bd = d; r = x; } }
     const T = await load("/lot/data/t/" + r[1] + "_" + r[2] + ".json").catch(() => null);
     const w = T && T.p[r[3]] ? +T.p[r[3]][10] : 0;
-    return w ? {ward:w, addr:r[0] + " " + best} : {err:"Couldn't place that address in a ward."};
+    return w ? {ward:w, addr:r[0] + " " + best} : {err:"Couldn’t place that address in a ward."};
   }
 
   // the picker: address, location, or the list of 50
@@ -42,13 +42,13 @@
     const f = el.querySelector("form"), msg = el.querySelector(".wmsg"), sel = el.querySelector("select");
     load("/wards/data/wards.json").then(D => { sel.innerHTML += D.wards.map(w => '<option value="' + w.w + '">Ward ' + w.w + (w.ald && w.ald.name ? " · " + esc(w.ald.name.split(",").reverse().join(" ").trim()) : "") + '</option>').join(""); }).catch(() => { sel.innerHTML += Array.from({length:50}, (_, i) => '<option value="' + (i + 1) + '">Ward ' + (i + 1) + '</option>').join(""); });
     const pick = (w, addr) => { set(w); if (addr) addr = addr.split(" ").map((x, i) => i && x.length > 1 && /^[A-Z]+$/.test(x) ? x[0] + x.slice(1).toLowerCase() : x).join(" "); if (addr && window.scSetAddr) scSetAddr(addr); try { addr ? localStorage.setItem("sc-addr-w", w) : localStorage.removeItem("sc-addr-w"); } catch (e){} done && done(w, addr); };
-    f.addEventListener("submit", async e => { e.preventDefault(); const v = f.a.value.trim(); if (!v) return; msg.textContent = "Looking it up…"; const r = await wardOfAddress(v).catch(() => ({err:"Couldn't look that up right now."})); if (r.err) msg.textContent = r.err; else pick(r.ward, r.addr); });
+    f.addEventListener("submit", async e => { e.preventDefault(); const v = f.a.value.trim(); if (!v) return; msg.textContent = "Looking it up…"; const r = await wardOfAddress(v).catch(() => ({err:"Couldn’t look that up right now."})); if (r.err) msg.textContent = r.err; else pick(r.ward, r.addr); });
     sel.addEventListener("change", () => { if (sel.value) pick(+sel.value); });
     el.querySelector("[data-loc]").addEventListener("click", () => {
-      if (!navigator.geolocation){ msg.textContent = "Your browser can't share a location. Type your address instead."; return; }
+      if (!navigator.geolocation){ msg.textContent = "Your browser can’t share a location. Type your address instead."; return; }
       msg.textContent = "Finding you…";
-      navigator.geolocation.getCurrentPosition(async p => { const w = await wardAt(p.coords.longitude, p.coords.latitude); if (w) pick(w); else msg.textContent = "That spot isn't inside a Chicago ward. Type your address instead."; },
-        () => { msg.textContent = "Couldn't get your location. Type your address instead."; }, {timeout:10000, maximumAge:600000});
+      navigator.geolocation.getCurrentPosition(async p => { const w = await wardAt(p.coords.longitude, p.coords.latitude); if (w) pick(w); else msg.textContent = "That spot isn’t inside a Chicago ward. Type your address instead."; },
+        () => { msg.textContent = "Couldn’t get your location. Type your address instead."; }, {timeout:10000, maximumAge:600000});
     });
   }
 

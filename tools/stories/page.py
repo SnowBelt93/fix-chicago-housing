@@ -40,7 +40,7 @@ HTML = f'''<!doctype html>
 <body class="pg st">
 {header}
 <main class="sc-main">
-<div class="shead"><div><p class="sc-trail"><a href="/">Home</a> › Stories</p>
+<div class="shead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/stories/">Stories</a></p>
 <h1>What happened to Chicago’s two-flats?</h1>
 <p class="sc-lede">From 2013 to {D['last']}, Chicago tore down {f(n)} two-, three- and four-flats. We checked what stands on every lot now. Four in ten are empty. One in three holds a single house.</p>
 <p class="sc-updated">A Shape Chicago analysis · permits through {through}</p></div>

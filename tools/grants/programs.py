@@ -21,7 +21,7 @@ Fields
   status: [kind, note]   kind = open | rolling | seasonal | round | waitlist | closed
   link: where to apply or read the rules;  src: [[label, url], ...];  note: one line of fine print
 """
-import json, os
+import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 C = '2026-11-12'
 D = '2026-12-23'   # programs re-read on this day
@@ -267,5 +267,6 @@ LIHEAP = {'note': '30-day gross household income, program year 2026-27', 'src': 
           'by': [3990, 5410, 6830, 8250, 9670, 11090]}
 FPL = {'note': '2026 federal poverty guidelines (48 states)', 'base': 15960, 'add': 5680,
        'src': 'https://dceo.illinois.gov/communityservices/homeweatherization.html'}   # 200%: $31,920 for 1, $66,000 for 4 (DCEO)
-json.dump({'checked': C, 'programs': out, 'liheap': LIHEAP, 'fpl': FPL}, open(os.path.join(ROOT, 'grants', 'data', 'programs.json'), 'w'), indent=1, ensure_ascii=False)
+curl = lambda x: re.sub(r"(?<=[A-Za-z])'(?=(?:s|t|re|ve|ll|d|m)\b)|(?<=s)'(?= [a-z])", '’', x) if isinstance(x, str) and not x.startswith('http') else {k: curl(v) for k, v in x.items()} if isinstance(x, dict) else [curl(v) for v in x] if isinstance(x, (list, tuple)) else x
+json.dump({'checked': C, 'programs': curl(out), 'liheap': LIHEAP, 'fpl': FPL}, open(os.path.join(ROOT, 'grants', 'data', 'programs.json'), 'w'), indent=1, ensure_ascii=False)
 print(len(out), 'programs')

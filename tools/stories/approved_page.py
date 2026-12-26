@@ -114,7 +114,7 @@ HTML = f'''<!doctype html>
 <details><summary>By neighborhood</summary><div class="nb">{table(['Neighborhood'] + HD[1:], [[a, *v, sum(v)] for a, v in A.items()])}</div></details>
 <details><summary>Every approval</summary><div class="nb"><p class="fine">{f(N)} rows: address, date of the vote, homes planned and what we found.</p><a class="sc-btn csv" href="approved.csv" download>Download as CSV</a></div></details>
 <details><summary>How we counted, and sources</summary><div class="nb hc">
-<ol><li><b>The list.</b> Every zoning change the Council passed from Jan. 2021 to {day(D['cut'])}, when the application gives a number of homes. We read that number from the application by computer. In a hand check of 50, it was right 46 times. A place approved twice counts once, by its latest vote.</li>
+<ol><li><b>The list.</b> Every zoning change the Council passed from Jan. 2021 to {day(D['cut'])}, when the application gives a number of homes. We read that number from the application by computer. In a separate check of 50, it was right 46 times. A place approved twice counts once, by its latest vote.</li>
 <li><b>New building permitted.</b> A city permit for new homes on the rezoned land, at the same address, or right around the corner for about the same number of homes. Three were matched by hand.</li>
 <li><b>Homes being added to the old building.</b> No new-building permit, but a renovation permit after the vote that says it adds homes, converts space to homes or builds an addition. Our copy of renovation permits ends Nov. 6, 2026.</li>
 <li><b>Not clear.</b> A renovation permit that doesn’t say whether it adds homes.</li>

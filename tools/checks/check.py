@@ -29,7 +29,7 @@ ok('Finished plus expired never passes the number permitted', all(y['finished'] 
 C = [y for y in T['years'] if y.get('census')]; a, b = sum(y['homes'] for y in C), sum(y['census'] for y in C)
 ok('All years together match the Census permit survey within 3%', near(a, b, .03), f'ours {f(a)}, Census {f(b)}', F)
 bad = [y['year'] for y in C[-6:] if not near(y['homes'], y['census'], .3)]; ok('Each recent year is within 30% of the Census', not bad, f'off: {bad}' if bad else '', F)
-h = T['accuracy']['holdout']; ok('Homes read from permits match a count by hand (120 permits)', h['exact'] / h['n'] >= .94, f'{h["exact"]} of {h["n"]} exact, {f(h["parser_homes"])} homes against {f(h["hand_homes"])}', F)
+h = T['accuracy']['holdout']; ok('Homes read from permits match a second, separate reading (120 permits)', h['exact'] / h['n'] >= .94, f'{h["exact"]} of {h["n"]} exact, {f(h["parser_homes"])} homes against {f(h["hand_homes"])}', F)
 wl, wh = sum(w['last12'] for w in T['wards']), sum(w['homes'] for w in T['wards'])
 ok('The 50 wards add up to the city, last 12 months', len(T['wards']) == 50 and near(wl, T['last12']['homes'], .01), f'wards {f(wl)}, city {f(T["last12"]["homes"])}', F)
 pts = [p for p in T['points'] if p[3] >= yr - 3]; tot = sum(Y[y]['homes'] for y in range(yr - 3, yr + 1))
@@ -59,7 +59,7 @@ e = [r for r in fo if r[2] and r[2] < r[0]]; ok('Permits come after the zoning v
 WD = J('wards/data/wards.json'); F = 'wards/data/wards.json'
 ok('All 50 wards have an alderperson', sorted(w['w'] for w in WD['wards']) == list(range(1, 51)) and all(w['ald'].get('name') for w in WD['wards']), '', F)
 ok('This term’s zoning changes are never more than all years’', all(w['term'][k] <= w['all'][k] for w in WD['wards'] for k in w['term']), '', F)
-ok('Every address of a contact is the city’s or the ward’s own', all(not w['ald'].get('email') or '@' in w['ald']['email'] for w in WD['wards']), '', F, 'look')
+ok('Every contact address is the city’s or the ward’s own', all(not w['ald'].get('email') or '@' in w['ald']['email'] for w in WD['wards']), '', F, 'look')
 M = J('wards/data/menu.json'); F = 'wards/data/menu.json'
 ci = {k: i for i, k in enumerate(M['cols'])}; ok('Street money: budget minus committed equals the balance in all 50 wards', len(M['rows']) == 50 and all(abs(r[ci['budget']] - r[ci['committed']] - r[ci['balance']]) <= 2 for r in M['rows']), f'through {M["thru"]}', F)
 b = [r[0] for r in M['rows'] if not near(sum(r[ci[k]] for k in ('streets', 'sidewalks', 'safety', 'lights', 'schools_parks', 'other')), r[ci['committed']], .01)]; ok('Street money: the kinds of work add up to what each ward committed', not b, f'off in wards {b}' if b else '', F, 'look')

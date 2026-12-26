@@ -240,7 +240,7 @@ details.how > summary{font-size:20px;font-weight:600;cursor:pointer;padding:4px 
 </header>
 
 <main id="app">
-  <div class="hero"><div class="wrap"><h1>Loading the city's permits…</h1></div></div>
+  <div class="hero"><div class="wrap"><h1>Loading the city’s permits…</h1></div></div>
 </main>
 <div class="tip" id="tip"></div>
 
@@ -280,7 +280,7 @@ function render(D){
     <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/homes/">Homes</a> › Permit tracker</p>
     <h1>What’s being built near you?</h1>
     <p class="sc-lede">Chicago permitted <b>${fmt(D.last12.homes)}</b> homes in the last 12 months. Find the ones on your street, in your ward or anywhere else.</p>
-    <p class="sc-updated">Permits issued through ${dstr(D.through)}. Updated every morning from the City of Chicago's open data.</p></div><img class="sc-pgart" src="/shape/art/tracker.webp" width="1209" height="601" alt="" decoding="async"></div>
+    <p class="sc-updated">Permits issued through ${dstr(D.through)}. Updated every morning from the City of Chicago’s open data.</p></div><img class="sc-pgart" src="/shape/art/tracker.webp" width="1209" height="601" alt="" decoding="async"></div>
   </div></div>
   <section id="near"><div class="wrap">
     <h2>Look up a place</h2>
@@ -321,16 +321,16 @@ function render(D){
       <div class="legend"><span><i style="background:var(--nav)"></i>5+ homes per building</span><span><i style="background:var(--sc-c-light)"></i>1 to 4 homes</span><span><i style="background:none;border-top:2px dashed var(--star);height:0"></i>Pace to close the gap by 2041</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Pace to stop it growing</span></div>
     </div><p class="lede" style="margin:14px 0 0"><a href="/progress/homes/">Is Chicago building enough homes? ›</a></p></details></div></section><section><div class="wrap">
     <details class="how"><summary>How we count, and how accurate it is</summary>
-    <p class="lede">The city's permit data doesn't have a "number of homes" field, so the tracker reads it from each permit's written description ("erect a 4-story, 12 dwelling unit building"). We check that two ways.</p>
+    <p class="lede">The city’s permit data doesn’t have a "number of homes" field, so the tracker reads it from each permit’s written description ("erect a 4-story, 12 dwelling unit building"). We check that two ways.</p>
     ${accuracy(D)}
     <ul class="notes">
-      <li><strong>Zoning approvals</strong> are ones whose application states how many homes are planned. Many are scanned images read with text recognition${D.accuracy && D.accuracy.zoning ? `; when AI tools re-read ${D.accuracy.zoning.n} random approvals one by one, it matched ${D.accuracy.zoning.exact} and found ${fmt(D.accuracy.zoning.parser_homes)} of ${fmt(D.accuracy.zoning.hand_homes)} homes (that sample was also used to fix the reader)` : ""}. Applications from before 2021 aren't read yet.</li>
-      <li><strong>A permit isn't a finished home.</strong> Some permitted buildings are never built; the tracker marks those whose permits expired.</li>
+      <li><strong>Zoning approvals</strong> are ones whose application states how many homes are planned. Many are scanned images read with text recognition${D.accuracy && D.accuracy.zoning ? `; when ${D.accuracy.zoning.n} random approvals were read again one by one, it matched ${D.accuracy.zoning.exact} and found ${fmt(D.accuracy.zoning.parser_homes)} of ${fmt(D.accuracy.zoning.hand_homes)} homes (that sample was also used to fix the reader)` : ""}. Applications from before 2021 aren’t read yet.</li>
+      <li><strong>A permit isn’t a finished home.</strong> Some permitted buildings are never built; the tracker marks those whose permits expired.</li>
       <li><strong>Big buildings get several permits</strong> (caissons, foundation, then the full building, then revisions). The tracker groups permits at the same address into one building and counts its homes once, in the year its first permit was issued.</li>
-      <li><strong>Homes are gross, not net.</strong> A two-flat torn down to build a single-family house still counts as one new home here; demolitions aren't subtracted.</li>
-      <li><strong>Some descriptions don't say how many homes.</strong> ${fmt(D.unknown_recent)} housing permits since ${now.year - 3} gave no count and aren't included.</li>
-      <li><strong>Office-to-residential conversions and big rehabs</strong> use renovation permits, not new-construction permits, so they aren't counted yet.</li>
-      <li><strong>The goal</strong> starts from Fix Chicago Housing's normal mode: Chicago's share (32.7%) of Up for Growth's estimate of the metro shortage, ${fmt(G.gap_now)} homes, which grows ${fmt(G.gap_growth)} a year if the city keeps building at its current pace. The tracker takes that pace from its own count, the ${fmt(G.built_anyway)} homes permitted in ${G.base_year}. So stopping the gap from growing takes ${fmt(G.built_anyway)} + ${fmt(G.gap_growth)} = ${fmt(G.hold)} homes a year, and closing it by 2041 adds ${fmt(G.gap_now)} ÷ 15 for ${fmt(G.close)} a year.</li>
+      <li><strong>Homes are gross, not net.</strong> A two-flat torn down to build a single-family house still counts as one new home here; demolitions aren’t subtracted.</li>
+      <li><strong>Some descriptions don’t say how many homes.</strong> ${fmt(D.unknown_recent)} housing permits since ${now.year - 3} gave no count and aren’t included.</li>
+      <li><strong>Office-to-residential conversions and big rehabs</strong> use renovation permits, not new-construction permits, so they aren’t counted yet.</li>
+      <li><strong>The goal</strong> starts from Fix Chicago Housing’s normal mode: Chicago’s share (32.7%) of Up for Growth’s estimate of the metro shortage, ${fmt(G.gap_now)} homes, which grows ${fmt(G.gap_growth)} a year if the city keeps building at its current pace. The tracker takes that pace from its own count, the ${fmt(G.built_anyway)} homes permitted in ${G.base_year}. So stopping the gap from growing takes ${fmt(G.built_anyway)} + ${fmt(G.gap_growth)} = ${fmt(G.hold)} homes a year, and closing it by 2041 adds ${fmt(G.gap_now)} ÷ 15 for ${fmt(G.close)} a year.</li>
     </ul>
     <h3 class="srch">Sources</h3>
     <ul class="sources">
@@ -432,7 +432,7 @@ function nearYou(D){
       <div class="hn"><b>${fmt(w.last12)}</b><span>in the last 12 months</span></div>${close}
     </div>
     ${list.length ? `<div class="scroll" style="max-height:none"><table><thead><tr><th>Permitted</th><th>Address</th><th class="num">Homes</th><th>Status</th></tr></thead><tbody>${list.map(p => `<tr><td>${dstr(p.date)}</td><td translate="no">${esc(p.addr)}</td><td class="num">${fmt(p.homes)}</td><td>${STAGE[p.stage] || ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="lede">No buildings of 5+ homes permitted here since ' + y0 + '.</p>'}
-    <div class="doit"><b>Want more homes here?</b> Zoning changes in your ward go through your alderperson and City Council's zoning committee. <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener">Find your alderperson</a>, see what's on the <a href="/wards/">zoning committee agenda</a>, or <a href="/housing/">try rezoning your neighborhood</a>.</div>`;
+    <div class="doit"><b>Want more homes here?</b> Zoning changes in your ward go through your alderperson and City Council’s zoning committee. <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener">Find your alderperson</a>, see what’s on the <a href="/wards/">zoning committee agenda</a>, or <a href="/housing/">try rezoning your neighborhood</a>.</div>`;
   };
   $('#nearWard').onchange = e => { $('#nearQ').value = ''; showWard(e.target.value); };
   $('#nearQ').oninput = e => {
@@ -467,9 +467,9 @@ function accuracy(D){
   rows.forEach((r, i) => { svg += `<circle cx="${x(i)}" cy="${y(r.ours)}" r="3.5" fill="var(--nav)"><title>${r.year}: tracker ${fmt(r.ours)}, Census ${fmt(r.census)}</title></circle>`; if (i % (W < 600 ? 5 : 3) === 0) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${r.year}</text>`; });
   svg += '</svg>';
   return `<div class="facts">
-    <div class="fact"><b>${c.ratio ? (c.ratio * 100).toFixed(0) + '%' : '–'}</b><span>of the Census Bureau's permit total for Chicago, ${esc(c.years || '')}. The Census survey is the official yearly count of homes authorized by permits.</span></div>
+    <div class="fact"><b>${c.ratio ? (c.ratio * 100).toFixed(0) + '%' : '–'}</b><span>of the Census Bureau’s permit total for Chicago, ${esc((c.years || '').replace('-', '–'))}. The Census survey is the official yearly count of homes authorized by permits.</span></div>
     <div class="fact"><b>±${c.median_abs_year_error != null ? Math.round(c.median_abs_year_error * 100) + '%' : '–'}</b><span>difference from the Census in a typical year (median). Single years differ more, mostly because big buildings get dated to different permits.</span></div>
-    <div class="fact"><b>${h ? h.exact + ' of ' + h.n : '–'}</b><span>randomly picked permits matched exactly when AI tools re-read each one separately${h ? `; total homes ${fmt(h.parser_homes)} vs. ${fmt(h.hand_homes)} in that check` : ''}. This sample wasn't used to tune the reader.</span></div>
+    <div class="fact"><b>${h ? h.exact + ' of ' + h.n : '–'}</b><span>randomly picked permits matched exactly when each was read a second time, separately${h ? `; total homes ${fmt(h.parser_homes)} vs. ${fmt(h.hand_homes)} in that check` : ''}. This sample wasn’t used to tune the reader.</span></div>
   </div>
   <div class="card">${svg}<div class="legend"><span><i style="background:none;border-top:2.5px solid var(--nav);height:0"></i>This tracker</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Census Building Permits Survey</span></div></div>`;
 }
@@ -520,6 +520,6 @@ function drawMap(D){
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1){ if (n.tagName === 'TABLE') cardify(n); else scan(n); } }))).observe(document.body, {childList:true, subtree:true});
   scan(document); })();
 </script>
-<script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("tracker", {title:"Permit tracker", body:"<p>Every new home Chicago has permitted since 2006, updated daily from the city's permit data. See whether the city is on pace, which wards are building, and what's permitted near you.</p>", art:"/shape/art/tracker.webp"}));</script>
+<script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("tracker", {title:"Permit tracker", body:"<p>Every new home Chicago has permitted since 2006, updated daily from the city’s permit data. See whether the city is on pace, which wards are building, and what’s permitted near you.</p>", art:"/shape/art/tracker.webp"}));</script>
 </body>
 </html>

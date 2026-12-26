@@ -5,7 +5,7 @@
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What people picked · Plans people made · Shape Chicago</title>
-<meta name="description" content="What people chose most in Shape Chicago's housing, transit, budget and pension simulators: the neighborhoods they rezoned, the policies they turned on, the lines they drew and the budget choices they made.">
+<meta name="description" content="What people chose most in Shape Chicago’s housing, transit, budget and pension simulators: the neighborhoods they rezoned, the policies they turned on, the lines they drew and the budget choices they made.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="What people picked in Shape Chicago">
 <meta property="og:description" content="The neighborhoods people rezoned, the policies they turned on, the lines they drew and the budget choices they made.">
@@ -95,7 +95,7 @@ h1{font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main class="sc-main">
-  <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Simulators › Plans people made</p><h1>Plans people made</h1><p class="sc-lede">What people chose most in each simulator.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
+  <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Plans people made</p><h1>Plans people made</h1><p class="sc-lede">What people chose most in each simulator.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
   <nav class="ptabs" aria-label="Plans people made"><a href="/plans/">Shared plans</a><a href="/community/" aria-current="page">What people picked</a></nav>
   <div class="kinds sc-seg" role="radiogroup" aria-label="Which simulator" id="kinds"><button type="button" role="radio" aria-checked="true" data-k="housing">Housing</button><button type="button" role="radio" aria-checked="false" data-k="transit">Transit</button><button type="button" role="radio" aria-checked="false" data-k="budget">Budget</button><button type="button" role="radio" aria-checked="false" data-k="pensions">Pensions</button></div>
   <div id="out"><div class="empty">Loading…</div></div>
@@ -202,7 +202,7 @@ function transit(){
 function budget(){
   const B = D.budget || [], n = B.length;
   if (n < MIN) return few(n, n === 1 ? "budget plan" : "budget plans", "/budget/", "Open the budget simulator");
-  if (!LV) return '<div class="empty">Couldn\'t load the budget options. Refresh the page to try again.</div>';
+  if (!LV) return '<div class="empty">Couldn’t load the budget options. Refresh the page to try again.</div>';
   const Ls = LV.levers, ch = Ls.map(() => ({n: 0, v: {}})), dep = {};
   for (const [code] of B){
     const m = code.match(/^b2\.([-\d.]+)~([-\d:,]*)$/); if (!m) continue;
@@ -228,7 +228,7 @@ function budget(){
   h += '<div class="grid"><section class="card"><h2>Options people changed most</h2><p class="sub">Share of plans that moved each option away from today.</p><ul class="bars">' + (rows.length ? rows.slice(0, 16).map(([l, c]) => bar(l.t, c.n, n, {small: [GRP[l.g], choiceTxt(l, c)].filter(Boolean).join(" · ")})).join("") : "<li>No changes yet.</li>") + '</ul></section>';
   const D2 = Object.entries(dep).map(([id, o]) => [id, o, o.cut + o.add]).sort((a, b) => b[2] - a[2]), dm = D2.length ? Math.max(...D2.map(([, o]) => Math.max(o.cut, o.add))) : 1;
   const nm = id => { const t = (LV.depts && LV.depts[id]) || "Department " + id; return t[0].toUpperCase() + t.slice(1); };
-  h += '<section class="card"><h2>Departments people funded up or down</h2><p class="sub">How many plans cut or raised each department\'s 2027 budget.</p>' + (D2.length
+  h += '<section class="card"><h2>Departments people funded up or down</h2><p class="sub">How many plans cut or raised each department’s 2027 budget.</p>' + (D2.length
     ? '<ul class="dbars"><li class="hd"><span></span><span>Cut</span><span>Raised</span></li>' + D2.slice(0, 14).map(([id, o]) => '<li><span>' + esc(nm(id)) + '<span class="n">' + (o.cut ? o.cut + " cut" : "") + (o.cut && o.add ? ", " : "") + (o.add ? o.add + " raised" : "") + '</span></span><span class="l" aria-hidden="true"><i style="width:' + (o.cut / dm * 100).toFixed(1) + '%"></i></span><span class="r" aria-hidden="true"><i style="width:' + (o.add / dm * 100).toFixed(1) + '%"></i></span></li>').join("") + '</ul>'
     : '<p class="note">No plan has changed a department yet.</p>');
   if (ptax >= 0 && ch[ptax].n){ const up = Object.entries(ch[ptax].v).filter(([v]) => +v > 0).reduce((s, [, c]) => s + c, 0); h += '<p class="note">Property tax: ' + pctTxt(up, n) + ' of plans raised the levy and ' + pctTxt(ch[ptax].n - up, n) + ' cut it.</p>'; }
@@ -250,11 +250,11 @@ function pensions(){
   h += tops([[med ? String(med) : "–", "middle year plans reach 90% funded (state law: 2058)"], [pctTxt(pay[1] + pay[2], n), "changed the payment schedule"], [pctTxt(bond[1] + bond[2], n), "borrowed with a pension bond"]]);
   h += '<div class="grid"><section class="card full"><h2>What people chose</h2><p class="sub">Share of shared plans picking each option.</p><div class="stk">'
     + opt("How much the city pays", pay, ["State law", "Pay it off fully", "Freeze at 2026"], C3)
-    + opt("Reach 90% funded by", by, ["The law's dates", "2050", "2045", "2040"], C4)
+    + opt("Reach 90% funded by", by, ["The law’s dates", "2050", "2045", "2040"], C4)
     + opt("Extra money every year", extra, ["None", "Some"], ["#dfe3e8", "#2b5da0"])
     + opt("Pension bond", bond, ["No", "$5B", "$10B"], ["#dfe3e8", "#a9c3e6", "#2b5da0"])
-    + opt("Pool the funds' investments", pool, ["No", "+0.25% a year", "+0.5% a year"], ["#dfe3e8", "#a9c3e6", "#2b5da0"])
-    + opt("What the investments earn", ret, ["4%", "5.5%", "The funds' own assumption", "8%"], ["#c8354a", "#e8b7bf", "#dfe3e8", "#2b5da0"])
+    + opt("Pool the funds’ investments", pool, ["No", "+0.25% a year", "+0.5% a year"], ["#dfe3e8", "#a9c3e6", "#2b5da0"])
+    + opt("What the investments earn", ret, ["4%", "5.5%", "The funds’ own assumption", "8%"], ["#c8354a", "#e8b7bf", "#dfe3e8", "#2b5da0"])
     + '</div>' + (broke ? '<p class="note">' + pctTxt(broke, n) + ' of plans had a fund run out of money.</p>' : "") + '</section></div>';
   h += '<div class="more"><a class="sc-btn primary" href="/pensions/">Try your own plan</a><a class="sc-btn" href="/plans/?sim=pensions">See the plans people shared</a></div>';
   return h;
@@ -263,7 +263,7 @@ function pensions(){
 function draw(){
   document.querySelectorAll("#kinds button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.k === kind)));
   if (!D){ $("out").innerHTML = '<div class="empty">This page fills in once the site is connected to its plan gallery.</div>'; return; }
-  try { $("out").innerHTML = ({housing, transit, budget, pensions})[kind](); } catch (e) { console.error(e); $("out").innerHTML = '<div class="empty">Couldn\'t draw this right now. Refresh the page to try again.</div>'; }
+  try { $("out").innerHTML = ({housing, transit, budget, pensions})[kind](); } catch (e) { console.error(e); $("out").innerHTML = '<div class="empty">Couldn’t draw this right now. Refresh the page to try again.</div>'; }
   if (kind === "housing") wireHousing();
 }
 document.querySelectorAll("#kinds button").forEach(b => b.addEventListener("click", () => {

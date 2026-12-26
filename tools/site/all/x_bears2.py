@@ -4,7 +4,7 @@ T = rows('''
 Map of the stadium sites | Mapa de los sitios para el estadio | 球场地点地图 | Mapa miejsc na stadion
 Map marker | Marcador | 地图标记 | Znacznik na mapie
 Map | Mapa | 地图 | Mapa
-South lot | Lote sur | 南侧停车场 | Parking południowy
+South lot | Lote sur | 南侧停车场 | Parking płd.
 North end | Lado norte | 北端 | Strona północna
 North end of Soldier Field | Lado norte de Soldier Field | Soldier Field 北端 | Północna strona Soldier Field
 Hammond, Wolf Lake | Hammond, Wolf Lake | Hammond, Wolf Lake | Hammond, Wolf Lake
@@ -185,7 +185,7 @@ def out(n, k, sep, last, dot):      # pieces k+1..k+n joined
     x = [f'[[${k + i + 1}]]' for i in range(n)]; return (sep.join(x[:-1]) + last + x[-1] if n > 1 else x[0]) + dot
 for a in range(1, 6):
     R.append(['^' + lst(a) + r'\.$', out(a, 0, ', ', ' y ', '.'), out(a, 0, '，', '，', '。'), out(a, 0, ', ', ' i ', '.')])
-    R.append(['^' + lst(a) + r'\. The rest is in the middle\.$', out(a, 0, ', ', ' y ', '.') + ' Lo demás, intermedio.', out(a, 0, '，', '，', '。') + '其余居中。', out(a, 0, ', ', ' i ', '.') + ' Reszta pośrodku.'])
+    R.append(['^' + lst(a) + r'\. Everything else falls in the middle\.$', out(a, 0, ', ', ' y ', '.') + ' Lo demás, intermedio.', out(a, 0, '，', '，', '。') + '其余居中。', out(a, 0, ', ', ' i ', '.') + ' Reszta pośrodku.'])
     for b in range(1, 6 - a + 1): R.append(['^' + lst(a) + ', but ' + lst(b) + r'\.$', out(a, 0, ', ', ' y ', '') + ', pero ' + out(b, a, ', ', ' y ', '.'), out(a, 0, '，', '，', '') + '，但' + out(b, a, '，', '，', '。'), out(a, 0, ', ', ' i ', '') + ', ale ' + out(b, a, ', ', ' i ', '.')])
 del T['No train']; T.update({'Answer: Light': ('Ligero', '畅通', 'Lekki'), 'Answer: Some': ('Algunos', '一些', 'Trochę')})
 T['In the middle on everything.'] = ('Intermedio en todo.', '各项居中。', 'Pośrodku pod każdym względem.')

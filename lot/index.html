@@ -5,7 +5,7 @@
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zoning and rules · Shape Chicago</title>
-<meta name="description" content="Type a Chicago address or tap a lot: see its zoning, how many homes the rules allow, whether today's building could be built today, and what would change that.">
+<meta name="description" content="Type a Chicago address or tap a lot: see its zoning, how many homes the rules allow, whether today’s building could be built today, and what would change that.">
 <meta property="og:title" content="What can I build on my lot?">
 <meta property="og:description" content="Any Chicago lot: its zoning, how many homes the rules allow, and what would change that.">
 <meta property="og:image" content="https://shapechicago.city/shape/art/og-lot.jpg">
@@ -88,12 +88,12 @@ table.nd th{font-size:12px;color:var(--sc-mute);font-weight:600}
 .big .n{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1}
 .big .t{font-size:14.5px;color:var(--sc-ink2);margin-top:4px;line-height:1.45}
 .zchip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:4px 10px 4px 4px;border-radius:14px;background:#fff;border:1px solid var(--sc-line2);margin-bottom:8px}
-.zchip i{font-style:normal;padding:2px 8px;border-radius:10px;color:#fff;background:var(--sc-navy)}
+.zchip i{white-space:nowrap;font-style:normal;padding:2px 8px;border-radius:10px;color:#fff;background:var(--sc-navy)}
 .verdict{border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:14.5px;line-height:1.45}
 .verdict.no{background:#fdecee;color:#6e0f1c}
 .verdict.ok{background:var(--sc-greenbg);color:#174d32}
 .verdict.room{background:#eaf2fb;color:#163a66}
-.verdict b{font-weight:600}
+.verdict b{font-weight:600}.verdict a{color:inherit;text-underline-offset:2px}
 svg.mass{width:100%;height:auto;display:block;margin:0 0 4px}
 .masskey{display:flex;gap:14px;font-size:12px;color:var(--sc-mute);margin:0 0 12px;flex-wrap:wrap}
 .masskey span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--k)}
@@ -212,7 +212,7 @@ function zoneInfo(raw){
     if (m[1] === "S") return {z, fam:"D", name:nm + ", no new homes", far:+m[2], h:0, nohomes:true};
     return {z, fam:"D", name:nm, far:+m[2], h:0, downtown:true};
   }
-  if (/^PD/.test(z)) return {z, fam:"PD", name:"Planned development: its own ordinance sets what can be built", pd:true};
+  if (/^PD/.test(z)) return {z, fam:"PD", name:"Planned development", pd:true};
   if (/^PMD/.test(z)) return {z, fam:"M", name:"Planned manufacturing district, no homes allowed", nohomes:true};
   if (/^M[123]/.test(z)) return {z, fam:"M", name:"Manufacturing, no homes allowed", nohomes:true};
   if (/^POS/.test(z)) return {z, fam:"P", name:"Park or open space", nohomes:true};
@@ -382,7 +382,7 @@ function show(T, k, fly){
   // lot: the Assessor's land area, else estimated from the building, else a standard lot
   let lot = land, lotNote = "Cook County Assessor";
   let lotEst = false;
-  if (!lot && B){ lot = Math.max(2 * B[0], 3125); lotNote = "estimated as twice the building's footprint"; lotEst = true; }
+  if (!lot && B){ lot = Math.max(2 * B[0], 3125); lotNote = "estimated as twice the building’s footprint"; lotEst = true; }
   let lotKnown = true;
   if (!lot){ lot = 3125; lotNote = "unknown, so a standard 25 × 125 ft lot is assumed"; lotKnown = false; }
   // homes there now
@@ -404,16 +404,16 @@ function show(T, k, fly){
   // verdict
   let verdict = "";
   if (I.pd) verdict = `<div class="verdict room">This lot is inside <b>${zc}</b>, a planned development. The City Council approved a custom plan for this site, and that ordinance (not the usual district rules) sets what can be built. <a href="https://chicityclerkelms.chicago.gov/Search/Legislation?keywords=${encodeURIComponent(zc.replace(/\s+/g, " ").replace("PD ", "Planned Development No. "))}" target="_blank" rel="noopener">Look it up</a>.</div>`;
-  else if (I.nohomes) verdict = `<div class="verdict no">Homes aren't allowed in <b>${I.z}</b> at all. Building any would take a zoning change.</div>`;
-  else if (lotEst && (B[1] || 1) >= 5) verdict = `<div class="verdict room">We don't have this lot's real size, and for a building this tall an estimate isn't good enough to say whether it could be built today. ${I.mla ? `The rule here is one home per ${fmt(I.mla)} sq ft of lot.` : ""}</div>`;
-  else if (!lotKnown) verdict = `<div class="verdict room">We don't have this lot's size, so the count above is for a standard 3,125 sq ft lot. ${I.mla ? `The rule here is one home per ${fmt(I.mla)} sq ft of lot.` : ""}</div>`;
-  else if (now !== null && now > allowed && now >= 2) verdict = `<div class="verdict no"><b>This building ${lotEst ? "probably couldn't" : "couldn't"} be built today.</b> It has ${now} homes; today's zoning allows ${allowed} on a lot this size${lotEst ? " (lot size estimated)" : ""}.${I.z === "RS-3" && now === 2 ? " (A two-flat can still be allowed in RS-3 if most of the block already has them.)" : ""}</div>`;
-  else if (now !== null && allowed > now) verdict = `<div class="verdict room">Today's rules allow <b>${allowed - now} more ${allowed - now === 1 ? "home" : "homes"}</b> here than there are now.</div>`;
-  else if (now !== null) verdict = `<div class="verdict ok">The building fits today's rules: ${now} ${now === 1 ? "home" : "homes"}, and ${allowed} allowed.</div>`;
+  else if (I.nohomes) verdict = `<div class="verdict no">Homes aren’t allowed in <b>${I.z}</b> at all. Building any would take a zoning change.</div>`;
+  else if (lotEst && (B[1] || 1) >= 5) verdict = `<div class="verdict room">We don’t have this lot’s real size, and for a building this tall an estimate isn’t good enough to say whether it could be built today. ${I.mla ? `The rule here is one home per ${fmt(I.mla)} sq ft of lot.` : ""}</div>`;
+  else if (!lotKnown) verdict = `<div class="verdict room">We don’t have this lot’s size, so the count above is for a standard 3,125 sq ft lot. ${I.mla ? `The rule here is one home per ${fmt(I.mla)} sq ft of lot.` : ""}</div>`;
+  else if (now !== null && now > allowed && now >= 2) verdict = `<div class="verdict no"><b>This building ${lotEst ? "probably couldn’t" : "couldn’t"} be built today.</b> It has ${now} homes; today’s zoning allows ${allowed} on a lot this size${lotEst ? " (lot size estimated)" : ""}.${I.z === "RS-3" && now === 2 ? " (A two-flat can still be allowed in RS-3 if most of the block already has them.)" : ""}</div>`;
+  else if (now !== null && allowed > now) verdict = `<div class="verdict room">Today’s rules allow <b>${allowed - now} more ${allowed - now === 1 ? "home" : "homes"}</b> here than there are now.</div>`;
+  else if (now !== null) verdict = `<div class="verdict ok">The building fits today’s rules: ${now} ${now === 1 ? "home" : "homes"}, and ${allowed} allowed.</div>`;
   const addrTxt = addr ? title(addr) : "Lot at " + lat.toFixed(5) + ", " + lon.toFixed(5);
   const bigN = I.pd ? "PD" : I.nohomes ? "0" : (I.downtown ? "≈" : "") + fmt(allowed);
-  const bigT = I.pd ? "Set by this site's own planned development ordinance." : I.nohomes ? "homes allowed here" :
-    `${allowed === 1 ? "home" : "homes"} allowed on this lot by today's zoning${I.res && allowed === 1 && Math.floor(lot / I.mla) < 1 ? " (any existing lot can hold one house)" : ""}${I.upstairs ? ", above a ground-floor shop" : ""}${I.downtown ? ", estimated from its floor area" : ""}.`;
+  const bigT = I.nohomes ? "homes allowed here" :
+    `${allowed === 1 ? "home" : "homes"} allowed on this lot by today’s zoning${I.res && allowed === 1 && Math.floor(lot / I.mla) < 1 ? " (any existing lot can hold one house)" : ""}${I.upstairs ? ", above a ground-floor shop" : ""}${I.downtown ? ", estimated from its floor area" : ""}.`;
   const coach = coachText(I);
   const opts = [];
   if (UI && !I.pd) opts.push(`<div class="opt up"><div class="on">Rezone to ${up}</div><div class="od">${UI.name}</div><div class="oh">${fmt(upHomes)}<small>homes</small></div></div>`);
@@ -421,7 +421,7 @@ function show(T, k, fly){
   if (I.fam === "R" && /^RS/.test(I.z)) opts.push(`<div class="opt up"><div class="on">Like Minneapolis (2040 plan)</div><div class="od">Three homes on every lot</div><div class="oh">3<small>homes</small></div></div>`);
   const pAddr = parseAddr(addr);
   const near = nearestStation(lon, lat);
-  const parking = near && near.m <= 805 ? `<b>No parking required for new homes here.</b> This lot is ${fmt(near.m / 1609.34 * 10) / 10} miles from ${esc(near.name)}, inside the transit-served area where Chicago dropped parking requirements in 2025.` : `<b>Parking may be required.</b> This lot is more than half a mile from an L or Metra station; Chicago's 2025 rules also cover busy bus corridors, so check with the Department of Buildings.`;
+  const parking = near && near.m <= 805 ? `<b>No parking required for new homes here.</b> This lot is ${fmt(near.m / 1609.34 * 10) / 10} miles from ${esc(near.name)}, inside the transit-served area where Chicago dropped parking requirements in 2025.` : `<b>Parking may be required.</b> This lot is more than half a mile from an L or Metra station; Chicago’s 2025 rules also cover busy bus corridors, so check with the Department of Buildings.`;
   const floorsOK = I.pd || I.nohomes || I.unknown ? 0 : envOf(I, lot).floors;
   draw3d(T, B, stories, I, lot, lon, lat);
   $("out").innerHTML = `<div class="res">
@@ -431,12 +431,12 @@ function show(T, k, fly){
     <div class="ltabs sc-seg" role="tablist" aria-label="About this lot"><button type="button" role="tab" data-s="over">Zoning</button><button type="button" role="tab" data-s="build">Build</button><button type="button" role="tab" data-s="price">Prices</button><button type="button" role="tab" data-s="biz">Shops</button><button type="button" role="tab" data-s="next">Next</button></div>
     <section id="sOver" class="sec" data-t="over">
     ${zc ? `<div class="zchip"><i style="background:${famColor(zc)};color:${inkOn(famColor(zc))}">${esc(zc)}</i>${esc(I.name)}</div>` : ""}
-    <div class="big"><div class="n">${bigN}</div><div class="t">${bigT}</div></div>
+    ${I.pd ? "" : `<div class="big"><div class="n">${bigN}</div><div class="t">${bigT}</div></div>`}
     ${verdict}
     ${floorsOK ? `<div class="masskey"><span style="--k:#9aa3ad">Building now</span><span style="--k:rgba(43,93,160,.45)">Biggest the rules allow: ${floorsOK} ${floorsOK === 1 ? "story" : "stories"}</span></div>` : ""}
     <div class="facts">
       <div><b>${fmt(lot)} sq ft</b><span>Lot${lotKnown && !lotEst ? "" : lotEst ? " (estimated)" : " (assumed)"}</span></div>
-      <div><b>${now === null ? "?" : fmt(now)}</b><span>Homes there now</span></div>
+      <div><b>${now === null ? "–" : fmt(now)}</b><span>${now === null ? "Homes now: not listed" : "Homes there now"}</span></div>
       ${I.pd || I.nohomes ? "" : `<div><b>${I.h ? I.h + " ft" : "No limit"}</b><span>Height limit</span></div>`}
       ${yr ? `<div><b>${yr}</b><span>Built</span></div>` : ""}
     </div>
@@ -444,7 +444,7 @@ function show(T, k, fly){
     <section id="sRules" class="sec" data-t="over"><h2>Rules that apply here</h2><div class="rl" id="rules"><p class="how">Checking…</p></div></section>
     <section id="sBuild" class="sec" data-t="build"><h2>Build more homes here</h2>
       <div class="cards2">
-        <div class="c2"><b>${I.pd ? "Set by the planned development" : I.nohomes ? "No homes allowed" : now !== null && allowed > now ? `Room for ${allowed - now} more ${allowed - now === 1 ? "home" : "homes"}` : "No extra homes under today's rules"}</b><span>${I.pd || I.nohomes || !(now !== null && allowed > now) ? "Needs a zoning change." : "No zoning change needed."}</span></div>
+        <div class="c2"><b>${I.pd ? "Set by the planned development" : I.nohomes ? "No homes allowed" : now !== null && allowed > now ? `Room for ${allowed - now} more ${allowed - now === 1 ? "home" : "homes"}` : "No extra homes under today’s rules"}</b><span>${I.pd || I.nohomes || !(now !== null && allowed > now) ? "Needs a zoning change." : "No zoning change needed."}</span></div>
         <div class="c2"><b>${coach.t}</b><span>${coach.d}</span></div>
         <div class="c2"><b>${near && near.m <= 805 ? "No parking required" : "Parking may be required"}</b><span>${near && near.m <= 805 ? `${fmt(near.m / 1609.34 * 10) / 10} mi from ${esc(near.name)}.` : "More than ½ mile from the L or Metra."}</span></div>
         ${I.fam === "B" || I.fam === "C" ? `<div class="c2"><b>${/^B2/.test(I.z) ? "Homes allowed on any floor" : "Homes go above the ground floor"}</b><span>${/^B2/.test(I.z) ? "B2 allows ground-floor homes." : "Ground-floor homes need special use approval."}</span></div>` : ""}
@@ -473,7 +473,7 @@ function show(T, k, fly){
       </div>
     </section>
   </div>`;
-  $("srcBtn").onclick = () => { const d = $("infoDlg"); d.innerHTML = `<div class="sc-ibody"><button type="button" class="sc-btn sc-x" autofocus onclick="this.closest('dialog').close()">Close</button><h2>Sources and limits</h2><p>A quick check, not legal advice. It uses the lot area per home, floor area and height rules only. Setbacks, lot width, special exceptions, the RS-3 two-flat rule and pending zoning changes aren't checked. The 3D shape assumes a ${lotDims(lot)[1]}-foot-deep lot centered on the building. Lot size: ${esc(lotNote)}. Homes now: ${esc(nowNote)}.${pin ? " PIN " + pin.replace(/^(\d\d)(\d\d)(\d\d\d)(\d\d\d)(\d{4})$/, "$1-$2-$3-$4-$5") + "." : ""}</p><p>Sources: <a href="https://data.cityofchicago.org/d/dj47-wfun" target="_blank" rel="noopener">zoning map</a>, <a href="${I.code || CODE_R}" target="_blank" rel="noopener">Zoning Ordinance</a>, <a href="${CODE_USE}" target="_blank" rel="noopener">use table §17-3-0207</a>, Cook County Assessor <a href="https://datacatalog.cookcountyil.gov/d/nj4t-kc8j" target="_blank" rel="noopener">parcels</a> and <a href="https://datacatalog.cookcountyil.gov/d/x54s-btds" target="_blank" rel="noopener">buildings</a>, <a href="https://help.chicagocityscape.com/aduordinancechicago" target="_blank" rel="noopener">coach house rules</a>, <a href="https://www.chicagocityscape.com/blog/chicago-eliminates-parking-requirements-across-most-of-the-city-8d87a6b21f" target="_blank" rel="noopener">parking rules</a>, <a href="https://www.dailyherald.com/20260607/real-estate/whats-next-for-pritzkers-stalled-housing-plan/" target="_blank" rel="noopener">BUILD Act</a>, city <a href="https://data.cityofchicago.org/d/ydr8-5enu" target="_blank" rel="noopener">permits</a> and <a href="https://data.cityofchicago.org/d/eejr-xtfb" target="_blank" rel="noopener">TIF districts</a>. Coach houses can be costly: one in Wicker Park cost nearly $700,000 (<a href="https://chicago.suntimes.com/real-estate/2024/07/06/housing-advocates-support-expansion-chicago-adu-program-building-costs-high" target="_blank" rel="noopener">Sun-Times</a>); see <a href="https://help.chicagocityscape.com/adufunding" target="_blank" rel="noopener">Chicago Cityscape's ADU funding guide</a>.</p></div>`; d.showModal(); };
+  $("srcBtn").onclick = () => { const d = $("infoDlg"); d.innerHTML = `<div class="sc-ibody"><button type="button" class="sc-btn sc-x" autofocus onclick="this.closest('dialog').close()">Close</button><h2>Sources and limits</h2><p>A quick check, not legal advice. It uses the lot area per home, floor area and height rules only. Setbacks, lot width, special exceptions, the RS-3 two-flat rule and pending zoning changes aren’t checked. The 3D shape assumes a ${lotDims(lot)[1]}-foot-deep lot centered on the building. Lot size: ${esc(lotNote)}. Homes now: ${esc(nowNote)}.${pin ? " PIN " + pin.replace(/^(\d\d)(\d\d)(\d\d\d)(\d\d\d)(\d{4})$/, "$1-$2-$3-$4-$5") + "." : ""}</p><p>Sources: <a href="https://data.cityofchicago.org/d/dj47-wfun" target="_blank" rel="noopener">zoning map</a>, <a href="${I.code || CODE_R}" target="_blank" rel="noopener">Zoning Ordinance</a>, <a href="${CODE_USE}" target="_blank" rel="noopener">use table §17-3-0207</a>, Cook County Assessor <a href="https://datacatalog.cookcountyil.gov/d/nj4t-kc8j" target="_blank" rel="noopener">parcels</a> and <a href="https://datacatalog.cookcountyil.gov/d/x54s-btds" target="_blank" rel="noopener">buildings</a>, <a href="https://help.chicagocityscape.com/aduordinancechicago" target="_blank" rel="noopener">coach house rules</a>, <a href="https://www.chicagocityscape.com/blog/chicago-eliminates-parking-requirements-across-most-of-the-city-8d87a6b21f" target="_blank" rel="noopener">parking rules</a>, <a href="https://www.dailyherald.com/20260607/real-estate/whats-next-for-pritzkers-stalled-housing-plan/" target="_blank" rel="noopener">BUILD Act</a>, city <a href="https://data.cityofchicago.org/d/ydr8-5enu" target="_blank" rel="noopener">permits</a> and <a href="https://data.cityofchicago.org/d/eejr-xtfb" target="_blank" rel="noopener">TIF districts</a>. Coach houses can be costly: one in Wicker Park cost nearly $700,000 (<a href="https://chicago.suntimes.com/real-estate/2024/07/06/housing-advocates-support-expansion-chicago-adu-program-building-costs-high" target="_blank" rel="noopener">Sun-Times</a>); see <a href="https://help.chicagocityscape.com/adufunding" target="_blank" rel="noopener">Chicago Cityscape’s ADU funding guide</a>.</p></div>`; d.showModal(); };
   // one part at a time; the last tab you used stays open for the next lot
   const tabTo = t => { LTAB = t; $("out").querySelectorAll(".ltabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.s === t))); $("out").querySelectorAll(".sec[data-t]").forEach(x => x.classList.toggle("offt", x.dataset.t !== t)); };
   $("out").querySelectorAll(".ltabs button").forEach(b => b.onclick = () => { tabTo(b.dataset.s); $("out").scrollTop = 0; }); tabTo(LTAB);
@@ -509,7 +509,7 @@ const USES = [
   ["Shops (general retail)", "PPPPPP"], ["Small restaurant or carry-out (limited)", "PPPPPP"], ["Full restaurant (general)", "--PPPP"],
   ["Bar or tavern", "--SPPP"], ["Liquor store", "--SPPP"], ["Offices", "PPPPPP"], ["Medical office", "PPPPPP"],
   ["Salon, spa or other personal service", "PPPPPP"], ["Day care", "PPPPPP"], ["Gym or indoor recreation", "PPPPPP"],
-  ["Children's play center", "PPPPPP"], ["Artist studio or gallery", "PPPPPP"], ["Bank", "PPPPPP"], ["Catering or shared kitchen", "--PPPP"],
+  ["Children’s play center", "PPPPPP"], ["Artist studio or gallery", "PPPPPP"], ["Bank", "PPPPPP"], ["Catering or shared kitchen", "--PPPP"],
   ["Hotel", "--SSSS"], ["Auto repair (no body work)", "--PPPP"], ["Tattoo or body art", "--SPPP"], ["Cannabis dispensary", "---SSS"],
   ["Homes above the ground floor", "PPPPP-"], ["Homes on the ground floor", "SPSSS-"]];
 const UCOL = ["B1", "B2", "B3", "C1", "C2", "C3"];
@@ -522,8 +522,8 @@ function bizHtml(I){
   if (I.fam === "R") return `<p class="how">Homes only, plus schools, places of worship and small home businesses. Shops and offices need a zoning change.</p>`;
   if (/^D[CXRS]/.test(z)) return `<p class="how">Downtown: most shops, restaurants, offices, hotels and homes are allowed (DR is mostly homes).</p>`;
   if (/^(M|PMD)/.test(z)) return `<p class="how">Industry and many businesses. No homes.</p>`;
-  if (I.pd) return `<p class="how">Set by this site's planned development.</p>`;
-  return `<p class="how">We couldn't match this district to a use table.</p>`;
+  if (I.pd) return `<p class="how">Set by this site’s planned development.</p>`;
+  return `<p class="how">We couldn’t match this district to a use table.</p>`;
 }
 // "Rules that apply here": overlays in lot/data/r/<tile>.json (tools/lot/prep_rules.py)
 const RT = new Map();
@@ -546,11 +546,11 @@ async function rules(lon, lat, pts){
   if (F.ld) out.push(`<div class="c2"><b>In the ${esc(F.ld[0][0])} landmark district</b><span>New buildings, additions, exterior changes and demolitions here need a permit review by the Commission on Chicago Landmarks.${src("ld")}</span></div>`);
   if (F.hr && !F.il) out.push(`<div class="c2"><b>Rated ${esc(F.hr[0][1].toLowerCase())} in the Chicago Historic Resources Survey</b><span>A demolition permit for this building can be held up to 90 days while the city looks at ways to save it, such as landmark status.${src("hr")}</span></div>`);
   if (F.nr) out.push(`<div class="c2"><b>On the National Register of Historic Places: ${esc(F.nr[0][0])}</b><span>${F.nr[0][1] === "district" ? "A listed historic district." : "A listed building."} Listing is an honor, not a limit on private work. A rehab of a listed rental or commercial building can qualify for the federal 20% historic tax credit.${src("nr")}</span></div>`);
-  if (F.fl) out.push(`<div class="c2"><b>In a FEMA flood zone (${esc(F.fl[0][1])})</b><span>Federally backed mortgages here require flood insurance, and new buildings and big additions must meet the city's flood rules. Check the official map before you buy or build.${src("fl")}</span></div>`);
+  if (F.fl) out.push(`<div class="c2"><b>In a FEMA flood zone (${esc(F.fl[0][1])})</b><span>Federally backed mortgages here require flood insurance, and new buildings and big additions must meet the city’s flood rules. Check the official map before you buy or build.${src("fl")}</span></div>`);
   if (F.oz) out.push(`<div class="c2"><b>In a federal Opportunity Zone</b><span>Census tract ${esc(F.oz[0][1].slice(5))}. Investors who put capital gains into new building or major rehab here can cut their federal taxes. This is the 2018 map: new zones take effect Jan. 1, 2027, and the current ones end after 2028.${src("oz")}</span></div>`);
   if (F.ssa) out.push(`<div class="c2"><b>In Special Service Area #${esc(F.ssa[0][1])}${F.ssa[0][0] ? " (" + esc(F.ssa[0][0]) + ")" : ""}</b><span>Property owners here pay a small extra property tax that funds local services such as street cleaning, safety programs and events.${src("ssa")}</span></div>`);
   box.innerHTML = (out.length ? out.join("") : `<div class="c2"><b>No special rules found</b><span>Not a Chicago Landmark or in a landmark district, not rated in the historic survey, not on the National Register, and not in a flood zone, Opportunity Zone or Special Service Area.</span></div>`)
-    + `<p class="how" style="margin-top:6px">Checked against city, federal and FEMA maps. A quick check, not a title search: easements, deed limits and pending landmark nominations aren't included.</p>`;
+    + `<p class="how" style="margin-top:6px">Checked against city, federal and FEMA maps. A quick check, not a title search: easements, deed limits and pending landmark nominations aren’t included.</p>`;
 }
 // "What sells nearby": medians only (tools/lot/prep_sales.py), never a single sale or address
 let SALES = null;
@@ -601,7 +601,7 @@ async function enrich(lon, lat, A, ward){
     const lag = T.zoning && T.zoning.lag_days_median;
     if (lag) $("nLag").textContent = `Typically about ${Math.round(lag / 30)} months after a rezoning.`;
     fetch("/tracker/timelines.json").then(r => r.json()).then(TL => { if (!live()) return; const ys = Object.keys(TL.years).sort(), y = ys[ys.length - 1], a = TL.years[y].all;
-      const sp = document.createElement("span"); sp.textContent = `Once you apply, the city's part took ${a.med} days for the middle new home permit in ${y} (half took ${a.p25}–${a.p75} days).`; $("nLag").append(" ", sp); }).catch(() => {});
+      const sp = document.createElement("span"); sp.textContent = `Once you apply, the city’s part took ${a.med} days for the middle new home permit in ${y} (half took ${a.p25}–${a.p75} days).`; $("nLag").append(" ", sp); }).catch(() => {});
     $("nNear").innerHTML = `<div><b>${fmt(h)}</b><span>homes permitted within ½ mile since ${y0}</span></div><div><b>${fmt(n)}</b><span>buildings</span></div><div><a href="/tracker/#near">See them</a></div>`; }).catch(() => {});
 }
 function coachText(I){
@@ -712,7 +712,7 @@ function enterPick(){
   });
   document.addEventListener("click", e => { if (!e.target.closest(".search")) $("sugg").style.display = "none"; });
   $("loc").onclick = () => {
-    if (!navigator.geolocation){ $("hint").textContent = "Your browser can't share a location."; return; }
+    if (!navigator.geolocation){ $("hint").textContent = "Your browser can’t share a location."; return; }
     $("hint").textContent = "Finding you…";
     navigator.geolocation.getCurrentPosition(p => pickAt(p.coords.longitude, p.coords.latitude, false), () => { $("hint").textContent = "Location is off. Type an address instead."; }, {timeout:10000});
   };
@@ -725,6 +725,6 @@ function enterPick(){
   if (qa && !h){ $("q").value = qa; await suggest(); enterPick(); }
 })();
 </script>
-<script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("lot", {title:"What can I build on my lot?", body:"<p>Type any Chicago address or tap a lot. See its zoning, how many homes the rules allow, whether today's building could even be built today, and what it would take to build more.</p>", art:"/shape/art/lot.webp"}));</script>
+<script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("lot", {title:"What can I build on my lot?", body:"<p>Type any Chicago address or tap a lot. See its zoning, how many homes the rules allow, whether today’s building could even be built today, and what it would take to build more.</p>", art:"/shape/art/lot.webp"}));</script>
 </body>
 </html>

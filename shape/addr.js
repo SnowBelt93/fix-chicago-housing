@@ -35,11 +35,11 @@
     const sh = (street.replace(/^[NSEW] /, "").replace(/[^A-Z0-9]/g, "").slice(0, 2)) || "_";
     if (!SH.has(sh)) SH.set(sh, fetch(BASE + "a/" + sh + ".json").then(r => r.ok ? r.json() : {}).catch(() => ({})));
     const L = (await SH.get(sh))[street];
-    if (!L || !L.length){ hint && hint("Couldn't find that street."); return; }
+    if (!L || !L.length){ hint && hint("Couldn’t find that street."); return; }
     let best = L[0];
     if (num != null){ let bd = 1e9; for (const r of L){ const d = Math.abs(r[0] - num) + ((r[0] - num) % 2 ? 0.5 : 0); if (d < bd){ bd = d; best = r; } } }
     const T = await tile(best[1], best[2]);
-    if (!T){ hint && hint("Couldn't load that address."); return; }
+    if (!T){ hint && hint("Couldn’t load that address."); return; }
     const label = title((num != null ? best[0] + " " : "") + street);
     hint && hint(num != null && best[0] !== num ? `No record for ${num}; using ${best[0]}, the closest number on that street.` : "");
     onPick(parcel(T, best[3], label));

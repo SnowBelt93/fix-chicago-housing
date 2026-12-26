@@ -6,7 +6,8 @@ Keys are the English exactly as it appears on the page, whitespace collapsed. Ru
 import json, os, glob, importlib.util, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'site'))
-norm = lambda s: re.sub(r'\s+', ' ', s).strip()
+norm = lambda s: re.sub(r'\s+', ' ', s).strip().replace("'", '’').replace('“', '"').replace('”', '"')      # shape.js looks text up with curly apostrophes, so either kind on a page matches
+quo = lambda a: a.replace("'", '’').replace('“', '"').replace('”', '"')
 def load(d):
     sys.path.insert(0, d)
     for k in list(sys.modules):
@@ -17,7 +18,7 @@ def load(d):
     sys.path.remove(d); return mods
 def write(lang, T, H, R, HR, W):
     for a, b in R + HR: re.compile(a)
-    out = {'t': {norm(k): v for k, v in T.items()}, 'h': {norm(k): v for k, v in H.items()}, 'r': R, 'hr': HR, 'w': W}
+    out = {'t': {norm(k): v for k, v in T.items()}, 'h': {norm(k): v for k, v in H.items()}, 'r': [[quo(a), b] for a, b in R], 'hr': [[quo(a), b] for a, b in HR], 'w': W}
     json.dump(out, open(os.path.join(ROOT, 'shape', lang + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(lang + '.json:', len(out['t']), 'texts,', len(out['h']), 'html,', len(R) + len(HR), 'patterns')
 # Spanish

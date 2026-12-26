@@ -195,7 +195,7 @@ addEventListener("DOMContentLoaded", () => {
   window.scShowAds = () => load().then(render);
   const FOOT = [["Simulators", [["/housing/","Housing"],["/transit/","Transit"],["/budget/","Budget"],["/pensions/","Pensions"],["/bears/","Bears stadium"],["/plans/","Plans people made"]]],
     ["Your address", [["/lot/","Zoning and rules"],["/grants/","Grants and help"]]],
-    ["Follow along", [["/stories/","Stories"],["/progress/","Progress"],["/progress/projects/","Big projects"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
+    ["Follow along", [["/stories/","Stories"],["/progress/","Progress"],["/progress/projects/","Big projects"],["/mayor/","Race for mayor"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
     ["About", [["/about/","About this site"],["/press/","For media"],["/support/","Support"],["/privacy/","Privacy"],["/terms/","Terms"]]]];
   function footer(){
     /* the shared footer: <footer class="sc-foot" data-sc-foot>Not affiliated…</footer> keeps its line and gets the brand,
@@ -222,7 +222,7 @@ window.scIntro = function(key, o, force){
   let seen = false; try { seen = localStorage.getItem("sc-intro-" + key) === "1"; } catch (e){}
   if (seen && !force) return;
   const d = document.createElement("dialog"); d.className = "sc-info sc-intro";
-  d.innerHTML = `${o.art ? `<div class="sc-intro-art"><img src="${o.art}" alt=""></div>` : ""}<div class="sc-ibody"><h2>${o.title}</h2>${o.body}<div class="sc-intro-go"><button class="sc-btn primary" type="button">${o.go || "Let's go"}</button></div></div>`;
+  d.innerHTML = `${o.art ? `<div class="sc-intro-art"><img src="${o.art}" alt=""></div>` : ""}<div class="sc-ibody"><h2>${o.title}</h2>${o.body}<div class="sc-intro-go"><button class="sc-btn primary" type="button">${o.go || "Let’s go"}</button></div></div>`;
   document.body.appendChild(d);
   const done = () => { try { localStorage.setItem("sc-intro-" + key, "1"); } catch (e){} d.close(); };
   d.querySelector(".sc-intro-go button").onclick = done;
@@ -280,9 +280,9 @@ window.scWhenReady = fn => { if (document.readyState === "loading") addEventList
     if (!dlg){
       dlg = document.createElement("dialog"); dlg.className = "sc-info sc-fb";
       dlg.innerHTML = `<form class="sc-ibody" method="dialog"><button type="button" class="sc-btn sc-x" data-x>Close</button><h2>Send feedback</h2>
-        <p>Something wrong, confusing or missing? Say what you'd change.</p>
-        <label class="sc-fbl" for="scFbT">Your note</label><textarea id="scFbT" rows="5" maxlength="2000" placeholder="For example: the rent number on the housing page doesn't match the Sources tab."></textarea>
-        <p class="sc-fbn">Notes are anonymous, so we can't reply. Please leave out names and contact details.</p>
+        <p>Something wrong, confusing or missing? Say what you’d change.</p>
+        <label class="sc-fbl" for="scFbT">Your note</label><textarea id="scFbT" rows="5" maxlength="2000" placeholder="For example: the rent number on the housing page doesn’t match the Sources tab."></textarea>
+        <p class="sc-fbn">Notes are anonymous, so we can’t reply. Please leave out names and contact details.</p>
         <p class="sc-fbn sc-fbmail"><a href="mailto:hello@shapechicago.city">Want a reply? Email hello@shapechicago.city</a></p>
         <p class="sc-fbm" role="status" aria-live="polite"></p>
         <div class="sc-fbr"><button type="submit" class="sc-btn sc-fbsend">Send</button></div></form>`;
@@ -296,10 +296,10 @@ window.scWhenReady = fn => { if (document.readyState === "loading") addEventList
         send.disabled = true; msg.textContent = "Sending…";
         try {
           const r = await fetch("/api/feedback", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({text, page: location.pathname.replace(/index\.html$/, "")})});
-          if (r.status === 429) msg.textContent = "That's a lot of notes for one day. Try again tomorrow.";
+          if (r.status === 429) msg.textContent = "That’s a lot of notes for one day. Try again tomorrow.";
           else if (!r.ok) throw 0;
           else { t.value = ""; msg.textContent = "Sent. Thank you."; setTimeout(() => { if (dlg.open) dlg.close(); msg.textContent = ""; }, 1400); }
-        } catch (err){ msg.textContent = "That didn't send. Check your connection and try again."; }
+        } catch (err){ msg.textContent = "That didn’t send. Check your connection and try again."; }
         send.disabled = false;
       });
     }
@@ -359,7 +359,7 @@ window.scMap = {
   if (!LANGS[lang]) lang = "en";
   window.scLang = lang;
   window.scSetLang = l => { try { localStorage.setItem(KEY, l); } catch (e) {} const u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); };
-  const norm = s => s.replace(/\s+/g, " ").trim();
+  const norm = s => s.replace(/\s+/g, " ").replace(/'/g, "’").replace(/[“”]/g, '"').trim();   // keys and patterns are stored with curly apostrophes (es_build.py)
   function button(){
     const r = document.querySelector(".sc-head .sc-r"); if (!r || r.querySelector(".sc-lang")) return;
     const w = document.createElement("div"); w.className = "sc-langw"; w.setAttribute("translate", "no");
@@ -411,7 +411,12 @@ window.scMap = {
   const YI = {million:1e6, billion:1e9};   // Chinese counts in 万 and 亿: $25.8 million is 2580万美元
   function tr(s){ const k = norm(s); if (!k) return null; if (T[k] != null) return T[k];
     if (lang === "zh"){ const m = k.match(/^\$([\d.,]+) (million|billion)$/); if (m){ const v = parseFloat(m[1].replace(/,/g, "")) * YI[m[2]]; return v >= 1e8 ? +(v / 1e8).toFixed(3) + "亿美元" : Math.round(v / 1e4) + "万美元"; } }
-    for (const [re, to] of R) if (re.test(k)){ const v = words(k.replace(re, to)); if (v !== k) return v; } return null; }
+    for (const [re, to] of R) if (re.test(k)){ const v = words(k.replace(re, to)); if (v !== k) return v; }
+    // a long note: sentence by sentence, but only when every sentence has a translation
+    if (k.length > 120 && depth === 0){ const L = []; let a = 0, m; const cut = /([^\s]+[.!?]["”)]?) (?=[A-Z“"0-9])/g;
+      while ((m = cut.exec(k))) if (!/^[("“]?(St|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec|U\.S|vs|No|Ald|[A-Z])\.$/.test(m[1])){ L.push(k.slice(a, m.index + m[1].length)); a = m.index + m[0].length; }
+      if (L.length){ L.push(k.slice(a)); depth++; const v = L.map(s => tr(s)); depth--; if (v.every(x => x != null)) return v.join(lang === "zh" ? "" : " "); } }
+    return null; }
   window.scTr = s => { const v = T && tr(s); return v == null ? s : v; };   // for words drawn into pictures
   function text(n){ const k = n.parentElement && n.parentElement.dataset.i, v = (k && !n.done && T[norm(k)]) || tr(n.nodeValue); if (k) n.done = true;   // data-i: a word that means something else here has its own entry
     if (v != null && v !== norm(n.nodeValue)){ const m = n.nodeValue.match(/^\s*/)[0], e = n.nodeValue.match(/\s*$/)[0]; n.nodeValue = m + v + e; } }
@@ -437,7 +442,8 @@ window.scMap = {
   function translate(){
     fetch("/shape/" + lang + ".json").then(r => r.json()).then(d => {
       T = d.t || {}; H = d.h || {}; R = (d.r || []).map(([a, b]) => [new RegExp(a), b]); HR = (d.hr || []).map(([a, b]) => [new RegExp(a), b]); W = d.w || {};
-      if (document.title){ const t = tr(document.title); if (t) document.title = t; }
+      const te = document.querySelector("title"), tt = () => { const t = tr(document.title); if (t && t !== document.title) document.title = t; };
+      if (te){ tt(); new MutationObserver(tt).observe(te, {childList: true, characterData: true, subtree: true}); }
       walk(document.body); window.scWalk = walk; dispatchEvent(new Event("sc-tr"));   // scWalk: translate something a page just built, before it is measured
       let q = new Set(), busy = false;
       new MutationObserver(ms => { for (const m of ms){ if (m.type === "characterData") q.add(m.target); else m.addedNodes.forEach(x => q.add(x)); }
@@ -491,6 +497,8 @@ window.scMap = {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
 })();
 
+/* The brand is only a star on narrow headers, so it carries its name for screen readers too. */
+document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("aria-label", "Shape Chicago"));
 /* Narrow headers: on map pages the header carries Sources and Share too; when "Shape Chicago" would run under the buttons,
    keep only the star (class sc-tight on the header). */
 (function(){

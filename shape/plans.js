@@ -261,7 +261,7 @@
     pensions: {
       label:"Pensions", sim:"/pensions/", simName:"the pensions simulator", open: P => "/pensions/#" + P.code,
       chips(P){ const o = pparse(P.code), c = []; if (!o) return c;
-        c.push({t:["State law's payment schedule", "Pays the funds off fully", "Payments frozen at 2026"][o.pay] || "State law's payment schedule", kind:o.pay === 2 ? "cut" : "zone"});
+        c.push({t:["State law’s payment schedule", "Pays the funds off fully", "Payments frozen at 2026"][o.pay] || "State law’s payment schedule", kind:o.pay === 2 ? "cut" : "zone"});
         if (o.by) c.push({t:"90% funded by " + [0, 2050, 2045, 2040][o.by], kind:"zone"});
         if (o.extra) c.push({t:"+$" + fmt(o.extra) + "M extra a year", kind:"zone"});
         if (o.bond) c.push({t:["", "$5B", "$10B"][o.bond] + " pension bond", kind:"policy"});
@@ -276,11 +276,11 @@
         if (!s.y90) return {t:"Never reaches 90%", c:"cut"};
         if (o.bond) return {t:"Borrows to catch up", c:"main"};
         if (s.y90 < 2055) return {t:"Faster payoff", c:"tod"};
-        return {t:"On the law's schedule", c:"pol"}; },
-      sum(P){ const s = P.stats || {}; return s.broke ? "A fund runs out of money in " + s.broke : s.y90 ? "The four funds reach 90% funded in " + s.y90 : "The funds don't reach 90% by 2070"; },
+        return {t:"On the law’s schedule", c:"pol"}; },
+      sum(P){ const s = P.stats || {}; return s.broke ? "A fund runs out of money in " + s.broke : s.y90 ? "The four funds reach 90% funded in " + s.y90 : "The funds don’t reach 90% by 2070"; },
       nums(P){ const s = P.stats || {}, o = [];
         o.push(s.y90 ? [String(s.y90), "90% funded"] : ["Never", "reaches 90%"]);
-        if (s.cost != null) o.push([money(s.cost * 1000), "paid 2026–2060, today's dollars"]);
+        if (s.cost != null) o.push([money(s.cost * 1000), "paid 2026–2060, today’s dollars"]);
         if (s.cost != null && s.base != null && Math.abs(s.cost - s.base) > 5e5) o.push([money(Math.abs(s.cost - s.base) * 1000), s.cost < s.base ? "less than state law" : "more than state law"]);
         return o; },
       art(P, G, big){ const f = (P.stats && P.stats.fr) || [], n = f.length;
@@ -342,14 +342,14 @@
       msg.textContent = "Deleting…"; ask.hidden = true;
       try {
         const r = await fetch("/api/delete", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({kind, id, tok})});
-        if (r.status === 403){ dropTok(kind, id); msg.textContent = "This browser can't delete that plan."; return; }
+        if (r.status === 403){ dropTok(kind, id); msg.textContent = "This browser can’t delete that plan."; return; }
         if (!r.ok) throw 0;
         dropTok(kind, id);
         if (kind === "housing") try { localStorage.setItem(MINE, JSON.stringify(mine().filter(n => n !== id))); } catch (e2) {}
         else try { localStorage.setItem(SMINE, JSON.stringify(JSON.parse(localStorage.getItem(SMINE) || "[]").filter(n => n !== id))); } catch (e2) {}
-        msg.textContent = "Deleted. It's gone from Plans people made.";
+        msg.textContent = "Deleted. It’s gone from Plans people made.";
         done && done();
-      } catch (e2) { msg.textContent = "Couldn't reach the plan gallery. Try again in a bit."; ask.hidden = false; }
+      } catch (e2) { msg.textContent = "Couldn’t reach the plan gallery. Try again in a bit."; ask.hidden = false; }
     });
     return w;
   }
@@ -362,7 +362,7 @@
     b.addEventListener("click", async e => { e.preventDefault(); e.stopPropagation(); b.disabled = true;
       try { const r = await fetch("/api/report", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({kind, id:P.id})}); if (!r.ok) throw 0;
         b.hidden = true; m.textContent = "Thanks. Names that several people report are hidden.";
-      } catch (e2) { b.disabled = false; m.textContent = "Couldn't send that. Try again in a bit."; } });
+      } catch (e2) { b.disabled = false; m.textContent = "Couldn’t send that. Try again in a bit."; } });
     return w;
   }
 
@@ -385,7 +385,7 @@
     host.querySelector(".pshalt").addEventListener("click", () => { nm = (nm + 1 + Math.floor(Math.random() * (NAMES.length - 1))) % NAMES.length; nmIn.value = sug(); nmIn.placeholder = sug(); nmIn.removeAttribute("aria-invalid"); });
     [nmIn, byIn].forEach(i => i.addEventListener("input", () => { i.removeAttribute("aria-invalid"); if (go.textContent === "Shared"){ go.textContent = opt.go || "Share it on Plans people made"; go.disabled = false; } }));
     go.addEventListener("click", async () => {
-      const d = get(); if (!d || !d.code){ msg.textContent = "There's nothing to share yet. Make a change first."; return; }
+      const d = get(); if (!d || !d.code){ msg.textContent = "There’s nothing to share yet. Make a change first."; return; }
       let title = nmIn.value.replace(/\s+/g, " ").trim(); const author = byIn.value.replace(/\s+/g, " ").trim();
       const listed = title === sug(); if (!title){ title = sug(); nmIn.value = title; }
       if (title.length < 3){ msg.textContent = "Give the plan a name of at least 3 characters."; nmIn.setAttribute("aria-invalid", "true"); nmIn.focus(); return; }
@@ -396,7 +396,7 @@
       const body = kind === "housing" ? Object.assign({}, d, {gallery: 1}, names) : Object.assign({kind, code: d.code, stats: d.stats || {}}, names);
       try {
         const r = await fetch(url, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)});
-        if (r.status === 429){ msg.textContent = "That's a lot of plans for one day. Try again tomorrow."; go.disabled = false; return; }
+        if (r.status === 429){ msg.textContent = "That’s a lot of plans for one day. Try again tomorrow."; go.disabled = false; return; }
         if (r.status === 400){ const j = await r.json().catch(() => ({}));
           if (j.error === "name"){ const el = j.field === "author" ? byIn : nmIn; el.setAttribute("aria-invalid", "true"); el.focus(); msg.textContent = j.why || "Try another name."; go.disabled = false; return; }
           throw 0; }
@@ -410,7 +410,7 @@
         const after = host.querySelector(".pshafter"); after.innerHTML = "";
         after.append(deleteBtn(kind, j.id, () => { go.textContent = opt.go || "Share it on Plans people made"; go.disabled = false; msg.textContent = ""; after.innerHTML = ""; }));
         opt.done && opt.done(j.id);
-      } catch (e) { msg.textContent = "Couldn't reach the plan gallery. Try again in a bit."; go.disabled = false; }
+      } catch (e) { msg.textContent = "Couldn’t reach the plan gallery. Try again in a bit."; go.disabled = false; }
     });
   }
 

@@ -5,10 +5,10 @@
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plans people made · Shape Chicago</title>
-<meta name="description" content="Housing, transit, budget and pension plans people built in Shape Chicago's simulators. Endorse the ones you'd back, or open one and change it.">
+<meta name="description" content="Housing, transit, budget and pension plans people built in Shape Chicago’s simulators. Endorse the ones you’d back, or open one and change it.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Plans people made for Chicago">
-<meta property="og:description" content="Housing, transit, budget and pension plans people built and shared. Endorse the ones you'd back, or open one and change it.">
+<meta property="og:description" content="Housing, transit, budget and pension plans people built and shared. Endorse the ones you’d back, or open one and change it.">
 <meta property="og:image" content="https://shapechicago.city/shape/art/og-plans.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,7 +88,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 </header>
 <main id="app" class="sc-main">
   <section id="list">
-    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Simulators › Plans people made</p><h1>Plans people made</h1><p class="sc-lede">Endorse the ones you'd back, or open one and change it.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
+    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Plans people made</p><h1>Plans people made</h1><p class="sc-lede">Endorse the ones you’d back, or open one and change it.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
     <nav class="ptabs" aria-label="Plans people made"><a href="/plans/" aria-current="page">Shared plans</a><a href="/community/">What people picked</a></nav>
 
     <div class="kinds sc-seg" role="radiogroup" aria-label="Which simulator" id="kinds"><button type="button" role="radio" aria-checked="true" data-k="housing">Housing</button><button type="button" role="radio" aria-checked="false" data-k="transit">Transit</button><button type="button" role="radio" aria-checked="false" data-k="budget">Budget</button><button type="button" role="radio" aria-checked="false" data-k="pensions">Pensions</button></div>
@@ -169,7 +169,7 @@ async function one(id){
     const used = new Set([p.tod, p.metra, p.corr, ...Object.values(p.areas)].filter(Boolean));
     const group = (k, h) => { const L = c.filter(x => x.kind === k); return L.length ? '<h3>' + h + '</h3><ul class="pchips">' + L.map(x => '<li class="' + k + '">' + S.esc(x.t) + '</li>').join("") + '</ul>' : ""; };
     const rentLine = P.rent && P.rentno ? [("$" + S.fmt(P.rent)), "median rent in 2041 ($" + S.fmt(P.rentno) + " with no change)"] : null;
-    const K = S.kind(p); document.title = S.nameOf(P) + " · Plans People Made · Shape Chicago";
+    const K = S.kind(p); document.title = S.nameOf(P) + " · Plans people made · Shape Chicago";
     el.innerHTML = '<a class="back" href="#">← All plans</a><div class="det"><div class="dmap">' + S.map(p, G, "big")
       + '<div class="key">' + [...used].sort().map(t => '<span><i style="background:' + COLORS[t] + '"></i>' + TIERN[t] + '</span>').join("") + (used.size ? "" : '<span>No rezoning in this plan</span>') + '</div></div>'
       + '<div class="dside"><div class="dcard"><div class="dtop"><span class="pgr" data-g="' + S.esc(g) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + S.STAR + '"/></svg><i>' + S.esc(g) + '</i></span><div><span class="pkind k-' + K.c + '">' + K.t + '</span><h1>' + S.esc(S.nameOf(P)) + '</h1><p class="psum">' + S.esc(S.title(p)) + '</p><p class="pwho">' + by(P, P.hood && S.AREAS[P.hood] ? S.AREAS[P.hood] : "") + ' · shared ' + S.ago(P.ts) + ' · ' + S.MODE(p.g) + '</p></div></div>'
@@ -181,7 +181,7 @@ async function one(id){
     $("acts").insertBefore(S.endorseBtn(P), $("copy"));
     more("housing", P);
     $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.href); $("copy").textContent = "Copied"; } catch (e) { $("copy").textContent = "Copy failed"; } setTimeout(() => $("copy").textContent = "Copy link", 1800); });
-  } catch (e) { el.innerHTML = '<a class="back" href="#">← All plans</a><div class="empty">' + (e === 404 ? "This plan isn't in the gallery anymore." : "Couldn't load this plan right now. Refresh the page to try again.") + '</div>'; }
+  } catch (e) { el.innerHTML = '<a class="back" href="#">← All plans</a><div class="empty">' + (e === 404 ? "This plan isn’t in the gallery anymore." : "Couldn’t load this plan right now. Refresh the page to try again.") + '</div>'; }
 }
 // one transit, budget or pensions plan
 async function oneSim(k, id){
@@ -192,7 +192,7 @@ async function oneSim(k, id){
     if (!r.ok) throw r.status;
     const P = await r.json(), K = S.SIMS[P.kind]; if (!K || P.kind !== k) throw 404;
     const c = K.chips(P), kd = K.kind(P), nums = K.nums(P);
-    document.title = S.simName(P) + " · Plans People Made · Shape Chicago";
+    document.title = S.simName(P) + " · Plans people made · Shape Chicago";
     el.innerHTML = back + '<div class="det"><div class="dmap">' + K.art(P, G, true) + '<div class="key">' + K.key + '</div></div>'
       + '<div class="dside"><div class="dcard"><div class="dtop"><div><span class="pkind k-' + kd.c + '">' + S.esc(kd.t) + '</span><h1>' + S.esc(S.simName(P)) + '</h1><p class="psum">' + S.esc(K.sum(P)) + '</p><p class="pwho">' + K.label + ' plan · ' + by(P, "") + ' · shared ' + S.ago(P.ts) + '</p></div></div>'
       + '<div class="nums">' + nums.map(n => '<div><b>' + S.esc(n[0]) + '</b><span>' + S.esc(n[1]) + '</span></div>').join("") + '<div><b>' + S.fmt(P.likes) + '</b><span>' + (P.likes === 1 ? "endorsement" : "endorsements") + '</span></div></div>'
@@ -202,13 +202,13 @@ async function oneSim(k, id){
     $("acts").insertBefore(S.simEndorseBtn(P), $("copy"));
     more(k, P);
     $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.href); $("copy").textContent = "Copied"; } catch (e) { $("copy").textContent = "Copy failed"; } setTimeout(() => $("copy").textContent = "Copy link", 1800); });
-  } catch (e) { el.innerHTML = back + '<div class="empty">' + (e === 404 ? "This plan isn't in the gallery anymore." : "Couldn't load this plan right now. Refresh the page to try again.") + '</div>'; }
+  } catch (e) { el.innerHTML = back + '<div class="empty">' + (e === 404 ? "This plan isn’t in the gallery anymore." : "Couldn’t load this plan right now. Refresh the page to try again.") + '</div>'; }
 }
 function route(){
   const id = +(location.hash.match(/^#(\d+)$/) || [])[1] || 0, sm = location.hash.match(/^#(transit|budget|pensions)-(\d+)$/);
   $("list").hidden = !!(id || sm); $("one").hidden = !(id || sm);
   if (sm){ kind = sm[1]; oneSim(sm[1], +sm[2]); }
-  else if (id) one(id); else { document.title = "Plans People Made · Shape Chicago"; list(); }
+  else if (id) one(id); else { document.title = "Plans people made · Shape Chicago"; list(); }
   scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { route(); if (!location.hash) mine(); });

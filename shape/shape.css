@@ -455,9 +455,9 @@ html body main.sc-main.sc-listw > :not(.sc-pghead){max-width:var(--sc-w-list) !i
 html body .sc-pghead{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,340px) !important;gap:36px !important;align-items:center !important;margin:0 0 28px !important;padding:0 !important}
 html body .sc-pghead > div{min-width:0 !important}
 html body .sc-pghead .sc-pgart{width:100% !important;height:auto !important;max-height:220px !important;object-fit:contain !important;justify-self:end !important;display:block !important}
-html body .sc-pghead :is(.sc-trail,.eyebrow){font:500 13.5px/1.4 var(--sc-font) !important;color:var(--sc-mute) !important;margin:0 0 10px !important;letter-spacing:0 !important;text-transform:none !important}
-html body .sc-pghead :is(.sc-trail,.eyebrow) a{color:var(--sc-mute) !important;text-decoration:underline !important;text-decoration-color:var(--sc-line2) !important;text-underline-offset:3px !important}
-html body .sc-pghead :is(.sc-trail,.eyebrow) a:hover{color:var(--sc-navy) !important;text-decoration-color:currentColor !important}
+html body :is(.sc-pghead,.shead,.gt) :is(.sc-trail,.eyebrow){font:500 13.5px/1.4 var(--sc-font) !important;color:var(--sc-mute) !important;margin:0 0 10px !important;letter-spacing:0 !important;text-transform:none !important}
+html body :is(.sc-pghead,.shead,.gt) :is(.sc-trail,.eyebrow) a{color:var(--sc-mute) !important;text-decoration:underline !important;text-decoration-color:var(--sc-line2) !important;text-underline-offset:3px !important}
+html body :is(.sc-pghead,.shead,.gt) :is(.sc-trail,.eyebrow) a:hover{color:var(--sc-navy) !important;text-decoration-color:currentColor !important}
 html body .sc-pghead h1{font:600 40px/1.1 var(--sc-font) !important;letter-spacing:-.025em !important;color:var(--sc-ink) !important;margin:0 0 12px !important;max-width:none !important}
 html body .sc-pghead .sc-lede{font:400 18px/1.5 var(--sc-font) !important;color:var(--sc-ink2) !important;margin:0 !important;max-width:64ch !important}
 html body .sc-pghead .sc-updated{font:400 13px/1.45 var(--sc-font) !important;color:var(--sc-mute) !important;margin:12px 0 0 !important}
@@ -601,7 +601,7 @@ nav.toc ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction
 nav.toc a{display:block;padding:7px 12px;border-radius:10px;text-decoration:none;color:var(--sc-ink2);font:500 14px/1.35 var(--sc-font)}
 nav.toc a:hover{background:rgba(255,255,255,.9);color:var(--sc-ink)}
 nav.toc a.on{background:var(--sc-navy) !important;color:#fff !important}
-.tocsel{display:none;position:sticky;top:var(--sc-head);z-index:5;align-items:center;gap:10px;margin:0 -16px 12px;padding:10px 16px;background:var(--sc-page,#e9f2f7);border-bottom:1px solid var(--sc-line)}
+.tocsel{display:none;position:sticky;top:var(--sc-head);z-index:5;align-items:center;gap:10px;margin:0 -16px 12px;padding:10px 16px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .tocsel label{font:600 13px/1.3 var(--sc-font);color:var(--sc-ink2);white-space:nowrap}
 .tocsel select{flex:1;min-width:0}
 @media (max-width:860px){ main.sc-rail > nav.toc{display:none !important} .tocsel{display:flex} main.sc-rail .sc-body > section{scroll-margin-top:calc(var(--sc-head) + 68px)} }
@@ -664,16 +664,13 @@ html body .involve a{background:#fff !important}
   nav.toc li:has(a.on)::after{background:#e4002b;border-color:#fff;box-shadow:0 0 0 2px #e4002b;transform:scale(1.12)}
   nav.toc a.on{background:transparent !important;color:var(--sc-ink) !important;font-weight:600}
 }
-/* previous / next on Progress: two stops on the same line */
-.pg .pn{position:relative}.pg .pn a{position:relative;z-index:1}
-.pg .pn:has(a + a)::before{content:"";position:absolute;left:30px;right:30px;top:50%;height:5px;margin-top:-2.5px;background:var(--sc-navy)}
 /* pop-ups: the flag's two stripes */
 html body dialog.sc-info,html body dialog.embd{background-image:linear-gradient(#41b6e6 0 4px,transparent 4px 8px,#41b6e6 8px 12px,transparent 12px) !important;background-repeat:no-repeat !important;background-size:100% 12px !important}
 html body dialog.sc-info > header{padding-top:24px !important}
 /* anything that opens: the flag's star, which turns when it does */
-html :is(main,dialog) summary{list-style:none}html :is(main,dialog) summary::-webkit-details-marker{display:none}
-html :is(main,dialog) summary::before{content:"";display:inline-block;flex:none;width:12px;height:12px;margin-right:8px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-:is(main,dialog) details[open] > summary::before{transform:rotate(120deg) scale(1.15)}
+html :is(main,dialog,.rc,.more) summary{list-style:none}html :is(main,dialog,.rc,.more) summary::-webkit-details-marker{display:none}
+html :is(main,dialog,.rc,.more) > summary::before,html :is(main,dialog,.rc) summary::before{content:"";display:inline-block;flex:none;width:12px;height:12px;margin-right:8px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+:is(main,dialog,.rc,.more) details[open] > summary::before,details.more[open] > summary::before{transform:rotate(120deg) scale(1.15)}
 @media (prefers-reduced-motion:reduce){ html :is(main,dialog) summary::before,nav.toc li::after{transition:none} }
 @media print{ .sc-row{display:none !important} }
 
@@ -686,8 +683,8 @@ html body main:has(> .sc-pghead,> .lhead,> .wtop,> * > .sc-pghead,> * > * > .sc-
    easing out over the first two screens, and deepening again toward the skyline above the footer */
 html body:has(footer.sc-foot):not(.emb,.feedback){background:linear-gradient(#a9d3e8,#b9dbec 260px,#cde5f1 620px,#deedf5 1150px,#e6f1f7 1800px,#e6f1f7 max(1800px,calc(100% - 1500px)),#cfe7f2 calc(100% - 420px)) no-repeat,#e6f1f7}
 html body .below{background:linear-gradient(#cde5f1,#deedf5 500px,#e6f1f7 1100px,#e6f1f7 max(1100px,calc(100% - 900px)),#cfe7f2 calc(100% - 380px))}
-html body .sc-pghead :is(.sc-trail,.eyebrow,.sc-updated),html body .sc-pghead :is(.sc-trail,.eyebrow) a{color:#2f4350 !important}
-html body .sc-pghead :is(.sc-trail,.eyebrow) a{text-decoration-color:#6f97ad !important}html body .sc-pghead .sc-lede{color:#22313b !important}
+html body :is(.sc-pghead,.shead,.gt) :is(.sc-trail,.eyebrow,.sc-updated),html body :is(.sc-pghead,.shead,.gt) :is(.sc-trail,.eyebrow) a{color:#2f4350 !important}
+html body :is(.sc-pghead,.shead,.gt) :is(.sc-trail,.eyebrow) a{text-decoration-color:#6f97ad !important}html body .sc-pghead .sc-lede{color:#22313b !important}
 html body .sc-row{background:none}
 html body:has(#below):has(footer.sc-foot){background:#cfe7f2}
 html body footer.sc-foot{background:#17375e !important;border-top:0 !important;color:#c3d5e6 !important}
@@ -715,3 +712,11 @@ html body main .sc-beat .btx h2{font:600 24px/1.22 var(--sc-font) !important;let
 @media (max-width:900px){ html body main .sc-beat{grid-template-columns:minmax(0,1fr);gap:16px} }
 @media (max-width:760px){ html body main .sc-beat .btx h2{font-size:21px !important} }
 .sc-vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0 !important}
+
+/* WORD WRAP: no line that holds a single leftover word */
+main :is(p,li,dd,figcaption,small,.cap,.note,.sc-lede,.sc-updated){text-wrap:pretty}
+main :is(h1,h2,h3){text-wrap:balance}
+/* an (i) stays on the line of the word before it */
+.lv h3:has(> .ib){padding-right:27px}.lv h3 > .ib{margin-right:-27px !important}
+@media (max-width:640px){.pg .pn > span:empty{display:none}}
+

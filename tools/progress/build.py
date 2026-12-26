@@ -49,11 +49,11 @@ except Exception: pass
 ROOM_BIN = None   # filled from ROOM_FILLS below
 # empty-lot room by ward, in wards.json order, as the five map classes (0 = under 500 ... 4 = 4,000+)
 ROOM_CLASS = None
-PROJ = [('The 78', 10000, 0, 'Under way', 'Fire stadium broke ground Mar. 3, 2026, to open for the 2028-29 season; no date yet for homes', 'Chicago Sun-Times', 'Mar. 3, 2026', 'https://chicago.suntimes.com/real-estate/2026/03/03/chicago-fire-football-club-breaks-ground-650-million-stadium-78'),
+PROJ = [('The 78', 10000, 0, 'Under way', 'Fire stadium broke ground Mar. 3, 2026, to open for the 2028–29 season; no date yet for homes', 'Chicago Sun-Times', 'Mar. 3, 2026', 'https://chicago.suntimes.com/real-estate/2026/03/03/chicago-fire-football-club-breaks-ground-650-million-stadium-78'),
         ('1901 Project', 9463, 0, 'Under way', 'Construction began summer 2026 with a music hall due in 2028. The zoning allows 9,463 homes around the United Center; no date yet for them. <a href="https://gisapps.chicago.gov/gisimages/zoning_pds/PD522.pdf" target="_blank" rel="noopener">City zoning file</a>', 'Chicago Sun-Times', 'Sept. 18, 2026', 'https://chicago.suntimes.com/real-estate/2026/09/18/music-venue-expected-to-be-centerpiece-of-7-billion-development-project-near-united-center'),
         ('Bronzeville Lakefront', 6800, 0, 'Planning', 'On Nov. 12, 2026 the owners and Capri Investment Group pitched a $10 billion plan around a domed 75,000-seat Bears stadium, with 5,000+ homes on and near the site. An updated infrastructure plan was due to the city Dec. 14. The Bears declined to comment. The picture shows the plan the city approved, without a stadium', 'Chicago Sun-Times', 'Nov. 12, 2026', 'https://chicago.suntimes.com/bears-stadium/2026/11/12/michael-reese-hospital-developers-10-billion-stadium-bears'),
         ('Cabrini-Green (Chicago Housing Authority)', 4080, 0, 'Planning', 'Final plan presented Oct. 2026: about 4,100 homes on 16 sites; rezoning comes next, no date yet for developers', 'Chicago YIMBY', 'Oct. 10, 2026', 'https://chicagoyimby.com/2026/10/city-presents-final-version-of-cabrini-now-framework-plan.html'),
-        ('Foundry Park', 3737, 0, 'Under way', 'Broke ground Oct. 21, 2026. The first tower crane permit came in Dec., for an eight-story building with 252 homes. Council approved its $201.6M property-tax subsidy (TIF) in the fall', 'Chicago YIMBY', 'Dec. 12, 2026', 'https://chicagoyimby.com/2026/12/foundry-park-forges-ahead-with-its-first-tower-crane-permit.html'),
+        ('Foundry Park', 3737, 0, 'Under way', 'Broke ground Oct. 21, 2026. The first tower crane permit came in December, for an eight-story building with 252 homes. Council approved its $201.6M property-tax subsidy (TIF) in the fall', 'Chicago YIMBY', 'Dec. 12, 2026', 'https://chicagoyimby.com/2026/12/foundry-park-forges-ahead-with-its-first-tower-crane-permit.html'),
         ('North Union', 2656, 649, 'Partly built', '920 N. Wells (238 homes) and 868 N. Wells (411) are finished. A permit issued Dec. 9, 2026 lets work restart on 220 W. Chestnut, with 80 homes', 'Chicago YIMBY', 'Dec. 11, 2026', 'https://chicagoyimby.com/2026/12/north-unions-220-west-chestnut-lands-its-construction-permit.html'),
         ('Halsted Pointe', 2650, 0, 'Under way', 'The first of six buildings, 46 stories with 464 homes, is going up at 931 N. Halsted, due in 2028. The developer, Onni, showed a new design for the rest on Nov. 19, 2026 and expects to finish in 2033', 'Chicago Sun-Times', 'Nov. 20, 2026', 'https://chicago.suntimes.com/real-estate/2026/11/20/towers-redesigned-onni-group-developer-exhibits-fresh-plan-goose-island'),
         ('Halsted Landing', 2451, 0, 'Stalled', 'Also by Onni. The Zoning Committee passed it July 15, 2025, but the full City Council put off its vote and hasn’t taken it up since. Universal has a 10-year deal to use part of the site. <a href="https://gisapps.chicago.gov/gisimages/zoning_pds/PD1399.pdf" target="_blank" rel="noopener">City zoning file</a>', 'Chicago Sun-Times', 'Nov. 20, 2026', 'https://chicago.suntimes.com/real-estate/2026/11/20/towers-redesigned-onni-group-developer-exhibits-fresh-plan-goose-island'),
@@ -155,7 +155,7 @@ def goal(title, text, label=None, url=None, none=False):
     return f'<section class="card pad goalc"><span class="tag">The official goal</span><h2>{title}</h2>{more("What it says", '<p class="sub">' + text + link + '</p>')}</section>'
 
 def tiles(items, cols=4):
-    return f'<section class="strip c{cols}">' + ''.join(f'<div class="card tile"><b>{b}</b><span>{s}</span></div>' for b, s in items) + '</section>'
+    return f'<section class="strip c{cols}">' + ''.join((f'<a class="card tile" href="{u[0]}"><b>{b}</b><span>{s} ›</span></a>' if u else f'<div class="card tile"><b>{b}</b><span>{s}</span></div>') for b, s, *u in items) + '</section>'
 EMB, PINFO = {}, {}   # embeddable cards (id -> section, title, html) and each section's dates and sources, for /embed/
 def card(title, cap, body, cls='', emb=None):
     # title: the chart's name, or (name, finding). The finding is the heading readers see; the name lists the chart on /press/ (owner, Dec. 25, 2026: say what the numbers mean)
@@ -552,7 +552,7 @@ def rents():
     rh = ['January', 'Typical asking rent', 'In 2026 dollars']; rr = [[str(y), money(R[y]), money(round(real[y]))] for y in ys]
     b1 = beat(('Typical asking rent each January', f'Rent is up {up}% since 2019, or about {upr}% after inflation'), f'Most of the increase is prices rising everywhere. Switch the chart to 2026 dollars and rent today is about {abs(upr)}% {"higher" if upr >= 0 else "lower"} than in 2019.',
               toggle(('As advertised', rb([R[y] for y in ys], f'Typical asking rent each January, 2019 to 2026, as advertised: {money(R[2019])} in 2019 rising to {money(R[ys[-1]])} in {ys[-1]}.')),
-                     ('In 2026 dollars', rb([round(real[y]) for y in ys], f'Typical asking rent each January in 2026 dollars: {money(round(real[2019]))} in 2019, dipping in 2021 and reaching {money(round(real[ys[-1]]))} in {ys[-1]}.'))))
+                     ('In 2026 dollars', rb([round(real[y]) for y in ys], f'Typical asking rent each January in 2026 dollars: {money(round(real[2019]))} in 2019, dipping in 2021 and reaching {money(round(real[ys[-1]]))} in {ys[-1]}.'))) + '<p class="cap">Each bar is the asking rent that January.</p>')
     SR = SALE_ROWS(SL) if SL else None; big = max(SR, key=lambda q: int(re.sub('[^0-9]', '', q[3]) or 0)) if SR else None
     sr = SR or [['House', '$230,000', '$320,000', '<b>+39%</b>'], ['Condo', '$260,000', '$329,000', '<b>+27%</b>'], ['2- to 6-flat', '$275,000', '$450,000', '<b>+64%</b>']]
     sh = ['', '2019', '2025', 'Change']; n_ = {'House': 'Houses', 'Condo': 'Condos', '2- to 6-flat': 'Small apartment buildings'}
@@ -958,11 +958,12 @@ DECISIONS = [
    'name': 'The city election', 'card': 'Mayor, all 50 City Council seats and three citywide questions are on the Feb. 23 ballot',
    'h1': 'Chicago votes on Feb. 23 for mayor, city clerk, city treasurer, all 50 City Council seats and police district councils.',
    'who': 'Any registered Chicago voter. If no one gets more than half the votes for mayor or for a Council seat, the top two meet in a runoff on April 6.',
-   'tiles': [('14', 'people running for mayor'), ('35 of 50', 'wards where more than one person is running'), ('3', 'questions every voter gets'), ('April 6', 'runoff, if no one gets more than half')],
+   'tiles': [('14', 'people running for mayor', '/mayor/'), ('35 of 50', 'wards where more than one person is running'), ('3', 'questions every voter gets'), ('April 6', 'runoff, if no one gets more than half')],
    'sides': [('Three questions for the whole city', ['Whether to build a monument to Chicago’s music and arts', 'Whether the City Council should have its own lawyers, separate from the Mayor’s', 'Whether the city should hold back money from sister agencies over debts their employees owe']),
              ('Questions in some wards and precincts', ['Bus rapid transit on Western Avenue (26th Ward)', 'Ranked-choice voting (30th and 40th wards)', 'How DuSable Lake Shore Drive gets rebuilt (43rd, 44th, 46th and 48th wards)', 'Public money for a Bears stadium (one precinct in the 7th Ward)', 'A lakefront high-rise and beach barriers in Edgewater (some 48th Ward precincts)'])],
    'dates': [('2026-10-26', 'Oct. 26', 'Last day for candidates to file'), ('2027-01-21', 'Jan. 21', 'Early voting opens downtown'), ('2027-01-26', 'Jan. 26', 'Last day for regular voter registration'), ('2027-02-08', 'Feb. 8', 'Early voting opens in all 50 wards'), ('2027-02-18', 'Feb. 18', 'Last day to apply for a mail ballot'), ('2027-02-23', 'Feb. 23', 'Election Day. Polls are open 6 a.m. to 7 p.m.'), ('2027-04-06', 'April 6', 'Runoff election')],
-   'weigh': [('Compare the candidates for mayor', '/mayor/', 'Background, record, plans and backers of all 14'), ('Find where to vote', '/mayor/#vote', 'The nearest early voting site, and the board’s lookup for your own polling place'), ('See your alderperson’s record', '/wards/', 'Votes, zoning changes and street money in your ward')],
+   'promo': ('The race for mayor', 'Fourteen people want the job. See who they are, what they’d do and who’s behind them.', [('Meet the candidates', '/mayor/#who'), ('Compare them', '/mayor/#compare')], 'mayor.webp'),
+   'weigh': [('Follow the campaign money', '/mayor/#flow', 'Who gave to whom, and who deals with City Hall'), ('Find where to vote', '/mayor/#vote', 'The nearest early voting site, and the board’s lookup for your own polling place'), ('See your alderperson’s record', '/wards/', 'Votes, zoning changes and street money in your ward')],
    'sources': [src('Chicago Board of Elections: 2027 election calendar', 'https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-08/2027%20Election%20Calendar-REV%2001-ADOPTED%2007-28-2026%20typo%20corrected.pdf'), src('Chicago Board of Elections: candidates and questions in ballot order, Dec. 22, 2026', 'https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf'), src('Chicago Board of Elections', 'https://chicagoelections.gov/')],
    'note': 'Dates, hours and ballot questions come from the Chicago Board of Elections. Challenges to some candidates were still being decided when this was checked, so names can come off the ballot. Questions are shortened here; the full wording is in the Board’s list. After the regular deadline you can still register and vote in person during grace-period registration.'},
   {'slug': 'state-housing-bill', 'vote': '2027-01-13', 'what': 'Session ends', 'mon': 'JAN', 'd': '13', 'checked': 'Dec. 25, 2026',
@@ -1029,9 +1030,10 @@ def decision(D):
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in D['dates'] if (iso < TODAY) == past)
     sides = ''.join(f'<section class="card pad"><h2>{t}</h2><ul class="dot">' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></section>' for t, L in D['sides'])
     weigh = ''.join(f'<a class="card wy" href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'><b>{t} ›</b><span>{x}</span></a>' for t, u, x in D['weigh'])
-    body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/decisions/">Decisions coming up</a></p><h1>{D["name"]}</h1>'
+    body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/decisions/">Decisions</a></p><h1>{D["name"]}</h1>'
             f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: {D["done"] if D.get("done") else ('<span data-until="' + D["vote"] + '"></span>') if D["vote"] else "no date set"} · checked {D["checked"]}</p></div>{art("decisions")}</div>'
             + tiles(D['tiles'], cols=len(D['tiles']))
+            + (story.nxt(*D['promo']) if D.get('promo') else '')
             + f'<div class="strip c{len(D['sides'])}">{sides}</div>'
             + card('Where it stands', '', tline(D) + (more('Every date so far', f'<ol class="dl">{li(True)}</ol>') if len([1 for x in D['dates'] if x[0] < TODAY]) > 3 else ''))
             + f'<section class="blk"><h2>How to weigh in</h2><div class="strip c3">{weigh}</div></section>'
@@ -1057,11 +1059,12 @@ def decisions_index():
     grid = lambda L: f'<div class="strip c{3 if len(L) % 3 == 0 or len(L) == 1 else 2}">' + ''.join(map(dmini, L)) + '</div>'
     M = meetings(); rows = ''.join(f'<li data-date="{iso}"><b>{d}</b><span>{h}</span><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{a}</span></li>' for iso, d, h, n, a, u in M[:14])
     cards = (dwide(dated[0]) if dated else '') + (f'<section class="blk"><h2>After that</h2>{grid(dated[1:])}</section>' if dated[1:] else '') + (f'<section class="blk"><h2>Waiting for a vote date</h2>{grid(wait)}</section>' if wait else '')
-    cards += (card('Meetings where it happens', 'Anyone can watch, speak or send a comment.', f'<ul class="mtg">{rows}</ul><p class="fine"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
+    cards += ''.join(story.nxt(*D['promo']) for D in opn if D.get('promo') and D['vote'] >= TODAY)
+    cards += (card('Meetings where it happens', 'Anyone can watch, speak or send a comment.', f'<ul class="mtg">{rows}</ul><p class="fine mtl"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
     cards += (f'<section class="blk"><h2>Decided</h2>{grid(shut)}</section>' if shut else '')
     n = {1: 'One vote', 2: 'Two votes', 3: 'Three votes', 4: 'Four votes', 5: 'Five votes', 6: 'Six votes', 7: 'Seven votes', 8: 'Eight votes'}.get(len(opn), f'{len(opn)} votes')
     h1 = f'{n} that will change Chicago, and how to have a say before each one.'
-    body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › Decisions coming up</p><h1>What’s about to be decided?</h1><p class="sc-lede">{h1}</p></div>{art("decisions")}</div>'
+    body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › Decisions</p><h1>What’s about to be decided?</h1><p class="sc-lede">{h1}</p></div>{art("decisions")}</div>'
             f'{cards}<p class="fine note"><a href="/progress/springfield/">Bills in Springfield ›</a></p>')
     return page('decisions', 'Decisions coming up', h1, body)
 def home_dates():

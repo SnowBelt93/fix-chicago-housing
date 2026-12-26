@@ -20,7 +20,7 @@ b2 = [r for r in R if r['zone'].startswith('B2')]; ped = [r for r in R if r['ped
 # ---- the drawing: dots in the city map's units, and the two corners in meters
 W = 300; LON0, LAT1 = -87.945, 42.03; K = math.cos(math.radians(41.85)); SC = W / ((-87.52 - LON0) * K); XY = lambda lon, lat: (round((lon - LON0) * K * SC, 2), round((LAT1 - lat) * SC, 2))
 rc = {id(r): i for i, r in enumerate(sc)}; rp = {id(r): i for i, r in enumerate(sp)}
-nice = lambda a: re.sub(r'\b(\d*)([A-Z]+)\b', lambda m: m[1] + (m[2].lower() if m[1] else m[2] if m[2] in 'NSEW' else m[2].title()), a).replace(' Ave', ' Ave.').replace(' St', ' St.').replace(' Rd', ' Rd.').replace(' Blvd', ' Blvd.').replace(' Dr', ' Dr.').replace(' Pl', ' Pl.') if a else a
+nice = lambda a: re.sub(r'(?<=\d )([NSEW])(?= )', r'\1.', re.sub(r'\b(\d*)([A-Z]+)\b', lambda m: m[1] + (m[2].lower() if m[1] else m[2] if m[2] in 'NSEW' else m[2].title()), a).replace(' Ave', ' Ave.').replace(' St', ' St.').replace(' Rd', ' Rd.').replace(' Blvd', ' Blvd.').replace(' Dr', ' Dr.').replace(' Pl', ' Pl.')) if a else a
 def nice(a):
     p = a.split(); q = [x if x in ('N', 'S', 'E', 'W') else x.lower() if x[:1].isdigit() else x.title() for x in p]
     if q[-1] in ('Ave', 'St', 'Rd', 'Blvd', 'Dr', 'Pl', 'Ct', 'Pkwy'): q[-1] += '.'

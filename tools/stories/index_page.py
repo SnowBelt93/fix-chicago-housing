@@ -33,6 +33,7 @@ open(P('stories', 'index.html'), 'w').write(f'''<!doctype html>
 .sit i{{font-style:normal;font-weight:600;color:var(--sc-navy);margin-top:auto;padding-top:4px}}
 .si.top1{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
 .si.top1 .sip{{aspect-ratio:auto;min-height:340px}} .si.top1 .sit{{justify-content:center;padding:32px}} .si.top1 .sit b{{font-size:34px;line-height:1.08}} .si.top1 .sit > span{{font-size:18px}} .si.top1 .sit i{{margin-top:6px}}
+@media (min-width:761px){{.si:last-child:nth-child(even):not(.top1){{grid-column:1/-1;flex-direction:row}}.si:last-child:nth-child(even):not(.top1) .sip{{flex:0 0 calc(50% - 8px);aspect-ratio:16/8}}.si:last-child:nth-child(even):not(.top1) .sit{{justify-content:center;padding:24px 28px}}.si:last-child:nth-child(even):not(.top1) .sit i{{margin-top:0}}}}
 @media (max-width:760px){{.sis,.si.top1{{grid-template-columns:minmax(0,1fr)}}.si.top1 .sip{{min-height:0;aspect-ratio:16/9}}.si.top1 .sit{{padding:20px 22px 24px}}.si.top1 .sit b{{font-size:26px}}}}
 </style>
 </head>

@@ -154,6 +154,11 @@ for f in glob.glob(os.path.join(RAW, 'wards', 'ord', '*.json')):
 print('zoning changes placed', len(Z), dict(miss), collections.Counter(z['k'] for z in Z))
 
 # ---- alderpeople and their votes
+NICK = {26: 'Fuentes, Jessie', 27: 'Burnett, Walter “Red”', 33: 'Rodríguez Sánchez, Rossana', 34: 'Conway, Bill'}   # the names they go by
+def shown(w, n):      # the city's list says "Cardona, Jr., Felix" and "Lee, Nicole T."
+    if w in NICK: return NICK[w]
+    n = re.sub(r'^([^,]+),\s*(Jr|Sr|II|III)\.?,\s*', lambda m: f"{m[1]} {m[2]}{'.' if m[2] in ('Jr', 'Sr') else ''}, ", n)
+    return re.sub(r'(,\s*\S+)\s+[A-Z]\.?$', r'\1', n)
 norm_name = lambda n: re.sub(r'[^a-z]', '', n.lower().split(',')[0])
 ALD = {}
 for r in csv.DictReader(open(os.path.join(RAW, 'wards', 'ward_offices.csv'), encoding='utf-8-sig')):
@@ -203,7 +208,7 @@ for w in range(1, 51):
             z['by'] = any(norm_name(x) == nm for x in sp) or None
     term = [z for z in zz if z['d'] >= '2023-05-15']
     cnt = lambda L, k: sum(1 for z in L if z['k'] == k)
-    wards.append({'w': w, 'ald': a, 'votes': [[v['rec'], v['by'].get(nm)] for v in votes],
+    wards.append({'w': w, 'ald': {**a, 'name': shown(w, a['name'])}, 'votes': [[v['rec'], v['by'].get(nm)] for v in votes],
                   'term': {k: cnt(term, k) for k in ('up', 'down', 'pd', 'same', 'other')}, 'termHomes': sum(z['h'] or 0 for z in term if z['k'] in ('up', 'pd')),
                   'all': {k: cnt(zz, k) for k in ('up', 'down', 'pd', 'same', 'other')}, 'permits': PW.get(w), 'z': zz[:60]})
 json.dump({'votes': [{k: v[k] for k in ('rec', 'id', 't', 'yes', 'eff', 'd', 'tally')} for v in votes], 'wards': wards,

@@ -64,8 +64,9 @@ for w in WD["wards"]:
     nm = (w.get("ald") or {}).get("name") or ""
     if "," not in nm: continue
     last, first = [x.strip() for x in nm.split(",", 1)]
-    first = first.split()[0]
-    ALD.append((re.compile(r"\b(?:" + re.escape(first) + r"\s+(?:[A-Z]\.\s+)?" + re.escape(last) + r"|(?:Ald\.|Alder(?:person|man|woman))\s+(?:[A-Z][\w.'-]+\s+)?" + re.escape(last) + r")\b"), w["w"]))
+    first = first.split()[0]; last = re.sub(r'\s+(?:Jr|Sr)\.?$', '', last)
+    esc = lambda s: re.sub(r"(?:\\?[ -])", "[ -]", re.escape(s)).replace("í", "[íi]").replace("á", "[áa]")   # "Rodriguez-Sanchez" and "Rodríguez Sánchez" are one person
+    ALD.append((re.compile(r"\b(?:" + esc(first) + r"\s+(?:[A-Z]\.\s+)?" + esc(last) + r"|(?:Ald\.|Alder(?:person|man|woman))\s+(?:[A-Z][\w.'-]+\s+)?" + esc(last) + r")\b(?!-\w)"), w["w"]))
 
 ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 WARD_RE = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)\s+[Ww]ard|[Ww]ard\s+(\d{1,2}))\b")

@@ -5,7 +5,7 @@
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grants and help · Shape Chicago</title>
-<meta name="description" content="Answer a few questions and see the city, county, state and federal housing programs you might qualify for in Chicago, with what each pays, when it's open and where to apply. Nothing you type leaves your browser.">
+<meta name="description" content="Answer a few questions and see the city, county, state and federal housing programs you might qualify for in Chicago, with what each pays, when it’s open and where to apply. Nothing you type leaves your browser.">
 <meta property="og:image" content="https://shapechicago.city/shape/art/og-grants.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -122,7 +122,7 @@ details.no .prog{opacity:.75}
 <nav class="sc-atabs" data-atabs aria-label="Your address"></nav>
 <div class="sc-pghead"><div>
 <h1 id="ttl">Find money and help in Chicago</h1>
-<p class="sc-lede">A few questions, and you'll see what you might qualify for, what it pays and where to apply.</p>
+<p class="sc-lede">A few questions, and you’ll see what you might qualify for, what it pays and where to apply.</p>
 <p class="sc-updated">Nothing you type leaves this page. No account. Programs you star stay in this browser.</p>
 </div><img class="sc-pgart" src="/shape/art/grants.webp" width="1203" height="378" alt="" decoding="async"></div>
 
@@ -162,14 +162,14 @@ details.no .prog{opacity:.75}
     <label for="units" class="lab" style="font-weight:500;margin-top:6px">Homes in the building</label>
     <select id="units"><option value="">Choose</option><option value="1">1</option><option value="2">2 to 4</option><option value="5">5 or more</option></select>
   </fieldset>
-  <fieldset class="checks" id="buyq"><label><input type="checkbox" id="first"> I haven't owned a home in the last three years</label></fieldset>
+  <fieldset class="checks" id="buyq"><label><input type="checkbox" id="first"> I haven’t owned a home in the last three years</label></fieldset>
   </div>
-  <p class="note"><span id="limYr">Income limits use HUD's current income limits for the Chicago area.</span> <span>Programs check your papers themselves; this only points you to the right ones.</span></p>
+  <p class="note"><span id="limYr">Income limits use HUD’s current income limits for the Chicago area.</span> <span>Programs check your papers themselves; this only points you to the right ones.</span></p>
 </form>
 
 <section aria-live="polite">
-  <div id="out"><p class="empty">Pick what you're working on to see programs.</p></div>
-  <div class="warn"><b>Watch for grant scams.</b> Real programs never charge a fee to apply. If someone calls about a grant you didn't apply for, hang up and call 311.</div>
+  <div id="out"><p class="empty">Pick what you’re working on to see programs.</p></div>
+  <div class="warn"><b>Watch for grant scams.</b> Real programs never charge a fee to apply. If someone calls about a grant you didn’t apply for, hang up and call 311.</div>
   <p class="note" id="checkedNote" style="margin-top:14px"></p>
 </section>
 </div>
@@ -218,7 +218,7 @@ function check(rule, A){
   }
   if (k === "income"){ if (A.inc == null) return [1, `Household income ${money(v)} or less`]; return A.inc <= v ? [2, `Household income ${money(v)} or less`] : [0, `Household income over ${money(v)}`]; }
   if (k === "liheap"){
-    if (!A.n || A.inc == null) return [1, "Income under the state's energy-help limit for your household size"];
+    if (!A.n || A.inc == null) return [1, "Income under the state’s energy-help limit for your household size"];
     const t = DATA.liheap.by, m = A.n <= t.length ? t[A.n - 1] : t[t.length - 1] + (A.n - t.length) * (t[1] - t[0]);
     return A.inc / 12 <= m ? [2, `Monthly income under ${money(m)} for ${A.n} ${A.n > 1 ? "people" : "person"}`] : [0, `Monthly income over ${money(m)}, the limit for ${A.n} ${A.n > 1 ? "people" : "person"}`];
   }
@@ -254,7 +254,7 @@ function card(p, res, s){
   const src = (p.src || []).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ");
   const ok = res.filter(r => r[0] === 2).map(r => r[1]), mb = res.filter(r => r[0] === 1).map(r => r[1]), no = res.filter(r => r[0] === 0).map(r => r[1]);
   const spans = (L, sep) => L.map(x => `<span>${esc(x)}</span>`).join(sep);   // one text node per reason, so translations match whole phrases
-  const one = s === 0 ? `<p class="one n"><b>Doesn't fit:</b> ${spans(no, "; ")}</p>` : s === 1 ? `<p class="one m"><b>To check:</b> ${spans(mb, "; ")}</p>` : ok.length ? `<p class="one y"><b>Fits:</b> ${spans(ok.slice(0, 3), " · ")}</p>` : "";
+  const one = s === 0 ? `<p class="one n"><b>Doesn’t fit:</b> ${spans(no, "; ")}</p>` : s === 1 ? `<p class="one m"><b>To check:</b> ${spans(mb, "; ")}</p>` : ok.length ? `<p class="one y"><b>Fits:</b> ${spans(ok.slice(0, 3), " · ")}</p>` : "";
   const on = LIST.has(p.id), open = OPENED.has(p.id);
   return `<article class="prog${on ? " starred" : ""}" data-id="${esc(p.id)}"><div class="top"><button type="button" class="star" data-star="${esc(p.id)}" aria-pressed="${on}" title="${on ? "Remove from my list" : "Add to my list"}" aria-label="${on ? "Remove from my list" : "Add to my list"}: ${esc(p.name)}">${on ? "★" : "☆"}</button>
     <div><p class="amt">${esc(p.short || p.amount)}</p><h3>${esc(p.name)}</h3><p class="by">${esc(p.by)}</p></div><span class="pill ${st[0]}">${STATUS[st[0]] || ""}</span></div>
@@ -268,7 +268,7 @@ function card(p, res, s){
 const START = [["ihda", "buyer", "For buyers", "z_3flat"], ["ex_home", "owner", "For homeowners", "b_property"], ["ehrp", "owner", "For homeowners", "coach_house"], ["liheap", "renter", "For renters and homeowners", "b_savings"], ["cha_wait", "renter", "For renters", "z_6flat"], ["nof", "business", "For storefronts", "b_sales"]];
 function starts(){
   const L = START.map(([id, r, who, art]) => [DATA.programs.find(p => p.id === id), r, who, art]).filter(([p]) => p && ["open", "rolling", "waitlist"].includes(p.status[0]));
-  return `<section><h2 class="sth">Good places to start</h2><p class="empty">Open when we last checked. Pick one, or choose what you're working on to see every program.</p><div class="starts">` + L.map(([p, r, who, art]) => `<button type="button" class="start" data-start="${r}|${esc(p.id)}"><img src="/shape/art/icons/${art}.webp" alt="" loading="lazy" width="150" height="150"><b>${esc(p.short || p.amount)}</b><span>${esc(p.name)}</span><span class="w">${who}</span><span class="g">See if it fits ›</span></button>`).join("") + `</div></section>`;
+  return `<section><h2 class="sth">Good places to start</h2><p class="empty">Open when we last checked. Pick one, or choose what you’re working on to see every program.</p><div class="starts">` + L.map(([p, r, who, art]) => `<button type="button" class="start" data-start="${r}|${esc(p.id)}"><img src="/shape/art/icons/${art}.webp" alt="" loading="lazy" width="150" height="150"><b>${esc(p.short || p.amount)}</b><span>${esc(p.name)}</span><span class="w">${who}</span><span class="g">See if it fits ›</span></button>`).join("") + `</div></section>`;
 }
 function render(){
   const A = answers(), roles = [...SEL], has = r => SEL.has(r);
@@ -292,10 +292,10 @@ function render(){
   const sumMax = yes.filter(x => x.p.max && x.p.status[0] !== "closed" && ["grant", "forgivable"].includes(x.p.form)).reduce((t, x) => t + x.p.max, 0);
   let h = listBar() + filterBar();
   h += `<div class="sum"><h2>${yes.length} likely fit${yes.length === 1 ? "s" : ""}</h2><span>${may.length ? `<span>${may.length} more to check</span> · ` : ""}<span>${all} programs ${ONLYLIST ? "on your list" : "checked"}</span></span></div>`;
-  h += sumMax ? `<p class="total">Grants you likely fit list up to <b>${money(sumMax)}</b> between them. Some can't be combined; each program decides.</p>` : `<p class="total"></p>`;
+  h += sumMax ? `<p class="total">Grants you likely fit list up to <b>${money(sumMax)}</b> between them. Some can’t be combined; each program decides.</p>` : `<p class="total"></p>`;
   h += yes.map(x => card(x.p, x.res, x.s)).join("") || '<p class="empty">Nothing fits every answer yet. Check the ones below.</p>';
   if (may.length) h += `<p class="grp">Might fit: one more thing to check</p>` + may.map(x => card(x.p, x.res, x.s)).join("");
-  if (no.length) h += `<details class="no"><summary>Doesn't fit your answers (${no.length})</summary>${no.map(x => card(x.p, x.res, x.s)).join("")}</details>`;
+  if (no.length) h += `<details class="no"><summary>Doesn’t fit your answers (${no.length})</summary>${no.map(x => card(x.p, x.res, x.s)).join("")}</details>`;
   $("out").innerHTML = h; bindOut(); writeUrl();
   $("gbar").hidden = false; document.body.classList.add("hasbar");
   $("gbarTxt").innerHTML = `<span>${yes.length} likely fit${yes.length === 1 ? "s" : ""}</span>${may.length ? ` · <span>${may.length} more to check</span>` : ""}`;
@@ -355,8 +355,8 @@ async function fetchG(lon, lat){
 (async function(){
   let FLAGS; [DATA, LIM, FLAGS] = await Promise.all([fetch("data/programs.json").then(r => r.json()), fetch("data/limits.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/flags.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
   /* checked every morning by tools/grants/watch.py: an open program whose own page now says it isn't taking applications shows as closed */
-  for (const p of DATA.programs){ const f = FLAGS && FLAGS.programs[p.id]; if (f && f.shut > p.checked && ["open", "rolling"].includes(p.status[0])) p.status = ["closed", "Its own page says it isn't taking applications (seen " + scFmt.date(f.shut) + ")."]; }
-  if (LIM) $("limYr").textContent = `Income limits use HUD's ${LIM.label} for the Chicago area.`;
+  for (const p of DATA.programs){ const f = FLAGS && FLAGS.programs[p.id]; if (f && f.shut > p.checked && ["open", "rolling"].includes(p.status[0])) p.status = ["closed", "Its own page says it isn’t taking applications (seen " + scFmt.date(f.shut) + ")."]; }
+  if (LIM) $("limYr").textContent = `Income limits use HUD’s ${LIM.label} for the Chicago area.`;
   $("checkedNote").innerHTML = `Each program shows when we last read its page. Something wrong or missing? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Tell us</a>.`;
   const setRole = (r, on) => { on ? SEL.add(r) : SEL.delete(r); const b = document.querySelector(`#role [data-r="${r}"]`); b && b.setAttribute("aria-pressed", on); };
   document.querySelectorAll("#role button").forEach(b => b.onclick = () => { setRole(b.dataset.r, !SEL.has(b.dataset.r)); ONLYLIST = false; render(); });

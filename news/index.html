@@ -152,10 +152,10 @@ fetch("data/news.json").then(r => r.json()).then(d => {
   D = d; chips(); render();
   if (!last) $("newOnly").style.display = "none";
   const ok = Object.entries(d.sources).filter(([, n]) => n >= 0).map(([s]) => s);
-  $("srcs").innerHTML = `From the public feeds of ${ok.join(", ")}. Checked every three hours; stories stay for about six weeks. Each summary is the outlet's own short description of its story. Read the full stories at the outlets. Stories are picked by keywords, so a few misses get through.`;
+  $("srcs").innerHTML = `From the public feeds of ${ok.join(", ")}. Checked every three hours; stories stay for about six weeks. Each summary is the outlet’s own short description of its story. Read the full stories at the outlets. Stories are picked by keywords, so a few misses get through.`;
   try { localStorage.setItem("sc-news-seen", d.updated); } catch (e){}
   if (d.updated && window.scFmt) $("upd").textContent = ("Updated " + scFmt.dateTime(d.updated) + ".").replace(/\.\.$/, ".") + " Checked every three hours.";
-}).catch(() => { $("list").innerHTML = `<p class="empty">The news list isn't available right now. Refresh the page in a minute.</p>`; });
+}).catch(() => { $("list").innerHTML = `<p class="empty">The news list isn’t available right now. Refresh the page in a minute.</p>`; });
 </script>
 </body>
 </html>
