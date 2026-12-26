@@ -20,3 +20,13 @@ jobs:
           git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/raw/mayor && git commit -m "Update voting sites" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done; exit 1
+      # the page itself lives on shape-v1: copy the numbers there and write it again
+      - name: Rebuild the race for mayor pages
+        run: |
+          mkdir -p /tmp/mayor && cp tools/raw/mayor/*.json /tmp/mayor/
+          git fetch -q origin shape-v1 && git checkout -q -B shape-v1 origin/shape-v1
+          [ -f tools/mayor/page.py ] || exit 0
+          mkdir -p tools/raw/mayor && cp /tmp/mayor/*.json tools/raw/mayor/ && python3 tools/mayor/page.py
+          git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/raw/mayor mayor && git commit -m "Race for mayor: today's numbers" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin shape-v1 && git push origin HEAD:shape-v1 && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done; exit 1
