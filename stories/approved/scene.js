@@ -1,7 +1,7 @@
 /* The drawing beside the story: one dot per approval. Each step moves the camera and sends the dots somewhere new.
    Shapes and positions come from scene.json (tools/stories/approved_page.py). Without motion each step just appears. */
 (async function(){
-  const $ = i => document.getElementById(i), cv = $("cv"), fig = cv.parentNode, tip = $("tip"), g = cv.getContext("2d"), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tr = s => window.scTr ? window.scTr(s) : s, $ = i => document.getElementById(i), cv = $("cv"), fig = cv.parentNode, tip = $("tip"), g = cv.getContext("2d"), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S = await fetch("scene.json").then(r => r.json()), COL = ["#2b5da0", "#a9c3e6", "#8a97a6", "#c8354a"], LAB = ["New building permitted", "Homes being added to the old building", "Not clear", "Nothing on file"];
   const ring = (p, z) => { const q = new Path2D(); for (let i = 0; i < p.length; i += 2) i ? q.lineTo(p[i], p[i + 1]) : q.moveTo(p[i], p[i + 1]); if (z) q.closePath(); return q; };
   const city = new Path2D(S.city), lake = new Path2D(S.lake), road = new Path2D(S.road), river = new Path2D(S.river), bld = new Path2D(), st = new Path2D(), lot = ring(S.lot, 1);
@@ -55,7 +55,7 @@
       if (near > 0){                                                          // the block around 1300 W. Lake St., in meters
         g.globalAlpha = m * near; const k = cam.s * S.m, X = sx(S.site[0]), Y = sy(S.site[1]); g.setTransform(dpr * k, 0, 0, dpr * k, dpr * X, dpr * Y); g.fillStyle = "#e9edea"; g.fillRect(-2600, -2600, 5200, 5200); g.strokeStyle = "#fff"; g.lineWidth = 15; g.stroke(st); g.fillStyle = "#c9d1d6"; g.fill(bld);
         g.fillStyle = "rgba(200,53,74,.16)"; g.fill(lot); g.lineWidth = 2.4; g.strokeStyle = COL[3]; g.stroke(lot);
-        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = m * clamp(near * 2 - 1); g.textAlign = "center"; g.textBaseline = "middle"; g.font = "500 14px 'Instrument Sans',sans-serif"; const lab = (t, x, y, rot, c, w) => { g.save(); g.translate(X + x * k, Y + y * k); if (rot) g.rotate(-Math.PI / 2); g.lineWidth = 4; g.strokeStyle = "#fff"; g.strokeText(t, 0, 0); g.fillStyle = c || "#59646f"; g.fillText(t, 0, 0); g.restore(); };
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = m * clamp(near * 2 - 1); g.textAlign = "center"; g.textBaseline = "middle"; g.font = "500 14px 'Instrument Sans',sans-serif"; const lab = (t, x, y, rot, c, w) => { t = tr(t); g.save(); g.translate(X + x * k, Y + y * k); if (rot) g.rotate(-Math.PI / 2); g.lineWidth = 4; g.strokeStyle = "#fff"; g.strokeText(t, 0, 0); g.fillStyle = c || "#59646f"; g.fillText(t, 0, 0); g.restore(); };
         lab("W. Lake St.", -120, 31); lab("N. Ada St.", -50, -165, 1); lab("N. Elizabeth St.", 49, -165, 1); g.font = "600 18px 'Instrument Sans',sans-serif"; lab("593 apartments approved", 0, -38, 0, "#a81f35");
       }
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
@@ -65,8 +65,8 @@
       const a = hex(f[3] || q.c), b = hex(q.c), c = `rgb(${a.map((z, i) => Math.round(mix(z, b[i], v))).join()})`; r.at = [x, y, rr, v > .5 ? q.c : f[3] || q.c, o, q.map];
       if (o < .02 || rr < .1) continue; g.globalAlpha = o; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fillStyle = c; g.fill(); if (q.map && rr > 1.5){ g.lineWidth = .8; g.strokeStyle = "#fff"; g.stroke(); } if (r.i === hov){ g.lineWidth = 2; g.strokeStyle = "#1a1d21"; g.stroke(); } }
     g.globalAlpha = clamp((now - t0) / (MS || 1) * 2 - 1); const sm = ph;
-    if (step === "groups") titles.forEach(([x, y, n, t, bw]) => { g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = "#1a1d21"; g.font = `600 ${sm ? 30 : 42}px 'Instrument Sans',sans-serif`; g.fillText(n, x, y + (sm ? 24 : 34)); g.fillStyle = "#444d57"; g.font = `500 ${sm ? 13.5 : 16}px 'Instrument Sans',sans-serif`; g.fillText(sm ? {"New building permitted": "New building", "Homes being added to the old building": "Added to the old one"}[t] || t : t, x, y + (sm ? 41 : 57)); });
-    if (step === "homes") titles.forEach(([x, y, h, a, r]) => { g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#fff"; g.font = `600 ${Math.max(13, r * .42)}px 'Instrument Sans',sans-serif`; g.fillText(h, x, y + r * .02); g.font = `500 ${Math.max(sm ? 10.5 : 12, r * .17)}px 'Instrument Sans',sans-serif`; if (r > (sm ? 40 : 34)) g.fillText(a, x, y + r * .3); });
+    if (step === "groups") titles.forEach(([x, y, n, t, bw]) => { g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = "#1a1d21"; g.font = `600 ${sm ? 30 : 42}px 'Instrument Sans',sans-serif`; g.fillText(n, x, y + (sm ? 24 : 34)); g.fillStyle = "#444d57"; g.font = `500 ${sm ? 13.5 : 16}px 'Instrument Sans',sans-serif`; g.fillText(tr(sm ? {"New building permitted": "New building", "Homes being added to the old building": "Added to the old one"}[t] || t : t), x, y + (sm ? 41 : 57)); });
+    if (step === "homes") titles.forEach(([x, y, h, a, r]) => { g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#fff"; g.font = `600 ${Math.max(13, r * .42)}px 'Instrument Sans',sans-serif`; g.fillText(h, x, y + r * .02); g.font = `500 ${Math.max(sm ? 10.5 : 12, r * .17)}px 'Instrument Sans',sans-serif`; if (r > (sm ? 40 : 34)) g.fillText(tr(a), x, y + r * .3); });
     if (step === "where"){ g.font = `600 ${sm ? 14 : 17}px 'Instrument Sans',sans-serif`; g.textBaseline = "middle"; g.lineJoin = "round"; const L = {"Uptown": 1, "North Center": -1, "Near West Side": -1};
       AREA.forEach(([t, , ax, ay]) => { const d = L[t], X = sx(ax), Y = sy(ay), ex = X + d * (sm ? 46 : 84); g.strokeStyle = "#1a1d21"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(X + d * (sm ? 14 : 24), Y); g.lineTo(ex, Y); g.stroke(); g.textAlign = d > 0 ? "left" : "right"; g.lineWidth = 5; g.strokeStyle = "rgba(255,255,255,.92)"; g.strokeText(t, ex + d * 5, Y); g.fillStyle = "#1a1d21"; g.fillText(t, ex + d * 5, Y); }); }
     g.globalAlpha = 1; if (MS && now - t0 < MS + 260) wake();
@@ -94,4 +94,5 @@
   });
   $("allh").onclick = e => { [...box.children].forEach(c => c.hidden = false); e.target.remove(); };
   document.querySelectorAll(".two2 .sc-seg button").forEach((b, i, B) => b.onclick = () => { B.forEach(x => { x.setAttribute("aria-pressed", x === b); $(x.dataset.v).hidden = x !== b; }); });
+  addEventListener("sc-tr", wake);      // another language: redraw the words on the map
 })();

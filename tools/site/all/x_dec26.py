@@ -49,5 +49,6 @@ R = [
   [r'^Most: (.+)\. Tap a ward to open it\.$', 'Más: [[$1]]. Toca un distrito para abrirlo.', '最多：[[$1]]。点选区打开。', 'Najwięcej: [[$1]]. Dotknij okręgu, by go otworzyć.'],
   [r'^Ward (\d+) \(([\d,]+)\), Ward (\d+) \(([\d,]+)\), Ward (\d+) \(([\d,]+)\)$', 'Distrito $1 ($2), Distrito $3 ($4), Distrito $5 ($6)', '第$1选区（$2）、第$3选区（$4）、第$5选区（$6）', 'okręg $1 ($2), okręg $3 ($4), okręg $5 ($6)'],
   [r'^Passed (\d+–\d+), (.+)\.$', 'Aprobado $1, [[$2]].', '$1通过，[[$2]]。', 'Uchwalone $1, [[$2]].'],
+  [r'^(\d+) of (\d+)$', '$1 de $2', '$2个中的$1个', '$1 z $2'],
   [r'^(\d+) approvals$', '$1 aprobaciones', '$1项批准', '$1 zgód'],
 ]

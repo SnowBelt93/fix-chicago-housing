@@ -164,6 +164,7 @@ Nothing on file. | Nada registrado. | 没有记录。 | Brak wpisu.
 None of the above. It doesn’t mean the plan is dead. It could still be waiting on money or a permit, and a permit under a different address could slip past us. | Nada de lo anterior. No significa que el plan esté muerto. Podría estar esperando dinero o un permiso, y uno con otra dirección se nos podría escapar. | 以上皆无。并不表示方案已终止，可能仍在等资金或许可；用其他地址申请的许可也可能被漏掉。 | Nic z powyższych. Nie znaczy to, że plan upadł. Może czekać na pieniądze lub pozwolenie, a pozwolenie pod innym adresem mogło nam umknąć.
 City Clerk legislation records | registros legislativos de la Secretaría Municipal | 市书记官立法记录 | akta legislacyjne Sekretarza Miasta
 Chicago zoning map | mapa de zonificación de Chicago | 芝加哥分区图 | mapa przeznaczenia terenów w Chicago
+593 apartments approved | 593 apartamentos aprobados | 获批593套公寓 | 593 zatwierdzone mieszkania
 Navy Pier | Navy Pier | 海军码头 | Navy Pier
 What’s about to be decided | Lo que está por decidirse | 即将决定的事 | Co zaraz się rozstrzygnie
 days | días | 天 | dni
