@@ -219,6 +219,8 @@ R += [
   Q('About {#} cents of it came in gifts of $150 or less.', 'Unos {1} centavos vinieron de donaciones de $150 o menos.', '其中约{1}美分来自150美元及以下的捐款。', 'Około {1} centów pochodziło z wpłat do 150 dol.'),
   Q('{#} unions, companies and groups gave to two or more people.', '{1} sindicatos, empresas y grupos dieron a dos o más personas.', '{1}个工会、公司和团体捐给了两人或以上。', '{1} związków, firm i grup wpłaciło dwóm lub więcej osobom.'),
   Q('That’s {}, more than half of what groups gave. The', 'Son {1}, más de la mitad de lo que dieron los grupos. El', '共{1}，占团体捐款的一半以上。', 'To {1}, ponad połowa wpłat grup.'),
+  Q('That’s {}, {#} of what groups gave. The', 'Son {1}, el {2} de lo que dieron los grupos. El', '共{1}，占团体捐款的{2}。', 'To {1}, {2} wpłat grup.'),
+  Q('About {#} of it came in gifts of $150 or less.', 'Cerca de {1} vinieron de donaciones de $150 o menos.', '其中约{1}来自150美元及以下的捐款。', 'Około {1} pochodziło z wpłat do 150 dol.'),
   Q('split {} between three.', 'repartió {1} entre tres.', '把{1}分给了三人。', 'podzielił {1} między trzy osoby.'),
   Q('{#} of the givers also deal with City Hall. They gave at least {}.', '{1} de los donantes también tratan con el Ayuntamiento. Dieron al menos {2}.', '{1}个捐款方也与市政厅有往来，共捐至少{2}。', '{1} darczyńców ma też sprawy z ratuszem. Wpłacili co najmniej {2}.'),
   [r'^All of it is their own money or loans\. (.+)$', 'Todo es dinero propio o préstamos. [[$1]]', '全部是自有资金或贷款。[[$1]]', 'Całość to własne pieniądze lub pożyczki. [[$1]]'],

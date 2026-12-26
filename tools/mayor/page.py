@@ -23,7 +23,9 @@ js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace(
 # ---- who is paying for the campaigns (sums by type of giver, read daily by funds.py)
 FN = next((p for p in (P('tools', 'raw', 'mayor', 'funds.json'), os.path.join(ROOT, '..', 'fch-main', 'tools', 'raw', 'mayor', 'funds.json')) if os.path.exists(p)), None); F = json.load(open(FN))
 def fund(k): c = F['c'][k]; return [c['small'], c['people'], c['union'], c['biz'], c['own'] + c['loan'], c['other'] + c['moved']]      # small gifts, bigger gifts, unions, businesses, own money and loans, politicians and other funds
-assert all(sum(fund(k)) > 0 for k in N) and {k for k in N if F['c'][k]['moved'] > 50000} <= {'quigley'}
+assert all(sum(fund(k)) > 0 for k in N)
+for k in N:
+    if k != 'quigley' and F['c'][k]['moved'] > 50000: print('CHECK: money moved from an earlier fund for', k, F['c'][k]['moved'], '(the note under How we did this names only one person)')
 # Law firms carry their partners' names, so they are counted with the other givers "named after a person or family" and never named (owner: no private people's names)
 FIRM = re.compile(r"\b(law|legal|attorneys?|pllc|llp)\b|& associates\b|^[A-Z]\w+,? (?:[A-Z]\w+ )?(?:&|and) (?!Company|Sons|Wall|Grill)[A-Z]\w+(?: PLLC)?$|kell(e|er)y? (ferraro|postman)|simmons hanly|soucie horner|kovitz shifrin|hughes socol|cozen o|flanagan bilton|mcguirewoods|ice mi+ller|vrdolyak", re.I)
 def firm(o): return o[0] == 'bz' and bool(FIRM.search(o[1])) and not re.search(r'action|association|council|toyota|construction|ashland', o[1], re.I)
@@ -59,11 +61,11 @@ gave = lambda o: sum(v >= 1 for v in o[2].values()); cash = lambda L: sum(sum(o[
 TWO = [o for o in F['orgs'] if gave(o) > 1]; DEAL = [o for o in F['orgs'] if o[1] in HF]; CON = [o for o in DEAL if 'u' in HF[o[1]][0]]
 TOT = sorted(((sum(fund(k)), k) for k in N), reverse=True); ALL = sum(t for t, _ in TOT); SUMS = [sum(five(k)[i] for k in N) for i in range(5)]; groups = SUMS[1] + SUMS[2] + sum(F['c'][k]['other'] for k in N)
 per = lambda v: round(100 * v / ALL); small = sum(F['c'][k]['small'] for k in N) / ALL; top = TOT[0]
-three = max((o for o in TWO if gave(o) == 3), key=lambda o: sum(o[2].values())); share = cash(TWO) / groups; assert .5 < share < .62 and .004 < small < .0074 and SUMS[0] > SUMS[1] > SUMS[2]
+three = max((o for o in TWO if gave(o) == 3), key=lambda o: sum(o[2].values())); share = cash(TWO) / groups      # the daily job rewrites this page, so every sentence has to hold for any numbers
 lnm = lambda k: f'<span translate="no">{e(last(k))}</span>'
 ASK = [('top', 'Who raised the most?', f'{lnm(top[1])} has raised {usd(top[0])}, {"more than the other 13 combined" if 2 * top[0] > ALL else "the most of the 14"}.', 'This counts everything since the 2023 election for mayor, including money some of them raised for other offices.'),
-       ('all', 'Where did it come from?', f'Of every $100, people gave ${per(SUMS[0])}, unions ${per(SUMS[1])} and businesses ${per(SUMS[2])}.', f'About {round(100 * 100 * small / 5) * 5} cents of it came in gifts of $150 or less.'),
-       ('two', 'Who backed more than one?', f'{len(TWO)} unions, companies and groups gave to two or more people.', f'That’s {usd(cash(TWO))}, more than half of what groups gave. The <span translate="no">{e(three[1])}</span> split {usd(sum(three[2].values()))} between three.'),
+       ('all', 'Where did it come from?', f'Of every $100, people gave ${per(SUMS[0])}, unions ${per(SUMS[1])} and businesses ${per(SUMS[2])}.', (f'About {max(5, round(100 * 100 * small / 5) * 5)} cents of it' if small < .0095 else f'About ${100 * small:.2f} of it') + ' came in gifts of $150 or less.'),
+       ('two', 'Who backed more than one?', f'{len(TWO)} unions, companies and groups gave to two or more people.', f'That’s {usd(cash(TWO))}, {"more than half" if share > .5 else f"{round(100 * share)}%"} of what groups gave. The <span translate="no">{e(three[1])}</span> split {usd(sum(three[2].values()))} between three.'),
        ('hall', 'Who deals with City Hall?', f'{len(DEAL)} of the givers also deal with City Hall. They gave at least {usd(cash(DEAL))}.', 'They have a labor contract with the city, get paid by it or have hired lobbyists to work on it. A gift doesn’t prove a favor.')]
 FLOW = js(dict(a=[dict(k=a, h=h, p=p) for a, _, h, p in ASK], f=FROM, r=[[k, last(k), N[k], [round(x) for x in five(k)]] for _, k in TOT], two=part(lambda o: gave(o) > 1), hall=part(lambda o: o[1] in HF)))
 FLOWCARD = f"""<section class="mc fw" id="flow"><div class="ask" role="group" aria-label="Pick a question">{''.join(f'<button type="button" data-a="{a}" aria-pressed="{"true" if i == 0 else "false"}">{q}</button>' for i, (a, q, _, _) in enumerate(ASK))}</div>

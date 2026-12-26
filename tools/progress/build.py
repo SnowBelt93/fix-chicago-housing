@@ -1067,7 +1067,7 @@ def decisions_index():
 def home_dates():
     """The home page's copy of these dates (index.html, between <!--dates--> markers). shape/lead.js picks what to feature from the visitor's date."""
     q = lambda D: {k: v for k, v in dict(d=D['vote'], n=D['name'], c=D['card'], u=D.get('go') or f'/progress/decisions/{D["slug"]}/', p=f'/progress/decisions/{D["slug"]}/', lead=D.get('lead'), big=D.get('big'), last=D.get('last'), cta=D.get('cta')).items() if v}
-    L = sorted([q(D) for D in DECISIONS if not D.get('done') and D['vote'] and D['vote'] >= TODAY], key=lambda x: x['d'])
+    L = sorted([q(D) for D in DECISIONS if not D.get('done') and D['vote']], key=lambda x: x['d'])      # past dates stay in: lead.js skips them, and the daily job must not leave index.html changed
     p = os.path.join(ROOT, 'index.html'); h = open(p, encoding='utf-8').read(); a, b = '<!--dates-->', '<!--/dates-->'
     if a in h:
         t = h[:h.index(a) + len(a)] + '<script>window.SC_DATES=' + json.dumps(L, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';</script>' + h[h.index(b):]
