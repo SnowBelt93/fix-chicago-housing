@@ -3,6 +3,7 @@
 imports nav_for() for the pages it writes. Phones get a single Menu button built from this same markup (shape/shape.js).
 
 Top bar: Simulators ▾, Your address ▾, Progress ▾, Your ward, News, Learn (owner, Nov. 12, 2026).
+Every button keeps its own name on every page, so the tabs never move (owner, Dec. 27, 2026).
 """
 import os, re, sys
 
@@ -27,7 +28,7 @@ def current(path):
     if path.startswith('/stories/'): path = '/stories/'
     return path
 
-def menu(title, items, cur, label=None):
+def menu(title, items, cur):
     here = any(it and it[0] == cur for it in items)
     links, alt = '', False
     for it in items:
@@ -35,15 +36,13 @@ def menu(title, items, cur, label=None):
         href, name = it
         links += f'<a href="{href}"' + (' class="sc-simalt"' if alt else '') + (' aria-current="page"' if href == cur else '') + f'>{name}</a>'
         alt = False
-    btn = (label if (here and label) else title)
     return (f'<div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false"' + (' aria-current="page"' if here else '')
-            + f' data-menu="{title}">{btn}{CHEV}</button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">{title}</span>{links}</div></div>')
+            + f' data-menu="{title}">{title}{CHEV}</button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">{title}</span>{links}</div></div>')
 
 def nav_for(path):
     cur = current(path)
-    sim_name = next((n for it in SIMS if it for h, n in [it] if h == cur), None)
     top = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h == cur else '') + f'>{n}</a>' for h, n in TOP)
-    return ('<nav class="sc-nav" aria-label="Shape Chicago tools">' + menu('Simulators', SIMS, cur, sim_name) + menu('Your address', ADDR, cur) + menu('Progress', PROG, cur)
+    return ('<nav class="sc-nav" aria-label="Shape Chicago tools">' + menu('Simulators', SIMS, cur) + menu('Your address', ADDR, cur) + menu('Progress', PROG, cur)
             + top + '</nav>')
 
 NAV_RE = re.compile(r'<nav class="sc-nav" aria-label="Shape Chicago tools">.*?</nav>', re.S)

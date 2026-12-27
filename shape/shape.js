@@ -499,18 +499,28 @@ window.scMap = {
 
 /* The brand is only a star on narrow headers, so it carries its name for screen readers too. */
 document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("aria-label", "Shape Chicago"));
-/* What the header drops when it runs out of room, always in the same order, so it looks the same from page to page: first the
-   "Not affiliated…" line (html.sc-nofan; the footer's or the tool's own copy, .sc-fanline, says it instead), then the words
-   "Shape Chicago" (class sc-tight, only the star stays), then some air around the tabs (sc-snug). The page tabs are never cut off. */
+/* What the header drops when it runs out of room, always in the same order: first the "Not affiliated…" line (html.sc-nofan; the
+   footer's or the tool's own copy, .sc-fanline, says it instead), then the words "Shape Chicago" (class sc-tight, only the star
+   stays), then some air around the tabs (sc-snug). The page tabs are never cut off.
+   The last two are decided the same way on every page: each one leaves room for the fullest header on the site (Housing and Transit
+   also have Sources and Share), so at any one width the name and the tabs look the same everywhere. */
 (function(){
   function fit(){
-    const H = document.documentElement, heads = [...document.querySelectorAll(".sc-head")]; H.classList.remove("sc-nofan"); heads.forEach(h => h.classList.remove("sc-tight", "sc-snug"));
+    const H = document.documentElement, heads = [...document.querySelectorAll(".sc-head")];
     heads.forEach(h => {
-      const b = h.querySelector(".sc-brand span"), r = h.querySelector(".sc-r"), n = h.querySelector(".sc-nav");
-      const full = () => b && r && r.offsetWidth && b.offsetWidth && b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6 || n && n.offsetWidth && n.scrollWidth > n.clientWidth + 2;
-      if (full() && h.querySelector(".sc-fan")) H.classList.add("sc-nofan");
+      const b = h.querySelector(".sc-brand"), r = h.querySelector(".sc-r"), n = h.querySelector(".sc-nav"), fan = h.querySelector(".sc-fan"); if (!b || !r) return;
+      let g = h.querySelector(".sc-ghost");
+      if (!g && !h.querySelector(".sc-share")){ g = document.createElement("div"); g.className = "sc-ghost"; g.setAttribute("aria-hidden", "true"); g.innerHTML = '<span class="sc-btn">Sources</span><span class="sc-btn sc-share">Share</span>'; h.append(g); }
+      H.classList.remove("sc-nofan"); h.classList.remove("sc-tight", "sc-snug");
+      if (!n || !n.offsetWidth) return;   // phones: the star, the name and Menu always fit
+      H.classList.add("sc-nofan");
+      const s = getComputedStyle(h), room = h.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - 12 - r.offsetWidth - (g ? g.offsetWidth + 8 : 0);
+      const full = () => b.offsetWidth + parseFloat(getComputedStyle(b.parentNode).columnGap || 0) + Math.max(n.scrollWidth, n.offsetWidth) > room + 1;
       if (full()) h.classList.add("sc-tight");
       if (full()) h.classList.add("sc-snug");
+      if (!fan || h.classList.contains("sc-tight")) return;
+      H.classList.remove("sc-nofan");
+      if (b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6 || n.scrollWidth > n.clientWidth + 2) H.classList.add("sc-nofan");
     });
   }
   let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; fit(); }); };

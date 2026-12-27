@@ -16,8 +16,9 @@
 }
 @media (max-width:859px){ :root{--sc-head:56px} }
 
-/* header */
-.sc-head{position:absolute;left:0;right:0;top:0;height:var(--sc-head);background:#fff;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 20px 0;box-sizing:border-box;font-family:var(--sc-font);color:var(--sc-ink)}
+/* header: its margins, the star, the name and the tabs are set here and only here, so they sit in the same spot on every page.
+   A page may set the header's position, nothing else (owner, Dec. 27, 2026). */
+.sc-head{position:absolute;left:0;right:0;top:0;height:var(--sc-head);background:#fff;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));box-sizing:border-box;font-family:var(--sc-font);line-height:normal;color:var(--sc-ink)}
 .sc-head::before,.sc-head::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--sc-flag)}
 .sc-head::before{top:0} .sc-head::after{top:3px}
 .sc-head .sc-l{display:flex;align-items:center;gap:20px;min-width:0}
@@ -35,7 +36,7 @@ a.sc-btn{display:inline-flex;align-items:center;justify-content:center;text-deco
 .sc-btn.primary:hover{background:var(--sc-navy2)}
 @media (max-width:1180px){ .sc-fan{display:none} }
 @media (max-width:859px){
-  .sc-head{padding:4px 12px 0}
+  .sc-head{padding:4px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}   /* the cards' own margin */
   .sc-brand span{display:none}
   .sc-nav{font-size:13px} .sc-nav a{padding:7px 9px}
   .sc-btn{min-height:36px;padding:0 12px}
@@ -168,6 +169,8 @@ dialog.sc-intro{width:min(520px,calc(100vw - 32px));padding:0;overflow:hidden}
 
 /* Nov 8 (the owner picked A): what's selected is solid navy everywhere, so it never reads as white on white */
 .sc-nav a[aria-current="page"],.sc-simbtn[aria-current="page"]{background:var(--sc-navy);color:#fff;box-shadow:none}
+.sc-head .sc-nav > a[aria-current="page"],.sc-head .sc-simbtn[aria-current="page"]{font-weight:400;-webkit-text-stroke:.4px currentColor}   /* looks bold, takes no more room, so the tabs after it stay put */
+.sc-ghost{position:absolute;right:0;top:0;height:0;overflow:hidden;visibility:hidden;display:flex;gap:8px;pointer-events:none}   /* shape.js "What the header drops" */
 .sc-simbtn[aria-current="page"] svg{stroke:#fff}
 .sc-seg button[aria-checked="true"]{background:var(--sc-navy);color:#fff;box-shadow:none}
 .sc-seg button.hard[aria-checked="true"]{background:var(--sc-hard);color:#fff}
@@ -329,7 +332,8 @@ dialog.sc-menu .sc-menu-g a[aria-current="page"]{background:var(--sc-navy);color
 dialog.sc-menu .sc-menu-g a:not([aria-current]):hover{background:var(--sc-chip)}
 .sc-menu-more{margin:14px 0 24px;border-top:1px solid var(--sc-line);padding-top:10px}
 @media (max-width:640px){ .sc-head .sc-nav{display:none !important} .sc-menubtn{display:inline-flex} .sc-head .sc-l{flex:1;min-width:0} .sc-head .sc-brand span{display:inline;font-size:17px} }
-@media (max-width:340px){ .sc-head .sc-brand span{display:none} }
+@media (max-width:374px){ .sc-head .sc-r{gap:6px} .sc-head .sc-r .sc-menubtn{padding:0 11px} .sc-head .sc-r .sc-btn{padding:0 10px} }   /* small phones: room for the name beside Sources and Menu */
+@media (max-width:345px){ .sc-head .sc-r .sc-menubtn{font-size:0;gap:0;padding:0;width:40px;justify-content:center} }
 @media (prefers-reduced-motion:no-preference){ dialog.sc-menu[open]{animation:scMenuSlide .2s ease-out} @keyframes scMenuSlide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}} }
 
 /* language switch (shape.js "Languages") */

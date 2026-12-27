@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Permit tracker · Shape Chicago</title>
 <meta name="description" content="How many new homes Chicago is permitting, where, and how that compares with the pace needed to close its housing shortage. Updated daily from public City of Chicago data.">
 <meta property="og:title" content="Permit tracker">
@@ -219,6 +219,7 @@ section[id]{scroll-margin-top:56px}
 body.next .seg button[aria-pressed=true]{background:var(--sc-navy);color:#fff;box-shadow:none}
 body.next .hero{background:transparent !important;border:0 !important;padding:36px 0 8px !important}
 .wrap{max-width:var(--sc-w-wide) !important;box-sizing:border-box}
+@media (orientation:landscape) and (max-width:960px){ body.next .hero .wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))} }
 /* Dec 21: every section is one white card, laid out like the other Progress pages */
 body.next #app > section{padding:0 max(24px,env(safe-area-inset-left));max-width:1180px;margin:16px auto 0;box-sizing:border-box;scroll-margin-top:calc(var(--sc-head) + 60px)}
 body.next #app > section > .wrap{max-width:none;margin:0;padding:22px 24px;background:#fff;border:1px solid var(--sc-line);border-radius:18px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
