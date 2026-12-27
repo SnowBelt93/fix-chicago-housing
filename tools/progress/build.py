@@ -222,7 +222,7 @@ def page(slug, title, desc, main):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title) + ' · ' if slug else ''}Progress · Shape Chicago</title>
 <meta name="description" content="{esc(desc)}">
@@ -1382,7 +1382,8 @@ def press(rows):
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>For Media · Shape Chicago</title>
+<link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
+<title>For media · Shape Chicago</title>
 <meta name="description" content="Charts on Chicago housing, zoning, transit and streets that you can embed in a story, free with credit, plus how we count.">
 <meta property="og:title" content="For media · Shape Chicago"><meta property="og:image" content="{SITE}/shape/art/og-progress.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

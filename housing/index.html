@@ -1431,8 +1431,9 @@ body.playing #sky{opacity:1}
   .sc-bar #playRow{flex:none}
 }
 @media (min-width:860px) and (max-width:1000px){ .sc-bar .hrent{display:none !important} }
+.sc-bar .hrent #rentLblS{display:none}
 /* 860–1240px: the long rent label ("$20–$203 below no change") ran over the goal; keep the number with a short label */
-@media (min-width:860px) and (max-width:1440px){ .sc-bar .hrent #rentLbl{display:none} .sc-bar .hrent::before{content:"rent in 2041";font-size:12px;color:var(--sc-mute);white-space:nowrap}
+@media (min-width:860px) and (max-width:1440px){ .sc-bar .hrent #rentLbl{display:none} .sc-bar .hrent #rentLblS{display:inline}
   .sc-bar .hscore{overflow:hidden} .sc-bar .hscore .hl1{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis} }
 @media (min-width:860px) and (max-width:1100px){ .sc-bar #homesLbl{display:none} }
 .learnmore{margin-top:14px !important;font-size:14px !important}
@@ -1529,7 +1530,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
       <div class="keys" id="keys" hidden></div>
     </div>
     <span class="sc-sep hsep"></span>
-    <div class="sc-m hstat hrent"><span id="rentLbl">rent in 2041</span><b id="rent">–</b></div>
+    <div class="sc-m hstat hrent"><span id="rentLblS">rent in 2041</span><span id="rentLbl">rent in 2041</span><b id="rent">–</b></div>
     <div class="sc-m hstat" id="affLine" hidden><span>affordable</span><b id="affNum">0</b></div>
     <div class="sc-m hstat hpace"><span id="paceLbl">built anyway by 2041</span><b id="pace">–</b></div>
     <div class="sc-push hacts">
@@ -1861,7 +1862,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
         </div>
       </div>
     </div>
-    <div class="sheetfoot" id="sheetFoot"><button type="button" class="toolsbtn" id="toolsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Tools</button><div class="mini"><b id="rentMini">–</b><span>rent in 2041</span></div></div>
+    <div class="sheetfoot" id="sheetFoot"><button type="button" class="toolsbtn" id="toolsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Tools</button><div class="mini"><b id="rentMini">–</b><span id="rentMiniLbl">rent in 2041</span></div></div>
   </section>
 
   <div class="legend sc-mapkey" id="legend">
@@ -3905,6 +3906,7 @@ function render(){
   $("homesLbl").textContent = "new homes by " + yrLabel;
   const rn = rentNoChange(year), rp = rentWithPlan(year, tv.total), rs = rentStrong(year, tv.total), rr = lessRange(rn, rp, rs);
   $("rent").textContent = "$" + fmt(rp); $("rentMini").textContent = "$" + fmt(rp);
+  $("rentLblS").textContent = $("rentMiniLbl").textContent = "rent in " + yrLabel;      // the short labels follow the year too while the simulation runs
   $("rentLbl").textContent = "rent in " + yrLabel + (rr ? ", " + rr + " no change" : "");
   const cut = baseCut();
   $("pace").textContent = fmt(CITY_PACE * (1 - cut) * year);
@@ -4245,7 +4247,7 @@ function cinema(){
       const target = Ar ? Ar.addedNow : 0;
       if (capFor !== here.num){ capFor = here.num; capVal = 0; cap.style.animation = "none"; $("ccName").textContent = here.name; fadeTo(cap, true); }
       capVal += (target - capVal) * 0.12; if (Math.abs(target - capVal) < 1) capVal = target;
-      $("ccLine").textContent = "+" + fmt(Math.round(capVal)) + " new homes by " + (START + year);
+      { const line = "+" + fmt(Math.round(capVal)) + " new homes by " + (START + year); $("ccLine").textContent = window.scTr ? scTr(line) : line; }
     } else if (!here && capFor !== null){ capFor = null; fadeTo(cap, false); }
     camRaf = requestAnimationFrame(frame);
   };

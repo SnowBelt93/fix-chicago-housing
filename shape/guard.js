@@ -25,6 +25,21 @@ window.scFmt = window.scFmt || (function(){
   return {date, month, time, dateTime: d => date(d) + ", " + time(d), num, money, pct: (x, dp) => x == null || isNaN(x) ? "–" : (x * 100).toFixed(dp || 0) + "%", MON};
 })();
 
+/* Which way a page slides in (Dec. 26, 2026): a link moves you forward; Back, "Previous" and the trail at the top of a page
+   ("Home › Progress") move you the other way. shape.css has both (search "back"). This has to run before the page is first drawn. */
+(function(){
+  let away = false; const KEY = "sc-way";
+  // the browser asks for this rule the moment the page appears, sometimes before shape.css (which has it too) is ready
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches){ const st = document.createElement("style"); st.textContent = "@view-transition{navigation:auto}"; document.head.appendChild(st); }
+  addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href]"); if (a && (a.closest(".sc-trail") || a.closest(".pn") && !a.classList.contains("nx") || /^\s*‹/.test(a.textContent))) try { sessionStorage.setItem(KEY, Date.now()); } catch (x) {} }, true);
+  addEventListener("pagehide", () => { away = true; });
+  addEventListener("pagereveal", e => {
+    const a = window.navigation && navigation.activation, n = performance.getEntriesByType("navigation")[0]; let back = a && a.from ? a.navigationType === "traverse" && a.entry.index < a.from.index : away || !!n && n.type === "back_forward"; away = false;
+    try { const t = +sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); if (t && Date.now() - t < 6000) back = true; } catch (x) {}
+    if (back && e.viewTransition && e.viewTransition.types) e.viewTransition.types.add("back");
+  });
+})();
+
 /* Data guard, loaded first on every page that reads data files. If one of this site's data files (JSON, building files) fails to
    load, or a page chokes on one, the reader gets one plain note with a Refresh button instead of a blank or frozen page.
    Calls to /api/ (plans, endorsements) are optional extras, so their failures are left to each page. */

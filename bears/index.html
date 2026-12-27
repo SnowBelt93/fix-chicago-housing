@@ -888,7 +888,7 @@ async function kickoff(m, name, id){
   const K0 = sim(m), {P, dots, trains} = K0; Object.assign(KICK, K0); const sd = stands($("bowl"), B); sd.draw(0);
   go({center:[m.lon, m.lat], zoom:phone() ? 10.8 : 11.7, pitch:phone() ? 0 : 35, bearing:0}, 900);
   // from the first fan leaving home to kickoff, in about 15 seconds
-  const T0 = Math.min(-150 * 60, ...dots.map(d => d.dep)) - 60, dur = reduce ? 1 : 15000, t0 = performance.now() + (reduce ? 0 : 700); let shown = false, last = 0;
+  const T0 = Math.min(-150 * 60, ...dots.map(d => d.dep)) - 60, dur = reduce ? 1 : 15000, t0 = performance.now() + (reduce ? 0 : 700); let shown = false, last = 0, clk = "";
   const step = now => {
     if (!$("bowl") || KICK.id !== id) return;
     const f = clamp((now - t0) / dur, 0, 1), T = T0 * (1 - f), out = []; let carIn = 0, trainIn = 0;
@@ -907,7 +907,7 @@ async function kickoff(m, name, id){
     const tr = P.byTrain * Math.min(1, trainIn / K0.nt), car = P.byCar * Math.min(1, carIn / K0.nc), left = Math.max(0, P.cars * Math.min(1, carIn / K0.nc) - m.parking);
     sd.fill(tr / P.seats, car / P.seats, now); sd.draw(now);
     $("kmTrain").textContent = fmt(tr); $("kmCar").textContent = fmt(car); $("kmPark").textContent = fmt(left);
-    const mn = Math.round(-T / 60); $("clock").textContent = f < 1 ? `${Math.floor(mn / 60)}:${String(mn % 60).padStart(2, "0")} to kickoff` : "Kickoff";
+    const mn = Math.round(-T / 60), ck = f < 1 ? `${Math.floor(mn / 60)}:${String(mn % 60).padStart(2, "0")} to kickoff` : "Kickoff"; if (ck !== clk){ clk = ck; $("clock").textContent = window.scTr ? scTr(ck) : ck; }      // changes too fast for the page translator to follow
     if (f < 1) kickT = requestAnimationFrame(step); else { kickT = null; done(sd, m, P); }
   };
   kickT = requestAnimationFrame(step);

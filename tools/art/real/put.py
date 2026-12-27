@@ -12,6 +12,7 @@ for f in glob.glob(S+'/zoom-*.webp'):
     else: cp(f,H+os.path.basename(f))
 if os.path.exists(S+'/city.json'):
     D=json.load(open(S+'/city.json')); D['zooms']={k:json.load(open(glob.glob(f'{S}/zoom-*-{k}.json')[0]))['box'] for k in('budget','pensions','bears','housing','transit')}; json.dump(D,open(H+'live.json','w'),separators=(',',':'))
+    import runpy; runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)),'trackside.py'))                      # which way trains run on each track
 for v in 'wells hall lake homes soldier news forks sky drive coast pier west south museum'.split():
     for f in glob.glob(f'{S}/{v}-*.webp')+glob.glob(f'{S}/{v}.json'): cp(f,C+os.path.basename(f))
 print(n,'files')

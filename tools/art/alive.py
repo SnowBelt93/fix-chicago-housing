@@ -78,8 +78,11 @@ def lane(y, z, X, kind, T, n=1, stop=None, dwell=3.0, h=5, seed=0, back=False, p
     a, b = (X, -X) if back else (-X, X); s = -1 if back else 1; A, V = px(0, y, z), vec(1, 0); C = clip(-X, X, y, z - 1.4, z + h, near)
     for i in range(n):
         name = kind[i % len(kind)]; p = pad if isinstance(pad, (int, float)) else pad[name]
-        if stop is None: K = [[0, a - s * p], [T, b + s * p]]
-        else: go = (T - dwell) / 2; K = [[0, a - s * p], [go, stop, "out"], [go + dwell, stop], [T, b + s * p, "in"]]
+        im, ox, _ = E["parts"][name]; k = abs(vec(1, 0)[0]); ahead, behind = (im.width - ox) / k + 1, ox / k + 1             # how far the part reaches each way, so a long train starts and ends fully off the base
+        if back: ahead, behind = behind, ahead
+        p0, p1 = max(p, ahead), max(p, behind)
+        if stop is None: K = [[0, a - s * p0], [T, b + s * p1]]
+        else: go = (T - dwell) / 2; K = [[0, a - s * p0], [go, stop, "out"], [go + dwell, stop], [T, b + s * p1, "in"]]
         item(k="run", s=name, a=rnd(A), v=rnd(V), K=K, T=T, o=round(i * T / n + off, 2), c=C)
 
 CARCOL = ["#5f7d8c", "#c9ced3", "#2b5da0", "#8f3b34", "#d7a13b", "#e8e4d8"]
@@ -377,16 +380,16 @@ def boats(*P):
     for i, (x, y, s, d) in enumerate(P):
         n = part(f"boat{i}", new(lambda: B.boat(x, y, s)), (x, y, .1), (.2, x, y, 9 * s, 7 * s)); T = 26 + i * 9
         item(k="run", s=n, a=rnd(px(x, y, .1)), v=rnd(vec(0, 1)), K=[[0, -d], [T / 2, d, "io"], [T, -d, "io"]], T=T, o=i * 7, b=[.17 + i * .03, 1.6])
-def laneY(x, z, Y, parts, T, back=False, off=0, h=5, pad=6, hw=1.0):
-    """Things driving up or down the picture, along y."""
+def laneY(x, z, Y, parts, T, back=False, off=0, h=5, pad=6, hw=1.0, f=None):
+    """Things driving up or down the picture, along y. f = where they fade at the ends (a car cut off at the far edge left a corner hanging in the air)."""
     s = -1 if back else 1; C = [[round(v, 1) for v in px(*p)] for p in ((x + hw, -Y, z), (x + hw, -Y, z + h), (x - hw - 9, -Y, z + h), (x - hw - 9, Y, z + h), (x + hw, Y, z + h), (x + hw, Y, z))]
-    for i, n in enumerate(parts): item(k="run", s=n, a=rnd(px(x, 0, z)), v=rnd(vec(0, 1)), K=[[0, -s * (Y + pad)], [T, s * (Y + pad)]], T=T, o=round(i * T / len(parts) + off, 2), c=C)
+    for i, n in enumerate(parts): item(k="run", s=n, a=rnd(px(x, 0, z)), v=rnd(vec(0, 1)), K=[[0, -s * (Y + pad)], [T, s * (Y + pad)]], T=T, o=round(i * T / len(parts) + off, 2), c=C, **({"f": f} if f else {}))
 def carsY(x, cols, T=11, back=False, off=0, Y=29.4):
-    laneY(x, .13, Y, [part(f"cy{x}{i}", new(lambda: B.carY(x, 0, c)), (x, 0, .13), (.14, x, 0, 5.4, 9)) for i, c in enumerate(cols)], T, back, off)
+    laneY(x, .13, Y, [part(f"cy{x}{i}", new(lambda: B.carY(x, 0, c)), (x, 0, .13), (.14, x, 0, 5.4, 9)) for i, c in enumerate(cols)], T, back, off, f=[Y - 5.5, Y - 2.2])
 def s_hammond(): front(22, "fgy", lo=6); lane(21.4, 7.6, 40.4, carparts(21.4, (0, 2, 3, 4), z=7.6), 15, 4, h=4); item(k="fg", s="fgy"); boats((-32, -13, .95, 3)); walkers(-26.5, 40, 5, h=1.5, seed=2)
 def s_arlington(): lane(26.4, .2, 40.4, [part("train", new(lambda: clay.commuter(-9.75, 26.4, .2, cars=2)), (0, 26.4, .2), (.23, 6, 26.4, 80, 6))], 19, 1, stop=0, dwell=4, h=9, pad=30, near=1.6); front(26.4, "fgt", lo=.3); walkers(-26.8, 40, 5, h=1.5, seed=3)
 def s_southworks(): boats((27, -13, 1.3, 3), (33, 7, 1.6, 4)); walkers(-27.8, 13, 3, h=1.5, seed=4)
-def s_lakefront(): boats((30, -10, 1.6, 4), (35, 14, 1.2, 3)); carsY(-35, ("#c8354a", "#2f3a46", "#e09a2b"), 10); carsY(-31, ("#e6e8eb", "#2b5da0"), 12, back=True, off=2)
+def s_lakefront(): boats((30, -10, 1.6, 4), (35, 14, 1.2, 3)); carsY(-35, ("#e6e8eb", "#2b5da0"), 12, back=True, off=2); carsY(-31, ("#c8354a", "#2f3a46", "#e09a2b"), 10); front_x(-31, "fgx")
 def s_soldier(): boats((33, -13, 1.5, 3), (34, 11, 1.1, 4)); walkers(-27, 24, 5, h=1.5, seed=5)
 def s_reese(): laneY(24, .7, 29.4, [part("tr", new(lambda: B.trainY(24, 9.75)), (24, 0, .7), None)], 17, h=5, pad=24, hw=1.6); front_x(24, "fgx"); walkers(-27.8, 15, 4, h=1.5, seed=1)
 def front_x(x, name):
@@ -394,7 +397,7 @@ def front_x(x, name):
     S = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.is_shadow_catcher and not o.hide_render and (lambda b: (b[0] + b[3]) / 2 > x + 2 and b[5] > 1)(bb(o))]
     if S: E["fronts"].append((name, S)); item(k="fg", s=name)
 def s_bridgeport(): lane(23, 7.2, 40.4, [part("ltr", new(lambda: clay.ltrain(-7.65, 23, 7.2, cars=2, stripe="star")), (0, 23, 7.2), None)], 16, 1, stop=17, dwell=3.2, h=6, pad=19, near=1.5); front(23, "fgl", lo=6.6); walkers(-27.5, 40, 5, h=1.5, seed=3)
-def s_onecentral(): boats((34, -8, 1.4, 4)); carsY(-20.8, ("#c8354a", "#2f3a46", "#e09a2b"), 10); carsY(-17.2, ("#e6e8eb", "#2b5da0"), 12, back=True, off=3)
+def s_onecentral(): boats((34, -8, 1.4, 4)); carsY(-20.8, ("#e6e8eb", "#2b5da0"), 12, back=True, off=3); carsY(-17.2, ("#c8354a", "#2f3a46", "#e09a2b"), 10); front_x(-17.2, "fgx")
 def s_pin(): hop(new(B.redpin), (22, -17, 0), up=3.2, T=5, catcher=(.11, 22, -17, 16, 14), name="pin")
 def st(name, act):
     def go(out):
@@ -432,7 +435,7 @@ def i_brt(): visit(pick(-5.2, 4, -3.0, .1, .2), -1.4, .05, catcher=(.04, 0, -1.4
 def i_metra(): visit(pick(-6, 6, -1.6, 2, .55), .2, .5)
 def i_infill():
     n = part("tr", new(lambda: kit.box(0, .4, 5.15, 9.0, 2.6, 2.6, mat("#d7dbe0", rough=.35, metal=.4), bevel=.3) and [kit.box(x, -.92, 6.3, 1.2, .05, .9, "glassdk", bevel=.01) for x in (-3, -1, 1, 3)] and kit.box(0, -.93, 5.8, 8.8, .05, .2, "star", bevel=0)), (0, .4, 5.1))
-    item(k="run", s=n, a=rnd(px(0, .4, 5.1)), v=rnd(vec(1, 0)), K=[[0, -10], [2.4, 0, "out"], [5.4, 0], [7.8, 10, "in"], [9, 10]], T=9, o=3, c=clip(-5.2, 5.2, .4, 3, 11)); front(.4, "fg", .2)
+    item(k="run", s=n, a=rnd(px(0, .4, 5.1)), v=rnd(vec(1, 0)), K=[[0, -11.5], [2.4, 0, "out"], [5.4, 0], [7.8, 11.5, "in"], [9, 11.5]], T=9, o=3, c=clip(-5.2, 5.2, .4, 3, 11)); front(.4, "fg", .2)
 def i_subway(): visit(pick(-5, 5, -4.7, -3.2, -.3, 2.3), -3.3, -.4, X=4.7, half=-4.5, h=4)
 def i_drive(): visit(pick(-3.6, 1.2, -2.8, -.4, .1), -1.6, .05, catcher=(.055, -1.2, -1.6, 9, 4.4))
 def i_safety(): visit(back=True, objs=pick(-5, 3, -3.2, -.2, .2), y=-1.6, z=.05, catcher=(.055, -1, -.9, 13, 4.4))

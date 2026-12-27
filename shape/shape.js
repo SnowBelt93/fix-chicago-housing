@@ -499,36 +499,25 @@ window.scMap = {
 
 /* The brand is only a star on narrow headers, so it carries its name for screen readers too. */
 document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("aria-label", "Shape Chicago"));
-/* Narrow headers: on map pages the header carries Sources and Share too; when "Shape Chicago" would run under the buttons,
-   keep only the star (class sc-tight on the header). */
+/* What the header drops when it runs out of room, always in the same order, so it looks the same from page to page: first the
+   "Not affiliated…" line (html.sc-nofan; the footer's or the tool's own copy, .sc-fanline, says it instead), then the words
+   "Shape Chicago" (class sc-tight, only the star stays), then some air around the tabs (sc-snug). The page tabs are never cut off. */
 (function(){
   function fit(){
-    document.querySelectorAll(".sc-head").forEach(h => {
-      const b = h.querySelector(".sc-brand span"), r = h.querySelector(".sc-r"); if (!b || !r) return;
-      h.classList.remove("sc-tight");
-      if (r.offsetWidth && b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6) h.classList.add("sc-tight");
-      const nv = h.querySelector(".sc-nav"); if (nv && nv.offsetWidth && nv.scrollWidth > nv.clientWidth + 4) h.classList.add("sc-tight");   // the page tabs would be cut off: the star alone makes room
+    const H = document.documentElement, heads = [...document.querySelectorAll(".sc-head")]; H.classList.remove("sc-nofan"); heads.forEach(h => h.classList.remove("sc-tight", "sc-snug"));
+    heads.forEach(h => {
+      const b = h.querySelector(".sc-brand span"), r = h.querySelector(".sc-r"), n = h.querySelector(".sc-nav");
+      const full = () => b && r && r.offsetWidth && b.offsetWidth && b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6 || n && n.offsetWidth && n.scrollWidth > n.clientWidth + 2;
+      if (full() && h.querySelector(".sc-fan")) H.classList.add("sc-nofan");
+      if (full()) h.classList.add("sc-tight");
+      if (full()) h.classList.add("sc-snug");
     });
   }
-  const go = () => { fit(); setTimeout(fit, 400); };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
-  addEventListener("resize", fit); addEventListener("load", fit);
-})();
-
-/* The page tabs must never be cut off. When the header's "Not affiliated…" line would squeeze them, it moves out of the
-   header (html.sc-nofan) and the tool's own copy of the line (.sc-fanline, housing's credit, transit's panel) shows instead. */
-(function(){
-  function fit(){
-    const h = document.querySelector(".sc-head"), n = h && h.querySelector(".sc-nav"); if (!n) return;
-    document.documentElement.classList.remove("sc-nofan");
-    if (n.scrollWidth > n.clientWidth + 2 && h.querySelector(".sc-fan")) document.documentElement.classList.add("sc-nofan");
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fit); else fit();
-  addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
-  // buttons added after load (feedback, language) can squeeze the tabs too: check again when the header's contents change
   let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; fit(); }); };
-  const go = () => { const h = document.querySelector(".sc-head"); if (h) new MutationObserver(later).observe(h, {childList:true, subtree:true}); later(); setTimeout(fit, 1500); };
+  // buttons added after load (feedback, language) and a wider language can squeeze the tabs too
+  const go = () => { fit(); const h = document.querySelector(".sc-head"); if (h) new MutationObserver(later).observe(h, {childList:true, subtree:true, characterData:true}); setTimeout(fit, 400); setTimeout(fit, 1500); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  addEventListener("resize", fit); addEventListener("load", fit); if (document.fonts) document.fonts.ready.then(fit);
 })();
 
 
@@ -551,8 +540,8 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
     root.querySelectorAll("p,div,li,h1,span,b").forEach(el => {
       if (el.children.length || el.closest(".sc-loading,.sc-spinrow,#loading,.ldcard,.loading,[data-noload]")) return;
       const t = (el.textContent || "").trim(); if (!t || t.length > 90 || !RX.test(t)) return;
-      const big = el.matches(".empty") || !!el.closest(".hero");
-      el.innerHTML = window.scLoading(t, big ? "rise" : "star");
+      const big = el.matches(".empty") || !!el.closest(".hero"); if (el._scWait) return; el._scWait = true;
+      setTimeout(() => { el._scWait = false; if (el.isConnected && !el.children.length && RX.test((el.textContent || "").trim())) el.innerHTML = window.scLoading(el.textContent.trim(), big ? "rise" : "star"); }, 600);      // most waits are shorter than the picture takes to arrive
     });
   }
   function popin(root){
@@ -661,8 +650,8 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
       t.insertBefore(p, t.firstChild); t.classList.add("sc-haspill");
       const now = rect(t, el), from = saved[k];
       if (from && !reduce && (Math.abs(from.x - now.x) > 2 || Math.abs(from.w - now.w) > 2)){
-        p.style.transition = "none"; put(p, from); p.offsetWidth; p.style.transition = "";
-        let done = false; const go = () => { if (!done){ done = true; put(p, rect(t, el)); } };
+        p.style.transition = "none"; t.classList.add("sc-pillgo"); put(p, from); p.offsetWidth; p.style.transition = "";
+        let done = false; const go = () => { if (!done){ done = true; t.classList.remove("sc-pillgo"); put(p, rect(t, el)); } };
         requestAnimationFrame(go); setTimeout(go, 80);          // a hidden tab never runs rAF
       } else put(p, now);
       const re = () => put(p, rect(t, el));

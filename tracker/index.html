@@ -321,7 +321,7 @@ function render(D){
       <div class="legend"><span><i style="background:var(--nav)"></i>5+ homes per building</span><span><i style="background:var(--sc-c-light)"></i>1 to 4 homes</span><span><i style="background:none;border-top:2px dashed var(--star);height:0"></i>Pace to close the gap by 2041</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Pace to stop it growing</span></div>
     </div><p class="lede" style="margin:14px 0 0"><a href="/progress/homes/">Is Chicago building enough homes? ›</a></p></details></div></section><section><div class="wrap">
     <details class="how"><summary>How we count, and how accurate it is</summary>
-    <p class="lede">The city’s permit data doesn’t have a "number of homes" field, so the tracker reads it from each permit’s written description ("erect a 4-story, 12 dwelling unit building"). We check that two ways.</p>
+    <p class="lede">The city’s permit data doesn’t have a “number of homes” field, so the tracker reads it from each permit’s written description (“erect a 4-story, 12 dwelling unit building”). We check that two ways.</p>
     ${accuracy(D)}
     <ul class="notes">
       <li><strong>Zoning approvals</strong> are ones whose application states how many homes are planned. Many are scanned images read with text recognition${D.accuracy && D.accuracy.zoning ? `; when ${D.accuracy.zoning.n} random approvals were read again one by one, it matched ${D.accuracy.zoning.exact} and found ${fmt(D.accuracy.zoning.parser_homes)} of ${fmt(D.accuracy.zoning.hand_homes)} homes (that sample was also used to fix the reader)` : ""}. Applications from before 2021 aren’t read yet.</li>

@@ -91,13 +91,21 @@ dialog.sc-info[open]::backdrop{animation:scFade .24s ease-out}
 @media (max-width:859px){ dialog.sc-info[open]{animation:scSheet .28s cubic-bezier(.2,.8,.2,1)} @keyframes scSheet{from{transform:translateY(40px);opacity:.4}} }
 @media (prefers-reduced-motion:reduce){ dialog.sc-info[open], dialog.sc-info[open]::backdrop{animation:none} .ib:hover{transform:none} }
 
-/* Moving between Shape Chicago pages: the header stays put while the page underneath cross-fades (browsers that support it) */
+/* Moving between Shape Chicago pages (browsers that support it): the page you leave fades out, then the next one slides in, from the right when you go
+   forward and from the left when you go back (shape/guard.js says which). The header isn't part of it: the new page's header is there at once, so its pill slides alone. */
 @view-transition { navigation: auto; }
 .sc-head { view-transition-name: sc-head; }
-::view-transition-old(root) { animation: 220ms cubic-bezier(.4,0,1,1) both sc-vt-out; }
-::view-transition-new(root) { animation: 320ms cubic-bezier(.2,.8,.2,1) both sc-vt-in; }
-@keyframes sc-vt-out { to { opacity: 0; transform: translateX(-4%) scale(.985); } }
-@keyframes sc-vt-in { from { opacity: 0; transform: translateX(4%) scale(.985); } }
+::view-transition { background: #cde5f1; }
+::view-transition-old(root) { animation: 120ms cubic-bezier(.4,0,.8,1) both sc-vt-out; }
+::view-transition-new(root) { animation: 270ms cubic-bezier(.2,.8,.2,1) 100ms both sc-vt-in; }
+html:active-view-transition-type(back)::view-transition-old(root) { animation-name: sc-vt-out-b; }
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: sc-vt-in-b; }
+::view-transition-old(sc-head) { display: none; }
+::view-transition-new(sc-head) { animation: none; }
+@keyframes sc-vt-out { to { opacity: 0; transform: translateX(-3%); } }
+@keyframes sc-vt-in { from { opacity: 0; transform: translateX(4%); } }
+@keyframes sc-vt-out-b { to { opacity: 0; transform: translateX(3%); } }
+@keyframes sc-vt-in-b { from { opacity: 0; transform: translateX(-4%); } }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* the on/off switch every tool uses (housing policies, transit proposals and routes, budget options) */
@@ -520,6 +528,7 @@ html body button.sc-switch{width:46px !important;height:28px !important;min-heig
 .sc-pagepill{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--sc-navy);pointer-events:none;transition:transform .34s cubic-bezier(.3,.8,.25,1),width .34s cubic-bezier(.3,.8,.25,1),height .34s}
 .sc-haspill > a,.sc-haspill > .sc-sims > .sc-simbtn{position:relative;z-index:1}
 html body .sc-haspill > a[aria-current="page"],html body .sc-haspill > .sc-sims > .sc-simbtn[aria-current="page"]{background:transparent !important;box-shadow:none !important}
+html body .sc-haspill [aria-current="page"]{transition:color .18s .1s} html body .sc-haspill.sc-pillgo [aria-current="page"]{color:var(--sc-ink) !important;transition:none}   /* the name turns white when the pill gets there, not before */
 @media (prefers-reduced-motion:reduce){ .sc-pagepill{transition:none} }
 
 /* Sticky top bar on scrolling pages (shape.js adds .sc-fixhead) */
@@ -701,6 +710,7 @@ html body footer.sc-foot .sc-fextra{border-color:#33557f !important}
   html body .sc-pghead:has(> .sc-pgart) > div > h1{min-height:62px;font-size:28px !important;text-wrap:balance}
 }
 @media (min-width:861px) and (max-width:990px){ .sc-head.sc-tight .sc-nav > a,.sc-head.sc-tight .sc-simbtn{padding-inline:7px !important;font-size:13px !important} }
+@media (min-width:861px){ .sc-head.sc-snug .sc-nav > a,.sc-head.sc-snug .sc-simbtn{padding-inline:7px !important;font-size:13px !important} }
 
 /* STORY STEPS outside Progress (Dec. 25, 2026): the finding on the left, its picture or list on the right (Progress has the same in tools/progress/story.py) */
 html body main .sc-beat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 48px;align-items:start}
