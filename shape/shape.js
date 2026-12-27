@@ -461,7 +461,7 @@ window.scMap = {
   if (location.protocol !== "https:" || !/(^|\.)shapechicago\.city$/.test(location.hostname)) return;
   if (document.querySelector('script[src*="cloudflareinsights"]')) return;
   const b = document.createElement("script"); b.defer = true; b.src = "https://static.cloudflareinsights.com/beacon.min.js";
-  b.setAttribute("data-cf-beacon", JSON.stringify({token: CF_TOKEN})); document.head.appendChild(b);
+  b.setAttribute("data-cf-beacon", JSON.stringify({token: CF_TOKEN, spa: false})); document.head.appendChild(b);
 })();
 
 /* "Your address": the lot tool and grants finder share one address. Any element with [data-atabs] becomes a tab row
