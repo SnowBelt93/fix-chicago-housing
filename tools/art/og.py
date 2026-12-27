@@ -23,7 +23,7 @@ PAGES = [
     ("learn", "zoning.png", "Learn", "Short, hands-on explainers on how Chicago builds homes, runs transit and pays for it."),
     ("news", "news.png", "Chicago planning news", "Headlines on housing, transit and the budget from Chicago outlets, every few hours."),
     ("wards", "wards.png", "Your ward", "Your alderperson's votes, the rezonings and permits in your ward, and meetings coming up."),
-    ("two-flats", "tf_empty.png", "What happened to Chicago’s two-flats?", "3,265 came down in ten years. We checked what stands on every lot now."),
+    ("two-flats", "tf_empty.png", "What happened to Chicago’s two-flats?", "Thousands came down in ten years. We checked what stands on every lot now."),
     ("debates", "debate.webp", "When the candidates for mayor debate", "Dates, how to watch, and what each one said so far."),
     ("mayor", "mayor.webp", "Who’s running for mayor of Chicago?", "All 14 candidates side by side: background, record, plans, backers and money. And where to vote."),
     ("stories", "stories/tf_before.webp", "Stories", "Questions we answered ourselves, from the city’s own records."),

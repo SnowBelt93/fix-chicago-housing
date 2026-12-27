@@ -16,6 +16,7 @@ site already has (transit stations, Census blocks, the lake outline).
                           int16 x[N], int16 y[N] (10 m units east/north of ORIGIN), uint16 people[N], uint16 homes[N], uint16 jobs[N]
   bears/data/refs.json    four recent NFL stadium districts, in meters from each stadium's center, for "at real scale"
 Usage: python3 tools/bears/build.py [path to tools/raw/bears]   (default: ../fch-main/tools/raw/bears, then tools/raw/bears)
+Then run  python3 tools/bears/slim.py  and  node tools/bears/sites.cjs  (small copies, and the answers the page opens on).
 """
 import csv, gzip, json, math, os, struct, sys
 from shapely.geometry import Polygon, MultiPolygon, Point

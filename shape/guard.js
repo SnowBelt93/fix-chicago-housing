@@ -40,6 +40,39 @@ window.scFmt = window.scFmt || (function(){
   });
 })();
 
+/* When something on a page breaks (Dec. 27, 2026), a short anonymous note goes to the private feedback inbox so it can be fixed.
+   Sent: the page, what broke, where in our own code, and the kind of browser. Never sent: anything typed, an address, a plan, or
+   whatever comes after ? or # in the page's link. Skipped: lost connections, robots, browser extensions, pages being left.
+     scOops("js", "what happened", "/file.js:12") */
+window.scOops = (function(){
+  const on = /(^|\.)shapechicago\.city$/.test(location.hostname) || window.__oops, ua = navigator.userAgent, send = window.fetch, sent = {}; let gone = false, n = 0;
+  if (!on || !send || !window.__oops && (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternal/i.test(ua))) return () => {};
+  addEventListener("pagehide", () => { gone = true; }); addEventListener("pageshow", () => { gone = false; });
+  addEventListener("beforeunload", () => { gone = true; setTimeout(() => { gone = false; }, 5000); });
+  const kind = (() => { const v = r => (ua.match(r) || [])[1], os = /iPhone|iPod/.test(ua) ? "iPhone" : /iPad/.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? "iPad" : /Android/.test(ua) ? "Android" : /CrOS/.test(ua) ? "Chromebook" : /Windows/.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "other";
+    const app = /Instagram|FBAN|FBAV|Reddit|Twitter|LinkedInApp|TikTok|musical_ly/i.test(ua) ? " in an app" : "";
+    const b = [["Edge", /Edg(?:iOS|A)?\/(\d+)/], ["Samsung Internet", /SamsungBrowser\/(\d+)/], ["Firefox", /(?:Firefox|FxiOS)\/(\d+)/], ["Chrome", /(?:Chrome|CriOS)\/(\d+)/], ["Safari", /Version\/(\d+(?:\.\d+)?)/]].find(x => x[1].test(ua));
+    return (b ? b[0] + " " + v(b[1]) : os === "iPhone" || os === "iPad" ? "Safari" + (v(/OS (\d+)_/) ? " " + v(/OS (\d+)_/) : "") : "a browser") + " on " + os + app; })();
+  const tidy = (t, k) => String(t || "").split(location.origin).join("").replace(/[?#][^\s:)]*/g, "").replace(/"[^"]{12,}("|$)/g, '"…"').replace(/\s+/g, " ").trim().slice(0, k);
+  return function(what, msg, at){
+    msg = tidy(msg, 180); at = tidy(at, 90); const key = what + msg + at;
+    if (!msg || gone || sent[key] || n >= 4) return; sent[key] = 1;
+    // wait a moment: a page that is being left breaks its own downloads, and that isn't news
+    setTimeout(() => { if (gone || navigator.onLine === false || n >= 4) return; n++;
+      try { const d = new Date().toISOString().slice(0, 10), o = JSON.parse(localStorage.getItem("sc-oops") || "{}"), m = o.d === d ? o.k : []; if (m.includes(key)) return; localStorage.setItem("sc-oops", JSON.stringify({d, k: m.concat(key).slice(-20)})); } catch (e) {}
+      send.call(window, "/api/oops", {method: "POST", keepalive: true, headers: {"content-type": "application/json"}, body: JSON.stringify({what, page: location.pathname, msg, at, by: kind})}).catch(() => {}); }, 1500);
+  };
+})();
+(function(){
+  // errors that come from extensions, in-app browsers and the browser itself, not from this site
+  const NOISE = /^Script error|ResizeObserver loop|AbortError|aborted|Autofill|messageHandlers|__firefox__|Java object is gone|ethereum|solana|view ?transition|transition was|play\(\) request|user gesture|Failed to fetch|NetworkError|Load failed|network connection|cancell?ed|timed out|QuotaExceeded/i;
+  const ours = u => { try { const x = new URL(u); return x.origin === location.origin || /^(unpkg\.com|cdn\.jsdelivr\.net)$/.test(x.hostname); } catch (e) { return false; } };
+  addEventListener("error", e => { if (e.message && ours(e.filename) && !NOISE.test(e.message)) scOops("js", e.message, e.filename + ":" + e.lineno); });
+  addEventListener("unhandledrejection", e => { const r = e.reason, m = String(r && r.message || ""), k = String(r && r.stack || "");
+    if (!m || r.name === "AbortError" || NOISE.test(m) || /extension:\/\//.test(k)) return;
+    const w = (k.match(/https?:\/\/[^\s)]+?:\d+(?=:\d+)/g) || []).find(ours); if (w) scOops("js", m, w); });
+})();
+
 /* Data guard, loaded first on every page that reads data files. If one of this site's data files (JSON, building files) fails to
    load, or a page chokes on one, the reader gets one plain note with a Refresh button instead of a blank or frozen page.
    Calls to /api/ (plans, endorsements) are optional extras, so their failures are left to each page. */
@@ -69,11 +102,12 @@ window.scFmt = window.scFmt || (function(){
     const u = typeof input === "string" ? input : input && input.url;
     const p = f.apply(this, arguments);
     // tiles (lot, rules, grants, street, address shards) are fetched by position and some simply don't exist: a 404 there is normal
-    if (u && own(u)) p.then(r => { if (!r.ok && r.status !== 304 && !(r.status === 404 && /\/data\/(t|r|g|a)\//.test(u))) note(); }, e => { if (!e || e.name !== "AbortError") note(); });
+    if (u && own(u)) p.then(r => { if (!r.ok && r.status !== 304 && !(r.status === 404 && /\/data\/(t|r|g|a)\//.test(u))){ note(); scOops("data", new URL(u, location.href).pathname, String(r.status)); } }, e => { if (!e || e.name !== "AbortError") note(); });
+    else if (u && /^\/api\/|\/\/[^/]*shapechicago\.city\/api\//.test(u)) p.then(r => { if (r.status >= 500) scOops("api", new URL(u, location.href).pathname, String(r.status)); }, () => {});
     return p;
   };
   addEventListener("unhandledrejection", e => { const m = String(e.reason && e.reason.message || e.reason || ""); if (/JSON|Failed to fetch|NetworkError|Load failed/i.test(m)) note(); });
   // a map or chart library from the CDN that fails to load
-  addEventListener("error", e => { const t = e.target; if (t && t.tagName === "SCRIPT" && t.src && !/cloudflareinsights/.test(t.src)) note(); }, true);
+  addEventListener("error", e => { const t = e.target; if (t && t.tagName === "SCRIPT" && t.src && !/cloudflareinsights/.test(t.src)){ note(); scOops("script", t.src.replace(/^https?:\/\//, "")); } }, true);
   window.scDataError = note;
 })();

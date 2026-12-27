@@ -331,6 +331,7 @@ function factList(){
 function facts(){ if (!D) return; $("facts").innerHTML = factList().map(([a, b, c]) => `<li><b>${a}</b><span><i style="font-style:normal">${b}</i>${c ? ` <em>${c}</em>` : ""}</span></li>`).join(""); }
 /* the map as a picture to share, with the same facts under it */
 async function picture(){
+  if (!D || !W || !WM.bb) return;
   const c = document.createElement("canvas"), W0 = 1500, H0 = 1000; c.width = W0; c.height = H0; const x = c.getContext("2d"), tx = t => window.scTr ? scTr(t) : t, HM = 720, F0 = (w, s) => `${w} ${s}px "Instrument Sans", system-ui, sans-serif`; try { await document.fonts.load(F0(600, 60)); } catch (e){}
   x.fillStyle = "#fff"; x.fillRect(0, 0, W0, H0); x.save(); x.beginPath(); x.rect(0, 0, W0, HM); x.clip(); x.fillStyle = "#e7ebe6"; x.fillRect(0, 0, W0, HM);
   const [a0, b0, a1, b1] = WM.bb[W], k = Math.min(W0 * .8 / (a1 - a0), HM * .84 / (b1 - b0)), ox = W0 / 2 - (a0 + a1) / 2 * k, oy = HM / 2 - (b0 + b1) / 2 * k, P = w => new Path2D(WM.d[w]);
@@ -358,6 +359,7 @@ function followUI(){
 }
 $("followBtn").addEventListener("click", () => { if (SCWard.get() === W) SCWard.clear(); else SCWard.set(W); followUI(); });
 function renderZ(){
+  if (!D || !W) return;
   const w = D.wards[W - 1], rows = span === "term" ? w.z.filter(z => z.d >= "2023-05-15") : w.z;
   $("spanNote").textContent = span === "term" ? "Since this Council took office in May 2023." : "Since 2013, when our records start.";
   

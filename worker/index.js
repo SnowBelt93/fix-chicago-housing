@@ -79,7 +79,7 @@ export default {
     const fbKey = String(env.FEEDBACK_KEY || "").trim();
     const keyErr = k => !fbKey ? "no key set" : String(k || "").trim() !== fbKey ? "wrong key" : "";
     if (url.pathname === "/api/feedback" && req.method === "GET"){ const e = keyErr(req.headers.get("x-feedback-key") || url.searchParams.get("key")); if (e) return json({error: e}, 403); }
-    const admin = url.pathname === "/api/admin/remove" && req.method === "POST";
+    const admin = /^\/api\/admin\/(remove|oops)$/.test(url.pathname) && req.method === "POST";
     if (admin){ const e = keyErr(req.headers.get("x-feedback-key")); if (e) return json({error: e}, 403); }
     const stub = env.COMMUNITY.get(env.COMMUNITY.idFromName("v1"));
     const ip = req.headers.get("cf-connecting-ip") || "0";
@@ -237,6 +237,10 @@ export class Community {
     // Nov 12: typed names, an owner token (hashed) to delete, and reports that hide a name after three people flag it
     for (const t of ["plans", "splans"]) for (const c of ["title TEXT", "author TEXT", "own TEXT", "nameoff INTEGER NOT NULL DEFAULT 0"]) try { this.sql.exec(`ALTER TABLE ${t} ADD COLUMN ${c}`); } catch (e) {}
     this.sql.exec(`CREATE TABLE IF NOT EXISTS reports (kind TEXT NOT NULL, id INTEGER NOT NULL, who TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (kind, id, who))`);
+    // Dec 27: pages that broke for someone (shape/guard.js scOops): one row per problem, counted; no one's address, words or plan
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS oops (key TEXT PRIMARY KEY, what TEXT NOT NULL, page TEXT NOT NULL, msg TEXT NOT NULL, at TEXT NOT NULL, bys TEXT NOT NULL,
+      n INTEGER NOT NULL, people INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, told INTEGER NOT NULL DEFAULT 0)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS oops_seen (key TEXT NOT NULL, who TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (key, who))`);
     this.env = env;
     this.cache = null;
   }
@@ -312,7 +316,10 @@ export class Community {
       if (path === "/api/report" && req.method === "POST") return this.report(await req.json(), who);
       if (path === "/api/community" && req.method === "GET") return this.community();
       if (path === "/api/feedback" && req.method === "POST") return this.addFeedback(await req.json(), who);
-      if (path === "/api/feedback" && req.method === "GET") return json({feedback: this.sql.exec("SELECT id, text, page, ts FROM feedback ORDER BY ts DESC LIMIT 500").toArray()});
+      if (path === "/api/feedback" && req.method === "GET") return json({feedback: this.sql.exec("SELECT id, text, page, ts FROM feedback ORDER BY ts DESC LIMIT 500").toArray(),
+        oops: this.sql.exec("SELECT key, what, page, msg, at, bys, n, people, first, last FROM oops ORDER BY people DESC, last DESC LIMIT 100").toArray().map(r => ({...r, bys: JSON.parse(r.bys)}))});
+      if (path === "/api/oops" && req.method === "POST") return await this.addOops(await req.json(), who);
+      if (path === "/api/admin/oops" && req.method === "POST" && req.headers.get("x-admin") === "1"){ const k = String((await req.json()).key || ""); this.sql.exec("DELETE FROM oops WHERE key = ?", k); this.sql.exec("DELETE FROM oops_seen WHERE key = ?", k); return json({ok: true}); }
       if (path === "/api/stats" && req.method === "GET") return this.stats(+url.searchParams.get("hood") || 0);
       if (path === "/api/gallery" && req.method === "GET"){ await this.sync(); return this.gallery(url.searchParams.get("sort") === "top" ? "top" : "new", +url.searchParams.get("hood") || 0, +url.searchParams.get("limit") || 30); }
       if (path === "/api/plans" && req.method === "GET"){   // a few plans by id (your own posted plans, for their endorsement counts)
@@ -461,6 +468,29 @@ export class Community {
     if (this.sql.exec("SELECT COUNT(*) AS n FROM feedback WHERE who = ?", who).one().n >= 10) return json({error: "slow down"}, 429);
     this.sql.exec("INSERT INTO feedback (text, page, who, ts) VALUES (?, ?, ?, ?)", text, page, who, Date.now());
     await this.mail(page === "advertise" ? "Advertising inquiry" : `Feedback from ${page || "the site"}`, `${text}\n\nPage: ${page || "(none)"}\nSent: ${new Date().toISOString()}\nAll notes: https://shapechicago.city/feedback/`);
+    return json({ok: true});
+  }
+
+  // A page broke for someone. The same problem is one row however many people hit it; the third person sends one email.
+  // Everything is checked and trimmed again here, because anyone can post to this address.
+  async addOops(b, who){
+    const what = String(b.what || ""), page = String(b.page || ""), at = String(b.at || "").replace(/[^\w\/.:@-]/g, "").slice(0, 90), by = String(b.by || "").replace(/[^\w .]/g, "").slice(0, 50);
+    let msg = String(b.msg || "").replace(/[?#]\S*/g, "").replace(/\S+@\S+/g, "…").replace(/[^\x20-\x7e…’“”]/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+    if (!/^(js|data|script|api)$/.test(what) || !/^\/[\w\/.-]{0,80}$/.test(page) || msg.length < 3) return json({error: "invalid"}, 400);
+    if (what === "data" || what === "api") msg = msg.replace(/\d{3,}/g, "N");   // map tiles are numbered: one missing tile and its neighbor are the same problem
+    const now = Date.now(), key = (await hash("oops|" + [what, page, msg, at].join("|"))).slice(0, 12);
+    this.sql.exec("DELETE FROM oops_seen WHERE ts < ?", now - 2 * 864e5); this.sql.exec("DELETE FROM oops WHERE last < ?", now - 60 * 864e5);
+    if (this.sql.exec("SELECT COUNT(*) AS n FROM oops_seen WHERE who = ?", who).one().n >= 12) return json({error: "slow down"}, 429);
+    const seen = this.sql.exec("SELECT 1 FROM oops_seen WHERE key = ? AND who = ?", key, who).toArray().length;
+    let r = this.sql.exec("SELECT bys, people, told FROM oops WHERE key = ?", key).toArray()[0];
+    if (!r){
+      if (this.sql.exec("SELECT COUNT(*) AS n FROM oops").one().n >= 300) return json({ok: true});
+      this.sql.exec("INSERT INTO oops (key, what, page, msg, at, bys, n, people, first, last) VALUES (?, ?, ?, ?, ?, '{}', 0, 0, ?, ?)", key, what, page, msg, at, now, now); r = {bys: "{}", people: 0, told: 0};
+    }
+    if (!seen) this.sql.exec("INSERT INTO oops_seen (key, who, ts) VALUES (?, ?, ?)", key, who, now);
+    const B = JSON.parse(r.bys), people = r.people + (seen ? 0 : 1); if (!seen && (B[by] || Object.keys(B).length < 12)) B[by] = (B[by] || 0) + 1;
+    this.sql.exec("UPDATE oops SET n = n + 1, people = ?, bys = ?, last = ? WHERE key = ?", people, JSON.stringify(B), now, key);
+    if (people >= 3 && !r.told){ this.sql.exec("UPDATE oops SET told = 1 WHERE key = ?", key); await this.mail(`A page is breaking: ${page}`, `${people} people hit the same problem on https://shapechicago.city${page}\n\n${msg}\n${at}\n\nDetails: https://shapechicago.city/feedback/`); }
     return json({ok: true});
   }
 

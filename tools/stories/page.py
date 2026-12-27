@@ -1,5 +1,6 @@
 """Writes /stories/two-flats/index.html from stories/two-flats/data.json (tools/stories/twoflats.py), so every number in
-the text comes from the data. Edit the words here, never in the page.   python3 tools/stories/page.py"""
+the text comes from the data. Edit the words here, never in the page.   python3 tools/stories/page.py
+The numbers refresh every Monday: tools/stories/update.py, run by .github/workflows/stories.yml on main."""
 import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'site')); from nav import nav_for
@@ -16,7 +17,9 @@ rows = ''.join(f'<button type="button" class="rw" data-area="{a["name"]}"><span 
 cv = sorted(A.values(), key=lambda a: -a['conv'])[:6]; cm = cv[0]['conv']
 conv = ''.join(f'<div><span translate="no">{a["name"]}</span><span class="tr"><i style="width:{100 * a["conv"] / cm:.0f}%"></i></span><b>{a["conv"]}</b></div>' for a in cv)
 NC, EN = A['North Center'], A['Englewood']; en, nc = four(EN), four(NC)
-words = {4: 'Four', 3: 'Three'}; assert 38 <= pc(S[0], n) <= 43 and 31 <= pc(S[1], n) <= 35
+# the job reruns this every week, so the sentences follow the numbers
+SAY = ('Four in ten are empty.' if 36 <= pc(S[0], n) <= 44 else f'{pc(S[0], n)}% are empty.') + ' ' + ('One in three holds a single house.' if 31 <= pc(S[1], n) <= 36 else f'{pc(S[1], n)}% hold a single house.')
+assert C['zno'] > .52 * C['z'] and NC['n'] > 200 and EN['n'] > 200, 'a heading on the page is no longer true: change the words in page.py'
 hd = open(os.path.join(ROOT, 'press', 'index.html')).read(); header = re.search(r'<header class="sc-head">.*?</header>', hd, re.S).group(0)
 header = re.sub(r'<nav class="sc-nav".*?</nav>', lambda m: nav_for('/stories/two-flats/'), header, flags=re.S)
 import datetime
@@ -42,7 +45,7 @@ HTML = f'''<!doctype html>
 <main class="sc-main">
 <div class="shead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/stories/">Stories</a></p>
 <h1>What happened to Chicago’s two-flats?</h1>
-<p class="sc-lede">From 2013 to {D['last']}, Chicago tore down {f(n)} two-, three- and four-flats. We checked what stands on every lot now. Four in ten are empty. One in three holds a single house.</p>
+<p class="sc-lede">From 2013 to {D['last']}, Chicago tore down {f(n)} two-, three- and four-flats. We checked what stands on every lot now. {SAY}</p>
 <p class="sc-updated">A Shape Chicago analysis · permits through {through}</p></div>
 <div class="exp" id="exp"><img src="/shape/art/stories/tf_before.webp" class="on" alt="A two-flat between its neighbors on a Chicago block" width="1600" height="860"><img data-src="/shape/art/stories/tf_empty.webp" alt="The same block with an empty lot where the two-flat stood"><img data-src="/shape/art/stories/tf_house.webp" alt="The same block with one large new house where the two-flat stood"><img data-src="/shape/art/stories/tf_more.webp" alt="The same block with a new apartment building where the two-flat stood"></div></div>
 
@@ -86,8 +89,6 @@ HTML = f'''<!doctype html>
 </html>
 '''
 open(os.path.join(ROOT, 'stories', 'two-flats', 'index.html'), 'w').write(HTML)
-r = os.path.join(ROOT, 'stories', 'index.html')
-open(r, 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stories · Shape Chicago</title><meta http-equiv="refresh" content="0;url=/stories/two-flats/"><link rel="canonical" href="https://shapechicago.city/stories/two-flats/"></head><body><a href="/stories/two-flats/">What happened to Chicago’s two-flats?</a></body></html>\n')
 print('wrote', len(HTML))
 
 # the same numbers on the home page's story card

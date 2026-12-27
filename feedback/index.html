@@ -24,15 +24,21 @@ p.lead{color:var(--sc-ink2);margin:0 0 20px}
 .note small{display:block;color:var(--sc-mute);font-size:12.5px;margin-bottom:4px}
 .note p{margin:0;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
 #msg{color:var(--sc-mute)}
+#oops{background:#fff;border:1px solid var(--sc-line);border-radius:14px;padding:16px;margin:0 0 22px}
+#oops h2{font-size:19px;margin:0 0 4px}#oops > p{color:var(--sc-ink2);margin:0 0 12px;line-height:1.45}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;border-top:1px solid var(--sc-line);padding:12px 0}
+.op b{font-size:15.5px}.op span{grid-column:1;color:var(--sc-ink2);font-size:14px;line-height:1.45}.op code{grid-column:1/-1;font-size:12.5px;color:var(--sc-mute);overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace}
+.op button{grid-column:2;grid-row:1/3}
 </style>
 </head>
 <body>
 <main>
   <h1>Feedback inbox</h1>
-  <p class="lead">Notes people sent from the Feedback button. Only someone with the key can read them.</p>
+  <p class="lead">Notes people sent from the Feedback button, and pages that broke for someone. Only you can read them, with the key.</p>
   <form class="key" id="keyForm"><input id="key" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="Feedback key" aria-label="Feedback key"><button class="sc-btn" type="submit">Open</button></form>
   <form class="key" id="rmForm" hidden><input id="rm" autocomplete="off" placeholder="Remove a shared plan: paste its link, like …/plans/#transit-12" aria-label="Link of a shared plan to remove"><button class="sc-btn" type="submit">Remove</button></form>
   <p id="rmMsg" class="fine" role="status"></p>
+  <section id="oops" hidden></section>
   <div class="chips" id="pages"></div>
   <p id="msg"></p>
   <div id="list"></div>
@@ -56,12 +62,27 @@ function draw(){
   $("list").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => remove(b.dataset.k, +b.dataset.i));
   $("msg").textContent = ALL.length ? "" : "No notes yet.";
 }
+// pages that broke for someone (shape/guard.js, scOops)
+let OOPS = [];
+const WHAT = {js: "Something on this page stopped working", data: "A data file didn’t load", script: "The map code didn’t load", api: "The site’s server didn’t answer"};
+const when = t => new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+const by = o => Object.entries(o.bys).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + (n > 1 ? " (" + n + ")" : "")).join(", ");
+function drawOops(){
+  const box = $("oops"); box.hidden = !OOPS.length; if (!OOPS.length) return;
+  box.innerHTML = `<h2>Pages that broke</h2><p>Sent by itself when something fails on a visitor’s screen. Copy the list and paste it to Claude to get it fixed.</p><button class="sc-btn primary" type="button" id="opCopy">Copy the list</button><div style="margin-top:12px">`
+    + OOPS.map(o => `<div class="op"><b>${o.page === "/" ? "Home page" : esc(o.page)}</b><button class="sc-btn" type="button" data-key="${esc(o.key)}">Fixed</button><span>${WHAT[o.what] || "Something broke"} for ${o.people === 1 ? "one person" : o.people + " people"}. Last seen ${esc(when(o.last))}, on ${esc(by(o) || "an unknown browser")}.</span><code>${esc(o.msg)}${o.at ? " · " + esc(o.at) : ""}</code></div>`).join("") + "</div>";
+  $("opCopy").onclick = async e => { const b = e.currentTarget, t = "Pages that broke on shapechicago.city:\n" + OOPS.map(o => `- ${o.page}: ${o.msg} (${o.what}${o.at ? ", " + o.at : ""}); ${o.people} people, ${o.n} times, ${by(o)}; first ${new Date(o.first).toISOString()}, last ${new Date(o.last).toISOString()}`).join("\n");
+    try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch (x) { b.textContent = "Couldn’t copy"; } setTimeout(() => { b.textContent = "Copy the list"; }, 1800); };
+  box.querySelectorAll("button[data-key]").forEach(b => b.onclick = async () => { b.disabled = true;
+    try { const r = await fetch("/api/admin/oops", {method: "POST", headers: {"content-type": "application/json", "x-feedback-key": KEY}, body: JSON.stringify({key: b.dataset.key})}); if (!r.ok) throw 0; OOPS = OOPS.filter(o => o.key !== b.dataset.key); drawOops(); }
+    catch (x) { b.disabled = false; b.textContent = "Try again"; } });
+}
 async function load(key){
   $("msg").textContent = "Loading…";
   try { const r = await fetch("/api/feedback", {headers:{"x-feedback-key": key}});
     if (r.status === 403){ const e = ((await r.json().catch(() => ({}))).error) || ""; try { localStorage.removeItem("sc-fb-key"); } catch (x){}
-      $("msg").textContent = e === "no key set" ? "The site has no key yet. In Cloudflare, add FEEDBACK_KEY as a Secret on the shape-chicago Worker (Settings → Variables and Secrets), then try again." : "That key doesn’t match the one set on the site. Check for a typo, or clear the box and paste it again (your browser may have filled in an old one)."; $("rmForm").hidden = true; $("list").innerHTML = ""; return; }
-    ALL = (await r.json()).feedback || []; KEY = key; $("rmForm").hidden = false; try { localStorage.setItem("sc-fb-key", key); } catch (e){}
+      $("msg").textContent = e === "no key set" ? "The site has no key yet. In Cloudflare, add FEEDBACK_KEY as a Secret on the shape-chicago Worker (Settings → Variables and Secrets), then try again." : "That key doesn’t match the one set on the site. Check for a typo, or clear the box and paste it again (your browser may have filled in an old one)."; $("rmForm").hidden = true; $("list").innerHTML = ""; $("oops").hidden = true; return; }
+    const d = await r.json(); ALL = d.feedback || []; OOPS = d.oops || []; KEY = key; drawOops(); $("rmForm").hidden = false; try { localStorage.setItem("sc-fb-key", key); } catch (e){}
     draw();
   } catch (e){ $("msg").textContent = "Couldn’t load the notes."; }
 }

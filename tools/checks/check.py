@@ -138,6 +138,10 @@ if os.path.exists(os.path.join(ROOT, 'stories', 'two-flats', 'data.json')):
     _e = [q for q in _l if q[2] <= _d['last']]; ok('The map holds the same lots as the numbers', len(_e) == _c['n'] and sum(q[4] == 0 for q in _e) == _c['out'][0] and sum(q[4] == 1 for q in _e) == _c['out'][1], f'{len(_e):,} lots')
     ok('No lot is counted twice', len({(q[0], q[1]) for q in _l}) == len(_l)); ok('Every lot is in Chicago', all(-87.95 < q[0] < -87.52 and 41.64 < q[1] < 42.03 for q in _l))
     _t = open(os.path.join(ROOT, 'stories', 'two-flats', 'index.html')).read(); ok('The page prints the same total', f"{_c['n']:,}" in _t and f"{_c['n']:,}" in open(os.path.join(ROOT, 'index.html')).read())
+# the Bears page opens on answers worked out ahead (tools/bears/sites.cjs): they must come from the files that are there now
+if os.path.exists('bears/data/sites.json'):
+    section('Bears stadium'); _b = J('bears/data/sites.json'); _o = [k for k, n in _b['files'].items() if os.path.getsize('bears/data/' + k) != n]
+    ok('The answers shown first were worked out from today’s map files', not _o, 'run tools/bears/sites.cjs: ' + ', '.join(_o) if _o else f"{len(_b['sites'])} sites", 'bears/data/sites.json', 'look')
 def says(p, *want):
     if not PAGES: return
     t = text(p); miss = [w for w in want if w not in t]; ok(f'/{os.path.dirname(p)}/ shows today’s numbers', not miss, 'missing ' + ', '.join(miss) if miss else ', '.join(want[:3]), p)
