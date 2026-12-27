@@ -160,6 +160,24 @@ def ballot(x, y, z, w=3.0, h=3.6):
     for k in range(3): zz = z + h * (.72 - k * .23); box(x + w * .16, y - .07, zz, w * .46, .05, h * .055, g, bevel=0); box(x - w * .3, y - .07, zz - h * .025, w * .13, .05, w * .13, mat("#dfe6ec", rough=.8), bevel=0)
     zz = z + h * .5; a = box(x - w * .355, y - .13, zz - .02, w * .14, .06, .17, r, bevel=0); a.rotation_euler = (0, math.radians(45), 0); b = box(x - w * .225, y - .13, zz + .1, w * .3, .06, .17, r, bevel=0); b.rotation_euler = (0, math.radians(-52), 0)
 def m_vote(): tile(); walk(0, 0, T, T); ballotbox(); ballot(0, 0, 4.0)
+def m_tv(k=0):
+    """A TV on a low table. Its picture is a map-like pattern of plain shapes, changed by alive.py."""
+    tile(); walk(0, 0, T, T); w = mat("#a5713f", rough=.5); box(0, .6, .1, 7.2, 3.0, 1.5, w, bevel=.12)
+    for x in (-1.7, 1.7): box(x, -.95, .45, 3.0, .12, .85, mat("#c08a52", rough=.5), bevel=.05); sphere(x, -1.08, .88, .13, "ink", sub=2)
+    box(0, .7, 1.6, 2.2, 1.2, .25, "ink", bevel=.05); box(0, .75, 1.8, .7, .5, .7, "ink", bevel=.03); box(0, .7, 2.4, 8.0, .7, 4.9, mat("#26313d", rough=.35), bevel=.14); screen(k)
+def screen(k):
+    S = [("#41b6e6", "#fdfdfb", "star"), ("#f0b323", "#2b5da0", "white"), ("#2b5da0", "#fdfdfb", "gold")][k % 3]; import clay
+    L = [box(0, .3, 2.72, 7.3, .08, 4.26, mat(S[0], rough=.4, emit=.35), bevel=.02), box(0, .24, 2.72, 7.3, .06, 1.15, mat(S[1], rough=.4, emit=.35), bevel=.01)]
+    if k % 3 == 0: L.append(clay.star(0, .16, 5.3, r=1.05, m=S[2], thick=.1))
+    elif k % 3 == 1: L += [cyl(0, .2, 5.3, .95, .1, mat(S[2], rough=.5, emit=.2), verts=36, bevel=.02)]; L[-1].rotation_euler = (math.pi / 2, 0, 0)
+    else: L += [box(-1.9 + i * 1.9, .2, 3.95, 1.05, .06, h, mat(S[2] if i == 1 else "white", rough=.5, emit=.2), bevel=.02) for i, h in enumerate((1.2, 2.2, 1.7))]
+    return [o for o in L if o]
+def m_door():
+    """A front door with someone on the walk holding a clipboard."""
+    tile(); lawn(0, .6, T, 7.6); walk(-.4, -1.92, 2.2, 2.92); walk(0, -4.1, T, 1.4); b, tr = mat("#a65a42", rough=.75), mat("#efe6d2", rough=.7)
+    box(0, 2.2, 0, 8.2, 3.6, 5.0, b, bevel=.06); pitched(0, 2.2, 5.0, 9.0, 4.4, 2.2, mat("#3b4754", rough=.6)); box(-.4, -.1, 0, 3.4, 1.7, .55, tr, bevel=.05); box(-.4, -.85, 0, 2.4, .8, .28, tr, bevel=.04)
+    box(-.4, .36, .55, 1.7, .14, 3.1, mat("#2b5da0", rough=.45), bevel=.05); sphere(.12, .2, 2.0, .12, "gold", sub=2); box(-.4, .1, 3.95, 3.3, 1.3, .28, tr, bevel=.05)
+    for x in (-3.0, 2.5): box(x, .36, 1.7, 1.5, .12, 1.8, mat("#ffd98a", rough=.4, emit=.5), bevel=.03); box(x, .3, 1.5, 1.9, .3, .2, tr, bevel=.03)
 
 ICONS = {k: v for k, v in list(globals().items()) if k[:2] in ("m_", "s_", "q_") and callable(v)}
 if __name__ == "__main__":

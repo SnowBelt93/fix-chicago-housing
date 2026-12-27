@@ -500,6 +500,29 @@ def a_race():
     walkers(-9.6, 23.2, 4, seed=2, z=.13); walkers(-6.6, 23.2, 3, seed=5, z=.13)
     E["items"].append(E["items"].pop(0))
 TOPS["race"] = top("race", race, a_race, ps=2.3, cam=mayor_cam, size=(1240, 900))
+SPK = (-14.4, -7.2, 0, 7.2, 14.4)
+def debate():
+    """A stage before a debate: speakers at lecterns, an audience and a TV camera. The people aren't anyone."""
+    clay.slab(47, 25); clay.paved(0, 0, 46.4, 24.4); clay.box(0, 4.6, .13, 41, 12, 1.3, mat("#17365f", rough=.7), bevel=.12); clay.box(0, 10.1, 1.4, 41, .7, 12.2, mat("#2b5da0", rough=.75), bevel=.1)
+    for k in range(18): clay.box(-19.3 + k * 2.27, 9.62, 1.4, 1.2, .5, 12.2, mat("#3a70b8", rough=.75), bevel=.2)
+    clay.star(0, 9.2, 10.2, r=1.7, m="star", thick=.25); C = ["#7a5ea8", "gold", "#2e8f58", "#e07a3f", "#5f7d8c"]; r = random.Random(3)
+    for x, c, k in zip(SPK, C, ("#e8c9a8", "#8d5b3e", "#f1d6ba", "#c99b77", "#a9764f")): person(x, 5.6, c, h=1.12, z=1.43, skin=k); M.lectern(x, 2.9, s=.8, z=1.43)
+    for y, X in ((-5.2, (-17, -13.6, -10.2, -6.8, -3.4, 0, 3.4, 6.8, 10.2)), (-9.0, (-15.3, -11.9, -8.5, -5.1, -1.7, 1.7, 5.1, 8.5))):
+        for x in X:
+            w = mat("#f4f6f8", rough=.5); clay.box(x, y, .13, 1.9, 1.7, 1.1, w, bevel=.12); clay.box(x, y - .8, 1.1, 1.9, .25, 1.7, w, bevel=.1)
+            if r.random() < .78: person(x, y, h=.92, z=.6)
+    x, y = 18.6, -7.6; k = mat("#26313d", rough=.4)                                                     # the TV camera, on three legs, looking at the stage
+    for a in (.5, 2.6, 4.7): clay.beam((x, y, 5.0), (x + 1.9 * math.cos(a), y + 1.9 * math.sin(a), .13), .16, "ink") if hasattr(clay, "beam") else M.cyl(x + .7 * math.cos(a), y + .7 * math.sin(a), .13, .14, 5, "ink", verts=10, bevel=0)
+    clay.box(x, y, 5.0, 1.9, 3.4, 2.1, k, bevel=.2); o = M.cyl(x, y + 2.4, 6.05, .72, 1.6, k, verts=24, bevel=.06); o.rotation_euler = (math.pi / 2, 0, 0); clay.box(x, y - 1.0, 7.1, .5, 1.2, .5, "star", bevel=.1); person(x - 2.6, y - 1.6, "gold", z=.13)
+def a_debate():
+    w, d = mat("#fdfdfb", rough=.6), mat("#17365f", rough=.6)
+    for i, (n, q) in enumerate(((1, 0), (3, 1), (0, 2))):
+        x, z = SPK[n], 7.5
+        def b():
+            clay.box(x, 4.6, z, 5.2, .7, 3.0, w, bevel=.33); o = M.box(x - .9, 4.6, z - .45, 1.05, .6, 1.05, w, bevel=.05); o.rotation_euler = (0, math.radians(45), 0)
+            for k in (-1, 0, 1): e = M.cyl(x + k * 1.3, 4.14, z + 1.5, .36, .2, d, verts=20, bevel=.02); e.rotation_euler = (math.pi / 2, 0, 0)
+        nm = part(f"say{i}", new(b), (x, 4.6, z)); item(k="run", s=nm, a=rnd(px(x, 4.6, z)), v=rnd(vec(0, 0, 1)), K=[[0, -1.6], [.4, 0, "back"], [2.75, 0], [3.1, 1.2, "in"], [3.2, -1.6], [9.6, -1.6]], T=9.6, o=1.0 - 3.2 * q, f=[.35, 1.15])
+TOPS["debate"] = top("debate", debate, a_debate, ps=2.3, cam=mayor_cam, size=(1240, 900))
 def frames(sets, c, T, order=None, pre="q", samples=20):
     """Hand-made frames: each set is a list of objects, drawn one after another at the same spot."""
     N = []; q = px(*c); al = {o for S in sets for o in S}
@@ -564,7 +587,13 @@ def i_mvote():
     for o in pick(-1.6, 1.6, -.3, .3, 4.5, 8):
         if bb(o)[4] - bb(o)[1] < .3 and bb(o)[5] > 5.32: o.hide_render = True
     slip("bal", 0, 5.3, lambda: M.ballot(0, 0, 5.3), 2, 4.2, 1.2, 3.8)
-ICONS.update({k: icon(k, M.ICONS[k], a) for k, a in dict(m_police=i_mpolice, m_care=i_mcare, m_school=i_mschool, m_globe=i_mglobe, m_water=i_mwater, q_shot=i_qshot, q_cops=i_qcops, q_head=i_qhead, q_flats=i_qflats, m_vs=i_mvs, m_split=i_msplit, m_fund=i_mfund, m_vote=i_mvote).items()})
+def i_mtv():
+    for o in pick(-4, 4, .1, .34, 2.6, 7.2): o.hide_render = True
+    frames([new(lambda k=k: M.screen(k)) for k in range(3)], (0, .3, 4), 7.5)
+def i_mdoor():
+    def who(): person(-.4, -2.6, "gold", h=1.75, z=.12); w = M.box(-.4 + .62, -2.75, 1.75, .62, .1, .8, mat("#fdfdfb", rough=.6), bevel=.03); w.rotation_euler = (0, 0, .3)
+    hop(new(who), (-.4, -2.6, .12), up=.55, T=4); stroll(-4.1, 1, seed=3)
+ICONS.update({k: icon(k, M.ICONS[k], a) for k, a in dict(m_tv=i_mtv, m_door=i_mdoor, m_police=i_mpolice, m_care=i_mcare, m_school=i_mschool, m_globe=i_mglobe, m_water=i_mwater, q_shot=i_qshot, q_cops=i_qcops, q_head=i_qhead, q_flats=i_qflats, m_vs=i_mvs, m_split=i_msplit, m_fund=i_mfund, m_vote=i_mvote).items()})
 
 if __name__ == "__main__":
     what, out = sys.argv[1], sys.argv[2]; bad = 0
