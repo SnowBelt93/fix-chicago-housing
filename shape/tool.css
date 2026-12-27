@@ -81,3 +81,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:20px;padding:18p
 .opt > .bigh.step{margin:4px 0 14px}.noplan{display:none}.blank .noplan{display:inline}.blank .hasplan{display:none}
 html body.blank #gMean > :not(#misCard){display:none !important}html body.blank #gMean > #misCard{display:block !important}
 .moreg{display:block;width:100%;text-align:left;font:600 14px/1.4 var(--sc-font);color:var(--sc-navy);background:none;border:0;border-top:1px solid var(--sc-line);padding:13px 0 4px;cursor:pointer;min-height:44px}.moreg:hover{text-decoration:underline}
+/* step 4: three ways out, and the button that jumps there once a plan balances */
+.nowb[hidden]{display:none !important}.hcopy .nowb{margin-top:10px;animation:sc-pop .5s cubic-bezier(.3,1.6,.5,1)}
+#nowBar{flex:none;opacity:0;pointer-events:none;transition:opacity .25s}.bar.past #nowBar{opacity:1;pointer-events:auto}.bar:not(.past) #nowBar{display:none}
+#step4{scroll-margin-top:calc(var(--sc-head,56px) + 84px)}
+.nowr{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}
+.nowr a{background:#fff;border:1px solid var(--sc-line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--sc-ink2);font-size:15px;line-height:1.45;display:flex;flex-direction:column;transition:transform .15s,border-color .15s,box-shadow .15s}
+.nowr :is(img,canvas){display:block;width:100%;aspect-ratio:1200/500;object-fit:contain;background:linear-gradient(180deg,#d9ebf4,#c6e0ee)}
+.nowr span{padding:15px 18px 18px;text-wrap:pretty}.nowr b{display:block;font-size:19px;line-height:1.22;font-weight:600;letter-spacing:-.015em;color:var(--sc-ink);margin-bottom:4px;text-wrap:balance}
+@media (hover:hover){.nowr a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)}}
+@media (max-width:980px){.bal .bar.past .track{display:none}.bal .bar.past .mini{flex:0 0 auto}.bal .bar.past #nowBar{margin-right:auto}}
+@media (max-width:640px){.hcopy .nowb{position:absolute;right:12px;top:11px;margin:0;min-height:38px !important}.nowr{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:10px}.nowr a{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}.nowr :is(img,canvas){aspect-ratio:auto;height:100%;object-fit:contain;padding:0 6px;box-sizing:border-box}.nowr span{padding:14px 16px}.nowr b{font-size:17px}}

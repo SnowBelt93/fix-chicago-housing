@@ -237,12 +237,12 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 </header>
 <section class="hero" aria-label="Your budget">
   <div class="scene" id="scene" role="img" aria-label=""></div>
-  <div class="hcopy"><b id="gapN">$918.5M</b><span id="gapL">still to close in 2027</span><button class="ib" id="resInfo" aria-label="About the gap">i</button><p class="hsay" id="verdict"></p></div>
+  <div class="hcopy"><b id="gapN">$918.5M</b><span id="gapL">still to close in 2027</span><button class="ib" id="resInfo" aria-label="About the gap">i</button><p class="hsay" id="verdict"></p><button type="button" class="sc-btn sc-primary nowb" hidden>What’s next</button></div>
   <div class="hkey"><span><i></i>Lasting money</span><span><i class="one"></i>One-time money</span></div>
 </section>
 <section class="bar" id="bar" aria-label="Progress">
   <div class="from"><span>Start from</span><div class="seg2" role="radiogroup" id="from" aria-label="Start from a plan"><button role="radio" aria-checked="true" data-k="blank">Scratch</button><button role="radio" aria-checked="false" data-k="mayor">Mayor’s plan</button><button role="radio" aria-checked="false" data-k="council">Council’s plan</button></div><button class="ib" id="fromInfo" aria-label="About the two plans">i</button></div>
-  <button type="button" class="mini" id="mini"><b id="gapN2"></b><span class="track" id="track"><i class="rec" id="tRec"></i><i class="one" id="tOne"></i></span></button>
+  <button type="button" class="mini" id="mini"><b id="gapN2"></b><span class="track" id="track"><i class="rec" id="tRec"></i><i class="one" id="tOne"></i></span></button><button type="button" class="sc-btn nowb" id="nowBar" hidden>What’s next</button>
   <div class="btns"><button class="sc-btn" id="reset" aria-label="Start over"><svg class="rsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rsl">Start over</span></button><button class="sc-btn sc-primary" id="shareOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></div>
 </section>
 <main>
@@ -309,7 +309,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <div class="sc-seg gtabs" role="tablist" aria-label="The city’s money"><button role="tab" aria-selected="true" data-c="twoCard">Two plans</button><button role="tab" aria-selected="false" data-c="whereCard">Where it goes</button><button role="tab" aria-selected="false" data-c="cmpCard">Departments</button><button role="tab" aria-selected="false" data-c="histCard">Since 2011</button></div>
     <section class="card" id="twoCard">
       <h2>The Mayor vs. the Council</h2>
-      <p class="sub">Where the two 2027 plans differ. As of Dec. 25, neither has the votes. The Mayor’s column is his Dec. 11 plan. On Dec. 24 he offered a smaller lease tax increase, but the full plan isn’t out yet.</p>
+      <p class="sub">Where the two 2027 plans differ. As of Dec. 27, neither has passed. The Mayor’s column is his Dec. 11 plan. On Dec. 24 he cut his lease tax increase from 5 points to 1.25.</p>
       <div id="twoBody"></div>
     </section>
     <section class="card" id="whereCard">
@@ -336,6 +336,8 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
       <div class="hist" id="hist"></div>
     </section>
     </div>
+    <h2 class="bigh step" id="step4"><i>4</i>Have a say in the real one</h2>
+    <div class="nowr" id="nowr"></div>
     <div data-ad="budget"></div>
     <details class="srcf"><summary>Sources and limits</summary><p class="fine" id="srcs"></p></details>
   </section>
@@ -807,9 +809,20 @@ function renderBar(){
   if (closed && window.__gapOpen === true && window.scBurst) scBurst($("gapN")); window.__gapOpen = !closed;   // clay stars when the gap closes
   $("tRec").style.width = Math.min(100, 100 * T.rec / need) + "%";
   $("tOne").style.width = Math.max(0, Math.min(100 - 100 * T.rec / need, 100 * T.one / need)) + "%";
+  document.querySelectorAll(".nowb").forEach(b => b.hidden = !closed); document.body.classList.toggle("bal", closed);
   drawBridge(T);
   $("scene").setAttribute("aria-label", closed ? "A Chicago river bridge, fully closed: the budget balances" : `A Chicago river bridge standing open: ${Math.round(Math.min(100, 100 * (T.rec + T.one) / need))}% of the gap is closed`);
 }
+/* step 4: the real vote, the election and your alderperson. The dates are the ones on the home page (written by tools/progress/build.py), so nothing here goes stale by itself */
+{ const day = d => Math.round((Date.parse(d + "T12:00Z") - Date.parse(new Intl.DateTimeFormat("en-CA", {timeZone:"America/Chicago"}).format(new Date()) + "T12:00Z")) / 864e5), E = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
+  const draw = D => { const on = u => D.find(x => x.p === "/progress/decisions/" + u + "/" && day(x.d) >= 0), big = x => { const k = day(x.d); return (k ? x.big.replace("{n}", k + (k === 1 ? " day" : " days")) : x.last).replace(/\.$/, ""); }, dot = t => t + (/[.?!]$/.test(t) ? "" : ".");
+    const v = on("city-budget-2027"), e = on("city-election-2027"); let w = 0; try { w = +localStorage.getItem("sc-follow") || 0; } catch (x) {}
+    const R = [["progress/decisions", "/progress/decisions/city-budget-2027/", v ? big(v) : "What happened to the real budget?", v ? dot(v.c) : "What was decided, who decided it and what’s still open."]];
+    if (e) R.push(["mayor", "/mayor/#taxes", big(e), "See what each candidate says about taxes and the budget."]);
+    R.push(["wards", "/wards/" + (w ? "#" + w : ""), "How does your alderperson vote?", "The last two city budgets, and every zoning change in your ward."]);
+    $("nowr").innerHTML = R.map(r => `<a href="${r[1]}"><img src="/shape/art/${r[0]}.webp" alt="" loading="lazy"><span><b>${E(r[2])}</b>${E(r[3])}</span></a>`).join(""); };
+  draw([]); fetch("/progress/data/dates.json").then(r => r.ok ? r.json() : []).then(draw).catch(() => {});
+  document.querySelectorAll(".nowb").forEach(b => b.onclick = () => $("step4").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"})); }
 /* the money as bridge planks: lasting money first, then one-time, each in the color of who pays */
 function laid(){ const A = {}, B = {}; for (const [t, v, who, kind] of moves()){ const g = kind === "one" ? B : A; g[who] = (g[who] || 0) + v; } const row = g => Object.keys(WHO).filter(w => g[w] > 0).map(w => [g[w], WHO[w][1]]); return {last:row(A), once:row(B)}; }   // one block per payer, always in the same order
 function drawBridge(T){ const {last, once} = laid(); Bridge.draw($("scene"), {need: T.left <= 0.05 ? Math.min(T.need, T.rec + T.one) : T.need, last, once}); }

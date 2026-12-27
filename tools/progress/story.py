@@ -29,7 +29,20 @@ def nxt(title, text, links, art):
     return (f'<section class="card pad nxt"><div><h2>{title}</h2><p class="say">{text}</p><div class="acts">{L}</div></div>'
             f'<img src="/shape/art/{art}" alt="" loading="lazy" decoding="async"></section>')
 
+def ask(title, text, go='Check it'):
+    """An address box: pick a lot and the lot tool opens on it (shape/addr.js finds the address in the browser)."""
+    return (f'<section class="card zask"><div><h2>{title}</h2><p>{text}</p></div><form action="/lot/" method="get" id="zask"><div class="fld"><label class="sc-vh" for="zq">A Chicago address</label><input type="text" id="zq" name="q" placeholder="2200 N Milwaukee Ave" autocomplete="street-address" aria-controls="zs"><div class="zs" id="zs" hidden></div></div><button class="sc-btn primary" type="submit">{go}</button><p class="zm" id="zm" aria-live="polite"></p></form></section>'
+            '<script src="/shape/addr.js" defer></script><script>addEventListener("DOMContentLoaded",()=>{const q=document.getElementById("zq"),m=document.getElementById("zm"),s=document.getElementById("zs"),go=t=>{location.href="/lot/?q="+encodeURIComponent(t)},H=window.SCAddr&&SCAddr.attach(q,s,P=>go(P.label),t=>m.textContent=t),miss=()=>{if(q.value.trim()&&!s.querySelector("button"))m.textContent="Couldn’t find that street."};q.addEventListener("input",()=>m.textContent="");q.addEventListener("keydown",e=>{if(e.key==="Enter")setTimeout(miss,600)});document.getElementById("zask").addEventListener("submit",async e=>{e.preventDefault();if(!q.value.trim())return q.focus();if(!H)return go(q.value.trim());await H.pickText();miss()})})</script>')
+
 CSS = '''
+/* an address box under the answer */
+.pg main > .zask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px 40px;align-items:center;padding:20px 26px;overflow:visible;position:relative;z-index:3}
+html body:not(.emb) main .zask h2{font:600 21px/1.25 var(--sc-font) !important;letter-spacing:-.02em !important;margin:0 0 3px !important}.pg .zask p{margin:0;font-size:15px;line-height:1.45;color:var(--sc-ink2)}
+.pg .zask form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pg .zask .fld{position:relative;flex:1 1 210px;min-width:0}.pg .zask input{width:100%;box-sizing:border-box;min-height:46px !important;font-size:16px !important}.pg .zask .sc-btn{min-height:46px}
+.pg .zask .zm{flex-basis:100%;font-size:14px;color:var(--sc-mute)}.pg .zask .zm:empty{display:none}
+.pg .zask .zs{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--sc-line);border-radius:12px;box-shadow:0 10px 28px rgba(20,30,50,.16);z-index:6;overflow:hidden}.pg .zask .zs[hidden]{display:none}
+.pg .zask .zs button{display:block;width:100%;text-align:left;font:500 16px/1.3 var(--sc-font);color:var(--sc-ink);border:0;background:#fff;padding:12px 14px;cursor:pointer}.pg .zask .zs button:is([aria-selected="true"],:hover){background:#eef3fa}
+@media (max-width:760px){.pg main > .zask{grid-template-columns:minmax(0,1fr);padding:18px}}
 /* STORY PAGES (tools/progress/story.py): a finding on the left, its picture on the right */
 .pg main > .beat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 48px;align-items:start}
 .pg .btx{display:flex;flex-direction:column;gap:10px;min-width:0}
