@@ -35,9 +35,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:20px;padding:18p
 .lv,.lv.dv{border:0;border-top:1px solid var(--sc-line);border-radius:0;margin:0;padding:11px 0;background:none}.grp > .lv:first-child{border-top:0}
 .lv.on,.lv.on.cost{background:none;border-color:var(--sc-line)}
 .lv .top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center}
-.lv h3{font-size:14.5px;font-weight:500}.lv.on h3{font-weight:600}
-.lv .amt{font-size:14.5px;min-width:62px;display:flex;align-items:center;justify-content:flex-end;gap:7px;font-variant-numeric:tabular-nums}.lv .amt.z{color:transparent;min-width:0;width:0;overflow:hidden}
-.pick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:34px;max-width:168px;padding:4px 10px 4px 12px;border-radius:10px;background:var(--sc-seg);font-size:13.5px;font-weight:600;line-height:1.2;color:var(--sc-ink2)}.pick:hover{background:#e3e9f0}.pick:focus-visible{outline:2px solid var(--sc-navy)}
+.lv h3{font-size:14.5px;font-weight:500}
+/* the amount always has its place, so picking an option never moves the words beside it: under the title for switches and choices, at the end of the line for sliders */
+.lv .amt{font-size:14.5px;min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
+.lv .top.t-sw,.lv .top.t-opts{grid-template-columns:minmax(0,1fr) auto;gap:3px 14px}.top.t-sw > :last-child,.top.t-opts > :last-child{grid-area:1/2/3/3}
+.mt{display:flex;align-items:center;gap:8px;min-height:24px}.lv .mt .amt{min-width:0;text-align:left;font-size:14px;line-height:1.25;white-space:normal}.lv .mt .amt.z{color:var(--sc-mute);font-weight:500}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:space-between;width:158px;min-height:40px;padding:4px 10px 4px 12px;border-radius:10px;background:var(--sc-seg);font-size:13.5px;font-weight:600;line-height:1.15;color:var(--sc-ink2)}.pick:hover{background:#e3e9f0}.pick:focus-visible{outline:2px solid var(--sc-navy)}
+.top:not([class*="t-"]) .pick{width:168px}.lv[data-id="homes"] .dnote{min-height:3em}
 .lv.on .pick{background:#e4edf8;color:var(--sc-navy)}.lv.on.cost .pick{background:#fbe9ec;color:var(--sc-hard)}
 .pick svg{width:10px;height:6px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .2s}.lv.open .pick svg{transform:rotate(180deg)}
 .lv .ctl.opts{display:none;margin:10px 0 2px}.lv.open .ctl.opts{display:flex;animation:copen .22s cubic-bezier(.2,.8,.2,1)}@keyframes copen{from{opacity:0;transform:translateY(-6px)}}
@@ -75,6 +79,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:20px;padding:18p
   .bar .from{flex-basis:100%}.bar .btns{display:none}.bar.past .btns{display:flex}
   .bigh{font-size:22px;margin-top:10px}.nexty{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px}.nexty b{font-size:15px !important}.nexty span{font-size:12px}.nb{height:74px}.twb{height:84px}
 }
+@media (max-width:620px){.lv .top.t-opts > :last-child{grid-area:2/2/3/3}.lv .top.t-opts > h3{grid-area:1/1/2/3}}
+@media (max-width:374px){.lv .top.t-opts{column-gap:10px}.lv .t-opts .pick{width:140px;font-size:13px}.lv .t-opts .mt{gap:6px}.lv .t-opts .mt .amt{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){ .bflag,.boat,.pl1,.lv.open .ctl.opts{animation:none} .track i,.cat :is(img,canvas){transition:none} }
 /* three steps, and nothing to read before there is a plan */
 .bigh.step{display:flex;align-items:center;gap:12px}.bigh.step i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sc-navy);color:#fff;font:600 17px/32px var(--sc-font);text-align:center;letter-spacing:0}
@@ -92,3 +98,21 @@ html body.blank #gMean > :not(#misCard){display:none !important}html body.blank 
 @media (hover:hover){.nowr a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)}}
 @media (max-width:980px){.bal .bar.past .track{display:none}.bal .bar.past .mini{flex:0 0 auto}.bal .bar.past #nowBar{margin-right:auto}}
 @media (max-width:640px){.hcopy .nowb{position:absolute;right:12px;top:11px;margin:0;min-height:38px !important}.nowr{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:10px}.nowr a{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}.nowr :is(img,canvas){aspect-ratio:auto;height:100%;object-fit:contain;padding:0 6px;box-sizing:border-box}.nowr span{padding:14px 16px}.nowr b{font-size:17px}}
+/* the (i) pop-up: the facts, then one heading per question */
+.ihd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 20px 10px;background:linear-gradient(#41b6e6 0 4px,#fff 4px 8px,#41b6e6 8px 12px,#fff 12px)}
+dialog.sc-info .ihd h2{margin:0;padding:6px 0 0;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.015em;text-wrap:balance}.ihd .sc-btn{flex:none}
+.ibd{padding:2px 20px calc(24px + env(safe-area-inset-bottom))}
+.ibd h3{margin:20px 0 5px;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--sc-ink)}
+html body dialog.sc-info .ibd p{margin:0 0 8px;font-size:15px;line-height:1.5}
+html body dialog.sc-info .ibd .ilead{margin-bottom:14px;color:var(--sc-ink)}.ifee + .ifacts{margin-top:14px}
+.ifacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;border:1px solid var(--sc-line);border-radius:14px;overflow:hidden;background:var(--sc-line)}.ifacts div{background:#fff;padding:9px 13px 10px}.ifacts div:last-child:nth-child(odd){grid-column:1/-1}
+.ifacts dt{font-size:12.5px;color:var(--sc-mute)}.ifacts dd{margin:1px 0 0;font-size:15px;font-weight:600;line-height:1.3}.ifacts b{color:var(--sc-navy);font-weight:600}.ifacts b.neg,.ich b.neg{color:var(--sc-hard)}
+.ich{margin-top:12px;border:1px solid var(--sc-line);border-radius:14px;overflow:hidden}.ich div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(62px,auto);gap:10px;align-items:center;min-height:38px;padding:4px 13px;border-top:1px solid var(--sc-line);font-size:14.5px}.ich div:first-child{border-top:0}.ich .me{background:#e9f0fa}.ich .me span{font-weight:600}
+.ich i{font-style:normal;display:flex;gap:5px}.ich b{text-align:right;font-weight:600;color:var(--sc-navy);font-variant-numeric:tabular-nums}
+.ibd em{font-style:normal;font-size:12px;font-weight:600;line-height:1.3;color:var(--sc-ink2);background:var(--sc-seg);border-radius:8px;padding:3px 8px;white-space:nowrap}.iwho{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0 !important}
+.inow{margin-top:14px;background:#eef4fa;border-radius:14px;padding:11px 14px}.inow b{font-size:14px}.inow p{margin:2px 0 0 !important}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}.pc div{background:var(--sc-seg);border-radius:14px;padding:11px 14px}.pc b{font-size:14.5px}.pc ul{list-style:none;margin:4px 0 0;padding:0}.pc li{position:relative;padding-left:18px;margin:5px 0;font-size:14px;line-height:1.4;color:var(--sc-ink2)}.pc li::before{position:absolute;left:0;font-weight:700}.pc .yes li::before{content:"+";color:var(--sc-navy)}.pc .no li::before{content:"−";color:var(--sc-hard)}.pc > :only-child{grid-column:1/-1}
+@media (max-width:480px){.pc{grid-template-columns:1fr}}
+.ifee{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:14px;line-height:1.3}.ifee th,.ifee td{padding:7px 0 7px 10px;border-top:1px solid var(--sc-line);text-align:right;font-weight:500;vertical-align:top}.ifee th[scope]{text-align:left;padding-left:0}.ifee td{color:var(--sc-ink2)}.ifee td:last-child{color:var(--sc-ink);font-weight:600}.ifee thead th{border-top:0;padding-top:2px;font-size:12.5px;color:var(--sc-mute)}
+.isrc{list-style:none;margin:2px 0 0;padding:0}.isrc li{padding:4px 0;font-size:13.5px;line-height:1.4}
+@media (max-width:350px){.bal .bar.past #shareOpen{font-size:0 !important;gap:0;width:44px;padding:0 !important;justify-content:center}}

@@ -49,10 +49,9 @@ window.Bridge = (() => {
     if (!mini){ for (const [a, b, d] of [[8, x0 - 60 * k, 1], [x1 + 60 * k, W - 8, 1]]) for (let x = a, i = 0; x < b; x += 46 * k, i++){ const q = x + rnd(x) * 12; g += i % 3 === 1 ? lamp(q, deck, k) : i % 3 === 2 ? man(q, deck, k * 1.25, ["#2b5da0", "#c0392b", "#e8b23a", "#3d8f8a"][Math.floor(rnd(q) * 4)]) + man(q + 7 * k, deck, k * 1.15, "#5b6168") : tree(q, deck, k); }
       for (let i = 0; i < (W < 620 ? 3 : 7); i++) g += man(i % 2 ? x1 + 14 * k + rnd(i) * (W - x1 - 30 * k) : rnd(i + 9) * (x0 - 20 * k), water - 4 * k, k * 1.15, ["#e4002b", "#2b5da0", "#e8b23a", "#7b5aa6"][i % 4]); }
     g += `<g class="boatW"><g class="boat">${boat(k * (mini ? .8 : 1.12))}</g></g>`;
-    g += `<g class="behind"></g><g class="leaf L"></g><g class="leaf R"></g>`;
+    g += `<g class="cross"></g><g class="leaf L"></g><g class="leaf R"></g>`;   // the bus is on the road: behind the near railing and the bridge houses
     // piers and houses stand in front of the pivots
     for (const [x, f] of [[x0, 0], [x1, 1]]) g += R(f ? x - 4 * k : x - 26 * k, deck - 1 * k, 30 * k, H - deck, "#e2d9c7") + R(f ? x - 4 * k : x - 26 * k, deck - 1 * k, 30 * k, 4 * k, "#f5efe2") + R(f ? x + 20 * k : x - 26 * k, deck + 3 * k, 6 * k, H - deck, "#cfc4ae") + `<circle cx="${n1(f ? x + 6 * k : x - 6 * k)}" cy="${n1(deck + 13 * k)}" r="${n1(6 * k)}" fill="#8f8573"/><circle cx="${n1(f ? x + 6 * k : x - 6 * k)}" cy="${n1(deck + 13 * k)}" r="${n1(3 * k)}" fill="#7c3a35"/>` + (mini ? "" : house(f ? x + 28 * k : x - 28 * k, deck, k, !f));
-    g += `<g class="cross"></g>`;
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${g}</svg>`; const Ld = span / 2 - 1;
     const q = s => el.querySelector(s); const S = {W, H, k, span, x0, x1, deck, water, Ld, id, L:q(".leaf.L"), R:q(".leaf.R"), boat:q(".boatW"), cross:q(".cross"), mini, open:null, max:Math.min(MAX, Math.asin(Math.min(1, (deck - (mini ? 6 : 16)) / Ld)) * 180 / Math.PI)};
     for (const G of [S.L, S.R]) G.innerHTML = rail(Ld, k) + truss(Ld, k) + `<g class="pl"></g>` + road(Ld, k); S.boat.setAttribute("transform", `translate(${n1(W / 2)} ${n1(water + (mini ? 6 : 13) * k)})`); return S; }
