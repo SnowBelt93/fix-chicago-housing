@@ -1,0 +1,33 @@
+# Our own stories, brought up to date every Monday after the tracker's daily download (tools/stories/update.py on shape-v1).
+# A count that fails its checks is thrown away and this run is marked failed, so GitHub emails the owner.
+name: Stories
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 13 * * 1'
+  push:
+    branches: [main]
+    paths: ['tools/stories/**', '.github/workflows/stories.yml']
+permissions:
+  contents: write
+concurrency: stories
+jobs:
+  two-flats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: data}
+      - uses: actions/checkout@v4
+        with: {ref: shape-v1, path: site}
+      - run: pip install -q numpy shapely
+      - run: python3 data/tools/stories/reno.py
+      - name: Count again, check, write the pages
+        run: python3 site/tools/stories/update.py data
+      - name: Put it on the site
+        working-directory: site
+        run: |
+          git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stories index.html
+          git commit -m "Two-flats story: permits through $(python3 -c "import json;print(json.load(open('stories/two-flats/data.json'))['through'])")" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin shape-v1 && git push origin HEAD:shape-v1 && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done; exit 1
