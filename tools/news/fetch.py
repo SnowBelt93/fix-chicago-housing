@@ -51,7 +51,7 @@ TOPICS = {
  'policy': r'\b(City Council|alderperson|alderman|alder|ordinance|mayor Johnson|Johnson administration|ward\b|Planning and Development|DPD|Department of Housing|zoning board)',
 }
 STATEWIDE = {'Capitol News Illinois', 'Illinois Answers Project'}
-NOT = r'\b(attack|attacked|attacks|assault|assaulted|beaten|robbed|suspects?|wanted|missing|rescued?|stair climb|football|parade|marathon|shooting|shot|shots|gun\b|guns\b|gunman|gunfire|hostage|homicide|murder|killed|dead\b|death\b|carjack|stabb|robbery|burglar|arrest|police chase|charged|crash|crashes|collides|collision|fire breaks|blaze|fundraiser|gala\b|lawsuit filed against .* officer|Bears|Bulls|Cubs|White Sox|Blackhawks|Sky\b|Fire FC|concert|festival|film|movie|musician|actor|album|venue|restaurant|recipe|obituar|porn|sex|hentai|casino bonus|bingo|horoscope|crossword)'
+NOT = r'\b(attack|attacked|attacks|assault|assaulted|beaten|robbed|suspects?|wanted|missing|rescued?|stair climb|football|parade|marathon|shooting|shot|shots|gun\b|guns\b|gunman|gunfire|hostage|homicide|murder|killed|dead\b|death\b|carjack|stabb|robbery|burglar|arrest|police chase|charged|crash|crashes|collides|collision|fire breaks|blaze|fundraiser|gala\b|lawsuit filed against .* officer|Bears|Bulls|Cubs|White Sox|Blackhawks|Sky\b|Fire FC|concert|festival|film|movie|musician|actor|album|venue|restaurant|recipe|obituar|porn|sex|hentai|casino bonus|bingo|horoscope|crossword|brawl|(fight|fights|fighting) between|fist ?fights?)'
 # TV stations cover every kind of local story, so a topic word alone isn't enough there: the headline also needs a planning word
 TV = {'CBS Chicago', 'NBC Chicago', 'ABC7 Chicago', 'WGN News', 'FOX 32 Chicago'}
 PLAN = r'\b(zoning|rezon\w*|permits?|develop(er|ers|ment|ments)|redevelop\w*|budget|ordinance|fares?|service (cuts?|changes?)|property tax(es)?|head tax|sales tax|tax (levy|hike|increase)|City Council|Plan Commission|affordable housing|TIF)\b'
@@ -60,7 +60,7 @@ SOLO = r'\b(tower|stadium)\b'
 BUILD = r'\b(plans?|planned|propos\w*|approv\w*|permits?|stor(y|ies)|site|build\w*|built|construction|zoning|rezon\w*|funding|financing|subsid\w*|tax(es)?|vote[sd]?|bill|deal|lease|develop\w*|demoli\w*|convert\w*|conversion|apartments?|condos?|homes)\b'
 # Bears stadium stories are kept (tagged "bears") even though game coverage is dropped: they need "Bears", a stadium or site word, and no game words
 BEARS_SITE = r'\b(stadium|Arlington Park|Arlington Heights|Hammond|Wolf Lake|South Works|Soldier Field|Michael Reese|Prairie Shores|stadium authority|veto session|dome|domed)\b'
-BEARS_GAME = r'\b(game|games|win|wins|won|loss|losses|beat|beats|draft|quarterback|QB|coach|coaches|injur\w*|playoffs?|score[sd]?|touchdowns?|roster|trade|season opener|kickoff time|tickets? on sale)\b'
+BEARS_GAME = r'\b(game|games|win|wins|won|loss|losses|beat|beats|draft|quarterback|QB|coach|coaches|injur\w*|playoffs?|score[sd]?|touchdowns?|roster|trade|season opener|kickoff time|tickets? on sale|brawl\w*|(fight|fights|fighting) between|fist ?fights?|violent)\b'
 def bears(title):
     return bool(re.search(r'\bBears\b', title) and re.search(BEARS_SITE, title, re.I) and not re.search(BEARS_GAME, title, re.I))
 def on_topic(name, title):
