@@ -1210,7 +1210,7 @@ function drawPicture(c){
   const fit = (t, max, w, z) => { x.font = F(w, z); if (x.measureText(t).width <= max) return [t]; const o = [""]; for (const k of t.split(" ")){ const n = o[o.length - 1] ? o[o.length - 1] + " " + k : k; if (x.measureText(n).width > max && o[o.length - 1]) o.push(k); else o[o.length - 1] = n; } if (o.length > 2){ let l = o[1]; while (x.measureText(l + "…").width > max) l = l.slice(0, -1); return [o[0], l.trimEnd() + "…"]; } return o; };
   const star = (X, Y, r, col) => { x.fillStyle = col; x.beginPath(); for (let i = 0; i < 12; i++){ const a = -Math.PI / 2 + i * Math.PI / 6, q = i % 2 ? r * .57 : r; x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.fill(); };
   const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
-  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.fillStyle = "#41b6e6"; x.fillRect(0, 0, W, 10); x.fillRect(0, 20, W, 10);
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
   star(84, 92, 22, "#e4002b"); say("Shape Chicago", 120, 102, 700, 30, "#1a1d21"); say(tx("Chicago’s 2027 budget"), W - 64, 102, 500, 28, "#5a6069", "right");
   say(bal ? tx("Balanced") : m(T.left) + " " + tx("short"), 60, 226, 700, 108, bal ? "#2b5da0" : "#b3001e");
   const M = moves(), n = M.length; say(bal ? (E.x >= 1 ? tx(`${m(E.x)} left over`) : tx(`${m(T.need)} found in ${n} moves`)) : tx(`${m(T.need - T.left)} found so far, in ${n} moves`), 64, 276, 500, 32, "#3d434b");

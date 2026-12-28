@@ -51,7 +51,6 @@ for key, art, title, sub in PAGES:
         t = y / H; g.putpixel((0, y), tuple(int(a + (b - a) * t) for a, b in zip((248, 250, 247), (229, 235, 228))))
     im.paste(g.resize((W, H)))
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, 2], fill=FLAG); d.rectangle([0, 7, W, 8], fill=FLAG)
     # the render, right side
     a = Image.open(os.path.join(R, art)).convert("RGBA")
     if key == "home":

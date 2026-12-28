@@ -18,10 +18,7 @@
 <script src="/shape/shape.js" defer></script>
 <script src="/shape/plans.js"></script>
 <style>
-.ptabs{display:flex;gap:22px;border-bottom:1px solid var(--sc-line2);margin:0 0 20px;font-size:16px;font-weight:600}
-.ptabs a{padding:10px 0 9px;color:var(--sc-mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
-.ptabs a[aria-current="page"]{color:var(--sc-ink);border-bottom-color:var(--sc-navy)}
-.ptabs a:not([aria-current]):hover{color:var(--sc-ink)}
+.ptabs{width:fit-content;margin:0 0 20px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--sc-page,#f3f5f7)}
 body{font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
@@ -96,7 +93,7 @@ h1{font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:
 </header>
 <main class="sc-main">
   <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Plans people made</p><h1>Plans people made</h1><p class="sc-lede">What people chose most in each simulator.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
-  <nav class="ptabs" aria-label="Plans people made"><a href="/plans/">Shared plans</a><a href="/community/" aria-current="page">What people picked</a></nav>
+  <nav class="sc-seg ptabs" aria-label="Plans people made"><a href="/plans/">Shared plans</a><a href="/community/" aria-current="page">What people picked</a></nav>
   <div class="kinds sc-seg" role="radiogroup" aria-label="Which simulator" id="kinds"><button type="button" role="radio" aria-checked="true" data-k="housing">Housing</button><button type="button" role="radio" aria-checked="false" data-k="transit">Transit</button><button type="button" role="radio" aria-checked="false" data-k="budget">Budget</button><button type="button" role="radio" aria-checked="false" data-k="pensions">Pensions</button></div>
   <div id="out"><div class="empty">Loading…</div></div>
   <p class="note">This is what people using these tools chose, not a poll of Chicago. Housing counts every plan someone ran, with no names; the others count shared plans.</p>

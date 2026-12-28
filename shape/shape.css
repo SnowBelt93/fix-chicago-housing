@@ -423,6 +423,10 @@ html body :is(.sc-seg,.seg,.seg2,.tabs,.stabs):not(.sc-head *){background:var(--
 html body :is(.sc-seg,.seg,.seg2,.tabs,.stabs):not(.sc-head *) > button{min-height:34px;padding:0 14px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:var(--sc-ink2) !important;font:600 14px/1.15 var(--sc-font) !important;box-shadow:none !important;box-sizing:border-box;cursor:pointer}
 html body :is(.sc-seg,.seg,.seg2,.tabs,.stabs):not(.sc-head *) > button:is([aria-pressed="true"],[aria-checked="true"],[aria-selected="true"],[aria-current="page"],.on){background:var(--sc-navy) !important;color:#fff !important}
 html body :is(.sc-seg,.seg,.seg2,.tabs,.stabs):not(.sc-head *) > button:not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(.on):hover{background:rgba(255,255,255,.75) !important;color:var(--sc-ink) !important}
+html body nav.sc-seg:not(.sc-head *) > a{min-height:34px;padding:0 14px;border-radius:999px;color:var(--sc-ink2);font:600 14px/1.15 var(--sc-font);display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+html body nav.sc-seg:not(.sc-head *) > a[aria-current="page"]{background:var(--sc-navy);color:#fff}
+html body nav.sc-seg:not(.sc-head *) > a:not([aria-current="page"]):hover{background:rgba(255,255,255,.75);color:var(--sc-ink)}
+@media (pointer:coarse){html body nav.sc-seg:not(.sc-head *) > a{min-height:40px}}
 html body .sc-seg > button.hard{color:var(--sc-hard,#b3001e) !important}
 html body .sc-seg > button.hard[aria-checked="true"]{background:var(--sc-hard,#b3001e) !important;color:#fff !important}
 html body .seg::before{display:none !important}
@@ -677,9 +681,6 @@ html body .involve a{background:#fff !important}
   nav.toc li:has(a.on)::after{background:#e4002b;border-color:#fff;box-shadow:0 0 0 2px #e4002b;transform:scale(1.12)}
   nav.toc a.on{background:transparent !important;color:var(--sc-ink) !important;font-weight:600}
 }
-/* pop-ups: the flag's two stripes */
-html body dialog.sc-info,html body dialog.embd{background-image:linear-gradient(#41b6e6 0 4px,transparent 4px 8px,#41b6e6 8px 12px,transparent 12px) !important;background-repeat:no-repeat !important;background-size:100% 12px !important}
-html body dialog.sc-info > header{padding-top:24px !important}
 /* anything that opens: the flag's star, which turns when it does */
 html :is(main,dialog,.rc,.more) summary{list-style:none}html :is(main,dialog,.rc,.more) summary::-webkit-details-marker{display:none}
 html :is(main,dialog,.rc,.more) > summary::before,html :is(main,dialog,.rc) summary::before{content:"";display:inline-block;flex:none;width:12px;height:12px;margin-right:8px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}

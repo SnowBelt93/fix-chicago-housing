@@ -13,7 +13,6 @@ export function cardSvg(c, artB64){
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8faf7"/><stop offset="1" stop-color="#e5ebe4"/></linearGradient></defs>
 <rect width="1200" height="630" fill="url(#bg)"/>
-<rect y="0" width="1200" height="3" fill="#41b6e6"/><rect y="8" width="1200" height="1.5" fill="#41b6e6"/>
 ${artB64 ? `<image x="600" y="210" width="640" height="404" preserveAspectRatio="xMidYMax meet" xlink:href="data:image/png;base64,${artB64}"/>` : ""}
 <path d="${STAR}" transform="translate(64 48) scale(1.6)" fill="#e4002b"/>
 <text x="112" y="80" font-family="Instrument Sans" font-weight="700" font-size="30" fill="#1a1d21">Shape Chicago</text>

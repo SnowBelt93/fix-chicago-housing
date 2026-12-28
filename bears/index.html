@@ -853,7 +853,6 @@ async function shareSite(s, m){
   await (document.fonts ? document.fonts.ready : Promise.resolve());
   const F = w => `${w} ${"'Instrument Sans', system-ui, sans-serif"}`;
   g.fillStyle = "#fff"; g.fillRect(0, 0, 1200, 630);
-  g.fillStyle = "#41b6e6"; g.fillRect(0, 0, 1200, 3); g.fillRect(0, 9, 1200, 3);
   const star = (cx, cy, r, col) => { g.beginPath(); for (let i = 0; i < 12; i++){ const a = -Math.PI / 2 + i * Math.PI / 6, q = i % 2 ? r * 0.45 : r; g.lineTo(cx + q * Math.cos(a), cy + q * Math.sin(a)); } g.closePath(); g.fillStyle = col; g.fill(); };
   star(84, 92, 26, "#e4002b"); g.fillStyle = "#1a1d21"; g.font = F("700 30px"); g.fillText("Shape Chicago", 124, 103);
   g.fillStyle = "#5d6570"; g.font = F("500 30px"); g.fillText(myVote() === s.id ? "My pick for the new Bears stadium:" : "Where should the Bears play?", 60, 196);
