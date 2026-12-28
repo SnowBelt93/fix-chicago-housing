@@ -229,10 +229,13 @@ def main():
         d = re.sub(r'^\W*(?:2019 C[BR]+C|CBC 2019)\W*', '', d, flags=re.I)
         return d[:140].capitalize()
     plist = [dict(date=str(j['date']), addr=j['addr'].title(), homes=j['homes'], ward=j['ward'], ca=names.get(j['ca'], ''), stage=j['stage'],
-                  partial=j['partial_only'], permit=j['src']['permit'], what=short(j['src']['desc']))
+                  partial=j['partial_only'], permit=j['src']['permit'], what=short(j['src']['desc']),
+                  **({'ll': [round(j['lon'], 5), round(j['lat'], 5)]} if j['lon'] and j['lat'] else {}))
              for j in sorted(J, key=lambda j: j['date'], reverse=True) if j['homes'] and j['homes'] >= 5 and j['year'] >= y0]
-    pts = [[round(j['lon'], 5), round(j['lat'], 5), j['homes'], j['year'], {'finished': 0, 'building': 1, 'expired': 2}[j['stage']]]
-           for j in J if j['homes'] and j['lon'] and j['year'] >= 2019]
+    PJ = [j for j in J if j['homes'] and j['lon'] and j['year'] >= 2019]
+    pts = [[round(j['lon'], 5), round(j['lat'], 5), j['homes'], j['year'], {'finished': 0, 'building': 1, 'expired': 2}[j['stage']]] for j in PJ]
+    # the address and permit date of each point, in the same order (kept apart so everything that reads points stays as it was)
+    where = [[j['addr'].title(), str(j['date'])] for j in PJ]
     # zoning
     Z = link_sites(link_zoning(load_zoning(), J), J)
     zy = collections.defaultdict(lambda: dict(introduced=0, passed=0, t1=0, homes=0, with_count=0, permitted_homes=0))
@@ -281,7 +284,7 @@ def main():
     data = dict(updated=str(TODAY), through=str(last), goal=dict(hold=HOLD, close=CLOSE, built_anyway=BUILT_ANYWAY, base_year=base_row['year'], gap_now=CITY_GAP_NOW, gap_growth=CITY_GAP_GROWTH),
                 ytd=dict(year=last.year, homes=ytd_now, prev=ytd_prev, days=day_of_year, needed_so_far=round(CLOSE * day_of_year / 365)),
                 last12=dict(homes=sum(j['homes'] for j in recent12), projects=len(recent12), big=sum(j['homes'] for j in recent12 if j['homes'] >= 5)),
-                years=years, wards=wards, areas=areas, projects=plist, points=pts,
+                years=years, wards=wards, areas=areas, projects=plist, points=pts, where=where,
                 zoning=dict(years=zyears, recent=zrecent[:150], follow=zfollow, with_text=len(texted), lag_days_median=lags[len(lags) // 2] if lags else None, lag_n=len(lags)),
                 accuracy=acc, unknown_recent=unknown, geo=geo())
     json.dump(data, open(os.path.join(OUT, 'data.json'), 'w'), separators=(',', ':'))
