@@ -64,15 +64,27 @@ a.sc-btn{display:inline-flex;align-items:center;justify-content:center;text-deco
 .ib:hover{color:var(--sc-ink);border-color:var(--sc-ink)}
 dialog.sc-info{border:0;border-radius:20px;box-shadow:var(--sc-shadow);padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 64px);font-family:var(--sc-font);color:var(--sc-ink)}
 dialog.sc-info::backdrop{background:rgba(20,24,30,.35)}
-dialog.sc-info .sc-ibody{padding:22px 24px;overflow:auto;max-height:calc(100vh - 64px);font-size:14.5px;line-height:1.55}
-dialog.sc-info h2{font-size:19px;margin:0 0 12px;padding-right:80px;font-weight:600;letter-spacing:-.01em}
-dialog.sc-info p{margin:0 0 10px;color:var(--sc-ink2);font-size:14.5px;line-height:1.55}
-dialog.sc-info a{color:var(--sc-navy)}
-dialog.sc-info .sc-x{float:right;margin:-4px -6px 0 12px}
+dialog.sc-info{overflow:auto;overscroll-behavior:contain;font-size:15px;line-height:1.5}
+/* Every pop-up: the title on the left and Close on the right stay put (.ihd), the text scrolls under them (.ibd). Pages open one with scInfo(title, html). */
+.ihd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 20px 10px;background:#fff}
+html body dialog.sc-info :is(.ihd,.sc-ibody) h2{margin:0;padding:6px 0 0;font:600 19px/1.25 var(--sc-font);letter-spacing:-.015em;text-wrap:balance}.ihd .sc-btn{flex:none}
+.ibd{padding:2px 20px calc(24px + env(safe-area-inset-bottom))}
+.ibd h3{margin:20px 0 5px;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--sc-ink)}
+html body dialog.sc-info :is(.ibd,.sc-ibody) :is(p,li):not(.sm,.src,.isrc *){font-size:15px;line-height:1.5;color:var(--sc-ink2)}
+html body dialog.sc-info :is(.ibd,.sc-ibody) p{margin:0 0 9px}
+html body dialog.sc-info .ibd .ilead{margin-bottom:14px;color:var(--sc-ink)}
+html body dialog.sc-info .ibd ul{margin:0 0 9px;padding-left:20px}html body dialog.sc-info .ibd li{margin:4px 0}
+html body dialog.sc-info .ibd > :last-child{margin-bottom:0}
+dialog.sc-info .src{display:block;margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--sc-mute)}
+html body dialog.sc-info .ibd p.learnmore{margin:14px 0 0}.learnmore a{font-weight:600}
+.isrc{list-style:none;margin:2px 0 0 !important;padding:0 !important}.isrc li{padding:4px 0;margin:0 !important;font-size:13.5px;line-height:1.4}
+dialog.sc-info .sc-ibody{padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+html body dialog.sc-info .sc-ibody h2{margin-bottom:10px}
+dialog.sc-info a:not(.sc-btn){color:var(--sc-navy)}
 @media (max-width:859px){
   dialog.sc-info{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:85vh}
-  dialog.sc-info .sc-ibody{max-height:85vh;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
 }
+:focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* motion: things respond when you point at them, and open smoothly */
@@ -115,7 +127,12 @@ html:active-view-transition-type(back)::view-transition-new(root) { animation-na
 .sc-switch[aria-checked="true"]{background:var(--sc-navy)}
 .sc-switch[aria-checked="true"]::after{transform:translateX(18px)}
 .sc-switch:focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){ .sc-switch,.sc-switch::after{transition:none} }
+/* a checkbox in a tool panel looks and works like the switch */
+html body .toggle input[type="checkbox"]{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;margin:0;border-radius:14px;background:var(--sc-line2);position:relative;cursor:pointer;transition:background .15s}
+html body .toggle input[type="checkbox"]::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s}
+html body .toggle input[type="checkbox"]:checked{background:var(--sc-navy)}
+html body .toggle input[type="checkbox"]:checked::after{transform:translateX(18px)}
+@media (prefers-reduced-motion:reduce){ .sc-switch,.sc-switch::after,html body .toggle input[type="checkbox"],html body .toggle input[type="checkbox"]::after{transition:none} }
 /* six tools: the page tabs scroll sideways on narrow screens instead of widening the page */
 .sc-nav{min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sc-nav::-webkit-scrollbar{display:none}
@@ -146,9 +163,7 @@ dialog.sc-intro{width:min(520px,calc(100vw - 32px));padding:0;overflow:hidden}
 @media (min-width:641px){ dialog.sc-intro{margin:auto;border-radius:20px} }   /* tablets: a centered card, not a left-aligned sheet */
 .sc-intro-art{background:linear-gradient(180deg,#eaf4f9,#cfe5f0);aspect-ratio:800/380}
 .sc-intro-art :is(img,canvas){width:100%;height:100%;object-fit:contain;display:block}
-.sc-intro h2{margin:0 0 10px;font-size:22px;letter-spacing:-.01em;font-weight:600}
-.sc-intro p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--sc-ink2)}
-.sc-intro ul{margin:0 0 10px;padding-left:20px;font-size:14.5px;line-height:1.55;color:var(--sc-ink2)}
+.sc-intro ul{margin:0 0 10px;padding-left:20px}
 .sc-intro-go{display:flex;justify-content:flex-end;margin-top:14px}
 /* Simulators menu in the header (v61): Housing, Transit, Budget, Pensions, Your lot */
 .sc-sims{display:flex}
@@ -301,7 +316,7 @@ dialog.sc-fb .sc-fbn{font-size:12.5px;color:var(--sc-mute)}
 dialog.sc-fb .sc-fbmail{margin-top:-4px}dialog.sc-fb .sc-fbmail a{color:var(--sc-navy,#2b5da0);text-decoration:underline;text-underline-offset:2px;font-weight:600;overflow-wrap:anywhere}
 dialog.sc-fb .sc-fbm{min-height:1.4em;font-weight:600;color:var(--sc-navy);margin:0 0 6px}
 dialog.sc-fb .sc-fbr{display:flex;justify-content:flex-end}
-dialog.sc-fb .sc-fbsend{background:var(--sc-navy);border-color:var(--sc-navy);color:#fff;padding:9px 20px;font-weight:600}
+dialog.sc-fb .sc-fbsend{min-width:110px}
 dialog.sc-fb .sc-fbsend:disabled{opacity:.6}
 
 /* One look for the zoom and compass buttons and the credit on every MapLibre map (transit, lot, street, Bears) */
@@ -353,9 +368,9 @@ html.sc-zh body{word-break:normal;line-break:strict}
 .sc-atabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px}
 .sc-athd{font-size:13px;color:var(--sc-mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .sc-athd b{color:var(--sc-ink);font-weight:600}
-.sc-atl{display:inline-flex;background:#fff;border:1px solid var(--sc-line);border-radius:999px;padding:3px;gap:2px}
+.sc-atl{display:inline-flex;background:var(--sc-seg);border-radius:999px;padding:3px;gap:2px}
 .sc-atl a{font-size:14px;font-weight:500;color:var(--sc-ink);text-decoration:none;border-radius:999px;padding:7px 13px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
-.sc-atl a:hover{background:#eef1f4}
+.sc-atl a:not([aria-current="page"]):hover{background:rgba(255,255,255,.7)}
 .sc-atl a[aria-current="page"]{background:var(--sc-navy);color:#fff}
 .sc-atshort{display:none}
 @media (max-width:560px){ .sc-atl{display:flex;width:100%;box-sizing:border-box} .sc-atl a{flex:1;justify-content:center;padding:7px 6px;text-align:center} .sc-atlong{display:none} .sc-atshort{display:inline} }
@@ -476,6 +491,7 @@ html body :is(.sc-pghead,.shead,.gt) :is(.sc-trail,.eyebrow) a{color:var(--sc-mu
 html body :is(.sc-pghead,.shead,.gt) :is(.sc-trail,.eyebrow) a:hover{color:var(--sc-navy) !important;text-decoration-color:currentColor !important}
 html body .sc-pghead h1{font:600 40px/1.1 var(--sc-font) !important;letter-spacing:-.025em !important;color:var(--sc-ink) !important;margin:0 0 12px !important;max-width:none !important}
 html body .sc-pghead .sc-lede{font:400 18px/1.5 var(--sc-font) !important;color:var(--sc-ink2) !important;margin:0 !important;max-width:64ch !important}
+html body .sc-updated [data-until]{text-transform:lowercase}
 html body .sc-pghead .sc-updated{font:400 13px/1.45 var(--sc-font) !important;color:var(--sc-mute) !important;margin:12px 0 0 !important}
 html body .sc-pghead .sc-lede + .sc-lede{margin-top:10px !important}
 @media (max-width:760px){

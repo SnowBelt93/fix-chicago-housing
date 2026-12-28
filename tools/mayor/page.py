@@ -113,7 +113,7 @@ ENDS = f"""<section class="mc" id="ends"><h3 class="ct">Endorsements</h3><h2>{AT
 # ---- where to vote: the nearest of the board's early voting sites and vote centers, which any Chicago voter may use. The assigned polling place comes only from the board's own lookup
 V = places.sites(quiet=True); import math; KX = math.cos(math.radians(41.85)); SC = 300 / (.425 * KX); XY = lambda lo, la: (round((lo + 87.945) * KX * SC, 1), round((42.03 - la) * SC, 1)); LOOK = 'https://chicagoelections.gov/voting/your-voter-information'
 VOTE = f"""<section class="mc vt" id="vt"><div><p class="bd">Any Chicago voter can use any of these {len(V['s'])} places, wherever you live {glue('in the city.', f'<a class="sl" href="https://chicagoelections.gov/voting/election-day-voting" target="_blank" rel="noopener" title="Chicago Board of Elections" aria-label="Source: Chicago Board of Elections">{ARROW}</a>')}</p>
-<form class="vf" id="vf" autocomplete="off"><label for="va">Your address</label><div class="vr"><span class="vi"><input id="va" type="text" placeholder="121 N. LaSalle St."><span class="vsg" id="vs" role="listbox" aria-label="Matching addresses" hidden></span></span><button class="sc-btn primary" type="submit">Find the nearest</button></div><button type="button" class="tx" id="vg">Use my location</button><p class="vht" id="vh" aria-live="polite"></p></form>
+<form class="vf" id="vf" autocomplete="off"><label for="va">Your address</label><div class="vr"><span class="vi"><input id="va" type="text" placeholder="2150 N Milwaukee Ave"><span class="vsg" id="vs" role="listbox" aria-label="Matching addresses" hidden></span></span><button class="sc-btn primary" type="submit">Find the nearest</button></div><button type="button" class="sc-btn" id="vg">Use my location</button><p class="vht" id="vh" aria-live="polite"></p></form>
 <ol class="vo" id="vo" aria-live="polite"></ol></div>
 <div class="vm" aria-hidden="true"><img src="/shape/map/under.svg" alt="" width="1200" height="1480" loading="lazy"><img src="/shape/map/over.svg" alt="" width="1200" height="1480" loading="lazy"><svg id="vz" viewBox="0 0 300 370">{''.join('<circle cx="%s" cy="%s" r="3.1"/>' % XY(v[3], v[4]) for v in V['s'])}</svg></div>
 <div><div class="vw" id="vw"></div>
@@ -126,14 +126,14 @@ pc = lambda v: '&lt;1%' if v < .5 else f'{int(v + .5)}%'
 def prow(k, v, moe, cls=''):
     m = moe and moe * 2 * (v / 100 * (1 - v / 100)) ** .5; a, b = (max(0, v - m), v + m) if m else (0, 0)
     return f'<li data-k="{k}"{cls}>' + (f'<a href="#{k}" translate="no">{e(last(k))}</a>' if k in N else f'<span>{e(k)}</span>') + f'<span class="pb"><i style="width:{2 * (a if m else v):.1f}%"></i>' + (f'<u style="left:{2 * a:.1f}%;width:{2 * (b - a):.1f}%"></u><s style="left:{2 * v:.1f}%"></s>' if m else '') + f'</span><em>{pc(v)}</em></li>'
-P0 = L.P[0]; r0, u0, _ = poll(P0); top0 = max(r0, key=r0.get)
+P0 = next(p for p in L.P if p.get('open')); PX = {p['id']: p for p in L.P}; r0, u0, _ = poll(P0); top0 = max(r0, key=r0.get)
 SAY = dict(nov=['Nobody is near the 50% it takes to win outright.', f'{pc(P0["un"])} of voters aren’t sure yet. If no one tops 50% on Feb. 23, the top two go to a runoff.'],
            nov2=['Second choices look different.', 'The 679 voters who named someone were also asked for a backup. In a runoff, those votes are up for grabs.'],
            dec=['A second pollster finds the same top two.', 'Its write-ups don’t give the margin of error, so small gaps here may not mean much.'],
            sep=['In September, a third of voters weren’t sure.', 'This was before the ballot was set. It asked about two people who aren’t on it, and not about five who are.'])
-assert len(set(N) - set(L.P[2]['r'])) == 5 and len(L.P[1]['r']) == 8
+assert len(set(N) - set(PX['sep']['r'])) == 5 and len(PX['dec']['r']) == 8
 def pfacts(p): return f'<dt>Who ran it</dt><dd>{e(p["by"])}</dd><dt>Who paid</dt><dd>{e(p["paid"])}</dd><dt>Who was asked</dt><dd>{e(p["asked"])}</dd><dt>When</dt><dd>{e(p["when"])}</dd><dt>Margin of error</dt><dd>{glue(p["margin"], "".join(src(x) for x in p["src"].split()))}</dd>'
-POLLS = f"""<section class="mc po" id="po"><div class="pch"><div class="ask" id="pt" role="group" aria-label="Pick a poll">{''.join(f'<button type="button" data-p="{p["id"]}" aria-pressed="{"true" if i == 0 else "false"}">{p["tab"]}</button>' for i, p in enumerate(L.P))}</div>
+POLLS = f"""<section class="mc po" id="po"><div class="pch"><div class="ask" id="pt" role="group" aria-label="Pick a poll">{''.join(f'<button type="button" data-p="{p["id"]}" aria-pressed="{"true" if p is P0 else "false"}">{p["tab"]}</button>' for p in L.P)}</div>
 <div id="ps" aria-live="polite"><h2>{SAY["nov"][0]}</h2><p class="bd">{SAY["nov"][1]}</p></div>
 <div class="sc-seg" id="pw" role="group" aria-label="Which choice"><button type="button" data-v="1" aria-pressed="true">First choice</button><button type="button" data-v="2" aria-pressed="false">Second choice</button></div>
 <div class="pax" aria-hidden="true"><span></span><span class="pal"><b>50% wins outright</b></span><span></span></div>
@@ -182,7 +182,7 @@ HEAD = lambda T, DESC, at, og='mayor': f'''<!doctype html>
 <main class="sc-main">
 '''
 open(P('mayor', 'index.html'), 'w').write(HEAD(T, DESC, '/mayor/') + f'''<div id="all">
-<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Race for mayor</p><h1>{T}</h1><p class="sc-lede">Fourteen people want the job. Here’s who they are, what they’d do and who’s behind them.</p><p class="sc-updated">Checked Dec. 26, 2026 · money through {dd(F["last"])}</p></div><img class="sc-pgart" src="/shape/art/mayor.webp" alt="A ballot box"></div>
+<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › Race for mayor</p><h1>{T}</h1><p class="sc-lede">Fourteen people want the job. Here’s who they are, what they’d do and who’s behind them.</p><p class="sc-updated">Checked Dec. 26, 2026 · money through {dd(F["last"])}</p></div><img class="sc-pgart" src="/shape/art/mayor.webp" alt="A ballot box"></div>
 <nav class="mj" aria-label="On this page"><a href="#who">Who’s running</a><a href="#compare">Compare</a><a href="#polls">Polls</a><a href="#debates">Debates</a><a href="#backing">Who’s backing them</a><a href="#vote">Where to vote</a></nav>
 {BRIEF}
 <h2 class="h14" id="who">Who’s running</h2><p class="sub14">In ballot order. Tap a name for their background, record, plans and backers.</p>
@@ -213,7 +213,7 @@ open(P('mayor', 'index.html'), 'w').write(HEAD(T, DESC, '/mayor/') + f'''<div id
 </html>
 ''')
 os.makedirs(P('mayor', 'money'), exist_ok=True); T2 = 'Campaign money'; DESC2 = 'Who gave to Chicago’s candidates for mayor, by name and amount, and what each campaign has spent and has left.'
-open(P('mayor', 'money', 'index.html'), 'w').write(HEAD(T2, DESC2, '/mayor/money/') + f'''<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/mayor/">Race for mayor</a> › Campaign money</p><h1>{T2}</h1><p class="sc-lede">Who gave to each campaign, and what’s been spent.</p></div><img class="sc-pgart" src="/shape/art/race.webp" width="1207" height="731" alt="A ballot box between stacks of coins"></div>
+open(P('mayor', 'money', 'index.html'), 'w').write(HEAD(T2, DESC2, '/mayor/money/') + f'''<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/mayor/">Race for mayor</a> › Campaign money</p><h1>{T2}</h1><p class="sc-lede">Who gave to each campaign, and what’s been spent.</p></div><img class="sc-pgart" src="/shape/art/race.webp" width="1207" height="731" alt="A ballot box between stacks of coins"></div>
 {'<nav class="mj" aria-label="On this page"><a href="#in">Who gave</a><a href="#out">What’s been spent</a></nav>' if SPENT else ''}
 <h2 class="h14" id="in">Who gave</h2>
 {FUND}
@@ -234,7 +234,7 @@ os.makedirs(P('mayor', 'debates'), exist_ok=True); T3 = 'Debates and forums'; DE
 for f_ in os.listdir(P('mayor', 'debates')):
     if f_.endswith('.ics'): os.remove(P('mayor', 'debates', f_))
 for u in B.UP: open(P('mayor', 'debates', u['id'] + '.ics'), 'w', newline='').write(ics(u))
-open(P('mayor', 'debates', 'index.html'), 'w').write(HEAD(T3, DESC3, '/mayor/debates/', 'debates') + f'''<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/mayor/">Race for mayor</a> › Debates</p><h1>{T3}</h1><p class="sc-lede">When to watch, and what they’ve said so far.</p></div><img class="sc-pgart" src="/shape/art/debate.webp" width="1207" height="646" alt="Five speakers on a stage in front of an audience"></div>
+open(P('mayor', 'debates', 'index.html'), 'w').write(HEAD(T3, DESC3, '/mayor/debates/', 'debates') + f'''<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/mayor/">Race for mayor</a> › Debates</p><h1>{T3}</h1><p class="sc-lede">When to watch, and what they’ve said so far.</p></div><img class="sc-pgart" src="/shape/art/debate.webp" width="1207" height="646" alt="Five speakers on a stage in front of an audience"></div>
 <h2 class="h14" id="next">Coming up</h2>
 <ol class="up" id="ds">{''.join(UPC(u) for u in B.UP)}</ol>
 <h2 class="h14">So far</h2>

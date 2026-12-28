@@ -37,7 +37,7 @@
 
   // the picker: address, location, or the list of 50
   async function picker(el, done, label){
-    el.innerHTML = '<form class="wpick"><label class="wpaddr"><span>Your address</span><input type="text" name="a" placeholder="2200 N Milwaukee Ave" autocomplete="street-address"></label><button class="sc-btn primary" type="submit">' + (label || 'Find my ward') + '</button>'
+    el.innerHTML = '<form class="wpick"><label class="wpaddr"><span>Your address</span><input type="text" name="a" placeholder="2150 N Milwaukee Ave" autocomplete="street-address"></label><button class="sc-btn primary" type="submit">' + (label || 'Find my ward') + '</button>'
       + '<button class="sc-btn" type="button" data-loc>Use my location</button><select aria-label="Or pick a ward"><option value="">Or pick a ward</option></select><p class="wmsg" aria-live="polite"></p></form>';
     const f = el.querySelector("form"), msg = el.querySelector(".wmsg"), sel = el.querySelector("select");
     load("/wards/data/wards.json").then(D => { sel.innerHTML += D.wards.map(w => '<option value="' + w.w + '">Ward ' + w.w + (w.ald && w.ald.name ? " · " + esc(w.ald.name.split(",").reverse().join(" ").trim()) : "") + '</option>').join(""); }).catch(() => { sel.innerHTML += Array.from({length:50}, (_, i) => '<option value="' + (i + 1) + '">Ward ' + (i + 1) + '</option>').join(""); });

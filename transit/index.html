@@ -74,7 +74,7 @@ aside#panel{position:fixed;left:20px;top:84px;bottom:20px;width:380px;background
 .gcards{display:flex;flex-direction:column;gap:8px}
 .gcard{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left;width:100%}
 .gcard:hover{border-color:var(--line2);background:#fafbfc}
-.gcard .ico{width:40px;height:40px;border-radius:12px}
+.gcard .gart{flex:none;width:56px;height:56px;margin:-4px 0;object-fit:contain}
 .gcard .gt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .gcard .gt b{font-size:16px;font-weight:600}
 .gcard .gt span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -89,7 +89,7 @@ aside#panel{position:fixed;left:20px;top:84px;bottom:20px;width:380px;background
 .prow:last-child{border-bottom:0}
 .prow .pt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left;background:none;border:0;padding:0}
 .prow .pt b{font-size:15.5px;font-weight:600}
-.prow .pt span{font-size:12.5px;color:var(--mute)}
+.prow .pt span{font-size:13px;font-weight:400;line-height:1.35;color:var(--mute)}
 .prow .pt:hover b{text-decoration:underline}
 .sw{flex:none;width:46px;height:28px;border-radius:14px;border:0;background:var(--line2);position:relative;padding:0;transition:background .15s}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
@@ -128,9 +128,6 @@ aside#panel{position:fixed;left:20px;top:84px;bottom:20px;width:380px;background
 .official .ok{font-weight:600;color:#2b5da0;font-size:12.5px}
 .links{display:flex;gap:16px;flex-wrap:wrap}
 .links .back{text-decoration:underline;min-height:28px}
-dialog.info{max-width:440px}
-dialog.info h2{font-size:18px;margin:0 0 10px}
-dialog.info p{font-size:14px;line-height:1.5;color:var(--ink2);margin:0 0 10px}
 .stat .v{font-weight:600;font-size:20px;letter-spacing:-.02em}
 .stat .k{font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.3}
 .stat.g{background:var(--greenbg)} .stat.g .v{color:var(--green)} .stat.g .k{color:var(--greenmute)}
@@ -157,7 +154,6 @@ dialog.info p{font-size:14px;line-height:1.5;color:var(--ink2);margin:0 0 10px}
 .mbtn .sw{width:14px;height:14px;border-radius:4px;flex:none}
 .mbtn small{margin-left:auto;color:var(--faint);font-size:12.5px}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0}
-.toggle input{width:20px;height:20px;accent-color:var(--ink)}
 #planMini:empty{display:none !important}
 .five .seg button{padding-inline:2px !important;white-space:nowrap}@media (max-width:360px){.five .seg button{padding-inline:0 !important;font-size:13px !important;letter-spacing:-.01em}}
 .mfast{display:flex;flex-direction:column;gap:2px}.mfast .sec{display:flex;align-items:center;gap:6px}
@@ -179,16 +175,9 @@ dialog.info p{font-size:14px;line-height:1.5;color:var(--ink2);margin:0 0 10px}
 #legend .ramp{width:160px;height:8px;border-radius:4px;margin:6px 0 3px}
 #legend .rl{display:flex;justify-content:space-between}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:20;font-size:15px;color:var(--mute);transition:opacity .3s}
-dialog{border:0;border-radius:20px;box-shadow:var(--shadow);padding:0;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 64px)}
-dialog::backdrop{background:rgba(20,28,40,.35)}
-.dlg{padding:24px 26px;overflow:auto;max-height:calc(100vh - 64px);font-size:14.5px;line-height:1.55}
-.dlg h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em;font-weight:600}
-.dlg h3{margin:22px 0 6px;font-size:16px;font-weight:600}
-.dlg ul{margin:0;padding-left:20px}
-.dlg li{margin:4px 0}
-.dlg .x{float:right}
-.dlg table{border-collapse:collapse;width:100%;font-size:13.5px}
-.dlg td,.dlg th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid #eef0f2;vertical-align:top}
+dialog.srcwide{width:min(760px,calc(100vw - 32px))}@media (max-width:859px){dialog.srcwide{width:100vw}}
+.ibd table{border-collapse:collapse;width:100%;font-size:13.5px}
+.ibd td,.ibd th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid #eef0f2;vertical-align:top}
 @media (max-width:859px){
   aside#panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:46vh;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
   aside#panel{transition:max-height .3s cubic-bezier(.2,.8,.2,1)}
@@ -208,7 +197,7 @@ dialog::backdrop{background:rgba(20,28,40,.35)}
   .vbody{padding:12px 18px}
   .vfoot{padding:10px 18px 14px}
   .big-num .n{font-size:38px}
-  #layers{right:12px;left:12px;justify-content:center;overflow-x:auto;gap:2px}
+  #layers{right:auto;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);box-sizing:border-box;overflow-x:auto;gap:2px}
   #layers button{padding:0 9px;min-width:36px}
   #layers .lf{display:none} #layers .ls{display:inline}
   #legend{right:12px;bottom:auto}
@@ -229,9 +218,8 @@ dialog::backdrop{background:rgba(20,28,40,.35)}
   body.drawing #vDraw .vbody{padding:4px 18px 0;flex:none}
   body.drawing #vDraw .drawstat b{font-size:20px}
 }
-.cleanbox{display:flex;flex-direction:column;gap:8px;border-top:1px solid #eef0f2;padding-top:14px}
-.crow{align-items:flex-start}
-.crow input{flex:none;width:20px;height:20px;margin:2px 0 0}
+.cleanbox{display:flex;flex-direction:column;gap:8px}
+.crow{align-items:center}
 .pgroup summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink2,#2d333b);border-bottom:1px solid #eef0f2}
 .pgroup summary::-webkit-details-marker{display:none}
 .pgroup summary span{margin-left:auto;font-weight:500;color:#6b7280;font-size:13px}
@@ -257,8 +245,8 @@ dialog::backdrop{background:rgba(20,28,40,.35)}
 /* motion and hover (Oct 28): every control answers the pointer; views and pop-ups ease in */
 .view.on{animation:viewIn .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes viewIn{from{opacity:0;transform:translateX(10px)}}
-dialog[open]{animation:dlgIn .24s cubic-bezier(.2,.8,.2,1)}
-dialog[open]::backdrop{animation:dlgFade .24s ease-out}
+dialog.sumdlg[open]{animation:dlgIn .24s cubic-bezier(.2,.8,.2,1)}
+dialog.sumdlg[open]::backdrop{animation:dlgFade .24s ease-out}
 @keyframes dlgIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes dlgFade{from{opacity:0}}
 .btn,.gcard,.minicard,.prow .pt,.navback,.mbtn,#layers button,.seg button,.sw,.lrow,.mode,.warn,.back{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s}
@@ -295,7 +283,7 @@ dialog[open]::backdrop{animation:dlgFade .24s ease-out}
 @media (min-width:860px) and (max-width:1366px){ #tbar{gap:18px} #tbar .tplan{width:auto} }
 @media (min-width:860px) and (max-width:1200px){ #tbar .tco2{display:none} }
 @media (max-width:859px){
-  #tbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) ;gap:8px;padding:10px 12px;min-height:0}
+  #tbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px;padding:10px 12px;min-height:0}
   #tbar .tplan,#tbar .sc-sep,#tbar .top,#tbar .tco2{display:none}
   #tbar .sc-m b{font-size:18px} #tbar .sc-m span{font-size:11.5px;white-space:normal}
   #tbar .tsum{display:block;grid-column:1 / 3;align-self:center;font-size:12.5px;color:var(--mute)}
@@ -381,7 +369,8 @@ body.infill #vDraw .steps,body.infill #vDraw .drawstat,body.infill #drawDone,bod
 .slist .srow small{color:var(--mute)}
 .cpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cpick select{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:13.5px;background:#fff}
-dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-radius:16px;overflow:auto}
+dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-radius:20px;box-shadow:var(--shadow);overflow:auto}
+dialog.sumdlg::backdrop{background:rgba(20,24,30,.35)}
 .sumpage{padding:28px 32px;display:flex;flex-direction:column;gap:14px;color:var(--ink)}
 .sumtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .sumtop input{font:650 26px/1.15 var(--sc-font,system-ui);border:0;border-bottom:1px dashed var(--line);width:100%;padding:2px 0;color:var(--ink);background:transparent}
@@ -471,9 +460,6 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
 /* v55: start from scratch */
 .tmode{margin-right:10px}
 .tkept{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
-.freshcta{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;padding:12px 14px;border:1px dashed var(--line2);border-radius:16px;background:#fafbfc;cursor:pointer;transition:border-color .15s,background-color .15s}
-.freshcta:hover{border-color:var(--ink2);background:#fff}
-.freshcta b{font-size:15px}.freshcta span{font-size:13px;color:var(--mute);line-height:1.35}
 .freshcard{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
 .freshcard .fhead b{display:block;font-size:17px}.freshcard .fhead span{display:block;font-size:13px;color:var(--mute);line-height:1.4;margin-top:2px}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}.fbtns .sc-btn{flex:1;min-width:120px}
@@ -537,9 +523,9 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
     </div>
     <div class="vbody">
       <div class="tpane" data-t="draw">
-        <div id="freshBox"></div>
         <div class="drawcard" id="drawCard"></div>
         <div class="mylines" id="myLines"></div>
+        <div id="freshBox"></div>
       </div>
       <div class="tpane" data-t="prop" hidden>
         <p class="tlede">Lines CTA, Metra and the regional plan have actually studied. Switch on as many as you like.</p>
@@ -573,16 +559,15 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
   <section class="view" id="vShare">
     <div class="vhead">
       <button class="navback" type="button" id="shareBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
-      <h1>Share and save</h1>
-      
+      <h1>Share or save</h1>
     </div>
     <div class="vbody">
-      <button type="button" class="btn big dark" id="shareLink">Copy a link to this plan</button>
+      <button type="button" class="btn big dark" id="shareLink">Copy link</button>
       <div class="tcards">
         <button type="button" class="tcard" id="sumCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg></span><span class="tt"><b>One-page summary</b><span>A map and the key numbers, to print or save as a PDF</span></span></button>
         <button type="button" class="tcard" id="cmpCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></span><span class="tt"><b>Compare plans</b><span>Save versions of your plan and put two side by side</span></span></button>
       </div>
-      <div class="nbshare"><span class="sec">Share with neighbors</span><div id="nbBox"></div><a href="/plans/?sim=transit">See the transit plans neighbors shared</a></div>
+      <div class="nbshare"><span class="sec">Post it to Plans people made</span><div id="nbBox"></div><a href="/plans/?sim=transit">See the transit plans people posted</a></div>
     </div>
   </section>
   <!-- a group of proposals -->
@@ -657,7 +642,7 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
   <!-- drawing -->
   <section class="view" id="vDraw">
     <div class="vhead">
-      <button class="back" type="button" id="drawCancel">Cancel</button>
+      <button class="navback" type="button" id="drawCancel">Cancel</button>
       <h1 id="drawTitle">Draw a subway</h1>
       <p id="drawHelp"></p>
     </div>
@@ -688,7 +673,7 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
   <!-- line report -->
   <section class="view" id="vLine">
     <div class="vhead">
-      <button class="navback" type="button" id="lineBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All lines</button>
+      <button class="navback" type="button" id="lineBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
       <div class="lhead"><span class="ico" id="lIco"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><input class="lname" id="lName" aria-label="Line name"><span class="lsub" id="lSub"></span></span></div>
     </div>
     <div class="vbody" id="lBody"></div>
@@ -711,8 +696,8 @@ dialog.sumdlg{width:min(860px,96vw);max-height:94vh;padding:0;border:0;border-ra
 <div id="tip" role="status"></div>
 <div id="hint"></div>
 
-<dialog id="srcDlg" aria-labelledby="srcH"><div class="dlg" id="srcBody"></div></dialog>
-<dialog id="infoDlg" class="info"><div class="dlg" id="infoBody"></div></dialog>
+<dialog id="srcDlg" class="sc-info srcwide" aria-labelledby="srcH"><header class="ihd"><h2 id="srcH">How the numbers work</h2><button class="sc-btn" type="button" onclick="srcDlg.close()">Close</button></header><div class="ibd" id="srcBody"></div></dialog>
+<dialog id="infoDlg" class="sc-info"></dialog>
 <dialog id="sumDlg" class="sumdlg" aria-labelledby="sumTitle"><div class="sumpage" id="sumBody"></div></dialog>
 
 <script src="/shape/addr.js" defer></script>
@@ -2506,7 +2491,8 @@ function setStartTab(t){
 let freshQ = "";
 function renderFresh(){
   const el = $("freshBox"); if (!el) return;
-  if (!FRESH || !NET){ el.innerHTML = NET ? `<button type="button" class="freshcta" id="freshGo"><b>Start from scratch</b><span>Switch off today’s network and build your own</span></button>` : ""; const g = $("freshGo"); if (g) g.onclick = () => setFresh(true); return; }
+  if (!FRESH || !NET){ el.innerHTML = NET ? `<button type="button" class="tcard" id="freshGo"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M4 16l10-10 4 4L8 20H4z"/></svg></span><span class="tt"><b>Start from scratch</b><span>Switch off today’s network and build your own</span></span></button>` : ""; $("myLines").after(el); const g = $("freshGo"); if (g) g.onclick = () => setFresh(true); return; }
+  $("drawCard").before(el);   // your starting network comes first, then the lines you draw
   const on = FRESH.on, sw = (r, label, color, sub) => `<div class="frow"><span class="fdot" style="--c:${color}"></span><span class="fname"><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span><button type="button" class="sw" role="switch" aria-checked="${on.has(r)}" aria-label="${esc(label)}" data-r="${esc(r)}"></button></div>`;
   const busOn = NET.bus.filter(b => on.has("cta:" + b.id)).length, q = freshQ.toLowerCase();
   const buses = NET.bus.filter(b => !q || (b.short + " " + b.name).toLowerCase().includes(q)).sort((a, b) => (parseInt(a.short) || 999) - (parseInt(b.short) || 999) || a.short.localeCompare(b.short));
@@ -2539,7 +2525,7 @@ function sharedPlan(){
     metra:A.filter(L => L.type === "metra" || isThru(L)).length, riders:Math.round(r.riders), cap:Math.round((r.capLo + r.capHi) / 2), op:Math.round(r.op), cars:Math.round(r.cars), shape}};
 }
 function openShare(){ cur = null; renderPlan(); show("vShare");
-  if (window.SCPlans && !$("nbBox").firstChild) SCPlans.shareBox($("nbBox"), "transit", sharedPlan); $("shareLink").textContent = navigator.share && matchMedia("(pointer:coarse)").matches ? "Share a link to this plan" : "Copy a link to this plan"; }
+  if (window.SCPlans && !$("nbBox").firstChild) SCPlans.shareBox($("nbBox"), "transit", sharedPlan); $("shareLink").textContent = navigator.share && matchMedia("(pointer:coarse)").matches ? "Share link" : "Copy link"; }
 const WIDE_ICON = {open:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>', shut:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg>'};
 function setWide(on){ document.body.classList.toggle("wide", !!on); const b = $("wideBtn"); b.setAttribute("aria-pressed", String(!!on)); b.innerHTML = on ? WIDE_ICON.shut : WIDE_ICON.open; b.title = on ? "Shrink the panel" : "Expand the panel"; b.setAttribute("aria-label", b.title); lsSet("sc-twide", !!on); padMap.last = null; padMap(); setTimeout(padMap, 320); }
 function openStart(){
@@ -2554,7 +2540,7 @@ function renderGroups(){
   el.innerHTML = GROUPS.map(G => {
     const ps = PRESETS.filter(P => (P.group || "rail") === G.id), on = ps.filter(presetOn).length;
     const names = ps.slice(0, 3).map(P => P.name.replace(/ (all-day trains|bus priority|BRT)$/, "").replace(/ on every line$| at Union Station$/, "")).join(", ") + (ps.length > 3 ? "…" : "");
-    return `<button type="button" class="gcard" data-g="${G.id}"><span class="ico" ${G.mode === "metra" ? 'style="background:#e8ecf0"' : ""}>${icon(G.mode, G.mode === "metra")}</span><span class="gt"><b>${G.title}</b><span>${esc(names)}</span></span><span class="gn">${on ? `<em>${on} on</em> · ` : ""}${ps.length} ›</span></button>`;
+    return `<button type="button" class="gcard" data-g="${G.id}"><img class="gart" src="../shape/art/icons/${{rail:"elevated", bus:"brt", metra:"train"}[G.id]}.webp" width="56" height="56" alt=""><span class="gt"><b>${G.title}</b><span>${esc(names)}</span></span><span class="gn">${on ? `<em>${on} on</em> · ` : ""}${ps.length} ›</span></button>`;
   }).join("");
   for (const b of el.querySelectorAll(".gcard")) b.onclick = () => openGroup(b.dataset.g);
   const nOn = PRESETS.filter(presetOn).length; if ($("propN")) $("propN").textContent = nOn ? String(nOn) : "";
@@ -2690,7 +2676,7 @@ function goBack(){ if (nav.view === "group") openGroup(nav.g); else openStart();
 function renderClean(){
   const R = cleanReport(), el = $("cleanBox"), pct = v => Math.round(v / R.now.total * 100);
   const row = (k, title) => `<label class="toggle crow"><span><b>${title}</b><span class="note">${num(R.one[k])} t less CO₂ a year</span></span><input type="checkbox" data-k="${k}" ${R.pick_[k] ? "checked" : ""}></label>`;
-  el.innerHTML = `<h2 class="sec" style="display:flex;align-items:center;justify-content:space-between">Cleaner transit ${ib("clean", "Cleaner transit", `<p>The CTA and Metra put out about ${num(R.now.total)} t of CO₂ a year running today’s buses and trains, from their own 2024 fuel and power use.</p><p><b>Electric CTA buses:</b> every bus battery-powered; the CTA plans an all-electric fleet by 2040. <b>Electric Metra:</b> overhead wires on every diesel line. It also makes trains faster, so it shows up in your plan as its own line, with its riders and cost. <b>Clean power grid:</b> Illinois law calls for clean power by 2045–2050.</p><p>Lines you draw use the cleaner buses, trains and power too. Details and sources are under All sources.</p>`)}</h2>
+  el.innerHTML = `<h2 class="sec" style="display:flex;align-items:center;justify-content:space-between">Switch on what you’d change ${ib("clean", "Cleaner transit", `<p>The CTA and Metra put out about ${num(R.now.total)} t of CO₂ a year running today’s buses and trains, from their own 2024 fuel and power use.</p><p><b>Electric CTA buses:</b> every bus battery-powered; the CTA plans an all-electric fleet by 2040. <b>Electric Metra:</b> overhead wires on every diesel line. It also makes trains faster, so it shows up in your plan as its own line, with its riders and cost. <b>Clean power grid:</b> Illinois law calls for clean power by 2045–2050.</p><p>Lines you draw use the cleaner buses, trains and power too. Details and sources are under Sources.</p>`)}</h2>
     ${row("bus", "Electric CTA buses")}
     ${row("metra", "Electric Metra")}
     ${row("grid", "Clean power grid")}
@@ -2788,7 +2774,7 @@ function renderBar(){   // the plan's effects, in the shared Shape Chicago metri
     <div class="sc-m top"><b>${money(Math.abs(op))}</b><span>${op < 0 ? "a year saved" : "a year to run"}</span></div>
     <div class="sc-m ${cars >= 0 ? "g" : ""}"><b>${num(Math.abs(cars))}</b><span>${cars >= 0 ? "fewer" : "more"} car trips a day</span></div>
     <div class="sc-m tco2 ${co2 >= 0 ? "g" : ""}"><b>${co2S} ${ib("planco2", "Lower CO₂ from fewer car trips", co2Html)}</b><span>${co2K}</span></div>
-    <span class="tsum">${n} · ${co2S} less CO₂ a year from fewer car trips</span>
+    <span class="tsum">${n} · ${co2S} less CO₂ a year</span>
     <div class="sc-push">${modeSeg()}<button class="sc-btn" type="button" id="planClear">Start over</button></div>`;
   bindInfo(bar); bindMode(bar);
 }
@@ -2936,8 +2922,7 @@ function tile(v, k, key, title, html, cls){ return `<div class="stat ${cls || ""
 function bindInfo(root){
   for (const b of root.querySelectorAll("[data-info]")) b.onclick = e => {
     e.stopPropagation(); const I = INFO[b.dataset.info]; if (!I) return;
-    $("infoBody").innerHTML = `<button class="btn x" type="button" onclick="infoDlg.close()">Close</button><h2>${esc(I.title)}</h2>${I.html}<p style="margin-top:14px;font-size:14px"><a href="../learn/${/pay|fund|cost|federal|nita/i.test(I.title) ? (/nita/i.test(I.title) ? "#nita" : "#funding") : /rider/i.test(I.title) ? "#riders" : "#modes"}" target="_blank" rel="noopener"><b>Learn the basics behind this</b></a></p>`;
-    $("infoDlg").showModal();
+    scInfo(I.title, `${I.html}<p class="learnmore"><a href="../learn/${/pay|fund|cost|federal|nita/i.test(I.title) ? (/nita/i.test(I.title) ? "#nita" : "#funding") : /rider/i.test(I.title) ? "#riders" : "#modes"}" target="_blank" rel="noopener">Learn the basics behind this</a></p>`);
   };
 }
 // the most federal Capital Investment Grants could pay (FTA): Small Starts = projects under $400M asking under $150M, up to 80%;
@@ -3464,7 +3449,7 @@ function foldSections(box){
 /* ---------- sources ---------- */
 function openSources(){
   const S = NET.sources.files, R = MODEL.rail, Bm = MODEL.bus;
-  $("srcBody").innerHTML = `<button class="btn x" type="button" onclick="srcDlg.close()">Close</button><h2 id="srcH">How the numbers work</h2>
+  $("srcBody").innerHTML = `
   <p>It’s a sketch, not a forecast: real projects get studied for years. Every number links to its source below or is listed under assumptions.</p>
   <ol class="howit">
     <li><b>Riders on new L lines</b> come from a model of how many people use each of today’s L stations, based on who lives and works nearby and how many buses stop there.</li>
@@ -3481,7 +3466,7 @@ function openSources(){
   <h3>Travel times and jobs within 45 minutes</h3>
   <p>The tool builds the CTA and Metra network from their weekday schedules: every route’s stop order and scheduled minutes between stops, and how often it runs between 10am and 3pm. A trip is a walk of up to ½ mile to a stop at 3 mph, a wait of half the time between ${"buses or trains"}, the ride, transfers by walking up to 400 m, and a walk of up to ½ mile at the end. Jobs within 45 minutes counts jobs (Census LEHD 2022) in 800 m squares whose centers you can reach that fast. A new line is added with its stations, its speed and how often it runs. "Hours saved" multiplies the line’s riders by the average minutes saved on trips from nearby squares to the places that get faster, weighted by jobs there. Waits are averages: people who time their trips to a schedule wait less. Check: the average resident of the region can reach about 196,000 jobs within 45 minutes by transit in the tool; the University of Minnesota’s Access Across America (2018, 7–9am, <a href="https://cts-d10resmod-prd.oit.umn.edu/pdf/cts-20-01.pdf" target="_blank" rel="noopener">Table 2</a>) gives Chicago 125,826 within 40 minutes and 228,599 within 50, about 177,000 at 45. Not included: Pace buses, and services with no midday trips (they come back when a Metra upgrade adds them). New rail stations don’t count bus routes that run along the line itself, only ones that cross it, so adding stations doesn’t keep adding the same buses.</p>
   <h3>Riders on BRT or a streetcar</h3>
-  <p>Where CTA buses already run along most of the line (stops within 250 m along at least 30% of it and 2 km), the new line replaces them. The estimate starts from those routes’ real 2025 weekday riders on that stretch (their riders times the share of the route the line covers), then goes up or down 0.5% for each 1% more or fewer trips than those buses ran together. Their bus hours and emissions are subtracted. Where no bus runs today, it uses a model fit to ${Bm.n} CTA bus routes' 2025 weekday riders, from the people and jobs within ¼ mile of the route per mile; that model is typically off by about ${Math.round((Math.exp(Bm.median_abs_log_error) - 1) * 100)}%. BRT adds 31% more riders, from Cleveland’s HealthLine, where corridor riders rose from 16,200 to 21,200 a weekday as trips got 21% faster (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/2012_Before_and_After_Studies_of_New_Starts_Projects.pdf" target="_blank" rel="noopener">FTA before-and-after studies, 2012</a>, p. 5). The range runs from 5%, the low end of what FTA says is common (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/CBRT_2009_Update.pdf" target="_blank" rel="noopener">FTA, Characteristics of BRT</a>, p. E-6: gains "of between 5 and 25 percent are common"), to 51% on LA’s Orange Line (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/FTA_Research_Report_0004_FINAL_2.pdf" target="_blank" rel="noopener">FTA Report 0004</a>, p. xvi). Las Vegas MAX gained 40% and LA Metro Rapid 26–33% (<a href="https://rosap.ntl.bts.gov/view/dot/35232/dot_35232_DS1.pdf" target="_blank" rel="noopener">FTA</a>, <a href="https://www.transit.dot.gov/research-innovation/metro-rapid-demonstration-program-evaluation-report-ridership" target="_blank" rel="noopener">FTA</a>). CTA’s own 2013 modeling for Ashland BRT found 29–41% more riders. Streetcars get no boost: no study we found shows them beating a bus on the same street, and they average 7 mph. For scale, US streetcars carry about 650–2,200 riders a weekday per mile of route (e.g. <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/70271.pdf" target="_blank" rel="noopener">Kansas City</a>, <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50213.pdf" target="_blank" rel="noopener">Detroit</a>, NTD 2024).</p>
+  <p>Where CTA buses already run along most of the line (stops within 250 m along at least 30% of it and 2 km), the new line replaces them. The estimate starts from those routes’ real 2025 weekday riders on that stretch (their riders times the share of the route the line covers), then goes up or down 0.5% for each 1% more or fewer trips than those buses ran together. Their bus hours and emissions are subtracted. Where no bus runs today, it uses a model fit to ${Bm.n} CTA bus routes' 2025 weekday riders, from the people and jobs within ¼ mile of the route per mile; that model is typically off by about ${Math.round((Math.exp(Bm.median_abs_log_error) - 1) * 100)}%. BRT adds 31% more riders, from Cleveland’s HealthLine, where corridor riders rose from 16,200 to 21,200 a weekday as trips got 21% faster (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/2012_Before_and_After_Studies_of_New_Starts_Projects.pdf" target="_blank" rel="noopener">FTA before-and-after studies, 2012</a>, p. 5). The range runs from 5%, the low end of what FTA says is common (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/CBRT_2009_Update.pdf" target="_blank" rel="noopener">FTA, Characteristics of BRT</a>, p. E-6: gains “of between 5 and 25 percent are common”), to 51% on LA’s Orange Line (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/FTA_Research_Report_0004_FINAL_2.pdf" target="_blank" rel="noopener">FTA Report 0004</a>, p. xvi). Las Vegas MAX gained 40% and LA Metro Rapid 26–33% (<a href="https://rosap.ntl.bts.gov/view/dot/35232/dot_35232_DS1.pdf" target="_blank" rel="noopener">FTA</a>, <a href="https://www.transit.dot.gov/research-innovation/metro-rapid-demonstration-program-evaluation-report-ridership" target="_blank" rel="noopener">FTA</a>). CTA’s own 2013 modeling for Ashland BRT found 29–41% more riders. Streetcars get no boost: no study we found shows them beating a bus on the same street, and they average 7 mph. For scale, US streetcars carry about 650–2,200 riders a weekday per mile of route (e.g. <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/70271.pdf" target="_blank" rel="noopener">Kansas City</a>, <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50213.pdf" target="_blank" rel="noopener">Detroit</a>, NTD 2024).</p>
   <p>In the travel-time network and the trip model, a BRT or streetcar takes the place of every CTA bus route that runs along it for at least 800 m (or half the line, if it’s shorter; an assumption): those buses stop running on that stretch, and the new line runs at least as often as they did together. Trips that get slower without them, like ones from a stop between two of the new stations or ones that now change vehicles twice, count against the line.</p>
   <h3>Metra upgrades</h3>
   <p>Station boardings from Metra’s fall 2018 counts (<a href="${S.metra_counts ? S.metra_counts.page : "#"}" target="_blank" rel="noopener">Illinois data hub</a>), scaled to today by Metra’s trips in 2024 vs. 2018 (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50118.pdf" target="_blank" rel="noopener">NTD 2024</a>: 35.1M; <a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2018/50118.pdf" target="_blank" rel="noopener">NTD 2018</a>: 68.4M) and 2025's 8% growth (<a href="https://www.progressiverailroading.com/passenger_rail/news/CTA-Metra-logged-rail-ridership-growth-in-2025--76274" target="_blank" rel="noopener">Progressive Railroading</a>): ×${NET.metraScale}. Each line’s riders are twice its boardings outside downtown, since downtown terminals serve several lines. Riders rise 0.41% per 1% more trains where trains came every 10–50 minutes and 0.76% where they came less often, from Boston’s commuter rail experiments (<a href="https://doi.org/10.17226/23433" target="_blank" rel="noopener">TCRP Report 95, ch. 9</a>, Table 9-5, p. 9-12). Studies cover service increases up to about double (Tri-Rail +60% trains, Boston &amp; Maine +77%), so the tool doesn’t go past double. Wires: Caltrain’s electrification, $2.44B for 52 miles (<a href="https://masstransitmag.com/rail/infrastructure/article/21249277/caltrain-electrification-project-cost-increases-but-still-on-schedule-for-2024" target="_blank" rel="noopener">Mass Transit</a>).</p>
@@ -3507,7 +3492,7 @@ function openSources(){
   <p>Cost per vehicle (or rail car) hour and average speed from each agency’s 2024 National Transit Database profile: CTA rail $203.81 per car-hour at 16.98 mph and CTA bus $197.88 per hour (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50066.pdf" target="_blank" rel="noopener">CTA</a>), Metra $656.28 per car-hour at 29.28 mph (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50118.pdf" target="_blank" rel="noopener">Metra</a>), BRT speed 13.19 mph (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50050.pdf" target="_blank" rel="noopener">IndyGo</a>), streetcar $453.94 per hour at 7.10 mph (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/70271.pdf" target="_blank" rel="noopener">KC Streetcar</a>).</p>
   <h3>Paying for it, and benefit-cost</h3>
   <p>Federal Capital Investment Grants can cover up to 60% of a New Starts project and 80% of a Small Starts project (<a href="https://transit.dot.gov/sites/fta.dot.gov/files/2022-01/Fact-Sheet-Capital-Investment-Grants-Program.pdf" target="_blank" rel="noopener">FTA</a>); the tool calls a project under $400 million Small Starts. The Red Line Extension got $1.97 billion of $5.75 billion, 34% (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/2025-11/FY26-Annual-Report-on-Funding-Recommendations.pdf" target="_blank" rel="noopener">FTA FY26 report</a>). Fares: the CTA took in $1.15 per trip in 2024 and spent $6.20 per trip to run service (<a href="https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/50066.pdf" target="_blank" rel="noopener">NTD 2024</a>).</p>
-  <p>Benefit-cost follows USDOT’s 2026 guidance (<a href="https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20%28Final%29.pdf" target="_blank" rel="noopener">USDOT, December 2025</a>): a 7% real discount rate, up to 30 years of operation after opening, and no dollar value on CO₂. Travel time saved is valued at $21.80 an hour in 2024 dollars, raised to today with CPI-U (BLS), from USDOT’s February 2026 webinar citing the guidance’s Appendix A (<a href="https://www.transportation.gov/sites/dot.gov/files/2026-02/BUILD%20Grants%20Preparing%20a%20Benefit-Cost%20Analysis%202-2-26.pdf" target="_blank" rel="noopener">USDOT BUILD webinar</a>). As the guidance directs, riders new to transit get half the time saving (the "rule of half"), and net running costs are subtracted from benefits, while build costs, spread evenly over the years it takes to build, are the cost side. Metra presets use CMAP’s capital cost; a Metra upgrade with no build cost shows no ratio. It counts only travel time, so it understates projects whose value comes from reliability, safety or new development.</p>
+  <p>Benefit-cost follows USDOT’s 2026 guidance (<a href="https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20%28Final%29.pdf" target="_blank" rel="noopener">USDOT, December 2025</a>): a 7% real discount rate, up to 30 years of operation after opening, and no dollar value on CO₂. Travel time saved is valued at $21.80 an hour in 2024 dollars, raised to today with CPI-U (BLS), from USDOT’s February 2026 webinar citing the guidance’s Appendix A (<a href="https://www.transportation.gov/sites/dot.gov/files/2026-02/BUILD%20Grants%20Preparing%20a%20Benefit-Cost%20Analysis%202-2-26.pdf" target="_blank" rel="noopener">USDOT BUILD webinar</a>). As the guidance directs, riders new to transit get half the time saving (the “rule of half”), and net running costs are subtracted from benefits, while build costs, spread evenly over the years it takes to build, are the cost side. Metra presets use CMAP’s capital cost; a Metra upgrade with no build cost shows no ratio. It counts only travel time, so it understates projects whose value comes from reliability, safety or new development.</p>
   <h3>Real proposals</h3>
   <p>Presets use each agency’s own description. Station spots are placed where the named streets cross on OpenStreetMap, or between neighboring cross streets when a small street isn’t on the main-road map; the Red Line Extension’s are approximate (CTA names cross streets only). Official costs and riders are shown next to the tool’s, and CMAP’s numbers are the extra weekday transit trips across the whole region in its 2050 model (<a href="https://cmap.illinois.gov/wp-content/uploads/2026-RTP-Regional-Capital-Projects-Benefits-Report-Appendix.pdf" target="_blank" rel="noopener">CMAP 2026 plan</a>), a different measure from riders on the line.</p>
   <h3>Cars and CO₂</h3>

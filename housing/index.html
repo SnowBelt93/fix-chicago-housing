@@ -34,7 +34,7 @@
   --nav:#2b5da0; --nav-2:#1d4377; --flag:#41b6e6; --star:#e4002b;
   --t1:#7ec8ec; --t2:#41b6e6; --t3:#2b5da0; --t4:#14335f; --t5:#0f7c86; --t6:#161820;
   --s-zone:#2b5da0; --s-adu:#2f8f5b; --s-str:#41b6e6; --s-lots:#7a4fb3; --s-office:#e08a1e; --s-mega:#5b3f8c; --s-sub:#0f7c86; --s-vland:#6f9a3a;
-  --good:#1f7a45; --warn:#a8641b; --bad:#b4232c; --focus:#e4002b; --vac:#9aa3ae;
+  --good:#1f7a45; --warn:#a8641b; --bad:#b4232c; --focus:#2b5da0; --vac:#9aa3ae;
   --f-display:"Big Shoulders Display", "Arial Narrow", "Helvetica Neue", sans-serif;
   --f-body:"Public Sans", "Helvetica Neue", Arial, sans-serif;
   --f-serif:"Source Serif 4", Georgia, serif;
@@ -1165,9 +1165,12 @@ body.hard #goalLbl{color:var(--sc-hard);font-weight:600}
 .legend :is(b,span,label,button,div){font-family:var(--sc-font)}
 
 /* info pop-up content copied from .tinfo */
-dialog.sc-info .small{font-size:13.5px;color:var(--sc-mute)}
-dialog.sc-info .src{display:block;margin-top:8px;font-size:13.5px;color:var(--sc-mute)}
-dialog.sc-info .goaleq{font-weight:600;color:var(--sc-ink)}
+dialog.sc-info .ibd > div > .goaleq:first-child{margin-top:2px !important}
+dialog.sc-info .modes3{border:1px solid var(--sc-line);border-radius:14px;overflow:hidden;margin:2px 0 14px}
+dialog.sc-info .modes3 div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:10px 14px;border-top:1px solid var(--sc-line);font-size:14.5px;line-height:1.4}
+dialog.sc-info .modes3 div:first-child{border-top:0}
+dialog.sc-info .modes3 b{font-weight:600}dialog.sc-info .modes3 span{grid-row:2;color:var(--sc-ink2)}dialog.sc-info .modes3 i{grid-row:1 / 3;grid-column:2;align-self:center;font-style:normal;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+dialog.sc-info .goaleq{font-weight:600;color:var(--sc-ink) !important;background:var(--sc-seg);border-radius:14px;padding:11px 14px;margin:12px 0 !important}
 
 @media (min-width:860px){
   .sheet,.sheet.min{left:20px !important;top:calc(var(--hudH, 137px) + 16px) !important;bottom:20px !important;width:380px !important;height:auto !important;border:0 !important;border-radius:20px !important;box-shadow:var(--sc-shadow) !important;overflow:hidden;padding:0 !important}
@@ -1257,9 +1260,8 @@ dialog.sc-info .goaleq{font-weight:600;color:var(--sc-ink)}
 @media (max-width:400px){ .hlbl{display:none} }
 .hbar .load{display:none !important}
 .policy .t{display:block}
-.policy .vote > .sc-switch{margin:2px 0}
-.policy.worse .vote > .sc-switch[aria-checked="true"]{background:var(--sc-hard)}
-.policy .picon{float:left;width:56px;height:56px;margin:-6px 8px 0 -6px}
+.policy.worse .hnum > .sc-switch[aria-checked="true"]{background:var(--sc-hard)}
+.policy .picon{width:52px;height:52px;margin:-4px 0 0 -4px}
 .policy .t h3{display:inline}
 .policy .t .ib{margin:-2px 0 0 6px;width:20px;height:20px;font-size:11px}
 .policy .t .status{display:table;margin-top:5px}
@@ -1376,6 +1378,7 @@ body.wardmode #goalLbl{color:var(--sc-navy)}
 /* v50 loading screen: the city fills in neighborhood by neighborhood */
 .loading{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.2));transition:opacity .6s}
 .loading.done{opacity:0}
+@media (max-width:859px){ body:has(#loading:not(.done)) :is(.mapctl,.legend){visibility:hidden} }
 .ldcard{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:20px;box-shadow:var(--sc-shadow);padding:22px 30px 20px;font-family:var(--sc-font)}
 #ldMap{width:150px;height:170px;overflow:visible}
 #ldMap path{fill:#eef1f4;stroke:#c3cad3;stroke-width:1.1;stroke-linejoin:round;transition:fill .5s,stroke .5s}
@@ -1429,8 +1432,6 @@ body.playing #sky{opacity:1}
 @media (min-width:860px) and (max-width:1440px){ .sc-bar .hrent #rentLbl{display:none} .sc-bar .hrent #rentLblS{display:inline}
   .sc-bar .hscore{overflow:hidden} .sc-bar .hscore .hl1{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis} }
 @media (min-width:860px) and (max-width:1100px){ .sc-bar #homesLbl{display:none} }
-.learnmore{margin-top:14px !important;font-size:14px !important}
-.learnmore a{font-weight:600}
 
 /* v53: expand the panel (desktop): the options panel widens over the map and its cards go into columns */
 .basics{display:grid;gap:8px}
@@ -1496,6 +1497,42 @@ html body .hardmode{border-top:1px solid var(--sc-line) !important;padding-top:1
 .easyb{display:grid;gap:8px}
 html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:8px 16px !important;border-radius:16px !important;text-align:left;width:100%}
 .easyb .sc-btn b{font-size:15px;font-weight:600} .easyb .sc-btn span{font-size:13px;font-weight:400;opacity:.85}
+/* Dec 28: the same shapes, margins and windows as every other tool */
+.fact,.lockmsg,.code,.townq,.doit a,.gal .gi,.goaleq,.target,.mission{border-radius:14px !important}
+.gal .gi button{border-radius:18px !important}
+.code{padding:10px 12px}
+.mission{border:1px solid var(--sc-line) !important;padding:12px 14px !important;background:#fff}
+.mission .medal{border-radius:50% !important;border:1px solid var(--sc-line2) !important;font:600 14px var(--sc-font) !important;color:var(--sc-ink2) !important}
+.mission.done .medal{border:0 !important;border-radius:0 !important;color:#fff !important}
+#missions.group{gap:8px}
+#policyWrap > .lockmsg{display:none}
+.lockmore{border:1px solid var(--sc-line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.lockmore::before{content:"Policies unlock at 30,000 new homes";font:600 15.5px/1.3 var(--sc-font);color:var(--sc-ink)}
+.lockmore p{margin:0;font:400 14.5px/1.5 var(--sc-font);color:var(--sc-ink2)}
+#policyWrap.locked.locked > .group{display:none !important}
+#policyWrap.locked.locked > .lockmore:not(.group){display:flex !important;opacity:1 !important;filter:none !important;pointer-events:auto !important}
+.policy .t{display:grid !important;grid-template-columns:auto auto minmax(0,1fr);gap:4px 8px;align-items:center}
+.policy .t .picon{grid-row:1 / 3;grid-column:1}
+.policy .t h3{grid-column:2 / 4;align-self:end}
+.policy .t .ib{grid-column:2;grid-row:2;align-self:start;margin:0 !important}
+.policy .t .status{grid-column:3;grid-row:2;justify-self:start;margin:0 !important;align-self:start}
+.policy .hnum{display:flex;flex-direction:column;align-items:flex-end}
+.policy .hnum .sc-switch{margin-top:8px}
+.policy .vote:not(:has(> :not([hidden]))){display:none}
+@media (max-width:859px){
+  html body .sheet.sheet .tabs{margin:2px 12px 6px !important;padding:3px !important;gap:0 !important;justify-content:space-between !important;width:auto !important}
+  html body .sheet.sheet .tabs > button{padding:0 9px !important;font-size:14px !important}
+  .intro:not(#result){padding:0;place-items:end stretch}
+  .intro:not(#result) > .card{max-width:none;width:auto;box-sizing:border-box;border-radius:22px 22px 0 0;max-height:88%;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+}
+.intro:not(#result) > .card{padding-left:20px;padding-right:20px;border-radius:20px}
+@media (max-width:859px){.intro:not(#result) > .card{border-radius:22px 22px 0 0}}
+#intro .card h2,#myth .card h2{font:600 22px/1.22 var(--sc-font) !important}
+#intro .card > .row:last-child{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (max-width:640px){#intro .card > .row:last-child{flex-direction:column-reverse;align-items:stretch}#intro .card > .row:last-child .btn{min-height:46px}#myth .card .row > span:empty{display:none}#myth .card .row .btn{width:100%;min-height:46px}}
+.gp,.clip,#intro .goalmath{border-radius:14px !important}
+.policy{grid-template-columns:16px minmax(0,1fr) auto !important;gap:4px 10px !important}
+.policy.lawitem{display:block !important}
 </style>
 
 <div id="app">
@@ -1528,7 +1565,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
     <div class="sc-m hstat hpace"><span id="paceLbl">built anyway by 2041</span><b id="pace">–</b></div>
     <div class="sc-push hacts">
       <div class="sc-seg" role="radiogroup" aria-label="Difficulty"><button type="button" role="radio" aria-checked="true" id="modeNormal">Normal</button><button type="button" role="radio" aria-checked="false" id="modeWard">Every ward</button><button type="button" role="radio" aria-checked="false" class="hard" id="modeHard">Hard<span class="ml"> mode</span></button></div>
-      <button type="button" class="ib" id="hardBtn" aria-label="What’s hard mode?">i</button>
+      <button type="button" class="ib" id="hardBtn" aria-label="What the three goals mean">i</button>
       <button class="sc-btn" id="reset" type="button" aria-label="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span>Start over</span></button>
     </div>
     <div class="play" id="playRow">
@@ -1656,7 +1693,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
         <div class="group"><div class="eyebrow">Your missions</div><div id="missions" class="group"></div></div>
         <div class="group" id="targetGroup">
           <div class="eyebrow">Your goal</div>
-          <p class="small">Normal mode is Chicago’s own share of the regional shortage: no study counts the city alone, so it takes the region’s estimate in proportion to homes. Chicago permitted about 3,900 homes in 2025, yet the regional shortage still grew by about 8,800 homes in a year. Your goal: today’s gap plus 15 years of that growth, on top of today’s pace.</p>
+          <p class="small" id="goalWhy">Normal mode is Chicago’s own share of the regional shortage: no study counts the city alone, so it takes the region’s estimate in proportion to homes. Chicago permitted about 3,900 homes in 2025, yet the regional shortage still grew by about 8,800 homes in a year. Your goal: today’s gap plus 15 years of that growth, on top of today’s pace.</p>
           <div class="targets" id="targets"></div>
           <p class="goaleq" id="goalEq"></p>
         </div>
@@ -1746,44 +1783,38 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
       <div class="pane" id="pane-share" hidden>
        <div class="cols"><div class="col">
         <div class="group">
-          <div class="eyebrow">No account needed</div>
-          <p>Your current plan saves itself in this browser. Share it with a link: anyone who opens it sees your plan.</p>
+          <h2 class="dockh">Share or save</h2>
+          <button class="btn primary" id="copyLink" type="button">Copy link</button>
+          <div class="code" id="codeBox" hidden></div>
         </div>
         <div class="group">
+          <div class="eyebrow">Save in this browser</div>
           <div class="row" style="flex-wrap:nowrap">
             <input class="txt" id="planName" maxlength="60" placeholder="Name your plan" aria-label="Plan name">
-            <button class="btn primary" id="savePlan" type="button">Save</button>
+            <button class="btn" id="savePlan" type="button">Save</button>
           </div>
-          <div class="row">
-            <button class="btn" id="copyLink" type="button">Copy share link</button>
-            <button class="btn" id="copyCode" type="button">Copy plan code</button>
-          </div>
-          <div class="code" id="codeBox"></div>
+          <div class="list" id="myPlans"><div class="empty">Nothing saved yet.</div></div>
         </div>
         <div class="group">
-          <div class="eyebrow">Open a friend’s plan</div>
+          <div class="eyebrow">Open someone’s plan</div>
           <div class="row" style="flex-wrap:nowrap">
-            <input class="txt" id="codeIn" placeholder="Paste a plan code or link" aria-label="Plan code">
+            <input class="txt" id="codeIn" placeholder="Paste a link" aria-label="Plan link">
             <button class="btn" id="openCode" type="button">Open</button>
           </div>
         </div>
-        <div class="group">
-          <div class="eyebrow">Saved on this device</div>
-          <div class="list" id="myPlans"><div class="empty">No saved plans yet. Give this plan a name and tap Save.</div></div>
-        </div>
        </div><div class="col">
         <div class="group comm" id="commBox">
-          <div class="eyebrow">What other people chose</div>
+          <div class="eyebrow">What people picked</div>
           <label class="small" for="homeHood">I live in</label>
           <select class="txt homeHood" id="homeHood"><option value="0">Prefer not to say</option></select>
           <div id="commStats"><div class="empty">Loading…</div></div>
         </div>
         <div class="group comm">
-          <div class="eyebrow">Plan gallery</div>
+          <div class="eyebrow">Plans people made</div>
           <div class="seg2" id="galSort"><button type="button" data-s="new" aria-pressed="true">Newest</button><button type="button" data-s="top" aria-pressed="false">Most endorsed</button><button type="button" data-s="hood" aria-pressed="false">My neighborhood</button></div>
           <div class="gal" id="gallery"><div class="empty">Loading…</div></div>
-          <p class="small" style="margin:8px 0 0"><a href="/plans/" target="_blank" rel="noopener">See every plan, with maps, on Plans people made</a></p>
-          <p class="small ptally">Post your plan from the results screen after you simulate. Open any plan to remix it.</p>
+          <p class="small" style="margin:8px 0 0"><a href="/plans/" target="_blank" rel="noopener">See all of them, with maps</a></p>
+          <p class="small ptally">Run your plan to 2041 to post it here.</p>
         </div>
        </div></div>
       </div>
@@ -1849,7 +1880,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
               </ul></div></details>
           
           <details class="mfold"><summary>Big projects in the pipeline</summary><div class="mbody">Chicago’s giant master plans add up to about 43,500 planned homes that aren’t built yet: The 78, the 1901 Project, Bronzeville Lakefront, Cabrini-Green, Foundry Park, Halsted Pointe, Halsted Landing, NOMA and the rest of North Union (purple dots on the map). That’s about 11 years of the ~3,900 homes the city permits each year, or a little under half of the city’s 2041 goal (a seventh in hard mode). Most are waiting on infrastructure or financing, not zoning, so "Get the megaprojects built" is a money decision, not a zoning one. Plans also die: the Tribune printing site was approved for 5,900 homes and is becoming the Bally’s casino (<a href="https://www.multihousingnews.com/tribune-media-unveils-chicago-river-district-master-plan/" target="_blank" rel="noopener">Multi-Housing News</a>), and a 13,575-home plan for the old U.S. Steel South Works site was cancelled, and it’s slated to become a quantum computing campus (<a href="https://en.wikipedia.org/wiki/Chicago_Lakeside_Development" target="_blank" rel="noopener">Wikipedia</a>; <a href="https://news.wttw.com/2024/07/25/quantum-computing-campus-touted-history-altering-picks-former-us-steel-south-works-site" target="_blank" rel="noopener">WTTW</a>).</div></details>
-          <details class="mfold"><summary>Privacy</summary><div class="mbody">No accounts, no cookies, no ads. Visits are counted with Cloudflare Web Analytics, which doesn’t use cookies or track you across sites. Finished plans are stored anonymously for "What other people chose"; your IP address is never stored, only a scrambled code that changes daily and is used to stop spam. Full details: <a href="../privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="../terms/" target="_blank" rel="noopener">Terms</a>.</div></details>
+          <details class="mfold"><summary>Privacy</summary><div class="mbody">No accounts, no cookies, no ads. Visits are counted with Cloudflare Web Analytics, which doesn’t use cookies or track you across sites. Finished plans are stored anonymously for “What people picked”; your IP address is never stored, only a scrambled code that changes daily and is used to stop spam. Full details: <a href="../privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="../terms/" target="_blank" rel="noopener">Terms</a>.</div></details>
           <details class="mfold"><summary>Data</summary><div class="mbody">Building footprints, stories and unit counts: <a href="https://github.com/Chicago/osd-building-footprints" target="_blank" rel="noopener">City of Chicago</a> (released February 2013; the city’s portal copy was last updated in 2015), garages and sheds removed, brought up to date with <a href="https://gis.cookcountyil.gov/traditional/rest/services/buildingFootprint_2022/MapServer" target="_blank" rel="noopener">Cook County’s 2022 building footprints</a> (aerial survey with LiDAR heights): 14,563 buildings that were torn down or replaced by 2022, or whose lot is vacant today (<a href="https://datacatalog.cookcountyil.gov/" target="_blank" rel="noopener">Cook County Assessor</a> vacant land, 2025, or the city’s land inventory), are removed; 18,694 buildings that appear in the 2022 data but not the 2013 data are added with their measured height (they can’t be rebuilt in the simulation, and the homes inside them aren’t counted because the county data has no unit counts); and about 42,000 buildings with no recorded stories get them from LiDAR (roof height less 4 ft, ÷ 13 ft a floor). These fixes lower totals a bit in busy neighborhoods: some lots the 2013 data treated as one-story shops are really three-story buildings, and some lots were already rebuilt. Street centerlines: <a href="https://github.com/Chicago/osd-street-center-line" target="_blank" rel="noopener">City of Chicago</a>. 77 community areas. 124 L stations inside the city from the CTA station list; 74 Metra stations from Cook County GIS. Buildings marked illegal to build today hold more homes than their zoning district’s minimum lot area per home allows on their lot. Lot sizes and apartment counts come from the <a href="https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Single-and-Multi-Family-Improvement-Chara/x54s-btds" target="_blank" rel="noopener">Cook County Assessor</a> (matched to about 4 in 5 multi-home buildings; a check found 21% of the earlier estimated flags were actually legal and 13% of unflagged buildings actually illegal); the rest use an estimate of twice the building’s footprint. Height, floor-area, setback and parking limits aren’t checked, so more buildings break today’s code than the map shows.</div></details>
           <details class="mfold"><summary>Not modeled</summary><div class="mbody">Construction costs and interest rates (see the end of a simulation), school and transit capacity, traffic, and displacement beyond the homes directly replaced. On traffic: households far from transit and jobs drive more, so homes added far from jobs and the L bring more car trips than homes near them; the Impact tab shows how many of your new homes are in that group (<a href="https://www.sacog.ca.gov/home/showpublisheddocument/1622/638355569619400000" target="_blank" rel="noopener">Ewing &amp; Cervero</a>).</div></details>
         </div>
@@ -1891,7 +1922,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
   <div class="tip" id="tip" role="dialog" aria-live="polite" hidden><span class="step" id="tipStep"></span><b id="tipT"></b><p id="tipB"></p><div class="row"><button type="button" class="btn quiet" id="tipSkip">Skip</button><button type="button" class="btn primary" id="tipNext">Next</button></div></div>
   <div class="comment" id="comment" aria-live="polite" hidden></div>
   <div class="toast" id="toast" role="status"></div>
-  <dialog class="sc-info" id="infoDlg"><div class="sc-ibody" id="infoBody"></div></dialog>
+  <dialog class="sc-info" id="infoDlg"></dialog>
   <canvas id="fx" aria-hidden="true"></canvas>
 
   <div class="intro" id="intro" hidden>
@@ -1926,7 +1957,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
       <p class="small whyhard"><b>Why hard mode?</b> Chicago had 3,620,962 people in 1950 (<a href="https://www.census.gov/programs-surveys/decennial-census/decade/decennial-facts.1950.html" target="_blank" rel="noopener">Census</a>) and 2,746,388 in 2020 (<a href="https://www.census.gov/quickfacts/fact/table/chicagocityillinois/POP010220" target="_blank" rel="noopener">Census</a>): about 875,000 fewer people paying for streets, pipes, schools and L lines built for a bigger city. Growing back spreads those costs over more taxpayers, helps close an $882 million budget gap (<a href="https://news.wttw.com/2026/09/03/chicago-faces-882m-budget-gap-2027-johnson-touts-smaller-expected-election-year" target="_blank" rel="noopener">WTTW</a>) and fills trains and buses. Hard mode puts Chicago back at the center of the region’s growth.</p>
       <p class="small">Either way, that’s on top of the ~3,900 homes a year Chicago already builds. Rents climb 3.4% a year (CoStar), and 41% of the city is zoned for single-family homes or two-flats only (Metropolitan Planning Council). Sources are one tap away the whole time.</p>
       </div>
-      <div class="row"><button class="btn quiet" id="introAll" type="button">I know this stuff, unlock everything</button><button class="btn primary" id="introGo" type="button">Start building</button></div>
+      <div class="row"><button class="btn quiet" id="introAll" type="button">Unlock everything</button><button class="btn primary" id="introGo" type="button">Start building</button></div>
     </div>
   </div>
 
@@ -2003,21 +2034,21 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
         <div class="eyebrow">Do something about it</div>
         <div class="doit doit2">
           <button class="dobtn" type="button" id="doAlder"><b>Send it to your alderperson</b><span>Copies a note with your plan link and opens the ward lookup.</span></button>
-          <a href="https://www.ilga.gov" target="_blank" rel="noopener"><b>Find your state legislators</b><span>Springfield decides bills like the BUILD Act. Look under "Members".</span></a>
+          <a href="https://www.ilga.gov" target="_blank" rel="noopener"><b>Find your state legislators</b><span>Springfield decides bills like the BUILD Act. Look under “Members”.</span></a>
           <a href="https://abundanthousingillinois.org/" target="_blank" rel="noopener"><b>Join a pro-housing group</b><span>Abundant Housing Illinois pushes for more homes of every kind.</span></a>
           <a href="https://housingactionil.org/" target="_blank" rel="noopener"><b>Join an affordability coalition</b><span>Housing Action Illinois works on affordability and tenants statewide.</span></a>
           <a href="../tracker/" target="_blank" rel="noopener"><b>See how Chicago is doing</b><span>The Permit Tracker counts the homes the city permits, every day.</span></a>
         </div>
       </section>
       <section class="rsec rcomm">
-        <div class="eyebrow">Add it to the community</div>
+        <div class="eyebrow">Post it to Plans people made</div>
         <div class="crow"><select class="txt homeHood" id="homeHoodRes" aria-label="Where do you live? (optional)"><option value="0">Where do you live? (optional)</option></select></div>
         <div id="resShareBox"></div>
-        <p class="small ptally">Finished plans are counted anonymously in "What other people chose" (no accounts). Sharing adds yours to Plans people made, where people can endorse it; you can delete it later from this browser.</p>
+        <p class="small ptally">Finished plans are counted anonymously in “What people picked” (no accounts). Sharing adds yours to Plans people made, where people can endorse it; you can delete it later from this browser.</p>
       </section>
 
       <p class="small whyhard" id="resHard" hidden><b>Too easy?</b> That beat Chicago’s share of the region’s shortage. <button type="button" class="linkbtn" id="resHardBtn">Try hard mode</button>: the city builds the whole region’s 297,087 homes, the way it would if Chicago grew back toward its 1950 size.</p>
-      <div class="row rfoot"><p class="small">Shortage growth: Zillow. Pace: Census Building Permits Survey. Rent growth: CoStar. Rent effect: a range from Mense 2025 to stock-based estimates. Details under Sources.</p><button class="btn" id="resShare" type="button">Copy share link</button><button class="btn primary" id="resClose" type="button">Keep building</button></div>
+      <div class="row rfoot"><p class="small">Shortage growth: Zillow. Pace: Census Building Permits Survey. Rent growth: CoStar. Rent effect: a range from Mense 2025 to stock-based estimates. Details under Sources.</p><button class="btn" id="resShare" type="button">Copy link</button><button class="btn primary" id="resClose" type="button">Keep building</button></div>
     </div>
   </div>
 </div>
@@ -2132,7 +2163,7 @@ const WORSE_BASE = {down:0.25, pmin:0.10, mora:0.15, rentc:0.30, xfer:0.05};
 const PMIN_FACTOR = 0.85, MORA_FACTOR = 0.80, MORA_DELAY = 1.25, RENTC_FACTOR = 0.60, XFER_FACTOR = 0.82;
 const baseCut = () => { let keep = 1; for (const k in WORSE_BASE) if (plan.p[k]) keep *= 1 - WORSE_BASE[k] * (SCOPED.includes(k) ? scopeShare(k) : 1); return 1 - keep; };
 const SOUTH_WEST = new Set([...Array.from({length:9}, (_, i) => 23 + i), ...Array.from({length:42}, (_, i) => 34 + i)]);
-const SIDES = [{k:"North Side", c:"#4f7fa8"}, {k:"Downtown", c:"#8a6bb0"}, {k:"West Side", c:"#5e8f6b"}, {k:"South Side", c:"#e8962e"}];
+const SIDES = [{k:"North Side", c:"#8fc1e3"}, {k:"Downtown", c:"#2b5da0"}, {k:"West Side", c:"#0f7c86"}, {k:"South Side", c:"#e08a1e"}];
 const sideOf = (n) => (n === 8 || n === 32 || n === 33) ? 1 : (n >= 23 && n <= 31) ? 2 : (n >= 34 && n <= 75) ? 3 : 0;
 const PERSONAS = [
   {name:"Maria", job:"CTA bus operator", wage:65200},
@@ -2695,7 +2726,7 @@ const UNLOCKS = [
 ];
 let unlocked = new Set(lsGet("fch-unlocked", []));
 const isOpen = (k) => unlocked.has(k);
-function unlockAll(quiet){ UNLOCKS.forEach(u => u.keys.forEach(k => unlocked.add(k))); lsSet("fch-unlocked", [...unlocked]); applyLocks(); if (!quiet) toast("Everything’s unlocked. Go wild."); }
+function unlockAll(quiet){ UNLOCKS.forEach(u => u.keys.forEach(k => unlocked.add(k))); lsSet("fch-unlocked", [...unlocked]); applyLocks(); if (!quiet) toast("Everything’s unlocked."); }
 function checkUnlocks(total){
   if (loaded < 77 || !dataReady) return;   // totals run high until today's-zoning capacity loads
   UNLOCKS.forEach(u => {
@@ -2715,8 +2746,9 @@ function applyLocks(){
       msg = document.createElement("div"); msg.className = "lockmsg";
       msg.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg><span></span>';
       msg.querySelector("span").textContent = "Unlocks at " + fmt(u.at) + " new homes";
+      if (el.id === "policyWrap"){ const d = document.createElement("div"); d.className = "lockmore"; d.innerHTML = "<p>Zone for more homes under Build first, or skip ahead.</p>"; const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Unlock everything now"; b.addEventListener("click", () => { unlockAll(); render(); }); d.append(b); el.prepend(d); }
       el.prepend(msg);
-    } else if (open && msg) msg.remove();
+    } else if (open && msg){ const d = el.querySelector(":scope > .lockmore"); if (d) d.remove(); msg.remove(); }
   });
   $("unlockAll").hidden = UNLOCKS.every(u => u.keys.every(k => unlocked.has(k)));
 }
@@ -2909,7 +2941,7 @@ function buildPolicies(){
     } else {   // an on/off switch, the same control every Shape Chicago tool uses
       const sw = document.createElement("button"); sw.type = "button"; sw.className = "sc-switch"; sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", "false"); sw.setAttribute("aria-label", P.title);
       sw.addEventListener("click", () => { const v = plan.p[P.key] ? 0 : 1; sw.setAttribute("aria-checked", String(!!v)); d.classList.toggle("on", !!v); later(() => setPolicy(P.key, v)); });
-      d.querySelector(".vote").prepend(sw);
+      d.querySelector(".hnum").append(sw);   // the switch sits on the right under the number, like Budget and Transit
     }
     if (SCOPED.includes(P.key)){
       const w = document.createElement("label"); w.className = "scope";
@@ -2998,7 +3030,7 @@ function renderPolicies(){
     const active = P.key === "aro" ? v !== 1 : !!v;
     if (active) on++;
     d.classList.toggle("on", active);
-    d.querySelectorAll(".vote > .sc-switch").forEach(b => b.setAttribute("aria-checked", String(!!v)));
+    d.querySelectorAll(".hnum > .sc-switch").forEach(b => b.setAttribute("aria-checked", String(!!v)));
     d.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === v)));
     const g = d.querySelector(".gain");
     if (P.key === "str") g.textContent = v ? "+" + fmt(ph.str) + " homes" : "Up to +" + fmt(STR_LISTINGS * ENTIRE_SHARE * STR_RETURN[2]) + " homes";
@@ -3869,6 +3901,7 @@ function selectArea(num, fromMap){
   selected = +num;
   $("hoodPick").value = String(selected);
   const m = META.areas.find(a => a.num === selected);
+  if (!isWide() && sheetNow() === "open") sheetState("menu");   // the neighborhood's card needs the room
   if (m) flyTo(m.lon, m.lat, isWide() ? 13 : 12.6);
   render();
 }
@@ -4060,7 +4093,7 @@ function renderWards(){
   if (!WARDS) loadWards().then(scheduleRender);
   if (loaded < 77 || !dataReady){ $("wardsSum").textContent = "Counting every ward…"; return; }
   const S = wardS = wardState(); if (!S) return;
-  $("wardsSum").innerHTML = "<b>" + S.met + " of 50</b> wards have zoned for their share. All 50 need theirs before you can simulate.";
+  $("wardsSum").innerHTML = "<b>" + S.met + " of 50</b> wards have zoned for their share. All 50 need theirs before you can run it.";
   const rows = []; for (let w = 1; w <= 50; w++) rows.push(w);
   rows.sort((a, b) => S.cap[a] / Math.max(1, S.fl[a]) - S.cap[b] / Math.max(1, S.fl[b]) || a - b);
   $("wardsList").innerHTML = rows.map(w => { const r = Math.min(1, S.cap[w] / Math.max(1, S.fl[w])), ok = S.cap[w] >= S.fl[w];
@@ -4135,7 +4168,9 @@ document.querySelectorAll("#secBtns button").forEach(b => b.addEventListener("cl
 if (!isWide()) sheetState("menu");   // phones start with the map in view
 $("lgToggle").addEventListener("click", () => { const o = $("legend").classList.toggle("open"); $("lgToggle").setAttribute("aria-expanded", String(o)); });
 $("goalBtn").addEventListener("click", () => { showTab("missions"); openSheet(); $("targetGroup").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"}); });
-$("hardBtn").addEventListener("click", () => { const h = document.querySelector("#targets .hardmode"); openInfo("Hard mode", h ? h.querySelector(".tinfo") : null); });
+$("hardBtn").addEventListener("click", () => { const box = document.createElement("div"), h = document.querySelector("#targets .hardmode .tinfo"), n = i => fmt(TARGETS[i].n + (TARGETS[i].growth || GAP_GROWTH) * YEARS);   // what each of the three goals asks for
+  box.innerHTML = `<div class="modes3"><div><b>Normal</b><span>Chicago builds its share of the region’s shortage</span><i>${n(3)} homes</i></div><div><b>Every ward</b><span>The same goal, and all 50 wards have to allow their part</span><i>${n(4)} homes</i></div><div><b>Hard mode</b><span>Chicago builds the whole region’s shortage</span><i>${n(lastHard)} homes</i></div></div>`;
+  if (h) box.append(...[...h.children].map(x => x.cloneNode(true))); openInfo("Three goals to pick from", box); });
 $("hbClose").addEventListener("click", () => (window.scOut || ((e, f) => f()))($("hoodBanner"), () => { selected = null; $("hoodPick").value = ""; render(); }));
 $("hoodPick").addEventListener("change", e => { if (e.target.value) selectArea(e.target.value); else { selected = null; render(); } });
 $("reset").addEventListener("click", () => { const g = plan.g; plan = blankPlan(); plan.g = g; recompute(); toast("Fresh start"); });
@@ -4522,7 +4557,7 @@ $("resImage").addEventListener("click", async (e) => {
     } else {
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      toast("Image saved. Post it with your plan link: copy it with Copy share link.");
+      toast("Image saved. Copy the link to post with it.");
     }
   } finally { btn.disabled = false; btn.textContent = label; }
 });
@@ -4593,7 +4628,7 @@ function easyNote(pct){
     + '<button type="button" class="sc-btn" data-easy="ward"><b>Try Every ward</b><span>Every ward has to zone its share</span></button>'
     + '<button type="button" class="sc-btn" data-easy="go"><b>Keep going</b><span>Run your plan to 2041</span></button></div>';
   openInfo("That’s it? Yep.", box);
-  $("infoBody").querySelectorAll("[data-easy]").forEach(b => b.addEventListener("click", () => {
+  $("infoDlg").querySelectorAll("[data-easy]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.easy; $("infoDlg").close();
     if (k === "hard") setMode("hard"); else if (k === "ward") setMode("ward");
   }));
@@ -4741,16 +4776,15 @@ function autosave(){ clearTimeout(saveT); saveT = setTimeout(() => lsSet("upzone
 async function copyText(txt, okMsg){
   try { await navigator.clipboard.writeText(txt); toast(okMsg); }
   catch {
-    const box = $("codeBox"); box.textContent = txt;
+    const box = $("codeBox"); box.hidden = false; box.textContent = txt;
     const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    toast("Selected. Copy it from the box on the Save tab.");
+    toast("Couldn’t copy it. Here’s the link to copy by hand.");
   }
 }
 $("copyLink").addEventListener("click", () => copyText(planLink(), "Link copied. Send it to anyone."));
-$("copyCode").addEventListener("click", () => copyText(encodePlan(plan), "Plan code copied"));
 $("openCode").addEventListener("click", () => {
   const p = decodePlan($("codeIn").value);
-  if (!p){ toast("That code didn’t work. Codes start with u6 (older u1–u5 codes still work)."); return; }
+  if (!p){ toast("That link didn’t work. Paste the whole thing."); return; }
   plan = p; $("codeIn").value = ""; unlockAll(true); recompute(); renderTargets(); toast("Plan opened");
 });
 // ---------- community (needs the site's /api; quietly hides itself where there is none, e.g. the claude.ai preview) ----------
@@ -4835,7 +4869,7 @@ $("doAlder").addEventListener("click", async () => {
 function myPlans(){ return lsGet("upzone-plans", []); }
 function renderMyPlans(){
   const el = $("myPlans"), list = myPlans(); el.innerHTML = "";
-  if (!list.length){ el.innerHTML = '<div class="empty">No saved plans yet. Give this plan a name and tap Save.</div>'; return; }
+  if (!list.length){ el.innerHTML = '<div class="empty">Nothing saved yet.</div>'; return; }
   list.slice().reverse().forEach(rec => {
     const row = document.createElement("div"); row.className = "item";
     row.innerHTML = '<div class="main"><b></b><span></span></div><button class="btn" type="button">Open</button><button class="btn quiet" type="button">Delete</button>';
@@ -4892,16 +4926,12 @@ setLook("model");
 })();
 // ---------------- Shape Chicago: info pop-ups, mode switch, header buttons ----------------
 function openInfo(title, src){
-  const dlg = $("infoDlg"), body = $("infoBody"); body.innerHTML = "";
-  const x = document.createElement("button"); x.type = "button"; x.className = "sc-btn sc-x"; x.textContent = "Close"; x.addEventListener("click", () => dlg.close());
-  const h = document.createElement("h2"); h.textContent = title; body.append(x, h);
-  if (src){ const c = src.cloneNode(true); c.hidden = false; c.classList.remove("tinfo", "more"); c.removeAttribute("style"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); c.removeAttribute("id"); body.append(c); }
+  const N = [];
+  if (src){ const c = src.cloneNode(true); c.hidden = false; c.classList.remove("tinfo", "more"); c.removeAttribute("style"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); c.removeAttribute("id"); N.push(c); }
   { const t = title.toLowerCase(), k = /illegal|build them like/.test(t) ? "illegal" : /afford|aro/.test(t) ? "aro" : /prerogative/.test(t) ? "prerogative" : /megaproject|big project/.test(t) ? "megaprojects" : /goal|shortage|hard mode/.test(t) ? "shortage" : /rent/.test(t) ? "rents" : /zon|go up|level|neighborhood|metra|main street|corridor/.test(t) ? "zoning" : "";
-    const p = document.createElement("p"); p.className = "learnmore"; p.innerHTML = '<a href="../learn/' + (k ? "#" + k : "") + '" target="_blank" rel="noopener">' + (k ? "Learn the basics behind this" : "New to this? Learn the basics") + '</a>'; body.append(p); }
-  if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
-  x.focus();
+    const p = document.createElement("p"); p.className = "learnmore"; p.innerHTML = '<a href="../learn/' + (k ? "#" + k : "") + '" target="_blank" rel="noopener">' + (k ? "Learn the basics behind this" : "New to this? Learn the basics") + '</a>'; N.push(p); }
+  return scInfo(title, N);
 }
-$("infoDlg").addEventListener("click", e => { if (e.target === $("infoDlg")) $("infoDlg").close(); });
 function infoizeBox(box, head, nodes, title){   // move explanation paragraphs into a hidden block, opened by an (i) beside the heading
   nodes = [...nodes]; if (!head || !nodes.length || box.querySelector(":scope > .tinfo")) return;
   const info = document.createElement("div"); info.className = "tinfo"; nodes.forEach(n => info.appendChild(n)); box.appendChild(info);
@@ -4917,7 +4947,7 @@ document.querySelectorAll("#pane-zoning .tool").forEach(t => infoizeBox(t, t.que
 document.querySelectorAll("#pane-policies .pgroup").forEach(d => { const inner = d.querySelector(":scope > .group"); if (inner) infoizeBox(d, d.querySelector("summary"), inner.querySelectorAll(":scope > p.small"), d.querySelector("summary .eyebrow").textContent); });
 document.querySelectorAll("#pane-missions > .group, #pane-impact > .group").forEach(g => { const h = g.querySelector(":scope > .eyebrow"); if (h) infoizeBox(g, h, g.querySelectorAll(":scope > p.small:not(.goaleq):not(#impBudget)"), h.textContent.replace(/·.*$/, "").trim()); });
 { const g = $("impBudget").closest(".group"), h = g.querySelector(".thead .ib"); if (h) g.querySelector(".tinfo").prepend($("impBudget")); }
-$("goalInfo").addEventListener("click", () => { const box = document.createElement("div"); const tp = $("targetGroup").querySelector(".tinfo"); if (tp) box.append(...[...tp.children].map(n => n.cloneNode(true))); const eq = document.createElement("p"); eq.className = "goaleq"; eq.textContent = $("goalEq").textContent; box.append(eq); openInfo("Your goal", box); });
+$("goalInfo").addEventListener("click", () => { const box = document.createElement("div"), why = plan.g < 3 ? document.querySelector("#targets .hardmode .tinfo p") : $("goalWhy"), eq = document.createElement("p"); eq.className = "goaleq"; eq.textContent = $("goalEq").textContent.replace(/^[^:]*: /, ""); box.append(eq, why.cloneNode(true)); openInfo("Your goal", box); });
 let lastHard = +lsGet("fch-hardg", 0) || 0;
 function setMode(mode){   // "normal" | "ward" | "hard" (or true/false from older callers)
   if (mode === true) mode = "hard"; if (mode === false) mode = "normal";

@@ -170,7 +170,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 /* Share or save (Nov. 16): one button in the top bar */
 #shareOpen{gap:6px} #shareOpen svg{width:16px;height:16px;flex:none}
 .shdlg{max-width:min(520px,94vw)}
-.shb{padding:4px 18px 20px}
+.shb{padding:4px 20px calc(20px + env(safe-area-inset-bottom))}
 .shb h3{font-size:15px;margin:18px 0 6px}
 .shb .fine{font-size:13px;color:var(--sc-mute);margin:0 0 10px}
 .shsum{margin:6px 0 0;font-size:14px}
@@ -197,7 +197,6 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 .rflag details summary{cursor:pointer}.rflag details p{margin:4px 0 0;color:var(--sc-mute)}
 .hemi{display:block;width:min(340px,100%);margin:6px auto 0}.hemi .hn{font:700 34px var(--sc-font);fill:var(--sc-ink)}.hemi .hl{font:500 11px var(--sc-font);fill:var(--sc-mute)}
 .hemi circle{animation:seat .4s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i) * 14ms);transform-box:fill-box;transform-origin:center}@keyframes seat{from{transform:scale(0)}}
-.shh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}.shh b{font-size:18px}
 .shpic{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--sc-line);background:#f1f4f8}
 .shb .shrow{margin-top:14px}.shb .shrow .sc-btn{flex:1}
 @media (prefers-reduced-motion:reduce){ .hemi circle{animation:none} }
@@ -242,7 +241,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
   <div class="btns"><button class="sc-btn" id="reset" aria-label="Start over"><svg class="rsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rsl">Start over</span></button><button class="sc-btn sc-primary" id="shareOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></div>
 </section>
 <main>
-<h1 class="sc-vh">Balance the Chicago budget</h1>
+<h1 class="sc-vh">Balance the Chicago Budget</h1>
   <section class="opt" aria-label="Your options">
     <h2 class="bigh step"><i>1</i>Pick your fixes</h2>
     <div class="cats" role="tablist" id="tabs" aria-label="Kinds of options"></div>
@@ -255,7 +254,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <button class="sc-btn sc-primary" id="finish">See the picture</button>
   </aside></div>
   <section class="wide" aria-label="What your budget does">
-    <h2 class="bigh step" id="step2"><i>2</i><span class="hasplan">See what they do</span><span class="noplan">Need somewhere to start? Try a challenge</span></h2>
+    <h2 class="bigh step" id="step2"><i>2</i><span class="hasplan">See what they do</span><span class="noplan">Want a goal? Try a mission</span></h2>
     <section class="card" id="extraCard" hidden>
       <h2 id="exH">Your extra money <button class="ib" id="exInfo" aria-label="How this is estimated">i</button></h2>
       <p class="sub" id="exSub"></p>
@@ -335,7 +334,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <h2 class="bigh step" id="step4"><i>4</i>Have a say in the real one</h2>
     <div class="nowr" id="nowr"></div>
     <div data-ad="budget"></div>
-    <details class="srcf"><summary>Sources and limits</summary><p class="fine" id="srcs"></p></details>
+    <details class="srcf"><summary>How this works, and sources</summary><p class="fine" id="srcs"></p></details>
   </section>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
@@ -814,12 +813,12 @@ function saveAs(inp, btn, label){
 /* Share or save dialog: link, saved copies and Plans people made in one place */
 function openShare(){
   save(); const T = totals(), bal = T.left <= .05, e = VOTE && bal ? voteEst() : null, hb = CITY_SHARE_BILL * amt(L[0]) / LEVY, d = $("shareDlg"), phone = matchMedia("(pointer:coarse)").matches;
-  d.innerHTML = `<header class="shh"><b id="shTitle">Your budget</b><button class="sc-btn" type="button" id="shClose">Close</button></header>
+  d.innerHTML = `<header class="ihd"><h2 id="shTitle">Share or save</h2><button class="sc-btn" type="button" id="shClose">Close</button></header>
   <div class="shb">
     <img class="shpic" id="shPic" width="1080" height="1350" alt="">
     <div class="shrow"><button class="sc-btn sc-primary" type="button" id="shImg">${phone ? "Share picture" : "Save picture"}</button><button class="sc-btn" type="button" id="shCopy">Copy link</button></div>
     <details class="srcf"><summary>Save in this browser</summary><div class="saverow"><input id="shName" maxlength="60" aria-label="Name this budget" placeholder="Name this budget"><button class="sc-btn" type="button" id="shSave">Save</button></div><ul class="svlist" id="saveList2"></ul></details>
-    <details class="srcf"><summary>Post it to Plans people made</summary><div id="shBox"></div></details>
+    <details class="srcf"><summary>Post it to Plans people made</summary><div id="shBox"></div><p class="learnmore"><a href="/plans/?sim=budget">See the budgets people posted</a></p></details>
   </div>`;
   picture().then(p => { PIC = p; $("shPic").src = p.url; $("shPic").alt = p.alt; });
   $("shClose").onclick = () => d.close();
@@ -966,7 +965,7 @@ function renderCmp(){
     }
     $("cmpChart").innerHTML = g + `<line x1="${x(2026.5)}" x2="${x(2026.5)}" y1="${P.t}" y2="${H - P.b}" stroke="#d5d9de" stroke-dasharray="3 3"/></svg>`;
     const k = ser[ser.length - 1][1], v26 = d.y[2026]?.[k], v27 = d.y[2027]?.[k], f = Y[0], vf = d.y[f][k];
-    $("cmpNote").innerHTML = `${ser[ser.length - 1][0]}: ${v26 && v27 ? `${m(adjv(2026, v26) / 1e6)} in 2026, ${m(adjv(2027, v27) / 1e6)} proposed for 2027 (${v27 >= v26 ? "+" : ""}${Math.round(100 * (adjv(2027, v27) / adjv(2026, v26) - 1))}%). ` : ""}${vf && v27 ? `Since ${f}: ${adjv(2027, v27) >= adjv(f, vf) ? "+" : ""}${Math.round(100 * (adjv(2027, v27) / adjv(f, vf) - 1))}%${cmpReal ? " after inflation" : ""}.` : ""} Hover a dot for that year. "All city funds" adds special funds like water, airports and the library; grants aren’t counted. Source: ${src("data")}.`;
+    $("cmpNote").innerHTML = `${ser[ser.length - 1][0]}: ${v26 && v27 ? `${m(adjv(2026, v26) / 1e6)} in 2026, ${m(adjv(2027, v27) / 1e6)} proposed for 2027 (${v27 >= v26 ? "+" : ""}${Math.round(100 * (adjv(2027, v27) / adjv(2026, v26) - 1))}%). ` : ""}${vf && v27 ? `Since ${f}: ${adjv(2027, v27) >= adjv(f, vf) ? "+" : ""}${Math.round(100 * (adjv(2027, v27) / adjv(f, vf) - 1))}%${cmpReal ? " after inflation" : ""}.` : ""} Hover a dot for that year. “All city funds” adds special funds like water, airports and the library; grants aren’t counted. Source: ${src("data")}.`;
   } else {
     const yo = sel => years.map(y => `<option ${y === sel ? "selected" : ""}>${y}</option>`).join("");
     $("cmpSel").innerHTML = `<select id="cyA" aria-label="First year">${yo(yA)}</select> vs <select id="cyB" aria-label="Second year">${yo(yB)}</select>
@@ -1109,7 +1108,7 @@ function rateFlags(){
   const T = totals(), a = id => amt(L.find(l => l.id === id)), f = [], E = extraUse(T);
   const oneNeed = Math.max(0, T.one - E.x);   // one-time money that actually covers costs; the rest only builds the surplus
   if (T.left > 0.05) f.push(["bad", "It doesn’t balance. Every agency watches whether the city can pass a budget on time."]);
-  if (oneNeed > 100) f.push(["bad", `Leans on ${m(oneNeed)} in one-time money to cover costs. KBRA’s downgrade cited "continued reliance on one-time budgetary fixes"; Fitch’s December cut cited the same worry.`]);
+  if (oneNeed > 100) f.push(["bad", `Leans on ${m(oneNeed)} in one-time money to cover costs. KBRA’s downgrade cited “continued reliance on one-time budgetary fixes”; Fitch’s December cut cited the same worry.`]);
   else if (T.one > 0.05 && T.left <= 0.05 && (E.k === "debt" || E.k === "resv" || E.k === "pen")) f.push(["good", `Your ${m(T.one)} in one-time money isn’t covering costs: it ends up ${E.k === "debt" ? "paying down debt" : E.k === "resv" ? "in reserves" : "in the pension funds"}. Lasting money covers the budget itself.`]);
   else if (T.one < 0.05 && T.left <= 0.05) f.push(["good", "No one-time money: every dollar keeps working next year."]);
   if (E.k === "debt" && E.yr > 0.05) f.push(["good", `Pays down ${m(E.x)} in debt, cutting ${m(E.yr)} a year in fixed costs. Agencies weigh debt and pension payments as costs the city can’t trim in a bad year.`]);
@@ -1127,7 +1126,7 @@ function renderRate(){
   const v = bad >= 3 ? "Expect more downgrade pressure" : bad && good ? "Some credit, but the warnings likely stay" : bad ? "More of the same: the warnings stay" : good ? "This is what the agencies have asked for" : "Nothing they’d flag either way";
   $("rateBody").innerHTML = `<p class="rverdict">${v}</p><div class="rflags">${f.map(([k, t]) => { const c = t.match(/^(.*?[.])\s+(?=[A-Z])(.*)$/s); return `<div class="rflag ${k}"><i>${k === "good" ? "✓" : "!"}</i>${c ? `<details><summary>${c[1]}</summary><p>${c[2]}</p></details>` : `<span>${t}</span>`}</div>`; }).join("")}</div>`;
 }
-$("rateInfo").onclick = () => info("Chicago’s credit ratings", `<p>Lower ratings mean more interest on every dollar the city borrows. Chicago’s bonds sit one to three steps above junk. Fitch cut the city two steps on Dec. 7, 2026, partly over the budget standoff, and S&amp;P has warned it could cut its rating too.</p><p class="src">KBRA publishes its full report free; S&amp;P, Fitch and Moody’s need a subscription, so their names link to news coverage. The Council’s own budget office explains the February 2026 cuts in <a href="https://www.chicago.gov/content/dam/city/depts/COFA/BondRating/COFA_Bond%20Analysis_Fitch%20KBRA%20Downgrades.pdf" target="_blank" rel="noopener">a short analysis</a>.</p><p>A credit rating is an agency’s opinion of how likely Chicago is to pay its bonds back in full and on time. The scale runs from AAA down; anything BBB- (Baa3 at Moody’s) or higher is "investment grade," and anything below is "junk" (speculative grade). Many pension funds and bond funds can only buy investment-grade bonds, so falling below that line would shrink the pool of buyers and raise the city’s interest costs sharply.</p><p>Chicago’s general obligation bonds today: S&P BBB (cut from BBB+ in January 2025), on watch since November 2026, which means it could be cut within about 90 days; Fitch BBB-, stable (cut two steps from BBB+ on Dec. 7, 2026, citing reliance on one-time money and the budget standoff); KBRA BBB+, negative (cut from A- on Feb. 25, 2026, affirmed March 2, 2026); Moody’s Baa3, stable (affirmed September 2025). A negative outlook means the agency sees at least a one-in-three chance of another cut within about two years.</p><p>What the agencies have said they want: recurring revenue or lasting cuts that close the structural gap, less one-time money and borrowing for operations, and a dedicated way to pay what the pension funds need. What they’ve said would hurt: using reserves such as the Skyway and parking meter funds to fill gaps, borrowing for things other than capital projects, and missing the city’s own financial policies (KBRA, March 2026).</p><p>This card checks your plan against those statements. It’s our reading, not a prediction.</p><p class="src">Sources: ${src("fitch12", "sp_watch", "sp_cut", "sp_out", "kbra26", "moodys25")}</p>`);
+$("rateInfo").onclick = () => info("Chicago’s credit ratings", `<p>Lower ratings mean more interest on every dollar the city borrows. Chicago’s bonds sit one to three steps above junk. Fitch cut the city two steps on Dec. 7, 2026, partly over the budget standoff, and S&amp;P has warned it could cut its rating too.</p><p class="src">KBRA publishes its full report free; S&amp;P, Fitch and Moody’s need a subscription, so their names link to news coverage. The Council’s own budget office explains the February 2026 cuts in <a href="https://www.chicago.gov/content/dam/city/depts/COFA/BondRating/COFA_Bond%20Analysis_Fitch%20KBRA%20Downgrades.pdf" target="_blank" rel="noopener">a short analysis</a>.</p><p>A credit rating is an agency’s opinion of how likely Chicago is to pay its bonds back in full and on time. The scale runs from AAA down; anything BBB- (Baa3 at Moody’s) or higher is “investment grade,” and anything below is “junk” (speculative grade). Many pension funds and bond funds can only buy investment-grade bonds, so falling below that line would shrink the pool of buyers and raise the city’s interest costs sharply.</p><p>Chicago’s general obligation bonds today: S&P BBB (cut from BBB+ in January 2025), on watch since November 2026, which means it could be cut within about 90 days; Fitch BBB-, stable (cut two steps from BBB+ on Dec. 7, 2026, citing reliance on one-time money and the budget standoff); KBRA BBB+, negative (cut from A- on Feb. 25, 2026, affirmed March 2, 2026); Moody’s Baa3, stable (affirmed September 2025). A negative outlook means the agency sees at least a one-in-three chance of another cut within about two years.</p><p>What the agencies have said they want: recurring revenue or lasting cuts that close the structural gap, less one-time money and borrowing for operations, and a dedicated way to pay what the pension funds need. What they’ve said would hurt: using reserves such as the Skyway and parking meter funds to fill gaps, borrowing for things other than capital projects, and missing the city’s own financial policies (KBRA, March 2026).</p><p>This card checks your plan against those statements. It’s our reading, not a prediction.</p><p class="src">Sources: ${src("fitch12", "sp_watch", "sp_cut", "sp_out", "kbra26", "moodys25")}</p>`);
 
 /* ---- Missions ---- */
 const MIS = [
@@ -1259,9 +1258,7 @@ function load(){
   if (v.length <= L.findIndex(l => l.id === "f_chg")){ if (+v[L.findIndex(l => l.id === "other")] === 1) L.forEach(l => { if (/^f_/.test(l.id)) st[l.id] = 1; }); if (+v[L.findIndex(l => l.id === "m_rest")] === 1) st.m_legal = st.m_left = 1; if (+v[L.findIndex(l => l.id === "ride")] === 2) st.tnc = 3; }
   L.forEach(l => { if (l.gone) st[l.id] = 0; });
 }
-/* "Sources: a, b, c" becomes a heading and one link a line */
-function listSrc(d){ d.querySelectorAll(".ibd p").forEach(p => { const A = [...p.querySelectorAll("a")], left = A.reduce((t, a) => t.replace(a.textContent, ""), p.textContent); if (!A.length || !/^Sources?:[\s,.]*$/.test(left.trim())) return; const h = document.createElement("h3"), u = document.createElement("ul"); h.textContent = "Sources"; u.className = "isrc"; A.forEach(a => { const li = document.createElement("li"); li.append(a); u.append(li); }); p.replaceWith(h, u); }); }
-function info(title, html){ const d = $("infoDlg"); d.innerHTML = `<header class="ihd"><h2>${title}</h2><button class="sc-btn" onclick="this.closest('dialog').close()">Close</button></header><div class="ibd">${html}</div>`; listSrc(d); d.showModal(); d.scrollTop = 0; }
+function info(title, html){ scInfo(title, html); }
 /* two real plans to start from: the Mayor's (Dec. 11) and the Council majority's (Dec. 21-22) */
 const planVal = (l, k) => k === "blank" ? startOf(l) : l.type === "income" ? [0, 0, 0, 0, 0] : k === "council" && l.council !== undefined ? l.council : l.mayor;
 const valAmt = (l, v) => l.gone || l.type === "income" ? 0 : l.type === "range" ? v : l.type === "opts" ? l.opts[v][1] : v ? l.amt : 0;
@@ -1285,7 +1282,7 @@ addEventListener("storage", e => { if (e.key === "sc-housing-link") update(); })
 $("reset").onclick = () => { L.forEach(l => st[l.id] = startOf(l)); for (const k in dpct) delete dpct[k]; update(); };
 L.forEach(l => st[l.id] = startOf(l));
 $("histSeg").querySelectorAll("button").forEach(b => b.onclick = () => { histMode = b.dataset.k; $("histSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); renderHist(); });
-$("srcs").innerHTML = `Numbers are millions of dollars for the 2027 Corporate Fund unless noted. Sources: ${src("forecast", "release", "data", "tf", "bga", "ipi", "budgit", "treas", "cf")}. Past budgets are what the City Council passed (Budget Ordinance data); pensions before 2024 are the city’s own historic contribution figures. "Today’s dollars" uses the U.S. consumer price index (BLS CPI-U). Position counts spread a change evenly over a department: the share of its Corporate Fund money that pays people, divided by its average 2027 salary (an assumption; benefits aren’t counted). Task force figures are its 2025 estimates for 2026. This is a teaching tool, not the city’s budget model: the options interact in ways it doesn’t capture.`;
+$("srcs").innerHTML = `Numbers are millions of dollars for the 2027 Corporate Fund unless noted. Sources: ${src("forecast", "release", "data", "tf", "bga", "ipi", "budgit", "treas", "cf")}. Past budgets are what the City Council passed (Budget Ordinance data); pensions before 2024 are the city’s own historic contribution figures. “Today’s dollars” uses the U.S. consumer price index (BLS CPI-U). Position counts spread a change evenly over a department: the share of its Corporate Fund money that pays people, divided by its average 2027 salary (an assumption; benefits aren’t counted). Task force figures are its 2025 estimates for 2026. This is a teaching tool, not the city’s budget model: the options interact in ways it doesn’t capture.`;
 load(); renderSaves(); renderTwo(); twoBridges();
 fetch("data/budget.json").then(r => r.json()).then(d => { DATA = d; VOTE = d.votes || null; renderWhere(); renderHist(); renderCmp(); update(); });
 update();

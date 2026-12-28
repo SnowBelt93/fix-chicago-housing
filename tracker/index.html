@@ -33,7 +33,7 @@
 html{background:var(--sc-page,#e9f2f7)}
 body{margin:0;background:var(--sc-page,#e9f2f7);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--nav)}
-a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--star);outline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 /* masthead */
 .mast{border-bottom:2px solid var(--line)}
@@ -84,7 +84,7 @@ h2{font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1.05;
 /* map + tables */
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
 .two > *{min-width:0}
-#map{width:100%;aspect-ratio:3/4;display:block;background:var(--table);border:1px solid var(--line);touch-action:manipulation}
+#map{width:100%;aspect-ratio:300/370;display:block;background:var(--table);border:1px solid var(--line);touch-action:manipulation}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 8px;max-width:260px;display:none;z-index:9;line-height:1.35}
 table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
 th{text-align:left;font-weight:700;color:var(--ink-2);border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap}
@@ -230,6 +230,7 @@ body.next #app .notes{font-size:15px;line-height:1.55;max-width:76ch}
 @media (max-width:760px){ body.next .hero{padding:20px 0 8px !important} }
 @media (max-width:860px){ body.next #app > section{padding:0 16px;margin-top:12px} body.next #app > section > .wrap{padding:18px 16px} }
 details.how > summary{font-size:20px;font-weight:600;cursor:pointer;padding:4px 0}details.how[open] > summary{margin-bottom:14px}
+@media (max-width:640px){.neartools .nsearch{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%}.neartools .nsearch input{width:100%;box-sizing:border-box}}
 </style>
 </head>
 <body>
@@ -288,7 +289,7 @@ function render(D){
     <div class="neartools">
       <button type="button" class="nbtn" id="nearGeo">Use my location</button>
       <label>or pick a ward <select id="nearWard"><option value="">Ward</option>${Array.from({length:50}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label>
-      <label class="nsearch">or find a street <input type="search" id="nearQ" placeholder="Like Milwaukee or 2624 N Ashland"></label>
+      <label class="nsearch">or find a street <input type="search" id="nearQ" placeholder="Milwaukee, or 2150 N Milwaukee Ave"></label>
     </div>
     <div id="nearOut"></div>
   </div></section>
@@ -320,7 +321,7 @@ function render(D){
     <details class="how"><summary>Every year since 2010</summary><div class="card">${yearChart(Y, G, now)}
       <div class="legend"><span><i style="background:var(--nav)"></i>5+ homes per building</span><span><i style="background:var(--sc-c-light)"></i>1 to 4 homes</span><span><i style="background:none;border-top:2px dashed var(--star);height:0"></i>Pace to close the gap by 2041</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Pace to stop it growing</span></div>
     </div><p class="lede" style="margin:14px 0 0"><a href="/progress/homes/">Is Chicago building enough homes? ›</a></p></details></div></section><section><div class="wrap">
-    <details class="how"><summary>How we count, and how accurate it is</summary>
+    <details class="how"><summary>How we count, and sources</summary>
     <p class="lede">The city’s permit data doesn’t have a “number of homes” field, so the tracker reads it from each permit’s written description (“erect a 4-story, 12 dwelling unit building”). We check that two ways.</p>
     ${accuracy(D)}
     <ul class="notes">
@@ -480,8 +481,8 @@ function drawMap(D){
   const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = r.width * dpr; cv.height = r.height * dpr;
   const g = cv.getContext('2d'); g.scale(dpr, dpr);
-  const lon0 = -87.94, lon1 = -87.52, lat0 = 41.64, lat1 = 42.025, k = Math.cos(41.84 * Math.PI / 180);
-  const sx = r.width / ((lon1 - lon0) * k), sy = r.height / (lat1 - lat0), s = Math.min(sx, sy);
+  const lon0 = -87.945, lon1 = -87.52, lat0 = 41.64, lat1 = 42.03, k = Math.cos(41.85 * Math.PI / 180);   // the same frame as the ground picture, so it fills the canvas
+  const sx = r.width / ((lon1 - lon0) * k), sy = r.height / (lat1 - lat0), s = Math.max(sx, sy);
   const ox = (r.width - (lon1 - lon0) * k * s) / 2, oy = (r.height - (lat1 - lat0) * s) / 2;
   const P = (lon, lat) => [ox + (lon - lon0) * k * s, oy + (lat1 - lat) * s];
   /* the ground: lake, river, expressways and L lines (shape/map/, from tools/progress/mapbase.py), with the city laid between them */

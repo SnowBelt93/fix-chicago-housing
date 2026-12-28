@@ -73,7 +73,9 @@ HTML = f'''<!doctype html>
 
 <section class="card pad" id="sum"><div class="hd"><h2>What the city lost</h2></div><p class="big">{f(C['before'])} homes came down on the lots we could trace. About {f(round(C['after'], -1))} went back up.</p><p class="cap2">Two- to four-flats hold about a third of the homes in the city’s 2013 building records. Researchers at DePaul University call them <a href="https://www.aol.com/news/chicago-two-three-four-flats-182100017.html">a key source of lower-cost apartments big enough for families</a>, and a way to buy a home with rent coming in.</p></section>
 
-<details class="howc"><summary>How we counted, and sources</summary><div>
+<a class="ns" href="/stories/shops/"><span>Next story</span><b>Why is the shop downstairs empty?</b></a>
+
+<details class="howc"><summary>How we count, and sources</summary><div>
 <ol><li><b>What came down.</b> Every city demolition permit since 2013, matched to the building it names in the city’s 2013 building map. We kept buildings listed with two, three or four homes. {C['out'][6]} permits are left out because the old building still appears in later records.</li>
 <li><b>What’s there now.</b> New housing permits at the same address or within 12 meters. Where there was none, we used the Cook County Assessor’s 2026 class and year built for the lot, and the county’s 2022 building map.</li>
 <li><b>Why the shares stop at {D['last']}.</b> Lots cleared since then haven’t had much time to be rebuilt. The map shows them, but the percentages leave them out.</li>

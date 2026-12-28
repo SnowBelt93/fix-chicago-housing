@@ -378,12 +378,12 @@
     host.innerHTML = '<label class="pshl"><span class="pshlt">Name your plan</span><input class="pshname" maxlength="60" autocomplete="off" spellcheck="true"></label>'
       + '<button type="button" class="pshalt">Suggest a name</button>'
       + '<label class="pshl"><span class="pshlt">Your name <i>(optional)</i></span><input class="pshby" maxlength="24" autocomplete="off" placeholder="A first name or nickname"></label>'
-      + '<p class="pshfine">Don\'t use your full name. Names with swearing, insults, links or contact details are turned away.</p>'
-      + '<button type="button" class="sc-btn primary pshgo">' + (opt.go || "Share it on Plans people made") + '</button><p class="pshmsg" role="status"></p><div class="pshafter"></div>';
+      + '<p class="pshfine">Don’t use your full name. Names with swearing, insults, links or contact details are turned away.</p>'
+      + '<button type="button" class="sc-btn primary pshgo">' + (opt.go || "Post it to Plans people made") + '</button><p class="pshmsg" role="status"></p><div class="pshafter"></div>';
     const nmIn = host.querySelector(".pshname"), byIn = host.querySelector(".pshby"), go = host.querySelector(".pshgo"), msg = host.querySelector(".pshmsg");
     nmIn.placeholder = sug(); nmIn.value = sug();
     host.querySelector(".pshalt").addEventListener("click", () => { nm = (nm + 1 + Math.floor(Math.random() * (NAMES.length - 1))) % NAMES.length; nmIn.value = sug(); nmIn.placeholder = sug(); nmIn.removeAttribute("aria-invalid"); });
-    [nmIn, byIn].forEach(i => i.addEventListener("input", () => { i.removeAttribute("aria-invalid"); if (go.textContent === "Shared"){ go.textContent = opt.go || "Share it on Plans people made"; go.disabled = false; } }));
+    [nmIn, byIn].forEach(i => i.addEventListener("input", () => { i.removeAttribute("aria-invalid"); if (go.textContent === "Shared"){ go.textContent = opt.go || "Post it to Plans people made"; go.disabled = false; } }));
     go.addEventListener("click", async () => {
       const d = get(); if (!d || !d.code){ msg.textContent = "There’s nothing to share yet. Make a change first."; return; }
       let title = nmIn.value.replace(/\s+/g, " ").trim(); const author = byIn.value.replace(/\s+/g, " ").trim();
@@ -408,7 +408,7 @@
         msg.innerHTML = 'Shared as <b>' + esc(title) + '</b>' + (author ? ' by ' + esc(author) : "") + '. <a href="' + href + '">See it on Plans people made</a>';
         go.textContent = "Shared";
         const after = host.querySelector(".pshafter"); after.innerHTML = "";
-        after.append(deleteBtn(kind, j.id, () => { go.textContent = opt.go || "Share it on Plans people made"; go.disabled = false; msg.textContent = ""; after.innerHTML = ""; }));
+        after.append(deleteBtn(kind, j.id, () => { go.textContent = opt.go || "Post it to Plans people made"; go.disabled = false; msg.textContent = ""; after.innerHTML = ""; }));
         opt.done && opt.done(j.id);
       } catch (e) { msg.textContent = "Couldn’t reach the plan gallery. Try again in a bit."; go.disabled = false; }
     });

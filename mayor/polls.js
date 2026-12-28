@@ -4,7 +4,7 @@
 
   /* ---- the debates: drop the ones that are over, count down to the next. Chicago's date, not the reader's ---- */
   const now = new URLSearchParams(location.search).get("day") || new Intl.DateTimeFormat("en-CA", {timeZone: "America/Chicago"}).format(new Date()), days = d => Math.round((Date.parse(d) - Date.parse(now)) / 864e5);
-  if ($("ds")){ let first = true; $("ds").querySelectorAll("li").forEach(l => { const n = days(l.dataset.d); if (n < 0){ l.classList.add("past"); return; } l.querySelector(".dl").textContent = n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`; first = false; }); if (first){ const h = $("next"); $("ds").hidden = true; if (h) h.hidden = true; } }
+  if ($("ds")){ let first = true; $("ds").querySelectorAll("li").forEach(l => { const n = days(l.dataset.d); if (n < 0){ l.classList.add("past"); return; } l.querySelector(".dl").textContent = n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`; l.querySelector(".dl").classList.toggle("soon", n <= 3); first = false; }); if (first){ const h = $("next"); $("ds").hidden = true; if (h) h.hidden = true; } }
 
   const po = $("po"); if (!po) return;
   const D = JSON.parse($("pj").textContent), pl = $("pl"), li = {}, name = {}, O = JSON.parse($("md").textContent).c.map(c => c[0]);

@@ -468,7 +468,7 @@ def main():
     mc = [[round(p[0] + 400 / KX, 6), p[1]] for p in mc]   # a quarter mile east of Cicero
     mc = mc[:-1]   # drop 79th: the line turns east near 75th
     mc += [[-87.7215, 41.7575], [-87.7025, 41.7565], [-87.6838, 41.7550], [-87.6640, 41.7495], [-87.6440, 41.7400], [-87.6262, 41.7357]]   # east along the Belt Railway near 75th, meeting the Red Line between 87th and 91st
-    P.append({'id': 'midcity', 'group': 'rail', 'name': 'Mid-City Transitway', 'mode': 'elevated', 'head': 7.5, 'pts': mc, 'status': 'Idea only: a "visionary" project in CMAP’s 2026 plan',
+    P.append({'id': 'midcity', 'group': 'rail', 'name': 'Mid-City Transitway', 'mode': 'elevated', 'head': 7.5, 'pts': mc, 'status': 'Idea only: a “visionary” project in CMAP’s 2026 plan',
               'approx': 'Alignment and stations are approximate, from a 2002 description; no current plan exists.',
               'official': {'cost': None, 'costNote': 'no current estimate ("at least $1 billion" in 2002)', 'opYear': 21.9e6, 'riders': 11000,
                            'ridersNote': 'more weekday transit trips across the region in 2050 (CMAP model); 2002 claim: 94,000 riders a day'},

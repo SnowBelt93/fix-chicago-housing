@@ -91,7 +91,7 @@ HTML = f'''<!doctype html>
 <div class="scr" id="scr"><div class="fig" id="fig"><canvas id="cv" role="img" aria-label="A map of {f(N)} approved sites. The text beside it says what each view shows."></canvas>
 <ol class="pgs" id="pgs" aria-hidden="true">{'<li></li>' * (len(STEPS) + 1)}</ol>
 <ul class="leg" id="leg" aria-hidden="true">{''.join(f'<li class="q{i}"><b>{n}</b>{t}</li>' for i, n, t in ((0, NEW, 'New building'), (1, OLD, 'Added to the old one'), (3, NO, 'Nothing on file'), (2, UNC, 'Not clear')))}</ul><div id="tip" hidden></div></div>
-<div class="steps"><section class="step open" data-s="intro"><div class="stx ttl"><h1>{T}</h1><p>A vote at City Hall can allow new homes. It can’t build them. We went looking for every home the Council approved over four years.</p><p class="by">A Shape Chicago analysis. Permits through {day(D['through'])}.</p><p class="cue"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll</p></div></section>{steps}</div></div>
+<div class="steps"><section class="step open" data-s="intro"><div class="stx ttl"><p class="sc-trail"><a href="/">Home</a> › <a href="/stories/">Stories</a></p><h1>{T}</h1><p>A vote at City Hall can allow new homes. It can’t build them. We went looking for every home the Council approved over four years.</p><p class="by">A Shape Chicago analysis. Permits through {day(D['through'])}.</p><p class="cue"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll</p></div></section>{steps}</div></div>
 
 <div class="after"><div class="aft">
 <section class="tell" id="find"><h2>What happened near you?</h2>
@@ -106,14 +106,16 @@ HTML = f'''<!doctype html>
 
 <section class="tell nx"><div><h2>Some homes don’t need a vote at all</h2>
 <p>Today’s zoning already allows about 110,000 homes on empty private lots outside downtown, mostly on the South and West sides. What does it allow on your block?</p>
-<p class="go"><a class="sc-btn primary" href="/lot/">Check your address</a><a class="sc-btn" href="/stories/shops/">Next story: the empty shops</a></p></div><img src="/shape/art/learn/cards/zoning.webp" alt="" loading="lazy" decoding="async"></section>
+<p class="go"><a class="sc-btn primary" href="/lot/">Check your address</a></p></div><img src="/shape/art/learn/cards/zoning.webp" alt="" loading="lazy" decoding="async"></section>
+
+<a class="ns" href="/stories/two-flats/"><span>Next story</span><b>What happened to Chicago’s two-flats?</b></a>
 
 <section class="tell nums" id="numbers"><h2>All the numbers</h2>
 <details><summary>By size of the plan</summary><div class="nb">{table(['Homes planned'] + HD[1:], [[a, *g(i), sum(g(i))] for i, a in enumerate(sizes)])}</div></details>
 <details><summary>By year of the vote</summary><div class="nb">{table(['Year'] + HD[1:], [[y, *v, sum(v)] for y, v in ys.items()])}</div></details>
 <details><summary>By neighborhood</summary><div class="nb">{table(['Neighborhood'] + HD[1:], [[a, *v, sum(v)] for a, v in A.items()])}</div></details>
 <details><summary>Every approval</summary><div class="nb"><p class="fine">{f(N)} rows: address, date of the vote, homes planned and what we found.</p><a class="sc-btn csv" href="approved.csv" download>Download as CSV</a></div></details>
-<details><summary>How we counted, and sources</summary><div class="nb hc">
+<details><summary>How we count, and sources</summary><div class="nb hc">
 <ol><li><b>The list.</b> Every zoning change the Council passed from Jan. 2021 to {day(D['cut'])}, when the application gives a number of homes. We read that number from the application by computer. In a separate check of 50, it was right 46 times. A place approved twice counts once, by its latest vote.</li>
 <li><b>New building permitted.</b> A city permit for new homes on the rezoned land, at the same address, or right around the corner for about the same number of homes. Three were matched by hand.</li>
 <li><b>Homes being added to the old building.</b> No new-building permit, but a renovation permit after the vote that says it adds homes, converts space to homes or builds an addition. Our copy of renovation permits ends Nov. 6, 2026.</li>

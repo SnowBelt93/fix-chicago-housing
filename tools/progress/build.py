@@ -272,17 +272,16 @@ document.querySelectorAll(".tog").forEach(t => t.querySelectorAll(".sc-seg butto
 /* Embed: copy an iframe or a link for this chart */
 document.querySelectorAll(".embb").forEach(b => b.addEventListener("click", () => {{
   const id = b.dataset.emb, card = b.closest(".card"), src = location.origin + "/embed/" + id + "/", h = Math.max(320, Math.round(card.offsetHeight + 70));
-  let d = document.getElementById("embd"); if (!d) {{ d = document.createElement("dialog"); d.id = "embd"; d.className = "embd"; document.body.appendChild(d); }}
   const code = '<iframe src="' + src + '" title="' + card.querySelector("h2").textContent.replace(/"/g, "&quot;") + ' (Shape Chicago)" width="100%" height="' + h + '" style="border:0;max-width:820px" loading="lazy"></iframe>';
-  d.innerHTML = '<h2>Embed this chart</h2><p>Free to use with credit to Shape Chicago. It updates itself when the numbers change.</p>'
+  const d = scInfo("Embed this chart", '<p>Free to use with credit to Shape Chicago. It updates itself when the numbers change.</p>'
     + '<label for="embc">Embed code</label><textarea id="embc" rows="4" readonly></textarea><label for="embl">Link to this chart</label><input id="embl" readonly>'
-    + '<div class="row"><button type="button" class="sc-btn primary" id="embcp">Copy code</button><button type="button" class="sc-btn" id="emblc">Copy link</button><a class="sc-btn" href="' + src + '" target="_blank" rel="noopener">See it</a><button type="button" class="sc-btn" id="embx">Close</button></div>'
-    + '<p style="margin:14px 0 0;font-size:12.5px">More charts and how to cite them: <a href="/press/">For media ›</a></p>';
+    + '<div class="row"><button type="button" class="sc-btn primary" id="embcp">Copy code</button><button type="button" class="sc-btn" id="emblc">Copy link</button><a class="sc-btn" href="' + src + '" target="_blank" rel="noopener">See it</a></div>'
+    + '<p class="learnmore"><a href="/press/">More charts, and how to cite them</a></p>'); d.classList.add("embd");
   d.querySelector("#embc").value = code; d.querySelector("#embl").value = location.origin + location.pathname + "#" + id;
   const cp = (t, btn) => navigator.clipboard.writeText(t).then(() => {{ const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = o, 1400); }});
-  d.querySelector("#embcp").onclick = e => cp(code, e.target); d.querySelector("#emblc").onclick = e => cp(d.querySelector("#embl").value, e.target); d.querySelector("#embx").onclick = () => d.close();
-  d.showModal(); }}));
-document.querySelectorAll("[data-until]").forEach(e => {{ const d = Math.ceil((new Date(e.dataset.until + "T12:00:00") - Date.now()) / 864e5); e.textContent = d > 1 ? "In " + d + " days" : d === 1 ? "Tomorrow" : d === 0 ? "Today" : "Passed"; }});
+  d.querySelector("#embcp").onclick = e => cp(code, e.target); d.querySelector("#emblc").onclick = e => cp(d.querySelector("#embl").value, e.target); }}));
+{{ const now = new Date(Date.now() - 6 * 36e5).toISOString().slice(0, 10); document.querySelectorAll(".mtg li[data-date]").forEach(e => {{ if (e.dataset.date < now) e.remove(); }}); }}   /* meetings that have passed since this page was built */
+document.querySelectorAll("[data-until]").forEach(e => {{ const n = new Date(), d = Math.round((new Date(e.dataset.until + "T12:00:00") - new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12)) / 864e5); if (d >= 0 && d <= 3) e.classList.add("soon"); e.textContent = d > 1 ? "In " + d + " days" : d === 1 ? "Tomorrow" : d === 0 ? "Today" : "Passed"; }});
 </script>
 </body>
 </html>
@@ -294,6 +293,10 @@ def webp_size(fn):
     if k == b'VP8X': return 1 + int.from_bytes(d[24:27], 'little'), 1 + int.from_bytes(d[27:30], 'little')
     if k == b'VP8L': b = int.from_bytes(d[21:25], 'little'); return 1 + (b & 0x3FFF), 1 + ((b >> 14) & 0x3FFF)
     return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
+def pic(name):
+    """Any clay picture (shape/art/<name>.webp) beside a page's name."""
+    w, h = webp_size(os.path.join(ROOT, 'shape', 'art', name + '.webp'))
+    return f'<img class="sc-pgart" src="/shape/art/{name}.webp" width="{w}" height="{h}" alt="" decoding="async">'
 def art(slug):
     """The section's clay picture beside the headline (tools/art/learn2.py p_<slug>), or nothing."""
     if not ART.get(slug): return ''
@@ -442,7 +445,7 @@ def zoning():
     fill = {w['ward']: ROOM_FILLS[i] for i, w in enumerate(WARDS)}
     b3 = beat(('Room on empty lots, by ward', 'Empty lots have room for 110,000 homes, mostly on the South and West sides'),
               'That is what today’s zoning allows on the 33,327 empty private lots outside downtown. No vote needed.',
-              mapfig(wardmap(lambda w: fill[w], 'Map of Chicago’s 50 wards shaded by how many homes today’s zoning allows on empty lots. Most room is on the South and West sides.', {w: 'room for ' + ROOM_BAND[fill[w]] + ' homes on empty lots' for w in fill}), key([(t, c, '') for t, c in zip(['Under 500', '500–1,000', '1,000–2,000', '2,000–4,000', '4,000+'], SEQ)])), side='<div class="blist"><h3>Most room</h3>' + hbars([(f'Ward {w}', n, f(n)) for w, n in ROOM_TOP[:5]]) + '</div>')
+              mapfig(wardmap(lambda w: fill[w], 'Map of Chicago’s 50 wards shaded by how many homes today’s zoning allows on empty lots. Most room is on the South and West sides.', {w: 'room for ' + ROOM_BAND[fill[w]] + ' homes on empty lots' for w in fill}), key([(t, c, '') for t, c in zip(['Under 500', '500–1,000', '1,000–2,000', '2,000–4,000', '4,000+'], SEQ)][::-1])), side='<div class="blist"><h3>Most room</h3>' + hbars([(f'Ward {w}', n, f(n)) for w, n in ROOM_TOP[:5]]) + '</div>')
     items = [('Every year’s votes', 'zoning-follow-through', fh, fr, '<p class="fine">At least 46% of the homes permitted from 2014 to 2025 are on land rezoned in the five years before.</p>', (1, 2, 3, 4, 5, 6)),
              ('Recent zoning changes with homes', 'zoning-recent', ['Passed', 'Where', 'Homes planned'], [[day(r['final'], True), esc(r['title'][:60]), f(r['homes'])] for r in rec[:60]], '<p class="fine"><a href="/wards/">See every zoning change in your ward ›</a></p>', (2,)),
              ('Room under today’s zoning, outside downtown', 'zoning-room', ['Kind of lot', 'More homes allowed, on paper'], [['Empty lots', '110,000'], ['Lots with a shop or other building, no homes', '171,000'], ['Lots that already have homes', '203,000']], '<p class="fine">About 1 in 4 lots with homes hold more than today’s rules allow.</p>', (1,)),
@@ -962,7 +965,7 @@ DECISIONS = [
    'sides': [('Three questions for the whole city', ['Whether to build a monument to Chicago’s music and arts', 'Whether the City Council should have its own lawyers, separate from the Mayor’s', 'Whether the city should hold back money from sister agencies over debts their employees owe']),
              ('Questions in some wards and precincts', ['Bus rapid transit on Western Avenue (26th Ward)', 'Ranked-choice voting (30th and 40th wards)', 'How DuSable Lake Shore Drive gets rebuilt (43rd, 44th, 46th and 48th wards)', 'Public money for a Bears stadium (one precinct in the 7th Ward)', 'A lakefront high-rise and beach barriers in Edgewater (some 48th Ward precincts)'])],
    'dates': [('2026-10-26', 'Oct. 26', 'Last day for candidates to file'), ('2027-01-21', 'Jan. 21', 'Early voting opens downtown'), ('2027-01-26', 'Jan. 26', 'Last day for regular voter registration'), ('2027-02-08', 'Feb. 8', 'Early voting opens in all 50 wards'), ('2027-02-18', 'Feb. 18', 'Last day to apply for a mail ballot'), ('2027-02-23', 'Feb. 23', 'Election Day. Polls are open 6 a.m. to 7 p.m.'), ('2027-04-06', 'April 6', 'Runoff election')],
-   'promo': ('The race for mayor', 'Fourteen people want the job. See who they are, what they’d do and who’s behind them.', [('Meet the candidates', '/mayor/#who'), ('Compare them', '/mayor/#compare')], 'mayor.webp'),
+   'promo': ('The race for mayor', 'Fourteen people want the job. See who they are, what they’d do and who’s behind them.', [('Meet the candidates', '/mayor/#who'), ('Compare them', '/mayor/#compare')], 'debate.webp'),
    'weigh': [('Follow the campaign money', '/mayor/#flow', 'Who gave to whom, and who deals with City Hall'), ('Find where to vote', '/mayor/#vote', 'The nearest early voting site, and the board’s lookup for your own polling place'), ('See your alderperson’s record', '/wards/', 'Votes, zoning changes and street money in your ward')],
    'sources': [src('Chicago Board of Elections: 2027 election calendar', 'https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-08/2027%20Election%20Calendar-REV%2001-ADOPTED%2007-28-2026%20typo%20corrected.pdf'), src('Chicago Board of Elections: candidates and questions in ballot order, Dec. 22, 2026', 'https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf'), src('Chicago Board of Elections', 'https://chicagoelections.gov/')],
    'note': 'Dates, hours and ballot questions come from the Chicago Board of Elections. Challenges to some candidates were still being decided when this was checked, so names can come off the ballot. Questions are shortened here; the full wording is in the Board’s list. After the regular deadline you can still register and vote in person during grace-period registration.'},
@@ -1026,17 +1029,18 @@ def tline(D, past=3, ahead=None):
     return '<ol class="tl">' + ''.join(li(x, 'past') for x in P) + ''.join(li(x, 'next' if i == 0 else 'later', '<em>Next</em>' if i == 0 else '') for i, x in enumerate(N)) + '</ol>'
 def dwide(D):
     return (f'<section class="card pad dw"><a class="dwh" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]} ›</b><span>{D["h1"]}</span></span>{dgo(D)}</a>{tline(D)}</section>')
+DART = {'transit-budget-2027': 'progress/transit', 'bears-stadium': 'stadium', 'city-election-2027': 'mayor', 'state-housing-bill': 'progress/springfield', 'renter-rules': 'progress/rents', 'divvy-contract': 'progress/streets', 'edgewater-lakefront': 'progress/zoning'}   # each decision's picture (the rest show the Council chamber)
 def decision(D):
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in D['dates'] if (iso < TODAY) == past)
     sides = ''.join(f'<section class="card pad"><h2>{t}</h2><ul class="dot">' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></section>' for t, L in D['sides'])
     weigh = ''.join(f'<a class="card wy" href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'><b>{t} ›</b><span>{x}</span></a>' for t, u, x in D['weigh'])
     body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/decisions/">Decisions</a></p><h1>{D["name"]}</h1>'
-            f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: {D["done"] if D.get("done") else ('<span data-until="' + D["vote"] + '"></span>') if D["vote"] else "no date set"} · checked {D["checked"]}</p></div>{art("decisions")}</div>'
+            f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: {D["done"] if D.get("done") else ('<span data-until="' + D["vote"] + '"></span>') if D["vote"] else "no date set"} · checked {D["checked"]}</p></div>{pic(DART.get(D["slug"], "progress/decisions"))}</div>'
             + tiles(D['tiles'], cols=len(D['tiles']))
             + (story.nxt(*D['promo']) if D.get('promo') else '')
             + f'<div class="strip c{len(D['sides'])}">{sides}</div>'
             + card('Where it stands', '', tline(D) + (more('Every date so far', f'<ol class="dl">{li(True)}</ol>') if len([1 for x in D['dates'] if x[0] < TODAY]) > 3 else ''))
-            + f'<section class="blk"><h2>How to weigh in</h2><div class="strip c3">{weigh}</div></section>'
+            + f'<section class="blk"><h2>{"Where to go next" if D.get("done") else "How to weigh in"}</h2><div class="strip c3">{weigh}</div></section>'
             + f'<details class="how"><summary>Who decides, and sources</summary><p class="fine note">{D["who"]} {D["note"]}</p><p class="fine src"><b>Sources:</b> {" · ".join(D["sources"])}</p></details>')
     return page('decisions/' + D['slug'], D['name'], D['h1'], body)
 MEETS = {'City Council': ('The full City Council', 'Final votes'), 'Committee on Zoning, Landmarks and Building Standards': ('Zoning Committee', 'Zoning changes and landmarks'), 'Committee on Housing and Real Estate': ('Housing Committee', 'City land sales and housing rules'),
@@ -1060,7 +1064,7 @@ def decisions_index():
     M = meetings(); rows = ''.join(f'<li data-date="{iso}"><b>{d}</b><span>{h}</span><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{a}</span></li>' for iso, d, h, n, a, u in M[:14])
     cards = (dwide(dated[0]) if dated else '') + (f'<section class="blk"><h2>After that</h2>{grid(dated[1:])}</section>' if dated[1:] else '') + (f'<section class="blk"><h2>Waiting for a vote date</h2>{grid(wait)}</section>' if wait else '')
     cards += ''.join(story.nxt(*D['promo']) for D in opn if D.get('promo') and D['vote'] >= TODAY)
-    cards += (card('Meetings where it happens', 'Anyone can watch, speak or send a comment.', f'<ul class="mtg">{rows}</ul><p class="fine mtl"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
+    cards += (card('Coming up at City Hall', 'Anyone can watch, speak or send a comment.', f'<ul class="mtg">{rows}</ul><p class="fine mtl"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
     cards += (f'<section class="blk"><h2>Decided</h2>{grid(shut)}</section>' if shut else '')
     n = {1: 'One vote', 2: 'Two votes', 3: 'Three votes', 4: 'Four votes', 5: 'Five votes', 6: 'Six votes', 7: 'Seven votes', 8: 'Eight votes'}.get(len(opn), f'{len(opn)} votes')
     h1 = f'{n} that will change Chicago, and how to have a say before each one.'
@@ -1096,7 +1100,7 @@ def overview():
             f'<p class="sc-updated">Updated {UPDATED}</p></div><img class="sc-pgart" src="/shape/art/progress.webp" width="800" height="380" alt="" decoding="async"></div>')
     cards = ''.join(f'<a class="card q" href="/progress/{k}/"><span class="t">{QA[k]}</span><span class="n">{n}</span><span class="d">{d}</span>{g}</a>' for k, n, d, g in Q)
     up = sorted([D for D in DECISIONS if dopen(D)], key=lambda D: D['vote'] or '9999')
-    decs = ('<section class="blk"><h2>Votes coming up <a class="more" href="/progress/decisions/">All ›</a></h2><div class="strip c2">' + ''.join(map(dcard, up[:2])) + '</div></section>') if up else ''
+    decs = ('<section class="blk"><h2>Decisions coming up <a class="more" href="/progress/decisions/">All ›</a></h2><div class="strip c2">' + ''.join(map(dcard, up[:2])) + '</div></section>') if up else ''
     return page('', 'Progress', 'How Chicago is doing on homes, rents, transit and streets, answered from public records every morning.', head + f'<section class="qs">{cards}</section>' + decs + week())
 
 def week():
@@ -1152,9 +1156,6 @@ body.pg{margin:0;background:var(--sc-page);font-family:var(--sc-font);color:var(
 @media (pointer:coarse){ .pg .hd .embb{min-height:34px;padding:6px 14px} }
 @media (min-width:700px){ .pg .hd{position:relative;padding-right:84px} .pg .hd .embb{position:absolute;right:0;top:-2px;margin:0} }
 .pg .hd .embb:hover{border-color:var(--sc-navy)}
-dialog.embd{border:0;border-radius:18px;padding:22px 24px;max-width:min(560px,calc(100vw - 32px));width:100%;box-shadow:0 20px 60px rgba(20,30,50,.25);font-family:var(--sc-font);color:var(--sc-ink)}
-dialog.embd::backdrop{background:rgba(20,30,50,.35)}
-dialog.embd h2{margin:0 0 6px;font-size:18px;font-weight:600}dialog.embd p{margin:0 0 12px;font-size:14px;line-height:20px;color:var(--sc-ink2)}
 dialog.embd label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
 dialog.embd textarea,dialog.embd input{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--sc-line);border-radius:10px;padding:10px;resize:vertical;color:var(--sc-ink)}
 dialog.embd .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -1263,7 +1264,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .lead .sub{max-width:430px}
 .pg .lead .m{display:flex;flex-direction:column;gap:6px;margin-top:4px}.pg .lead .m p{display:flex;justify-content:space-between}.pg .lead .m b{color:var(--sc-ink)}
 .pg .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.pg .mini div{background:#edf5f9;border-radius:12px;padding:10px 12px}.pg .mini b{font-size:17px;display:block}.pg .mini span{font-size:12.5px;color:var(--sc-mute)}
-.pg .go{font-size:14px;font-weight:600;color:var(--sc-navy)}
+.pg .go{font-size:14px;font-weight:600;color:var(--sc-navy)}.pg .go.soon{color:var(--sc-hard) !important}
 .pg .blk{display:flex;flex-direction:column;gap:10px}
 .pg .dec{display:flex;gap:14px;align-items:center;padding:14px 16px}
 .pg ol.bills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}

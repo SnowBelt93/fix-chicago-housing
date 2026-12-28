@@ -99,13 +99,13 @@ HTML = f'''<!doctype html>
 <section class="ch fd" id="find" aria-labelledby="h4c"><div><h2 id="h4c">How’s your neighborhood doing?</h2>
 <select id="hood" aria-label="Neighborhood"><option value="">All of Chicago</option>{opts}</select><p class="fs" id="fs"></p><ul class="fl" id="fl"></ul><p class="go"><a class="sc-btn primary" href="/lot/">See what your block requires</a></p></div><div class="fm"><canvas id="map" role="img" aria-label="Map of the buildings. The list beside it says the same."></canvas></div></section>
 
-<a class="ns" href="/stories/approved/"><span>Next story</span><b>398 yes votes. Where are the homes?</b></a>
+<a class="ns" href="/stories/approved/"><span>Next story</span><b>The City Council said yes. Then what?</b></a>
 
 <section class="tell nums" id="numbers"><h2>All the numbers</h2>
 <details><summary>Shops with no business, by cars and by people</summary><div class="nb">{table(['', 'Shops', 'No business', 'Share'], [[f'<b>Cars: {l}</b>', q[1], q[0], f'{q[2]}%'] for l, q in zip(('quietest quarter', 'second', 'third', 'busiest quarter'), qc)] + [[f'<b>People: {l}</b>', q[1], q[0], f'{q[2]}%'] for l, q in zip(('fewest', 'second', 'third', 'most'), qp)])}</div></details>
 <details><summary>By neighborhood</summary><div class="nb">{table(['Neighborhood', 'Shops', 'No business'], [[k, *v] for k, v in sorted(A.items(), key=lambda t: -t[1][0])])}</div></details>
 <details><summary>Every building</summary><div class="nb"><p class="fine">{N} rows: address, permit date, homes, traffic, people nearby and what we found.</p><a class="sc-btn csv" href="shops.csv" download>Download as CSV</a></div></details>
-<details><summary>How we counted, and sources</summary><div class="nb hc"><ol>
+<details><summary>How we count, and sources</summary><div class="nb hc"><ol>
 <li><b>The buildings.</b> New-construction permits from 2014 through 2023 that name both homes and a shop, store, restaurant or commercial space, for buildings the city lists as finished. We checked them against Cook County’s 2022 building outlines and left out one that was never built.</li>
 <li><b>A business is open.</b> An active city business license at the address, inside the building’s outline or around its corner, or a business shown there on OpenStreetMap. Licenses for home businesses and upstairs units don’t count.</li>
 <li><b>No business today.</b> None of those as of December 2026. {len(never)} of the {len(none)} never had one that we could find. Some offices, clinics and nonprofits need no city license, so a few of these spaces may be in use. We checked every one a second time and moved the ones we could see were open.</li>

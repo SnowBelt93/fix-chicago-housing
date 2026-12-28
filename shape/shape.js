@@ -216,6 +216,19 @@ addEventListener("DOMContentLoaded", () => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", footer); else footer();
 })();
 
+/* Every (i) pop-up on the site: scInfo("Title", "<p>…</p>") fills the page's #infoDlg (made if it's missing) and opens it. */
+window.scInfo = function(title, html){
+  let d = document.getElementById("infoDlg");
+  if (!d){ d = document.createElement("dialog"); d.id = "infoDlg"; document.body.appendChild(d); }
+  d.className = "sc-info"; d.innerHTML = '<header class="ihd"><h2></h2><button type="button" class="sc-btn">Close</button></header><div class="ibd"></div>';
+  const h = d.querySelector("h2"); h.textContent = title; h.id = "infoDlgT"; d.setAttribute("aria-labelledby", "infoDlgT"); const b = d.querySelector(".ibd"); if (typeof html === "string") b.innerHTML = html; else b.append(...[].concat(html));
+  d.querySelector(".ihd button").onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); };
+  /* "Sources: a, b, c" becomes a heading and one link a line */
+  b.querySelectorAll("p").forEach(p => { const A = [...p.querySelectorAll("a")], left = A.reduce((t, a) => t.replace(a.textContent, ""), p.textContent); if (!A.length || !/^Sources?:[\s,.]*$/.test(left.trim())) return;
+    const h = document.createElement("h3"), u = document.createElement("ul"); h.textContent = "Sources"; u.className = "isrc"; A.forEach(a => { const li = document.createElement("li"); li.append(a); u.append(li); }); p.replaceWith(h, u); });
+  if (!d.open) d.showModal(); d.scrollTop = 0; return d;
+};
+
 /* A short first-visit intro for each tool: scIntro("budget", {title, body, art, go}) shows once per browser
    (localStorage sc-intro-<key>); scIntro(key, opts, true) shows it again (e.g. from an "About" link). */
 window.scIntro = function(key, o, force){
@@ -279,13 +292,13 @@ window.scWhenReady = fn => { if (document.readyState === "loading") addEventList
   window.scFeedback = function(){
     if (!dlg){
       dlg = document.createElement("dialog"); dlg.className = "sc-info sc-fb";
-      dlg.innerHTML = `<form class="sc-ibody" method="dialog"><button type="button" class="sc-btn sc-x" data-x>Close</button><h2>Send feedback</h2>
+      dlg.innerHTML = `<form method="dialog"><header class="ihd"><h2>Send feedback</h2><button type="button" class="sc-btn" data-x>Close</button></header><div class="ibd">
         <p>Something wrong, confusing or missing? Say what you’d change.</p>
-        <label class="sc-fbl" for="scFbT">Your note</label><textarea id="scFbT" rows="5" maxlength="2000" placeholder="For example: the rent number on the housing page doesn’t match the Sources tab."></textarea>
-        <p class="sc-fbn">Notes are anonymous, so we can’t reply. Please leave out names and contact details.</p>
-        <p class="sc-fbn sc-fbmail"><a href="mailto:hello@shapechicago.city">Want a reply? Email hello@shapechicago.city</a></p>
-        <p class="sc-fbm" role="status" aria-live="polite"></p>
-        <div class="sc-fbr"><button type="submit" class="sc-btn sc-fbsend">Send</button></div></form>`;
+        <label class="sc-fbl" for="scFbT">Your note</label><textarea id="scFbT" rows="5" maxlength="2000" placeholder="For example: the rent number on the housing page doesn’t match the source it links to."></textarea>
+        <p class="sm sc-fbn">Notes are anonymous, so we can’t reply. Please leave out names and contact details.</p>
+        <p class="sm sc-fbn sc-fbmail"><a href="mailto:hello@shapechicago.city">Want a reply? Email hello@shapechicago.city</a></p>
+        <p class="sm sc-fbm" role="status" aria-live="polite"></p>
+        <div class="sc-fbr"><button type="submit" class="sc-btn primary sc-fbsend">Send</button></div></div></form>`;
       document.body.appendChild(dlg);
       const t = dlg.querySelector("textarea"), msg = dlg.querySelector(".sc-fbm"), send = dlg.querySelector(".sc-fbsend");
       dlg.querySelector("[data-x]").onclick = () => dlg.close();

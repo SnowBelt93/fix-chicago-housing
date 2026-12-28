@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Where Should the Bears Play? · Shape Chicago</title>
 <meta name="description" content="Compare every proposed site for a new Chicago Bears stadium, or drop your own: transit, parking, hotels, neighbors, and a game-day test.">
-<meta property="og:title" content="Where should the Bears play?">
+<meta property="og:title" content="Where Should the Bears Play?">
 <meta property="og:description" content="Compare the proposed stadium sites on transit, parking, hotels and neighbors, or pick your own and run game day.">
 <meta property="og:image" content="https://shapechicago.city/shape/art/og-bears.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -97,7 +97,7 @@ body.quiet .nudge.l{transform:scaleX(-1)}
 .an .d b{color:var(--sc-ink)}
 @media (hover:hover){.an > button:hover{background:#f1f7fb}}
 .ib{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-mute);font:italic 600 12px Georgia,serif;cursor:pointer;vertical-align:1px;margin-left:4px;padding:0}
-.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--sc-navy);color:#fff;font:600 17px var(--sc-font);cursor:pointer;transition:filter .15s}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:26px;background:var(--sc-navy);color:#fff;font:600 17px var(--sc-font);cursor:pointer;transition:filter .15s}
 .go:hover{filter:brightness(1.1)}.go svg{width:14px;height:16px;fill:#fff}
 .go:disabled{background:#c9d1d9;cursor:default}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .sc-btn{width:100%;justify-content:center}
@@ -183,7 +183,7 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
 <main class="stage" id="stage">
   <div id="map" role="application" aria-label="Map of the stadium sites"></div>
   <section class="btop" aria-label="What matters to you">
-    <h1>Where should the Bears play?</h1>
+    <h1>Where Should the Bears Play?</h1>
     <p>What matters most? Pick up to three.</p>
     <div class="wants" id="wants" role="group" aria-label="What matters most"></div>
   </section>
@@ -199,7 +199,7 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
   <section class="rc"><h2>All the sites, side by side</h2><div class="tw"><table class="cmp" id="cmp"></table></div></section>
   <section class="rc"><h2>What does a stadium do for a city?</h2><div class="myths" id="myths"></div><p class="src" id="mythsrc"></p>
     <details><summary>Why not just build on the lake?</summary><div id="lakeCard"></div></details>
-    <details><summary>How we measure, and sources</summary><div id="how"></div></details></section>
+    <details><summary>How this works, and sources</summary><div id="how"></div></details></section>
 </div>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago or the Chicago Bears.</footer>
 <div class="toast" id="toast" role="status"></div>
@@ -1043,11 +1043,11 @@ const INFO = {
   hotels:["Hotels", "Hotels and motels mapped in OpenStreetMap. Most don’t list rooms, so this is a count of places, not beds."],
   people:["Fans nearby", "Everyone within 10 and 25 miles as the crow flies, from the 2020 Census. Fans come from farther, but this is who’s close."],
   neighbors:["Neighbors", "Homes within half a mile, from the 2020 Census. They get the traffic, noise and lights on game days."],
-  kick:["How game day works", HOW.replace(/<p class="src">[\s\S]*$/, "")],
+  kick:["How game day works", "<ul>" + (HOW.match(/<li><b>(Trains|Who takes the train|Cars and parking|Game-day traffic):[\s\S]*?<\/li>/g) || []).join("") + "</ul>"],   // only the parts about the run; the rest is under How this works
   lake:["Building on the lakefront", LAKE],
 };
 
-function info(k){ const v = INFO[k]; if (!v) return; const d = $("infoDlg"); d.innerHTML = `<header style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px 0"><b style="font-size:17px">${esc(v[0])}</b><button class="sc-btn" type="button" onclick="this.closest('dialog').close()">Close</button></header><div style="padding:8px 18px 18px;font-size:14.5px;line-height:1.55;color:var(--sc-ink2)">${v[1].startsWith("<") ? v[1] : "<p>" + esc(v[1]) + "</p>"}</div>`; d.showModal(); }
+function info(k){ const v = INFO[k]; if (v) scInfo(v[0], v[1].startsWith("<") ? v[1] : "<p>" + esc(v[1]) + "</p>"); }
 window.info = info;
 
 /* ---------- misc ---------- */
