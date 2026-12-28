@@ -971,6 +971,15 @@ DECISIONS = [
    'tiles': [('26 of 34', 'votes on Dec. 27 to vote on the majority’s plan right away. It had 28 on Dec. 23'), ('26', 'votes to pass a budget. It takes 34 to override a veto'), ('30,000+', 'city workers would go unpaid in a shutdown')],
    'sides': [('The Mayor’s plan, as amended Dec. 24', ['Raises the tax on leased equipment and cloud software from 15% to 16.25%, about $75.7 million a year. He first asked for 20%', 'Raises fees on Uber and Lyft trips, about $98.1 million', 'Adds new taxes on vacant property, about $26.1 million', 'Adds $30.5 million for homelessness, $30.1 million for libraries, $14 million for summer jobs and $4 million for violence prevention', 'Drops the $25-a-month tax on big employers (Dec. 11)', 'Borrows $351 million for police settlements, down from $481 million (Dec. 11)']),
              ('The Council majority’s plan', ['No lease tax increase, and no higher tax on most Uber and Lyft trips; the airport surcharge goes from $5 to $7', '$113.9 million in spending cuts, including $29.9 million from 304 long-empty positions, $15 million from phone lines and office leases, and $7.5 million from skipped raises', '$149.2 million in added revenue, including a higher amusement tax, about $18.4 million', 'Automated parking tickets (Smart Streets) citywide from Jan. 1', 'Changed Dec. 22: covers a $27.1 million library gap with social media tax money. The Mayor’s office says that money is committed to mental health', 'Puts back 13 Fire Department positions the Mayor’s plan cut'])],
+   'cols': ('The Mayor’s plan', 'The Council majority’s plan'),
+   'rows': [('Tax on leased equipment and cloud software', 'Up from 15% to 16.25%, about $75.7 million a year. He first asked for 20%', 'No increase'),
+            ('Uber and Lyft', 'Higher fees on trips, about $98.1 million', 'No higher tax on most trips. The airport surcharge goes from $5 to $7'),
+            ('Other new money', 'New taxes on vacant property, about $26.1 million', 'A higher amusement tax, about $18.4 million, and automated parking tickets (Smart Streets) citywide. $149.2 million in all'),
+            ('Tax on big employers', 'Dropped Dec. 11', 'None'),
+            ('Spending', 'Adds $30.5 million for homelessness, $14 million for summer jobs and $4 million for violence prevention', 'Cuts $113.9 million, including $29.9 million from 304 long-empty positions, $15 million from phone lines and office leases, and $7.5 million from skipped raises'),
+            ('Libraries', 'Adds $30.1 million', 'Covers a $27.1 million gap with social media tax money. The Mayor’s office says that money is committed to mental health'),
+            ('Fire Department', 'Cuts 13 positions', 'Puts them back'),
+            ('Police settlements', 'Borrows $351 million, down from $481 million', 'We haven’t seen a number')],
    'dates': [('2026-10-31', 'October', 'The Mayor sends his 2027 budget to the City Council'), ('2026-11-10', 'Nov. 10', '28 alderpeople write that they won’t vote for the plan'), ('2026-12-07', 'Dec. 7', 'Fitch cuts the city’s credit rating two steps to BBB-, one above junk, citing the budget standoff'),
              ('2026-12-11', 'Dec. 11', 'The Mayor drops the employer tax'), ('2026-12-21', 'Dec. 21', 'The Council majority presents its own plan; the finance committee sets the Mayor’s aside, 22–12'), ('2026-12-22', 'Dec. 23', 'A push to vote on the majority’s plan right away gets 28 votes; it needed 34'), ('2026-12-24', 'Dec. 24', 'The Mayor sends alderpeople an amended plan with a smaller lease tax increase'), ('2026-12-26', 'Dec. 27', 'The finance committee sets the Mayor’s plan aside again, 23–13. A second push to vote on the majority’s plan gets 26 votes; it needed 34'), ('2026-12-28', 'Dec. 28', 'Budget Committee at 9:30 a.m., City Council from 11 a.m.'), ('2026-12-29', 'Dec. 29', 'City Council from 9:45 a.m.: the last day to pass a budget and avoid a shutdown')],
    'weigh': [('Email your alderperson', '/wards/', 'Find your ward, how to reach its office and the Council meetings coming up'), ('Try closing the gap yourself', '/budget/', 'Every tax, cut and one-time option, with what it costs you'), ('Follow the news', '/news/', 'Headlines on the budget from Chicago outlets, updated every few hours')],
@@ -1033,11 +1042,15 @@ DECISIONS = [
    'tiles': [('54%', 'of Chicago households rent'), ('12–9', 'the committee vote on the Mayor’s plan'), ('12–6', 'the committee vote on the other plan')],
    'sides': [('The Mayor’s plan (PRO)', ['Deposits: no more than one month’s rent', 'Application fees: $20 at most. No move-in fees', 'Landlords register every year and pay $20 to $60 a unit. Owners who live in a building of six units or fewer don’t pay', 'Legal help in eviction court for lower-income tenants, if the city funds it', 'Would start Jan. 1, 2027']),
              ('The other plan (FAIR)', ['Deposits: no more than a month and a half’s rent', 'Application fees: $50. Move-in fees allowed if they match the cost of a move-in', 'Landlords register every two years; no fee is listed', 'The Buildings Department runs it and has to propose ways to speed up new housing', 'Most of it would start July 1, 2027'])],
+   'cols': ('The Mayor’s plan (PRO)', 'The other plan (FAIR)'),
+   'rows': [('Security deposits', 'One month’s rent at most', 'A month and a half at most'), ('Application fees', '$20 at most', '$50'), ('Move-in fees', 'None', 'Allowed if they match the cost of a move-in'),
+            ('Landlords register', 'Every year, for $20 to $60 a unit. Owners who live in a building of six units or fewer don’t pay', 'Every two years. No fee is listed'),
+            ('Also', 'Legal help in eviction court for lower-income tenants, if the city funds it', 'The Buildings Department runs it and has to propose ways to speed up new housing'), ('Would start', 'Jan. 1, 2027', 'Mostly July 1, 2027')],
    'dates': [('2026-06-29', 'June 29', 'The Mayor introduces his plan'), ('2026-09-16', 'Sept. 16', 'His plan passes the Housing Committee, 12–9'), ('2026-09-17', 'Sept. 17', 'The other plan passes the Zoning Committee, 12–6'), ('2026-09-23', 'Sept. 23', 'The Council puts both off')],
    'weigh': [('Email your alderperson', '/wards/', 'Find your ward and how to reach its office'), ('What rents are doing', '/progress/rents/', 'Asking rents, by month and by ZIP code'), ('Help for renters', '/grants/?for=rent', 'Programs open to tenants now')],
    'sources': [src('City of Chicago: Protecting Renters Ordinance', 'https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2026/may/protecting-renters-ordinance.html'), src('Axios Chicago, Sept. 23, 2026', 'https://www.axios.com/local/chicago/2026/09/23/chicago-rental-rules-pro-fair-ordinance-landlords-tenants'), src('HousingWire, Sept. 2026', 'https://www.housingwire.com/articles/chicago-pro-fair-rental-ordinances/'), src('CBS Chicago, June 29, 2026', 'https://www.cbsnews.com/chicago/news/chicago-mayor-brandon-johnson-introduces-protect-renters-ordinance/'), src('A side-by-side reading of both texts (SO2026-0026554 and SO2026-0027202)', 'https://keepchicagolandmoving.com/chicago-renter-protections-pro-vs-fair-2026/')],
    'note': 'Neither version the Council has now requires a “just cause” to end a lease; the Mayor’s first draft did. Either plan can still change.'},
-  {'slug': 'divvy-contract', 'vote': None, 'what': 'Council vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
+  {'slug': 'divvy-contract', 'meet': 'Traffic Committee', 'vote': None, 'what': 'Council vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
    'name': 'Who runs Divvy', 'card': 'The Council sent a five-year deal with Lyft back to committee on Dec. 16',
    'h1': 'A deal would keep Lyft running Divvy until January 2033 and add thousands of bikes and scooters. The Council sent it back to committee on Dec. 16.',
    'who': 'The Council’s traffic and transportation committees meet on it together, then the full City Council votes.',
@@ -1048,7 +1061,7 @@ DECISIONS = [
    'weigh': [('Watch for the hearing', '/wards/', 'Every Council meeting, with comment deadlines'), ('Email your alderperson', '/wards/', 'Find your ward and how to reach its office'), ('How safe are the streets?', '/progress/streets/', 'Crashes, deaths and where they happen')],
    'sources': [src('Streetsblog Chicago, Dec. 16, 2026', 'https://chi.streetsblog.org/2026/12/16/the-divvy-lyft-contract-extension-caught-another-flat-as-city-council-voted-to-send-it-back-to-a-joint-committee'), src('CBS Chicago, Dec. 16, 2026', 'https://www.cbsnews.com/chicago/news/chicago-city-council-vote-extending-contract-lyft-divvy/'), src('Daily Herald, Dec. 16, 2026', 'https://www.dailyherald.com/2026/12/16/chicago-divvy-contract/'), src('Chicago Transportation Breakdown, Dec. 2026', 'https://chicagotransportationbreakdown.substack.com/p/ohare-braces-for-record-holiday-rush')],
    'note': ''},
-  {'slug': 'edgewater-lakefront', 'vote': None, 'what': 'Zoning vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
+  {'slug': 'edgewater-lakefront', 'meet': 'Zoning Committee', 'vote': None, 'what': 'Zoning vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
    'name': 'Apartments on the Edgewater lakefront', 'card': 'About 600 apartments on a synagogue’s land by the lake. The Zoning Committee is next',
    'h1': 'A synagogue and a developer want to build about 600 apartments on the lakefront in Edgewater. The Plan Commission said yes on Dec. 17. The Zoning Committee and the City Council still have to vote.',
    'who': 'The Zoning Committee, then the full City Council.',
@@ -1075,6 +1088,10 @@ def tline(D, past=3, ahead=None):
 def dwide(D):
     return (f'<section class="card pad dw"><a class="dwh" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]} ›</b><span>{D["h1"]}</span></span>{dgo(D)}</a>{tline(D)}</section>')
 DART = {'transit-budget-2027': 'progress/transit', 'bears-stadium': 'stadium', 'city-election-2027': 'mayor', 'state-housing-bill': 'progress/springfield', 'renter-rules': 'progress/rents', 'divvy-contract': 'progress/streets', 'edgewater-lakefront': 'progress/zoning'}   # each decision's picture (the rest show the Council chamber)
+def versus(D):   # two plans, the same questions asked of both
+    a, b = D['cols']
+    return (f'<section class="card pad"><h2>The two plans, side by side</h2><table class="pvp"><thead><tr><td></td><th scope="col">{a}</th><th scope="col">{b}</th></tr></thead><tbody>'
+            + ''.join(f'<tr><th scope="row">{t}</th><td>{x}</td><td>{y}</td></tr>' for t, x, y in D['rows']) + '</tbody></table></section>')
 def decision(D):
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in D['dates'] if (iso < TODAY) == past)
     sides = ''.join(f'<section class="card pad"><h2>{t}</h2><ul class="dot">' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></section>' for t, L in D['sides'])
@@ -1083,7 +1100,7 @@ def decision(D):
             f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: {D["done"] if D.get("done") else ('<span data-until="' + D["vote"] + '"></span>') if D["vote"] else "no date set"} · checked {D["checked"]}</p></div>{pic(DART.get(D["slug"], "progress/decisions"))}</div>'
             + tiles(D['tiles'], cols=len(D['tiles']))
             + (story.nxt(*D['promo']) if D.get('promo') else '')
-            + f'<div class="strip c{len(D['sides'])}">{sides}</div>'
+            + (versus(D) if D.get('rows') else f'<div class="strip c{len(D['sides'])}">{sides}</div>')
             + card('Where it stands', '', tline(D) + (more('Every date so far', f'<ol class="dl">{li(True)}</ol>') if len([1 for x in D['dates'] if x[0] < TODAY]) > 3 else ''))
             + f'<section class="blk"><h2>{"Where to go next" if D.get("done") else "How to weigh in"}</h2><div class="strip c3">{weigh}</div></section>'
             + f'<details class="how"><summary>Who decides, and sources</summary><p class="fine note">{D["who"]} {D["note"]}</p><p class="fine src"><b>Sources:</b> {" · ".join(D["sources"])}</p></details>')
@@ -1100,16 +1117,17 @@ def meetings():
         h = 'noon' if (t.hour, t.minute) == (12, 0) else f'{(t.hour - 1) % 12 + 1}' + (f':{t.minute:02d}' if t.minute else '') + (' a.m.' if t.hour < 12 else ' p.m.')
         out.append((t.isoformat(), iso, day(iso), h, *MEETS[m['b']], f'https://chicityclerkelms.chicago.gov/Meeting/?meetingId={m["id"]}'))
     return [x[1:] for x in sorted(out)]
-def dmini(D):
-    return (f'<a class="card dm{"" if D["vote"] else " nd"}" href="/progress/decisions/{D["slug"]}/">' + (f'<span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span>' if D["vote"] else '') + f'<span class="tx"><b>{D["name"]}</b><span>{D["card"]}.</span></span>{dgo(D) if D["vote"] else ""}</a>')
+def dmini(D, M=()):
+    m = next((x for x in M if x[3] == D.get('meet')), None); D = {**D, 'card': D['card'] + (f'.<span class="nm_"><b>{m[3]}</b> meets {m[1]}, {m[2]}</span>' if m else '')}
+    return (f'<a class="card dm{"" if D["vote"] else " nd"}" href="/progress/decisions/{D["slug"]}/">' + (f'<span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span>' if D["vote"] else '') + f'<span class="tx"><b>{D["name"]}</b><span>{D["card"]}{"" if "nm_" in D["card"] else "."}</span></span>{dgo(D) if D["vote"] else ""}</a>')
 def decisions_index():
     key = lambda D: D['vote'] or '9999'
     opn = sorted([D for D in DECISIONS if dopen(D)], key=key); dated = [D for D in opn if D['vote']]; wait = [D for D in opn if not D['vote']]; shut = sorted([D for D in DECISIONS if not dopen(D)], key=key, reverse=True)
-    grid = lambda L: f'<div class="strip c{3 if len(L) % 3 == 0 or len(L) == 1 else 2}">' + ''.join(map(dmini, L)) + '</div>'
+    grid = lambda L: f'<div class="strip c{3 if len(L) % 3 == 0 or len(L) == 1 else 2}">' + ''.join(dmini(D, M) for D in L) + '</div>'
     M = meetings(); rows = ''.join(f'<li data-date="{iso}"><b>{d}</b><span>{h}</span><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{a}</span></li>' for iso, d, h, n, a, u in M[:14])
-    cards = (dwide(dated[0]) if dated else '') + (f'<section class="blk"><h2>After that</h2>{grid(dated[1:])}</section>' if dated[1:] else '') + (f'<section class="blk"><h2>Waiting for a vote date</h2>{grid(wait)}</section>' if wait else '')
+    cards = (dwide(dated[0]) if dated else '') + (f'<section class="blk"><h2>After that</h2>{grid(dated[1:])}</section>' if dated[1:] else '') + (f'<section class="blk"><h2>Waiting for a vote date</h2>{grid(wait)}' + ('<p class="fine">Agendas come out a few days before a meeting, so an item may not be on the next one.</p>' if any(D.get('meet') for D in wait) else '') + '</section>' if wait else '')
     cards += ''.join(story.nxt(*D['promo']) for D in opn if D.get('promo') and D['vote'] >= TODAY)
-    cards += (card('Coming up at City Hall', 'Anyone can watch, speak or send a comment.', f'<ul class="mtg">{rows}</ul><p class="fine mtl"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
+    cards += (card('Coming up at City Hall', 'Anyone can watch, speak or send a comment.', more(f'Every housing, street and budget meeting ({min(14, len(M))})', f'<ul class="mtg">{rows}</ul>') + f'<p class="fine mtl"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
     cards += (f'<section class="blk"><h2>Decided</h2>{grid(shut)}</section>' if shut else '')
     n = {1: 'One vote', 2: 'Two votes', 3: 'Three votes', 4: 'Four votes', 5: 'Five votes', 6: 'Six votes', 7: 'Seven votes', 8: 'Eight votes'}.get(len(opn), f'{len(opn)} votes')
     h1 = f'{n} that will change Chicago, and how to have a say before each one.'
