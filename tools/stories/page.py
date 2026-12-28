@@ -31,7 +31,7 @@ BK = json.load(open(os.path.join(ROOT, 'stories', 'two-flats', 'blocks.json')))
 def said(b):
     k, t = b['flats'], []
     if b['empty']: t.append(f'All {k} lots are empty.' if b['empty'] == k else f'{b["empty"]} lots are empty.')
-    if b['house']: t.append(f'{b["house"]} lots now hold one house each.')
+    if b['house']: t.append(f'{b["house"]} of the {k} lots now hold one house each.')
     return f'<b>{k} small flats came down here.</b> ' + ' '.join(t)
 REAL = ('<div class="bks" id="bks"><div class="sc-seg" role="group" aria-label="Pick a block">' + ''.join(f'<button type="button" aria-pressed="{str(i == 0).lower()}" data-k="{b["id"]}">{b["name"]}</button>' for i, b in enumerate(BK)) + '</div>'
         '<div class="bkw" style="--x:50%"><img class="nw" src="/shape/art/stories/block-' + BK[0]['id'] + '-now.webp" width="1600" height="896" alt="The same block today"><div class="th"><img src="/shape/art/stories/block-' + BK[0]['id'] + '-then.webp" width="1600" height="896" alt="A Chicago block in 2013, with the small flats that later came down in brick red"></div>'

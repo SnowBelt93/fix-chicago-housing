@@ -17,220 +17,64 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
-<script src="/shape/draw.js" defer></script>
+<script src="/shape/addr.js" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
-:root{
-  --ink:#1a1d21; --ink-2:#3d434b; --ink-3:#5a6069;
-  --paper:#ffffff; --paper-2:#eef3f8; --line:#d9dde3; --table:#e3e9ef;
-  --nav:#2b5da0; --nav-2:#1d4377; --flag:#41b6e6; --star:#e4002b;
-  --good:#1f7a45; --warn:#8f5414; --bad:#b4232c;
-  --f-display:"Instrument Sans",system-ui,-apple-system,sans-serif;
-  --f-body:"Instrument Sans",system-ui,-apple-system,sans-serif;
-  --f-serif:"Instrument Sans",system-ui,-apple-system,sans-serif;
-  color-scheme:light;
-}
 *{box-sizing:border-box}
-html{background:var(--sc-page,#e9f2f7)}
-body{margin:0;background:var(--sc-page,#e9f2f7);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:var(--nav)}
-a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-/* masthead */
-.mast{border-bottom:2px solid var(--line)}
-.mast .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
-.mark{width:46px;height:30px;flex:none}
-.mast .t{display:flex;flex-direction:column;line-height:1.05}
-.mast .t b{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:.01em}
-.mast .t span{font-size:12.5px;color:var(--ink-3)}
-.mast nav{margin-left:auto;display:flex;gap:16px;font-size:14px;font-weight:600}
-.mast nav a{text-decoration:none}
-.mast nav a:hover{text-decoration:underline}
-.fan{font-family:var(--f-serif);font-size:12.5px;color:var(--ink-2);background:#f1f2f4;padding:5px 0}
-/* hero */
-.hero{background:var(--nav);color:#fff;padding:34px 0 30px}
-.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1;margin:0 0 14px;letter-spacing:.005em}
-.hero h1 em{font-style:normal;color:#fff;background:var(--star);padding:0 .14em}
-.hero p{margin:0;max-width:720px;font-size:17px;color:#dbe6f4}
-.hero p strong{color:#fff}
-.meter{margin:26px 0 6px;position:relative;height:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
-.meter .fill{position:absolute;inset:0 auto 0 0;background:var(--flag)}
-.meter .tick{position:absolute;top:-7px;bottom:-7px;width:2px;background:#fff}
-.meter .tick.prev{background:#ffd1d7;width:2px}
-.meterlbl{position:relative;height:38px;font-size:12.5px;color:#dbe6f4}
-.meterlbl span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.25}
-.meterlbl span b{display:block;color:#fff;font-size:14px}
-.asof{margin-top:14px;font-size:12.5px;color:#dce7f5}
-/* sections */
-section{padding:40px 0 8px}
-h2{font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1.05;margin:0 0 6px}
-.lede{font-family:var(--f-serif);font-size:16.5px;line-height:1.55;color:var(--ink-2);max-width:740px;margin:0 0 18px}
-.card{border:1px solid var(--line);background:var(--paper);padding:18px}
-.chart{width:100%;height:auto;display:block}
-.chart text{font-family:var(--f-body);font-size:12px;fill:var(--ink-3)}
-.chart .lbl{fill:var(--ink);font-weight:600}
-.chart .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13px;color:var(--ink-2)}
-.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
-/* pipeline */
-.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
-.step{padding:18px 18px 16px;border-right:1px solid var(--line);position:relative}
-.step:last-child{border-right:0}
-.step h3{margin:0 0 2px;font-size:14px;font-weight:700;color:var(--nav)}
-.step .n{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;margin:8px 0 6px}
-.step p{margin:0;font-size:13.5px;color:var(--ink-2)}
-.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translate(0,-50%) rotate(45deg);z-index:1}
-.split{display:flex;height:10px;margin:10px 0 6px;background:var(--paper-2)}
-.split i{display:block;height:100%}
-/* map + tables */
-.two{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
-.two > *{min-width:0}
-#map{width:100%;aspect-ratio:300/370;display:block;background:var(--table);border:1px solid var(--line);touch-action:manipulation}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 8px;max-width:260px;display:none;z-index:9;line-height:1.35}
-table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
-th{text-align:left;font-weight:700;color:var(--ink-2);border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap}
-th button{all:unset;cursor:pointer;padding:8px 0;margin:-8px 0}
-th button:hover{color:var(--nav)}
-td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
-td.num,th.num{text-align:right}
-.bar{display:inline-block;height:8px;background:var(--nav);vertical-align:middle;margin-left:6px}
-.scroll{max-height:560px;overflow:auto;border:1px solid var(--line)}
-.scroll table th{position:sticky;top:0;background:#fff}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px;font-size:13.5px}
-select{font:inherit;font-size:13.5px;padding:5px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.seg{display:inline-flex;border:1px solid var(--nav)}
-.seg button{border:0;background:#fff;color:var(--nav);font:inherit;font-size:13px;font-weight:600;padding:5px 10px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--nav);color:#fff}
-.stamp{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 6px;border:1.5px solid currentColor;white-space:nowrap}
-.st-finished{color:var(--good)} .st-building{color:var(--nav)} .st-expired{color:var(--ink-3)} .st-none{color:var(--warn)}
-.what{color:var(--ink-3);font-size:12.5px}
-.more{margin-top:10px;border:1px solid var(--nav);background:#fff;color:var(--nav);font:inherit;font-weight:600;padding:7px 12px;cursor:pointer}
-/* accuracy */
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 18px}
-.fact{padding-top:8px}
-.fact b{display:block;font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1.05}
-.fact span{font-size:13.5px;color:var(--ink-2)}
-.notes{font-family:var(--f-serif);font-size:15.5px;color:var(--ink-2);max-width:760px;padding-left:20px}
-.notes li{margin:0 0 8px}
-.sources{font-size:14px;padding-left:20px}
-.sources li{margin:0 0 6px}
-footer{margin-top:40px;border-top:2px solid var(--line);padding:18px 0 40px;font-size:13px;color:var(--ink-3)}
-.err{padding:40px 0;font-family:var(--f-serif)}
-@media (max-width:860px){
-  .wrap{padding:0 16px}
-  .two{grid-template-columns:minmax(0,1fr)}
-  .pipe{grid-template-columns:1fr}
-  .step{border-right:0;border-bottom:1px solid var(--line)}
-  .step:last-child{border-bottom:0}
-  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-9px;transform:translate(-50%,0) rotate(135deg)}
-  .facts{grid-template-columns:1fr}
-  .mast nav{display:none}
-  .hero{padding:26px 0 22px}
-  .hero p{font-size:15.5px}
-  h2{font-size:26px}
-  td .what{display:none}
+html,body{margin:0;height:100%;background:var(--sc-map);font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:var(--sc-navy)}
+:focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px}
+#map{position:fixed;inset:var(--sc-head) 0 0 0}
+.panel{position:absolute;z-index:3;top:calc(var(--sc-head) + 14px);left:14px;bottom:14px;width:410px;background:#fff;border-radius:18px;box-shadow:var(--sc-shadow);display:flex;flex-direction:column;overflow:hidden}
+.pin{padding:20px 22px 12px}
+.scroll{overflow:auto;padding:0 22px 16px;flex:1;overscroll-behavior:contain}
+h1{font-size:25px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+.lede{font-size:14.5px;line-height:1.5;color:var(--sc-ink2);margin:0 0 14px}
+.search{position:relative;display:flex;gap:8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink)}
+.search .sc-btn{min-height:44px;border-radius:12px;padding:0 12px}
+.sugg{position:absolute;left:0;right:0;top:48px;background:#fff;border:1px solid var(--sc-line2);border-radius:12px;box-shadow:var(--sc-shadow2);z-index:4;overflow:hidden}
+.sugg button{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;padding:10px 14px;border:0;background:#fff;color:var(--sc-ink);cursor:pointer}
+.sugg button:hover,.sugg button[aria-selected="true"]{background:var(--sc-seg)}
+.hint{font-size:13px;color:var(--sc-mute);margin:8px 0 0}.hint:empty{display:none}
+#tabs{display:flex;margin:14px 0 0}html body #tabs button{flex:1 1 auto;padding:0 8px !important}
+/* one row for each building */
+.rows{list-style:none;margin:0;padding:0}
+.rows > li + li{border-top:1px solid var(--sc-line)}
+.rows button{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;min-height:60px;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:9px 0;cursor:pointer}
+.rows .h{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-align:right;font-variant-numeric:tabular-nums}.rows .h small{display:block;font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--sc-mute)}
+.rows b{display:block;font-size:15px;font-weight:600;line-height:1.3}.rows .s{display:block;font-size:13px;color:var(--sc-mute);line-height:1.35;margin-top:1px}
+.rows i{width:11px;height:11px;border-radius:50%;background:var(--k)}
+.rows button:hover b,.pl button:hover b{color:var(--sc-navy)}
+/* wards or neighborhoods */
+.pick{display:flex;gap:8px;margin:0 0 6px}.pick select{font:inherit;font-size:14.5px;min-height:40px;border:1px solid var(--sc-line2);border-radius:10px;background:#fff;padding:0 10px;color:var(--sc-ink);flex:1;min-width:0}
+.pl{list-style:none;margin:0;padding:0}.pl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--sc-line);padding:10px 0;cursor:pointer}
+.pl b{font-size:15px;font-weight:600}.pl .n{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.pl .n small{font-size:12.5px;font-weight:400;color:var(--sc-mute)}
+.pl u{grid-column:1 / -1;height:7px;border-radius:4px;background:var(--sc-c-track);overflow:hidden;text-decoration:none}.pl u i{display:block;height:100%;border-radius:4px;background:var(--sc-c-main)}
+/* a place someone picked */
+.back{font:500 14.5px/1 var(--sc-font);color:var(--sc-navy);background:none;border:0;padding:8px 0 12px;cursor:pointer;display:block}
+.here h2{font-size:21px;letter-spacing:-.015em;font-weight:600;margin:0 0 10px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.nums div{background:var(--sc-chip);border-radius:12px;padding:11px 13px}.nums b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.nums span{font-size:13px;line-height:1.35;color:var(--sc-ink2);display:block;margin-top:3px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.go .sc-btn{font-size:14px}
+.sub{font-size:13.5px;line-height:1.45;color:var(--sc-ink2);margin:2px 0 6px}
+.more{font:600 14.5px/1 var(--sc-font);width:100%;min-height:42px;border:1px solid var(--sc-line2);border-radius:21px;background:#fff;color:var(--sc-ink);cursor:pointer;margin:10px 0 0}
+.none{font-size:14.5px;line-height:1.5;color:var(--sc-ink2);margin:10px 0}
+.foot{border-top:1px solid var(--sc-line);padding:10px 22px 12px;font-size:12.5px;line-height:1.5;color:var(--sc-mute)}.foot button{font:inherit;color:var(--sc-navy);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.foot .sc-fanline{display:block;margin:0;padding:0}.lede a{white-space:nowrap}
+.grab{display:none}
+.sc-mapkey{position:absolute;z-index:2;right:14px;top:calc(var(--sc-head) + 14px);display:grid;gap:5px}.sc-mapkey span{display:flex;align-items:center;gap:7px}.sc-mapkey i{width:11px;height:11px;border-radius:50%;background:var(--k)}.sc-mapkey .ramp{display:grid;gap:4px}.sc-mapkey .ramp u{display:block;width:130px;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--sc-m1),var(--sc-m2),var(--sc-m3),var(--sc-m4),var(--sc-m5))}.sc-mapkey .ramp small{display:flex;justify-content:space-between;font-size:12px}
+[hidden]{display:none !important}
+.maplibregl-popup-content{padding:13px 15px !important;font-family:var(--sc-font);max-width:270px}.pp b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.15}.pp strong{display:block;font-size:14.5px;font-weight:600;margin-top:3px}.pp p{font-size:13px;line-height:1.45;color:var(--sc-ink2);margin:4px 0 0}.pp a{display:inline-block;font-size:13.5px;font-weight:600;margin-top:8px}
+@media (max-width:859px){
+  .panel{top:auto;left:0;right:0;bottom:0;width:auto;height:58vh;border-radius:18px 18px 0 0;transition:height .25s ease}
+  .panel.min{height:auto}.panel.min #tabs,.panel.min .lede{display:none}
+  .pin{padding:6px 16px 10px}.scroll{padding:0 16px 16px}.foot{padding:9px 16px calc(9px + env(safe-area-inset-bottom))}.panel.min .foot,.panel.min .scroll{display:none}
+  h1{font-size:21px}.lede{font-size:14px;margin:0 0 10px}
+  .grab{display:block;width:100%;height:20px;background:none;border:0;padding:0;cursor:pointer}.grab::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--sc-line2);margin:7px auto 0}
+  .sc-mapkey{top:calc(var(--sc-head) + 8px);right:auto;left:8px;padding:6px 10px !important}.sc-mapkey > div:not(.ramp){display:flex;gap:12px}
+  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:58vh}.panelmin :is(.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left){bottom:116px}
 }
-@media (prefers-reduced-motion:no-preference){ .meter .fill{transition:width .8s ease-out} }
-
-/* Shape Chicago shared header (shape/shape.css); this page scrolls, so the header sits in the flow */
-.sc-head{position:relative !important}
-@media (max-width:640px){ .sc-head .sc-r > :not(.sc-menubtn){display:none} }
-.mast .t b,.hero h1,h2,.step .n,.fact b{font-weight:600 !important;letter-spacing:-.02em !important}
-.fan{background:none;color:var(--ink-3)}
-
-/* ---- preview: the tracker in the Shape Chicago look (open with ?look=new; becomes the default once approved) ---- */
-body.next{background:var(--sc-page,#e9f2f7)}
-body.next .mast{border-bottom:1px solid var(--sc-line)}
-body.next .mast .t b{font-size:20px}
-body.next .mast nav a{color:var(--sc-ink2);font-weight:500;padding:6px 10px;border-radius:14px}
-body.next .mast nav a:hover{background:var(--sc-seg);text-decoration:none}
-body.next .fan{display:none}
-body.next .hero{background:linear-gradient(180deg,#f6f8fb,#fff);color:var(--sc-ink);padding:40px 0 30px;border-bottom:1px solid var(--sc-line)}
-body.next .hero h1{color:var(--sc-ink);font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1;max-width:20em}
-body.next .hero .crumb{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--sc-mute)}body.next .hero .crumb a{color:var(--sc-navy);text-decoration:none}body.next .hero p a{color:var(--sc-navy)}
-body.next .hero h1 em{background:none;color:var(--sc-navy);padding:0}
-body.next .hero p{color:var(--sc-ink2)}
-body.next .hero p strong{color:var(--sc-ink)}
-body.next .meter{height:14px;border:0;border-radius:7px;background:var(--sc-seg);overflow:visible}
-body.next .meter .fill{border-radius:7px;background:var(--sc-navy)}
-body.next .meter .tick{background:var(--sc-ink);top:-5px;bottom:-5px;width:2px;border-radius:1px}
-body.next .meter .tick.prev{background:var(--sc-flag)}
-body.next .meterlbl{color:var(--sc-mute)} body.next .meterlbl span b{color:var(--sc-ink)}
-body.next .asof{color:var(--sc-mute)}
-body.next section{padding:44px 0 8px}
-body.next h2{font-size:28px}
-body.next .lede{color:var(--sc-ink2)}
-body.next .card{border:1px solid var(--sc-line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(20,28,40,.04)}
-body.next .pipe{border:1px solid var(--sc-line);border-radius:18px;overflow:hidden}
-body.next .step{border-color:var(--sc-line)}
-body.next .step h3{color:var(--sc-mute);font-weight:600}
-body.next .step::after{display:none}
-body.next .split{border-radius:5px;overflow:hidden}
-body.next #map{border:1px solid var(--sc-line);border-radius:18px;background:#e9f2f7}
-body.next .scroll{border:1px solid var(--sc-line);border-radius:14px}
-body.next th{border-bottom:1px solid var(--sc-line2);color:var(--sc-mute);font-weight:600;font-size:12.5px}
-body.next td{border-bottom:1px solid var(--sc-line)}
-/* phones: tables of buildings and rezonings become one card per row (labels copied from the header by cardify()) */
-@media (max-width:640px){
-  table.cards thead{display:none}
-  table.cards, table.cards tbody{display:block}
-  table.cards tr{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:11px 4px;border-bottom:1px solid var(--sc-line, #e3e6ea)}
-  table.cards td{display:block;border:0 !important;padding:0;text-align:left;white-space:normal !important;font-size:13px}
-  table.cards td.main{grid-column:1/-1;order:-1;font-size:14px;font-weight:600}
-  table.cards td.main .what{font-weight:400}
-  table.cards td:not(.main)::before{content:attr(data-l) ": ";color:var(--sc-mute, #5a6069);font-weight:500}
-  table.cards td.nolab::before{content:none}
-  .scroll:has(table.cards){border:0 !important;max-height:none !important;overflow:visible}
-}
-body.next .bar{border-radius:4px;background:var(--sc-navy)}
-body.next select{border:1px solid var(--sc-line2);border-radius:10px;padding:6px 10px}
-body.next .seg{border:0;background:var(--sc-seg);border-radius:16px;padding:3px;gap:2px}
-body.next .seg button{background:transparent;color:var(--sc-ink2);border-radius:13px;padding:6px 12px}
-body.next .seg button[aria-pressed=true]{background:#fff;color:var(--sc-ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-body.next .stamp{border:0;border-radius:10px;padding:2px 8px;font-weight:600}
-body.next .st-finished{background:var(--sc-greenbg)} body.next .st-building{background:#eaf1fa} body.next .st-expired{background:var(--sc-seg)} body.next .st-none{background:var(--sc-warnbg)}
-body.next .more{border:1px solid var(--sc-line2);border-radius:20px;color:var(--sc-ink);padding:8px 16px}
-body.next .more:hover{background:var(--sc-seg)}
-body.next .fact{border-top:0;background:var(--sc-chip);border-radius:16px;padding:16px 18px}
-body.next .tip{border-radius:10px}
-body.next footer{border-top:1px solid var(--sc-line)}
-body.next .previewnote{display:block}
-.previewnote{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;background:var(--sc-ink);color:#fff;font:500 13px var(--sc-font);padding:8px 14px;border-radius:18px;box-shadow:var(--sc-shadow2)}
-.previewnote a{color:#9fd3f0}
-
-/* v55 layout: verdict, section nav, near you */
-.hnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 6px}
-.hnums.near{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:18px 0}
-.hn{background:#fff;border:1px solid var(--sc-line,#e3e7ec);border-radius:16px;padding:14px 16px}
-.hn b{display:block;font-size:26px;line-height:1.1;color:var(--sc-ink,#1a1d21)}
-.hn span{display:block;font-size:13.5px;color:var(--sc-ink2,#3d434b);margin-top:4px;line-height:1.35}
-.hn.bad b{color:#b3261e}.hn.good b{color:#1f7a45}
-section[id]{scroll-margin-top:56px}
-.neartools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 4px}
-.neartools label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sc-ink2,#3d434b)}
-.neartools select,.neartools input{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--sc-line2,#cfd5dc);border-radius:12px;background:#fff}
-.neartools .nsearch input{width:min(300px,60vw)}
-.nbtn{font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:20px;border:0;background:var(--sc-navy,#2b5da0);color:#fff;cursor:pointer}
-.nbtn:hover{filter:brightness(1.08)}
-.nh{font-size:16px;margin:18px 0 8px}
-.doit{margin-top:16px;padding:14px 16px;border-radius:16px;background:#f3f6fa;font-size:14.5px;line-height:1.5}
-@media (max-width:700px){ .hnums{grid-template-columns:1fr} .hn b{font-size:22px} }
-/* Nov 8: selected = solid navy */
-body.next .seg button[aria-pressed=true]{background:var(--sc-navy);color:#fff;box-shadow:none}
-body.next .hero{background:transparent !important;border:0 !important;padding:36px 0 8px !important}
-.wrap{max-width:var(--sc-w-wide) !important;box-sizing:border-box}
-@media (orientation:landscape) and (max-width:960px){ body.next .hero .wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))} }
-/* Dec 21: every section is one white card, laid out like the other Progress pages */
-body.next #app > section{padding:0 max(24px,env(safe-area-inset-left));max-width:1180px;margin:16px auto 0;box-sizing:border-box;scroll-margin-top:calc(var(--sc-head) + 60px)}
-body.next #app > section > .wrap{max-width:none;margin:0;padding:22px 24px;background:#fff;border:1px solid var(--sc-line);border-radius:18px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
-body.next #app > section h2{font:600 20px/1.3 var(--sc-font) !important;letter-spacing:-.015em !important;margin:0 0 4px}
-body.next #app > section h2 + .lede{font:400 14.5px/1.5 var(--sc-font);color:var(--sc-mute);margin:0 0 14px;max-width:86ch}
-body.next #app > section h3.srch{font:600 16px/1.35 var(--sc-font);margin:22px 0 8px}
-body.next #app > section .card{border:0 !important;padding:0 !important;box-shadow:none !important;border-radius:0 !important}
-body.next #app .notes{font-size:15px;line-height:1.55;max-width:76ch}
-@media (max-width:760px){ body.next .hero{padding:20px 0 8px !important} }
-@media (max-width:860px){ body.next #app > section{padding:0 16px;margin-top:12px} body.next #app > section > .wrap{padding:18px 16px} }
-details.how > summary{font-size:20px;font-weight:600;cursor:pointer;padding:4px 0}details.how[open] > summary{margin-bottom:14px}
-@media (max-width:640px){.neartools .nsearch{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%}.neartools .nsearch input{width:100%;box-sizing:border-box}}
+@media (min-width:860px){.sc-mapkey > div:not(.ramp){display:grid;gap:5px}}
+@media (prefers-reduced-motion:reduce){.panel{transition:none}}
 </style>
 </head>
 <body>
@@ -239,288 +83,202 @@ details.how > summary{font-size:20px;font-weight:600;cursor:pointer;padding:4px 
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/" aria-current="page">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
-
-<main id="app">
-  <div class="hero"><div class="wrap"><h1>Loading the city’s permits…</h1></div></div>
-</main>
-<div class="tip" id="tip"></div>
-
-<footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
-
-<script>
-document.body.classList.add("next");   // the Shape Chicago look (approved Nov. 7, 2026)
-(function(){
-const fmt = n => n == null ? '–' : Math.round(n).toLocaleString('en-US');
-const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
-const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dstr = s => window.scFmt ? scFmt.date(s) : s;
-const STAGE = {finished:'Finished', building:'Under way', expired:'Permit expired'};
-
-fetch('data.json', {cache:'no-cache'}).then(r => r.json()).then(render).catch(e => {
-  $('#app').innerHTML = '<div class="wrap err">The tracker data didn\'t load. Try refreshing the page.</div>';
-  console.error(e);
-});
-
-/* the permit's own words, without the code citations, and never cut in the middle of a word */
-function what(t){
-  let v = String(t || ''), cut = v.length >= 138, w = v.replace(/[\s,;.(]*(?:all )?as per plans?.*$/i, '').replace(/[\s,;.]*\(?(?:occupancy group|occupancy r|construction type).*$/i, '');
-  if (w.length < 12) w = v; if (w !== v) cut = false;
-  if (cut) w = w.replace(/[\s,;.(\/-]*\S*$/, '') + '…';
-  w = w.replace(/^(?:project\.?|cbrc\.?|2019\.?|[\s:,-])+/i, '');
-  return w.replace(/(^|\. )([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/(\d+) ?du\b/gi, '$1-unit').replace(/\bw\/ ?/gi, 'with ');
-}
-function render(D){
-  const Y = D.years, G = D.goal, now = D.ytd;
-  const full = Y.filter(y => y.year < now.year);
-  const lastFull = full[full.length - 1];
-  const behind = now.needed_so_far - now.homes;
-  const app = $('#app');
-  app.innerHTML = `
-  <div class="hero"><div class="wrap">
-    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/homes/">Homes</a> › Permit tracker</p>
+<main>
+<div id="map" aria-label="Map of buildings with new homes permitted in Chicago"></div>
+<div class="sc-mapkey" id="key"></div>
+<section class="panel" id="panel" aria-label="Permit tracker">
+  <button class="grab" id="grab" type="button" aria-label="Show or hide the list"></button>
+  <div class="pin">
     <h1>What’s being built near you?</h1>
-    <p class="sc-lede">Chicago permitted <b>${fmt(D.last12.homes)}</b> homes in the last 12 months. Find the ones on your street, in your ward or anywhere else.</p>
-    <p class="sc-updated">Permits issued through ${dstr(D.through)}. Updated every morning from the City of Chicago’s open data.</p></div><img class="sc-pgart" src="/shape/art/tracker.webp" width="1209" height="601" alt="" decoding="async"></div>
-  </div></div>
-  <section id="near"><div class="wrap">
-    <h2>Look up a place</h2>
-    <p class="lede">Use your location, pick a ward or type a street. Your location stays on your device.</p>
-    <div class="neartools">
-      <button type="button" class="nbtn" id="nearGeo">Use my location</button>
-      <label>or pick a ward <select id="nearWard"><option value="">Ward</option>${Array.from({length:50}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label>
-      <label class="nsearch">or find a street <input type="search" id="nearQ" placeholder="Milwaukee, or 2150 N Milwaukee Ave"></label>
+    <p class="lede" id="lede">Loading the city’s permits…</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="2150 N Milwaukee Ave" autocomplete="off" aria-label="An address or a street in Chicago" aria-controls="sugg">
+      <button class="sc-btn" id="loc" type="button" title="Use my location" aria-label="Use my location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      <div class="sugg" id="sugg" hidden></div>
     </div>
-    <div id="nearOut"></div>
-  </div></section>
-  <section id="where"><div class="wrap">
-    <h2>Every building on one map</h2>
-    <p class="lede">Every dot is a building permitted since ${now.year - 3}. Bigger dots hold more homes.</p>
-    <div class="two">
-      <div><canvas id="map" aria-label="Map of permitted homes in Chicago"></canvas>
-        <div class="legend"><span><i style="background:var(--sc-c-main);border-radius:50%"></i>Finished</span><span><i style="background:#7fa3d1;border-radius:50%"></i>Under way</span><span><i style="background:var(--sc-c-gray);border-radius:50%"></i>Permit expired</span></div>
-      </div>
-      <div>
-        <div class="tools"><span class="seg" role="group" aria-label="Group by"><button type="button" data-g="ward" aria-pressed="true">Wards</button><button type="button" data-g="area" aria-pressed="false">Neighborhoods</button></span></div>
-        <div class="scroll" id="placeTable"></div>
-      </div>
-    </div>
-  </div></section>
-  <div class="wrap"><div data-ad="tracker"></div></div>
-  <section id="projects"><div class="wrap">
-    <h2>The newest big buildings</h2><p class="lede">Permits for buildings with 5 or more homes, newest first.</p>
-        <div class="tools"><label>Ward <select id="wardSel"><option value="">All wards</option>${Array.from({length:50}, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label><span id="projCount" class="what"></span></div>
-    <div id="projTable"></div>
-    <button class="more" id="moreBtn" type="button">Show more</button>
-  </div></section>
-  ${D.zoning && D.zoning.recent && D.zoning.recent.length ? `<section id="zoning"><div class="wrap">
-    <h2>What could come next</h2><p class="lede">Zoning changes the City Council passed for buildings with homes. Most don’t have a permit yet.</p>
-        <div class="scroll" id="zoneTable"></div>
-  </div></section>` : ''}
-  <section id="method"><div class="wrap">
-    <details class="how"><summary>Every year since 2010</summary><div class="card">${yearChart(Y, G, now)}
-      <div class="legend"><span><i style="background:var(--nav)"></i>5+ homes per building</span><span><i style="background:var(--sc-c-light)"></i>1 to 4 homes</span><span><i style="background:none;border-top:2px dashed var(--star);height:0"></i>Pace to close the gap by 2041</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Pace to stop it growing</span></div>
-    </div><p class="lede" style="margin:14px 0 0"><a href="/progress/homes/">Is Chicago building enough homes? ›</a></p></details></div></section><section><div class="wrap">
-    <details class="how"><summary>How we count, and sources</summary>
-    <p class="lede">The city’s permit data doesn’t have a “number of homes” field, so the tracker reads it from each permit’s written description (“erect a 4-story, 12 dwelling unit building”). We check that two ways.</p>
-    ${accuracy(D)}
-    <ul class="notes">
-      <li><strong>Zoning approvals</strong> are ones whose application states how many homes are planned. Many are scanned images read with text recognition${D.accuracy && D.accuracy.zoning ? `; when ${D.accuracy.zoning.n} random approvals were read again one by one, it matched ${D.accuracy.zoning.exact} and found ${fmt(D.accuracy.zoning.parser_homes)} of ${fmt(D.accuracy.zoning.hand_homes)} homes (that sample was also used to fix the reader)` : ""}. Applications from before 2021 aren’t read yet.</li>
-      <li><strong>A permit isn’t a finished home.</strong> Some permitted buildings are never built; the tracker marks those whose permits expired.</li>
-      <li><strong>Big buildings get several permits</strong> (caissons, foundation, then the full building, then revisions). The tracker groups permits at the same address into one building and counts its homes once, in the year its first permit was issued.</li>
-      <li><strong>Homes are gross, not net.</strong> A two-flat torn down to build a single-family house still counts as one new home here; demolitions aren’t subtracted.</li>
-      <li><strong>Some descriptions don’t say how many homes.</strong> ${fmt(D.unknown_recent)} housing permits since ${now.year - 3} gave no count and aren’t included.</li>
-      <li><strong>Office-to-residential conversions and big rehabs</strong> use renovation permits, not new-construction permits, so they aren’t counted yet.</li>
-      <li><strong>The goal</strong> starts from Fix Chicago Housing’s normal mode: Chicago’s share (32.7%) of Up for Growth’s estimate of the metro shortage, ${fmt(G.gap_now)} homes, which grows ${fmt(G.gap_growth)} a year if the city keeps building at its current pace. The tracker takes that pace from its own count, the ${fmt(G.built_anyway)} homes permitted in ${G.base_year}. So stopping the gap from growing takes ${fmt(G.built_anyway)} + ${fmt(G.gap_growth)} = ${fmt(G.hold)} homes a year, and closing it by 2041 adds ${fmt(G.gap_now)} ÷ 15 for ${fmt(G.close)} a year.</li>
-    </ul>
-    <h3 class="srch">Sources</h3>
-    <ul class="sources">
-      <li><a href="https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu" target="_blank" rel="noopener">City of Chicago, Building Permits</a> (new-construction permits since 2006, updated daily)</li>
-      <li><a href="https://api.chicityclerkelms.chicago.gov/swagger.json" target="_blank" rel="noopener">Office of the City Clerk, Legislation API</a> (zoning map amendments and their applications)</li>
-      <li><a href="https://www.census.gov/construction/bps/" target="_blank" rel="noopener">U.S. Census Bureau, Building Permits Survey</a> (accuracy check, annual totals for Chicago)</li>
-      <li><a href="https://upforgrowth.org/wp-content/uploads/2024/10/2024_Housing-Underproduction-in-the-U.S.-Report_Final-c-1.pdf" target="_blank" rel="noopener">Up for Growth, Housing Underproduction in the U.S., 2024</a> (shortage)</li>
-      <li><a href="https://therealdeal.com/data/chicago/2026/new-chicago-housing-units-up-12/" target="_blank" rel="noopener">The Real Deal Data, 2026</a> (approvals, for comparison)</li>
-      <li>Code and method: <a href="https://github.com/SnowBelt93/fix-chicago-housing/tree/main/tools/tracker" target="_blank" rel="noopener">tools/tracker on GitHub</a></li>
-    </ul></details>
-  </div></section>`;
-  window.scShowAds && window.scShowAds();
-  requestAnimationFrame(() => { const f = app.querySelector('.meter .fill'); if (f) f.style.width = Math.min(100, now.homes / now.needed_so_far * 100) + '%'; });
-  places(D, 'ward');
-  app.querySelectorAll('.seg button').forEach(b => b.onclick = () => { app.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); places(D, b.dataset.g); });
-  projects(D);
-  zoning(D);
-  nearYou(D);
-  drawMap(D);
-  addEventListener('resize', () => drawMap(D));
-}
-
-function lastAbove(Y, v){ for (let i = Y.length - 1; i >= 0; i--) if (Y[i].homes >= v) return Y[i].year; return 'before 2010'; }
-
-function chartW(){ return Math.max(320, Math.min(1000, Math.round(document.documentElement.clientWidth - (innerWidth < 860 ? 70 : 90)))); }
-function yearChart(Y, G, now){
-  const W = chartW(), H = Math.round(W < 600 ? 260 : 330), L = 40, R = 8, T = 14, B = 34;
-  const max = Math.max(G.close * 1.08, ...Y.map(y => y.homes));
-  const step = (W - L - R) / Y.length, bw = step * 0.68;
-  const y = v => T + (H - T - B) * (1 - v / max);
-  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Homes permitted each year, 2010 to ${now.year}">`;
-  for (let g = 0; g <= max; g += 2000) s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="#eef0f3"/><text x="${L - 8}" y="${y(g) + 4}" text-anchor="end">${g ? (g / 1000) + 'k' : '0'}</text>`;
-  Y.forEach((r, i) => {
-    const x = L + i * step + (step - bw) / 2, part = r.year === now.year;
-    s += `<g><title>${r.year}${part ? ' (so far)' : ''}: ${fmt(r.homes)} homes${r.census ? `; Census survey ${fmt(r.census)}` : ''}</title>`;
-    s += `<rect x="${x}" y="${y(r.big)}" width="${bw}" height="${y(0) - y(r.big)}" fill="var(--nav)" ${part ? 'fill-opacity=".55"' : ''}/>`;
-    s += `<rect x="${x}" y="${y(r.big + r.small)}" width="${bw}" height="${y(r.big) - y(r.big + r.small)}" fill="var(--sc-c-light)" ${part ? 'fill-opacity=".55"' : ''}/></g>`;
-    const every = W < 600 ? 4 : (Y.length > 14 ? 2 : 1);
-    if (i % every === 0 || part) s += `<text x="${x + bw / 2}" y="${H - 14}" text-anchor="middle">${part ? r.year + '*' : r.year}</text>`;
-  });
-  s += `<line x1="${L}" x2="${W - R}" y1="${y(G.close)}" y2="${y(G.close)}" stroke="var(--star)" stroke-width="2" stroke-dasharray="6 5"/><text class="lbl halo" x="${L + 6}" y="${y(G.close) - 6}">${fmt(G.close)} a year closes the gap${W < 600 ? '' : ' by 2041'}</text>`;
-  s += `<line x1="${L}" x2="${W - R}" y1="${y(G.hold)}" y2="${y(G.hold)}" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="4 5"/><text class="halo" x="${L + 6}" y="${y(G.hold) - 6}">${fmt(G.hold)} keeps it from growing</text>`;
-  s += `<text x="${W - R}" y="${H - 1}" text-anchor="end">* ${now.year} so far</text></svg>`;
-  return s;
-}
-
-
-
-let placeSort = {k: 'homes', d: -1};
-function places(D, by){
-  const rows = by === 'ward' ? D.wards.map(w => ({name: 'Ward ' + w.ward, key: w.ward, homes: w.homes, last12: w.last12, projects: w.projects})) :
-    D.areas.map(a => ({name: a.name, key: a.num, homes: a.homes, last12: a.last12, projects: a.projects}));
-  const draw = () => {
-    rows.sort((a, b) => placeSort.k === 'name' ? (by === 'ward' ? a.key - b.key : a.name.localeCompare(b.name)) * -placeSort.d : (a[placeSort.k] - b[placeSort.k]) * placeSort.d);
-    const max = Math.max(...rows.map(r => r.homes), 1);
-    const th = (k, t, c) => `<th class="${c || ''}"><button type="button" data-k="${k}">${t}${placeSort.k === k ? (placeSort.d < 0 ? ' ↓' : ' ↑') : ''}</button></th>`;
-    $('#placeTable').innerHTML = `<table class="plc"><thead><tr>${th('name', by === 'ward' ? 'Ward' : 'Neighborhood')}${th('homes', 'Homes since ' + (D.ytd.year - 3), 'num')}${th('last12', 'Last 12 months', 'num')}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.homes)}<span class="bar" style="width:${Math.round(r.homes / max * 70)}px"></span></td><td class="num">${fmt(r.last12)}</td></tr>`).join('')}</tbody></table>`;
-    $('#placeTable').querySelectorAll('th button').forEach(b => b.onclick = () => { placeSort = {k: b.dataset.k, d: placeSort.k === b.dataset.k ? -placeSort.d : (b.dataset.k === 'name' ? 1 : -1)}; draw(); });
-  };
-  draw();
-}
-
-let projN = 8;
-function projects(D){
-  const draw = () => {
-    const w = $('#wardSel').value;
-    const list = D.projects.filter(p => !w || p.ward === w);
-    $('#projCount').textContent = `${fmt(list.length)} buildings, ${fmt(list.reduce((a, p) => a + p.homes, 0))} homes`;
-    $('#projTable').innerHTML = `<div class="scroll" style="max-height:none;border:0"><table><thead><tr><th>Permitted</th><th>Address</th><th class="num">Homes</th><th>Ward</th><th>Status</th></tr></thead><tbody>${list.slice(0, projN).map(p => `<tr><td style="white-space:nowrap">${dstr(p.date)}</td><td translate="no">${esc(p.addr)}<div class="what" translate="no" lang="en">${esc(what(p.what))}</div></td><td class="num">${fmt(p.homes)}</td><td>${esc(p.ward)}</td><td><span class="stamp st-${p.stage}">${p.partial ? 'Foundation' : STAGE[p.stage]}</span></td></tr>`).join('')}</tbody></table></div>`;
-    $('#moreBtn').style.display = list.length > projN ? '' : 'none';
-  };
-  $('#wardSel').onchange = () => { projN = 8; draw(); };
-  $('#moreBtn').onclick = () => { projN += 20; draw(); };
-  draw();
-}
-
-let zoneN = 8;
-function zoning(D){
-  const el = $('#zoneTable'); if (!el) return;
-  el.innerHTML = `<table><thead><tr><th>Passed</th><th>Where</th><th class="num">Homes planned</th><th>Permit yet?</th></tr></thead><tbody>${D.zoning.recent.slice(0, zoneN).map(z => `<tr><td style="white-space:nowrap">${z.final ? dstr(z.final) : ''}</td><td translate="no">${esc(z.title)}<div class="what">${z.mid ? `<a href="https://chicityclerkelms.chicago.gov/Matter/?matterId=${encodeURIComponent(z.mid)}" target="_blank" rel="noopener">${esc(z.rec)}</a>` : esc(z.rec)}</div></td><td class="num">${fmt(z.homes)}</td><td>${z.first_permit ? `<span class="stamp st-finished">Yes, ${dstr(z.first_permit)}</span>` : '<span class="stamp st-none">Not yet</span>'}</td></tr>`).join('')}</tbody></table>${D.zoning.recent.length > zoneN ? '<button type=\"button\" class=\"more\" id=\"zoneMore\">Show more</button>' : ''}`; const zb = $('#zoneMore'); if (zb) zb.onclick = () => { zoneN += 20; zoning(D); };
-}
-
-// near you: your ward (from your location, a pick, or a street search) and what's permitted around you
-let WARDS = null;
-function inRing(x, y, r){ let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++){ const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
-function wardAt(lon, lat){ for (const w of WARDS || []) for (const poly of w.polys) if (inRing(lon, lat, poly[0]) && !poly.slice(1).some(h => inRing(lon, lat, h))) return w.ward; return null; }
-function nearYou(D){
-  const out = $('#nearOut'), y0 = D.ytd.year - 3;
-  const ranked = D.wards.slice().sort((a, b) => b.homes - a.homes).map(w => w.ward);
-  const showWard = (ward, here) => {
-    const w = D.wards.find(x => x.ward === +ward); if (!w){ out.innerHTML = ''; return; }
-    const list = D.projects.filter(p => +p.ward === +ward).slice(0, 8);
-    let close = '';
-    if (here){ const k = Math.cos(41.84 * Math.PI / 180); let n = 0, h = 0; for (const p of D.points) if (p[3] >= y0 && Math.hypot((p[0] - here[0]) * k * 111.32, (p[1] - here[1]) * 111.32) <= 0.805){ n++; h += p[2]; }
-      close = `<div class="hn"><b>${fmt(h)}</b><span>homes permitted within half a mile of you since ${y0}, in ${fmt(n)} buildings</span></div>`; }
-    out.innerHTML = `<div class="hnums near">
-      <div class="hn"><b>Ward ${ward}</b><span>${here ? 'where you are' : 'the ward you picked'}</span></div>
-      <div class="hn"><b>${fmt(w.homes)}</b><span>homes permitted since ${y0}: #${ranked.indexOf(w.ward) + 1} of 50 wards</span></div>
-      <div class="hn"><b>${fmt(w.last12)}</b><span>in the last 12 months</span></div>${close}
-    </div>
-    ${list.length ? `<div class="scroll" style="max-height:none"><table><thead><tr><th>Permitted</th><th>Address</th><th class="num">Homes</th><th>Status</th></tr></thead><tbody>${list.map(p => `<tr><td>${dstr(p.date)}</td><td translate="no">${esc(p.addr)}</td><td class="num">${fmt(p.homes)}</td><td>${STAGE[p.stage] || ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="lede">No buildings of 5+ homes permitted here since ' + y0 + '.</p>'}
-    <div class="doit"><b>Want more homes here?</b> Zoning changes in your ward go through your alderperson and City Council’s zoning committee. <a href="https://www.chicago.gov/city/en/depts/mayor/iframe/lookup_ward_and_alderman.html" target="_blank" rel="noopener">Find your alderperson</a>, see what’s on the <a href="/wards/">zoning committee agenda</a>, or <a href="/housing/">try rezoning your neighborhood</a>.</div>`;
-  };
-  $('#nearWard').onchange = e => { $('#nearQ').value = ''; showWard(e.target.value); };
-  $('#nearQ').oninput = e => {
-    const q = e.target.value.trim().toLowerCase(); $('#nearWard').value = '';
-    if (q.length < 3){ out.innerHTML = ''; return; }
-    const ps = D.projects.filter(p => p.addr.toLowerCase().includes(q)).slice(0, 12), zs = ((D.zoning || {}).recent || []).filter(z => (z.title || '').toLowerCase().includes(q)).slice(0, 8);
-    out.innerHTML = (ps.length ? `<h3 class="nh">Buildings permitted</h3><div class="scroll" style="max-height:none"><table><thead><tr><th>Permitted</th><th>Address</th><th class="num">Homes</th><th>Ward</th><th>Status</th></tr></thead><tbody>${ps.map(p => `<tr><td>${dstr(p.date)}</td><td translate="no">${esc(p.addr)}</td><td class="num">${fmt(p.homes)}</td><td>${esc(p.ward)}</td><td>${STAGE[p.stage] || ''}</td></tr>`).join('')}</tbody></table></div>` : '') +
-      (zs.length ? `<h3 class="nh">Zoning changes passed</h3><div class="scroll" style="max-height:none"><table><thead><tr><th>Passed</th><th>Where</th><th class="num">Homes planned</th></tr></thead><tbody>${zs.map(z => `<tr><td>${dstr(z.final)}</td><td translate="no">${esc(z.title)}</td><td class="num">${fmt(z.homes)}</td></tr>`).join('')}</tbody></table></div>` : '') ||
-      `<p class="lede">Nothing of 5+ homes on a street matching “${esc(q)}” since ${y0}.</p>`;
-  };
-  $('#nearGeo').onclick = () => {
-    if (!navigator.geolocation){ out.innerHTML = '<p class="lede">Your browser can\'t share a location. Pick your ward instead.</p>'; return; }
-    out.innerHTML = '<p class="lede">Finding you…</p>';
-    const go = pos => { const lon = pos.coords.longitude, lat = pos.coords.latitude, w = wardAt(lon, lat);
-      if (!w){ out.innerHTML = '<p class="lede">You look to be outside Chicago. Pick a ward instead.</p>'; return; }
-      $('#nearWard').value = w; showWard(w, [lon, lat]); };
-    const ask = () => navigator.geolocation.getCurrentPosition(go, () => { out.innerHTML = '<p class="lede">Couldn\'t get your location. Pick your ward instead.</p>'; }, {timeout:10000, maximumAge:600000});
-    if (WARDS) ask(); else fetch('../wards.json').then(r => r.json()).then(w => { WARDS = w; ask(); }).catch(() => { out.innerHTML = '<p class="lede">Couldn\'t load the ward map. Pick your ward instead.</p>'; });
-  };
-}
-
-function accuracy(D){
-  const A = D.accuracy || {}, c = A.census || {}, h = A.holdout;
-  const rows = A.census_rows || [];
-  const W = chartW(), H = W < 600 ? 200 : 230, L = 40, R = 8, T = 10, B = 28;
-  const max = Math.max(...rows.map(r => Math.max(r.ours, r.census)), 1) * 1.08;
-  const x = i => L + (W - L - R) * (i + .5) / rows.length, y = v => T + (H - T - B) * (1 - v / max);
-  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tracker count vs Census survey by year">`;
-  for (let g = 0; g <= max; g += 2000) svg += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="#eef0f3"/><text x="${L - 8}" y="${y(g) + 4}" text-anchor="end">${g ? g / 1000 + 'k' : 0}</text>`;
-  const path = k => rows.map((r, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(r[k]).toFixed(1)).join(' ');
-  svg += `<path d="${path('census')}" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path('ours')}" fill="none" stroke="var(--nav)" stroke-width="2.5"/>`;
-  rows.forEach((r, i) => { svg += `<circle cx="${x(i)}" cy="${y(r.ours)}" r="3.5" fill="var(--nav)"><title>${r.year}: tracker ${fmt(r.ours)}, Census ${fmt(r.census)}</title></circle>`; if (i % (W < 600 ? 5 : 3) === 0) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${r.year}</text>`; });
-  svg += '</svg>';
-  return `<div class="facts">
-    <div class="fact"><b>${c.ratio ? (c.ratio * 100).toFixed(0) + '%' : '–'}</b><span>of the Census Bureau’s permit total for Chicago, ${esc((c.years || '').replace('-', '–'))}. The Census survey is the official yearly count of homes authorized by permits.</span></div>
-    <div class="fact"><b>±${c.median_abs_year_error != null ? Math.round(c.median_abs_year_error * 100) + '%' : '–'}</b><span>difference from the Census in a typical year (median). Single years differ more, mostly because big buildings get dated to different permits.</span></div>
-    <div class="fact"><b>${h ? h.exact + ' of ' + h.n : '–'}</b><span>randomly picked permits matched exactly when each was read a second time, separately${h ? `; total homes ${fmt(h.parser_homes)} vs. ${fmt(h.hand_homes)} in that check` : ''}. This sample wasn’t used to tune the reader.</span></div>
+    <p class="hint" id="hint" role="status"></p>
+    <div class="sc-seg" id="tabs" role="tablist" aria-label="What to show"><button type="button" role="tab" data-t="new" aria-selected="true">Newest</button><button type="button" role="tab" data-t="places" aria-selected="false">Wards</button><button type="button" role="tab" data-t="next" aria-selected="false">Coming next</button></div>
   </div>
-  <div class="card">${svg}<div class="legend"><span><i style="background:none;border-top:2.5px solid var(--nav);height:0"></i>This tracker</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0"></i>Census Building Permits Survey</span></div></div>`;
+  <div class="scroll" id="out" aria-live="polite"></div>
+  <p class="foot" style="margin:0"><span id="thru"></span> <button type="button" id="how">How we count, and sources</button><span class="sc-fanline">Not affiliated with the City of Chicago.</span></p>
+</section>
+</main>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), fmt = n => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
+const day = s => window.scFmt ? scFmt.date(s) : s;
+const STAGE = ["Finished", "Under way", "Permit expired"], COL = ["#2b5da0", "#e09a2b", "#8a97a6"], SI = {finished:0, building:1, expired:2};
+const NAVY = ["#dbe6f3", "#b3c9e6", "#7fa3d1", "#4f7cb8", "#1f4d8f"];
+const FC = f => ({type:"FeatureCollection", features:f}), phone = () => innerWidth < 860;
+/* the names of the city's 77 community areas, by number */
+const AREA = ["", "Rogers Park", "West Ridge", "Uptown", "Lincoln Square", "North Center", "Lake View", "Lincoln Park", "Near North Side", "Edison Park", "Norwood Park", "Jefferson Park", "Forest Glen", "North Park", "Albany Park", "Portage Park", "Irving Park", "Dunning", "Montclare", "Belmont Cragin", "Hermosa", "Avondale", "Logan Square", "Humboldt Park", "West Town", "Austin", "West Garfield Park", "East Garfield Park", "Near West Side", "North Lawndale", "South Lawndale", "Lower West Side", "Loop", "Near South Side", "Armour Square", "Douglas", "Oakland", "Fuller Park", "Grand Boulevard", "Kenwood", "Washington Park", "Hyde Park", "Woodlawn", "South Shore", "Chatham", "Avalon Park", "South Chicago", "Burnside", "Calumet Heights", "Roseland", "Pullman", "South Deering", "East Side", "West Pullman", "Riverdale", "Hegewisch", "Garfield Ridge", "Archer Heights", "Brighton Park", "McKinley Park", "Bridgeport", "New City", "West Elsdon", "Gage Park", "Clearing", "West Lawn", "Chicago Lawn", "West Englewood", "Englewood", "Greater Grand Crossing", "Ashburn", "Auburn Gresham", "Beverly", "Washington Heights", "Mount Greenwood", "Morgan Park", "O'Hare", "Edgewater"];
+let D, B = [], WARDS = [], map, Y0, TAB = "new", BY = "ward", AT = null, N = 12, pop = null;
+/* the permit’s own words, without the code citations, and never cut in the middle of a word */
+function what(t){
+  let v = String(t || ""), cut = v.length >= 138, w = v.replace(/[\s,;.(]*(?:all )?as per plans?.*$/i, "").replace(/[\s,;.]*\(?(?:occupancy group|occupancy r|construction type).*$/i, "");
+  if (w.length < 12) w = v; if (w !== v) cut = false;
+  if (cut) w = w.replace(/[\s,;.(\/-]*\S*$/, "") + "…";
+  w = w.replace(/^(?:project\.?|cbrc\.?|2019\.?|[\s:,-])+/i, "");
+  return w.replace(/(^|\. )([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/(\d+) ?du\b/gi, "$1-unit").replace(/\bw\/ ?/gi, "with ");
 }
+function inRing(x, y, r){ let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++){ const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+const inPoly = (x, y, polys) => polys.some(p => inRing(x, y, p[0]) && !p.slice(1).some(h => inRing(x, y, h)));
+const wardAt = (x, y) => (WARDS.find(w => inPoly(x, y, w.polys)) || {}).ward;
+const miles = (a, b) => Math.hypot((a[0] - b[0]) * 82.93, (a[1] - b[1]) * 111.32) / 1.609;
+/* homes in each ward or neighborhood, counted from where each building stands (the ward number typed on older permits is the old map's) */
+const counts = () => { const k = BY === "ward" ? "w" : "n", m = new Map((BY === "ward" ? WARDS.map(w => w.ward) : D.geo.map(g => g[0])).map(i => [i, 0])); B.forEach(b => m.has(b[k]) && m.set(b[k], m.get(b[k]) + b.h)); return [...m]; };
+const nameOf = (kind, id) => kind === "ward" ? "Ward " + id : AREA[id] || "";
+const homes = n => n === 1 ? "1 home" : fmt(n) + " homes";
 
-let MB = null;
-function drawMap(D){
-  const cv = $('#map'); if (!cv) return;
-  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-  cv.width = r.width * dpr; cv.height = r.height * dpr;
-  const g = cv.getContext('2d'); g.scale(dpr, dpr);
-  const lon0 = -87.945, lon1 = -87.52, lat0 = 41.64, lat1 = 42.03, k = Math.cos(41.85 * Math.PI / 180);   // the same frame as the ground picture, so it fills the canvas
-  const sx = r.width / ((lon1 - lon0) * k), sy = r.height / (lat1 - lat0), s = Math.max(sx, sy);
-  const ox = (r.width - (lon1 - lon0) * k * s) / 2, oy = (r.height - (lat1 - lat0) * s) / 2;
-  const P = (lon, lat) => [ox + (lon - lon0) * k * s, oy + (lat1 - lat) * s];
-  /* the ground: lake, river, expressways and L lines (shape/map/, from tools/progress/mapbase.py), with the city laid between them */
-  if (!MB){ MB = [new Image(), new Image()]; let n = 0; MB.forEach((im, i) => { im.onload = () => { if (++n === 2){ MB.ok = 1; drawMap(D); } }; im.src = '/shape/map/' + ['under', 'over'][i] + '.svg'; }); }
-  const [mx0, my0] = P(-87.945, 42.03), [mx1, my1] = P(-87.52, 41.64);
-  g.fillStyle = '#e7ebe6'; g.fillRect(0, 0, r.width, r.height); if (MB.ok) g.drawImage(MB[0], mx0, my0, mx1 - mx0, my1 - my0);
-  g.lineWidth = .7; g.strokeStyle = '#c9ccc2'; g.fillStyle = '#fbfaf6';
-  (D.geo || []).forEach(([num, rings]) => rings.forEach(ring => { g.beginPath(); ring.forEach(([a, b], i) => { const [x, y] = P(a, b); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); g.stroke(); }));
-  if (MB.ok) g.drawImage(MB[1], mx0, my0, mx1 - mx0, my1 - my0);
-  const y0 = D.ytd.year - 3, col = ['#2b5da0', '#7fa3d1', '#8a97a6'];
-  const pts = D.points.filter(p => p[3] >= y0).sort((a, b) => b[2] - a[2]);
-  const hits = [];
-  pts.forEach(p => { const [x, y] = P(p[0], p[1]); const rad = Math.min(16, Math.max(1.6, Math.sqrt(p[2]) * 0.55 * Math.min(1.3, s / 900))); g.beginPath(); g.arc(x, y, rad, 0, 6.283); g.fillStyle = col[p[4]]; g.globalAlpha = p[2] >= 5 ? .85 : .6; g.fill(); if (p[2] >= 5){ g.globalAlpha = 1; g.lineWidth = .8; g.strokeStyle = '#fff'; g.stroke(); } hits.push([x, y, rad, p]); });
-  g.globalAlpha = 1; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  for (const [t, a, b, w] of [['O’Hare', -87.905, 41.982], ['Uptown', -87.662, 41.966], ['Logan Square', -87.704, 41.923], ['Austin', -87.763, 41.894], ['Loop', -87.627, 41.881], ['Pilsen', -87.663, 41.853], ['Midway', -87.752, 41.786], ['Englewood', -87.649, 41.777], ['Hyde Park', -87.593, 41.794], ['Beverly', -87.675, 41.713], ['Pullman', -87.607, 41.7], ['Lake Michigan', -87.565, 41.92, 1]]){
-    const [x, y] = P(a, b); g.font = `${w ? 500 : 600} ${Math.max(10.5, Math.min(13, r.width / 34))}px "Instrument Sans", sans-serif`; g.lineWidth = 3.4; g.strokeStyle = w ? '#bfdcec' : 'rgba(255,255,255,.88)'; g.strokeText(t, x, y); g.fillStyle = w ? '#35719a' : '#1a1d21'; g.fillText(t, x, y); }
-  const tip = $('#tip');
-  cv.onmousemove = cv.ontouchstart = e => {
-    const t = e.touches ? e.touches[0] : e, b = cv.getBoundingClientRect(), mx = t.clientX - b.left, my = t.clientY - b.top;
-    let best = null, bd = 1e9;
-    for (const h of hits) { const d = Math.hypot(h[0] - mx, h[1] - my); if (d < Math.max(h[2], 6) && d < bd) { bd = d; best = h; } }
-    if (!best) { tip.style.display = 'none'; return; }
-    const p = best[3]; tip.innerHTML = `<b>${fmt(p[2])} home${p[2] > 1 ? 's' : ''}</b><br>Permitted ${p[3]}. ${['Finished', 'Under way', 'Permit expired'][p[4]]}`;
-    tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 270, t.clientX + 12) + 'px'; tip.style.top = (t.clientY + 12) + 'px';
-  };
-  cv.onmouseleave = () => tip.style.display = 'none';
+/* ---------- the list ---------- */
+function rows(L, more){
+  if (!L.length) return "";
+  return `<ul class="rows">` + L.slice(0, N).map(b => `<li><button type="button" data-b="${b.i}"><span class="h">${fmt(b.h)}<small>${b.h === 1 ? "home" : "homes"}</small></span><span><b translate="no">${esc(b.a)}</b><span class="s">${day(b.d)}</span></span><i style="--k:${COL[b.s]}" title="${STAGE[b.s]}"></i></button></li>`).join("") + `</ul>` + (L.length > N ? `<button type="button" class="more" id="more">Show more</button>` : "");
 }
+const list = () => AT.kind === "near" ? B.filter(b => miles(b.p, AT.p) <= .5) : AT.kind === "street" ? B.filter(b => b.a.replace(/^\S+ /, "").toUpperCase() === AT.name.toUpperCase()) : AT.kind === "ward" ? B.filter(b => b.w === AT.id) : B.filter(b => b.n === AT.id);
+function draw(){
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(!AT && b.dataset.t === TAB)));
+  const O = $("out"); let h = "";
+  if (AT){
+    const L = AT.list, tot = L.reduce((s, b) => s + b.h, 0), yr = new Date(new Date(D.through) - 365 * 864e5).toISOString().slice(0, 10), l12 = L.filter(b => b.d > yr).reduce((s, b) => s + b.h, 0);
+    h = `<div class="here"><button type="button" class="back" id="back">‹ <span>All of Chicago</span></button><h2${AT.kind === "ward" ? "" : ' translate="no"'}>${esc(AT.name)}</h2>
+      <div class="nums"><div><b>${fmt(tot)}</b><span>${AT.kind === "near" ? "homes permitted within half a mile" : "homes permitted"} since ${Y0}</span></div><div><b>${fmt(l12)}</b><span>in the last 12 months</span></div></div>
+      <div class="go">${AT.ward ? `<a class="sc-btn" href="/wards/#${AT.ward}">Ward ${AT.ward}’s record</a>` : ""}${AT.kind === "near" && AT.addr ? `<a class="sc-btn" href="/lot/?q=${encodeURIComponent(AT.name)}">What could be built here</a>` : ""}</div></div>`
+      + (L.length ? rows(L) : `<p class="none">No new homes permitted here since ${Y0}.</p>`);
+  } else if (TAB === "new") h = `<p class="sub">Buildings with 5 or more homes, newest permits first.</p>` + rows(B.filter(b => b.h >= 5));
+  else if (TAB === "places"){
+    const L = counts().map(([k, h]) => ({n:nameOf(BY, k), k, h})).sort((a, b) => b.h - a.h || a.k - b.k), mx = L[0].h;
+    h = `<div class="pick"><select id="by" aria-label="Group by"><option value="ward"${BY === "ward" ? " selected" : ""}>By ward</option><option value="area"${BY === "area" ? " selected" : ""}>By neighborhood</option></select></div><p class="sub">Homes permitted since ${Y0}. Tap one, here or on the map.</p><ul class="pl">` + L.map(r => `<li><button type="button" data-p="${r.k}"><b>${esc(r.n)}</b><span class="n">${fmt(r.h)}</span><u><i style="width:${Math.max(1, r.h / mx * 100).toFixed(1)}%"></i></u></button></li>`).join("") + `</ul>`;
+  } else {
+    const Z = D.zoning.recent;
+    h = `<p class="sub">Zoning changes the City Council passed for buildings with homes, newest first.</p><ul class="rows">` + Z.slice(0, N).map((z, i) => `<li><button type="button" data-z="${i}"><span class="h">${fmt(z.homes)}<small>${z.homes === 1 ? "home" : "homes"}</small></span><span><b translate="no">${esc(z.title)}</b><span class="s"><span>Passed ${day(z.final)}</span> · <span>${z.first_permit ? "Has a permit" : "No permit yet"}</span></span></span><i style="--k:${z.first_permit ? COL[0] : "transparent;border:2px solid #8a97a6"}"></i></button></li>`).join("") + `</ul>` + (Z.length > N ? `<button type="button" class="more" id="more">Show more</button>` : "");
+  }
+  O.innerHTML = h;
+  O.querySelectorAll("[data-b]").forEach(b => b.onclick = () => open(B[+b.dataset.b], true));
+  O.querySelectorAll("[data-p]").forEach(b => b.onclick = () => place(BY, +b.dataset.p));
+  O.querySelectorAll("[data-z]").forEach(b => b.onclick = () => zone(D.zoning.recent[+b.dataset.z]));
+  const m = $("more"); if (m) m.onclick = () => { N += 20; draw(); };
+  const bk = $("back"); if (bk) bk.onclick = clear;
+  const by = $("by"); if (by) by.onchange = () => { BY = by.value; draw(); paint(); };
+  key();
+}
+function key(){
+  const sh = TAB === "places" && !AT;
+  $("key").innerHTML = sh ? `<div class="ramp"><b>Homes permitted since ${Y0}</b><u></u><small><span>Fewer</span><span>More</span></small></div>` : `<div>` + STAGE.map((s, i) => `<span><i style="--k:${COL[i]}"></i>${s}</span>`).join("") + `</div>`;
+}
+const top0 = () => { $("out").scrollTop = 0; };
+function clear(){ AT = null; N = 12; draw(); top0(); paint(); if (pop) pop.remove(); home(); try { history.replaceState(null, "", location.pathname); } catch (e){} }
+function pick(a){ AT = a; N = 12; AT.list = list(); draw(); top0(); if (pop) pop.remove(); $("panel").classList.remove("min"); document.body.classList.remove("panelmin"); paint(); }
+function place(kind, id){
+  const polys = kind === "ward" ? (WARDS.find(w => w.ward === id) || {}).polys : (D.geo.find(g => g[0] === id) || [0, []])[1].map(r => [r]); if (!polys) return;
+  pick({kind, id, polys, ward: kind === "ward" ? id : 0, name:nameOf(kind, id)}); fit(polys.flatMap(p => p[0]));
+  try { history.replaceState(null, "", "#" + kind + "-" + id); } catch (e){}
+}
+function near(p, name, addr){
+  const w = wardAt(p[0], p[1]); if (!w){ $("hint").textContent = "That’s outside Chicago."; return; }
+  pick({kind:"near", p, name, addr, ward:w}); map.easeTo({center:p, zoom:14.2, padding:pad(), duration:MS(900)});
+}
+function street(name){ pick({kind:"street", name}); if (AT.list.length) fit(AT.list.map(b => b.p)); }
+
+/* ---------- the map ---------- */
+const MS = n => matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : n;
+const pad = () => phone() ? {top:50, bottom:Math.round(innerHeight * .58) + 10, left:20, right:20} : {top:40, bottom:40, left:450, right:60};
+function fit(P){ const b = new maplibregl.LngLatBounds(); P.forEach(p => b.extend(p)); map.fitBounds(b, {padding:pad(), maxZoom:15, duration:MS(900)}); }
+const home = () => map.fitBounds([[-87.86, 41.66], [-87.53, 42.02]], {padding:pad(), duration:MS(900), bearing:0, pitch:0});
+const own = /(^|\.)(fixchicagohousing\.com|shapechicago\.(city|com|org)|workers\.dev)$/.test(location.hostname) || /[?&]tiles=1/.test(location.search);
+function open(b, fly){
+  if (pop) pop.remove();
+  const go = () => { pop = new maplibregl.Popup({maxWidth:"290px", offset:10, focusAfterOpen:false}).setLngLat(b.p).setHTML(`<div class="pp"><b>${homes(b.h)}</b><strong translate="no">${esc(b.a)}</strong><p><span>Permitted ${day(b.d)}</span>. <span>${b.f ? "Foundation permit only so far" : STAGE[b.s]}</span>.</p>${b.t ? `<p lang="en" translate="no">${esc(what(b.t))}</p>` : ""}<a href="/lot/?q=${encodeURIComponent(b.a)}">See this lot’s zoning ›</a></div>`).addTo(map); };
+  if (!fly) return go();
+  if (phone()){ $("panel").classList.add("min"); document.body.classList.add("panelmin"); }
+  map.easeTo({center:b.p, zoom:Math.max(map.getZoom(), 15), padding:phone() ? {top:150, bottom:130, left:10, right:10} : pad(), duration:MS(900)}); go();
+}
+/* a zoning change has an address but no spot in the file, so it's looked up in the lot tool's address list when someone taps it */
+function zone(z){
+  const box = document.createElement("input"), ul = document.createElement("div"); box.value = z.title.replace(/(\d+)\s*[-–]\s*\d+/, "$1");
+  const H = SCAddr.attach(box, ul, P => { if (pop) pop.remove(); const p = [P.lon, P.lat];
+    if (phone()){ $("panel").classList.add("min"); document.body.classList.add("panelmin"); }
+    map.easeTo({center:p, zoom:15.4, padding:phone() ? {top:150, bottom:130, left:10, right:10} : pad(), duration:MS(900)});
+    pop = new maplibregl.Popup({maxWidth:"290px", offset:4, focusAfterOpen:false}).setLngLat(p).setHTML(`<div class="pp"><b>${homes(z.homes)}</b><strong translate="no">${esc(z.title)}</strong><p><span>Passed ${day(z.final)}</span>. <span>${z.first_permit ? "Has a permit" : "No permit yet"}</span>.</p>${z.mid ? `<a href="https://chicityclerkelms.chicago.gov/Matter/?matterId=${encodeURIComponent(z.mid)}" target="_blank" rel="noopener">Read the ordinance ›</a>` : ""}</div>`).addTo(map); });
+  H.pickText();
+}
+function paint(){
+  if (!map || !map.getLayer("dots")) return;
+  const sh = TAB === "places" && !AT, L = counts(), srt = L.map(x => x[1]).sort((a, b) => a - b);
+  for (const k of ["ward", "area"]) ["f-", "o-"].forEach(x => map.setLayoutProperty(x + k, "visibility", sh && BY === k ? "visible" : "none"));
+  if (sh){ const m = ["match", ["get", "id"]]; L.forEach(([id, h]) => m.push(id, NAVY[Math.min(4, Math.floor(srt.filter(x => x < h).length / srt.length * 5))])); m.push("#eef1f4"); map.setPaintProperty("f-" + BY, "fill-color", m); }
+  map.setLayoutProperty("dots", "visibility", sh ? "none" : "visible"); map.setLayoutProperty("city", "visibility", sh ? "none" : "visible");
+  const ids = AT ? new Set(AT.list.map(b => b.i)) : null;
+  map.getSource("dots").setData(FC(B.map(b => ({type:"Feature", properties:{i:b.i, h:b.h, c:COL[b.s], o:!ids || ids.has(b.i) ? 1 : .18}, geometry:{type:"Point", coordinates:b.p}}))));
+  let g = [];
+  if (AT && AT.polys) g = AT.polys.map(p => ({type:"Feature", properties:{}, geometry:{type:"Polygon", coordinates:p}}));
+  if (AT && AT.kind === "near") g = [{type:"Feature", properties:{}, geometry:{type:"Polygon", coordinates:[Array.from({length:73}, (_, i) => [AT.p[0] + Math.cos(i * Math.PI / 36) * .8047 / 82.93, AT.p[1] + Math.sin(i * Math.PI / 36) * .8047 / 111.32])]}}];
+  map.getSource("sel").setData(FC(g)); map.getSource("me").setData(FC(AT && AT.kind === "near" ? [{type:"Feature", properties:{}, geometry:{type:"Point", coordinates:AT.p}}] : []));
+}
+async function initMap(){
+  let style = {version:8, sources:{}, layers:[{id:"bg", type:"background", paint:{"background-color":"#eef1f4"}}]};
+  if (own) try { style = await fetch("https://tiles.openfreemap.org/styles/positron").then(r => r.json()); } catch (e){}
+  map = new maplibregl.Map({container:"map", style, bounds:[[-87.86, 41.66], [-87.53, 42.02]], fitBoundsOptions:{padding:pad()}, minZoom:7.4, maxZoom:18, maxBounds:[[-89.4, 40.8], [-86, 42.9]], attributionControl:{compact:true, customAttribution:"City of Chicago"}, maxPitch:60, fadeDuration:0});
+  map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), "bottom-right");
+  await new Promise(r => map.on("load", r));
+  (function look(){ window.scMap ? scMap.style(map) : setTimeout(look, 150); })();
+  const first = (map.getStyle().layers.find(l => l.type === "symbol") || {}).id, src = (id, f) => map.addSource(id, {type:"geojson", data:FC(f || [])});
+  src("ward", WARDS.map(w => ({type:"Feature", properties:{id:w.ward}, geometry:{type:"MultiPolygon", coordinates:w.polys}})));
+  src("area", D.geo.map(([id, r]) => ({type:"Feature", properties:{id}, geometry:{type:"MultiPolygon", coordinates:r.map(x => [x])}})));
+  src("sel"); src("dots"); src("me");
+  if (!own) map.addLayer({id:"land", type:"fill", source:"area", paint:{"fill-color":"#fbfaf6"}});
+  for (const k of ["ward", "area"]) map.addLayer({id:"f-" + k, type:"fill", source:k, layout:{visibility:"none"}, paint:{"fill-color":"#dbe6f3", "fill-opacity":.72, "fill-outline-color":"#fff"}}, first);
+  for (const k of ["ward", "area"]) map.addLayer({id:"o-" + k, type:"line", source:k, layout:{visibility:"none"}, paint:{"line-color":"#fff", "line-width":1.2}}, first);
+  map.addLayer({id:"city", type:"line", source:"area", paint:{"line-color":"#9aa3ad", "line-width":.7, "line-opacity":.5}}, first);
+  map.addLayer({id:"self", type:"fill", source:"sel", paint:{"fill-color":"#2b5da0", "fill-opacity":.07}}, first);
+  map.addLayer({id:"sell", type:"line", source:"sel", paint:{"line-color":"#2b5da0", "line-width":2.4}}, first);
+  const r = k => ["max", k[0], ["min", k[1], ["*", ["sqrt", ["get", "h"]], k[2]]]];
+  map.addLayer({id:"dots", type:"circle", source:"dots", layout:{"circle-sort-key":["-", 0, ["get", "h"]]}, paint:{"circle-radius":["interpolate", ["linear"], ["zoom"], 9.5, r([1.7, 13, .58]), 13, r([4, 24, 1.3]), 16, r([7, 34, 2])], "circle-color":["get", "c"], "circle-opacity":["*", .86, ["get", "o"]], "circle-stroke-color":"#fff", "circle-stroke-width":["interpolate", ["linear"], ["zoom"], 10, .5, 14, 1.4], "circle-stroke-opacity":["get", "o"]}});
+  map.addLayer({id:"me", type:"circle", source:"me", paint:{"circle-radius":7, "circle-color":"#e4002b", "circle-stroke-color":"#fff", "circle-stroke-width":3}});
+  const hit = e => { const q = map.getLayoutProperty("dots", "visibility") === "none" ? [] : map.queryRenderedFeatures([[e.point.x - 7, e.point.y - 7], [e.point.x + 7, e.point.y + 7]], {layers:["dots"]}).filter(f => f.properties.o === 1); return q.sort((a, b) => { const d = f => { const p = map.project(f.geometry.coordinates); return Math.hypot(p.x - e.point.x, p.y - e.point.y); }; return d(a) - d(b); })[0]; };
+  const plc = e => TAB === "places" && !AT ? map.queryRenderedFeatures(e.point, {layers:["f-" + BY]})[0] : null;
+  map.on("click", e => { const f = hit(e); if (f) return open(B[f.properties.i]); const p = plc(e); if (p) place(BY, p.properties.id); });
+  map.on("mousemove", e => { map.getCanvas().style.cursor = hit(e) || plc(e) ? "pointer" : ""; });
+  const keys = () => window.scKeyCam && scKeyCam(scKeyCam.maplibre(map)); window.scKeyCam ? keys() : addEventListener("DOMContentLoaded", keys);
+  paint();
+}
+/* ---------- how we count ---------- */
+function how(){
+  const A = D.accuracy || {}, c = A.census || {}, h = A.holdout, G = D.goal, z = A.zoning, li = (b, t) => `<li><b>${b}</b> ${t}</li>`;
+  scInfo("How we count, and sources", `<p>The city’s permit data has no “number of homes” field, so we read it from each permit’s written description. Then we check it.</p><ul>`
+    + (c.ratio ? li(`${(c.ratio * 100).toFixed(0)}% of the Census count.`, `That’s our total next to the Census Bureau’s yearly permit survey for Chicago, ${esc((c.years || "").replace("-", "–"))}. A typical year differs by ${Math.round(c.median_abs_year_error * 100)}%.`) : "")
+    + (h ? li(`${h.exact} of ${h.n} matched exactly`, `when randomly picked permits were read a second time by hand.`) : "")
+    + li("A permit isn’t a finished home.", "Some are never built. Gray dots are permits that expired.")
+    + li("Each building counts once,", "in the year of its first permit, however many permits it needs.")
+    + li("Teardowns aren’t subtracted here.", `<a href="/progress/homes/#lost">Progress › Homes</a> does that.`)
+    + li(`${fmt(D.unknown_recent)} permits since ${Y0} gave no home count`, "and aren’t included. Offices turned into homes use a different kind of permit and aren’t either.")
+    + li("Coming next", `lists zoning changes whose application says how many homes are planned.${z ? ` Many are scans read by computer; a check of ${z.n} matched ${z.exact}.` : ""}`)
+    + `</ul><p>Sources: <a href="https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu" target="_blank" rel="noopener">City of Chicago, Building Permits</a>, <a href="https://api.chicityclerkelms.chicago.gov/swagger.json" target="_blank" rel="noopener">City Clerk, Legislation API</a>, <a href="https://www.census.gov/construction/bps/" target="_blank" rel="noopener">Census Bureau, Building Permits Survey</a>, <a href="https://github.com/SnowBelt93/fix-chicago-housing/tree/main/tools/tracker" target="_blank" rel="noopener">Our code and method</a></p>`);
+}
+(async () => {
+  try { [D, WARDS] = await Promise.all([fetch("data.json", {cache:"no-cache"}).then(r => r.json()), fetch("/wards.json").then(r => r.json())]); }
+  catch (e){ $("lede").textContent = "The permit data didn’t load. Refresh the page to try again."; console.error(e); return; }
+  Y0 = D.ytd.year - 3;
+  /* every building with a place on the map since Y0; the bigger ones also carry the permit’s own words */
+  const P = new Map(D.projects.map(p => [p.addr + p.date, p]));
+  D.points.forEach((q, j) => { if (q[3] < Y0) return; const [a, d] = (D.where || [])[j] || ["", q[3] + "-01-01"], p = P.get(a + d); B.push({p:[q[0], q[1]], h:q[2], s:q[4], a, d, t:p && p.what, f:p && p.partial, w:wardAt(q[0], q[1]), n:(D.geo.find(g => g[1].some(r => inRing(q[0], q[1], r))) || [0])[0]}); });
+  B.sort((a, b) => a.d < b.d ? 1 : -1).forEach((b, i) => { b.i = i; });
+  $("lede").innerHTML = `Chicago permitted <b>${fmt(D.last12.homes)}</b> homes in the last 12 months. <a href="/progress/homes/">Is that enough? ›</a>`;
+  $("thru").textContent = `Permits through ${day(D.through)}.`;
+  $("how").onclick = how; $("grab").onclick = () => document.body.classList.toggle("panelmin", $("panel").classList.toggle("min"));
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { const was = AT; TAB = b.dataset.t; AT = null; N = 12; $("panel").classList.remove("min"); document.body.classList.remove("panelmin"); if (pop) pop.remove(); draw(); top0(); paint(); if (was || TAB === "places") home(); });
+  draw(); await initMap();
+  const onPlace = P => /^\d/.test(P.label) ? (near([P.lon, P.lat], P.label, 1), window.scSetAddr && scSetAddr(P.label)) : street(P.label);
+  const wire = () => window.SCAddr ? SCAddr.attach($("q"), $("sugg"), onPlace, t => { $("hint").textContent = t; }) : setTimeout(wire, 60); wire();
+  $("loc").onclick = () => {
+    if (!navigator.geolocation){ $("hint").textContent = "Your browser can’t share a location. Type an address instead."; return; }
+    $("hint").textContent = "Finding you…";
+    navigator.geolocation.getCurrentPosition(p => { $("hint").textContent = ""; near([p.coords.longitude, p.coords.latitude], "Where you are"); }, () => { $("hint").textContent = "Location is off. Type an address instead."; }, {timeout:10000, maximumAge:600000});
+  };
+  const m = location.hash.match(/^#(ward|area)-(\d+)$/); if (m) place(m[1], +m[2]);
 })();
 </script>
-<script>
-/* copy each table's header labels onto its cells, so the phone layout can show them as cards */
-(function(){ function cardify(t){ if (t.classList.contains('cards')) return; const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim()); if (hs.length < 3) return;
-  const main = hs.findIndex(h => /^(Address|Where|Building|Project)$/i.test(h)); if (main < 0) return;
-  t.classList.add('cards'); t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (i === main) td.classList.add('main'); else td.dataset.l = hs[i] || ''; if (/\?$/.test(hs[i] || '')) td.classList.add('nolab'); })); }
-  const scan = root => root.querySelectorAll && root.querySelectorAll('table').forEach(cardify);
-  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1){ if (n.tagName === 'TABLE') cardify(n); else scan(n); } }))).observe(document.body, {childList:true, subtree:true});
-  scan(document); })();
-</script>
-<script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("tracker", {title:"Permit tracker", body:"<p>Every new home Chicago has permitted since 2006, updated daily from the city’s permit data. See whether the city is on pace, which wards are building, and what’s permitted near you.</p>", art:"/shape/art/tracker.webp"}));</script>
 </body>
 </html>

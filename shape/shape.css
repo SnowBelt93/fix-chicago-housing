@@ -703,6 +703,7 @@ html body .involve a{background:#fff !important}
 html :is(main,dialog,.rc,.more) summary{list-style:none}html :is(main,dialog,.rc,.more) summary::-webkit-details-marker{display:none}
 html :is(main,dialog,.rc,.more) > summary::before,html :is(main,dialog,.rc) summary::before{content:"";display:inline-block;flex:none;width:12px;height:12px;margin-right:8px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 :is(main,dialog,.rc,.more) details[open] > summary::before,details.more[open] > summary::before{transform:rotate(120deg) scale(1.15)}
+html :is(main,dialog,.rc,.more) .maplibregl-ctrl-attrib summary::before{display:none}
 @media (prefers-reduced-motion:reduce){ html :is(main,dialog) summary::before,nav.toc li::after{transition:none} }
 @media print{ .sc-row{display:none !important} }
 
