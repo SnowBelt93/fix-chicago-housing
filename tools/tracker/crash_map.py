@@ -25,10 +25,12 @@ def main():
         s = S[name(r['street_name'])]; s[0] += k; s[1] += h; s[2] += 1
         try: x, y = float(r['longitude']), float(r['latitude'])
         except ValueError: x = y = 0
-        if -87.95 < x < -87.5 and 41.6 < y < 42.05: rows.append([round(x, 4), round(y, 4), k, h])
+        if -87.95 < x < -87.5 and 41.6 < y < 42.05: rows.append([round(x, 4), round(y, 4), k, h, name(r['street_name'])])
         else: lost[0] += k; lost[1] += h
     if len(rows) < 500: raise RuntimeError(f'only {len(rows)} crashes; keeping the last file')
     top = sorted(((k, *v) for k, v in S.items() if k), key=lambda r: -(r[1] + r[2]))[:12]
-    json.dump({'since': since, 'through': thru, 'rows': sorted(rows), 'streets': [list(r) for r in top], 'noplace': lost}, open(OUT, 'w'), separators=(',', ':'))
+    # for looking up a street: every street's name and totals, and which street each dot is on (same order as rows)
+    rows.sort(); names = sorted(k for k in S if k); at = {k: i for i, k in enumerate(names)}
+    json.dump({'since': since, 'through': thru, 'rows': [r[:4] for r in rows], 'names': names, 'by': [S[k][:2] for k in names], 'on': [at.get(r[4], -1) for r in rows], 'streets': [list(r) for r in top], 'noplace': lost}, open(OUT, 'w'), separators=(',', ':'))
     print(len(rows), 'crashes', since, thru, 'killed', sum(r[2] for r in rows), 'hurt', sum(r[3] for r in rows), 'no place', lost, top[:4])
 if __name__ == '__main__': main()
