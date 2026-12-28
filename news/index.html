@@ -80,6 +80,13 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 .alsol{position:relative;z-index:1;list-style:none;margin:6px 0 2px;padding:8px 0 0;border-top:1px solid var(--sc-line);display:grid;gap:8px;font-size:14px;line-height:1.35}.alsol[hidden]{display:none}.alsol a{color:var(--sc-ink);text-decoration:none}.alsol a:hover{text-decoration:underline}
 .nmore{display:block;margin:18px auto 0 !important}
 @media (max-width:700px){ .item .hl{font-size:15.5px}.item.lead .hl{font-size:21px} .follow{margin-top:4px} }
+/* Dec. 28, 2026: the biggest story of the week, all its coverage in one card */
+.bigs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);background:#fff;border:1px solid var(--sc-line);border-radius:18px;overflow:hidden;margin-bottom:8px}
+.bigs .ph{background:linear-gradient(180deg,#eaf4f9,#cfe5f0);min-height:220px;position:relative}.bigs .ph :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bigs .ph .tart{object-fit:contain}
+.bigs .tx{padding:20px 24px 22px}.bigs .bk{margin:0;font-size:14px;color:var(--sc-mute)}.bigs h2{margin:2px 0 8px;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:600}
+.bigs ul{list-style:none;margin:0;padding:0}.bigs li{padding:10px 0;border-top:1px solid var(--sc-line);font-size:15.5px;line-height:1.35}.bigs li a{color:var(--sc-ink);font-weight:600;text-decoration:none}.bigs li a:hover{color:var(--sc-navy);text-decoration:underline;text-underline-offset:3px}.bigs li span{display:block;font-size:13px;color:var(--sc-mute);margin-top:2px}.bigs li b{font-weight:500}
+.bgo{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+@media (max-width:860px){.bigs{grid-template-columns:minmax(0,1fr)}.bigs .ph{min-height:0;aspect-ratio:16/8}.bigs .tx{padding:16px 18px 18px}.bigs h2{font-size:23px}}
 </style>
 </head>
 <body>
@@ -115,12 +122,31 @@ function pic(i){
   return `<img class="${cls}" src="${src}" alt="" loading="lazy">`;
 }
 const myWard = window.SCWard ? SCWard.get() : 0;
+/* The story everyone covered this week, all its coverage in one card, with a link to our own page on it. The subject with the most stories in seven days wins; it needs three stories from two outlets. */
+const BIG = [
+  ["The 2027 city budget", /\bbudget|shutdown|head tax|lease tax|cloud tax|garbage fee/i, /state budget|school board|\bCPS\b|transit budget|NITA/i, "/progress/decisions/city-budget-2027/", "Where the vote stands", "2027-02-01"],
+  ["The Bears stadium", /\bBears\b.*(stadium|site|Hammond|Arlington|Indiana|Soldier Field|Reese|South Works)|(stadium|Soldier Field|Arlington Heights).*\bBears\b/i, /fight|fans|Packers|score/i, "/bears/", "Compare the sites"],
+  ["The race for mayor", /mayoral|race for mayor|run(ning)? for mayor|candidates? for mayor|mayor.s race|Giannoulias|Quigley|Mendoza|Pappas/i, null, "/mayor/", "Meet the candidates", "2027-04-10"],
+  ["Trains and buses", /\bCTA\b|\bMetra\b|\bNITA\b|Red Line|Blue Line|\bL station/i, /shot|stab|attack|robber/i, "/progress/transit/", "Are riders coming back?"],
+  ["Rules for renting", /renter|tenant|landlord|just cause|security deposit/i, null, "/progress/decisions/renter-rules/", "What the two plans say"],
+  ["The state housing bill", /BUILD Act|coach house|Pritzker.*hous|hous.*Pritzker/i, null, "/progress/decisions/state-housing-bill/", "What’s in it"],
+  ["Divvy", /Divvy|\bLyft\b.*bike|\bscooters?\b/i, null, "/progress/decisions/divvy-contract/", "Where the deal stands"]];
+function big(items){
+  const now = +new Date(D.updated || Date.now()), day = new Date().toISOString().slice(0, 10); let best = null;
+  for (const [name, rx, no, u, go, end] of BIG){ if (end && day > end) continue; const L = items.filter(i => now - +new Date(i.d.replace("Z", ":00Z")) < 7 * 864e5 && rx.test(i.t) && !(no && no.test(i.t))); if (L.length >= 3 && new Set(L.map(i => i.s)).size > 1 && (!best || L.length > best.L.length)) best = {name, L, u, go}; }
+  return best;
+}
+let bigAll = false;
+function bigCard(B){
+  const i = B.L.find(x => x.i) || B.L[0], n = B.L.length, li = x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(x.t)}</a><span><b translate="no">${esc(x.s)}</b> ${scFmt.date(new Date(x.d.replace("Z", ":00Z")), {year:false})}</span></li>`;
+  return `<section class="bigs"><div class="ph">${pic(i)}</div><div class="tx"><p class="bk">The biggest story this week</p><h2>${B.name}</h2><ul>${(bigAll ? B.L : B.L.slice(0, 4)).map(li).join("")}</ul><div class="bgo"><a class="sc-btn primary" href="${B.u}">${B.go}</a>${n > 4 ? `<button type="button" class="sc-btn" id="bAll">${bigAll ? "Show fewer" : "All " + n + " stories"}</button>` : ""}</div></div></section>`;
+}
 function render(){
   const items = D.items.filter(i => (topic === "all" || (topic === "ward" ? (i.w || []).includes(myWard) : i.g.includes(topic))) && (!src || i.s === src) && (!q || (i.t + " " + i.s).toLowerCase().includes(q)) && (!since || i.d > since));
   if (!items.length){ $("list").innerHTML = `<p class="empty">${since ? "Nothing new since your last visit. Tap Show everything to see the full list." : "No stories match. Try another topic or outlet, or clear the search."}</p>`; return; }
-  const G = groups(items), full = G.length; let h = "", day = "";
+  const B = topic === "all" && !src && !q && !since ? big(items) : null, G = groups(B ? items.filter(i => !B.L.includes(i)) : items), full = G.length; let h = B ? bigCard(B) : "", day = "";
   G.slice(0, shown).forEach((g, n) => {
-    const i = g[0], d = new Date(i.d.replace("Z", ":00Z")), k = scFmt.date(d, {weekday:true, year:false}), lead = n === 0 && !q && !since;
+    const i = g[0], d = new Date(i.d.replace("Z", ":00Z")), k = scFmt.date(d, {weekday:true, year:false}), lead = n === 0 && !B && !q && !since;
     if (k !== day){ day = k; h += `<div class="day">${k}</div>`; }
     h += `<div class="item${lead ? " lead" : ""}"><div class="ph">${pic(i)}</div><div class="tx"><a class="hl" href="${esc(i.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(i.t)}</a>${lead && i.x ? `<p class="sm" translate="no" lang="en">${esc(i.x)}</p>` : ""}<span class="by"><b translate="no">${esc(i.s)}</b>${myWard && (i.w || []).includes(myWard) ? `<span class="t">Ward ${myWard}</span>` : ""}${g.length > 1 ? `<button type="button" class="also" aria-expanded="false">${g.length - 1} more ${g.length === 2 ? "outlet" : "stories"}</button>` : ""}</span>${g.length > 1 ? `<ul class="alsol" hidden>${g.slice(1).map(o => `<li><a href="${esc(o.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(o.t)}</a> <span>${esc(o.s)}</span></li>`).join("")}</ul>` : ""}</div></div>`;
     if (G.length >= 4 && n === Math.min(7, G.length - 1)) h += `<div data-ad="news"></div>`;
@@ -128,6 +154,7 @@ function render(){
   if (full > shown) h += `<button type="button" class="sc-btn nmore" id="nmore">Show more</button>`;
   $("list").innerHTML = h;
   $("list").querySelectorAll(".also").forEach(b => b.onclick = () => { const u = b.closest(".tx").querySelector(".alsol"); u.hidden = !u.hidden; b.setAttribute("aria-expanded", String(!u.hidden)); });
+  if ($("bAll")) $("bAll").onclick = () => { bigAll = !bigAll; render(); };
   if ($("nmore")) $("nmore").onclick = () => { shown += 20; render(); };
   window.scShowAds && window.scShowAds();
 }

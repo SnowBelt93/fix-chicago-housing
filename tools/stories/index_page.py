@@ -4,9 +4,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 P = lambda *a: os.path.join(ROOT, *a)
 TF = json.load(open(P('stories', 'two-flats', 'data.json')))['city']['n']
 S = [('/mayor/#flow', 'Who’s paying for the race for mayor?', 'Fourteen people are running. We sorted their money by who gave it, then checked who also deals with City Hall.', '/shape/art/race.webp', 'Follow the money'),
-     ('/stories/shops/', 'Why is the shop downstairs empty?', 'We checked 350 new apartment buildings with a shop on the ground floor. 78 have no business today, and more traffic doesn’t help.', '/shape/art/stories/shops_now.webp', 'Which building would you pick?'),
-     ('/stories/approved/', 'The City Council said yes. Then what?', '398 housing plans passed. We followed every one to the building site. 111 have nothing to show for it.', '/shape/art/progress/zoning.webp', 'Follow them down the page'),
-     ('/stories/two-flats/', 'What happened to Chicago’s two-flats?', f'{TF:,} small apartment buildings came down in ten years. We checked what stands on every lot now.', '/shape/art/stories/tf_before.webp', 'See your neighborhood')]
+     ('/stories/shops/', 'Why is the shop downstairs empty?', '350 new buildings, 78 shops with no business. More traffic doesn’t help.', '/shape/art/stories/shops_now.webp', 'Which building would you pick?'),
+     ('/stories/approved/', 'The City Council said yes. Then what?', '398 housing plans passed. 111 have nothing to show for it.', '/shape/art/progress/zoning.webp', 'Follow them down the page'),
+     ('/stories/two-flats/', 'What happened to Chicago’s two-flats?', f'{TF:,} small apartment buildings came down in ten years. We checked every lot.', '/shape/art/stories/tf_before.webp', 'See your neighborhood')]
 hd = open(P('press', 'index.html')).read(); header = re.sub(r'<nav class="sc-nav".*?</nav>', lambda m: nav_for('/stories/'), re.search(r'<header class="sc-head">.*?</header>', hd, re.S).group(0), flags=re.S)
 rows = ''.join(f'<a class="si{" top1" if i == 0 else ""}" href="{h}"><span class="sip"><img src="{img}" alt=""{"" if i == 0 else " loading=lazy"}></span><span class="sit"><b>{t}</b><span>{d}</span><i>{c}</i></span></a>' for i, (h, t, d, img, c) in enumerate(S))
 D = 'Stories Shape Chicago reported from the city’s own records: what we counted, what we found, and every row to check.'
@@ -34,8 +34,9 @@ open(P('stories', 'index.html'), 'w').write(f'''<!doctype html>
 .sit i{{font-style:normal;font-weight:600;color:var(--sc-navy);margin-top:auto;padding-top:4px}}
 .si.top1{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
 .si.top1 .sip{{aspect-ratio:auto;min-height:340px}} .si.top1 .sit{{justify-content:center;padding:32px}} .si.top1 .sit b{{font-size:34px;line-height:1.08}} .si.top1 .sit > span{{font-size:18px}} .si.top1 .sit i{{margin-top:6px}}
-@media (min-width:761px){{.si:last-child:nth-child(even):not(.top1){{grid-column:1/-1;flex-direction:row}}.si:last-child:nth-child(even):not(.top1) .sip{{flex:0 0 calc(50% - 8px);aspect-ratio:16/8}}.si:last-child:nth-child(even):not(.top1) .sit{{justify-content:center;padding:24px 28px}}.si:last-child:nth-child(even):not(.top1) .sit i{{margin-top:0}}}}
-@media (max-width:760px){{.sis,.si.top1{{grid-template-columns:minmax(0,1fr)}}.si.top1 .sip{{min-height:0;aspect-ratio:16/9}}.si.top1 .sit{{padding:20px 22px 24px}}.si.top1 .sit b{{font-size:26px}}}}
+.si:not(.top1){{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center}} .si:not(.top1) .sip{{height:100%;aspect-ratio:auto;min-height:150px}} .si:not(.top1) .sit{{padding:16px 22px}}
+.sis{{grid-template-columns:repeat(3,minmax(0,1fr))}} @media (min-width:761px) and (max-width:1180px){{.sis{{grid-template-columns:minmax(0,1fr)}}}} @media (min-width:1181px){{.si:not(.top1){{display:flex}}.si:not(.top1) .sip{{height:auto;aspect-ratio:16/8;min-height:0}}.si:not(.top1) .sit{{padding:18px 22px 22px}}}}
+@media (max-width:760px){{.sis{{gap:12px}}.si:not(.top1){{grid-template-columns:112px minmax(0,1fr)}}.si:not(.top1) .sip{{min-height:112px}}.si:not(.top1) .sit{{padding:12px 14px;gap:4px}}.si:not(.top1) .sit b{{font-size:17px}}.si:not(.top1) .sit > span{{font-size:14.5px;line-height:1.4}}.si:not(.top1) .sit i{{display:none}}.sis,.si.top1{{grid-template-columns:minmax(0,1fr)}}.si.top1 .sip{{min-height:0;aspect-ratio:16/9}}.si.top1 .sit{{padding:20px 22px 24px}}.si.top1 .sit b{{font-size:26px}}}}
 </style>
 </head>
 <body class="pg">
