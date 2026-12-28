@@ -29,12 +29,27 @@ h1{font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:
 .grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:24px;align-items:start}
 .card{background:#fff;border:1px solid var(--sc-line);border-radius:16px;padding:20px}
 form.card{position:sticky;top:calc(var(--sc-head) + 16px)}
-fieldset{border:0;margin:0 0 18px;padding:0}
-legend,.lab{font-size:14px;font-weight:600;margin:0 0 8px;padding:0;display:block}
+#f h2{font:600 22px/1.25 var(--sc-font);letter-spacing:-.015em;margin:0 0 4px;outline:0}
+.qn{display:flex;gap:4px;margin:0 0 14px}.qn i{flex:1;height:4px;border-radius:2px;background:var(--sc-line)}.qn i.on{background:var(--sc-navy)}
+.qs{font-size:14.5px;line-height:1.45;color:var(--sc-ink2);margin:0 0 14px}.qs:empty{margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tile{font:600 15.5px/1.25 var(--sc-font);color:var(--sc-ink);background:#fff;border:1px solid var(--sc-line);border-radius:14px;padding:10px 10px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;transition:transform .15s,border-color .15s,box-shadow .15s}
+.tile :is(img,canvas){width:100%;max-width:138px;height:112px;object-fit:contain}
+.tile:hover{border-color:var(--sc-navy);transform:translateY(-2px);box-shadow:0 6px 16px rgba(43,93,160,.14)}
+.tile[aria-pressed="true"]{border-color:var(--sc-navy);box-shadow:inset 0 0 0 1px var(--sc-navy);background:#eef4fb}
+.tile::after{content:"";position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--sc-line2);background:#fff}
+.tile[aria-pressed="true"]::after{border-color:var(--sc-navy);background:var(--sc-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.picks{display:flex;flex-direction:column;gap:8px}.picks.n{display:grid;grid-template-columns:repeat(4,1fr)}
+.pk{font:500 16px/1.3 var(--sc-font);text-align:left;color:var(--sc-ink);background:#fff;border:1px solid var(--sc-line2);border-radius:12px;padding:12px 14px;min-height:46px;cursor:pointer}.picks.n .pk{text-align:center;padding:12px 4px}
+.pk:hover{border-color:var(--sc-navy)}.pk[aria-pressed="true"]{border-color:var(--sc-navy);box-shadow:inset 0 0 0 1px var(--sc-navy);background:#eef4fb;font-weight:600}
+.usd{position:relative}.usd::before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--sc-mute);font-size:17px}.usd input{padding-left:28px !important;font-size:17px !important}
+.qnav{display:flex;gap:8px;margin:18px 0 0}.qnav #next{flex:1}
+.cnt{display:block;width:100%;text-align:left;font:500 14.5px/1.4 var(--sc-font);color:var(--sc-ink2);background:none;border:0;border-top:1px solid var(--sc-line);margin:18px 0 0;padding:14px 0 0;cursor:pointer}.cnt b{font-size:22px;letter-spacing:-.015em;color:var(--sc-ink);font-weight:600;display:block}
+.ans{margin:12px 0 0;padding:0;list-style:none}.ans button{display:grid;grid-template-columns:auto minmax(0,1fr) 10px;gap:12px;align-items:center;width:100%;min-height:44px;text-align:left;font:500 15px/1.35 var(--sc-font);color:var(--sc-ink);background:none;border:0;border-top:1px solid var(--sc-line);padding:8px 0;cursor:pointer}.ans small{font-size:14px;color:var(--sc-ink2);font-weight:400}.ans button > span{text-align:right}.ans button::after{content:"";width:8px;height:8px;border:solid var(--sc-mute);border-width:1.8px 1.8px 0 0;transform:rotate(45deg)}.ans button:hover > span{color:var(--sc-navy)}
+.grid.first{grid-template-columns:minmax(0,1fr)}.grid.first form.card{position:static}.grid.first .qnav{justify-content:flex-end}.grid.first .qnav #next{flex:0 0 auto;min-width:160px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{font:inherit;font-size:14px;border:1px solid var(--sc-line);background:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--sc-ink)}
 .chips button[aria-pressed="true"]{background:var(--sc-navy);border-color:var(--sc-navy);color:#fff}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 input[type=text],input[type=number],select{font:inherit;font-size:15px;width:100%;padding:10px 12px;border:1px solid var(--sc-line);border-radius:10px;background:#fff;color:var(--sc-ink)}
 .addr{position:relative}
 .sugg{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--sc-line);border-radius:10px;box-shadow:0 8px 24px rgba(20,30,50,.12);z-index:5;overflow:hidden}
@@ -42,8 +57,6 @@ input[type=text],input[type=number],select{font:inherit;font-size:15px;width:100
 .sugg button[aria-selected="true"],.sugg button:hover{background:#eef3fa}
 .hint{font-size:13px;color:var(--sc-mute);margin:6px 0 0;min-height:1em}
 .place{font-size:13px;line-height:1.5;color:var(--sc-ink2);margin:6px 0 0}
-.checks label{display:flex;gap:8px;align-items:center;font-size:15px;margin:0 0 8px;cursor:pointer}
-.checks input{width:18px;height:18px;accent-color:var(--sc-navy)}
 .note{font-size:13px;line-height:1.5;color:var(--sc-mute);margin:6px 0 0}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 4px;flex-wrap:wrap}
 .sum h2{font-size:22px;margin:0;letter-spacing:-.01em}
@@ -52,8 +65,8 @@ input[type=text],input[type=number],select{font:inherit;font-size:15px;width:100
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .bar .chips button{padding:6px 12px;font-size:13px}
 .bar select{width:auto;font-size:13px;padding:6px 10px;border-radius:999px}
-.tog{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--sc-ink2);cursor:pointer}
-.tog input{width:16px;height:16px;accent-color:var(--sc-navy)}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sc-ink2);cursor:pointer}
+#kindBy{display:none}@media (max-width:760px){.bar .chips{display:none}#kindBy{display:block}.bar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bar select{width:100%}.bar .tog{order:3;grid-column:1 / -1}}
 .mylist{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#fff;border:1px solid var(--sc-line);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .mylist b{margin-right:auto}
 .mylist button{font:inherit;font-size:13px;background:none;border:0;color:var(--sc-navy);cursor:pointer;padding:6px 2px;text-decoration:underline;text-underline-offset:2px}
@@ -108,7 +121,9 @@ details.no .prog{opacity:.75}
   body.printlist .prog:not(.starred){display:none} }
 [hidden]{display:none!important}
 .stale{color:#9a6700}
-@media (max-width:900px){ .grid{grid-template-columns:1fr} form.card{position:static} }
+@media (max-width:900px){ .grid{grid-template-columns:minmax(0,1fr)} form.card{position:static} }
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:8px 8px 12px}.tile :is(img,canvas){height:92px}.tile:last-child{grid-column:1 / -1;flex-direction:row;justify-content:center;gap:14px;padding:6px 40px 6px 12px}.tile:last-child :is(img,canvas){width:110px;height:84px}.grid.first .qnav #next{flex:1}}
+@media (prefers-reduced-motion:reduce){.tile,.tile:hover{transform:none;transition:none}}
 @media (max-width:640px){ main{padding:28px 16px 48px} h1{font-size:30px} .lede{font-size:16px} .prog .top{grid-template-columns:34px minmax(0,1fr)} .prog .top .pill{grid-column:2;justify-self:start} .one,.acts,.more{margin-left:0} .deal{flex-direction:column;align-items:flex-start} }
 </style>
 </head>
@@ -126,45 +141,17 @@ details.no .prog{opacity:.75}
 <p class="sc-updated">Nothing you type leaves this page. No account. Programs you star stay in this browser.</p>
 </div><img class="sc-pgart" src="/shape/art/grants.webp" width="1203" height="378" alt="" decoding="async"></div>
 
-<div class="grid">
+<div class="grid first" id="grid">
 <form class="card" id="f" onsubmit="return false" autocomplete="off">
-  <fieldset><legend>What are you working on? <span style="font-weight:400;color:var(--sc-mute)">Pick any that apply</span></legend>
-    <div class="chips" id="role">
-      <button type="button" data-r="buyer" aria-pressed="false">Buying a home</button>
-      <button type="button" data-r="owner" aria-pressed="false">A home I own</button>
-      <button type="button" data-r="renter" aria-pressed="false">Renting</button>
-      <button type="button" data-r="landlord" aria-pressed="false">A building I rent out</button>
-      <button type="button" data-r="business" aria-pressed="false">A storefront or business building</button>
-    </div>
-  </fieldset>
-  <fieldset><label class="lab" for="q">Address <span style="font-weight:400;color:var(--sc-mute)">(optional, in Chicago)</span></label>
-    <div class="addr"><input type="text" id="q" placeholder="2150 N Milwaukee Ave" aria-controls="sugg"><div class="sugg" id="sugg"></div></div>
-    <p class="hint" id="hint"></p><p class="place" id="place"></p>
-  </fieldset>
-  <div id="hh">
-  <fieldset><legend>Your household</legend>
-    <div class="row2">
-      <div><label class="lab" for="size" style="font-weight:500">People</label><select id="size"><option value="">Choose</option>
-        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
-      <div><label class="lab" for="inc" style="font-weight:500">Yearly income, before taxes</label><input type="number" id="inc" inputmode="numeric" min="0" step="1000" placeholder="$"></div>
-    </div>
-    <p class="note" id="amiNote"></p>
-  </fieldset>
-  <fieldset class="checks" id="who">
-    <label><input type="checkbox" id="a60"> Someone is 60 or older</label>
-    <label><input type="checkbox" id="a65"> Someone is 65 or older</label>
-    <label><input type="checkbox" id="dis"> Someone has a disability</label>
-    <label><input type="checkbox" id="vet"> A veteran lives here</label>
-    <label><input type="checkbox" id="vetdis"> A veteran with a VA disability rating</label>
-  </fieldset>
-  <fieldset class="checks" id="ownq">
-    <label><input type="checkbox" id="live"> I live in the building</label>
-    <label for="units" class="lab" style="font-weight:500;margin-top:6px">Homes in the building</label>
-    <select id="units"><option value="">Choose</option><option value="1">1</option><option value="2">2 to 4</option><option value="5">5 or more</option></select>
-  </fieldset>
-  <fieldset class="checks" id="buyq"><label><input type="checkbox" id="first"> I haven’t owned a home in the last three years</label></fieldset>
-  </div>
-  <p class="note"><span id="limYr">Income limits use HUD’s current income limits for the Chicago area.</span> <span>Programs check your papers themselves; this only points you to the right ones.</span></p>
+  <p class="qn" id="qn" aria-hidden="true"></p>
+  <h2 id="qt" tabindex="-1"></h2>
+  <p class="qs" id="qs"></p>
+  <div id="qa"></div>
+  <div class="addr" id="qaddr" hidden><input type="text" id="q" placeholder="2150 N Milwaukee Ave" aria-labelledby="qt" aria-controls="sugg"><div class="sugg" id="sugg"></div>
+    <p class="hint" id="hint"></p><p class="place" id="place"></p></div>
+  <p class="note" id="amiNote" hidden></p>
+  <div class="qnav"><button type="button" class="sc-btn" id="back">Back</button><button type="button" class="sc-btn" id="next">Next</button></div>
+  <button type="button" class="cnt" id="cnt" hidden></button>
 </form>
 
 <section aria-live="polite">
@@ -193,7 +180,7 @@ const STATUS = {open:"Open now", rolling:"Rolling", seasonal:"Opens each year", 
 const SORDER = {open:0, rolling:1, waitlist:2, seasonal:3, round:4, closed:9};
 const KINDS = {all:["All", null], grant:["Grants", ["grant", "forgivable"]], loan:["Loans", ["loan"]], tax:["Tax breaks and credits", ["tax", "credit"]], help:["Services and land", ["service", "land"]]};
 const LAYER = {tif:"inside a TIF district", qct:"in a Qualified Census Tract", oz:"in an Opportunity Zone", hist:"on or in a National Register listing"};
-let KIND = "all", OPEN = false, SORT = "fit", ONLYLIST = false, OPENED = new Set();
+let INFORM = true, KIND = "all", OPEN = false, SORT = "fit", ONLYLIST = false, OPENED = new Set();
 const LK = "sc-grants-list";
 let LIST = new Set((() => { try { return JSON.parse(localStorage.getItem(LK) || "[]"); } catch(e){ return []; } })());
 const saveList = () => { try { localStorage.setItem(LK, JSON.stringify([...LIST])); } catch(e){} };
@@ -202,12 +189,73 @@ function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("on"
 /* income limit for p% of area median income: HUD's 50% limit for the household size × p/50 (how the city and HUD scale them) */
 function limit(p, n){ if (!LIM || !n) return null; const b = LIM.l50[Math.min(8, n) - 1]; return Math.round(b * p / 50 / 50) * 50; }
 
+/* the questions, one at a time. A question nobody has answered yet never rules a program out. */
+const ART = {buyer:"s_homes", owner:"z_today", renter:"z_6flat", landlord:"build", business:"b_sales"};
+const RNAME = {buyer:"Buying a home", owner:"A home I own", renter:"Renting", landlord:"A building I rent out", business:"A storefront or business building"};
+const YN = (y, n) => [[true, y], [false, n]];
+const ANS = {size:0, inc:null, live:null, units:0, first:null, who:new Set()}, DONE = new Set();
+const has = r => SEL.has(r), home = () => has("buyer") || has("owner") || has("renter");
+const WHOQ = [["a60", "Someone is 60 or older"], ["a65", "Someone is 65 or older"], ["dis", "Someone has a disability"], ["vet", "A veteran lives here"], ["vetdis", "A veteran with a VA disability rating"]];
+const Q = {
+  role:{t:"What are you working on?", s:"Pick any that apply.", on:() => true, a:() => [...SEL].map(r => RNAME[r])},
+  live:{t:"Do you live in the building?", l:"Living there", on:() => has("owner"), k:"live", o:YN("Yes, I live there", "No, I don’t"), a:() => ANS.live == null ? [] : [ANS.live ? "Yes, I live there" : "No, I don’t"]},
+  units:{t:"How many homes are in it?", l:"Homes in the building", on:() => has("owner"), k:"units", o:[[1, "1"], [2, "2 to 4"], [5, "5 or more"]], a:() => ANS.units ? [{1:"1", 2:"2 to 4", 5:"5 or more"}[ANS.units]] : []},
+  first:{t:"Have you owned a home in the last three years?", l:"Owned a home lately", on:() => has("buyer"), k:"first", o:YN("No, I haven’t", "Yes, I have"), a:() => ANS.first == null ? [] : [ANS.first ? "No, I haven’t" : "Yes, I have"]},
+  addr:{t:"What’s the address?", s:"It has to be in Chicago. No address yet? Skip this one.", l:"Address", on:() => true, a:() => PLACE ? [PLACE.label] : []},
+  size:{t:"How many people are in your household?", s:"Count yourself.", l:"People", on:home, k:"size", n:1, o:[1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, n < 8 ? String(n) : "8+"]), a:() => ANS.size ? [ANS.size < 8 ? String(ANS.size) : "8+"] : []},
+  inc:{t:"What does your household earn in a year?", s:"Before taxes, everyone together. A guess is fine.", l:"Yearly income", on:home, a:() => ANS.inc == null ? [] : [money(ANS.inc)]},
+  who:{t:"Does any of this fit your household?", s:"Pick any, or none.", l:"Household", on:home, a:() => !DONE.has("who") ? [] : ANS.who.size ? WHOQ.filter(x => ANS.who.has(x[0])).map(x => x[1]) : ["None of these"]},
+};
+let AT = "role";                                   // the question showing, or "" once they're all done
+const steps = () => Object.keys(Q).filter(k => Q[k].on());
 function answers(){
-  const n = +$("size").value || 0, inc = $("inc").value === "" ? null : +$("inc").value;
-  return {owner:SEL.has("owner"), n, inc, a60:$("a60").checked || $("a65").checked, a65:$("a65").checked, dis:$("dis").checked, vet:$("vet").checked || $("vetdis").checked, vetdis:$("vetdis").checked,
-    live:$("live").checked, units:+$("units").value || 0, first:$("first").checked, place:PLACE};
+  const w = k => ANS.who.has(k), unk = !DONE.has("who");
+  return {owner:has("owner"), n:ANS.size, inc:ANS.inc, unk, a60:w("a60") || w("a65"), a65:w("a65"), dis:w("dis"), vet:w("vet") || w("vetdis"), vetdis:w("vetdis"), live:ANS.live === true, liveSet:ANS.live != null, units:ANS.units, first:ANS.first, place:PLACE};
+}
+function go(k, quiet){
+  AT = k; ask();
+  if (quiet) return;
+  const f = $("f"), r = f.getBoundingClientRect(), top = 76; $("qt").focus({preventScroll:true});
+  if (r.top < top || r.top > innerHeight * .6) scrollTo({top:scrollY + r.top - top - 12, behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
+function next(){ DONE.add(AT); const S = steps(), i = S.indexOf(AT); go(S[i + 1] || ""); render(); }
+function ask(){
+  const S = steps(), i = S.indexOf(AT), q = Q[AT], first = AT === "role";
+  $("grid").classList.toggle("first", first); $("qn").hidden = !q || first; $("qaddr").hidden = AT !== "addr"; $("qs").textContent = q ? q.s || "" : "Tap one to change it.";
+  $("qn").innerHTML = S.map((k, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("");
+  $("back").hidden = first || !q; $("next").hidden = !q; $("amiNote").hidden = !!q && AT !== "inc";
+  if (!q){   // every question answered: the answers, each one a tap away
+    $("qt").textContent = "Your answers";
+    $("qa").innerHTML = `<ul class="ans">` + S.map(k => { const a = Q[k].a(); return `<li><button type="button" data-q="${k}"><small>${k === "role" ? "Working on" : Q[k].l}</small><span${k === "addr" && a.length ? ' translate="no"' : ""}>${a.length ? a.map(x => `<span>${esc(x)}</span>`).join(", ") : "Skipped"}</span></button></li>`; }).join("") + `</ul>`;
+    $("qa").querySelectorAll("[data-q]").forEach(b => b.onclick = () => go(b.dataset.q)); return;
+  }
+  $("qt").textContent = q.t;
+  const pk = (v, t, on) => `<button type="button" class="pk" data-v="${v}" aria-pressed="${on}">${t}</button>`, A = $("qa");
+  if (first){
+    A.innerHTML = `<div class="tiles">` + Object.keys(ROLES).map(r => `<button type="button" class="tile" data-r="${r}" aria-pressed="${has(r)}"><img src="/shape/art/icons/${ART[r]}.webp" alt="" width="150" height="150"><span>${RNAME[r]}</span></button>`).join("") + `</div>`;
+    A.querySelectorAll(".tile").forEach(b => b.onclick = () => { const r = b.dataset.r; has(r) ? SEL.delete(r) : SEL.add(r); b.setAttribute("aria-pressed", has(r)); ONLYLIST = false; nextBtn(); render(); });
+  } else if (AT === "addr") A.innerHTML = "";
+  else if (AT === "inc"){
+    A.innerHTML = `<div class="usd"><input type="text" id="inc" inputmode="numeric" aria-labelledby="qt" value="${ANS.inc == null ? "" : ANS.inc.toLocaleString("en-US")}"></div>`;
+    const x = $("inc"); x.oninput = () => { const d = x.value.replace(/\D/g, "").slice(0, 8); ANS.inc = d === "" ? null : +d; x.value = d === "" ? "" : (+d).toLocaleString("en-US"); nextBtn(); render(); };
+    x.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); x.blur(); next(); } };
+  } else if (AT === "who"){
+    A.innerHTML = `<div class="picks">` + WHOQ.map(([k, t]) => pk(k, t, ANS.who.has(k))).join("") + `</div>`;
+    A.querySelectorAll(".pk").forEach(b => b.onclick = () => { const k = b.dataset.v; ANS.who.has(k) ? ANS.who.delete(k) : ANS.who.add(k); DONE.add("who"); b.setAttribute("aria-pressed", ANS.who.has(k)); nextBtn(); render(); });
+  } else {
+    A.innerHTML = `<div class="picks${q.n ? " n" : ""}">` + q.o.map(([v, t]) => pk(v, t, ANS[q.k] === v)).join("") + `</div>`;
+    A.querySelectorAll(".pk").forEach((b, j) => b.onclick = () => { ANS[q.k] = q.o[j][0]; A.querySelectorAll(".pk").forEach(y => y.setAttribute("aria-pressed", y === b)); render(); const at = AT; setTimeout(() => { if (AT === at) next(); }, 220); });
+  }
+  nextBtn();
+}
+function nextBtn(){
+  const q = Q[AT]; if (!q) return; const S = steps(), last = S[S.length - 1] === AT && AT !== "role", got = q.a().length;
+  $("next").disabled = AT === "role" && !SEL.size;
+  $("next").classList.toggle("primary", AT === "role" ? SEL.size > 0 : got > 0);
+  $("next").textContent = AT === "who" && !ANS.who.size ? "None of these" : !got && AT !== "role" ? "Skip" : last ? "Done" : "Next";
 }
 /* each rule → [result, reason]: result 2 = fits, 1 = can't tell yet, 0 = doesn't fit */
+const AGEQ = {age:v => `Someone ${v} or older`, disab:() => "Someone with a disability", vet:() => "A veteran", vetdis:() => "A veteran with a VA disability rating"};
 function check(rule, A){
   const [k, v] = rule;
   if (k === "chicago") return A.place ? [2, "In Chicago"] : [2, "Chicago program"];
@@ -227,10 +275,11 @@ function check(rule, A){
     if (!A.n || A.inc == null) return [1, `Income at or below ${v}% of the federal poverty level`];
     return A.inc <= L ? [2, `Income under ${money(L)} a year for ${A.n} ${A.n > 1 ? "people" : "person"} (${v}% of the poverty level)`] : [0, `Income over ${money(L)}, ${v}% of the poverty level for ${A.n} ${A.n > 1 ? "people" : "person"}`];
   }
+  if (A.unk && AGEQ[k]) return [1, AGEQ[k](v)];
   if (k === "age") return (v <= 60 ? A.a60 : A.a65) ? [2, `Someone ${v} or older`] : [0, `Needs someone ${v} or older`];
-  if (k === "own") return A.live ? [2, "You live there"] : (A.owner ? [1, "For the home you live in"] : [0, "For the home you live in"]);
+  if (k === "own") return A.live ? [2, "You live there"] : (A.owner && !A.liveSet ? [1, "For the home you live in"] : [0, "For the home you live in"]);
   if (k === "units") return !A.units ? [1, `Buildings of ${v} homes or fewer`] : A.units <= v ? [2, `Building of ${v} homes or fewer`] : [0, `Only buildings of ${v} homes or fewer`];
-  if (k === "first") return A.first ? [2, "First-time buyer"] : [0, "First-time buyers only"];
+  if (k === "first") return A.first == null ? [1, "First-time buyers only"] : A.first ? [2, "First-time buyer"] : [0, "First-time buyers only"];
   if (k === "disab") return A.dis ? [2, "Someone with a disability"] : [0, "For someone with a disability"];
   if (k === "vet") return A.vet ? [2, "A veteran"] : [0, "For veterans"];
   if (k === "vetdis") return A.vetdis ? [2, "A veteran with a VA disability rating"] : [0, "For veterans with a VA disability rating"];
@@ -265,21 +314,19 @@ function card(p, res, s){
       <p class="srcs"><span>Source:</span> <span lang="en" translate="no">${src}</span> · <span class="${old ? "stale" : ""}">Checked ${scFmt.date(p.checked)}</span>${old ? " · <span>may be out of date</span>" : ""}</p></div></article>`;
 }
 /* before anyone picks a role: one or two programs for each, only ones taking applications now. Our pick, not a popularity list. */
-const START = [["ihda", "buyer", "For buyers", "z_3flat"], ["ex_home", "owner", "For homeowners", "b_property"], ["ehrp", "owner", "For homeowners", "coach_house"], ["liheap", "renter", "For renters and homeowners", "b_savings"], ["cha_wait", "renter", "For renters", "z_6flat"], ["nof", "business", "For storefronts", "b_sales"]];
+const START = [["ihda", "buyer", "For buyers", "z_3flat"], ["ex_home", "owner", "For homeowners", "b_property"], ["ehrp", "owner", "For homeowners", "coach_house"], ["liheap", "renter", "For renters and homeowners", "b_savings"], ["cha_wait", "renter", "For renters", "social"], ["nof", "business", "For storefronts", "comm"]];
 function starts(){
   const L = START.map(([id, r, who, art]) => [DATA.programs.find(p => p.id === id), r, who, art]).filter(([p]) => p && ["open", "rolling", "waitlist"].includes(p.status[0]));
-  return `<section><h2 class="sth">Good places to start</h2><p class="empty">Open when we last checked. Pick one, or choose what you’re working on to see every program.</p><div class="starts">` + L.map(([p, r, who, art]) => `<button type="button" class="start" data-start="${r}|${esc(p.id)}"><img src="/shape/art/icons/${art}.webp" alt="" loading="lazy" width="150" height="150"><b>${esc(p.short || p.amount)}</b><span>${esc(p.name)}</span><span class="w">${who}</span><span class="g">See if it fits ›</span></button>`).join("") + `</div></section>`;
+  return `<section><h2 class="sth">Good places to start</h2><p class="empty">Open when we last checked.</p><div class="starts">` + L.map(([p, r, who, art]) => `<button type="button" class="start" data-start="${r}|${esc(p.id)}"><img src="/shape/art/icons/${art}.webp" alt="" loading="lazy" width="150" height="150"><b>${esc(p.short || p.amount)}</b><span>${esc(p.name)}</span><span class="w">${who}</span><span class="g">See if it fits ›</span></button>`).join("") + `</div></section>`;
 }
 function render(){
-  const A = answers(), roles = [...SEL], has = r => SEL.has(r);
-  $("hh").hidden = !(has("buyer") || has("owner") || has("renter"));
-  $("ownq").hidden = !has("owner"); $("buyq").hidden = !has("buyer");
+  const A = answers(), roles = [...SEL];
   $("ttl").textContent = roles.length === 1 ? TITLE[roles[0]] : roles.length ? "Find money and help for your plans" : "Find money and help in Chicago";
   const L80 = limit(80, A.n);
   $("amiNote").textContent = L80 ? `For ${A.n} ${A.n > 1 ? "people" : "person"}: 50% of area median income is ${money(limit(50, A.n))}, 80% is ${money(L80)}, 120% is ${money(limit(120, A.n))}.` : "";
   const fors = new Set(roles.flatMap(r => ROLES[r]));
   if (!DATA || (!roles.length && !ONLYLIST)){
-    $("out").innerHTML = (LIST.size ? listBar() : "") + (DATA ? starts() : '<p class="empty">Loading…</p>'); bindOut(); writeUrl(); $("gbar").hidden = true; document.body.classList.remove("hasbar"); return;
+    $("out").innerHTML = (LIST.size ? listBar() : "") + (DATA ? starts() : '<p class="empty">Loading…</p>'); bindOut(); writeUrl(); $("cnt").hidden = true; $("gbar").hidden = true; document.body.classList.remove("hasbar"); return;
   }
   let pool = ONLYLIST ? DATA.programs.filter(p => LIST.has(p.id)) : DATA.programs.filter(p => p.for.some(r => fors.has(r)));
   const all = pool.length;
@@ -291,13 +338,15 @@ function render(){
   const yes = srt(scored.filter(x => x.s === 2)), may = srt(scored.filter(x => x.s === 1)), no = srt(scored.filter(x => x.s === 0));
   const sumMax = yes.filter(x => x.p.max && x.p.status[0] !== "closed" && ["grant", "forgivable"].includes(x.p.form)).reduce((t, x) => t + x.p.max, 0);
   let h = listBar() + filterBar();
-  h += `<div class="sum"><h2>${yes.length} likely fit${yes.length === 1 ? "s" : ""}</h2><span>${may.length ? `<span>${may.length} more to check</span> · ` : ""}<span>${all} programs ${ONLYLIST ? "on your list" : "checked"}</span></span></div>`;
+  const early = !yes.length && may.length;
+  h += `<div class="sum"><h2>${early ? `${may.length} could fit` : `${yes.length} likely fit${yes.length === 1 ? "s" : ""}`}</h2><span>${may.length && !early ? `<span>${may.length} more to check</span> · ` : ""}<span>${all} programs ${ONLYLIST ? "on your list" : "checked"}</span></span></div>`;
   h += sumMax ? `<p class="total">Grants you likely fit list up to <b>${money(sumMax)}</b> between them. Some can’t be combined; each program decides.</p>` : `<p class="total"></p>`;
-  h += yes.map(x => card(x.p, x.res, x.s)).join("") || '<p class="empty">Nothing fits every answer yet. Check the ones below.</p>';
-  if (may.length) h += `<p class="grp">Might fit: one more thing to check</p>` + may.map(x => card(x.p, x.res, x.s)).join("");
+  h += yes.map(x => card(x.p, x.res, x.s)).join("") || (early ? "" : '<p class="empty">Nothing fits these answers.</p>');
+  if (may.length) h += (early ? "" : `<p class="grp">Might fit: one more thing to check</p>`) + may.map(x => card(x.p, x.res, x.s)).join("");
   if (no.length) h += `<details class="no"><summary>Doesn’t fit your answers (${no.length})</summary>${no.map(x => card(x.p, x.res, x.s)).join("")}</details>`;
-  $("out").innerHTML = h; bindOut(); writeUrl();
-  $("gbar").hidden = false; document.body.classList.add("hasbar");
+  $("out").innerHTML = h; bindOut(); writeUrl(); if (!AT) ask();
+  $("gbar").hidden = INFORM; document.body.classList.toggle("hasbar", !INFORM);
+  $("cnt").hidden = false; $("cnt").innerHTML = yes.length || !may.length ? `<b>${yes.length} likely fit${yes.length === 1 ? "s" : ""}</b><span>${may.length ? `${may.length} more to check` : "See them below"}</span>` : `<b>${may.length} could fit</b><span>Each answer narrows it down.</span>`;
   $("gbarTxt").innerHTML = `<span>${yes.length} likely fit${yes.length === 1 ? "s" : ""}</span>${may.length ? ` · <span>${may.length} more to check</span>` : ""}`;
 }
 function listBar(){
@@ -306,14 +355,16 @@ function listBar(){
 }
 function filterBar(){
   return `<div class="bar"><div class="chips" role="group" aria-label="Kind of help">${Object.entries(KINDS).map(([k, [lab]]) => `<button type="button" data-kind="${k}" aria-pressed="${KIND === k}">${lab}</button>`).join("")}</div>
-    <label class="tog"><input type="checkbox" id="openOnly" ${OPEN ? "checked" : ""}> Open now</label>
+    <select id="kindBy" aria-label="Kind of help">${Object.entries(KINDS).map(([k, [lab]]) => `<option value="${k}" ${KIND === k ? "selected" : ""}>${k === "all" ? "Every kind of help" : lab}</option>`).join("")}</select>
+    <label class="tog toggle"><input type="checkbox" id="openOnly" ${OPEN ? "checked" : ""}> Open now</label>
     <select id="sortBy" aria-label="Sort"><option value="fit" ${SORT === "fit" ? "selected" : ""}>Sort: best fit</option><option value="amount" ${SORT === "amount" ? "selected" : ""}>Sort: biggest amount</option><option value="open" ${SORT === "open" ? "selected" : ""}>Sort: open soonest</option></select></div>`;
 }
 function bindOut(){
   const O = $("out");
-  O.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { const [r, id] = b.dataset.start.split("|"); OPENED.add(id); document.querySelector(`#role [data-r="${r}"]`).click();
+  O.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { const [r, id] = b.dataset.start.split("|"); OPENED.add(id); SEL.add(r); ONLYLIST = false; DONE.add("role"); go(steps()[1], true); render();
     const a = document.querySelector(`.prog[data-id="${id}"]`); if (a){ const d = a.closest("details"); if (d) d.open = true; a.scrollIntoView({block:"center", behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); } });
   O.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { KIND = b.dataset.kind; render(); });
+  const kb = $("kindBy"); if (kb) kb.onchange = () => { KIND = kb.value; render(); };
   const oo = $("openOnly"); if (oo) oo.onchange = () => { OPEN = oo.checked; render(); };
   const sb = $("sortBy"); if (sb) sb.onchange = () => { SORT = sb.value; render(); };
   O.querySelectorAll("[data-star]").forEach(b => b.onclick = () => { const id = b.dataset.star; if (LIST.has(id)) LIST.delete(id); else { LIST.add(id); toast("Added to your list"); } saveList(); if (!LIST.size) ONLYLIST = false; render(); });
@@ -340,7 +391,7 @@ async function onPlace(P){
   PLACE = {...P, layers}; window.scSetAddr && scSetAddr(P.label);
   const bits = [P.ward ? "Ward " + P.ward : null, layers.tif ? "TIF district: " + layers.tif : "Not in a TIF district", layers.hist ? "National Register: " + layers.hist : null].filter(Boolean);
   $("place").innerHTML = bits.map(b => `<span>${esc(b)}</span>`).join(" · ");
-  render();
+  if (AT === "addr") nextBtn(); render();
 }
 /* address layers (TIF, NOF, QCT) for a point, from grants/data/g tiles (tools/grants/build.py) */
 const GT = new Map();
@@ -356,13 +407,13 @@ async function fetchG(lon, lat){
   let FLAGS; [DATA, LIM, FLAGS] = await Promise.all([fetch("data/programs.json").then(r => r.json()), fetch("data/limits.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/flags.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
   /* checked every morning by tools/grants/watch.py: an open program whose own page now says it isn't taking applications shows as closed */
   for (const p of DATA.programs){ const f = FLAGS && FLAGS.programs[p.id]; if (f && f.shut > p.checked && ["open", "rolling"].includes(p.status[0])) p.status = ["closed", "Its own page says it isn’t taking applications (seen " + scFmt.date(f.shut) + ")."]; }
-  if (LIM) $("limYr").textContent = `Income limits use HUD’s ${LIM.label} for the Chicago area.`;
-  $("checkedNote").innerHTML = `Each program shows when we last read its page. Something wrong or missing? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Tell us</a>.`;
-  const setRole = (r, on) => { on ? SEL.add(r) : SEL.delete(r); const b = document.querySelector(`#role [data-r="${r}"]`); b && b.setAttribute("aria-pressed", on); };
-  document.querySelectorAll("#role button").forEach(b => b.onclick = () => { setRole(b.dataset.r, !SEL.has(b.dataset.r)); ONLYLIST = false; render(); });
-  ["size", "inc", "a60", "a65", "dis", "vet", "vetdis", "live", "units", "first"].forEach(id => $(id).addEventListener(id === "inc" ? "input" : "change", render));
+  $("checkedNote").innerHTML = `${LIM ? `<span>Income limits use HUD’s ${LIM.label} for the Chicago area.</span> ` : ""}<span>Programs check your papers themselves; this only points you to the right ones.</span> Each program shows when we last read its page. Something wrong or missing? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Tell us</a>.`;
+  $("next").onclick = next; $("back").onclick = () => { const S = steps(); go(S[Math.max(0, S.indexOf(AT) - 1)]); };
+  $("cnt").onclick = () => $("out").scrollIntoView({behavior:"smooth", block:"start"});
   const sp = new URLSearchParams(location.search);
-  (sp.get("for") || "").split(",").filter(r => ROLES[r]).forEach(r => setRole(r, true));
+  (sp.get("for") || "").split(",").filter(r => ROLES[r]).forEach(r => SEL.add(r));
+  if (SEL.size){ DONE.add("role"); AT = steps()[1]; }
+  ask();
   const hl = location.hash.match(/^#list=([a-z0-9_,]+)$/);
   if (hl){ hl[1].split(",").filter(id => DATA.programs.some(p => p.id === id)).forEach(id => LIST.add(id)); saveList(); ONLYLIST = true; }
   const start = () => { if (!window.SCAddr) return setTimeout(start, 50); const H = SCAddr.attach($("q"), $("sugg"), onPlace, t => $("hint").textContent = t);
@@ -370,8 +421,9 @@ async function fetchG(lon, lat){
     if (q0){ $("q").value = q0; H.pickText(); } };
   start();
   render();
-  let seen = false; new IntersectionObserver(es => { seen = es[0].isIntersecting; $("gbarBtn").textContent = seen ? "Change answers" : "See programs"; }, {rootMargin:"-40% 0px -40% 0px"}).observe($("out"));
-  $("gbarBtn").onclick = () => (seen ? $("f") : $("out")).scrollIntoView({behavior:"smooth", block:"start"});
+  /* the count sits in the question card; the bar at the bottom of a phone takes over once the card is off the screen */
+  new IntersectionObserver(es => { INFORM = es[0].isIntersecting; const on = !INFORM && !$("cnt").hidden; $("gbar").hidden = !on; document.body.classList.toggle("hasbar", on); }, {rootMargin:"-60px 0px 0px 0px"}).observe($("f"));
+  $("gbarBtn").textContent = "Change answers"; $("gbarBtn").onclick = () => $("f").scrollIntoView({behavior:"smooth", block:"center"});
   if (ONLYLIST && matchMedia("(max-width:900px)").matches) setTimeout(() => $("out").scrollIntoView(), 300);
 })();
 </script>

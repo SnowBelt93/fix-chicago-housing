@@ -20,7 +20,7 @@ RACE = ('/mayor/', 'Race for mayor', '2027-04-06')
 TOP = [('/stories/', 'Stories'), ('/wards/', 'Your ward'), ('/news/', 'News'), ('/learn/', 'Learn')]
 
 # pages that sit under another item: they light up that item
-ALIAS = {'/community/': '/plans/', '/tracker/': '/progress/homes/', '/progress/room/': '/progress/zoning/',
+ALIAS = {'/tracker/': '/progress/homes/', '/progress/room/': '/progress/zoning/',
          '/history/': '/learn/'}
 CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>'
 

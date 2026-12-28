@@ -5,10 +5,10 @@
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plans people made · Shape Chicago</title>
-<meta name="description" content="Housing, transit, budget and pension plans people built in Shape Chicago’s simulators. Endorse the ones you’d back, or open one and change it.">
+<meta name="description" content="Housing, transit, budget and pension plans people built in Shape Chicago’s simulators. What people choose in each simulator, and the plans they shared.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Plans people made for Chicago">
-<meta property="og:description" content="Housing, transit, budget and pension plans people built and shared. Endorse the ones you’d back, or open one and change it.">
+<meta property="og:description" content="Housing, transit, budget and pension plans people built and shared. What people choose in each simulator, and the plans they shared.">
 <meta property="og:image" content="https://shapechicago.city/shape/art/og-plans.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,6 @@
 <script src="/shape/shape.js" defer></script>
 <script src="/shape/plans.js"></script>
 <style>
-.ptabs{width:fit-content;margin:0 0 20px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--sc-page,#e9f2f7)}
 body{font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
@@ -75,6 +74,52 @@ footer nav a{color:var(--sc-ink2);text-decoration:none;white-space:nowrap}
 footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 @media (max-width:900px){ .det{grid-template-columns:1fr} }
 @media (max-width:640px){ main{padding:24px 16px 48px} h1{font-size:30px} .lede{font-size:15.5px} .bar .n{margin-left:0;width:100%} footer .wrap{flex-direction:column;align-items:flex-start;padding-inline:16px} .dtop h1{font-size:23px} }
+#picked .basis{font-size:14.5px;color:var(--sc-mute);margin:-6px 0 18px;line-height:1.5}
+#picked .basis b{color:var(--sc-ink);font-weight:600}
+#picked .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+#picked .card{background:#fff;border:1px solid var(--sc-line);border-radius:20px;padding:20px 22px;min-width:0}
+#picked .card.full{grid-column:1/-1}
+#picked .card h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+#picked .card .sub{font-size:14px;color:var(--sc-mute);margin:0 0 14px;line-height:1.45}
+#picked .card h3{font-size:14px;font-weight:600;margin:18px 0 8px;color:var(--sc-ink2)}
+#picked .tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+#picked .tops div{background:#fff;border:1px solid var(--sc-line);border-radius:16px;padding:14px 16px}
+#picked .tops b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+#picked .tops span{font-size:13.5px;color:var(--sc-mute);line-height:1.35;display:block;margin-top:4px}
+#picked .bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+#picked .bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:14.5px;align-items:baseline}
+#picked .bars .t{min-width:0;overflow-wrap:anywhere}
+#picked .bars .t small{display:block;font-size:12.5px;color:var(--sc-mute);font-weight:400}
+#picked .bars .v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#picked .bars .track{grid-column:1/-1;height:8px;border-radius:4px;background:#eef1f4;overflow:hidden}
+#picked .bars .track i{display:block;height:100%;background:var(--sc-navy);border-radius:4px}
+#picked .bars li.cut .track i{background:#c8354a}
+#picked .bars li[data-a]{cursor:pointer;border-radius:8px;margin:-3px -6px;padding:3px 6px}
+#picked .bars li[data-a]:hover,#picked .bars li[data-a].on{background:#f1f5fb}
+#picked .dbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#picked .dbars li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+#picked .dbars .l{display:flex;justify-content:flex-end;height:10px}#picked .dbars .r{display:flex;height:10px}
+#picked .dbars .l i{background:#c8354a;border-radius:4px 0 0 4px;height:100%}#picked .dbars .r i{background:var(--sc-navy);border-radius:0 4px 4px 0;height:100%}
+#picked .dbars .l,#picked .dbars .r{background:#f3f5f7}
+#picked .dbars .hd{font-size:12.5px;color:var(--sc-mute)}#picked .dbars .hd span:nth-child(2){text-align:right}
+#picked .dbars .n{font-size:12.5px;color:var(--sc-mute);font-weight:400;display:block}
+#picked .stk{display:flex;flex-direction:column;gap:14px}
+#picked .stk .row b{display:block;font-size:14.5px;font-weight:600;margin:0 0 6px}
+#picked .stk .bar{display:flex;height:26px;border-radius:7px;overflow:hidden;background:#eef1f4}
+#picked .stk .bar i{display:block;height:100%;min-width:2px}
+#picked .stk .row p{margin:5px 0 0;font-size:13px;color:var(--sc-mute)}
+#picked .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sc-ink2);margin-top:14px}
+#picked .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#picked .mapw{display:flex;flex-direction:column;align-items:center;gap:10px}
+#picked .mapw svg{width:100%;max-width:520px;height:auto}
+#picked .mapw svg path.a{cursor:pointer;transition:opacity .15s}
+#picked .mapw svg path.a.hl{stroke:#1a1d21;stroke-width:6}
+#picked .cap{font-size:14px;color:var(--sc-ink2);min-height:1.5em;text-align:center;margin:0}
+#picked .ramp{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sc-mute)}
+#picked .ramp i{display:block;width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,#e7ebef,#a9c3e6,#2b5da0,#1d4580)}
+#picked{margin:0 0 30px}#picked[hidden]{display:none}#picked > h2,#list > h2{font:600 24px/1.2 var(--sc-font);letter-spacing:-.02em;margin:0 0 4px}#picked .basis{margin:0 0 14px}#picked .tops{margin:0 0 4px}#picked .stk .bar{gap:0;margin:0;flex-wrap:nowrap}#picked .pmore > .grid{margin-top:12px}#picked .note{margin:14px 0 0}
+@media (max-width:900px){#picked .grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){#picked .tops{grid-template-columns:1fr 1fr}#picked .tops div:last-child{grid-column:1/-1}#picked .tops b{font-size:24px}#picked .card{padding:18px 16px}#picked .dbars li{grid-template-columns:minmax(0,1fr) 70px 70px}}
 </style>
 </head>
 <body>
@@ -85,21 +130,24 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 </header>
 <main id="app" class="sc-main">
   <section id="list">
-    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Plans people made</p><h1>Plans people made</h1><p class="sc-lede">Endorse the ones you’d back, or open one and change it.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
-    <nav class="sc-seg ptabs" aria-label="Plans people made"><a href="/plans/" aria-current="page">Shared plans</a><a href="/community/">What people picked</a></nav>
+    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Plans people made</p><h1>Plans people made</h1><p class="sc-lede">What people choose in each simulator, and the plans they shared.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
 
     <div class="kinds sc-seg" role="radiogroup" aria-label="Which simulator" id="kinds"><button type="button" role="radio" aria-checked="true" data-k="housing">Housing</button><button type="button" role="radio" aria-checked="false" data-k="transit">Transit</button><button type="button" role="radio" aria-checked="false" data-k="budget">Budget</button><button type="button" role="radio" aria-checked="false" data-k="pensions">Pensions</button></div>
     <div class="mine" id="mine" hidden></div>
+    <div id="picked" hidden></div>
+    <h2>Shared plans</h2>
     <div class="bar">
       <div class="sc-seg" role="radiogroup" aria-label="Sort plans" id="sorts"><button type="button" role="radio" aria-checked="true" data-s="top">Most endorsed</button><button type="button" role="radio" aria-checked="false" data-s="new">Newest</button></div>
       <select id="hood" aria-label="Neighborhood"><option value="0">From anywhere</option></select>
       <span class="n" id="count"></span>
     </div>
     <div class="pgrid" id="grid"><div class="empty">Loading plans…</div></div>
+    <p class="note" style="margin-top:22px">These are choices people made in the simulators, not a poll of Chicago. Housing counts every plan someone ran, with no names; the others count shared plans.</p>
   </section>
   <section id="one" hidden></section>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
+<script src="/plans/picked.js"></script>
 <script>
 const S = window.SCPlans, $ = id => document.getElementById(id);
 let sort = "top", hood = 0, kind = "housing";
@@ -114,7 +162,7 @@ const SIMN = {housing:["the housing simulator", "/housing/", "Open the housing s
 const none = () => '<div class="empty" style="grid-column:1/-1">No ' + (kind === "housing" ? "" : kind + " ") + 'plans shared yet' + '<span id="nh"></span>. Build one in ' + SIMN[kind][0] + ' and share it ' + SIMN[kind][3] + '.<br><a class="sc-btn primary" href="' + SIMN[kind][1] + '">' + SIMN[kind][2] + '</a></div>';
 async function list(){
   const grid = $("grid"), sim = kind !== "housing";
-  $("hood").hidden = sim;
+  $("hood").hidden = sim; SCPicked.draw(kind);
   document.querySelectorAll("#kinds button").forEach(x => x.setAttribute("aria-checked", String(x.dataset.k === kind)));
   try {
     const [G, r] = await Promise.all([S.geo(), fetch(sim ? "/api/sgallery?limit=60&kind=" + kind + "&sort=" + sort : "/api/gallery?limit=60&sort=" + sort + (hood ? "&hood=" + hood : ""))]);
