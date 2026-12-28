@@ -526,6 +526,43 @@ def a_debate():
             for k in (-1, 0, 1): e = M.cyl(x + k * 1.3, 4.14, z + 1.5, .36, .2, d, verts=20, bevel=.02); e.rotation_euler = (math.pi / 2, 0, 0)
         nm = part(f"say{i}", new(b), (x, 4.6, z)); item(k="run", s=nm, a=rnd(px(x, 4.6, z)), v=rnd(vec(0, 0, 1)), K=[[0, -1.6], [.4, 0, "back"], [2.75, 0], [3.1, 1.2, "in"], [3.2, -1.6], [9.6, -1.6]], T=9.6, o=1.0 - 3.2 * q, f=[.35, 1.15])
 TOPS["debate"] = top("debate", debate, a_debate, ps=2.3, cam=mayor_cam, size=(1240, 900))
+# ---------- one subject a page (owner, Dec. 28, 2026): tools/art/tops2.py ----------
+import tops2 as T2
+def bubble(x, y, z, T=8.0, o=0, name="say"):
+    """Somebody says something: a white bubble with three dots."""
+    w, d = mat("#fdfdfb", rough=.6), mat("#17365f", rough=.6)
+    def b():
+        clay.box(x, y, z, 5.2, .7, 3.0, w, bevel=.33); q = M.box(x - .9, y, z - .45, 1.05, .6, 1.05, w, bevel=.05); q.rotation_euler = (0, math.radians(45), 0)
+        for k in (-1, 0, 1): e = M.cyl(x + k * 1.3, y - .46, z + 1.5, .36, .2, d, verts=20, bevel=.02); e.rotation_euler = (math.pi / 2, 0, 0)
+    item(k="run", s=part(name, new(b), (x, y, z)), a=rnd(px(x, y, z)), v=rnd(vec(0, 0, 1)), K=[[0, -1.6], [.4, 0, "back"], [T * .5, 0], [T * .5 + .4, 1.2, "in"], [T * .5 + .5, -1.6], [T, -1.6]], T=T, o=o, f=[.35, 1.15])
+def n_news(): walkers(-9.2, 23.2, 5, seed=2, z=.13); hop(new(lambda: T2.sheet(18.0, -3.8, 2.62, 4.2, 3.0, h=.4)), (18.0, -3.8, 2.62), up=1.0, T=7)
+def n_press(): bubble(12.6, .6, 6.6, T=7.5, o=1); walkers(-9.6, 23.2, 2, seed=1, z=.13)
+def n_learn(): bubble(-18.0, 2.6, 6.6, T=8, o=1)
+def n_about():
+    n = part("pen", T2.put_pencil(-.4, -1.6), (-.4, -1.6, .42)); item(k="run", s=n, a=rnd(px(-.4, -1.6, .42)), v=rnd(vec(1, 0)), K=[[0, -15.2], [4.6, 0, "io"], [6.4, 0], [8.2, -15.2, "io"], [9, -15.2]], T=9, o=5.4, up=px(8, 4, 20)[1])
+def n_grants():
+    for x, y, o in ((14.4, 1.4, 0), (19.6, 3.4, -1.3)): coin_top(x, y, r=2.6, k=2, T=6, o=o)
+    walkers(-9.6, 23.2, 3, seed=2, z=.13)
+def n_legal(): walkers(-9.2, 23.2, 4, seed=3, z=.13)
+def n_homes():
+    n = part("load", new(lambda: T2.homes_load(-8, 3, 15.6)), (-8, 3, 15.6)); a, b = px(-60, 4.2, 26.7), px(60, 4.2, 26.7); item(k="run", s=n, a=rnd(px(-8, 3, 15.6)), v=rnd(vec(0, 0, 1)), K=[[0, 3.4], [3.6, 0, "io"], [6, 0], [9.4, 3.4, "io"], [11.4, 3.4]], T=11.4, o=0, c=[rnd(a), rnd(b), (b[0], b[1] + 900), (a[0], a[1] + 900)])
+    walkers(-9.8, 23.2, 4, seed=2, z=.13)
+def n_zoning():
+    for f in range(4):
+        z = .3 + f * 4.1; n = part(f"g{f}", new(lambda: T2.glass_floor(f)), (0, 2, z)); t = .8 + f * .8; item(k="run", s=n, a=rnd(px(0, 2, z)), v=rnd(vec(0, 0, 1)), K=[[0, 3], [t, 3], [t + .7, 0, "out"], [9.6, 0], [10.4, 3, "in"], [11, 3]], T=11, o=6, f=[.1, 2.6], up=px(0, 9.2, 21)[1])
+    walkers(-10.4, 23.2, 4, seed=4, z=.13)
+def n_affordable(): hop(new(lambda: T2.key(-19, -8.6, .14, .92)), (-19, -8.6, .14), up=1.6, T=6.5); walkers(-6.6, 23.2, 3, seed=2, z=.13)
+def n_rents():
+    n = part("p9", new(lambda: clay.person(-8.2, 4.0, "star", z=.63)), (-8.2, 4.0, .63)); item(k="run", s=n, a=rnd(px(-8.2, 4.0, .63)), v=rnd(vec(1, 0)), K=[[0, -5.4], [3.4, 2.4], [6, 2.4], [9.4, -5.4], [11, -5.4]], T=11, o=4, b=[1.9, 2.0]); walkers(-4.4, 23.2, 3, seed=5, z=.13)
+def n_streets():
+    X = 23.8; walkers(10.4, X, 3, seed=2, z=.2); lane(6.5, .09, X, [part("bk0", new(lambda: T2.bike(0, 6.5)), (0, 6.5, .09)), part("bk1", new(lambda: T2.bike(0, 6.5, col="navy", rider="#2e9d57")), (0, 6.5, .09))], 9, 3, pad=6)
+    lane(1.9, .05, X, buspart(1.9), 12, 1, stop=6, dwell=3, pad=9, off=6); lane(-6.4, .05, X, carparts(-6.4, (2, 4, 1)), 8, 3); front(-6.4, "fgs", lo=.6)
+def n_capital():
+    lane(5.4, 6.4, 23.4, [part("jet", new(lambda: T2.plane(0, 5.4, 6.4)), (0, 5.4, 6.4), None)], 10, 1, stop=8, dwell=2.4, h=9, pad=12, near=9.4); front(5.4, "fgj", lo=1.2)
+def t2(name, fn, act, ps=2.3, catch=-1.25, size=(1240, 900), extra=None): return top(name, T2.S[fn], act, ps=ps, cam=mayor_cam, catch=catch, size=size)
+NEW = {"news": ("news", n_news), "press": ("press", n_press), "learn_head": ("learn", n_learn), "about": ("about", n_about), "grants": ("grants", n_grants), "legal": ("legal", n_legal), "progress/homes": ("homes", n_homes), "progress/zoning": ("zoning", n_zoning),
+       "progress/affordable": ("affordable", n_affordable), "progress/rents": ("rents", n_rents), "progress/streets": ("streets", n_streets), "progress/capital": ("capital", n_capital)}
+TOPS.update({k: t2(k.split("/")[-1], f, a, ps=1.5 if f == "streets" else 2.3, catch=-8.4 if f == "capital" else -1.25) for k, (f, a) in NEW.items()})
 def frames(sets, c, T, order=None, pre="q", samples=20):
     """Hand-made frames: each set is a list of objects, drawn one after another at the same spot."""
     N = []; q = px(*c); al = {o for S in sets for o in S}

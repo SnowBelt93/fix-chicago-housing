@@ -127,6 +127,8 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 @media (max-width:980px){.stops,.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}.hs .stp:last-child.shut{grid-column:1/-1}}
 @media (max-width:980px){.stp:last-child:nth-child(odd).shut{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center}.stp:last-child:nth-child(odd).shut h2{margin-top:0 !important}}@media (max-width:620px){.lhead{margin:2px 0 18px}.ln{margin-bottom:26px}.lnh{font-size:21px;margin-bottom:12px}.stops,.tr .stops{gap:10px}.stp.shut{padding:12px 12px 14px}.stp.shut h2,.tr .stp.shut h2{font-size:16px;margin-top:10px}.stp.shut .art{aspect-ratio:1.6}.stp:not(.shut){padding:18px 16px}.stp:not(.shut) h2{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.stp.shut{transition:none}.stp.shut:hover{transform:none}}
+.tried{display:grid;gap:7px;margin:0 0 16px;font-size:16px;font-weight:600;max-width:420px}.tried[hidden]{display:none}.tried > i{display:block;height:8px;border-radius:9px;background:#fff;overflow:hidden}.tried i i{display:block;height:100%;border-radius:9px;background:var(--sc-navy);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.stp{position:relative}.stp.did.shut::after{content:"✓";position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sc-navy);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--sc-font);z-index:3;pointer-events:none}
 </style>
 </head>
 <body>
@@ -360,6 +362,12 @@ document.querySelectorAll(".stp").forEach(t => {
   const set = (on, go) => { t.classList.toggle("shut", !on); b.setAttribute("aria-expanded", String(on)); box.hidden = !on; if (on && go) setTimeout(() => t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}), 30); };
   t.open_ = go => set(true, go); b.onclick = () => set(t.classList.contains("shut"), true); set(false);
 });
+/* the ones you've tried: a check on the card and a count at the top, kept in this browser */
+(() => { const T = [...document.querySelectorAll(".stp")], ids = T.map(t => t.id); let got = []; try { got = (JSON.parse(localStorage.getItem("sc-learn")) || []).filter(x => ids.includes(x)); } catch (e) {}
+  const bar = document.createElement("p"); bar.className = "tried"; bar.hidden = true; bar.innerHTML = '<span></span><i aria-hidden="true"><i></i></i>'; document.querySelector(".ln").before(bar);
+  const show = () => { T.forEach(t => t.classList.toggle("did", got.includes(t.id))); bar.hidden = !got.length; bar.firstChild.textContent = got.length === T.length ? "You’ve tried all " + T.length : got.length + " of " + T.length + " tried"; bar.querySelector("i i").style.width = 100 * got.length / T.length + "%"; };
+  const did = t => { if (got.includes(t.id)) return; got.push(t.id); try { localStorage.setItem("sc-learn", JSON.stringify(got)); } catch (e) {} show(); };
+  T.forEach(t => { const p = t.querySelector(".play"); if (p) ["click", "input"].forEach(k => p.addEventListener(k, e => { if (e.isTrusted && e.target.closest("button,input,select,a")) did(t); })); else t.addEventListener("click", () => did(t)); }); show(); })();
 const openHash = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && t.open_) t.open_(true); };
 addEventListener("hashchange", openHash); openHash();
 </script>

@@ -26,6 +26,18 @@ import datetime
 thr = datetime.date.fromisoformat(D['through']); MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
 through = f'{MON[thr.month - 1]} {thr.day}, {thr.year}'
 opts = ''.join(f'<option>{a}</option>' for a in sorted(k for k, v in A.items() if v['all']))
+# two real blocks, 2013 and today (pictures and counts from tools/art/block.py; run it again if the lots change)
+BK = json.load(open(os.path.join(ROOT, 'stories', 'two-flats', 'blocks.json')))
+def said(b):
+    k, t = b['flats'], []
+    if b['empty']: t.append(f'All {k} lots are empty.' if b['empty'] == k else f'{b["empty"]} lots are empty.')
+    if b['house']: t.append(f'{b["house"]} lots now hold one house each.')
+    return f'<b>{k} small flats came down here.</b> ' + ' '.join(t)
+REAL = ('<div class="bks" id="bks"><div class="sc-seg" role="group" aria-label="Pick a block">' + ''.join(f'<button type="button" aria-pressed="{str(i == 0).lower()}" data-k="{b["id"]}">{b["name"]}</button>' for i, b in enumerate(BK)) + '</div>'
+        '<div class="bkw" style="--x:50%"><img class="nw" src="/shape/art/stories/block-' + BK[0]['id'] + '-now.webp" width="1600" height="896" alt="The same block today"><div class="th"><img src="/shape/art/stories/block-' + BK[0]['id'] + '-then.webp" width="1600" height="896" alt="A Chicago block in 2013, with the small flats that later came down in brick red"></div>'
+        '<span class="yl">2013</span><span class="yr_">Today</span><input type="range" min="0" max="100" value="50" aria-label="Slide between 2013 and today"></div>'
+        + ''.join(f'<p class="bkc" data-k="{b["id"]}"{"" if i == 0 else " hidden"}>{said(b)} <span>{b["where"]}</span></p>' for i, b in enumerate(BK))
+        + '<p class="bkk"><span><i style="background:#b8694c"></i>Small flat, since torn down</span><span><i style="background:#c8354a"></i>One house</span><span><i style="background:#e09a2b"></i>Empty lot</span></p></div>')
 HTML = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -47,9 +59,9 @@ HTML = f'''<!doctype html>
 <h1>What happened to Chicago’s two-flats?</h1>
 <p class="sc-lede">From 2013 to {D['last']}, Chicago tore down {f(n)} two-, three- and four-flats. We checked what stands on every lot now. {SAY}</p>
 <p class="sc-updated">A Shape Chicago analysis · permits through {through}</p></div>
-<div class="exp" id="exp"><img src="/shape/art/stories/tf_before.webp" class="on" alt="A two-flat between its neighbors on a Chicago block" width="1600" height="860"><img data-src="/shape/art/stories/tf_empty.webp" alt="The same block with an empty lot where the two-flat stood"><img data-src="/shape/art/stories/tf_house.webp" alt="The same block with one large new house where the two-flat stood"><img data-src="/shape/art/stories/tf_more.webp" alt="The same block with a new apartment building where the two-flat stood"></div></div>
+{REAL}</div>
 
-<section class="ex" aria-label="What replaced them">
+<section class="ex card pad" aria-label="What replaced them"><div class="hd"><h2>What replaced them</h2></div><div class="exp" id="exp"><img src="/shape/art/stories/tf_before.webp" class="on" alt="A two-flat between its neighbors on a Chicago block" width="1600" height="860"><img data-src="/shape/art/stories/tf_empty.webp" alt="The same block with an empty lot where the two-flat stood"><img data-src="/shape/art/stories/tf_house.webp" alt="The same block with one large new house where the two-flat stood"><img data-src="/shape/art/stories/tf_more.webp" alt="The same block with a new apartment building where the two-flat stood"></div>
 <div class="exb" role="group" aria-label="See each outcome"><button type="button" aria-pressed="true"><b>Before</b><span>A two-flat</span></button><button type="button" aria-pressed="false" class="c0"><b>{pc(S[0], n)}%</b><span>Empty lot</span></button><button type="button" aria-pressed="false" class="c1"><b>{pc(S[1], n)}%</b><span>One house</span></button><button type="button" aria-pressed="false" class="c2"><b>{pc(S[2], n)}%</b><span>As many homes or more</span></button></div>
 <p class="fine">The other {pc(S[3], n)}% became something else, like a shop, part of a rail yard or a building with fewer homes.</p>
 </section>

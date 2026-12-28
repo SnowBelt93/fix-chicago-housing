@@ -116,6 +116,7 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
 .lnkbtn{font:inherit;font-size:13.5px;font-weight:600;color:var(--sc-navy);padding:8px 12px;border-radius:16px;background:#eef3fa;border:0;cursor:pointer}
 .fine{font-size:12px;line-height:1.5;color:var(--sc-mute);margin:16px 0 0}
 .fine a{color:var(--sc-mute)}
+.exl{background:#eef4fb;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}.exl b{font-weight:600;display:block;margin-bottom:9px}.exl .chips{display:flex;flex-wrap:wrap;gap:6px}@media print{.exl{display:none}}
 .empty .tryrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .empty .tryrow button{font:inherit;font-size:13px;padding:6px 11px;border-radius:14px;border:1px solid var(--sc-line2);background:#fff;cursor:pointer;color:var(--sc-ink2)}
 .empty .tryrow button:hover{background:var(--sc-seg)}
@@ -136,7 +137,8 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
   .panel.fresh .lede{display:block;font-size:14px}
   .sc-fan{display:none}
   .zkey,.zkey.show{display:none}
-  .panel:not(.fresh) h1{display:none}
+  .panel:not(.fresh):not(.ex) h1{display:none}
+  .panel.ex .lede{display:block;font-size:14px}
   .grab{display:block;width:40px;height:5px;border-radius:3px;background:var(--sc-line2);margin:8px auto 0;border:0;padding:0}
 }
 .grab{display:none}
@@ -167,8 +169,7 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
   </div>
   <div class="scroll" id="out">
     <div class="empty">
-      <p class="hint">Or try one:</p>
-      <div class="tryrow" id="tryrow"></div>
+      <p class="hint">Loading…</p>
     </div>
   </div>
   <p class="sc-fanline" style="margin:0;padding:6px 16px 8px">Not affiliated with the City of Chicago.</p>
@@ -374,12 +375,15 @@ async function pickAt(lon, lat, fromTap){
 }
 function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
 function title(s){ return (s || "").toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(N|S|E|W)\b/gi, c => c.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (m, a, b) => a + b.toLowerCase()); }
-let LTAB = "over";
+let LTAB = "over", EX = "";
+const tries = [["A three-flat in Avondale", -87.71582, 41.93989], ["A Lake View house", -87.65983, 41.94138], ["A Bronzeville two-flat", -87.61965, 41.82945], ["A shop on Milwaukee Ave", -87.678, 41.91992]];
+const example = i => { EX = tries[i][0]; return pickAt(tries[i][1], tries[i][2], false); };
 function show(T, k, fly){
   const p = T.p[k], [x0, y0] = corner(T.ix, T.iy), lon = x0 + p[1] / 1e6, lat = y0 + p[2] / 1e6;
   const [pin, , , cls, land, apts, yr, bsf, bi, zi, ward, condo, addr] = p;
   const B = bi >= 0 ? T.b[bi] : null, zc = zi >= 0 ? T.zn[zi] : null, I = zoneInfo(zc);
-  if (window.scSetAddr) scSetAddr(addr ? title(addr) : $("q").value);
+  const ex = EX; EX = ""; $("panel").classList.toggle("ex", !!ex);   // an example shown before anyone types: it isn't their address, so nothing is remembered
+  if (window.scSetAddr && !ex) scSetAddr(addr ? title(addr) : $("q").value);
   // lot: the Assessor's land area, else estimated from the building, else a standard lot
   let lot = land, lotNote = "Cook County Assessor";
   let lotEst = false;
@@ -400,7 +404,7 @@ function show(T, k, fly){
   const tilt = map.getPitch() < 20 ? {pitch:55, bearing:-25} : {};
   if (fly) map.easeTo({center:[lon, lat], zoom:Math.max(map.getZoom(), 17.6), ...tilt, duration:matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 800, padding:padFor()});
   else map.jumpTo({center:[lon, lat], zoom:17.6, ...tilt, padding:padFor()});
-  try { history.replaceState(null, "", "#" + lon.toFixed(5) + "," + lat.toFixed(5)); } catch (e){}
+  if (!ex) try { history.replaceState(null, "", "#" + lon.toFixed(5) + "," + lat.toFixed(5)); } catch (e){}
   $("panel").classList.remove("fresh", "min"); $("hint").textContent = "";
   // verdict
   let verdict = "";
@@ -427,6 +431,7 @@ function show(T, k, fly){
   draw3d(T, B, stories, I, lot, lon, lat);
   $("out").innerHTML = `<div class="res">
     <div class="ponly"><b>Shape Chicago · What can I build on my lot?</b> Printed ${new Date().toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"})} · ${esc(location.origin + "/lot/" + location.hash)} · Not affiliated with the City of Chicago. A quick check, not legal advice.</div>
+    ${ex ? `<div class="exl"><b>An example. Type your address above, or see:</b><div class="chips">${tries.map((t, i) => t[0] === ex ? "" : `<button type="button" class="chip" data-ex="${i}">${t[0]}</button>`).join("")}</div></div>` : ""}
     <p class="addr">${esc(addrTxt)}</p>
     <p class="sub">${ward ? "Ward " + ward + " · " : ""}${esc(clsName(cls))}</p>
     <div class="ltabs sc-seg" role="tablist" aria-label="About this lot"><button type="button" role="tab" data-s="over">Overview</button><button type="button" role="tab" data-s="build">Build</button><button type="button" role="tab" data-s="price">Prices</button><button type="button" role="tab" data-s="biz">Shops</button><button type="button" role="tab" data-s="next">Next</button></div>
@@ -699,9 +704,6 @@ function enterPick(){
 /* ---------- start ---------- */
 (async function(){
   await initMap();
-  const tries = [["A three-flat in Avondale", -87.71582, 41.93989], ["A Lake View house", -87.65983, 41.94138], ["A Bronzeville two-flat", -87.61965, 41.82945], ["A shop on Milwaukee Ave", -87.678, 41.91992]];
-  $("tryrow").innerHTML = tries.map((t, i) => `<button data-i="${i}">${t[0]}</button>`).join("");
-  $("tryrow").querySelectorAll("button").forEach(b => b.onclick = () => { const t = tries[+b.dataset.i]; pickAt(t[1], t[2], false); });
   let tm = 0;
   $("q").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(suggest, 120); });
   $("q").addEventListener("focus", loadStreets, {once:true});
@@ -717,6 +719,7 @@ function enterPick(){
     $("hint").textContent = "Finding you…";
     navigator.geolocation.getCurrentPosition(p => pickAt(p.coords.longitude, p.coords.latitude, false), () => { $("hint").textContent = "Location is off. Type an address instead."; }, {timeout:10000});
   };
+  $("out").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) example(+b.dataset.ex); });
   $("grab").onclick = () => $("panel").classList.toggle("min");
   loadStreets().then(L => { if (!L.length){ $("q").placeholder = "Address search is coming; tap the map"; } });
   const h = location.hash.match(/^#(-?\d+\.\d+),(-?\d+\.\d+)/);
@@ -724,6 +727,7 @@ function enterPick(){
   const q0 = new URLSearchParams(location.search).get("q");   // from the home page's address box: /lot/?q=2150 N Milwaukee
   let qa = q0; if (!qa && !h) try { qa = localStorage.getItem("sc-addr"); } catch(e){}
   if (qa && !h){ $("q").value = qa; await suggest(); enterPick(); }
+  if (!qa && !h) await example(0);
 })();
 </script>
 <script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("lot", {title:"What can I build on my lot?", body:"<p>Type any Chicago address or tap a lot. See its zoning, how many homes the rules allow, whether today’s building could even be built today, and what it would take to build more.</p>", art:"/shape/art/lot.webp"}));</script>

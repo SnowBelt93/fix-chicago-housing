@@ -9,6 +9,14 @@
   btns.forEach((b, k) => b.addEventListener("click", () => { clearInterval(tour); show(k); }));
   if (!RM && "IntersectionObserver" in window) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); let k = 0; tour = setInterval(() => { k++; if (k > 4) return clearInterval(tour); show(k % 4 || (k === 4 ? 1 : 0)); if (k === 4) clearInterval(tour); }, 2600); }, {threshold: .6}).observe($("exp"));
 
+  /* ---- a real block, 2013 and today: drag the line; it slides once by itself so people see that it moves ---- */
+  (() => { const b = document.getElementById("bks"); if (!b) return; const w = b.querySelector(".bkw"), r = w.querySelector("input"), nw = w.querySelector(".nw"), th = w.querySelector(".th img"); let raf = 0, own = false; const set = v => { r.value = v; w.style.setProperty("--x", v + "%"); };
+    r.addEventListener("input", () => { own = true; cancelAnimationFrame(raf); set(r.value); });
+    const sweep = () => { if (RM || own) return set(50); const t0 = performance.now(), f = t => { if (own) return; const u = Math.min(1, (t - t0) / 3200), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; set(u < 1 ? 100 - e * 62 : 38); if (u < 1) raf = requestAnimationFrame(f); }; set(100); raf = requestAnimationFrame(f); };
+    b.querySelectorAll(".sc-seg button").forEach(x => x.addEventListener("click", async () => { const k = x.dataset.k; b.querySelectorAll(".sc-seg button").forEach(y => y.setAttribute("aria-pressed", String(y === x))); b.querySelectorAll(".bkc").forEach(c => c.hidden = c.dataset.k !== k);
+      const u = t => "/shape/art/stories/block-" + k + "-" + t + ".webp", I = ["now", "then"].map(t => { const i = new Image(); i.src = u(t); return i.decode().catch(() => {}); }); await Promise.all(I); nw.src = u("now"); th.src = u("then"); own = false; cancelAnimationFrame(raf); sweep(); }));
+    if ("IntersectionObserver" in window) new IntersectionObserver((e, o) => { if (e[0].isIntersecting){ o.disconnect(); sweep(); } }, {threshold: .5}).observe(w); })();
+
   const J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
   let D, L, M; try { [D, L, M] = await Promise.all([J("data.json"), J("lots.json"), J("/meta.json")]); } catch (e){ $("info").innerHTML = "<p>The map data didn’t load. Refresh to try again.</p>"; return; }
   const LAB = ["Empty lot", "One house", "As many homes or more", "Something else"], COL = ["#e09a2b", "#c8354a", "#2b5da0", "#8a97a6"], KIND = {2: "two-flat", 3: "three-flat", 4: "four-flat"};
