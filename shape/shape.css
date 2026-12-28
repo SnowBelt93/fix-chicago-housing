@@ -25,7 +25,7 @@
 .sc-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--sc-ink);text-decoration:none;white-space:nowrap}
 .sc-brand svg{width:22px;height:22px;flex:none}
 .sc-nav{display:flex;gap:4px;padding:4px;background:var(--sc-seg);border-radius:20px;font-size:14px}
-.sc-nav a{padding:7px 14px;border-radius:16px;color:var(--sc-mute);text-decoration:none;white-space:nowrap}
+.sc-nav a{padding:7px 12px;border-radius:16px;color:var(--sc-mute);text-decoration:none;white-space:nowrap}
 .sc-nav a[aria-current="page"]{background:#fff;color:var(--sc-ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .sc-head .sc-r{display:flex;align-items:center;gap:8px}
 .sc-fan{font-size:12px;color:var(--sc-faint);margin-right:6px;white-space:nowrap}
@@ -167,7 +167,7 @@ dialog.sc-intro{width:min(520px,calc(100vw - 32px));padding:0;overflow:hidden}
 .sc-intro-go{display:flex;justify-content:flex-end;margin-top:14px}
 /* Simulators menu in the header (v61): Housing, Transit, Budget, Pensions, Your lot */
 .sc-sims{display:flex}
-.sc-simbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:0;border-radius:16px;background:transparent;color:var(--sc-mute);font:inherit;white-space:nowrap;cursor:pointer}
+.sc-simbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:0;border-radius:16px;background:transparent;color:var(--sc-mute);font:inherit;white-space:nowrap;cursor:pointer}
 .sc-simbtn svg{width:10px;height:6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 .sc-simbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .sc-simbtn[aria-current="page"]{background:#fff;color:var(--sc-ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -296,7 +296,7 @@ body.sc-gray{background:var(--sc-page)}
 @media (max-width:1180px){ .sc-fanline{display:block} }
 /* touch targets: nav pills 36 px; on touch screens option pills and buttons are at least 40 px tall, footer links sit in 44 px rows,
    and the small (i) keeps its size but answers taps within a 44 px square */
-.sc-nav > a,.sc-simbtn{min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center}
+.sc-nav > a,.sc-simbtn{min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
 .sc-nav > a .sc-nl{white-space:pre}   /* keeps the space in "Permit tracker" now that the pill is a flex box */
 @media (pointer:coarse){
   .ib{position:relative}
@@ -345,6 +345,7 @@ dialog.sc-menu .sc-menu-g a{display:flex;align-items:center;min-height:44px;padd
 dialog.sc-menu .sc-menu-g a.alt{margin-top:6px;border-top:1px solid var(--sc-line);border-radius:0 0 10px 10px}
 dialog.sc-menu .sc-menu-g a[aria-current="page"]{background:var(--sc-navy);color:#fff;font-weight:600;border-radius:10px}
 dialog.sc-menu .sc-menu-g a:not([aria-current]):hover{background:var(--sc-chip)}
+.sc-menu-race{margin-top:8px}dialog.sc-menu .sc-menu-race a{font-weight:600}
 .sc-menu-more{margin:14px 0 24px;border-top:1px solid var(--sc-line);padding-top:10px}
 @media (max-width:640px){ .sc-head .sc-nav{display:none !important} .sc-menubtn{display:inline-flex} .sc-head .sc-l{flex:1;min-width:0} .sc-head .sc-brand span{display:inline;font-size:17px} }
 @media (max-width:374px){ .sc-head .sc-r{gap:6px} .sc-head .sc-r .sc-menubtn{padding:0 11px} .sc-head .sc-r .sc-btn{padding:0 10px} }   /* small phones: room for the name beside Sources and Menu */
@@ -394,6 +395,7 @@ html.sc-zh body{word-break:normal;line-break:strict}
 @media (max-width:760px){.sc-pghead{grid-template-columns:minmax(0,1fr);gap:4px}.sc-pghead .sc-pgart{order:-1;max-height:140px;width:auto;max-width:100%;justify-self:start}}
 @media print{.sc-pghead{display:block}.sc-pghead .sc-pgart{display:none}}
 .sc-head.sc-tight .sc-brand span{display:none}
+.sc-ns{display:none}.sc-head.sc-short .sc-race .sc-nl{display:none}.sc-head.sc-short .sc-race .sc-ns{display:inline}
 
 /* the name is ink on every page (some pages color every link navy) */
 a.sc-brand,a.sc-brand:visited,a.sc-brand:hover{color:var(--sc-ink) !important;text-decoration:none !important}
@@ -732,6 +734,9 @@ html body footer.sc-foot .sc-fextra{border-color:#33557f !important}
 }
 @media (min-width:861px) and (max-width:990px){ .sc-head.sc-tight .sc-nav > a,.sc-head.sc-tight .sc-simbtn{padding-inline:7px !important;font-size:13px !important} }
 @media (min-width:861px){ .sc-head.sc-snug .sc-nav > a,.sc-head.sc-snug .sc-simbtn{padding-inline:7px !important;font-size:13px !important} }
+@media (min-width:641px){ .sc-head.sc-slim{gap:8px} .sc-head.sc-slim .sc-nav > a,.sc-head.sc-slim .sc-simbtn{padding-inline:5px !important;font-size:13px !important;letter-spacing:-.01em} .sc-head.sc-slim .sc-simbtn{gap:4px} .sc-head.sc-slim .sc-r{gap:5px} .sc-head.sc-slim :is(.sc-r,.sc-ghost) .sc-btn{padding-inline:10px !important} }
+
+@media (min-width:641px) and (max-width:800px){ .sc-head.sc-slim .sc-fbbtn{display:none} }   /* the smallest iPad: feedback is in the footer */
 
 /* STORY STEPS outside Progress (Dec. 25, 2026): the finding on the left, its picture or list on the right (Progress has the same in tools/progress/story.py) */
 html body main .sc-beat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 48px;align-items:start}

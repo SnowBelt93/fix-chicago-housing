@@ -123,6 +123,13 @@ addEventListener("DOMContentLoaded", () => {
     const n = document.querySelector(".sc-nav"); n && n.addEventListener("scroll", again, {passive:true});
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); })();
+/* Race for mayor has its own tab until the runoff; after that day it goes back to the end of the Progress menu. */
+(function(){
+  function f(){
+    const a = document.querySelector(".sc-nav > a.sc-race"); if (!a) return; const now = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Chicago"}).format(new Date()); if (now <= a.dataset.off) return;
+    const m = [...document.querySelectorAll(".sc-nav .sc-sims")].find(g => g.querySelector('a[href="/progress/"]')); a.className = ""; a.textContent = a.querySelector(".sc-nl").textContent; if (m){ if (a.getAttribute("aria-current")) m.querySelector(".sc-simbtn").setAttribute("aria-current", "page"); m.querySelector(".sc-simmenu").appendChild(a); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); })();
 /* Phones: one Menu button instead of the tab bar. The sheet is built from the same nav markup (tools/site/nav.py). */
 (function(){
   function f(){
@@ -132,11 +139,13 @@ addEventListener("DOMContentLoaded", () => {
     (head.querySelector(".sc-r") || head).appendChild(btn);
     const dlg = document.createElement("dialog"); dlg.className = "sc-menu"; dlg.setAttribute("aria-label", "Pages");
     let html = '<div class="sc-menu-top"><b>Shape Chicago</b><button type="button" class="sc-btn" data-close>Close</button></div>';
+    const item = a => '<a href="' + a.getAttribute("href") + '"' + (a.getAttribute("aria-current") ? ' aria-current="page"' : "") + '>' + (a.querySelector(".sc-nl") || a).textContent + '</a>', race = nav.querySelector(":scope > a.sc-race");
+    if (race) html += '<div class="sc-menu-g sc-menu-race">' + item(race) + '</div>';
     nav.querySelectorAll(".sc-sims").forEach(g => {
       const t = g.querySelector(".sc-simhd"); html += '<h2>' + (t ? t.textContent : "") + '</h2><div class="sc-menu-g">';
       g.querySelectorAll(".sc-simmenu a").forEach(a => { html += '<a href="' + a.getAttribute("href") + '"' + (a.classList.contains("sc-simalt") ? ' class="alt"' : "") + (a.getAttribute("aria-current") ? ' aria-current="page"' : "") + '>' + a.textContent + '</a>'; });
       html += '</div>'; });
-    html += '<div class="sc-menu-g sc-menu-more">'; nav.querySelectorAll(":scope > a").forEach(a => { html += '<a href="' + a.getAttribute("href") + '"' + (a.getAttribute("aria-current") ? ' aria-current="page"' : "") + '>' + a.textContent + '</a>'; }); html += '</div>';
+    html += '<div class="sc-menu-g sc-menu-more">'; nav.querySelectorAll(":scope > a:not(.sc-race)").forEach(a => { html += item(a); }); html += '</div>';
     // language and feedback live here on phones, so the header keeps the name and one Menu button
     const LN = [["en", "English"], ["es", "Español"], ["zh", "中文"], ["pl", "Polski"]], cur = window.scLang || "en";
     html += '<div class="sc-menu-foot"><div class="sc-menu-lang" role="group" aria-label="Language">' + LN.map(([k, n]) => '<button type="button" translate="no" data-lang="' + k + '"' + (k === cur ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + n + '</button>').join("") + '</div><button type="button" class="sc-btn sc-menu-fb">Send feedback</button></div>';
@@ -513,9 +522,9 @@ window.scMap = {
 /* The brand is only a star on narrow headers, so it carries its name for screen readers too. */
 document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("aria-label", "Shape Chicago"));
 /* What the header drops when it runs out of room, always in the same order: first the "Not affiliated…" line (html.sc-nofan; the
-   footer's or the tool's own copy, .sc-fanline, says it instead), then the words "Shape Chicago" (class sc-tight, only the star
-   stays), then some air around the tabs (sc-snug). The page tabs are never cut off.
-   The last two are decided the same way on every page: each one leaves room for the fullest header on the site (Housing and Transit
+   footer's or the tool's own copy, .sc-fanline, says it instead), then "Race for mayor" becomes "Mayor" (sc-short), then the words
+   "Shape Chicago" (class sc-tight, only the star stays), then some air around the tabs (sc-snug) and the buttons (sc-slim, an upright iPad). The page tabs are never cut off.
+   The last three are decided the same way on every page: each one leaves room for the fullest header on the site (Housing and Transit
    also have Sources and Share), so at any one width the name and the tabs look the same everywhere. */
 (function(){
   function fit(){
@@ -524,13 +533,15 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
       const b = h.querySelector(".sc-brand"), r = h.querySelector(".sc-r"), n = h.querySelector(".sc-nav"), fan = h.querySelector(".sc-fan"); if (!b || !r) return;
       let g = h.querySelector(".sc-ghost");
       if (!g && !h.querySelector(".sc-share")){ g = document.createElement("div"); g.className = "sc-ghost"; g.setAttribute("aria-hidden", "true"); g.innerHTML = '<span class="sc-btn">Sources</span><span class="sc-btn sc-share">Share</span>'; h.append(g); }
-      H.classList.remove("sc-nofan"); h.classList.remove("sc-tight", "sc-snug");
+      H.classList.remove("sc-nofan"); h.classList.remove("sc-short", "sc-tight", "sc-snug", "sc-slim");
       if (!n || !n.offsetWidth) return;   // phones: the star, the name and Menu always fit
       H.classList.add("sc-nofan");
       const s = getComputedStyle(h), room = h.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - 12 - r.offsetWidth - (g ? g.offsetWidth + 8 : 0);
       const full = () => b.offsetWidth + parseFloat(getComputedStyle(b.parentNode).columnGap || 0) + Math.max(n.scrollWidth, n.offsetWidth) > room + 1;
+      if (full()) h.classList.add("sc-short");
       if (full()) h.classList.add("sc-tight");
       if (full()) h.classList.add("sc-snug");
+      if (full()) h.classList.add("sc-slim");
       if (!fan || h.classList.contains("sc-tight")) return;
       H.classList.remove("sc-nofan");
       if (b.getBoundingClientRect().right > r.getBoundingClientRect().left - 6 || n.scrollWidth > n.clientWidth + 2) H.classList.add("sc-nofan");

@@ -2,7 +2,7 @@
 <nav class="sc-nav"> in every page (with the right item marked as the current page), and tools/progress/build.py
 imports nav_for() for the pages it writes. Phones get a single Menu button built from this same markup (shape/shape.js).
 
-Top bar: Simulators ▾, Your address ▾, Progress ▾, Your ward, News, Learn (owner, Nov. 12, 2026).
+Top bar: Simulators ▾, Your address ▾, Progress ▾, Race for mayor (until the runoff), Stories, Your ward, News, Learn.
 Every button keeps its own name on every page, so the tabs never move (owner, Dec. 27, 2026).
 """
 import os, re, sys
@@ -14,7 +14,9 @@ ADDR = [('/lot/', 'Zoning and rules'), ('/grants/', 'Grants and help')]   # the 
 PROG = [('/progress/', 'Overview'), ('/progress/projects/', 'Big projects'), ('/progress/homes/', 'Homes'), ('/progress/zoning/', 'Zoning'), ('/progress/affordable/', 'Affordable'),
         ('/progress/rents/', 'Rents and prices'), ('/progress/transit/', 'Transit'), ('/progress/streets/', 'Streets'),
         ('/progress/capital/', 'City money'),
-        None, ('/progress/springfield/', 'In Springfield'), ('/progress/decisions/', 'Decisions coming up'), ('/mayor/', 'Race for mayor')]
+        None, ('/progress/springfield/', 'In Springfield'), ('/progress/decisions/', 'Decisions coming up')]
+# until the runoff the race has its own tab (owner, Dec. 28, 2026); after that day shape.js moves it to the end of the Progress menu
+RACE = ('/mayor/', 'Race for mayor', '2027-04-06')
 TOP = [('/stories/', 'Stories'), ('/wards/', 'Your ward'), ('/news/', 'News'), ('/learn/', 'Learn')]
 
 # pages that sit under another item: they light up that item
@@ -26,6 +28,7 @@ def current(path):
     path = ALIAS.get(path, path)
     if path.startswith('/progress/decisions/'): path = '/progress/decisions/'
     if path.startswith('/stories/'): path = '/stories/'
+    if path.startswith('/mayor/'): path = '/mayor/'
     return path
 
 def menu(title, items, cur):
@@ -43,7 +46,7 @@ def nav_for(path):
     cur = current(path)
     top = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h == cur else '') + f'>{n}</a>' for h, n in TOP)
     return ('<nav class="sc-nav" aria-label="Shape Chicago tools">' + menu('Simulators', SIMS, cur) + menu('Your address', ADDR, cur) + menu('Progress', PROG, cur)
-            + top + '</nav>')
+            + f'<a href="{RACE[0]}" class="sc-race" data-off="{RACE[2]}"' + (' aria-current="page"' if cur == RACE[0] else '') + f'><span class="sc-nl">{RACE[1]}</span><span class="sc-ns" aria-hidden="true">Mayor</span></a>' + top + '</nav>')
 
 NAV_RE = re.compile(r'<nav class="sc-nav" aria-label="Shape Chicago tools">.*?</nav>', re.S)
 

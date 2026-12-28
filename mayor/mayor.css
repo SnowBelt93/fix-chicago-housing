@@ -119,3 +119,12 @@
 .my .dl{color:var(--sc-navy)} .my .dl.soon{color:var(--sc-hard)}   /* a date turns red three days out, here and on every other page */
 .my .vf #vg{margin-top:8px}
 @media (min-width:481px) and (max-width:860px){.my .po .ask{display:flex}}
+
+/* the section links stay under the header as you scroll */
+.my #all > .mj{position:sticky;top:calc(var(--sc-head) + 8px);z-index:4;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none;background:#fff;border:1px solid var(--sc-line);border-radius:24px;padding:4px;box-shadow:0 4px 14px rgba(20,40,70,.1);width:max-content;max-width:100%;margin:0 0 20px}
+.my #all > .mj::-webkit-scrollbar{display:none} .my #all > .mj a{white-space:nowrap;flex:none;font-size:15px;padding:8px 14px;border-radius:20px} .my #all > .mj a:hover{text-decoration:none;background:#eef4fb} .my #all > .mj a[aria-current]{background:var(--sc-navy);color:#fff}
+.my #all .h14{scroll-margin-top:calc(var(--sc-head) + 72px)}
+/* one row of controls; the filters wait behind a button */
+.my .fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px} .my #fo svg{width:18px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;margin-right:8px} .my #fo{display:inline-flex;align-items:center} html body .my #fo.on{background:#e4eefa !important;border-color:var(--sc-navy) !important;color:var(--sc-navy) !important}
+.my .fpan{background:#f2f6fa;border-radius:16px;padding:14px 16px 16px;margin:0 0 16px} .my .fpan h3{font-size:14.5px;font-weight:600;margin:0 0 8px} .my .fpan > div + h3,.my #ffw h3{margin-top:14px} .my .fpan .fk{margin:0}
+@media (max-width:640px){.my .fbar #fo{width:100%;justify-content:center}}

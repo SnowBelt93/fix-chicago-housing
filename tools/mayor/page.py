@@ -38,10 +38,11 @@ OUT_ = [o[1] for o in F['orgs'] if firm(o)]; F['orgs'] = [o for o in F['orgs'] i
 HALL = json.load(open(os.path.join(os.path.dirname(FN), 'cityhall.json'))); HF = hall.facts(HALL, {o[1] for o in F['orgs']})
 mo_ = 'Jan. Feb. March April May June July Aug. Sept. Oct. Nov. Dec.'.split(); dd = lambda d: f"{mo_[int(d[5:7]) - 1]} {int(d[8:])}, {d[:4]}"; short = lambda d: f"{mo_[int(d[5:7]) - 1]} {int(d[8:])}"
 CA = F.get('cash') or {}; CA = CA if all(CA.get(k) for k in N) else None      # what each campaign has spent, has left and owes, from the quarterly reports
-FUND = f"""<section class="mc" id="gave"><div class="fk" id="fk" role="group" aria-label="Kind of money"></div>
+FUND = f"""<section class="mc" id="gave"><div class="fbar"><div class="sc-seg" id="fm" role="group" aria-label="Show as"><button type="button" data-v="w" aria-pressed="true">Who gave</button><button type="button" data-v="d" aria-pressed="false">By candidate</button><button type="button" data-v="s" aria-pressed="false">Their share</button></div>
+<button type="button" class="sc-btn" id="fo" aria-expanded="false" aria-controls="fp"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2h16M4 7h10M7 12h4"/></svg><span id="fol">Filter</span></button></div>
+<div class="fpan" id="fp" hidden><h3>Kind of money</h3><div class="fk" id="fk" role="group" aria-label="Kind of money"></div><div id="ffw"><h3>Which givers</h3><div class="fk ff" id="ff" role="group" aria-label="Which givers" hidden></div></div></div>
 <p class="fs" id="fs" aria-live="polite"></p>
-<div class="sc-seg" id="fm" role="group" aria-label="Show as"><button type="button" data-v="w" aria-pressed="true">Who gave</button><button type="button" data-v="d" aria-pressed="false">By candidate</button><button type="button" data-v="s" aria-pressed="false">Their share</button></div>
-<div class="fk ff" id="ff" role="group" aria-label="Which givers" hidden></div><div class="frs" id="frs"></div><div class="frs" id="fw" hidden></div><p class="none" id="fz"></p>
+<div class="frs" id="frs"></div><div class="frs" id="fw" hidden></div><p class="none" id="fz"></p>
 <p class="nt">State reports from April 2023 to {dd(F["last"])}. <a href="https://www.publicgoodpolicy.org/who-is-funding-the-27-mayoral-race" target="_blank" rel="noopener">Institute for the Public Good</a>, <a href="https://illinoissunshine.org/mayoral-races/" target="_blank" rel="noopener">Illinois Sunshine</a>.</p></section>"""
 # ---- the 14 people (each name opens their own page: plans, record, money)
 JOB = dict(kelly='Lobbyist and business owner', giannoulias='Illinois secretary of state', brewer='Attorney, former housing authority chair', wilson='Medical supply company founder', quigley='Member of Congress', johnson='Mayor since 2023', mendoza='Illinois comptroller', nee='Cardiologist', quinlan='Attorney', pappas='Cook County treasurer', holberg='Financial advice company founder', ma='Real estate developer', carter='Small business owner', cardenas='County Board of Review commissioner')
@@ -184,9 +185,9 @@ HEAD = lambda T, DESC, at, og='mayor': f'''<!doctype html>
 open(P('mayor', 'index.html'), 'w').write(HEAD(T, DESC, '/mayor/') + f'''<div id="all">
 <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › Race for mayor</p><h1>{T}</h1><p class="sc-lede">Fourteen people want the job. Here’s who they are, what they’d do and who’s behind them.</p><p class="sc-updated">Checked Dec. 26, 2026 · money through {dd(F["last"])}</p></div><img class="sc-pgart" src="/shape/art/mayor.webp" alt="A ballot box"></div>
 <nav class="mj" aria-label="On this page"><a href="#who">Who’s running</a><a href="#compare">Compare</a><a href="#polls">Polls</a><a href="#debates">Debates</a><a href="#backing">Who’s backing them</a><a href="#vote">Where to vote</a></nav>
-{BRIEF}
 <h2 class="h14" id="who">Who’s running</h2><p class="sub14">In ballot order. Tap a name for their background, record, plans and backers.</p>
 {WHO}
+{BRIEF}
 <h2 class="h14" id="compare">Compare them</h2>
 {COMPARE}
 <h2 class="h14" id="polls">Polls</h2>
