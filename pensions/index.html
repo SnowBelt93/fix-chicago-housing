@@ -325,7 +325,8 @@ function chart(id, T, B, f, fmt, fixedMax, line, bars){
   $(id).innerHTML = g + "</svg>";
 }
 function opts(id, list, key, cast){
-  $(id).innerHTML = list.map((o, i) => `<button data-i="${i}" aria-pressed="${cast(o, i) === st[key]}">${o[1]}</button>`).join("");
+  const F = $(id).contains(document.activeElement) ? document.activeElement.dataset.i : null;   // keep the keyboard's place
+  $(id).innerHTML = list.map((o, i) => `<button data-i="${i}" aria-pressed="${cast(o, i) === st[key]}">${o[1]}</button>`).join(""); if (F !== null) $(id).querySelector(`[data-i="${F}"]`)?.focus({preventScroll:true});
   { const box = $(id).closest(".lv"), i = list.findIndex((o, i) => cast(o, i) === st[key]), now = list[i][1], law = cast(list[i], i) === LAW[key]; box.classList.toggle("on", !law); const pk = box.querySelector(".pick"); pk.firstChild.textContent = now; pk.setAttribute("aria-label", box.querySelector("h3").firstChild.textContent.trim() + ": " + now); }
   $(id).querySelectorAll("button").forEach(b => b.onclick = () => { st[key] = cast(list[+b.dataset.i], +b.dataset.i); syncCtl(); render(); });
 }
