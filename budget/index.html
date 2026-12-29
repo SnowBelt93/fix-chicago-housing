@@ -306,7 +306,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <div class="sc-seg gtabs" role="tablist" aria-label="The city’s money"><button role="tab" aria-selected="true" data-c="twoCard">Two plans</button><button role="tab" aria-selected="false" data-c="whereCard">Where it goes</button><button role="tab" aria-selected="false" data-c="cmpCard">Departments</button><button role="tab" aria-selected="false" data-c="histCard">Since 2011</button></div>
     <section class="card" id="twoCard">
       <h2>The Mayor vs. the Council</h2>
-      <p class="sub">Where the two 2027 plans differ. As of Dec. 28, neither has passed. The Mayor’s column is his Dec. 11 plan. On Dec. 24 he cut his lease tax increase from 5 points to 1.25.</p>
+      <p class="sub">Where the two plans stood before Dec. 29, when the Council passed a compromise. <a href="/progress/decisions/city-budget-2027/">See what passed ›</a></p>
       <div id="twoBody"></div>
     </section>
     <section class="card" id="whereCard">
@@ -856,7 +856,7 @@ function renderBar(){
 { const day = d => Math.round((Date.parse(d + "T12:00Z") - Date.parse(new Intl.DateTimeFormat("en-CA", {timeZone:"America/Chicago"}).format(new Date()) + "T12:00Z")) / 864e5), E = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
   const draw = D => { const on = u => D.find(x => x.p === "/progress/decisions/" + u + "/" && day(x.d) >= 0), big = x => { const k = day(x.d); return (k ? x.big.replace("{n}", k + (k === 1 ? " day" : " days")) : x.last).replace(/\.$/, ""); }, dot = t => t + (/[.?!]$/.test(t) ? "" : ".");
     const v = on("city-budget-2027"), e = on("city-election-2027"); let w = 0; try { w = +localStorage.getItem("sc-follow") || 0; } catch (x) {}
-    const R = [["progress/decisions", "/progress/decisions/city-budget-2027/", v ? big(v) : "What happened to the real budget?", v ? dot(v.c) : "What was decided, who decided it and what’s still open."]];
+    const R = [["progress/decisions", "/progress/decisions/city-budget-2027/", v ? big(v) : "The real 2027 budget passed", v ? dot(v.c) : "The City Council voted 27–23 on Dec. 29. See what’s in it."]];
     if (e) R.push(["mayor", "/mayor/#taxes", big(e), "See what each candidate says about taxes and the budget."]);
     R.push(["wards", "/wards/" + (w ? "#" + w : ""), "How does your alderperson vote?", "The last two city budgets, and every zoning change in your ward."]);
     $("nowr").innerHTML = R.map(r => `<a href="${r[1]}"><img src="/shape/art/${r[0]}.webp" alt="" loading="lazy"><span><b>${E(r[2])}</b>${E(r[3])}</span></a>`).join(""); };
