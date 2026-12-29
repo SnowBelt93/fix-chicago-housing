@@ -48,12 +48,23 @@ def by_year(rows, date_key, val=None, thru=None):
         elif d.year == thru.year - 1 and d <= last: prev += v
     return {'years': {str(y): round(Y[y]) for y in sorted(Y)}, 'through': thru.isoformat(), 'ytd': round(cur), 'ytd_prev': round(prev)}
 
+def by_way(rows, thru):
+    """{way: {years, ytd, ytd_prev}} from (date, way) pairs, one a person."""
+    return {w: {k: v for k, v in by_year([{'d': d} for d, x in rows if x == w], 'd', None, thru).items() if k != 'through'} for w in ('walk', 'bike', 'moto', 'car', 'other')}
+
 def streets(get):
     out = {}
     vz = get('vz_deaths')
     out['deaths'] = by_year([r for r in vz if r['crash_date'] >= '2019'], 'crash_date')
+    # how the people killed were getting around (the city's own words in `victim`), and the same for people seriously hurt (police reports)
+    ways = {'PEDESTRIAN': 'walk', 'CYCLIST': 'bike', 'MOTORCYCLIST': 'moto', 'DRIVER': 'car', 'PASSENGER': 'car', 'SCOOTER': 'other'}
+    if vz and 'victim' in vz[0]: out['deaths_by'] = by_way([(r['crash_date'], ways.get((r['victim'] or '').strip().upper(), 'other')) for r in vz if r['crash_date'] >= '2019'], day(out['deaths']['through']))
     cr, thru = get('crashes')
     out['serious'] = by_year([r for r in cr if r['crash_date'] >= '2019'], 'crash_date', 'injuries_incapacitating', thru)
+    try:
+        hb = get('hurt_by')
+        if hb: out['serious_by'] = by_way(hb, thru)
+    except Exception as e: print('who was hurt: not this time', e)
     out['crash_deaths'] = by_year([r for r in cr if r['crash_date'] >= '2019'], 'crash_date', 'injuries_fatal', thru)
     ph = [r for r in get('potholes') if r.get('completion_date', '') >= '2019']
     out['potholes'] = by_year(ph, 'completion_date', 'number_of_potholes_filled_on_block')
@@ -83,11 +94,15 @@ def affordable(get):
     return {'updated': updated, 'columns': ['homes', 'type', 'lat', 'lon'], 'rows': keep}
 
 def live(name):
-    if name == 'vz_deaths': return soda('gzaz-isa6', 'crash_date', "crash_date >= '2019-01-01'")
+    if name == 'vz_deaths': return soda('gzaz-isa6', 'crash_date,victim', "crash_date >= '2019-01-01'")
     if name == 'crashes':
         rows = soda('85ca-t3if', 'crash_date,injuries_fatal,injuries_incapacitating', "crash_date >= '2019-01-01' AND (injuries_incapacitating > 0 OR injuries_fatal > 0)")
         thru = soda('85ca-t3if', 'max(crash_date) as m')[0]['m']
         return rows, day(thru)
+    if name == 'hurt_by':
+        import crash_map
+        P, _, M = crash_map.ways('2019-01-01')
+        return [(r['crash_date'], {'PEDESTRIAN': 'walk', 'BICYCLE': 'bike', 'DRIVER': 'car', 'PASSENGER': 'car'}.get(r['person_type'], 'other') if r['vehicle_id'] not in M else 'moto') for r in P if r['injury_classification'] != 'FATAL']
     if name == 'potholes': return soda('wqdh-9gek', 'request_date,completion_date,number_of_potholes_filled_on_block', "completion_date >= '2019-01-01'")
     if name in ('speed_month', 'redlight_month'):
         return soda({'speed_month': 'hhkd-xvj4', 'redlight_month': 'spqx-js37'}[name], 'date_trunc_ym(violation_date) as month, sum(violations) as violations',
@@ -102,6 +117,7 @@ def from_raw(d):
         if name == 'crashes':
             rows = rawcsv(d, 'crashes_2018_21') + rawcsv(d, 'crashes_2022_on')
             return [r for r in rows if num(r['injuries_incapacitating']) or num(r['injuries_fatal'])], max(day(r['crash_date']) for r in rows)
+        if name == 'hurt_by': return None
         if name == 'affordable': return rawcsv(d, 's6ha-ppgi'), 'saved copy'
         return rawcsv(d, name)
     return get
