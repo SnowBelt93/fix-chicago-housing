@@ -25,7 +25,7 @@ def shapes(q, want, name, key):
     print('nothing for', q)
 
 shapes('boundaries police districts', r'police districts?', 'police.geojson.gz', r'dist|num')
-shapes('ward precincts', r'precincts?.*(2023|current)|(2023|current).*precincts?', 'precincts.geojson.gz', r'ward|prec')
+shapes('ward precincts', r'ward precincts \(2025-\)', 'precincts.geojson.gz', r'ward|prec')
 try:
     open('/tmp/l.pdf', 'wb').write(get(PDF)); t = subprocess.run(['pdftotext', '-layout', '/tmp/l.pdf', '-'], capture_output=True, text=True).stdout
     office, C = '', {}
