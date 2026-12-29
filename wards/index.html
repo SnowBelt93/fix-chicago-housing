@@ -58,6 +58,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 20px 60px;display:flex;flex-dir
 .zrow{display:grid;grid-template-columns:86px 1fr auto;gap:10px;font-size:13.5px;padding:7px 0;border-top:1px solid var(--sc-line);align-items:baseline}
 .zrow .d{color:var(--sc-mute);font-size:12.5px}
 body.noward .wardonly{display:none !important}
+.runl{list-style:none;margin:0;padding:0} .runl li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--sc-line);font-size:17px;line-height:1.35} .runl li:first-child{border-top:0;padding-top:2px} .runl em{font-style:normal;font-size:14px;color:var(--sc-ink2);white-space:nowrap} .runm{margin:0}
 @media (max-width:640px){ .zrow{grid-template-columns:1fr auto;grid-template-areas:"d k" "a a";gap:2px 10px;padding:10px 0} .zrow .d{grid-area:d} .zrow > span:nth-child(2){grid-area:a;line-height:1.45} .zrow .k{grid-area:k;justify-self:end} }
 .zrow .k{font-size:12px;font-weight:600;white-space:nowrap}
 .zrow .k{color:var(--sc-ink2)} .zrow .k.na{color:var(--sc-mute);font-weight:500} .zrow .k.up{color:var(--sc-navy)} .zrow .k.dn{color:var(--sc-ink2)}
@@ -139,6 +140,10 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
     <div class="wmapw" id="mapbox">
       <div class="mtop"><div class="chips" id="rackBy" role="radiogroup" aria-label="What the map shows"><button type="button" role="radio" aria-checked="true" data-k="homes">New homes</button><button type="button" role="radio" aria-checked="false" data-k="aff" aria-label="Affordable homes">Affordable<span class="x"> homes</span></button><button type="button" role="radio" aria-checked="false" data-k="n" aria-label="Zoning changes">Zoning<span class="x"> changes</span></button></div><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button></div>
       <div id="map"></div><span id="mapyr" aria-hidden="true"></span><p id="maptip" hidden></p><div id="mapk"></div></div>
+  </section>
+  <section class="card sc-beat wardonly" id="runCard" hidden>
+    <div class="btx"><h2 id="rH"></h2><p class="say" id="rS"></p></div>
+    <div class="bf"><ol class="runl" id="runl"></ol><p class="runm"><a class="sc-btn" id="rB" href="/ballot/">See your whole ballot</a></p></div>
   </section>
   <section class="card sc-beat wardonly" id="votesCard">
     <div class="btx"><h2 id="vH">How your alderperson votes</h2><p class="say" id="vS"></p><p class="bacts"><button type="button" data-i="votes">About these votes</button></p></div>
@@ -313,8 +318,17 @@ function render(){
   const cast = w.votes.filter(x => x[1] === "Yea" || x[1] === "Nay"), ye = cast.filter(x => x[1] === "Yea").length;
   $("vH").textContent = cast.length ? `${nm(w)} voted yes ${ye} of ${cast.length} times on citywide housing laws and budgets` : `${nm(w)} wasn’t on the Council for these votes`;
   $("vS").textContent = "These laws change what can be built in every ward. Tap one to see what it does.";
-  renderZ(); renderM(); wmap(); renderAll(); followUI();
+  renderR(); renderZ(); renderM(); wmap(); renderAll(); followUI();
 }
+/* who's running for alderperson (ballot/names.json, from tools/elections/page.py): names in ballot order, no pick. Gone the day after the vote */
+let R = null;
+function renderR(){
+  const c = $("runCard"), x = R && W && R[W]; if (!x || new Date().toLocaleDateString("en-CA", {timeZone:"America/Chicago"}) > "2027-02-23"){ c.hidden = true; return; } c.hidden = false;
+  const [L, now, last] = x, n = L.length, N = ["", "One person is", "Two people are", "Three people are", "Four people are", "Five people are", "Six people are"][n] || n + " people are";
+  $("rH").textContent = `${N} running for alderperson`; $("rS").innerHTML = ["Chicago votes on Feb. 23.", now < 0 && "The current alderperson isn’t running.", L.some(p => p[1]) && "“Challenged” means someone has asked the elections board to take that name off."].filter(Boolean).map(t => `<span>${t}</span>`).join(" ");
+  $("runl").innerHTML = L.map((p, i) => `<li><span translate="no">${p[0].replace(/[&<>]/g, "")}</span>${i === now ? "<em>In office now</em>" : ""}${p[1] ? "<em>Challenged</em>" : ""}</li>`).join(""); $("rB").href = "/ballot/#ward-" + W;
+}
+fetch("/ballot/names.json").then(r => r.ok ? r.json() : null).then(r => { R = r; if (D) renderR(); }).catch(() => {});
 /* the facts, and one number per ward for the 50 shapes */
 let AFF = null;
 const dir = z => ({up: 1, down: -1, same: 0})[z.k] ?? null;   // homes allowed on a typical lot, before vs after (the same count as Progress > Zoning)

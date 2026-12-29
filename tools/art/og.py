@@ -25,6 +25,7 @@ PAGES = [
     ("wards", "wards.png", "Your ward", "Your alderperson's votes, the rezonings and permits in your ward, and meetings coming up."),
     ("two-flats", "tf_empty.png", "What happened to Chicago’s two-flats?", "Thousands came down in ten years. We checked what stands on every lot now."),
     ("debates", "debate.webp", "When the candidates for mayor debate", "Dates, how to watch, and what each one said so far."),
+    ("ballot", "ballot.webp", "What’s on your ballot?", "Type your Chicago address to see every race and question on Feb. 23, and what each job does."),
     ("mayor", "mayor.webp", "Who’s running for mayor of Chicago?", "All 14 candidates side by side: background, record, plans, backers and money. And where to vote."),
     ("stories", "stories/tf_before.webp", "Stories", "Questions we answered ourselves, from the city’s own records."),
     ("shops", "stories/shops_now.webp", "Why is the shop downstairs empty?", "We checked 350 new buildings. 78 have no business today."),

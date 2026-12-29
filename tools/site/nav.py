@@ -28,7 +28,7 @@ def current(path):
     path = ALIAS.get(path, path)
     if path.startswith('/progress/decisions/'): path = '/progress/decisions/'
     if path.startswith('/stories/'): path = '/stories/'
-    if path.startswith('/mayor/'): path = '/mayor/'
+    if path.startswith('/mayor/') or path == '/ballot/': path = '/mayor/'
     return path
 
 def menu(title, items, cur):

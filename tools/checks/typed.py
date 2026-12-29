@@ -41,6 +41,8 @@ for g in G['programs']:
     f = F.get(g['id'], {}); st = g.get('status') or ['', '']; clash = 'shut' in f and st[0] != 'closed'
     add('Grants', g['name'], f"{st[0]}: {st[1]} {g.get('amount', '')}", g.get('checked') or G['checked'], [g.get('link')] + [x[1] for x in g.get('src', [])], 'tools/grants/programs.py', 1 if clash or 'changed' in f else 6, 'its own page says it’s closed' if clash else 'its page changed' if 'changed' in f else '')
 # the budget tool
+sys.path.insert(0, P('tools', 'elections')); import names as EN
+add('Your ballot', 'Who is on the Feb. 23 ballot', "The elections board's list; people can still be removed. A newer list goes in tools/elections/names.py and questions.py, then page.py", datetime.date.fromisoformat(EN.LIST_DATE).strftime('%b. %-d, %Y'), ['https://chicagoelections.gov/elections'], 'tools/elections/names.py', 1 if datetime.date.today().isoformat() <= '2027-02-23' else 0, 'names can still come off')
 add('Budget', 'Credit ratings and the two plans', 'S&P, Fitch, KBRA and Moody’s ratings; the Mayor’s and the Council majority’s plans', ns['DECISIONS'][0]['checked'], ['https://www.chicago.gov/city/en/depts/fin/supp_info/bond_issuances0.html'], 'budget/index.html', 4, 'after a budget passes: update both plans')
 
 due = [x for x in out if ALL or x['rank'] <= 1 or x['old'] >= (6 if x['rank'] <= 4 else 45)]

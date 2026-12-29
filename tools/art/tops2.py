@@ -86,13 +86,25 @@ def about():
             for dx, dy in ((1.6, 1.4), (3.5, 1.4), (1.6, 3.4), (3.5, 3.4)):
                 if r.random() < .85 and not (-17 < x + dx < 3 and -3.4 < y + dy < 1.6) and not (y + dy < 0 and x + dx < 0): h = 1.0 + r.random() ** 2 * 3.4 + max(0, 5 - abs(x + dx - 6)) * .55; box(x + dx, y + dy, .28, 1.5, 1.5, h, mat(r.choice(["#eceef0", "#dfe5ea", "#a9c3e6", "#eceef0", "#7dabe0"]), rough=.7), bevel=.08)
     box(-8.2, -1.6, .3, 15.6, .8, .12, mat("star", rough=.6), bevel=.03); [cyl(X, -1.6, .3, .85, .3, W_(), verts=24, bevel=.04) for X in (-15.8, -10.6, -5.4)]
-    def pencil():
-        Y = mat("#f2b632", rough=.5); cyl(0, 0, 0, .05, 1.2, INKY(), verts=12, bevel=0, r2=.42); cyl(0, 0, 1.2, .42, 2.0, mat("#ecd2ab", rough=.7), verts=12, bevel=0, r2=1.12); cyl(0, 0, 3.2, 1.12, 13.4, Y, verts=6, bevel=.05); cyl(0, 0, 16.6, 1.16, 1.0, "steel", verts=24, bevel=.04); cyl(0, 0, 17.6, 1.1, 1.5, mat("#e58c8c", rough=.8), verts=24, bevel=.2)
     PEN[:] = [pencil]
     for k in range(1): box(2, -11.2, .16, 34, 1.5, .5, mat("#f0d9a8", rough=.5), bevel=.06)
     for k in range(33): box(-14 + k, -10.75, .67, .08, .55 if k % 4 else .95, .02, INKY(), bevel=0)
     star(15.2, 5.6, 2.2, r=1.7, thick=.45)
 PEN = []
+def pencil():
+    Y = mat("#f2b632", rough=.5); cyl(0, 0, 0, .05, 1.2, INKY(), verts=12, bevel=0, r2=.42); cyl(0, 0, 1.2, .42, 2.0, mat("#ecd2ab", rough=.7), verts=12, bevel=0, r2=1.12); cyl(0, 0, 3.2, 1.12, 13.4, Y, verts=6, bevel=.05); cyl(0, 0, 16.6, 1.16, 1.0, "steel", verts=24, bevel=.04); cyl(0, 0, 17.6, 1.1, 1.5, mat("#e58c8c", rough=.8), verts=24, bevel=.2)
+def ballot():
+    """A ballot being filled in. The lines on it are blank: no names, no party, no pick."""
+    slab(47, 25); box(0, 0, 0, 46.4, 24.4, .16, mat("#8fbde0", rough=.75), bevel=.1); box(.5, -.1, .16, 35.6, 22.4, .1, mat("#e3eaf0", rough=.7), bevel=.03); box(0, .3, .26, 35.6, 22.4, .16, PAPER(), bevel=.03)
+    n, g, k = mat("#1d4580", rough=.6), mat("#c3ccd5", rough=.8), INKY(); box(0, 8.9, .42, 33, 3.6, .1, n, bevel=.03); tilt(grab(lambda: star(13.8, 8.9, .5, r=1.45, thick=.3)), (13.8, 8.9, .62), rx=-math.pi / 2); box(-3.2, 9.4, .52, 15.6, .8, .05, W_(), bevel=0); box(-5.6, 8.0, .52, 10.8, .55, .05, mat("#9ccbe4", rough=.6), bevel=0)
+    for X in (-15.2, 1.6):
+        box(X + 6.2, 5.5, .42, 12.6, .75, .05, k, bevel=0)
+        for y in OV: OVAL(X + .7, y, 1.15, g); OVAL(X + .7, y, .86, PAPER(), z=.45); box(X + 6.4, y + .5, .42, 8.8, .62, .04, k, bevel=0); box(X + 5.2, y - .6, .42, 6.4, .42, .04, g, bevel=0)
+    box(0, -9.7, .42, 33, .35, .05, g, bevel=0); PEN[:] = [pencil]
+    for x, y, c in ((-20.8, 4.6, "gold"), (21.0, -2.4, "#7a5ea8"), (20.6, 6.2, "star")): person(x, y, c, z=.16)
+OV = (2.6, -1.9, -6.4)
+def OVAL(x, y, s, m, z=.42): o = cyl(x, y, z, s, .06, m, verts=40, bevel=.01); o.scale.x = 1.35; return o
+def mark(x, y): OVAL(x, y, .95, mat("navy", rough=.5), z=.5)
 def put_pencil(x, y):
     o = grab(PEN[0]); tilt(o, (0, 0, 0), rx=.42, ry=.62); bpy.context.view_layer.update()
     from mathutils import Matrix
@@ -225,8 +237,8 @@ def capital():
     for X, Y in ((-6.4, -4.6), (-3.6, -5.0)): person(X, Y, "#e07a3f", z=.16); sphere(X, Y, .16 + 1.8 * 2.3, .54, mat("#f2c53d", rough=.4), sub=2, sz=.7)
     [clay.cyl(x, -5.9, .16, .62, 1.7, mat("#e07a3f", rough=.5), verts=14, bevel=.02, r2=.12) for x in (1.6, 6.4, 11.2)]
 
-S = dict(news=news, press=press, learn=learn, about=about, grants=grants, legal=legal, homes=homes, zoning=zoning, affordable=affordable, rents=rents, streets=streets, capital=capital)
-EXTRA = {"rents": lambda: person(-8.2, 4.0, "star", z=.63), "about": lambda: put_pencil(-.4, -1.6), "homes": lambda: homes_load(-8, 3, 16.6), "zoning": lambda: [glass_floor(f) for f in range(4)], "affordable": lambda: key(-19, -8.6, .14, .92), "streets": lambda: (clay.bus(4, 1.9, stripe="navy"), bike(-4, 6.5), bike(9, 6.4, col="navy", rider="#2e9d57"), clay.car(-3, -6.4, "#2b5da0"), clay.car(16, -6.4, "#d7a13b")), "capital": lambda: plane(8, 5.4, 6.4)}
+S = dict(news=news, press=press, learn=learn, about=about, grants=grants, legal=legal, homes=homes, zoning=zoning, affordable=affordable, rents=rents, streets=streets, capital=capital, ballot=ballot)
+EXTRA = {"ballot": lambda: (put_pencil(-14.5, -1.9), mark(-14.5, 2.6), mark(2.3, -1.9)), "rents": lambda: person(-8.2, 4.0, "star", z=.63), "about": lambda: put_pencil(-.4, -1.6), "homes": lambda: homes_load(-8, 3, 16.6), "zoning": lambda: [glass_floor(f) for f in range(4)], "affordable": lambda: key(-19, -8.6, .14, .92), "streets": lambda: (clay.bus(4, 1.9, stripe="navy"), bike(-4, 6.5), bike(9, 6.4, col="navy", rider="#2e9d57"), clay.car(-3, -6.4, "#2b5da0"), clay.car(16, -6.4, "#d7a13b")), "capital": lambda: plane(8, 5.4, 6.4)}
 if __name__ == "__main__":
     from alive import street_cam
     out = sys.argv[2]; os.makedirs(out, exist_ok=True)

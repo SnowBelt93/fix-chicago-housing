@@ -543,6 +543,12 @@ def n_about():
 def n_grants():
     for x, y, o in ((14.4, 1.4, 0), (19.6, 3.4, -1.3)): coin_top(x, y, r=2.6, k=2, T=6, o=o)
     walkers(-9.6, 23.2, 3, seed=2, z=.13)
+def n_ballot():
+    """The pencil works down a column and leaves a mark at two of the three ovals."""
+    X, T = -14.5, 11; A, B = T2.OV[0], T2.OV[2]
+    for i, (x, y, t) in enumerate(((X, A, 1.7), (X, B, 5.4))):
+        n = part(f"mk{i}", new(lambda: T2.mark(x, y)), (x, y, .5)); item(k="run", s=n, a=rnd(px(x, y, .5)), v=rnd(vec(0, 0, 1)), K=[[0, 3], [t, 3], [t + .02, 1.1], [t + .5, 0], [9.6, 0], [10.2, 2.4, "in"], [T, 3]], T=T, o=6.6, f=[.05, 1.2])
+    n = part("pen", T2.put_pencil(X, A), (X, A, .42)); d = B - A; item(k="run", s=n, a=rnd(px(X, A, .42)), v=rnd(vec(0, 1)), K=[[0, 4], [1.2, 0, "io"], [2.4, 0], [4.6, d, "io"], [6.0, d], [8.2, 4, "io"], [T, 4]], T=T, o=6.6, up=px(X + 11, A + 5, 20)[1])
 def n_legal(): walkers(-9.2, 23.2, 4, seed=3, z=.13)
 def n_homes():
     n = part("load", new(lambda: T2.homes_load(-8, 3, 15.6)), (-8, 3, 15.6)); a, b = px(-60, 4.2, 26.7), px(60, 4.2, 26.7); item(k="run", s=n, a=rnd(px(-8, 3, 15.6)), v=rnd(vec(0, 0, 1)), K=[[0, 3.4], [3.6, 0, "io"], [6, 0], [9.4, 3.4, "io"], [11.4, 3.4]], T=11.4, o=0, c=[rnd(a), rnd(b), (b[0], b[1] + 900), (a[0], a[1] + 900)])
@@ -560,7 +566,7 @@ def n_streets():
 def n_capital():
     lane(5.4, 6.4, 23.4, [part("jet", new(lambda: T2.plane(0, 5.4, 6.4)), (0, 5.4, 6.4), None)], 10, 1, stop=8, dwell=2.4, h=9, pad=12, near=9.4); front(5.4, "fgj", lo=1.2)
 def t2(name, fn, act, ps=2.3, catch=-1.25, size=(1240, 900), extra=None): return top(name, T2.S[fn], act, ps=ps, cam=mayor_cam, catch=catch, size=size)
-NEW = {"news": ("news", n_news), "press": ("press", n_press), "learn_head": ("learn", n_learn), "about": ("about", n_about), "grants": ("grants", n_grants), "legal": ("legal", n_legal), "progress/homes": ("homes", n_homes), "progress/zoning": ("zoning", n_zoning),
+NEW = {"news": ("news", n_news), "press": ("press", n_press), "learn_head": ("learn", n_learn), "about": ("about", n_about), "grants": ("grants", n_grants), "legal": ("legal", n_legal), "ballot": ("ballot", n_ballot), "progress/homes": ("homes", n_homes), "progress/zoning": ("zoning", n_zoning),
        "progress/affordable": ("affordable", n_affordable), "progress/rents": ("rents", n_rents), "progress/streets": ("streets", n_streets), "progress/capital": ("capital", n_capital)}
 TOPS.update({k: t2(k.split("/")[-1], f, a, ps=1.5 if f == "streets" else 2.3, catch=-8.4 if f == "capital" else -1.25) for k, (f, a) in NEW.items()})
 def frames(sets, c, T, order=None, pre="q", samples=20):
