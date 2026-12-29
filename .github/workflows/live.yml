@@ -1,0 +1,27 @@
+name: Live check
+on:
+  push:
+    branches: [live-check]
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          B=https://shapechicago.city
+          see(){ printf '%s | ' "$1"; shift; curl -s -o /tmp/o -w '%{http_code} %{content_type} -> %{redirect_url}' --max-time 20 "$@"; printf ' | %s\n' "$(grep -oiE '<title>[^<]*' /tmp/o | head -1)"; }
+          NAV=(-H 'Sec-Fetch-Mode: navigate' -H 'Sec-Fetch-Dest: document' -H 'Accept: text/html')
+          see "p as a browser" "${NAV[@]}" $B/p/000000000000; head -c 600 /tmp/o; echo
+          see "p as a robot" $B/p/000000000000
+          see "missing page" "${NAV[@]}" $B/nope-nope/
+          for p in / /ballot/ /mayor/ /wards/ /housing/ /transit/ /budget/ /campaign/ /feedback/ /mayor/money/ /mayor/debates/ /plans/; do see $p "${NAV[@]}" $B$p; done
+          for k in kelly giannoulias quigley mendoza johnson holberg quinlan cardenas brewer wilson pappas nee ma carter; do see /mayor/$k/ "${NAV[@]}" $B/mayor/$k/; done
+          see "public plans" $B/api/camps; head -c 200 /tmp/o; echo
+          see "one candidate" "$B/api/camps?key=kelly"; head -c 200 /tmp/o; echo
+          see "form, no link" $B/api/camp; head -c 200 /tmp/o; echo
+          see "owner list, no key" -X POST -d '{}' $B/api/admin/camps; head -c 200 /tmp/o; echo
+          see "gallery" "$B/api/gallery?sort=top&limit=1"; head -c 120 /tmp/o; echo
+          see "worker code" $B/worker/index.js
+          see "tools" $B/tools/mayor/page.py
+          see "notes" $B/CLAUDE.md
