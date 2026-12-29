@@ -2041,6 +2041,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
 const SHARE_BASE = (location.protocol.startsWith("http") && !/claude|anthropic|usercontent|localhost/.test(location.hostname))
   ? location.origin + location.pathname   // hosted on its own site
   : "https://claude.ai/artifact/XHPMwjqFSW9C4Rbmg8Xe81";
+const FORCAMP = /[?&]plan\b/.test(location.search);   // opened from a campaign’s plan (campaign/map.js): no myth cards or comments
 const YEAR_MS = 1100;   // one simulated year; buildings rise continuously across it
 // Rent effect, shown as a range: the cautious end is 0.19% lower rent per 1% more homes (Mense 2025, measured on the yearly flow of new homes);
 // the strong end is 2% per 1% (stock-based estimates: demand elasticity around −0.5, Lauster & von Bergmann 2024). Constant-elasticity form, so big plans don't go below zero.
@@ -3070,7 +3071,7 @@ function maybeMyth(id){
   if (!$("myth").hidden || !$("result").hidden || !$("intro").hidden || !$("tip").hidden || tourPending){ mythQueue.push(id); return; }
   showMyth(id);
 }
-function showMyth(id){
+function showMyth(id){ if (FORCAMP) return;
   const m = MYTHS[id];
   closeAllComments();
   $("mythEyebrow").textContent = "Myth check"; $("mythFix").hidden = true;
@@ -3275,7 +3276,7 @@ function closeCard(card){
   card.animate(COUT, {duration:180, easing:"cubic-bezier(.4,0,1,1)", fill:"forwards"}).finished.then(done, done);
 }
 function closeAllComments(){ commentEpoch++; liveCards().forEach(closeCard); }
-function showComment(line, by, town){
+function showComment(line, by, town){ if (FORCAMP) return;
   // wait until the map has finished redrawing after the change, so the card animates on an idle frame instead of stuttering
   const ep = commentEpoch;
   if (!$("myth").hidden || !$("tip").hidden) return;   // one pop-up at a time: no comment slips over a myth card or a walkthrough tip
@@ -4939,6 +4940,8 @@ document.querySelectorAll("#pane-missions > .group, #pane-impact > .group, #pane
   }); }
 
 
+window.scPlanOut = () => { const t = totals(), c = encodePlan(plan); return Math.abs(t.total) >= 1 ? {code:c, stats:{homes:Math.round(t.total), aff:Math.round(t.aff)}} : null; };   // for a campaign's plan (campaign/map.js)
+if (FORCAMP) document.head.append(Object.assign(document.createElement("script"), {src:"/campaign/map.js"}));
 if (/[?&]qa/.test(location.search)) window.__fch = {selectArea, showTab, showMyth, showComment, showTown, setMode, render, plan, openInfo, sheetState, flyTo, scrubTo, deckgl, AREAS, lotBuildings};   // test hooks
 boot().catch(e => { console.error(e); $("loading").textContent = "Couldn’t load the map data. Reload to try again."; });
 })();

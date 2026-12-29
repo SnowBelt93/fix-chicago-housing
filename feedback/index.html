@@ -36,7 +36,7 @@ p.lead{color:var(--sc-ink2);margin:0 0 20px}
 <body>
 <main>
   <h1>Feedback inbox</h1>
-  <p class="lead">Notes people sent from the Feedback button, budget plans from the campaigns, and pages that broke for someone. Only you can read them, with the key.</p>
+  <p class="lead">Notes people sent from the Feedback button, plans from the campaigns, and pages that broke for someone. Only you can read them, with the key.</p>
   <form class="key" id="keyForm"><input id="key" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="Feedback key" aria-label="Feedback key"><button class="sc-btn" type="submit">Open</button></form>
   <form class="key" id="rmForm" hidden><input id="rm" autocomplete="off" placeholder="Remove a shared plan: paste its link, like …/plans/#transit-12" aria-label="Link of a shared plan to remove"><button class="sc-btn" type="submit">Remove</button></form>
   <p id="rmMsg" class="fine" role="status"></p>
@@ -65,15 +65,15 @@ function draw(){
   $("list").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => remove(b.dataset.k, +b.dataset.i));
   $("msg").textContent = ALL.length ? "" : "No notes yet.";
 }
-// one private budget link for each campaign for mayor (budget/campaign.js): copy it into their email, see what they sent, or replace a link that got out
+// one private link for each campaign for mayor (campaign/form.js): copy it into their email, read what they sent and put it on their page, or replace a link that got out
 let CAMPS = [];
 async function camps(renew){
   try { const r = await fetch("/api/admin/camps", {method:"POST", headers:{"content-type":"application/json", "x-feedback-key": KEY}, body: JSON.stringify(renew ? {renew} : {})}); if (!r.ok) throw 0; CAMPS = (await r.json()).camps || []; drawCamps(); return true; } catch (e){ return false; }
 }
 function drawCamps(){
-  const box = $("camps"), url = c => location.origin + "/budget/?campaign#" + c.tok, n = CAMPS.filter(c => c.sent_ts).length; box.hidden = !CAMPS.length;
-  box.innerHTML = `<h2>Budget links for the campaigns</h2><p>One private link each. Paste it into that campaign’s email: whoever has it can fill in the plan and send it. ${n ? `${n} of ${CAMPS.length} have sent one.` : "None have been sent back yet."}</p>`
-    + CAMPS.map(c => `<div class="cp" data-k="${c.key}"><div><b>${esc(c.name)}</b><span${c.sent_ts ? ' class="ok"' : ""}>${c.sent_ts ? "Sent " + esc(when(c.sent_ts)) : c.rev ? "Draft, last saved " + esc(when(c.ts)) : "Not started"}</span></div><div class="bt"><button class="sc-btn" type="button" data-a="copy">Copy link</button>${c.rev ? `<a class="sc-btn" href="/budget/?campaign&view#${c.tok}" target="_blank">See it</a>` : ""}<button class="sc-btn" type="button" data-a="new" aria-label="New link for ${esc(c.name)}">New link</button></div>${c.priv ? `<p><b>Note to us</b>${esc(c.priv)}</p>` : ""}</div>`).join("");
+  const box = $("camps"), url = c => location.origin + "/campaign/#" + c.tok, n = CAMPS.filter(c => c.sent_ts).length; box.hidden = !CAMPS.length;
+  box.innerHTML = `<h2>Links for the campaigns</h2><p>One private link each, for their budget, transit and housing plan. Paste it into that campaign’s email: whoever has it can fill it in and send it. Tap See it to read what they sent and put it on their page. ${n ? `${n} of ${CAMPS.length} have sent one.` : "None have been sent back yet."}</p>`
+    + CAMPS.map(c => `<div class="cp" data-k="${c.key}"><div><b>${esc(c.name)}</b><span${c.sent_ts ? ' class="ok"' : ""}>${c.sent_ts ? "Sent " + esc(when(c.sent_ts)) + (c.pub_ts === c.sent_ts ? ", on their page" : c.pub_ts ? ", an older one is on their page" : ", not on their page yet") : c.rev ? "Draft, last saved " + esc(when(c.ts)) : "Not started"}</span></div><div class="bt"><button class="sc-btn" type="button" data-a="copy">Copy link</button>${c.rev ? `<a class="sc-btn" href="/campaign/?view#${c.tok}" target="_blank">See it</a>` : ""}<button class="sc-btn" type="button" data-a="new" aria-label="New link for ${esc(c.name)}">New link</button></div>${c.priv ? `<p><b>Note to us</b>${esc(c.priv)}</p>` : ""}</div>`).join("");
   box.querySelectorAll("button[data-a]").forEach(b => b.onclick = async () => { const c = CAMPS.find(x => x.key === b.closest(".cp").dataset.k), t = b.textContent;
     if (b.dataset.a === "copy"){ try { await navigator.clipboard.writeText(url(c)); b.textContent = "Copied"; } catch (e){ b.textContent = "Couldn’t copy"; } setTimeout(() => b.textContent = t, 1800); return; }
     if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = "Stop the old link?"; setTimeout(() => { delete b.dataset.sure; b.textContent = "New link"; }, 5000); return; }

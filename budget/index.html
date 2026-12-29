@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800&family=Source+Serif+4:wght@400;600&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
-<script>if (/[?&]campaign\b/.test(location.search)){ document.documentElement.classList.add("camp"); document.write('<link rel="stylesheet" href="/budget/campaign.css"><meta name="robots" content="noindex">'); }   /* the version for campaigns: budget/campaign.js */</script>
+<script>if (/[?&]campaign\b/.test(location.search)){ document.documentElement.classList.add("camp"); document.write('<link rel="stylesheet" href="/campaign/plan.css"><link rel="stylesheet" href="/campaign/form.css"><meta name="robots" content="noindex">'); }   /* the version for campaigns: campaign/form.js */</script>
 <script src="/budget/bridge.js"></script>
 <script src="/shape/draw.js" defer></script>
 <script src="/shape/plans.js" defer></script>
@@ -1299,7 +1299,7 @@ $("srcs").innerHTML = `Numbers are millions of dollars for the 2027 Corporate Fu
 load(); renderSaves(); renderTwo(); twoBridges();
 fetch("data/budget.json").then(r => r.json()).then(d => { DATA = d; VOTE = d.votes || null; renderWhere(); renderHist(); renderCmp(); update(); });
 update();
-if (CAMP) document.write('<script src="/budget/campaign.js"><\/script>');
+if (CAMP) document.write('<script src="/campaign/plan.js"><\/script><script src="/campaign/form.js"><\/script>');
 </script>
 <script>document.addEventListener("DOMContentLoaded", () => window.scIntro && !document.documentElement.classList.contains("camp") && scIntro("budget", {title:"Balance the Chicago Budget", body:"<p>Chicago’s 2027 budget starts $918.5 million short. Raise or cut taxes, fund departments up or down, or reach for one-time money until the gap reads $0.</p><p>Every option is something the City Council can really do, or would have to ask Springfield for, with its dollar amount and sources behind the (i).</p>", art:"/shape/art/budget.webp"}));</script>
 </body>

@@ -2524,6 +2524,7 @@ function sharedPlan(){
   return {code, stats:{n:A.length, rail:A.filter(L => L.type !== "metra" && MODES[L.mode].kind === "rail").length, bus:A.filter(L => L.type !== "metra" && !isThru(L) && MODES[L.mode].kind !== "rail").length,
     metra:A.filter(L => L.type === "metra" || isThru(L)).length, riders:Math.round(r.riders), cap:Math.round((r.capLo + r.capHi) / 2), op:Math.round(r.op), cars:Math.round(r.cars), shape}};
 }
+window.scPlanOut = sharedPlan; if (/[?&]plan\b/.test(location.search)) document.head.append(Object.assign(document.createElement("script"), {src:"/campaign/map.js"}));   // opened from a campaign's plan
 function openShare(){ cur = null; renderPlan(); show("vShare");
   if (window.SCPlans && !$("nbBox").firstChild) SCPlans.shareBox($("nbBox"), "transit", sharedPlan); $("shareLink").textContent = navigator.share && matchMedia("(pointer:coarse)").matches ? "Share link" : "Copy link"; }
 const WIDE_ICON = {open:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>', shut:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg>'};

@@ -1,5 +1,6 @@
 /* The race for mayor. /mayor/ is a guide: the race in brief, the 14, compare, who's backing them (flow.js draws the money), where to vote (vote.js).
-   Three views open in its place: one person (#kelly), two or three side by side (#kelly+quigley), all 14 on one issue (#housing).
+   Two views open in its place: two or three people side by side (#kelly+quigley), all 14 on one issue (#housing).
+   /mayor/kelly/: one person's own page. If their campaign sent us a plan and it's been published, it goes on top (campaign/plan.js, /api/camps).
    /mayor/money/: look up who gave (#hall opens the givers that deal with City Hall, #two the ones that backed two or more).
    No match score, no ranking of people: ballot order, except where money or a count is sorted largest first. */
 (function(){
@@ -70,7 +71,7 @@
   /* ---- /mayor/money/: what's left, what's been spent, what's owed. One bar a person, largest first ---- */
   if ($("spent")) (function(){
     const box = $("sr"), M = D.m, IX = {left: 0, spent: 1, owes: 2}, rows = {}, all = C.map(c => c[0]);
-    all.forEach(k => { const d = document.createElement("div"); d.className = "srow"; d.innerHTML = `<a href="/mayor/#${k}-money">${last(k)}</a><span class="fb"><i></i></span><em></em>`; rows[k] = d; box.appendChild(d); });
+    all.forEach(k => { const d = document.createElement("div"); d.className = "srow"; d.innerHTML = `<a href="/mayor/${k}/#money">${last(k)}</a><span class="fb"><i></i></span><em></em>`; rows[k] = d; box.appendChild(d); });
     function show(w, move){
       const i = IX[w], v = k => M[k][i], R = all.filter(k => v(k) >= 1).sort((a, b) => v(b) - v(a)), no = all.filter(k => v(k) < 1), a = R[0], o = R.slice(1).reduce((n, k) => n + v(k), 0), was = {}; all.forEach(k => { if (!rows[k].hidden) was[k] = rows[k].getBoundingClientRect().top; });
       $("sk").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === w));
@@ -81,9 +82,13 @@
     $("sk").querySelectorAll("button").forEach(b => b.onclick = () => show(b.dataset.v, true)); show("left"); if (!CALM && "IntersectionObserver" in window){ box.classList.add("wait"); const o = new IntersectionObserver(e => { if (e[0].isIntersecting){ o.disconnect(); box.classList.remove("wait"); } }, {threshold: .1}); o.observe(box); }
   })();
 
-  if (!$("all")) return;
+  const ONE = document.body.dataset.who; if (!$("all") && !ONE) return;
   const T = document.title, I = Object.fromEntries(D.i.map(x => [x[0], x])), chevL = `<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>`, chevR = `<svg viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>`;
   const back = `<button type="button" class="bk">${chevL}<span>Back to the race</span></button>`, side = (h, t, d) => `<a class="${d}" href="#${h}">${d === "pr" ? chevL : chevR}${t}</a>`, extra = (i, k) => D.x[i] && D.x[i][k] ? [D.x[i][k]] : [], plans = (i, k) => (I[i][3][k] || []).concat(extra(i, k)), low = t => t.toLowerCase().replace("cta", "the CTA");
+
+  function land(e, first){      // put e just under the header; on a fresh load, again once the fonts and pictures are in, unless the reader has moved
+    let y = null; const go = () => { if (y !== null && Math.abs(scrollY - y) > 2) return; scrollTo({top: e.getBoundingClientRect().top + scrollY - 76, behavior: "instant"}); y = scrollY; }; go(); if (first){ addEventListener("load", go); if (document.fonts) document.fonts.ready.then(go); setTimeout(go, 400); }
+  }
 
   /* ---- backers ---- */
   const many = (n, a, b) => `${n} ${n === 1 ? a : b}`;
@@ -91,41 +96,51 @@
     const E = D.e[k]; if (!E) return ""; const n = t => E.filter(x => x[0] === t).reduce((a, x) => a + x[2].length, 0), known = n("ald") + n("Unions") + n("Groups") + n("Others"), rest = E.reduce((a, x) => a + x[2].length, 0) - known;
     return list([n("ald") && many(n("ald"), "alderperson", "alderpeople"), n("Unions") && many(n("Unions"), "union", "unions"), n("Groups") && many(n("Groups"), "group", "groups"), rest && many(rest, "current or former official", "current or former officials"), n("Others") && many(n("Others"), "former candidate", "former candidates")].filter(Boolean));
   }
-  const backers = k => (D.e[k] || []).map(x => { const L = x[2].map(o => x[0] === "ald" ? `<span translate="no">${esc(o[0])}</span> (${o[1]})` : esc(o).replace(/^(.*?)( \([^)]*\))?$/, (m, a, b) => `<span translate="no">${a}</span>${b ? `<span>${b}</span>` : ""}`)), cut = L.length > 14; return `<div class="eb"><h4><span>${x[0] === "ald" ? "Alderpeople, by ward" : esc(x[0])}</span>${link(x[1])}</h4><p>${cut ? `${L.slice(0, 8).join(", ")}<span class="mr" hidden>, ${L.slice(8).join(", ")}</span>` : L.join(", ")}</p>${cut ? `<button type="button" class="tx all">Show all ${L.length}</button>` : ""}</div>`; }).join("");
+  const backers = k => (D.e[k] || []).map(x => { const L = x[2].map(o => x[0] === "ald" ? `<span translate="no">${esc(o[0])}</span> (${o[1]})` : esc(o).replace(/^(.*?)( \([^)]*\))?$/, (m, a, b) => `<span translate="no">${a}</span>${b ? `<span>${b}</span>` : ""}`)), cut = L.length > 14; return `<div class="eb"><h4${ONE ? ` aria-level="3"` : ""}><span>${x[0] === "ald" ? "Alderpeople, by ward" : esc(x[0])}</span>${link(x[1])}</h4><p>${cut ? `${L.slice(0, 8).join(", ")}<span class="mr" hidden>, ${L.slice(8).join(", ")}</span>` : L.join(", ")}</p>${cut ? `<button type="button" class="tx all">Show all ${L.length}</button>` : ""}</div>`; }).join("");
   document.addEventListener("click", e => { const b = e.target.closest(".eb .all"); if (b){ b.parentNode.querySelector(".mr").hidden = false; b.remove(); } });
-  $("enl").querySelectorAll("details").forEach(d => { d.querySelector("small").textContent = count(d.dataset.k); d.lastElementChild.innerHTML = backers(d.dataset.k); });
+  if ($("enl")) $("enl").querySelectorAll("details").forEach(d => { d.querySelector("small").textContent = count(d.dataset.k); d.lastElementChild.innerHTML = backers(d.dataset.k); });
 
   /* ---- one person: background, record, plans, support ---- */
   const bio = k => { const b = D.b[k]; return `<dl class="bg"><dt data-i="Where they’re from">From</dt><dd>${glue(b[1][0], link(b[1][1]))}</dd><dt>School</dt><dd>${b[2] ? glue(b[2][0], link(b[2][1])) : "We didn’t find it."}</dd><dt>Work</dt><dd>${ul(b[3])}</dd></dl>`; };
   function person(k){
-    const c = N[k], L = D.i.filter(x => plans(x[0], k).length), no = D.i.filter(x => !L.includes(x)), ch = D.ch[k], n = C.indexOf(c);
-    return `${back}<div class="pt">${pic(k, 96)}<div><h1 tabindex="-1">${nm(k)}</h1><p><span>${esc(c[2])}</span>. ${c[3] ? `<a href="${esc(c[3])}" target="_blank" rel="noopener">Campaign site</a>` : "We didn’t find a campaign site."}</p></div><label class="cw"><span>Compare with</span><select id="cw"><option value="">Pick someone</option>${C.filter(x => x[0] !== k).map(x => `<option value="${x[0]}" translate="no">${esc(x[1])}</option>`).join("")}</select></label></div>` +
+    const c = N[k], L = D.i.filter(x => plans(x[0], k).length), no = D.i.filter(x => !L.includes(x)), ch = D.ch[k], n = C.indexOf(c), step = (j, d) => `<a class="${d}" href="/mayor/${C[j][0]}/">${d === "pr" ? chevL : chevR}${last(C[j][0])}</a>`;
+    return `<section class="mc sent" id="plan" hidden></section>` +
       `<div class="pv"><div><section class="mc"><h2>Background</h2>${bio(k)}</section><section class="mc"><h2 data-i="Their record">Record</h2>${ul(D.d[k])}</section>` +
-      `<section class="mc"><h2>Plans</h2><div class="iss">${L.map(x => `<section><h3>${icon(x[5])}<a href="#${x[0]}">${esc(x[4])}</a></h3>${ul(plans(x[0], k))}</section>`).join("")}</div>${no.length ? `<p class="none">We found nothing on ${list(no.map(x => `<span data-i="Issue: ${esc(low(x[4]))}">${esc(low(x[4]))}</span>`))}.</p>` : ""}</section></div>` +
-      `<div><section class="mc" id="pe"><h2>Endorsements</h2>${D.e[k] ? backers(k) : `<p class="none f">We found none as of Dec. 26.</p>`}</section><section class="mc" id="pm"><h2>Money</h2><p class="fd">${usd(tot(k))} raised since April 2023.</p>${D.m ? `<p class="gp">Spent ${usd(D.m[k][1])} and had ${usd(D.m[k][0])} left on ${D.m[k][3]}</p>` : ""}${split(k)}</section>` +
+      `<section class="mc" id="spoke"><h2>Plans</h2><div class="iss">${L.map(x => `<section><h3>${icon(x[5])}<a href="/mayor/#${x[0]}">${esc(x[4])}</a></h3>${ul(plans(x[0], k))}</section>`).join("")}</div>${no.length ? `<p class="none">We found nothing on ${list(no.map(x => `<span data-i="Issue: ${esc(low(x[4]))}">${esc(low(x[4]))}</span>`))}.</p>` : ""}</section></div>` +
+      `<div><section class="mc" id="pe"><h2>Endorsements</h2>${D.e[k] ? backers(k) : `<p class="none f">We found none as of Dec. 26.</p>`}</section><section class="mc" id="money"><h2>Money</h2><p class="fd">${usd(tot(k))} raised since April 2023.</p>${D.m ? `<p class="gp">Spent ${usd(D.m[k][1])} and had ${usd(D.m[k][0])} left on ${D.m[k][3]}</p>` : ""}${split(k)}</section>` +
       (ch ? `<section class="mc"><h2>What changed</h2><ul class="ch">${ch.map(x => `<li><b>${x[0]}</b><span>${glue(x[1], arrow(x[2], x[3]))}</span></li>`).join("")}</ul></section>` : "") + `</div></div>` +
-      `<nav class="nx" aria-label="Other candidates">${n ? side(C[n - 1][0], last(C[n - 1][0]), "pr") : "<span></span>"}${n < C.length - 1 ? side(C[n + 1][0], last(C[n + 1][0]), "ne") : ""}</nav>`;
+      `<nav class="nx" aria-label="Other candidates">${n ? step(n - 1, "pr") : "<span></span>"}${n < C.length - 1 ? step(n + 1, "ne") : ""}</nav>`;
   }
+  if (ONE){                                             // /mayor/<key>/
+    const box = $("me"), w = $("cw"); box.innerHTML = person(ONE); if (window.scWalk) scWalk(box); w.onchange = () => { if (w.value) location.href = `/mayor/#${ONE}+${w.value}`; };
+    { const r = box.querySelector(".pv > div:last-child"); if (r) r.classList.toggle("stick", r.offsetHeight < innerHeight - 110); }
+    if (location.hash === "#money") land($("money"), true);
+    fetch("/api/camps?key=" + ONE).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.plan) return; const s = document.createElement("script"); s.src = "/campaign/plan.js"; s.onload = () => {
+      const P = $("plan"); P.innerHTML = `<h2>What the campaign told us</h2><p class="gp">Sent to us on ${window.scFmt ? scFmt.date(j.ts) : new Date(j.ts).toDateString()}. These are their words, and we didn’t edit them.</p><div></div>`; P.hidden = false; const D = SCPlan.draw(P.lastElementChild, j.plan); $("spoke").querySelector("h2").textContent = "What they’ve said elsewhere"; if (window.scWalk) scWalk(box); if (location.hash === "#plan") land(P, true); addEventListener("beforeprint", () => D.open()); rise([P]); }; document.head.append(s); }).catch(() => {});
+    return;
+  }
+  /* who has sent us a plan: a note beside their name in the list */
+  fetch("/api/camps").then(r => r.ok ? r.json() : null).then(j => { const up = j && j.up || {}; document.querySelectorAll(".who a[data-k]").forEach(a => { if (up[a.dataset.k]) a.querySelector(".wt").insertAdjacentHTML("beforeend", `<em class="sentp">Sent us a plan</em>`); }); if (window.scWalk) scWalk(document.querySelector(".who")); }).catch(() => {});
 
   /* ---- two or three people, side by side ---- */
   const PO = JSON.parse($("pj").textContent).nov;      // the newest poll that asked about all 14
   function versus(K0){
     const M = Math.max(...K0.map(tot)), row = (h, f, cls) => `<section class="vsr ${cls || ""}"><h3>${h}</h3><div class="vsc">${K0.map(k => `<div><b class="vn">${last(k)}</b>${f(k)}</div>`).join("")}</div></section>`, none = `<p class="nof">Nothing found</p>`;
     const from = k => { const f = D.f[k], g = [f[0] + f[1], f[2], f[3], f[4], f[5]], i = g.indexOf(Math.max(...g)); return `Most from ${["people", "unions", "businesses", "their own money and loans", "political funds"][i]}`; };
-    const pickr = (k, i) => `<select data-i="${i}" aria-label="Candidate ${i + 1}" translate="no">${C.map(c => `<option value="${c[0]}"${c[0] === k ? " selected" : K0.includes(c[0]) ? " disabled" : ""}>${esc(K0.length > 2 ? lname(c[0]) : c[1])}</option>`).join("")}</select>`, who = (k, i) => `<div><p>${esc(N[k][2])}</p><a href="#${k}">Full page</a>${K0.length > 2 ? `<button type="button" class="tx" data-x="${i}">Remove</button>` : ""}</div>`;
+    const pickr = (k, i) => `<select data-i="${i}" aria-label="Candidate ${i + 1}" translate="no">${C.map(c => `<option value="${c[0]}"${c[0] === k ? " selected" : K0.includes(c[0]) ? " disabled" : ""}>${esc(K0.length > 2 ? lname(c[0]) : c[1])}</option>`).join("")}</select>`, who = (k, i) => `<div><p>${esc(N[k][2])}</p><a href="/mayor/${k}/">Full page</a>${K0.length > 2 ? `<button type="button" class="tx" data-x="${i}">Remove</button>` : ""}</div>`;
     return `${back}<div class="pt"><div><h1 tabindex="-1">Side by side</h1></div>${K0.length < 3 ? `<label class="cw"><span>Add a third</span><select id="c3"><option value="">Pick someone</option>${C.filter(c => !K0.includes(c[0])).map(c => `<option value="${c[0]}" translate="no">${esc(c[1])}</option>`).join("")}</select></label>` : ""}</div>` +
       `<div class="vs n${K0.length}"><div class="vsh">${K0.map(pickr).join("")}</div><div class="vsw">${K0.map(who).join("")}</div>` +
       `<section class="mc"><h2>Background</h2>${row(`<span data-i="Where they’re from">From</span>`, k => `<p>${glue(D.b[k][1][0], link(D.b[k][1][1]))}</p>`)}${row("School", k => D.b[k][2] ? `<p>${glue(D.b[k][2][0], link(D.b[k][2][1]))}</p>` : none)}${row("Work", k => ul(D.b[k][3]))}</section>` +
       `<section class="mc"><h2 data-i="Their record">Record</h2>${row("", k => ul(D.d[k]), "one")}</section>` +
       `<section class="mc"><h2>Plans</h2>${D.i.filter(x => K0.some(k => plans(x[0], k).length)).map(x => row(icon(x[5]) + `<a href="#${x[0]}">${esc(x[4])}</a>`, k => plans(x[0], k).length ? ul(plans(x[0], k)) : none)).join("")}</section>` +
-      `<section class="mc"><h2 data-i="Who supports them">Support</h2>${row("Endorsements", k => D.e[k] ? `<p>${count(k)}. <a href="#${k}">See them</a></p>` : `<p class="nof">None found</p>`)}${row("Money raised", k => `<p><b>${usd(tot(k))}</b></p><span class="gb"><i style="width:${Math.max(1, 100 * tot(k) / M)}%"></i></span><p class="nof">${from(k)}</p>`)}${D.m ? row("Money left", k => `<p><b>${usd(D.m[k][0])}</b></p><p class="nof">On ${D.m[k][3]}</p>`) : ""}${row("In the latest poll that asked about all 14", k => `<p><b>${PO.a.r[k] < .5 ? "&lt;1%" : Math.floor(PO.a.r[k] + .5) + "%"}</b></p><p class="nof"><a href="#polls">See the polls</a></p>`)}</section></div>`;
+      `<section class="mc"><h2 data-i="Who supports them">Support</h2>${row("Endorsements", k => D.e[k] ? `<p>${count(k)}. <a href="/mayor/${k}/">See them</a></p>` : `<p class="nof">None found</p>`)}${row("Money raised", k => `<p><b>${usd(tot(k))}</b></p><span class="gb"><i style="width:${Math.max(1, 100 * tot(k) / M)}%"></i></span><p class="nof">${from(k)}</p>`)}${D.m ? row("Money left", k => `<p><b>${usd(D.m[k][0])}</b></p><p class="nof">On ${D.m[k][3]}</p>`) : ""}${row("In the latest poll that asked about all 14", k => `<p><b>${PO.a.r[k] < .5 ? "&lt;1%" : Math.floor(PO.a.r[k] + .5) + "%"}</b></p><p class="nof"><a href="#polls">See the polls</a></p>`)}</section></div>`;
   }
 
   /* ---- all 14 on one issue, in ballot order ---- */
   const TOOL = {housing: ["/housing/", "Try rezoning the city yourself"], taxes: ["/budget/", "Try closing the gap yourself"], pensions: ["/pensions/", "See what paying sooner does"], cta: ["/transit/", "Draw your own line"]};
   function issue(i){
     const x = I[i], n = D.i.indexOf(x), yes = C.filter(c => plans(i, c[0]).length), no = C.filter(c => !yes.includes(c));
-    return `${back}<div class="pt is">${icon(x[5])}<div><h1 tabindex="-1">${esc(x[1])}</h1><p>${esc(x[2])}${TOOL[i] ? ` <a href="${TOOL[i][0]}">${TOOL[i][1]}</a>` : ""}</p></div></div><section class="mc al14">${yes.map(c => `<section><h3><a href="#${c[0]}">${nm(c[0])}</a></h3>${ul(plans(i, c[0]))}</section>`).join("")}${no.length ? `<p class="none">We found nothing on this from ${list(no.map(c => last(c[0])))}.</p>` : ""}</section>` +
+    return `${back}<div class="pt is">${icon(x[5])}<div><h1 tabindex="-1">${esc(x[1])}</h1><p>${esc(x[2])}${TOOL[i] ? ` <a href="${TOOL[i][0]}">${TOOL[i][1]}</a>` : ""}</p></div></div><section class="mc al14">${yes.map(c => `<section><h3><a href="/mayor/${c[0]}/">${nm(c[0])}</a></h3>${ul(plans(i, c[0]))}</section>`).join("")}${no.length ? `<p class="none">We found nothing on this from ${list(no.map(c => last(c[0])))}.</p>` : ""}</section>` +
       `<nav class="nx" aria-label="Other issues">${n ? side(D.i[n - 1][0], `<span>${esc(D.i[n - 1][4])}</span>`, "pr") : "<span></span>"}${n < D.i.length - 1 ? side(D.i[n + 1][0], `<span>${esc(D.i[n + 1][4])}</span>`, "ne") : ""}</nav>`;
   }
 
@@ -141,19 +156,16 @@
 
   /* ---- which view ---- */
   let at = null, pos = 0, came = false, from = null;
-  function land(e, first){      // put e just under the header; on a fresh load, again once the fonts and pictures are in, unless the reader has moved
-    let y = null; const go = () => { if (y !== null && Math.abs(scrollY - y) > 2) return; scrollTo({top: e.getBoundingClientRect().top + scrollY - 76, behavior: "instant"}); y = scrollY; }; go(); if (first){ addEventListener("load", go); if (document.fonts) document.fonts.ready.then(go); setTimeout(go, 400); }
-  }
   const to = h => { location.hash = h; };
   function route(first){
     const h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^([a-z]+)(-money)?$/), P = h.split("+"), v = P.length > 1 && P.length < 4 && new Set(P).size === P.length && P.every(k => N[k]) ? "v" : m && N[m[1]] ? "p" : I[h] ? "i" : null;
+    if (v === "p"){ location.replace(`/mayor/${m[1]}/${m[2] ? "#money" : ""}`); return; }
     if (v){
-      if (!at && !first){ pos = scrollY; came = true; from = document.activeElement; } const was = at; at = h; $("one").innerHTML = v === "v" ? versus(P) : v === "p" ? person(m[1]) : issue(h); $("all").hidden = true; $("one").hidden = false; document.title = (v === "v" ? P.map(lname).join(", ") : v === "p" ? N[m[1]][1] : I[h][1]) + " · " + T;
+      if (!at && !first){ pos = scrollY; came = true; from = document.activeElement; } const was = at; at = h; $("one").innerHTML = v === "v" ? versus(P) : issue(h); $("all").hidden = true; $("one").hidden = false; document.title = (v === "v" ? P.map(lname).join(", ") : I[h][1]) + " · " + T;
       $("one").querySelector(".bk").onclick = () => { const p = came ? pos : 0, f = came ? "pushState" : "replaceState"; came = false; try { history[f](null, "", location.pathname + location.search); } catch (e) {} home(p); };
-      const w = $("cw"), t = $("c3"); if (w) w.onchange = () => w.value && to(m[1] + "+" + w.value); if (t) t.onchange = () => t.value && to(P.concat(t.value).join("+"));
+      const t = $("c3"); if (t) t.onchange = () => t.value && to(P.concat(t.value).join("+"));
       $("one").querySelectorAll(".vsh select").forEach(s => s.onchange = () => { const Q = P.slice(); Q[+s.dataset.i] = s.value; to(Q.join("+")); }); $("one").querySelectorAll("[data-x]").forEach(b => b.onclick = () => to(P.filter((_, i) => i !== +b.dataset.x).join("+")));
-      { const r = $("one").querySelector(".pv > div:last-child"); if (r) r.classList.toggle("stick", r.offsetHeight < innerHeight - 110); }
-      if (m && m[2]) land($("pm"), first); else if (!(v === "v" && was && was.includes("+"))) scrollTo({top: 0, behavior: "instant"}); if (!first) $("one").querySelector("h1").focus({preventScroll: true}); rise([...$("one").querySelectorAll(".pt,.pv > div > *,.vs > *,.al14 > *")], 45);
+      if (!(v === "v" && was && was.includes("+"))) scrollTo({top: 0, behavior: "instant"}); if (!first) $("one").querySelector("h1").focus({preventScroll: true}); rise([...$("one").querySelectorAll(".pt,.pv > div > *,.vs > *,.al14 > *")], 45);
     } else { if (at) home(came ? pos : 0); if (h && $(h)) land($(h), first); }
   }
   function home(y){ at = null; $("one").hidden = true; $("one").innerHTML = ""; $("all").hidden = false; document.title = T; if (from && from.focus) from.focus({preventScroll: true}); from = null; scrollTo({top: y, behavior: "instant"}); }

@@ -33,7 +33,7 @@ NOW = '<em>Incumbent</em>'; nm = lambda L, now: ''.join(f'<li><span translate="n
 assert N.CLERK[0][0].endswith('Valencia') and N.TREAS[0][0].endswith('Ervin')
 def card(k, vote, body, id_=''): i, t, line, *_r = JOB[k]; ib = f' <button class="ib" type="button" data-job="{k}" aria-label="What the {e(t.lower())} does">i</button>' if _r[0] else ''; return f'<section class="bc" id="b-{k}"><div class="bh"><img src="/shape/art/icons/{i}.webp" alt="" width="60" height="60"><div><h2>{t}</h2><p class="jb">{line}{ib}</p></div>{f"""<span class="vf">{vote}</span>""" if vote else ""}</div><div class="bb"{id_}>{body}</div></section>'
 hd = open(P('press', 'index.html')).read(); header = re.sub(r'<nav class="sc-nav".*?</nav>', lambda m: nav_for('/mayor/'), re.search(r'<header class="sc-head">.*?</header>', hd, re.S).group(0), flags=re.S)
-MAY = ''.join(f'<li><a href="/mayor/#{c[0]}" translate="no">{e(c[1])}</a>{NOW if c[0] == "johnson" else ""}</li>' for c in C)
+MAY = ''.join(f'<li><a href="/mayor/{c[0]}/" translate="no">{e(c[1])}</a>{NOW if c[0] == "johnson" else ""}</li>' for c in C)
 T = 'What’s on your ballot?'; DESC = 'Type a Chicago address to see every race and question on your Feb. 23, 2027 ballot, who’s running and what each job does.'
 qs = lambda q: f'<li><b>{e(q["t"])}</b><span><i>Yes:</i> {e(q["yes"])}</span></li>'
 opt = ''.join(f'<option value="{n}">Ward {n}</option>' for n in range(1, 51))

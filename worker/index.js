@@ -12,19 +12,25 @@ const NAMECOLS = "CASE WHEN nameoff = 1 THEN NULL ELSE title END AS title, CASE 
 const COLS = "id, code, homes, grade, hood, likes, ts, rent, rentno, aff, nm, " + NAMECOLS;
 const SCOLS = "id, kind, code, stats, nm, likes, ts, " + NAMECOLS;
 const TOK = /^[0-9a-f]{32}$/;
-/* Budget plans from the campaigns for mayor (Dec. 29, 2026). Each campaign has one private link, /budget/?campaign#<token>; whoever holds it can edit
-   the draft and send it. Tokens are random and made here the first time the owner opens the inbox, so none is ever in the public repo. A draft is
-   never shown anywhere; "sent" is the copy the campaign chose to send, kept as written. Ballot order, as on /mayor/. */
+/* Plans from the campaigns for mayor (Dec. 29, 2026): budget, transit and housing. Each campaign has one private link, /campaign/#<token>; whoever
+   holds it can edit the draft and send it. Tokens are random and made here the first time the owner opens the inbox, so none is ever in the public repo.
+   A draft is never shown anywhere. "sent" is the copy the campaign chose to send, kept as written. "pub" is what their page on /mayor/ shows: the
+   finished sheet, made from the sent copy in the owner's browser when he publishes it, so its numbers are ours and stay as they were that day.
+   No word limits (owner, Dec. 29); the caps below only stop someone filling the database. Ballot order, as on /mayor/. */
 const CAMPS = {kelly: "John Kelly", giannoulias: "Alexi Giannoulias", brewer: "Matt Brewer", wilson: "Willie Wilson", quigley: "Mike Quigley", johnson: "Brandon Johnson", mendoza: "Susana Mendoza",
   nee: "Lisa Nee", quinlan: "William Quinlan", pappas: "Maria Pappas", holberg: "Joe Holberg", ma: "Zoe Ma", carter: "Danielle Carter-Walters", cardenas: "George Cardenas"};
-const CTOK = /^[0-9a-f]{24}$/;
-const said = (s, n) => String(s == null ? "" : s).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, n);
-function campPlan(b){          // only the fields the form has, each cut to a sane length; anything else is dropped
+const CTOK = /^[0-9a-f]{24}$/, CLONG = 60000, CBIG = 1500000;
+const said = (s, n = CLONG) => String(s == null ? "" : s).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, n);
+const line1 = (s, n) => said(s, n).replace(/\n/g, " "), obj = o => o && typeof o === "object" && !Array.isArray(o) ? o : {};
+function campPlan(b){          // only the fields the form has; anything else is dropped
   const code = String(b && b.code || ""); if (code && !SIM.budget.ok(code)) return null;
-  const id = k => /^[ld]:[\w-]{1,24}$/.test(k), notes = {};
-  for (const [k, v] of Object.entries(b.notes && typeof b.notes === "object" ? b.notes : {}).slice(0, 150)) if (id(k)){ const s = said(v, 900); if (s) notes[k] = s; }
-  const own = (Array.isArray(b.own) ? b.own : []).slice(0, 8).map(o => ({t: said(o.t, 100).replace(/\n/g, " "), dir: o.dir === "cost" ? "cost" : "save", amt: said(o.amt, 12), how: said(o.how, 900), src: said(o.src, 300).replace(/\n/g, " ")}));
-  return {yr: Math.round(+b.yr) || 0, code, say: said(b.say, 1800), notes, out: (Array.isArray(b.out) ? b.out : []).map(String).filter(id).slice(0, 40), own, priv: said(b.priv, 3000)};
+  const id = k => /^[ld]:[\w-]{1,24}$/.test(k), notes = {}, own = (A, dir) => (Array.isArray(A) ? A : []).slice(0, 60).map(o => ({id: /^[0-9a-z]{4,12}$/.test(String(o && o.id)) ? String(o.id) : Math.random().toString(36).slice(2, 10), t: line1(o.t, 300), ...(dir ? {dir: o.dir === "cost" ? "cost" : "save"} : {}), amt: line1(o.amt, dir ? 12 : 600), how: said(o.how), src: line1(o.src, 1000)}));
+  for (const [k, v] of Object.entries(obj(b.notes)).slice(0, 250)) if (id(k)){ const s = said(v); if (s) notes[k] = s; }
+  const part = (q, kind) => { q = obj(q); const a = {};
+    for (const [k, v] of Object.entries(obj(q.a)).slice(0, 80)) if (/^[a-z]{2,12}$/.test(k)){ const o = {}, n = said(v && v.n); if (v && ["y", "n", "d"].includes(v.p)) o.p = v.p; if (v && Number.isInteger(v.l) && v.l >= 0 && v.l < 9) o.l = v.l; if (n) o.n = n; if (o.p || o.n) a[k] = o; }
+    const m = obj(q.map), c = String(m.code || ""), ok = c && (kind === "transit" ? SIM.transit.ok(c) : CODE_RE.test(c)), st = obj(m.stats), num = (k, hi) => isFinite(+st[k]) && Math.abs(+st[k]) <= hi ? {[k]: Math.round(+st[k])} : {};
+    return {say: said(q.say), a, own: own(q.own), map: ok ? {code: c, stats: kind === "transit" ? simStats("transit", st) : {...num("homes", 2e6), ...num("aff", 2e6)}} : null}; };
+  return {yr: Math.round(+b.yr) || 0, code, intro: said(b.intro), say: said(b.say), notes, out: (Array.isArray(b.out) ? b.out : []).map(String).filter(id).slice(0, 100), own: own(b.own, 1), t: part(b.t, "transit"), h: part(b.h, "housing"), priv: said(b.priv)};
 }
 const GRADES = new Set(["A+","A","B","C","D","F","–"]);
 
@@ -102,7 +108,7 @@ export default {
       try { const b = JSON.parse(body); if (b && b.kind === "transit"){ b.code = await cleanTransit(b.code, url, env); body = JSON.stringify(b); } } catch (e) { return json({error: "bad request"}, 400); }
     }
     const camp = url.pathname === "/api/camp" ? String(req.headers.get("x-camp") || "") : "";   // the campaign's private link, sent as a header so it never lands in a log
-    if (url.pathname === "/api/camp" && (!CTOK.test(camp) || (body && body.length > 80000))) return json({error: "link"}, 404);
+    if (url.pathname === "/api/camp"){ if (!CTOK.test(camp)) return json({error: "link"}, 404); if (body && body.length > CBIG) return json({error: "long"}, 413); }
     // only this handler can mark a request as the site owner's (the key was checked above); headers from outside are dropped
     const fwd = new Request(req.url, {method: req.method, headers: {"content-type": "application/json", "x-ip": ip, ...(admin ? {"x-admin": "1"} : {}), ...(camp ? {"x-camp": camp} : {})}, body});
     return stub.fetch(fwd);
@@ -254,7 +260,7 @@ export class Community {
     for (const t of ["plans", "splans"]) for (const c of ["title TEXT", "author TEXT", "own TEXT", "nameoff INTEGER NOT NULL DEFAULT 0"]) try { this.sql.exec(`ALTER TABLE ${t} ADD COLUMN ${c}`); } catch (e) {}
     this.sql.exec(`CREATE TABLE IF NOT EXISTS reports (kind TEXT NOT NULL, id INTEGER NOT NULL, who TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (kind, id, who))`);
     // Dec 27: pages that broke for someone (shape/guard.js scOops): one row per problem, counted; no one's address, words or plan
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS camps (key TEXT PRIMARY KEY, tok TEXT NOT NULL UNIQUE, rev INTEGER NOT NULL DEFAULT 0, draft TEXT, ts INTEGER, sent TEXT, sent_ts INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS camps (key TEXT PRIMARY KEY, tok TEXT NOT NULL UNIQUE, rev INTEGER NOT NULL DEFAULT 0, draft TEXT, ts INTEGER, sent TEXT, sent_ts INTEGER, pub TEXT, pub_ts INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS oops (key TEXT PRIMARY KEY, what TEXT NOT NULL, page TEXT NOT NULL, msg TEXT NOT NULL, at TEXT NOT NULL, bys TEXT NOT NULL,
       n INTEGER NOT NULL, people INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, told INTEGER NOT NULL DEFAULT 0)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS oops_seen (key TEXT NOT NULL, who TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (key, who))`);
@@ -336,6 +342,7 @@ export class Community {
       if (path === "/api/feedback" && req.method === "GET") return json({feedback: this.sql.exec("SELECT id, text, page, ts FROM feedback ORDER BY ts DESC LIMIT 500").toArray(),
         oops: this.sql.exec("SELECT key, what, page, msg, at, bys, n, people, first, last FROM oops ORDER BY people DESC, last DESC LIMIT 100").toArray().map(r => ({...r, bys: JSON.parse(r.bys)}))});
       if (path === "/api/camp") return await this.camp(req.headers.get("x-camp"), req.method === "POST" ? await req.json() : null);
+      if (path === "/api/camps" && req.method === "GET") return this.campPub(url.searchParams.get("key"));
       if (path === "/api/admin/camps" && req.method === "POST" && req.headers.get("x-admin") === "1") return this.campList(await req.json());
       if (path === "/api/oops" && req.method === "POST") return await this.addOops(await req.json(), who);
       if (path === "/api/admin/oops" && req.method === "POST" && req.headers.get("x-admin") === "1"){ const k = String((await req.json()).key || ""); this.sql.exec("DELETE FROM oops WHERE key = ?", k); this.sql.exec("DELETE FROM oops_seen WHERE key = ?", k); return json({ok: true}); }
@@ -490,8 +497,8 @@ export class Community {
     return json({ok: true});
   }
 
-  // A campaign's budget plan: read it, save the draft, or send it. "rev" goes up with every save; saving over a newer copy (two people on one link)
-  // is refused with that copy, so the page can ask which one to keep.
+  // A campaign's plan: read it, save the draft, or send it. "rev" goes up with every save; saving over a newer copy (two people on one link)
+  // is refused with that copy, so the page can put the two together.
   async camp(tok, b){
     const r = this.sql.exec("SELECT key, rev, draft, ts, sent, sent_ts FROM camps WHERE tok = ?", String(tok)).toArray()[0];
     if (!r) return json({error: "link"}, 404);
@@ -503,17 +510,28 @@ export class Community {
     this.sql.exec("UPDATE camps SET draft = ?, rev = ?, ts = ? WHERE tok = ?", d, rev, t, String(tok));
     if (send){
       this.sql.exec("UPDATE camps SET sent = ?, sent_ts = ? WHERE tok = ?", d, t, String(tok));
-      await this.mail(`Budget plan from the ${now.name} campaign`, `The ${now.name} campaign sent its budget plan${r.sent_ts ? " again, with changes" : ""}.\n\nRead it at https://shapechicago.city/feedback/${p.priv ? "\n\nPrivate note to us:\n" + p.priv : ""}`);
+      await this.mail(`Plan from the ${now.name} campaign`, `The ${now.name} campaign sent its plan${r.sent_ts ? " again, with changes" : ""}.\n\nRead it and publish it at https://shapechicago.city/feedback/${p.priv ? "\n\nPrivate note to us:\n" + p.priv.slice(0, 4000) : ""}`);
     }
     return json({ok: true, rev, ts: t, sent_ts: send ? t : r.sent_ts, changed: send ? false : !!r.sent_ts && d !== r.sent});
   }
-  // the owner's list of links (made the first time it's asked for); "renew" swaps one campaign's link for a new one, keeping its plan
+  // what the public pages read: which campaigns' plans are up, or one of them
+  campPub(k){
+    if (!k) return json({up: Object.fromEntries(this.sql.exec("SELECT key, pub_ts FROM camps WHERE pub IS NOT NULL").toArray().map(r => [r.key, r.pub_ts]))}, 200, {"cache-control": "public, max-age=60"});
+    const r = CAMPS[k] && this.sql.exec("SELECT pub, pub_ts, sent_ts FROM camps WHERE key = ? AND pub IS NOT NULL", String(k)).toArray()[0];
+    return r ? json({key: k, name: CAMPS[k], ts: r.pub_ts, plan: JSON.parse(r.pub)}, 200, {"cache-control": "public, max-age=60"}) : CAMPS[k] ? json({key: k, name: CAMPS[k], plan: null}, 200, {"cache-control": "public, max-age=60"}) : json({error: "none"}, 404);
+  }
+  // the owner's list of links (made the first time it's asked for). "renew" swaps one campaign's link for a new one, keeping its plan;
+  // "publish" puts a finished sheet on that campaign's page (the page that shows it treats every word as plain text); "hide" takes it down
   campList(b){
     const mk = () => [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, "0")).join("");
     for (const k in CAMPS) this.sql.exec("INSERT OR IGNORE INTO camps (key, tok) VALUES (?, ?)", k, mk());
     if (b && CAMPS[b.renew]) this.sql.exec("UPDATE camps SET tok = ? WHERE key = ?", mk(), b.renew);
-    const R = Object.fromEntries(this.sql.exec("SELECT key, tok, rev, ts, sent, sent_ts FROM camps").toArray().map(r => [r.key, r]));
-    return json({camps: Object.keys(CAMPS).map(k => ({key: k, name: CAMPS[k], tok: R[k].tok, rev: R[k].rev, ts: R[k].ts, sent_ts: R[k].sent_ts, priv: R[k].sent ? JSON.parse(R[k].sent).priv || "" : ""}))});
+    if (b && CAMPS[b.hide]) this.sql.exec("UPDATE camps SET pub = NULL, pub_ts = NULL WHERE key = ?", b.hide);
+    if (b && CAMPS[b.publish]){ const s = JSON.stringify(obj(b.sheet)), r = this.sql.exec("SELECT sent_ts FROM camps WHERE key = ?", b.publish).toArray()[0];
+      if (s.length < 20 || s.length > CBIG) return json({error: "invalid"}, 400); if (!r.sent_ts || r.sent_ts !== Math.round(+b.sent_ts)) return json({error: "newer"}, 409);
+      this.sql.exec("UPDATE camps SET pub = ?, pub_ts = ? WHERE key = ?", s, r.sent_ts, b.publish); }
+    const R = Object.fromEntries(this.sql.exec("SELECT key, tok, rev, ts, sent, sent_ts, pub_ts FROM camps").toArray().map(r => [r.key, r]));
+    return json({camps: Object.keys(CAMPS).map(k => ({key: k, name: CAMPS[k], tok: R[k].tok, rev: R[k].rev, ts: R[k].ts, sent_ts: R[k].sent_ts, pub_ts: R[k].pub_ts, priv: R[k].sent ? JSON.parse(R[k].sent).priv || "" : ""}))});
   }
 
   // A page broke for someone. The same problem is one row however many people hit it; the third person sends one email.
