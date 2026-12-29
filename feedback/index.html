@@ -25,6 +25,8 @@ p.lead{color:var(--sc-ink2);margin:0 0 20px}
 .note p{margin:0;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
 #msg{color:var(--sc-mute)}
 #oops{background:#fff;border:1px solid var(--sc-line);border-radius:14px;padding:16px;margin:0 0 22px}
+#camps{background:#fff;border:1px solid var(--sc-line);border-radius:14px;padding:16px;margin:0 0 22px}#camps > h2{font-size:19px;margin:0 0 4px}#camps > p{color:var(--sc-ink2);margin:0 0 6px;line-height:1.45}
+.cp{border-top:1px solid var(--sc-line);padding:12px 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.cp > div:first-child{flex:1 1 220px;min-width:0}.cp b{display:block;font-size:15.5px}.cp span{color:var(--sc-ink2);font-size:14px;line-height:1.45}.cp span.ok{color:var(--sc-green);font-weight:600}.cp .bt{display:flex;flex-wrap:wrap;gap:6px}.cp p{flex-basis:100%;margin:2px 0 0;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 #oops h2{font-size:19px;margin:0 0 4px}#oops > p{color:var(--sc-ink2);margin:0 0 12px;line-height:1.45}
 .op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;border-top:1px solid var(--sc-line);padding:12px 0}
 .op b{font-size:15.5px}.op span{grid-column:1;color:var(--sc-ink2);font-size:14px;line-height:1.45}.op code{grid-column:1/-1;font-size:12.5px;color:var(--sc-mute);overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace}
@@ -34,10 +36,11 @@ p.lead{color:var(--sc-ink2);margin:0 0 20px}
 <body>
 <main>
   <h1>Feedback inbox</h1>
-  <p class="lead">Notes people sent from the Feedback button, and pages that broke for someone. Only you can read them, with the key.</p>
+  <p class="lead">Notes people sent from the Feedback button, budget plans from the campaigns, and pages that broke for someone. Only you can read them, with the key.</p>
   <form class="key" id="keyForm"><input id="key" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="Feedback key" aria-label="Feedback key"><button class="sc-btn" type="submit">Open</button></form>
   <form class="key" id="rmForm" hidden><input id="rm" autocomplete="off" placeholder="Remove a shared plan: paste its link, like …/plans/#transit-12" aria-label="Link of a shared plan to remove"><button class="sc-btn" type="submit">Remove</button></form>
   <p id="rmMsg" class="fine" role="status"></p>
+  <section id="camps" hidden></section>
   <section id="oops" hidden></section>
   <div class="chips" id="pages"></div>
   <p id="msg"></p>
@@ -62,6 +65,20 @@ function draw(){
   $("list").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => remove(b.dataset.k, +b.dataset.i));
   $("msg").textContent = ALL.length ? "" : "No notes yet.";
 }
+// one private budget link for each campaign for mayor (budget/campaign.js): copy it into their email, see what they sent, or replace a link that got out
+let CAMPS = [];
+async function camps(renew){
+  try { const r = await fetch("/api/admin/camps", {method:"POST", headers:{"content-type":"application/json", "x-feedback-key": KEY}, body: JSON.stringify(renew ? {renew} : {})}); if (!r.ok) throw 0; CAMPS = (await r.json()).camps || []; drawCamps(); return true; } catch (e){ return false; }
+}
+function drawCamps(){
+  const box = $("camps"), url = c => location.origin + "/budget/?campaign#" + c.tok, n = CAMPS.filter(c => c.sent_ts).length; box.hidden = !CAMPS.length;
+  box.innerHTML = `<h2>Budget links for the campaigns</h2><p>One private link each. Paste it into that campaign’s email: whoever has it can fill in the plan and send it. ${n ? `${n} of ${CAMPS.length} have sent one.` : "None have been sent back yet."}</p>`
+    + CAMPS.map(c => `<div class="cp" data-k="${c.key}"><div><b>${esc(c.name)}</b><span${c.sent_ts ? ' class="ok"' : ""}>${c.sent_ts ? "Sent " + esc(when(c.sent_ts)) : c.rev ? "Draft, last saved " + esc(when(c.ts)) : "Not started"}</span></div><div class="bt"><button class="sc-btn" type="button" data-a="copy">Copy link</button>${c.rev ? `<a class="sc-btn" href="/budget/?campaign&view#${c.tok}" target="_blank">See it</a>` : ""}<button class="sc-btn" type="button" data-a="new" aria-label="New link for ${esc(c.name)}">New link</button></div>${c.priv ? `<p><b>Note to us</b>${esc(c.priv)}</p>` : ""}</div>`).join("");
+  box.querySelectorAll("button[data-a]").forEach(b => b.onclick = async () => { const c = CAMPS.find(x => x.key === b.closest(".cp").dataset.k), t = b.textContent;
+    if (b.dataset.a === "copy"){ try { await navigator.clipboard.writeText(url(c)); b.textContent = "Copied"; } catch (e){ b.textContent = "Couldn’t copy"; } setTimeout(() => b.textContent = t, 1800); return; }
+    if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = "Stop the old link?"; setTimeout(() => { delete b.dataset.sure; b.textContent = "New link"; }, 5000); return; }
+    b.disabled = true; if (!await camps(c.key)){ b.disabled = false; b.textContent = "Try again"; } });
+}
 // pages that broke for someone (shape/guard.js, scOops)
 let OOPS = [];
 const WHAT = {js: "Something on this page stopped working", data: "A data file didn’t load", script: "The map code didn’t load", api: "The site’s server didn’t answer"};
@@ -81,8 +98,8 @@ async function load(key){
   $("msg").textContent = "Loading…";
   try { const r = await fetch("/api/feedback", {headers:{"x-feedback-key": key}});
     if (r.status === 403){ const e = ((await r.json().catch(() => ({}))).error) || ""; try { localStorage.removeItem("sc-fb-key"); } catch (x){}
-      $("msg").textContent = e === "no key set" ? "The site has no key yet. In Cloudflare, add FEEDBACK_KEY as a Secret on the shape-chicago Worker (Settings → Variables and Secrets), then try again." : "That key doesn’t match the one set on the site. Check for a typo, or clear the box and paste it again (your browser may have filled in an old one)."; $("rmForm").hidden = true; $("list").innerHTML = ""; $("oops").hidden = true; return; }
-    const d = await r.json(); ALL = d.feedback || []; OOPS = d.oops || []; KEY = key; drawOops(); $("rmForm").hidden = false; try { localStorage.setItem("sc-fb-key", key); } catch (e){}
+      $("msg").textContent = e === "no key set" ? "The site has no key yet. In Cloudflare, add FEEDBACK_KEY as a Secret on the shape-chicago Worker (Settings → Variables and Secrets), then try again." : "That key doesn’t match the one set on the site. Check for a typo, or clear the box and paste it again (your browser may have filled in an old one)."; $("rmForm").hidden = true; $("list").innerHTML = ""; $("oops").hidden = $("camps").hidden = true; return; }
+    const d = await r.json(); ALL = d.feedback || []; OOPS = d.oops || []; KEY = key; drawOops(); camps(); $("rmForm").hidden = false; try { localStorage.setItem("sc-fb-key", key); } catch (e){}
     draw();
   } catch (e){ $("msg").textContent = "Couldn’t load the notes."; }
 }

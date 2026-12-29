@@ -481,7 +481,7 @@ window.scMap = {
 (function(){
   const CF_TOKEN = "4c952e5d784e48f3af91e460f80d0a17";
   if (location.protocol !== "https:" || !/(^|\.)shapechicago\.city$/.test(location.hostname)) return;
-  if (document.querySelector('script[src*="cloudflareinsights"]')) return;
+  if (document.querySelector('script[src*="cloudflareinsights"]') || document.documentElement.classList.contains("camp")) return;   // campaigns' private budget links aren't counted
   const b = document.createElement("script"); b.defer = true; b.src = "https://static.cloudflareinsights.com/beacon.min.js";
   b.setAttribute("data-cf-beacon", JSON.stringify({token: CF_TOKEN, spa: false})); document.head.appendChild(b);
 })();

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@800&family=Source+Serif+4:wght@400;600&display=swap">
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
+<script>if (/[?&]campaign\b/.test(location.search)){ document.documentElement.classList.add("camp"); document.write('<link rel="stylesheet" href="/budget/campaign.css"><meta name="robots" content="noindex">'); }   /* the version for campaigns: budget/campaign.js */</script>
 <script src="/budget/bridge.js"></script>
 <script src="/shape/draw.js" defer></script>
 <script src="/shape/plans.js" defer></script>
@@ -242,13 +243,14 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 </section>
 <main>
 <h1 class="sc-vh">Balance the Chicago Budget</h1>
+<p class="sc-vh" id="gapLive" aria-live="polite"></p>
   <section class="opt" aria-label="Your options">
     <h2 class="bigh step"><i>1</i>Pick your fixes</h2>
     <div class="cats" role="tablist" id="tabs" aria-label="Kinds of options"></div>
     <div class="levers" id="levers"></div>
   </section>
   <div class="side"><aside class="plan card" id="resCard" aria-label="Your plan">
-    <h2>Your plan</h2>
+    <h2 tabindex="-1">Your plan</h2>
     <div class="planks" id="planks"></div>
     <div class="stats" id="stats"></div>
     <button class="sc-btn sc-primary" id="finish">See the picture</button>
@@ -617,7 +619,7 @@ const DEPT_INFO = {"57":"Patrol, detectives and 911 response. About 93% of its m
   "35":"Buys goods and services for the city.", "3":"Investigates waste and fraud in city government.", "33":"Hiring, testing and labor relations.", "30":"Hearings on city tickets and violations.",
   "28":"Invests the city’s cash.", "5":"Writes the budget."};
 const SUBICON = {"Property tax":"b_property", "Sales tax":"b_sales", "Taxes on businesses":"b_biz", "Taxes on what people buy":"b_buy", "Cars and driving":"b_drive", "Savings ideas":"b_savings", "The city could do it":"b_people", "Grow the tax base":"b_property", "Needs a state law":"b_state", "Fees and old bills":"b_civic", "New fees in the Mayor’s plan":"b_civic", "Public safety":"b_safety", "City services":"b_services", "Running the city":"b_civic"};
-const subh = t => `<h4 class="subh">${SUBICON[t] ? `<img src="/shape/art/icons/${SUBICON[t]}.webp" width="40" height="40" alt="" loading="lazy">` : ""}${t}</h4>`;
+const subh = t => `<h4 class="subh" aria-level="3">${SUBICON[t] ? `<img src="/shape/art/icons/${SUBICON[t]}.webp" width="40" height="40" alt="" loading="lazy">` : ""}${t}</h4>`;
 const DGROUPS = [["Public safety", ["57", "59", "51", "58", "60"]], ["City services", ["81", "50", "84", "41", "21", "54", "67", "70", "73", "72"]],
   ["Running the city", ["38", "27", "31", "39", "15", "6", "1", "25", "35", "3", "33", "30", "28", "5"]]];
 const st = {}; const dpct = {};
@@ -662,7 +664,7 @@ function leverHtml(l){
   if (l.type === "opts") ctl = `<button type="button" class="pick" aria-expanded="${openL.has(l.id)}" aria-label="${l.t}: ${l.opts[st[l.id]][0]}"><span>${l.opts[st[l.id]][0]}</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>`;
   const rng = l.type === "range" ? `<div class="ctl"><input type="range" min="${l.min}" max="${l.max}" step="${l.step}" value="${st[l.id]}" aria-label="${l.t}"><div class="rrow"><span>Cut ${m(-l.min)}</span><span class="live">${ptaxNote(a)}</span><span>Raise ${m(l.max)}</span></div></div>` : "";
   return `<div class="lv ${on ? "on" : ""} ${cost || a < 0 ? "cost" : ""} ${openL.has(l.id) ? "open" : ""}" data-id="${l.id}">
-    <div class="top t-${l.type}">${l.type === "range" ? `<h3>${l.t} ${ib("lv", l.id, l.t)}</h3>${amtHtml(a)}` : `<h3>${l.t}</h3><div class="mt">${ib("lv", l.id, l.t)}${amtHtml(a, cost, worth(l))}</div>${ctl}`}</div>${opts}${rng}</div>`;
+    <div class="top t-${l.type}">${l.type === "range" ? `<h3 aria-level="4">${l.t} ${ib("lv", l.id, l.t)}</h3>${amtHtml(a)}` : `<h3 aria-level="4">${l.t}</h3><div class="mt">${ib("lv", l.id, l.t)}${amtHtml(a, cost, worth(l))}</div>${ctl}`}</div>${opts}${rng}</div>`;
 }
 let YOU = 75000;   // the income typed into the income tax card
 function incomeHtml(l, a){
@@ -671,7 +673,7 @@ function incomeHtml(l, a){
     <div class="opts iopt" data-k="${k}">${RATES.map((r, i) => `<button data-i="${i}" aria-pressed="${st.inc[k] === i}" aria-label="${r}% on ${t}">${r}%</button>`).join("")}</div><em>${b.slice[k] ? m(b.slice[k]) : ""}</em></div>`).join("");
   const you = `<div class="iyou"><label>Your household income <span class="incbox">$<input class="iyouIn" type="text" inputmode="numeric" value="${YOU.toLocaleString("en-US")}" aria-label="Your household income"></span></label><b class="iyouOut">${money(taxOn(YOU))} a year</b></div>`;
   const ex = [40e3, 75e3, 150e3, 500e3, 2e6].map(x => `<div><b>${money(taxOn(x))}</b><span>a year on ${x >= 1e6 ? "$" + x / 1e6 + " million" : "$" + (x / 1e3) + ",000"}</span></div>`).join("");
-  return `<div class="lv inc ${a ? "on" : ""}" data-id="${l.id}"><div class="top"><h3>${l.t} ${ib("lv", l.id, l.t)}</h3>${amtHtml(a)}</div>
+  return `<div class="lv inc ${a ? "on" : ""}" data-id="${l.id}"><div class="top"><h3 aria-level="4">${l.t} ${ib("lv", l.id, l.t)}</h3>${amtHtml(a)}</div>
     ${I ? `<div class="irows">${rows}</div>${you}<div class="iex">${ex}</div><p class="dnote">${a ? `Tax returns under $200,000 pay ${m(b.mid)}; over $200,000 pay ${m(b.rich)}.` : "Pick a rate for each slice of income. Rates apply only to the part of income inside each slice."}</p>` : `<p class="dnote">Loading income data…</p>`}</div>`;
 }
 const fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(2) + " million" : Math.round(n).toLocaleString("en-US");
@@ -679,7 +681,7 @@ function ptaxNote(a){ return a ? `${money(CITY_SHARE_BILL * a / LEVY)} a year on
 function deptHtml(d){
   const p = dpct[d.id] || 0, a = dAmt(d.id), n = p ? jobsFor(d, a) : 0;
   return `<div class="lv dv ${p ? "on" : ""} ${p > 0 ? "cost" : ""}" data-d="${d.id}">
-    <div class="top"><h3>${short(d.name)} ${ib("dept", d.id, short(d.name))}</h3>${amtHtml(a)}</div>
+    <div class="top"><h3 aria-level="4">${short(d.name)} ${ib("dept", d.id, short(d.name))}</h3>${amtHtml(a)}</div>
     <div class="drow"><input type="range" min="-20" max="20" step="5" value="${p}" aria-label="Change ${short(d.name)} funding"><span class="pct">${pctTxt(p)}</span></div>
     <p class="dnote">${dNote(d, p, n)}</p></div>`;
 }
@@ -693,6 +695,10 @@ function balance(){ const box = $("levers"), G = [...box.children], two = matchM
 const OPENG = new Set(), SEEN = new Set(), bigOf = l => l.type === "opts" ? Math.max(...l.opts.map(o => Math.abs(o[1]))) : l.type === "sw" ? Math.abs(l.amt) : 1e4;
 function shortList(sb, ls){ const k = tab + "|" + sb; if (ls.length < 7 || OPENG.has(k)) return ls.map(leverHtml).join("");
   const top = new Set([...ls].sort((a, b) => bigOf(b) - bigOf(a)).slice(0, 4)), show = ls.filter(l => { if (amt(l)) SEEN.add(l.id); return top.has(l) || SEEN.has(l.id); }); return show.map(leverHtml).join("") + `<button type="button" class="moreg" data-g="${k}">${ls.length - show.length} more</button>`; }
+/* redrawing the list must not drop the keyboard's place: remember which control had focus and give it back */
+function spot(e){ const v = e && e.closest && e.closest("#levers .lv"); if (!v) return null; const row = v.dataset.id ? `[data-id="${v.dataset.id}"]` : `[data-d="${v.dataset.d}"]`, k = e.closest(".iopt"), b = e.closest(".opts") && e.dataset.i;
+  return `.lv${row} ` + (k ? `.iopt[data-k="${k.dataset.k}"] [data-i="${b}"]` : b ? `.opts [data-i="${b}"]` : e.matches(".sc-switch,.pick,.ib,.iyouIn") ? "." + e.className.split(" ")[0] : "input[type=range]"); }
+function back(q){ const e = $("levers").querySelector(q); if (e) e.focus({preventScroll:true}); }
 function renderLevers(){
   homesOpts();
   let h = "";
@@ -702,7 +708,7 @@ function renderLevers(){
     if (!DATA) h += `<div class="grp"><p class="lead">Loading departments…</p></div>`;
     else for (const [g, ids] of DGROUPS){ const ds = ids.map(deptById).filter(d => d && corp27(d) >= 4); h += `<div class="grp">${subh(g)}${ds.map(deptHtml).join("")}</div>`; }
   }
-  $("levers").innerHTML = h; balance(); $("levers").querySelectorAll(".moreg").forEach(b => b.onclick = () => { OPENG.add(b.dataset.g); renderLevers(); });
+  const was = spot(document.activeElement); $("levers").innerHTML = h; balance(); if (was) back(was); $("levers").querySelectorAll(".moreg").forEach(b => b.onclick = () => { OPENG.add(b.dataset.g); renderLevers(); });
   $("levers").querySelectorAll(".lv[data-id]").forEach(el => {
     const l = L.find(x => x.id === el.dataset.id);
     el.querySelector(".pick")?.addEventListener("click", () => { const o = !openL.has(l.id); openL[o ? "add" : "delete"](l.id); el.classList.toggle("open", o); el.querySelector(".pick").setAttribute("aria-expanded", o); });
@@ -839,11 +845,11 @@ function renderBar(){
   const T = totals(), need = Math.max(1, T.need), left = T.left, closed = left <= 0.05;
   for (const id of ["gapN", "gapN2"]){ $(id).textContent = left > 0.05 ? m(left) : left < -0.05 ? m(-left) : "$0"; $(id).className = closed ? "ok" : "bad"; }
   $("gapL").textContent = left > 0.05 ? "still to close in 2027" : left < -0.05 ? "extra: a surplus" : "balanced";
-  if (closed && window.__gapOpen === true && window.scBurst) scBurst($("gapN")); window.__gapOpen = !closed;   // clay stars when the gap closes
+  if (closed && window.__gapOpen === true && window.scBurst && !CAMP) scBurst($("gapN")); window.__gapOpen = !closed;   // clay stars when the gap closes
   $("tRec").style.width = Math.min(100, 100 * T.rec / need) + "%";
   $("tOne").style.width = Math.max(0, Math.min(100 - 100 * T.rec / need, 100 * T.one / need)) + "%";
   document.querySelectorAll(".nowb").forEach(b => b.hidden = !closed); document.body.classList.toggle("bal", closed);
-  drawBridge(T);
+  drawBridge(T); clearTimeout(renderBar.t); renderBar.t = setTimeout(() => { const s = left > 0.05 ? `${m(left)} still to close` : left < -0.05 ? `Balanced, with ${m(-left)} extra` : "Balanced"; if (renderBar.s !== undefined && renderBar.s !== s) $("gapLive").textContent = s; renderBar.s = s; }, 900);   // read out once the changes pause
   $("scene").setAttribute("aria-label", closed ? "A Chicago river bridge, fully closed: the budget balances" : `A Chicago river bridge standing open: ${Math.round(Math.min(100, 100 * (T.rec + T.one) / need))}% of the gap is closed`);
 }
 /* step 4: the real vote, the election and your alderperson. The dates are the ones on the home page (written by tools/progress/build.py), so nothing here goes stale by itself */
@@ -883,7 +889,7 @@ function renderPlanks(T, none){
   $("planks").innerHTML = none ? `<div class="none"><img src="/shape/art/icons/b_civic.webp" width="110" height="110" alt=""><b>No planks yet</b>Pick options, or start from the Mayor’s or the Council’s plan.</div>` :
     show.map(r => row(r)).join("") + (M.length > 7 ? `<button type="button" class="lkb" id="plMore">${plAll ? "Show fewer" : `${M.length - 7} more, worth ${m(M.slice(7).reduce((t, r) => t + r[1], 0))}`}</button>` : "") + (C.length ? (plAll ? C : C.slice(0, 3)).map(r => row(r, 1)).join("") + (!plAll && C.length > 3 ? `<button type="button" class="lkb" id="plMoreC">${C.length - 3} more costs, ${m(C.slice(3).reduce((t, r) => t + r[1], 0))}</button>` : "") : "");
   for (const id of ["plMore", "plMoreC"]) if ($(id)) $(id).onclick = () => { plAll = !plAll; renderPlanks(totals(), false); };
-  $("planks").querySelectorAll("[data-u]").forEach(b => b.onclick = () => { const [k, id] = b.dataset.u.split(":"); if (k === "d") delete dpct[id]; else { const l = L.find(x => x.id === id); st[id] = l.type === "income" ? [0, 0, 0, 0, 0] : l.type === "opts" ? l.opts.findIndex(o => !o[1]) : 0; } update(); });
+  $("planks").querySelectorAll("[data-u]").forEach(b => b.onclick = () => { const [k, id] = b.dataset.u.split(":"); if (k === "d") delete dpct[id]; else { const l = L.find(x => x.id === id); st[id] = l.type === "income" ? [0, 0, 0, 0, 0] : l.type === "opts" ? l.opts.findIndex(o => !o[1]) : 0; } const at = [...$("planks").querySelectorAll("[data-u]")].indexOf(b); update(); const X = $("planks").querySelectorAll("[data-u]"); (X[Math.min(at, X.length - 1)] || $("resCard").querySelector("h2")).focus({preventScroll:true}); });
 }
 /* where the 2027 Corporate Fund goes */
 let DATA = null;
@@ -1239,14 +1245,21 @@ let PIC = null;
 async function picture(){ try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(`${w} 30px "Instrument Sans"`))); } catch (er){} const c = document.createElement("canvas"), alt = drawPicture(c), blob = await new Promise(r => c.toBlob(r, "image/png")); return {alt, file: new File([blob], "chicago-budget-2027.png", {type: "image/png"}), url: URL.createObjectURL(blob)}; }
 
 /* save / share: the plan lives in the URL hash */
+const CAMP = document.documentElement.classList.contains("camp");   // a campaign's private copy: nothing goes in the address bar or this browser's own plans
+function planCode(){ return "b2." + L.map(l => l.type === "income" ? "1" + st.inc.join("") : st[l.id]).join(".") + "~" + Object.entries(dpct).filter(([, p]) => p).map(([k, p]) => k + ":" + p).join(","); }
 function save(){
-  const code = L.map(l => l.type === "income" ? "1" + st.inc.join("") : st[l.id]).join(".") + "~" + Object.entries(dpct).filter(([, p]) => p).map(([k, p]) => k + ":" + p).join(",");
+  if (CAMP){ if (window.campChanged) campChanged(); return; }
+  const code = planCode().slice(3);
   try { history.replaceState(null, "", "#b2." + code); } catch (e){}
   try { localStorage.setItem(LAST_K, "#b2." + code); } catch (e){}
 }
 function load(){
+  if (CAMP) return;
   if (!/^#b2\./.test(location.hash)){ try { const last = localStorage.getItem(LAST_K); if (last) history.replaceState(null, "", last); } catch (e){} }
-  const h = location.hash.match(/^#b2\.([-\d.]+)~([-\d:,]*)$/); if (!h) return;
+  readCode(location.hash.slice(1));
+}
+function readCode(code){
+  const h = code.match(/^b2\.([-\d.]+)~([-\d:,]*)$/); if (!h) return;
   const v = h[1].split("."); L.forEach((l, i) => { const n = +v[i]; if (v[i] === undefined || !isFinite(n)) return;
     if (l.type === "income"){ const d = v[i].slice(1).split("").map(Number); if (d.length === 5 && d.every(x => x >= 0 && x < RATES.length)) st.inc = d; return; }
     if (l.type === "opts" && (n < 0 || n >= l.opts.length)) return; if (l.type === "range" && (n < l.min || n > l.max)) return; st[l.id] = n; });
@@ -1286,7 +1299,8 @@ $("srcs").innerHTML = `Numbers are millions of dollars for the 2027 Corporate Fu
 load(); renderSaves(); renderTwo(); twoBridges();
 fetch("data/budget.json").then(r => r.json()).then(d => { DATA = d; VOTE = d.votes || null; renderWhere(); renderHist(); renderCmp(); update(); });
 update();
+if (CAMP) document.write('<script src="/budget/campaign.js"><\/script>');
 </script>
-<script>document.addEventListener("DOMContentLoaded", () => window.scIntro && scIntro("budget", {title:"Balance the Chicago Budget", body:"<p>Chicago’s 2027 budget starts $918.5 million short. Raise or cut taxes, fund departments up or down, or reach for one-time money until the gap reads $0.</p><p>Every option is something the City Council can really do, or would have to ask Springfield for, with its dollar amount and sources behind the (i).</p>", art:"/shape/art/budget.webp"}));</script>
+<script>document.addEventListener("DOMContentLoaded", () => window.scIntro && !document.documentElement.classList.contains("camp") && scIntro("budget", {title:"Balance the Chicago Budget", body:"<p>Chicago’s 2027 budget starts $918.5 million short. Raise or cut taxes, fund departments up or down, or reach for one-time money until the gap reads $0.</p><p>Every option is something the City Council can really do, or would have to ask Springfield for, with its dollar amount and sources behind the (i).</p>", art:"/shape/art/budget.webp"}));</script>
 </body>
 </html>

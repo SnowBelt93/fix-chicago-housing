@@ -1,0 +1,82 @@
+/* The budget tool for campaigns (budget/campaign.js). Same options, numbers and look as the public tool, without the game around it. */
+.camp .hero,.camp #bar,.camp main > .wide{display:none !important}
+.camp body:not(.cready) :is(main,.ctop,.cbar){visibility:hidden}
+.camp main{padding-top:20px}
+.ctop{max-width:1400px;margin:0 auto;padding:30px 20px 4px;box-sizing:border-box}
+html body .ctop .sc-pghead{margin-bottom:12px !important;grid-template-columns:minmax(0,1fr) minmax(0,300px) !important}html body .ctop .sc-pghead .sc-pgart{max-height:150px !important}
+.chow{background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:4px 22px}.chow summary{cursor:pointer;font-weight:600;font-size:16px;padding:13px 0;min-height:20px}
+html .camp .chow > summary::before,html .chow > summary::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;background:#e4002b;clip-path:polygon(50% 0,64.4% 25%,93.3% 25%,78.9% 50%,93.3% 75%,64.4% 75%,50% 100%,35.6% 75%,6.7% 75%,21.1% 50%,6.7% 25%,35.6% 25%);transition:transform .25s}
+.chow summary{list-style:none}.chow summary::-webkit-details-marker{display:none}.chow[open] > summary::before{transform:rotate(120deg)}
+.chow ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:10px;max-width:76ch}.chow li{font-size:16px;line-height:1.5;color:var(--sc-ink2)}.chow li b{color:var(--sc-ink)}.chow a{color:var(--sc-navy)}
+/* the steps, the gap and "Saved", always in view */
+.cbar{position:sticky;top:var(--sc-head);z-index:4;background:#fff;border-block:1px solid var(--sc-line);margin-top:18px;padding:8px max(20px,calc((100vw - 1400px)/2 + 20px));display:flex;align-items:center;gap:8px 22px}
+.cbar ol{list-style:none;margin:0;padding:0;display:flex;gap:4px}.cbar p{margin:0}
+.cbar button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;font:600 15px/1.2 var(--sc-font);color:var(--sc-ink2)}
+.cbar button i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--sc-seg);display:grid;place-items:center;font-size:14px}
+.cbar button:hover{background:var(--sc-seg)}.cbar button:hover i{background:#fff}.cbar button:focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px}
+.cbar button[aria-current]{background:var(--sc-navy);color:#fff}.cbar button[aria-current] i{background:#fff;color:var(--sc-navy)}
+.cgap{margin-left:auto !important;font-size:15px;color:var(--sc-ink2);white-space:nowrap}.cgap b{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--sc-hard);font-variant-numeric:tabular-nums}.cgap b.ok{color:var(--sc-green)}
+.csave{font-size:14px;color:var(--sc-mute);min-width:96px;text-align:right;white-space:nowrap}
+.cwarn{max-width:1360px;margin:14px auto 0;box-sizing:border-box;background:#fdf3e1;color:#4d3000;border-radius:14px;padding:14px 18px;font-size:16px;line-height:1.5;width:calc(100% - 40px)}.cwarn a{color:inherit}.cwarn[hidden]{display:none}
+.cbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* one step at a time */
+.camp main > :is(.c2,.c3){display:none}.camp body[data-step="2"] main > :is(.opt,.side:not(.c2)),.camp body[data-step="3"] main > :is(.opt,.side:not(.c3)){display:none}
+.camp body[data-step="2"] main > .c2,.camp body[data-step="3"] main > .c3{display:block}
+html body .chead{font:600 26px/1.2 var(--sc-font);letter-spacing:-.02em;margin:4px 0 14px;scroll-margin-top:140px}.chead:focus,.plan h2:focus,#cDone:focus{outline:none}
+.csub{margin:-10px 0 14px;font-size:16px;color:var(--sc-ink2)}
+#cFrom{margin:0 0 14px}#cFrom .from{padding:0;font-size:14px;color:var(--sc-ink2);max-width:560px}
+.cundo{margin:-4px 0 14px;font-size:15px;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap}.cundo[hidden]{display:none}
+.camp #stats{grid-template-columns:repeat(2,1fr) !important}.camp #stats > :nth-child(3){display:none}
+.camp .lv[data-id="homes"] .opts [data-i="1"]{display:none}
+.ctx{all:unset;box-sizing:border-box;cursor:pointer;font:600 15px/1.3 var(--sc-font);color:var(--sc-navy);text-decoration:underline;text-decoration-color:#9db7da;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}.ctx:hover{text-decoration-color:currentColor}.ctx:focus-visible{outline:2px solid var(--sc-navy);outline-offset:3px;border-radius:4px}.ctx[hidden]{display:none}
+/* forms */
+.cform{min-width:0}.cform > .card,.csheet{margin-bottom:16px;padding:22px 24px}
+html.camp body main :is(.cform,.cside) :is(.card,#cSum,#cSend,#cSay) h3,html.camp body main .cside h3{font:600 20px/1.25 var(--sc-font) !important;letter-spacing:-.015em !important;margin:0 0 6px !important}
+.ch{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--sc-ink2)}.ch a{color:var(--sc-navy)}
+.cl{display:block;font:600 15px/1.4 var(--sc-font);color:var(--sc-ink);margin:12px 0 6px}.cl span:not(.sc-vh){font-weight:400;color:var(--sc-mute)}
+.cl + .ch{margin:-4px 0 8px}
+html body .camp-x,html.camp body main :is(textarea,.cown input[type=text]){width:100%;display:block;font-size:16px;line-height:1.45}
+html.camp body main textarea[id]{min-height:72px !important;padding:11px 13px !important;resize:vertical;field-sizing:content;max-height:420px}
+.cn{margin:5px 0 0;font-size:14px;color:var(--sc-mute);min-height:20px}.cn.over{color:var(--sc-hard);font-weight:600}
+.clist{list-style:none;margin:0;padding:0}.clist > li{border-top:1px solid var(--sc-line);padding:13px 0}.clist > li:first-child{border-top:0}
+.cr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:center}.cr.no{grid-template-columns:minmax(0,1fr)}#cOut .cr{grid-template-columns:minmax(0,1fr) auto}
+.cr b{display:block;font-size:16px;font-weight:600;line-height:1.35}.cr b span{font-weight:400;color:var(--sc-ink2)}.cr b span::before{content:"("}.cr b span::after{content:")"}.cr small{display:block;font-size:14px;color:var(--sc-mute);line-height:1.4}.cr em{font-style:normal;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cadd{margin:2px 0 0 34px}#cPicks .cf{margin-left:34px}.cf[hidden]{display:none}.cf .cl{margin-top:8px}
+.cpick{display:flex;gap:8px;margin-top:12px}.cpick select{flex:1;min-width:0;max-width:440px}
+.cown{border:1px solid var(--sc-line2);border-radius:14px;padding:4px 18px 14px;margin:0 0 14px;min-width:0}.cown legend{font:600 15px/1.3 var(--sc-font);padding:0 6px;margin-left:-6px;color:var(--sc-ink2)}
+.crad{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.crad label{display:flex;align-items:center;gap:8px;border:1px solid var(--sc-line2);border-radius:999px;padding:0 16px 0 12px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer}.crad input{width:18px;height:18px;margin:0}.crad label:has(:checked){border-color:var(--sc-navy);box-shadow:inset 0 0 0 1px var(--sc-navy);background:#eef4fb}.crad label:has(:focus-visible){outline:2px solid var(--sc-navy);outline-offset:2px}
+.camt{display:flex;align-items:center;gap:8px;font-size:16px}html.camp body main .camt input{width:120px}
+.cown .ctx{margin-top:12px}
+/* the side card */
+.cside{position:sticky;top:calc(var(--sc-head) + 76px);display:grid;gap:12px;align-content:start}.cside > *{margin:0}.cside p{font-size:15px;line-height:1.5;color:var(--sc-ink2);margin:0}.cside > .sc-btn{width:100%}.cside .ctx{justify-self:start}
+.cbr{height:150px;border-radius:14px;overflow:hidden;background:#cfe3ec}.cbr svg{display:block}
+html body main .cv{font:600 22px/1.25 var(--sc-font);letter-spacing:-.02em;color:var(--sc-ink);margin:0 0 4px}
+.cst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sc-line);border:1px solid var(--sc-line);border-radius:12px;overflow:hidden;margin-top:12px}.cst div{background:#fff;padding:10px 12px}.cst b{display:block;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.cst span{font-size:13.5px;color:var(--sc-mute)}
+.cok{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer;padding:6px 0}.cok input{width:22px;height:22px;flex:none;margin:0}
+.cerr{background:#fdecee;color:#7d0016;border-radius:12px;padding:12px 14px;font-size:15px}.cerr[hidden]{display:none}.cerr ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:2px}.cerr .ctx{color:#7d0016;text-decoration-color:#d98a98;font-weight:500}
+.cmore{display:grid;gap:8px;border-top:1px solid var(--sc-line);padding-top:14px}.cmore .ctx{justify-self:center}
+/* the sheet we'd publish */
+html.camp #cSheet header h3{font:600 34px/1.1 var(--sc-font) !important;letter-spacing:-.025em !important;margin:0 0 6px !important}.csheet .cbr{height:190px;margin:6px 0 16px}.csheet > .cv{font-size:26px !important}
+.csheet section{margin-top:26px}html.camp #cSheet h4{font:600 19px/1.25 var(--sc-font) !important;letter-spacing:-.012em !important;margin:0 0 4px !important}.csheet section .clist{margin-top:4px}
+.csay{font-size:18px;line-height:1.55;color:var(--sc-ink);max-width:68ch}.csay p{margin:6px 0 0}
+.cq{margin:6px 0 0 34px;font-size:16px;line-height:1.5;color:var(--sc-ink2);max-width:66ch;overflow-wrap:anywhere}.cq p{margin:0 0 6px}.cr.no + .cq{margin-left:0}.clist .ch{margin:4px 0 0 34px}
+.csheet footer{border-top:1px solid var(--sc-line);margin:26px 0 0;padding-top:14px;font-size:14px}
+.cstop{grid-column:1/-1;max-width:620px;margin:40px auto}.cstop p{font-size:16px;line-height:1.5}
+.cview :is(.cbar,.ctop,.side.c3,.csub,#c3h){display:none !important}.camp body.cview main{grid-template-columns:minmax(0,820px);justify-content:center}
+@media (max-width:980px){
+  .ctop{padding:20px 12px 0}.cbar{flex-wrap:wrap;padding:8px 12px}.cbar nav{flex-basis:100%}.cbar ol{gap:4px}.cbar li{flex:1}.cbar button{width:100%;justify-content:center;padding:0 8px;background:var(--sc-seg)}.cbar button i{background:#fff}
+  .cgap{margin-left:0 !important}.csave{margin-left:auto !important;text-align:right}.cgap b{font-size:18px}.cside{position:static}.cwarn{width:calc(100% - 24px)}
+}
+@media (max-width:620px){
+  .cform > .card,.csheet,.cside{padding:18px 16px}.chow{padding:2px 16px}html body .chead{font-size:23px;margin-top:0}
+  .cadd,#cPicks .cf,.cq,.clist .ch{margin-left:0}.cr{gap:0 10px}html.camp #cSheet header h3{font-size:29px !important}.csheet .cbr{height:150px}.cst div{padding:9px 10px}
+  #cFrom .from{flex-wrap:wrap}#cFrom .from > span{flex-basis:100%}
+}
+@media print{
+  html.camp body > :not(main),.camp main > :not(section.c3),.csub,#c3h,.sc-fbbtn{display:none !important}.camp main{display:block;padding:0;max-width:none}.camp body[data-step] main > section.c3{display:block !important}
+  .csheet{box-shadow:none !important;padding:0;margin:0}.csheet li,.csheet .cst{break-inside:avoid}.cst,.cbr,.pk{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+#cAll{margin-top:8px}
+@media (max-width:760px){html body .ctop .sc-pghead{grid-template-columns:minmax(0,1fr) !important}}
+.crest{border-top:1px solid var(--sc-line)}.crest summary{cursor:pointer;font-weight:600;font-size:16px;padding:14px 0;color:var(--sc-ink)}
+.camp body.cstopped :is(.ctop,.cbar),.camp body.cstopped main > :not(.cstop){display:none !important}.cstop a:not(.sc-btn){color:var(--sc-navy)}

@@ -326,7 +326,7 @@ function renderR(){
   const c = $("runCard"), x = R && W && R[W]; if (!x || new Date().toLocaleDateString("en-CA", {timeZone:"America/Chicago"}) > "2027-02-23"){ c.hidden = true; return; } c.hidden = false;
   const [L, now, last] = x, n = L.length, N = ["", "One person is", "Two people are", "Three people are", "Four people are", "Five people are", "Six people are"][n] || n + " people are";
   $("rH").textContent = `${N} running for alderperson`; $("rS").innerHTML = ["Chicago votes on Feb. 23.", now < 0 && "The current alderperson isn’t running.", L.some(p => p[1]) && "“Challenged” means someone has asked the elections board to take that name off."].filter(Boolean).map(t => `<span>${t}</span>`).join(" ");
-  $("runl").innerHTML = L.map((p, i) => `<li><span translate="no">${p[0].replace(/[&<>]/g, "")}</span>${i === now ? "<em>In office now</em>" : ""}${p[1] ? "<em>Challenged</em>" : ""}</li>`).join(""); $("rB").href = "/ballot/#ward-" + W;
+  $("runl").innerHTML = L.map((p, i) => `<li><span translate="no">${p[0].replace(/[&<>]/g, "")}</span>${i === now ? "<em>Incumbent</em>" : ""}${p[1] ? "<em>Challenged</em>" : ""}</li>`).join(""); $("rB").href = "/ballot/#ward-" + W;
 }
 fetch("/ballot/names.json").then(r => r.ok ? r.json() : null).then(r => { R = r; if (D) renderR(); }).catch(() => {});
 /* the facts, and one number per ward for the 50 shapes */

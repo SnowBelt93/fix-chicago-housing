@@ -5,7 +5,7 @@
   const hint = t => { $("vh").textContent = t || ""; }, cache = {}, load = u => cache[u] || (cache[u] = fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); }));
   const inRing = (x, y, R) => { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++){ const [xi, yi] = R[i], [xj, yj] = R[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   const inside = (x, y, P) => P.some(p => inRing(x, y, p[0]) && !p.slice(1).some(h => inRing(x, y, h)));
-  const names = (L, now) => `<ol class="nm in${L.length < 3 ? " n1" : ""}">${L.map(([n, c], i) => `<li><span translate="no">${esc(n)}</span>${i === now ? "<em>In office now</em>" : ""}${c ? "<em>Challenged</em>" : ""}</li>`).join("")}</ol>`;
+  const names = (L, now) => `<ol class="nm in${L.length < 3 ? " n1" : ""}">${L.map(([n, c], i) => `<li><span translate="no">${esc(n)}</span>${i === now ? "<em>Incumbent</em>" : ""}${c ? "<em>Challenged</em>" : ""}</li>`).join("")}</ol>`;
   const about = (L) => (L.length === 1 ? `<p class="nt">One person is running.</p>` : "");
   function ward(n){
     const [L, now, last, homes, zon, st] = D.w[n];
