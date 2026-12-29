@@ -110,6 +110,7 @@ if os.path.exists(F):
     CM = J(F); CR = CM['rows']; kl, hu = sum(r[2] for r in CR) + CM['noplace'][0], sum(r[3] for r in CR) + CM['noplace'][1]
     ok('Every crash on the map is in Chicago', sum(ward(r[0], r[1]) is None and not close(r[0], r[1]) for r in CR) <= len(CR) * .002, f'{f(len(CR))} crashes', F)
     ok('Every crash on the map has someone killed or seriously hurt', all(r[2] + r[3] > 0 for r in CR), '', F)
+    if CM.get('who'): ok('How people were getting around adds up to everyone hurt in each crash', sum(sum(int(c) for c in w if c.isdigit()) != r[2] + r[3] for r, w in zip(CR, CM['who'])) <= len(CR) * .01, '', F)
     ok('The crash map covers exactly 12 months', 363 <= age(CM['since']) - age(CM['through']) <= 366, f'{CM["since"]} to {CM["through"]}', F)
     ok('Serious injuries on the map are close to the yearly totals', near(hu, G['serious']['years'][p] if isinstance(G['serious'].get('years'), dict) else G['serious']['ytd'], .12), f'{f(hu)} on the map', F)
     ok('Crashes left off the map for having no location are under 3%', CM['noplace'][0] + CM['noplace'][1] <= .03 * (kl + hu), f'{sum(CM["noplace"])} people', F)
