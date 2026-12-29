@@ -1,0 +1,16 @@
+# Looks for the Board of Elections' list of write-in candidates (tools/elections/writeins.py). Runs when the script changes.
+name: Write-in list
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/elections/writeins.py', '.github/workflows/writeins.yml']
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/elections/writeins.py links
