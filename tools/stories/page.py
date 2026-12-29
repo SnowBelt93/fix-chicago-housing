@@ -14,6 +14,10 @@ def bar(a, big=False):
     return '<span class="sb' + (' big' if big else '') + '">' + ''.join(f'<i class="c{i}" style="flex:{v}"{" data-n=" + chr(34) + f(v) + chr(34) if v / t > (.07 if big else .16) else ""}></i>' for i, v in enumerate(q) if v) + '</span>'
 top = sorted(A.values(), key=lambda a: -a['n'])[:14]
 rows = ''.join(f'<button type="button" class="rw" data-area="{a["name"]}"><span translate="no">{a["name"]}</span>{bar(a)}<b>{a["n"]}</b></button>' for a in top)
+tbl = sorted((a for a in A.values() if a['n']), key=lambda a: (-a['n'], a['name'])); none = sum(1 for a in A.values() if not a['n'])
+ALL = ('<table class="tft"><thead><tr><th scope="col">Neighborhood</th><th scope="col">Torn down</th><th scope="col">Empty</th><th scope="col">One house</th><th scope="col">Same or more homes</th><th scope="col">Other</th></tr></thead><tbody>'
+       + ''.join(f'<tr><th scope="row" translate="no">{a["name"]}</th><td>{f(a["n"])}</td>' + ''.join(f'<td>{f(v)}</td>' for v in four(a)) + '</tr>' for a in tbl)
+       + f'<tr class="t"><th scope="row">All of Chicago</th><td>{f(n)}</td>' + ''.join(f'<td>{f(v)}</td>' for v in S) + '</tr></tbody></table>')
 cv = sorted(A.values(), key=lambda a: -a['conv'])[:6]; cm = cv[0]['conv']
 conv = ''.join(f'<div><span translate="no">{a["name"]}</span><span class="tr"><i style="width:{100 * a["conv"] / cm:.0f}%"></i></span><b>{a["conv"]}</b></div>' for a in cv)
 NC, EN = A['North Center'], A['Englewood']; en, nc = four(EN), four(NC)
@@ -84,6 +88,8 @@ HTML = f'''<!doctype html>
 <section class="card pad" id="conv"><div class="hd"><h2>Another {f(C['conv'])} became one house without being torn down</h2><p class="cap">Permits since 2019 to turn a building with several homes into a single house.</p></div><div class="hb cvb">{conv}</div></section>
 
 <section class="card pad" id="sum"><div class="hd"><h2>What the city lost</h2></div><p class="big">{f(C['before'])} homes came down on the lots we could trace. About {f(round(C['after'], -1))} went back up.</p><p class="cap2">Two- to four-flats hold about a third of the homes in the city’s 2013 building records. Researchers at DePaul University call them <a href="https://www.aol.com/news/chicago-two-three-four-flats-182100017.html">a key source of lower-cost apartments big enough for families</a>, and a way to buy a home with rent coming in.</p></section>
+
+<details class="howc tfd"><summary>Every neighborhood in a table</summary><div><p>Small flats torn down from 2013 to {D['last']}, and what stands on the lots now.</p><div class="tfs" tabindex="0" role="region" aria-label="Every neighborhood in a table">{ALL}</div><p><a href="two-flats.csv" download>Download every lot (CSV)</a></p></div></details>
 
 <a class="ns" href="/stories/shops/"><span>Next story</span><b>Why is the shop downstairs empty?</b></a>
 

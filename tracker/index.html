@@ -135,7 +135,7 @@ const homes = n => n === 1 ? "1 home" : fmt(n) + " homes";
 /* ---------- the list ---------- */
 function rows(L, more){
   if (!L.length) return "";
-  return `<ul class="rows">` + L.slice(0, N).map(b => `<li><button type="button" data-b="${b.i}"><span class="h">${fmt(b.h)}<small>${b.h === 1 ? "home" : "homes"}</small></span><span><b translate="no">${esc(b.a)}</b><span class="s">${day(b.d)}</span></span><i style="--k:${COL[b.s]}" title="${STAGE[b.s]}"></i></button></li>`).join("") + `</ul>` + (L.length > N ? `<button type="button" class="more" id="more">Show more</button>` : "");
+  return `<ul class="rows">` + L.slice(0, N).map(b => `<li><button type="button" data-b="${b.i}"><span class="h">${fmt(b.h)}<small>${b.h === 1 ? "home" : "homes"}</small></span><span><b translate="no">${esc(b.a)}</b><span class="s"><span>${STAGE[b.s]}</span> · <span>${day(b.d)}</span></span></span><i style="--k:${COL[b.s]}" aria-hidden="true"></i></button></li>`).join("") + `</ul>` + (L.length > N ? `<button type="button" class="more" id="more">Show more</button>` : "");
 }
 const list = () => AT.kind === "near" ? B.filter(b => miles(b.p, AT.p) <= .5) : AT.kind === "street" ? B.filter(b => b.a.replace(/^\S+ /, "").toUpperCase() === AT.name.toUpperCase()) : AT.kind === "ward" ? B.filter(b => b.w === AT.id) : B.filter(b => b.n === AT.id);
 function draw(){
@@ -271,13 +271,16 @@ function how(){
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { const was = AT; TAB = b.dataset.t; AT = null; N = 12; $("panel").classList.remove("min"); document.body.classList.remove("panelmin"); if (pop) pop.remove(); draw(); top0(); paint(); if (was || TAB === "places") home(); });
   draw(); await initMap();
   const onPlace = P => /^\d/.test(P.label) ? (near([P.lon, P.lat], P.label, 1), window.scSetAddr && scSetAddr(P.label)) : street(P.label);
-  const wire = () => window.SCAddr ? SCAddr.attach($("q"), $("sugg"), onPlace, t => { $("hint").textContent = t; }) : setTimeout(wire, 60); wire();
+  let H = null; const wire = () => { if (window.SCAddr) H = SCAddr.attach($("q"), $("sugg"), onPlace, t => { $("hint").textContent = t; }); else setTimeout(wire, 60); }; wire();
   $("loc").onclick = () => {
     if (!navigator.geolocation){ $("hint").textContent = "Your browser can’t share a location. Type an address instead."; return; }
     $("hint").textContent = "Finding you…";
     navigator.geolocation.getCurrentPosition(p => { $("hint").textContent = ""; near([p.coords.longitude, p.coords.latitude], "Where you are"); }, () => { $("hint").textContent = "Location is off. Type an address instead."; }, {timeout:10000, maximumAge:600000});
   };
   const m = location.hash.match(/^#(ward|area)-(\d+)$/); if (m) place(m[1], +m[2]);
+  /* an address from another page: ?q=, or the one it saved (#near) */
+  let q0 = new URLSearchParams(location.search).get("q") || ""; if (!q0 && location.hash === "#near") try { q0 = localStorage.getItem("sc-addr") || ""; } catch (e){}
+  if (q0 && !m){ $("q").value = q0; const t0 = Date.now(), start = () => H ? H.pickText() : Date.now() - t0 < 8000 && setTimeout(start, 80); start(); }
 })();
 </script>
 </body>
