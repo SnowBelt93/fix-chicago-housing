@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/shape/shape.css">
 <script src="/shape/shape.js" defer></script>
 <script src="/shape/plans.js"></script>
-<script src="/shape/ward.js"></script>
+<script src="/shape/ward.js"></script><script src="/shape/addr.js" defer></script>
 <script src="/shape/newsart.js"></script>
 <style>
 /* Shape Chicago home: the shared header, a short intro beside the map, one card per tool, plans people posted. */
@@ -176,23 +176,30 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 .mine{margin:-6px 0 14px;font-size:15px;color:var(--sc-ink2)} .mine b{color:#1f6b44}
 /* your ward (shape/ward.js) */
 .yw{padding-top:8px}
+/* one address, four questions */
+.qx{background:#fff;border:1px solid var(--sc-line);border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,2.1fr);gap:28px;align-items:center}
+.qx h2{margin:0 0 14px;font-size:27px;line-height:1.12;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
+.qf{position:relative} html body .qf input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;min-height:50px;border:1px solid var(--sc-line2);border-radius:14px;padding:0 16px;color:var(--sc-ink);background:#fff}
+.qf .sugg{position:absolute;left:0;right:0;top:54px;background:#fff;border:1px solid var(--sc-line2);border-radius:12px;box-shadow:var(--sc-shadow2);z-index:4;overflow:hidden}
+.qf .sugg button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:#fff;color:var(--sc-ink);cursor:pointer}.qf .sugg button:hover,.qf .sugg button[aria-selected="true"]{background:var(--sc-seg)}
+.qn{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:var(--sc-ink2)}
+.qg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qg a{background:#eef5fa;border:1px solid transparent;border-radius:16px;padding:10px 14px 16px;text-decoration:none;color:var(--sc-ink);transition:transform .15s,border-color .15s,box-shadow .15s}.qg a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)}
+.qg :is(img,canvas){display:block;width:96px;height:96px;object-fit:contain;margin:0 0 6px -8px}.qg b{display:block;font-size:17px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+#yw:not(:empty){margin-top:14px;outline:0}.qw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.qw p{margin:0;font-size:16px;flex:1 1 220px}.qw select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--sc-line2);border-radius:12px;background:#fff;padding:0 12px;color:var(--sc-ink)}
+@media (max-width:1000px){.qx{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media (max-width:640px){.qx{padding:20px 16px 16px;border-radius:20px;gap:14px}.qx h2{font-size:23px}.qg{grid-template-columns:1fr 1fr;gap:10px}.qg a{padding:8px 12px 14px}.qg :is(img,canvas){width:68px;height:68px}.qg b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.qg a{transition:none}}
 .stc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;background:#fff;border:1px solid var(--sc-line);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--sc-ink);transition:border-color .15s,box-shadow .15s}
 .stc:hover{border-color:var(--sc-navy);box-shadow:0 6px 18px rgba(43,93,160,.14)}
 .stt{padding:30px 20px 30px 32px}.stt h2{margin:0 0 10px;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.03em;font-weight:600;text-wrap:balance}.stt p{margin:0 0 18px;font-size:17px;line-height:1.5;color:var(--sc-ink2)}
 .stb{display:flex;gap:2px;height:16px;border-radius:5px;overflow:hidden}.stt ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 22px;padding:0;font-size:14.5px;color:var(--sc-ink2)}.stt li b{color:var(--sc-ink);font-weight:600}
 .stp{position:relative;align-self:stretch;min-height:330px;background:linear-gradient(180deg,#d9ebf4,#bfdcec)}.stp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;box-sizing:border-box;opacity:0;transition:opacity .8s}.stp img.on{opacity:1}
 .bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bigs a{background:#fff;border:1px solid var(--sc-line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--sc-ink);transition:transform .15s,border-color .15s,box-shadow .15s}.bigs a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)}.bigs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.bigs b{display:block;font-size:17px;font-weight:600;padding:12px 16px 0}.bigs span{display:block;font-size:14px;color:var(--sc-mute);padding:2px 16px 14px}
-.ywat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:15px}.ywat b{margin-right:6px}
 @media (max-width:860px){.stc{grid-template-columns:minmax(0,1fr)}.stp{order:-1;min-height:0;aspect-ratio:1600/900}.stt{padding:18px 18px 22px}.stt p{font-size:16px}
   .bigs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px;scrollbar-width:none}.bigs a{flex:0 0 74%;scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){.stp img{transition:none}}
 .ywcard{background:#fff;border:1px solid var(--sc-line);border-radius:20px;padding:22px 24px}
-.ywlede{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--sc-ink2);max-width:44em}
-.wpick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
-.wpick .wpaddr{display:flex;flex-direction:column;gap:4px;flex:1 1 260px;font-size:13px;font-weight:600;color:var(--sc-mute)}
-.wpick input,.wpick select{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink)}
-.wpick .sc-btn{min-height:42px}
-.wpick .wmsg{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--sc-mute);min-height:1em}
 .ywgrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px}
 .ywwho{display:flex;flex-direction:column;gap:10px}
 .ywwho .wn{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
@@ -328,7 +335,7 @@ html body a.bigbtn:hover{background:var(--sc-navy2) !important}
 /* a soft shade just behind the words (shape/home.js measures them), so the rest of the city stays clear */
 .hh{position:relative;z-index:0} @media (min-width:641px){ .hh::before{content:"";position:absolute;z-index:-1;left:-34px;top:-20px;bottom:-18px;width:calc(var(--tw,420px) + 64px);background:rgba(8,16,36,.62);border-radius:60px;filter:blur(26px);pointer-events:none} } .whole,.pks,.pis{z-index:1} .pks,.pis{position:relative}
 .hh{text-shadow:0 0 2px rgba(8,16,36,.55),0 1px 10px rgba(8,16,36,.6),0 0 34px rgba(8,16,36,.6)} .city .lab,.city .lede{color:#fff;font-weight:600;text-shadow:0 0 2px rgba(8,16,36,.9),0 0 6px rgba(8,16,36,.75),0 0 18px rgba(8,16,36,.8),0 0 30px rgba(8,16,36,.6)}
-.cin{position:absolute;left:max(24px,calc((100% - 1200px) / 2),env(safe-area-inset-left));bottom:60px;width:min(620px,calc(100% - 48px))}
+.cin{position:absolute;left:max(24px,calc((100% - 1152px) / 2),env(safe-area-inset-left));bottom:60px;width:min(620px,calc(100% - 48px))}
 .city h1{margin:0 0 12px;font-size:60px;line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
 .city .lede{margin:0;font-size:19px;line-height:1.45;color:var(--fg2)}
 .hh{animation:hhin .6s .15s cubic-bezier(.2,.8,.2,1) both} @keyframes hhin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -384,8 +391,6 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
 .pkw{position:relative;z-index:1;width:min(500px,100%);margin-top:34px;background:#fff;border-radius:22px;box-shadow:0 4px 18px rgba(8,16,36,.28);padding:14px 6px 6px} .pkw .pks{margin:0;padding:0;box-shadow:none;background:none;width:auto}
 .pkq{margin:0 14px 6px;color:var(--sc-ink);font-size:17px;font-weight:600;letter-spacing:-.01em} .city.zoom .pkq{display:none} .city.zoom .pkw{padding-top:6px;margin-top:20px}
 @media (max-width:640px){ .pkw{margin:22px -8px 0;width:auto} .pkq{font-size:16px;margin:0 12px 2px} .city .lead h1{font-size:min(41px,10.2vw);line-height:.98} .city:not(.zoom) .spot{display:none} .lead .bigbtn{width:auto;min-height:50px !important;margin-top:16px} .city.zoom .pkw{margin-top:14px} }
-.wpick .wmsg:empty{display:none}
-@media (max-width:640px){.wpick select{flex:1 1 100%}}
 .mst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .mst a{background:#fff;border:1px solid var(--sc-line);border-radius:18px;padding:0 18px 18px;text-decoration:none;color:var(--sc-ink);overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
 .mst a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)}
@@ -425,8 +430,11 @@ html body .whole{position:relative;margin:0 0 16px;display:inline-flex;align-ite
   <script src="/shape/live.js"></script><script src="/shape/home.js"></script>
   <div class="below" id="below">
   <section class="band yw" id="ywSec" aria-labelledby="ywH"><div class="wrap">
-    <div class="sh"><h2 id="ywH">What’s happening near you</h2><span id="ywNote"></span></div>
-    <div id="yw"><div class="ywcard"><p class="ywlede">Loading…</p></div></div>
+    <div class="qx"><div class="qi"><h2 id="ywH">What do you want to know about your address?</h2>
+      <div class="qf"><input type="text" id="qA" aria-label="Your address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="done"><div class="sugg" id="qS" hidden></div></div>
+      <p class="qn" id="qN" aria-live="polite">Then tap a question. The address is optional.</p></div>
+      <div class="qg" id="qG" data-popin><a href="/tracker/" data-g="tracker"><img src="/shape/art/icons/mega.webp" alt="" width="84" height="84"><b>What’s being built near me?</b></a><a href="/grants/" data-g="grants"><img src="/shape/art/icons/b_property.webp" alt="" width="84" height="84"><b>Is there a grant I can get?</b></a><a href="/lot/" data-g="lot"><img src="/shape/art/icons/coach_house.webp" alt="" width="84" height="84"><b>What can I build here?</b></a><a href="/wards/" data-g="ward"><img src="/shape/art/icons/b_civic.webp" alt="" width="84" height="84"><b>Who’s my alderperson?</b></a></div></div>
+    <div id="yw" tabindex="-1" aria-label="Your ward"></div>
   </div></section>
   <section class="band datesb" id="dates" aria-labelledby="dtH" hidden><div class="wrap"><div class="sh"><h2 id="dtH">What’s about to be decided</h2></div><div class="dts" id="dts"></div></div></section>
   <!--story-->
@@ -537,22 +545,44 @@ fetch("/progress/data/home.json").then(r => r.json()).then(A => document.querySe
 
 /* Your ward: pick it once (no account), then its news, zoning, permits, alderperson and ways to weigh in */
 (function(){
-  const S = window.SCWard, box = document.getElementById("yw"), note = document.getElementById("ywNote"), esc = S.esc;
+  const S = window.SCWard, $ = id => document.getElementById(id), box = $("yw"), inp = $("qA"), hint = $("qN"), esc = S.esc, HINT = hint.textContent;
   const day = d => scFmt.date(String(d), {year:false});
   const fmt = n => Number(n).toLocaleString("en-US");
   const name = a => (a.name || "").split(",").reverse().join(" ").trim();
   const last = a => (a.name || "").split(",")[0].trim();
-  function ask(){
-    note.textContent = "";
-    box.innerHTML = '<div class="ywcard"><p class="ywlede">See your ward, zoning, nearby permits and help you can apply for.</p><div id="ywPick"></div></div>';
-    S.picker(document.getElementById("ywPick"), show, "Look it up");
+  const say = t => { hint.textContent = t; };
+  try { inp.value = localStorage.getItem("sc-addr") || ""; } catch (e) {}
+  /* the address box: suggestions as you type, then each question carries what was typed */
+  addEventListener("DOMContentLoaded", () => SCAddr.attach(inp, $("qS"), P => { inp.value = P.label; if (window.scSetAddr) scSetAddr(P.label); say("Now tap a question."); inp.blur(); }, t => { if (t) say(t); }));
+  inp.addEventListener("input", () => say(HINT));
+  $("qG").addEventListener("click", e => {
+    const a = e.target.closest("a"), v = inp.value.trim(); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.dataset.g === "ward"){ e.preventDefault(); ward(v); return; }
+    if (v){ e.preventDefault(); location.href = a.getAttribute("href") + "?q=" + encodeURIComponent(v); }
+  });
+  const reveal = () => { box.focus({preventScroll:true}); box.scrollIntoView({block:"nearest", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+  async function ward(v){
+    if (!v){ const n = S.get(); if (n){ await show(n); reveal(); } else { pick("Type your address above, or pick your ward."); reveal(); } return; }
+    say("Looking it up…"); const r = await S.wardOfAddress(v).catch(() => ({err:"Couldn’t look that up right now."}));
+    if (r.err){ say(r.err); pick("Or pick your ward."); return; }
+    say(HINT); S.set(r.ward); await show(r.ward); reveal();
   }
-  async function show(n, addr){
-    if (!addr) try { addr = +localStorage.getItem("sc-addr-w") === n ? localStorage.getItem("sc-addr") || "" : ""; } catch (e) {}
+  /* no address: the list of 50, or where you are */
+  function pick(t){
+    box.innerHTML = '<div class="ywcard qw"><p>' + t + '</p><select aria-label="Pick your ward"><option value="">Pick your ward</option></select><button type="button" class="sc-btn">Use my location</button></div>';
+    const sel = box.querySelector("select"), go = n => { S.set(n); say(HINT); show(n); };
+    fetch("/wards/data/wards.json").then(r => r.json()).then(D => D.wards.map(w => [w.w, w.ald && w.ald.name ? " · " + name(w.ald) : ""])).catch(() => Array.from({length:50}, (_, i) => [i + 1, ""])).then(L => { sel.insertAdjacentHTML("beforeend", L.map(([n, a]) => '<option value="' + n + '">Ward ' + n + esc(a) + '</option>').join("")); });
+    sel.onchange = () => { if (sel.value) go(+sel.value); };
+    box.querySelector("button").onclick = () => {
+      if (!navigator.geolocation){ say("Your browser can’t share a location. Type your address instead."); return; }
+      say("Finding you…");
+      navigator.geolocation.getCurrentPosition(async p => { const n = await S.wardAt(p.coords.longitude, p.coords.latitude); if (n) go(n); else say("That spot isn’t inside a Chicago ward. Type your address instead."); }, () => say("Couldn’t get your location. Type your address instead."), {timeout:10000, maximumAge:600000});
+    };
+  }
+  async function show(n){
     const since = S.seen();
     let D; try { D = await S.summary(n, since); } catch (e) { box.innerHTML = '<div class="ywcard"><p class="ywempty">Couldn’t load your ward right now.</p></div>'; return; }
     const A = D.ald, f = D.fresh, origin = location.origin.replace(/^https?:/, "");
-    note.textContent = since ? "Since you last looked " + day(since) : "";
     const chips = since ? [f.news ? f.news + " new " + (f.news === 1 ? "story" : "stories") : "", f.z ? f.z + " zoning " + (f.z === 1 ? "change" : "changes") + " passed" : "", f.homes ? fmt(f.homes) + " homes permitted" : ""].filter(Boolean) : [];
     const news = D.news.slice(0, 5).map(i => '<li>' + (since && i.d > since ? '<span class="nw">New</span>' : "") + '<a href="' + esc(i.u) + '" target="_blank" rel="noopener" translate="no" lang="en">' + esc(i.t) + '</a><small>' + esc(i.s) + ' · ' + day(i.d) + (i.exact ? "" : " · nearby") + '</small></li>').join("");
     const tag = z => z.k === "pd" ? '<span class="tg pd">Planned development</span>' : z.hf != null && z.ht != null ? (z.ht > z.hf ? '<span class="tg">More homes</span>' : z.ht < z.hf ? '<span class="tg dn">Fewer homes</span>' : '<span class="tg eq">Same homes</span>') : "";
@@ -560,8 +590,7 @@ fetch("/progress/data/home.json").then(r => r.json()).then(A => document.querySe
     const ps = D.permits.filter(p => +p.homes >= 2).slice(0, 2).map(p => '<li><a href="/tracker/#near">' + esc(p.addr) + '</a><small>' + fmt(p.homes) + ' homes permitted · ' + day(p.date) + '</small></li>').join("");
     const zm = D.zoningMeet, tz = {timeZone:"America/Chicago"};
     const meetTxt = zm ? scFmt.date(zm.d, {weekday:"short", year:false}) + (zm.c ? ". Written comments by " + esc(zm.c.replace(/, \d{4}/, "")) : "") : "";
-    const q = encodeURIComponent(addr || ""), at = addr ? '<div class="ywat"><b translate="no">' + esc(addr) + '</b><a class="sc-btn" href="/lot/?q=' + q + '">What can be built here</a><a class="sc-btn" href="/grants/?q=' + q + '">Grants and help</a><a class="sc-btn" href="/tracker/?q=' + q + '">Permits nearby</a></div>' : "";
-    box.innerHTML = '<div class="ywcard">' + at + '<div class="ywgrid"><div class="ywwho"><span class="wn">Ward ' + n + '</span>'
+    box.innerHTML = '<div class="ywcard"><div class="ywgrid"><div class="ywwho"><span class="wn">Ward ' + n + '</span>'
       + (A.name ? '<div class="al">' + (A.photo ? '<img src="' + esc(A.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") + '<div><b>' + esc(name(A)) + '</b><span>Alderperson</span></div></div>' : "")
       + '<div class="ct">' + (A.email ? '<a href="mailto:' + esc(A.email) + '">' + esc(A.email) + '</a>' : "") + (A.phone ? '<a href="tel:' + esc(A.phone.replace(/[^\d+]/g, "")) + '">' + esc(A.phone) + '</a>' : "") + (A.web ? '<a href="' + esc(A.web) + '" target="_blank" rel="noopener">Ward website</a>' : "") + '</div>'
       + '<button type="button" class="chg" id="ywChange">Change ward</button></div><div>'
@@ -575,11 +604,11 @@ fetch("/progress/data/home.json").then(r => r.json()).then(A => document.querySe
       + '<a href="webcal://' + esc(origin.replace(/^\/\//, "")) + '/api/calendar.ics"><b>City Hall in your calendar</b><span>Every Council and committee meeting, kept up to date</span></a>'
       + '<a href="/api/ward/' + n + '.xml"><b>Ward ' + n + ' news feed</b><span>For a feed reader. New stories and zoning changes</span></a>'
       + '</div></div></div>';
-    document.getElementById("ywChange").addEventListener("click", () => { S.clear(); ask(); });
+    document.getElementById("ywChange").addEventListener("click", () => { S.clear(); pick("Type your address above, or pick your ward."); });
     S.markSeen();
   }
   const sec = document.getElementById("ywSec");
-  const go = () => { const n = S.get(); if (n) show(n); else ask(); };
+  const go = () => { const n = S.get(); if (n) show(n); };
   if ("IntersectionObserver" in window){ const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ io.disconnect(); go(); } }, {rootMargin:"600px"}); io.observe(sec); } else go();
 })();
 </script>
