@@ -60,7 +60,7 @@ open(P('ballot', 'index.html'), 'w').write(f'''<!doctype html>
 <div class="me" id="me" hidden></div>
 <div class="wv"><h2>Where to vote</h2><div id="wv">{"<p>Early voting runs Feb. 8 to 22 in every ward. On Feb. 23, polls are open 6 a.m. to 7 p.m.</p>" if V["same"] else ""}</div><p class="mo"><a href="/mayor/#vote">All the places</a><a href="{LOOK}" target="_blank" rel="noopener">Your official ballot</a></p></div></aside>
 <div class="bl">
-{card('mayor', 'Pick 1', f'<ol class="nm two">{MAY}</ol><p class="mo"><a href="/mayor/#compare">Compare them</a></p>')}
+{card('mayor', 'Pick 1', f'<ol class="nm two">{MAY}</ol><p class="mo"><a href="/mayor/#compare">Compare them</a><a href="/mayor/#write-in">Who’s a write-in</a></p>')}
 {card('clerk', 'Pick 1', f'<ol class="nm n1">{nm(N.CLERK, 0)}</ol><p class="nt">One person is running.</p>')}
 {card('treasurer', 'Pick 1', f'<ol class="nm">{nm(N.TREAS, 0)}</ol>')}
 {card('alder', 'Pick 1', '<p class="nt">Add your address to see who’s running in your ward.</p>', ' id="ba"')}

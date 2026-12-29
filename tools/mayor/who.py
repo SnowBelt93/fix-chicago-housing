@@ -78,3 +78,8 @@ BACK = {
   ('Former members of Congress', 'e_bj', ['Jamaal Bowman (New York)', 'Carol Moseley Braun'])],
  'mendoza': [('ald', 'e_sm', [('Raymond Lopez', 15), ('Silvana Tabares', 23)])],
 }
+
+# People running as write-ins: their names aren't printed. Listed when their own site, their campaign or a news report says they're running as one, in ABC order, all four the same way (name and campaign site, nothing else).
+# Only the elections board can say whose write-in votes count, and its lists of Dec. 17 and Dec. 22 leave the write-in line blank: when it posts who filed, keep only those people and say so.
+WI_CHECKED = 'Dec. 29, 2026'
+WI = [('Ehab Allababidi', 'https://ehabformayor.com/'), ('John Kitover', 'https://chicagomayorvote.com/'), ('Johnny Logalbo', 'https://logalboformayor.com/'), ('Jessica “Jesse” Maronto', 'https://marontoforchicago.com/')]

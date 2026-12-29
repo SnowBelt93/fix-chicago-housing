@@ -31,6 +31,7 @@ add('Race for mayor', 'Newest poll on the page', f"{MP.P[0]['tab']}, {MP.P[0]['b
 for u in MDb.UP:
     d = when(u['day']); left = (d - TODAY).days
     add('Race for mayor', 'Debate: ' + u['n'], f"{u['day']} {u['t']}. {u['who']}. {u['at']}. {u['see']}", MD.CHECKED, [MDb.SRC[u['id']][1]] if u['id'] in MDb.SRC else [], 'tools/mayor/debates.py UP', 0 if left < 0 else 1 if left <= 10 else 3, 'it has happened: move it to PAST with what everyone said' if left < 0 else f'{left} days away')
+add('Race for mayor', 'Write-in candidates', ', '.join(n for n, _ in MW.WI), MW.WI_CHECKED, ['https://chicagoelections.gov/getting-ballot/candidates', 'https://chicagoelections.gov/'], 'tools/mayor/who.py WI', 1, 'the elections board has posted who filed as a write-in: keep only those people, for every race on /ballot/ too, and say so')
 add('Race for mayor', 'The ballot, statements and endorsements', f'{len(MD.C)} candidates', MD.CHECKED, ['https://chicagoelections.gov/', 'https://chicagoexplainer.com/mayors/2027-election'], 'tools/mayor/data.py, who.py, money.py CH', 2, 'who dropped out or was removed, big endorsements, changed positions')
 # Bears stadium sites
 s = R('bears', 'index.html'); SRC = dict(re.findall(r'^  (\w+): \["(?:[^"\\]|\\.)*", "([^"]+)"\]', s, re.M)); BC = re.search(r'Checked ([A-Z][a-z]+\.? \d+, \d{4})', s)[1]
