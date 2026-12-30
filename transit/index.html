@@ -3144,7 +3144,7 @@ function renderTrip(){
   if (!NW){ out.innerHTML = `<p class="note">Loading the transit network…</p>`; return; }
   const A = TRIP.a, Bp = TRIP.b, box = document.querySelector(".tripin"); box.classList.toggle("set", !!(A && Bp)); if (A && Bp) $("tsetT").innerHTML = `<b>${esc(A.name)}</b> to <b>${esc(Bp.name)}</b>`;
   const plan = active().length > 0, g = plan ? afterGraph() : baseG();
-  if (!A && !Bp){ map.getSource("tripz") && map.getSource("tripz").setData(fc([])); out.innerHTML = `<p class="note">Type an address or a station, or tap the map. Nothing you type is saved.</p>`; return; }
+  if (!A && !Bp){ map.getSource("tripz") && map.getSource("tripz").setData(fc([])); out.innerHTML = `<p class="note">Type an address or a station, or tap the map.</p>`; return; }
   if (!A || !Bp){ out.innerHTML = `<p class="note">Now add ${A ? "where you work" : "home"}.</p>` + (A ? reachHtml(A, g, plan) : ""); bindReach(out); return; }
   map.getSource("tripz") && map.getSource("tripz").setData(fc([]));
   const key = A.x + "," + A.y + "," + Bp.x + "," + Bp.y; if (TRIP.fitKey !== key){ TRIP.fitKey = key; fitTo([A.ll, Bp.ll]); }

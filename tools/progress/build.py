@@ -567,7 +567,7 @@ def affordable():
     d1 = f'The city’s list shows {f(tot)} affordable rental homes in {f(nb)} buildings. It was last updated {upd}.'
     g = goal('600 to 1,000 more affordable rentals by 2028', 'That is what the city’s Housing and Economic Development Bond plan projects, built or preserved, plus 600 or more mixed-income homes every five years from its Green Social Housing fund. The city hasn’t published a running count.', 'The bond plan', BOND)
     return page('affordable', 'Affordable', d1, top('affordable', 'Affordable', 'Where are the affordable homes?', a, f'City list last updated {upd} · federal count through 2025 · checked {day(TODAY, True) if AFF else SNAP}') + b1 + affword() + b2 + g
-                + nxt('Looking for help with rent or a down payment?', 'Answer a few questions and see which city, county and state programs you likely fit. Nothing you type leaves your browser.', [('Find programs', '/grants/'), ('How the affordable rule works', '/learn/#aro')], 'grants.webp') + numbers(items)
+                + nxt('Looking for help with rent or a down payment?', 'Answer a few questions and see which city, county and state programs you likely fit.', [('Find programs', '/grants/'), ('How the affordable rule works', '/learn/#aro')], 'grants.webp') + numbers(items)
                 + bottom('affordable', note, 'City of Chicago Department of Housing, Affordable Rental Housing Developments (Chicago Data Portal, updated ' + upd + '); 2023 ward boundaries; Housing and Economic Development Bond Book (July 2024); U.S. Department of Housing and Urban Development, Picture of Subsidized Households, 2014–2025.'))
 
 LIVE = {}   # each section leaves its newest headline figures here, so the overview can't fall behind the section pages (Dec. 21, 2026)
