@@ -22,7 +22,7 @@ T = {
     'For a feed reader. New stories and zoning changes': ('用于 RSS 阅读器。新报道和分区变更', 'Do czytnika RSS. Nowe artykuły i zmiany strefowania'),
     'This week in Chicago': ('本周芝加哥', 'Ten tydzień w Chicago'), 'What changed since you last looked': ('自你上次查看以来的变化', 'Co się zmieniło od twojej ostatniej wizyty'),
     'All Chicago planning news': ('所有芝加哥规划新闻', 'Wszystkie wiadomości o planowaniu'), 'What neighbors built': ('邻居们做的方案', 'Co zbudowali sąsiedzi'),
-    'What people picked most': ('大家最常选的', 'Co ludzie wybierali najczęściej'),
+    'Most common choices most': ('大家最常选的', 'Co ludzie wybierali najczęściej'),
     'Towers': ('高楼', 'Wieżowce'), 'Towers near the L': ('L 车站附近的高楼', 'Wieżowce przy kolejce L'), '3-flats near Metra': ('Metra 附近的三户楼', 'Domy na 3 mieszkania przy Metrze'),
     '6-flats on main streets': ('主街上的六户楼', 'Domy na 6 mieszkań przy głównych ulicach'),
     'Balanced': ('平衡', 'Zrównoważony'), "On the law's schedule": ('按法律时间表', 'Według harmonogramu ustawy'), "State law's payment schedule": ('州法律规定的付款时间表', 'Harmonogram wpłat z ustawy stanowej'),
@@ -32,7 +32,7 @@ T = {
     'What can I build on my lot?': ('我的地块上能建什么？', 'Co mogę zbudować na swojej działce?'), 'Where Should the Bears Play?': ('熊队该在哪里打球？', 'Gdzie powinni grać Bears?'),
     "Your ward's housing record": ('你选区的住房记录', 'Bilans mieszkaniowy twojego okręgu'),
     'Lots stepping up from a bungalow to a three-flat, six-flat, mid-rise and high-rise, with a crane on the tallest.': ('一排地块，从平房逐步升到三户楼、六户楼、中层楼和高层楼，最高的那栋上有一台起重机。', 'Działki, na których stoją kolejno: parterowy dom, dom na trzy mieszkania, na sześć, średniowysoki i wysoki blok, z dźwigiem na najwyższym.'),
-    'Let more homes go up near the L, vote on real policies, then watch 15 years of building. See what happens to the shortage and to rent.':
+    'Let more homes go up near the L, vote on real policies, then watch 15 years of building. Results to the shortage and to rent.':
         ('允许在 L 车站附近建更多住房，对真实政策投票，然后看 15 年的建设。看看住房短缺和租金会怎样。', 'Pozwól budować więcej mieszkań przy kolejce L, głosuj nad prawdziwymi rozwiązaniami i obejrzyj 15 lat budowy. Zobacz, co stanie się z niedoborem i czynszami.'),
     'Shortage · rent · jobs and taxes': ('短缺 · 租金 · 就业和税收', 'Niedobór · czynsze · praca i podatki'), 'Open the simulation': ('打开模拟', 'Otwórz symulację'),
     'The L with a Red Line train and a station, and a new line in blue curving off with its own train.': ('L 线上有一列红线列车和一个车站，另有一条蓝色新线路分出，带着自己的列车。', 'Kolejka L z pociągiem Czerwonej Linii i stacją oraz nowa niebieska linia odbijająca w bok z własnym pociągiem.'),
@@ -67,7 +67,7 @@ T = {
     'Every 3 hours': ('每 3 小时', 'Co 3 godziny'),
     'Every new story on Chicago housing, development, zoning, transit and the budget from local newsrooms, in one list.': ('本地媒体关于芝加哥住房、开发、分区、交通和预算的每一篇新报道，汇总在一起。', 'Każdy nowy artykuł lokalnych redakcji o mieszkaniach, inwestycjach, strefowaniu, transporcie i budżecie Chicago w jednym miejscu.'),
     'Block Club · Sun-Times · WBEZ · WTTW · more': ('Block Club · Sun-Times · WBEZ · WTTW · 更多', 'Block Club · Sun-Times · WBEZ · WTTW · i inne'), 'Read the news': ('阅读新闻', 'Czytaj wiadomości'),
-    'New to this? Start with the basics': ('第一次来？从基础开始', 'Dopiero zaczynasz? Zacznij od podstaw'), 'All topics': ('所有主题', 'Wszystkie tematy'),
+    'For background, Start with the basics': ('第一次来？从基础开始', 'Dopiero zaczynasz? Zacznij od podstaw'), 'All topics': ('所有主题', 'Wszystkie tematy'),
     'Zoning, in plain English': ('分区，说人话', 'Strefowanie w prostych słowach'), 'What can go on a lot, and who decides': ('一块地上能建什么，由谁决定', 'Co może stanąć na działce i kto o tym decyduje'),
     'How big is the shortage?': ('住房短缺有多大？', 'Jak duży jest niedobór?'), "The region's gap, and Chicago's share": ('整个地区的缺口，以及芝加哥的份额', 'Luka w regionie i udział Chicago'),
     'Do new apartments lower rents?': ('新公寓会降低租金吗？', 'Czy nowe mieszkania obniżają czynsze?'), 'What the studies find': ('研究发现了什么', 'Co pokazują badania'),

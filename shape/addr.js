@@ -10,7 +10,7 @@
   const ABBR = {AVENUE:"AVE", AV:"AVE", STREET:"ST", BOULEVARD:"BLVD", ROAD:"RD", PLACE:"PL", DRIVE:"DR", COURT:"CT", PARKWAY:"PKWY", TERRACE:"TER", LANE:"LN", HIGHWAY:"HWY",
     SQUARE:"SQ", NORTH:"N", SOUTH:"S", EAST:"E", WEST:"W", SAINT:"ST", CIRCLE:"CIR", PLAZA:"PLZ", EXPRESSWAY:"EXPY", WAY:"WAY"};
   const norm = s => s.toUpperCase().replace(/[.,#]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").replace(/\s+/g, " ").trim().split(" ").map(w => ABBR[w] || w).join(" ");
-  const title = s => (s || "").toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(N|S|E|W)\b/gi, c => c.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (m, a, b) => a + b.toLowerCase());
+  const title = s => (s || "").toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(N|S|E|W)\b/gi, c => c.toUpperCase()).replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (m, a, b) => a + b.toLowerCase()).replace(/\bLasalle\b/g, "LaSalle").replace(/\bDusable\b/g, "DuSable").replace(/\bMc([a-z])/g, (m, a) => "Mc" + a.toUpperCase());
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
   let STREETS = null; const SH = new Map(), TILES = new Map(), RT = new Map();
   const tkey = (lon, lat) => [Math.floor((lon + 88) * 100), Math.floor((lat - 41) * 100)];

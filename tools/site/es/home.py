@@ -19,7 +19,7 @@ T = {
     'City Hall in your calendar': 'El Ayuntamiento en tu calendario', 'Every Council and committee meeting, kept up to date': 'Cada sesión del Concejo y de sus comités, siempre al día',
     'For a feed reader. New stories and zoning changes': 'Para un lector de noticias (RSS). Noticias y cambios de zonificación',
     'This week in Chicago': 'Esta semana en Chicago', 'What changed since you last looked': 'Lo que cambió desde tu última visita',
-    'All Chicago planning news': 'Todas las noticias de urbanismo', 'What neighbors built': 'Lo que armaron los vecinos', 'What people picked most': 'Lo que más eligió la gente',
+    'All Chicago planning news': 'Todas las noticias de urbanismo', 'What neighbors built': 'Lo que armaron los vecinos', 'Most common choices most': 'Lo que más eligió la gente',
     'Towers': 'Torres', 'Towers near the L': 'Torres cerca del L', '3-flats near Metra': 'Edificios de 3 viviendas cerca de Metra', '6-flats on main streets': 'Edificios de 6 viviendas en avenidas',
     'Balanced': 'Equilibrado', "On the law's schedule": 'Según el calendario de la ley', "State law's payment schedule": 'Calendario de pagos de la ley estatal',
     'Pick a tool': 'Elige una herramienta', 'Simulation': 'Simulación',
@@ -27,7 +27,7 @@ T = {
     "Pay Down Chicago's Pensions": 'Paga las pensiones de Chicago', 'What can I build on my lot?': '¿Qué puedo construir en mi lote?', 'Where Should the Bears Play?': '¿Dónde deberían jugar los Bears?',
     "Your ward's housing record": 'El historial de vivienda de tu distrito',
     'Lots stepping up from a bungalow to a three-flat, six-flat, mid-rise and high-rise, with a crane on the tallest.': 'Lotes que suben de un bungalow a edificios de tres y seis viviendas, uno mediano y uno alto, con una grúa en el más alto.',
-    'Let more homes go up near the L, vote on real policies, then watch 15 years of building. See what happens to the shortage and to rent.':
+    'Let more homes go up near the L, vote on real policies, then watch 15 years of building. Results to the shortage and to rent.':
         'Permite más viviendas cerca del L, vota políticas reales y mira 15 años de construcción. Ve qué pasa con el déficit y con el alquiler.',
     'Shortage · rent · jobs and taxes': 'Déficit · alquiler · empleos e impuestos', 'Open the simulation': 'Abrir la simulación',
     'The L with a Red Line train and a station, and a new line in blue curving off with its own train.': 'El L con un tren de la Línea Roja y una estación, y una nueva línea azul que se desvía con su propio tren.',
@@ -62,7 +62,7 @@ T = {
     'Every 3 hours': 'Cada 3 horas',
     'Every new story on Chicago housing, development, zoning, transit and the budget from local newsrooms, in one list.': 'Cada noticia nueva sobre vivienda, desarrollo, zonificación, transporte y presupuesto de Chicago, de los medios locales, en una sola lista.',
     'Block Club · Sun-Times · WBEZ · WTTW · more': 'Block Club · Sun-Times · WBEZ · WTTW · y más', 'Read the news': 'Leer las noticias',
-    'New to this? Start with the basics': '¿Eres nuevo en esto? Empieza por lo básico', 'All topics': 'Todos los temas',
+    'For background, Start with the basics': '¿Eres nuevo en esto? Empieza por lo básico', 'All topics': 'Todos los temas',
     'Zoning, in plain English': 'La zonificación, en palabras sencillas', 'What can go on a lot, and who decides': 'Qué se puede construir en un lote y quién lo decide',
     'How big is the shortage?': '¿Qué tan grande es el déficit?', "The region's gap, and Chicago's share": 'El déficit de la región y la parte de Chicago',
     'Do new apartments lower rents?': '¿Los apartamentos nuevos bajan los alquileres?', 'What the studies find': 'Lo que encuentran los estudios',

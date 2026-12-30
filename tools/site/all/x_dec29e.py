@@ -13,7 +13,7 @@ L stations | Estaciones del L | 轻轨L车站 | Stacje L
 L stations today | Estaciones del L hoy | 现有轻轨L车站 | Dzisiejsze stacje L
 Metra station | Estación de Metra | Metra车站 | Stacja Metry
 Map key | Leyenda del mapa | 图例 | Legenda mapy
-Two or three side by side, or all 14 on one issue | Dos o tres lado a lado, o los 14 sobre un tema | 两三位并排对比，或看14位对同一议题的说法 | Dwoje lub troje obok siebie albo cała czternastka w jednej sprawie
+Two or three candidates side by side, or all 14 on one issue | Dos o tres lado a lado, o los 14 sobre un tema | 两三位并排对比，或看14位对同一议题的说法 | Dwoje lub troje obok siebie albo cała czternastka w jednej sprawie
 Your ballot, and where to vote | Tu boleta y dónde votar | 你的选票和投票地点 | Twoja karta i gdzie głosować
 What’s on your ballot | Qué hay en tu boleta | 你的选票上有什么 | Co jest na Twojej karcie
 Early voting starts Jan. 21 downtown | La votación anticipada empieza el 21 ene. en el centro | 提前投票1月21日在市中心开始 | Wczesne głosowanie rusza 21 stycznia w śródmieściu
@@ -72,10 +72,10 @@ Exact spot, where a number had to move | Punto exacto, si el número tuvo que mo
 New homes for every 1,000 already there, last 12 months | Viviendas nuevas por cada 1,000 existentes, últimos 12 meses | 过去12个月每1000套现有住房的新增数 | Nowe mieszkania na 1000 istniejących, ostatnie 12 miesięcy
 A building permitted that year | Edificio autorizado ese año | 当年获批的建筑 | Budynek z pozwoleniem z tego roku
 Permitted in an earlier year | Autorizado en un año anterior | 更早年份获批 | Pozwolenie z wcześniejszego roku
-Bigger dot, more homes | Punto más grande, más viviendas | 点越大，住房越多 | Większa kropka, więcej mieszkań
+Larger dots have more homes | Punto más grande, más viviendas | 点越大，住房越多 | Większa kropka, więcej mieszkań
 Homes the zoning allows on empty lots | Viviendas que la zonificación permite en lotes vacíos | 分区规则允许在空地上建的住房 | Mieszkania dozwolone na pustych działkach
 Affordable homes on the city’s list | Viviendas asequibles en la lista de la ciudad | 市府名单上的可负担住房 | Mieszkania dostępne cenowo na liście miasta
-Share of this year’s street money committed | Parte del dinero para calles de este año ya comprometida | 今年街道资金已确定用途的比例 | Część tegorocznych pieniędzy na ulice już przydzielona
+Share of this year’s street funding committed | Parte del dinero para calles de este año ya comprometida | 今年街道资金已确定用途的比例 | Część tegorocznych pieniędzy na ulice już przydzielona
 Tap a ZIP code. Labels are the last three digits. | Toca un código postal. Las etiquetas son los últimos tres dígitos. | 点一个邮编。标签是后三位数字。 | Dotknij kodu pocztowego. Etykiety to trzy ostatnie cyfry.
 Two-bedroom rent, fiscal 2027 | Renta de dos recámaras, año fiscal 2027 | 两卧室租金，2027财年 | Czynsz za dwie sypialnie, rok budżetowy 2027
 The ZIP code you picked | El código postal que elegiste | 你选的邮编 | Wybrany kod pocztowy
@@ -116,14 +116,14 @@ More homes allowed | Más viviendas permitidas | 允许更多住房 | Dozwolono 
 Same number | El mismo número | 数量不变 | Tyle samo
 Ward boundary | Límite del distrito | 选区边界 | Granica okręgu
 Housing, transit and City Hall, from local newsrooms. | Vivienda, transporte y el Ayuntamiento, según medios locales. | 本地媒体的住房、公交和市政新闻。 | Mieszkania, transport i Ratusz w lokalnych redakcjach.
-Where these stories come from | De dónde vienen estas noticias | 这些新闻来自哪里 | Skąd pochodzą te artykuły
+News sources | De dónde vienen estas noticias | 这些新闻来自哪里 | Skąd pochodzą te artykuły
 Filter: on | Filtro: activo | 筛选：已开启 | Filtr: włączony
 What passed | Qué se aprobó | 通过了什么 | Co przyjęto
 This lot | Este lote | 这块地 | Ta działka
-The spot you picked | El punto que elegiste | 你选的位置 | Wybrane miejsce
-Edge of the lot | Borde del lote | 地块边界 | Granica działki
-Building there now | Edificio actual | 现有建筑 | Obecny budynek
-Biggest building allowed | El edificio más grande permitido | 允许的最大建筑 | Największy dozwolony budynek
+Selected point | El punto que elegiste | 你选的位置 | Wybrane miejsce
+Lot line | Borde del lote | 地块边界 | Granica działki
+Current building | Edificio actual | 现有建筑 | Obecny budynek
+Largest building allowed | El edificio más grande permitido | 允许的最大建筑 | Największy dozwolony budynek
 Other buildings | Otros edificios | 其他建筑 | Inne budynki
 Tallest allowed | Altura máxima en pisos | 最高层数 | Najwyżej tyle pięter
 No special rules found. | No encontramos reglas especiales. | 未发现特殊规定。 | Nie znaleźliśmy szczególnych zasad.
@@ -147,14 +147,14 @@ The building fits today’s rules. | El edificio cumple las reglas actuales. | �
 Answer a few questions to see the programs you may qualify for. | Responde unas preguntas para ver los programas para los que podrías calificar. | 回答几个问题，查看您可能符合条件的项目。 | Odpowiedz na kilka pytań, aby zobaczyć programy, do których możesz się kwalifikować.
 Real programs never charge a fee to apply. | Los programas reales nunca cobran por solicitar. | 真正的项目从不收申请费。 | Prawdziwe programy nigdy nie pobierają opłat za wniosek.
 How this works | Cómo funciona | 使用说明 | Jak to działa
-Each program shows when we last read its page. If someone calls about a grant you didn’t apply for, hang up and call 311. Something wrong or missing? | Cada programa muestra cuándo leímos su página por última vez. Si alguien te llama por una ayuda que no pediste, cuelga y llama al 311. ¿Algo está mal o falta? | 每个项目都标明我们上次查看其网页的时间。若有人来电谈你没申请过的补助，请挂断并拨打311。有错误或遗漏？ | Przy każdym programie podajemy, kiedy ostatnio czytaliśmy jego stronę. Jeśli ktoś dzwoni w sprawie dotacji, o którą nie wnioskowano, rozłącz się i zadzwoń pod 311. Coś się nie zgadza?
-Write to us | Escríbenos | 联系我们 | Napisz do nas
+Each program shows when we last read its page. Do not respond to calls about a grant you did not apply for. Report them to 311. Something wrong or missing? | Cada programa muestra cuándo leímos su página por última vez. Si alguien te llama por una ayuda que no pediste, cuelga y llama al 311. ¿Algo está mal o falta? | 每个项目都标明我们上次查看其网页的时间。若有人来电谈你没申请过的补助，请挂断并拨打311。有错误或遗漏？ | Przy każdym programie podajemy, kiedy ostatnio czytaliśmy jego stronę. Jeśli ktoś dzwoni w sprawie dotacji, o którą nie wnioskowano, rozłącz się i zadzwoń pod 311. Coś się nie zgadza?
+Contact | Escríbenos | 联系我们 | Napisz do nas
 , which tells us the page you were on. For anything else, email | , que nos dice en qué página estabas. Para lo demás, escribe a | ，这样我们知道你在哪个页面。其他事项请发邮件至 | , dzięki czemu wiemy, na jakiej stronie byłeś. W innych sprawach pisz na
 Our charts are free to use with credit. See | Nuestras gráficas son de uso libre con crédito. Ve a | 图表注明出处即可免费使用。见 | Z naszych wykresów można korzystać za podaniem źródła. Zobacz
 How people were getting around adds up to everyone hurt in each crash | Cómo se movían las personas suma a todos los heridos de cada choque | 各出行方式人数相加等于每起车祸的伤亡总数 | Suma według sposobu poruszania się zgadza się z liczbą poszkodowanych
 How Shape Chicago handles your information. | Cómo trata Shape Chicago tu información. | Shape Chicago 如何处理您的信息。 | Jak Shape Chicago postępuje z Twoimi danymi.
 Summary | Resumen | 摘要 | Podsumowanie
-Sharing adds your plan to Plans people made, where others can endorse it. You can delete it later from this browser. | Al compartir, tu plan se añade a Planes de la gente, donde otros pueden apoyarlo. Puedes borrarlo después desde este navegador. | 分享后，您的方案会加入“大家做的方案”，其他人可以支持它。之后可在此浏览器中删除。 | Udostępniony plan trafia do „Planów innych”, gdzie można go poprzeć. Możesz go później usunąć z tej przeglądarki.
+Sharing adds your plan to Community plans, where others can endorse it. You can delete it later from this browser. | Al compartir, tu plan se añade a Planes de la gente, donde otros pueden apoyarlo. Puedes borrarlo después desde este navegador. | 分享后，您的方案会加入“大家做的方案”，其他人可以支持它。之后可在此浏览器中删除。 | Udostępniony plan trafia do „Planów innych”, gdzie można go poprzeć. Możesz go później usunąć z tej przeglądarki.
 Shape Chicago is free to use. If it has been useful to you, you can contribute to its running costs. | Shape Chicago es gratuito. Si te ha sido útil, puedes contribuir a sus gastos de funcionamiento. | Shape Chicago 可免费使用。如果它对您有帮助，您可以资助其运营费用。 | Shape Chicago jest bezpłatne. Jeśli Ci się przydało, możesz wesprzeć koszty jego utrzymania.
 Please leave out names and contact details. | Por favor, no incluyas nombres ni datos de contacto. | 请勿填写姓名或联系方式。 | Prosimy nie podawać nazwisk ani danych kontaktowych.
 Answer a few questions and see which city, county and state programs you likely fit. | Responde unas preguntas y mira para qué programas de la ciudad, el condado y el estado podrías calificar. | 回答几个问题，查看您可能符合哪些市、县和州项目。 | Odpowiedz na kilka pytań i sprawdź, do których programów miasta, hrabstwa i stanu możesz się kwalifikować.
@@ -181,7 +181,7 @@ Early voting is open downtown | La votación anticipada está abierta en el cent
 Early voting is open in every ward | La votación anticipada está abierta en todos los distritos | 各选区提前投票已开放 | Wczesne głosowanie trwa w każdym okręgu
 Polls are open today, 6 a.m. to 7 p.m. | Las urnas abren hoy de 6 a. m. a 7 p. m. | 今天投票，早6点至晚7点 | Lokale są dziś otwarte od 6 do 19
 The runoff, if there is one, is April 6 | La segunda vuelta, si la hay, es el 6 de abril | 如有决选，日期为4月6日 | Ewentualna druga tura: 6 kwietnia
-Compare them, then vote | Compáralos y vota | 先对比，再投票 | Porównaj i zagłosuj
+Compare and vote | Compáralos y vota | 先对比，再投票 | Porównaj i zagłosuj
 The claims about stadiums: | Lo que se dice de los estadios: | 关于球场的说法： | Twierdzenia o stadionach:
 ¾ mile from the stadium | A ¾ de milla del estadio | 距球场¾英里 | ¾ mili od stadionu
 1 mile from the stadium | A 1 milla del estadio | 距球场1英里 | 1 mila od stadionu
@@ -203,7 +203,7 @@ A stadium today, at the same scale | Un estadio actual, a la misma escala | 现�
 Buildings under the stadium | Edificios bajo el estadio | 球场占用的建筑 | Budynki pod stadionem
 Land big enough for a stadium | Terreno suficiente para un estadio | 足够建球场的土地 | Teren wystarczający na stadion
 Each dot is a new building | Cada punto es un edificio nuevo | 每个点是一栋新建筑 | Każda kropka to nowy budynek
-The year each building went up | El año en que se construyó cada edificio | 每栋建筑的建成年份 | Rok budowy każdego budynku
+Year built | El año en que se construyó cada edificio | 每栋建筑的建成年份 | Rok budowy każdego budynku
 Year unknown | Año desconocido | 年份不详 | Rok nieznany
 Old photo. Tap to see it | Foto antigua. Toca para verla | 老照片，点击查看 | Stare zdjęcie. Dotknij, by zobaczyć
 The shop | El local | 店铺 | Sklep

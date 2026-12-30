@@ -60,7 +60,7 @@ T = {
     'of what the four city pension funds need is saved so far': ('de lo que necesitan los cuatro fondos de pensiones de la ciudad está ahorrado hasta ahora', '：四个市政养老基金目前存下的钱占所需的比例', 'tego, czego potrzebują cztery miejskie fundusze emerytalne, jest już odłożone'),
     'Got a better spot for the Bears?': ('¿Tienes un mejor lugar para los Bears?', '你有更适合熊队的地方吗？', 'Masz lepsze miejsce dla Bears?'),
     'Balanced.': ('Cuadrado.', '已平衡。', 'Zbilansowany.'),
-    'to compare, or drop your own pin': ('para comparar, o pon tu propio pin', '可以比较，也可以放下自己的图钉', 'do porównania albo postaw własną pinezkę'),
+    'to compare, or add your own': ('para comparar, o pon tu propio pin', '可以比较，也可以放下自己的图钉', 'do porównania albo postaw własną pinezkę'),
     'Rank them by what matters to you, then run a game day.': ('Ordénalos según lo que te importa y simula un día de partido.', '按你看重的条件排名，再模拟一个比赛日。', 'Ułóż ranking według tego, co dla ciebie ważne, i przeprowadź dzień meczowy.'),
     'The 78 as proposed': ('The 78 según el plan', 'The 78 规划方案', 'The 78 według planu'),
     '10,000 homes planned, none built yet': ('10,000 viviendas previstas, ninguna construida aún', '规划10,000套住房，尚未动工', '10 000 planowanych mieszkań, na razie żadnego'),

@@ -1503,7 +1503,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
 
   <header class="sc-head">
     <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-      <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/" aria-current="page">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+      <nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants">Your address</a><a href="/progress/" data-s="Housing, getting around, city money">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans" aria-current="page">Tools</a></nav></div>
     <div class="sc-r"><span class="sc-fan fanline">Not affiliated with the City of Chicago.</span><button class="sc-btn" id="lookBtn" type="button">Sources</button><button class="sc-btn sc-share" id="shareTop" type="button">Share</button></div>
   </header>
   <section class="sc-bar hbar" id="hud" aria-live="polite">
@@ -1562,7 +1562,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
           </div>
         </div>
         <div class="tool" id="tool-hoods">
-          <h3>One neighborhood at a time</h3>
+          <h3>Zoning by neighborhood</h3>
           <select class="pick" id="hoodPick" aria-label="Choose a neighborhood"><option value="">Tap the map or pick one…</option></select>
           <div id="hoodDetail" class="group" hidden>
             <div class="selname"><h2 id="hoodName"></h2><span class="chip" id="hoodDemand"></span></div>
@@ -1578,18 +1578,18 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
           <div class="list" id="hoodList"></div>
         </div>
         <div class="tool" id="tool-illegal" hidden>
-          <h3>They don’t build them like they used to</h3>
+          <h3>Buildings that would be illegal to build today</h3>
           <button class="btn" id="illegalBtn" type="button" aria-pressed="false">Show buildings that would be illegal to build today</button>
           <p class="small" id="illegalTxt"></p>
         </div>
         <div class="tool" id="tool-tod">
-          <h3>What can go up near the L?</h3>
+          <h3>Zoning near L stations</h3>
           <p>The shaded zones reach a half mile from each station, about a ten-minute walk.</p>
           <div class="tiers" data-popin id="todTiers"></div>
           <p class="small" id="todNote" hidden>Tower: about 30 stories within ¼ mile of the 26 busiest L stations, on sites of about a quarter block; high-rise near the rest. Supertall: about 60 stories at the busiest stations inside the downtown core, towers at the other busy stations. Both together are capped at downtown’s forecast leasing pace.</p>
         </div>
         <div class="tool" id="tool-metra">
-          <h3>Near Metra stations in the city</h3>
+          <h3>Zoning near Metra stations</h3>
           <p>The same idea for the 74 Metra stops inside Chicago.</p>
           <div class="tiers" data-popin id="metraTiers"></div>
         </div>
@@ -1603,12 +1603,12 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
           <p class="small trafficnote">Traffic: new neighbors far from jobs and transit drive more, so homes there add more car trips than homes near jobs and the L (<a href="https://www.sacog.ca.gov/home/showpublisheddocument/1622/638355569619400000" target="_blank" rel="noopener">Ewing &amp; Cervero</a>).</p>
         </div>
         <div class="tool" id="tool-corr">
-          <h3>Apartments over shops on 38 main streets</h3>
+          <h3>Zoning on 38 main streets</h3>
           <p>Ashland, Western, Milwaukee, Halsted, Clark, Broadway, Cicero, 63rd, 79th and more. Applies to lots facing the street.</p>
           <div class="tiers" data-popin id="corrTiers"></div>
         </div>
         <div class="tool" id="tool-office">
-          <h3>Turn empty Loop offices into apartments</h3>
+          <h3>Convert downtown offices to apartments</h3>
           <p>About 27% of downtown office space could become apartments (CommercialCafe), and about 4,000 conversion homes are already underway, so they’re in the baseline. How much more of that convertible space gets done by 2041?</p>
           <p class="small">Today’s pipeline is about 4M sq ft, roughly 10% of the convertible space, and it took city subsidies (LaSalle Street) and several years. Half is a stretch: conversions cost about as much as building new.</p>
           <div class="seg" id="officeSeg"></div>
@@ -1619,18 +1619,18 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
       <div class="pane" id="pane-policies" hidden>
         <div class="group" id="policyWrap">
           <div class="group">
-            <h2 class="dockh">The council docket</h2>
-            <p>Real proposals and reform ideas, ranked by how many homes each adds with your map. Vote aye to pass one and watch the city change.</p>
+            <h2 class="dockh">Policies</h2>
+            <p>Current proposals and reforms, ranked by the number of homes each adds to your plan.</p>
           </div>
           <button type="button" class="expandall" id="expandAll" aria-pressed="false">Show all details</button>
           <details class="pgroup" open><summary><span class="eyebrow">Before the council in Chicago and Springfield</span><span class="cnt" data-for="policies"></span></summary>
             <div class="group" id="policies"></div>
           </details>
           <details class="pgroup" open><summary><span class="eyebrow">Worked in other cities, not on the table here</span><span class="cnt" data-for="policiesElse"></span></summary>
-            <div class="group"><p class="small">Each card says what actually happened where it passed.</p>
+            <div class="group"><p class="small">Each card describes the results where the policy passed.</p>
             <div class="group" id="policiesElse"></div></div>
           </details>
-          <details class="pgroup worsegrp"><summary><span class="eyebrow">Ones that cut supply: what not to do</span><span class="cnt" data-for="policiesWorse"></span></summary>
+          <details class="pgroup worsegrp"><summary><span class="eyebrow">Policies that reduce supply</span><span class="cnt" data-for="policiesWorse"></span></summary>
             <div class="group"><p class="small">Each of these has a real goal, and some help people who already have a home. Each also means fewer new homes, so rent climbs faster. Turn one on to see the cost.</p>
             <div class="group" id="policiesWorse"></div></div>
           </details>
@@ -1675,13 +1675,13 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
         </div>
         <div class="group">
           <div class="eyebrow">Town hall · <span id="townCount"></span></div>
-          <p class="small">The ten things every community meeting hears, what the research says, and how another city got past it.</p>
+          <p class="small">Ten common objections at community meetings, what the research says, and how other cities responded.</p>
           <div id="townList"></div>
-          <details class="pgroup"><summary><span class="eyebrow">How to win the room</span></summary><div id="tacticList"></div></details>
+          <details class="pgroup"><summary><span class="eyebrow">Making the case</span></summary><div id="tacticList"></div></details>
         </div>
         <div class="group">
-          <div class="eyebrow">Myths you’ve seen</div>
-          <p class="small">They pop up as you play. Tap one to read it again.</p>
+          <div class="eyebrow">Myths</div>
+          <p class="small">These appear as you use the simulator. Select one to read it again.</p>
           <div class="list" id="mythList"></div>
         </div>
       </div>
@@ -1707,7 +1707,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
             <div class="fact"><b id="impTax">–</b><span>local taxes & fees a year</span></div>
           </div>
           <p class="small" id="impBudget"></p>
-          <p class="small">NAHB’s local impact of building 100 apartments: 161 jobs and $2.2M in local revenue the first year, then 44 jobs and $503K a year (2015 dollars). The city projects an $882M budget gap for 2027 (<a href="https://news.wttw.com/2026/09/03/chicago-faces-882m-budget-gap-2027-johnson-touts-smaller-expected-election-year" target="_blank" rel="noopener">WTTW</a>).</p>
+          <p class="small">NAHB’s local impact of building 100 apartments: 161 jobs and $2.2M in local revenue the first year, then 44 jobs and $503K a year (2015 dollars). The city is about $614M short in 2028 (<a href="/budget/">our estimate for 2028</a>).</p>
         </div>
         <div class="group">
           <div class="eyebrow">Riders for the CTA</div>
@@ -1763,13 +1763,13 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
         </div>
        </div><div class="col">
         <div class="group comm" id="commBox">
-          <div class="eyebrow">What people picked</div>
+          <div class="eyebrow">Most common choices</div>
           <label class="small" for="homeHood">I live in</label>
           <select class="txt homeHood" id="homeHood"><option value="0">Prefer not to say</option></select>
           <div id="commStats"><div class="empty">Loading…</div></div>
         </div>
         <div class="group comm">
-          <div class="eyebrow">Plans people made</div>
+          <div class="eyebrow">Community plans</div>
           <div class="seg2" id="galSort"><button type="button" data-s="new" aria-pressed="true">Newest</button><button type="button" data-s="top" aria-pressed="false">Most endorsed</button><button type="button" data-s="hood" aria-pressed="false">My neighborhood</button></div>
           <div class="gal" id="gallery"><div class="empty">Loading…</div></div>
           <p class="small" style="margin:8px 0 0"><a href="/plans/" target="_blank" rel="noopener">See all of them, with maps</a></p>
@@ -1796,7 +1796,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
           <tr><th>Rent growth a year</th><td>3.4%</td><td><a href="https://www.matthews.com/market_insights/chicago-il-multifamily-market-report-q4-2025" target="_blank" rel="noopener">CoStar</a></td></tr>
           <tr><th>Chance a small lot is rebuilt in 15 years, today</th><td>0.4–7.4%</td><td><a href="https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu" target="_blank" rel="noopener">City permits</a></td></tr>
         </tbody></table>
-        <p class="small mathnote">New to this? <a href="../learn/" target="_blank" rel="noopener">Learn the basics</a>. Anything we had to guess is under <b>Our assumptions</b>. Want the real count? The <a href="../tracker/" target="_blank" rel="noopener">Chicago Permit Tracker</a> shows what the city permits, updated daily.</p>
+        <p class="small mathnote">For background, <a href="../learn/" target="_blank" rel="noopener">Learn the basics</a>. Anything we had to guess is under <b>Our assumptions</b>. Want the real count? The <a href="../tracker/" target="_blank" rel="noopener">Chicago Permit Tracker</a> shows what the city permits, updated daily.</p>
         <h3 class="mathsub">The details</h3>
         <div class="math mfolds">
 <details class="mfold"><summary>What each zoning level allows</summary><div class="mbody"><div style="overflow-x:auto"><table><thead><tr><th>Level</th><th data-i="Zoning: Stories">Stories</th><th>Homes on a 25×125 lot</th><th>Based on Chicago zoning</th></tr></thead><tbody id="tierTable"></tbody></table></div><span class="small">Homes per lot follow the minimum lot area per home in the <a href="https://codelibrary.amlegal.com/codes/chicago/latest/chicagozoning_il/0-0-0-48908" target="_blank" rel="noopener">Chicago Zoning Ordinance §17-2-0303</a>. A 25×125 ft (3,125 sq ft) lot is typical in Chicago (<a href="https://www.chipublib.org/blogs/post/technology-that-changed-chicago-subdivisions/" target="_blank" rel="noopener">Chicago Public Library</a>).</span></div></details>
@@ -1835,10 +1835,10 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
                 <li>Vacant-lot gap financing: 15% of the ~31,000 privately owned vacant parcels (<a href="https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Parcel-Universe/nj4t-kc8j" target="_blank" rel="noopener">Cook County Assessor, 2025</a>, class 100) get a 2-flat by 2041 at up to $150,000 of subsidy per home (Missing Middle’s cap, <a href="https://hoodline.com/2026/09/chicago-turns-30-vacant-south-side-lots-into-27-6m-housing-push/" target="_blank" rel="noopener">Hoodline</a>), and rezoned projects in soft markets are 50% more likely.</li>
                 <li>Transit riders: one commuter per new home within ½ mile of the L or Metra, 37.9% of them by train or bus (ETOD 2020, from 2012–16 census data), two rides a workday for 250 days, valued at about $1.15 a ride, CTA’s average fare collected per ride in 2026 ($394M proposed minus the ~$30M given up by dropping the fare increase, over 317M rides; the $2.50 base fare is higher because passes, transfers and reduced fares lower the average).</li>
                 <li>Policies that cut supply cost this share of the homes Chicago builds anyway: downzoning 25%, parking minimums 10%, moratoriums 15%, rent control 30%, transfer tax 5%. They also cut rezoned projects: parking minimums 15%, moratoriums 20% (and 25% later), rent control 40% on buildings of 3+ homes, transfer tax 18% on buildings of 20+.</li>
-                <li>Local taxes use NAHB’s 2015-dollar estimate, compared with the city’s 2027 budget gap; it counts revenue to every local government, not just City Hall, and leaves out what new residents cost to serve.</li>
+                <li>Local taxes use NAHB’s 2015-dollar estimate, compared with our estimate of the city’s 2028 budget gap; it counts revenue to every local government, not just City Hall, and leaves out what new residents cost to serve.</li>
               </ul></div></details>
           
-          <details class="mfold"><summary>Big projects in the pipeline</summary><div class="mbody">Chicago’s giant master plans add up to about 43,500 planned homes that aren’t built yet: The 78, the 1901 Project, Bronzeville Lakefront, Cabrini-Green, Foundry Park, Halsted Pointe, Halsted Landing, NOMA and the rest of North Union (purple dots on the map). That’s about 11 years of the ~3,900 homes the city permits each year, or a little under half of the city’s 2041 goal (a seventh in hard mode). Most are waiting on infrastructure or financing, not zoning, so "Get the megaprojects built" is a money decision, not a zoning one. Plans also die: the Tribune printing site was approved for 5,900 homes and is becoming the Bally’s casino (<a href="https://www.multihousingnews.com/tribune-media-unveils-chicago-river-district-master-plan/" target="_blank" rel="noopener">Multi-Housing News</a>), and a 13,575-home plan for the old U.S. Steel South Works site was cancelled, and it’s slated to become a quantum computing campus (<a href="https://en.wikipedia.org/wiki/Chicago_Lakeside_Development" target="_blank" rel="noopener">Wikipedia</a>; <a href="https://news.wttw.com/2024/07/25/quantum-computing-campus-touted-history-altering-picks-former-us-steel-south-works-site" target="_blank" rel="noopener">WTTW</a>).</div></details>
+          <details class="mfold"><summary>Big projects in the pipeline</summary><div class="mbody">Chicago’s giant master plans add up to about 43,500 planned homes that aren’t built yet: The 78, the 1901 Project, Bronzeville Lakefront, Cabrini-Green, Foundry Park, Halsted Pointe, Halsted Landing, NOMA and the rest of North Union (purple dots on the map). That’s about 11 years of the ~3,900 homes the city permits each year, or a little under half of the city’s 2041 goal (a seventh in hard mode). Most are waiting on infrastructure or financing, not zoning, so "Fund the megaprojects" is a money decision, not a zoning one. Plans also die: the Tribune printing site was approved for 5,900 homes and is becoming the Bally’s casino (<a href="https://www.multihousingnews.com/tribune-media-unveils-chicago-river-district-master-plan/" target="_blank" rel="noopener">Multi-Housing News</a>), and a 13,575-home plan for the old U.S. Steel South Works site was cancelled, and it’s slated to become a quantum computing campus (<a href="https://en.wikipedia.org/wiki/Chicago_Lakeside_Development" target="_blank" rel="noopener">Wikipedia</a>; <a href="https://news.wttw.com/2024/07/25/quantum-computing-campus-touted-history-altering-picks-former-us-steel-south-works-site" target="_blank" rel="noopener">WTTW</a>).</div></details>
           <details class="mfold"><summary>Data</summary><div class="mbody">Building footprints, stories and unit counts: <a href="https://github.com/Chicago/osd-building-footprints" target="_blank" rel="noopener">City of Chicago</a> (released February 2013; the city’s portal copy was last updated in 2015), garages and sheds removed, brought up to date with <a href="https://gis.cookcountyil.gov/traditional/rest/services/buildingFootprint_2022/MapServer" target="_blank" rel="noopener">Cook County’s 2022 building footprints</a> (aerial survey with LiDAR heights): 14,563 buildings that were torn down or replaced by 2022, or whose lot is vacant today (<a href="https://datacatalog.cookcountyil.gov/" target="_blank" rel="noopener">Cook County Assessor</a> vacant land, 2025, or the city’s land inventory), are removed; 18,694 buildings that appear in the 2022 data but not the 2013 data are added with their measured height (they can’t be rebuilt in the simulation, and the homes inside them aren’t counted because the county data has no unit counts); and about 42,000 buildings with no recorded stories get them from LiDAR (roof height less 4 ft, ÷ 13 ft a floor). These fixes lower totals a bit in busy neighborhoods: some lots the 2013 data treated as one-story shops are really three-story buildings, and some lots were already rebuilt. Street centerlines: <a href="https://github.com/Chicago/osd-street-center-line" target="_blank" rel="noopener">City of Chicago</a>. 77 community areas. 124 L stations inside the city from the CTA station list; 74 Metra stations from Cook County GIS. Buildings marked illegal to build today hold more homes than their zoning district’s minimum lot area per home allows on their lot. Lot sizes and apartment counts come from the <a href="https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Single-and-Multi-Family-Improvement-Chara/x54s-btds" target="_blank" rel="noopener">Cook County Assessor</a> (matched to about 4 in 5 multi-home buildings; a check found 21% of the earlier estimated flags were actually legal and 13% of unflagged buildings actually illegal); the rest use an estimate of twice the building’s footprint. Height, floor-area, setback and parking limits aren’t checked, so more buildings break today’s code than the map shows.</div></details>
           <details class="mfold"><summary>Not modeled</summary><div class="mbody">Construction costs and interest rates (see the end of a simulation), school and transit capacity, traffic, and displacement beyond the homes directly replaced. On traffic: households far from transit and jobs drive more, so homes added far from jobs and the L bring more car trips than homes near them; the Impact tab shows how many of your new homes are in that group (<a href="https://www.sacog.ca.gov/home/showpublisheddocument/1622/638355569619400000" target="_blank" rel="noopener">Ewing &amp; Cervero</a>).</div></details>
         </div>
@@ -1895,7 +1895,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
         <div class="op">+</div>
         <div><b>131,400</b><span>more as the gap grows ~8,760 a year for 15 years (Zillow), while the suburbs just keep today’s pace</span></div>
       </div>
-      <p class="small whyhard"><b>Why hard mode?</b> Chicago had 3,620,962 people in 1950 (<a href="https://www.census.gov/programs-surveys/decennial-census/decade/decennial-facts.1950.html" target="_blank" rel="noopener">Census</a>) and 2,746,388 in 2020 (<a href="https://www.census.gov/quickfacts/fact/table/chicagocityillinois/POP010220" target="_blank" rel="noopener">Census</a>): about 875,000 fewer people paying for streets, pipes, schools and L lines built for a bigger city. Growing back spreads those costs over more taxpayers, helps close an $882 million budget gap (<a href="https://news.wttw.com/2026/09/03/chicago-faces-882m-budget-gap-2027-johnson-touts-smaller-expected-election-year" target="_blank" rel="noopener">WTTW</a>) and fills trains and buses. Hard mode puts Chicago back at the center of the region’s growth.</p>
+      <p class="small whyhard"><b>Why hard mode?</b> Chicago had 3,620,962 people in 1950 (<a href="https://www.census.gov/programs-surveys/decennial-census/decade/decennial-facts.1950.html" target="_blank" rel="noopener">Census</a>) and 2,746,388 in 2020 (<a href="https://www.census.gov/quickfacts/fact/table/chicagocityillinois/POP010220" target="_blank" rel="noopener">Census</a>): about 875,000 fewer people paying for streets, pipes, schools and L lines built for a bigger city. Growing back spreads those costs over more taxpayers, helps close a $614 million budget gap (<a href="/budget/">our estimate for 2028</a>) and fills trains and buses. Hard mode puts Chicago back at the center of the region’s growth.</p>
       <p class="small">Either way, that’s on top of the ~3,900 homes a year Chicago already builds. Rents climb 3.4% a year (CoStar), and 41% of the city is zoned for single-family homes or two-flats only (Metropolitan Planning Council). Sources are one tap away the whole time.</p>
       </div>
       <div class="row"><button class="btn primary" id="introGo" type="button">Start building</button></div>
@@ -1982,10 +1982,10 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
         </div>
       </section>
       <section class="rsec rcomm">
-        <div class="eyebrow">Post it to Plans people made</div>
+        <div class="eyebrow">Post it to Community plans</div>
         <div class="crow"><select class="txt homeHood" id="homeHoodRes" aria-label="Where do you live? (optional)"><option value="0">Where do you live? (optional)</option></select></div>
         <div id="resShareBox"></div>
-        <p class="small ptally">Sharing adds your plan to Plans people made, where others can endorse it. You can delete it later from this browser.</p>
+        <p class="small ptally">Sharing adds your plan to Community plans, where others can endorse it. You can delete it later from this browser.</p>
       </section>
 
       <p class="small whyhard" id="resHard" hidden><b>Too easy?</b> That beat Chicago’s share of the region’s shortage. <button type="button" class="linkbtn" id="resHardBtn">Try hard mode</button>: the city builds the whole region’s 297,087 homes, the way it would if Chicago grew back toward its 1950 size.</p>
@@ -2090,7 +2090,7 @@ const OFFICE_LEVELS = [0, 0.10, 0.25, 0.50];                // share of that con
 const OFFICE_SHARE = OFFICE_LEVELS.map(v => v * OFFICE_POTENTIAL);   // as a share of all downtown office space
 const OFFICE_TOWER_SQFT = 280e6;                            // floor area of the older downtown towers the map can color as converted (from the building data)
 const JOBS1 = 1.61, JOBS2 = 0.44, TAX2 = 5030;
-const BUDGET_GAP = 882e6;   // City of Chicago's projected 2027 budget gap (WTTW, Sept 2026)
+const BUDGET_GAP = 614e6;   // our estimate of the city's 2028 budget gap (START in budget/index.html)
 // vacant-lot gap financing (Missing Middle-style): assumptions, labeled in The math
 const VL_UPTAKE = 0.15, VL_HOMES = 2, VL_SUBSIDY = 150000, VL_SOFT_BOOST = 0.5, VL_SOFT = 0.9;
 const vacantPriv = (k) => META && META.vacantByArea ? META.areas.reduce((s, m) => s + (k && !inScope(k, m) ? 0 : (META.vacantByArea[m.num] || [0])[0]), 0) : 31370;
@@ -2730,7 +2730,7 @@ function renderTargets(){
   btn(3, el);   // normal mode: the city's own share
   const hard = document.createElement("div"); hard.className = "hardmode";
   const perYear = Math.round(((TARGETS[0].n + GAP_GROWTH * YEARS) / YEARS + CITY_PACE) / 100) * 100;
-  hard.innerHTML = '<span class="hardtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg>Hard mode</span><h3>Chicago takes the whole region’s gap</h3><p class="small"></p><p class="small whyhard"><b>Why try it?</b> Chicago had 3,620,962 people in 1950 (<a href="https://www.census.gov/programs-surveys/decennial-census/decade/decennial-facts.1950.html" target="_blank" rel="noopener">Census</a>) and 2,746,388 in 2020 (<a href="https://www.census.gov/quickfacts/fact/table/chicagocityillinois/POP010220" target="_blank" rel="noopener">Census</a>), about 875,000 fewer people paying for streets, pipes, schools and L lines built for a bigger city. Growth spreads those costs over more taxpayers, helps close the $882 million budget gap (<a href="https://news.wttw.com/2026/09/03/chicago-faces-882m-budget-gap-2027-johnson-touts-smaller-expected-election-year" target="_blank" rel="noopener">WTTW</a>) and fills trains and buses.</p><p class="small pickest">Pick the estimate to beat:</p>';
+  hard.innerHTML = '<span class="hardtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg>Hard mode</span><h3>Chicago takes the whole region’s gap</h3><p class="small"></p><p class="small whyhard"><b>Why try it?</b> Chicago had 3,620,962 people in 1950 (<a href="https://www.census.gov/programs-surveys/decennial-census/decade/decennial-facts.1950.html" target="_blank" rel="noopener">Census</a>) and 2,746,388 in 2020 (<a href="https://www.census.gov/quickfacts/fact/table/chicagocityillinois/POP010220" target="_blank" rel="noopener">Census</a>), about 875,000 fewer people paying for streets, pipes, schools and L lines built for a bigger city. Growth spreads those costs over more taxpayers, helps close the $614 million budget gap (<a href="/budget/">our estimate for 2028</a>) and fills trains and buses.</p><p class="small pickest">Choose a shortage estimate:</p>';
   hard.querySelector("p").textContent = "The suburbs keep building only at today’s pace, and the city closes the entire region’s shortage, putting Chicago back at the center of the region’s growth. With Up for Growth’s estimate that’s about " + fmt(perYear) + " homes a year inside city limits, about two and a half times the roughly 9,500 Chicago approved in its strong 2023 and six times the 3,916 it permitted in 2025 (";
   { const a = document.createElement("a"); a.href = "https://therealdeal.com/data/chicago/2026/new-chicago-housing-units-up-12/"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "TRD Data"; const c = document.createElement("a"); c.href = "https://www.census.gov/construction/bps/"; c.target = "_blank"; c.rel = "noopener"; c.textContent = "Census"; hard.querySelector("p").append(a, ", ", c, ")."); }
   [0, 1, 2].forEach(i => btn(i, hard));
@@ -2767,24 +2767,24 @@ const POLICIES = [
     what:"Coach houses and basement units became legal April 1, 2026 in 34 wards; 14 alderpeople kept their wards out. The 2021 pilot produced a few hundred units (373 per The Real Deal). This would make them by-right in every ward.",
     model:"Pilot pace (about 0.75% of eligible lots over 15 years) in all 50 wards, doubled by dropping the extra rules.",
     src:[["WTTW","https://news.wttw.com/2026/04/09/coach-house-ordinance-aimed-housing-affordability-crisis-takes-effect-chicago"],["The Real Deal","https://therealdeal.com/chicago/2025/05/15/chicagos-granny-flat-program-falls-flat/"]]},
-  {key:"mega", title:"Get the megaprojects built", status:["prop","Mostly stuck, 2026"],
-    what:"Chicago already approved or planned about 43,500 homes in nine giant projects: The 78 (10,000), the 1901 Project around the United Center (9,463), Bronzeville Lakefront at the old Michael Reese site (6,800), Cabrini-Green (4,080), Foundry Park on the old Lincoln Yards site (3,737), Halsted Pointe (2,650), Halsted Landing (2,451), NOMA in River West (2,269) and the rest of North Union (2,007). Most of those homes are waiting on roads, bridges, river walls, a City Council vote or financing. Flip this on and the city pays to unstick them.",
+  {key:"mega", title:"Fund the megaprojects", status:["prop","Mostly stuck, 2026"],
+    what:"Chicago already approved or planned about 43,500 homes in nine giant projects: The 78 (10,000), the 1901 Project around the United Center (9,463), Bronzeville Lakefront at the old Michael Reese site (6,800), Cabrini-Green (4,080), Foundry Park on the old Lincoln Yards site (3,737), Halsted Pointe (2,650), Halsted Landing (2,451), NOMA in River West (2,269) and the rest of North Union (2,007). Most of those homes are waiting on roads, bridges, river walls, a City Council vote or financing. With this policy, the city pays for the infrastructure they need.",
     model:"Assumption: half of those 43,457 planned homes get built by 2041 once the city funds the infrastructure. That half is a bit over a fifth of the normal-mode goal and about 7% of hard mode’s. The purple buildings on the map show each whole plan built out by 2041, phase by phase, on its own site and at the heights its plan allows, from six-flats at Cabrini-Green to a 695 ft tower at North Union. Where a plan gives no building shapes or heights, ours are sized to hold its homes; The math says which.",
     src:[["1901 Project zoning, PD 522 (City of Chicago)","https://gisapps.chicago.gov/gisimages/zoning_pds/PD522.pdf"],["Halsted Pointe and Halsted Landing, Nov 2026 (Sun-Times)","https://chicago.suntimes.com/real-estate/2026/11/20/towers-redesigned-onni-group-developer-exhibits-fresh-plan-goose-island"],["Halsted Landing zoning, PD 1399 (City of Chicago)","https://gisapps.chicago.gov/gisimages/zoning_pds/PD1399.pdf"],["NOMA zoning, PD 1552 (City of Chicago)","https://gisapps.chicago.gov/gisimages/zoning_pds/PD1552.pdf"],["Sun-Times: The 78 & Foundry Park, 2026","https://chicago.suntimes.com/city-hall/2026/07/15/megaprojects-tifs-the-78-foundry-park-projects"],["Foundry Park TIF, Sep 2026","https://chicago.suntimes.com/city-hall/2026/09/22/foundry-park-mega-project-tif-subsidy-finance-committee-approval"],["Foundry Park groundbreaking, Oct 2026 (Sun-Times)","https://chicago.suntimes.com/real-estate/2026/10/21/foundry-park-developers-break-ground-3-billion-project"],["Cabrini NOW final plan, Oct 2026 (Chicago YIMBY)","https://chicagoyimby.com/2026/10/city-presents-final-version-of-cabrini-now-framework-plan.html"],["North Union next phases, Oct 2026 (Chicago YIMBY)","https://chicagoyimby.com/2026/10/next-phases-of-north-union-receive-density-bump.html"],["Bronzeville Lakefront deadline, May 2026 (The Real Deal)","https://therealdeal.com/chicago/2026/05/28/chicago-megadevelopment-owners-considering-project-merge/"],["1901 Project (Fox 32)","https://www.fox32chicago.com/news/chicago-1901-project-city-council-approval"],["Bronzeville Lakefront (City of Chicago)","https://chicago.gov/reese"],["North Union (City of Chicago)","https://chicago.gov/city/en/depts/dcd/supp_info/north-union.html"],["The 78 zoning, 2018 (Sun-Times)","https://www.pressreader.com/usa/chicago-sun-times/20181213/281646781230679"],["Bronzeville Lakefront (CBS)","https://www.cbsnews.com/chicago/news/former-michael-reese-hospital-campus-to-be-transformed-under-3-8-billion-bronzeville-lakefront-redevelopment-plan"],["Foundry Park plan (Chicago YIMBY)","https://chicagoyimby.com/2026/02/city-council-approves-plans-for-foundry-park.html"],["1901 Project groundbreaking (Chicago YIMBY)","https://chicagoyimby.com/2026/06/groundbreaking-held-for-the-1901-project-around-united-center.html"],["Cabrini-Green plan (Chicago YIMBY)","https://chicagoyimby.com/2024/12/updated-master-plan-revealed-for-cabrini-green-redevelopment.html"],["Foundry Park buildings (Chicago YIMBY)","https://chicagoyimby.com/2026/01/foundry-park-defined-as-it-heads-to-plan-commission.html"],["1901 Project heights and 9,463 homes (Chicago YIMBY)","https://chicagoyimby.com/2025/01/plan-commission-approves-united-center-redevelopment-the-1901-project.html"],["North Union heights (City of Chicago)","https://www.chicago.gov/content/dam/city/depts/dcd/general/mega/north_union_pres_032421_final.pdf"],["Bronzeville Lakefront PD (City of Chicago)","https://www.chicago.gov/content/dam/city/depts/dcd/general/mega/bronzeville_lakefront_cpc_final.pdf"],["Fire stadium (WTTW)","https://news.wttw.com/2025/06/17/chicago-fire-shares-first-look-design-proposed-650m-fortress-planned-78-chicago-river"]]},
   {key:"lots", title:"Build on city-owned vacant lots", status:["prop","City is selling lots now"],
     what:"The city owns more than 7,100 vacant lots, concentrated in Englewood, West Englewood, New City and North Lawndale, and sells some for $1 through its Missing Middle program.",
     model:"Assumption: half of the lots get a 2-flat within 15 years.",
     src:[["Illinois Policy Institute","https://www.illinoispolicy.org/press-releases/new-report-chicago-vacant-lots-fuel-crime-poverty-on-south-and-west-sides/"],["City of Chicago: Missing Middle","https://www.chicago.gov/missingmiddle"]]},
-  {key:"vland", title:"Close the gap on vacant lots", status:["part","Pilot: Missing Middle, 2025–26"],
+  {key:"vland", title:"Subsidize homes on private vacant lots", status:["part","Pilot: Missing Middle, 2025–26"],
     what:"On much of the South and West Sides, a new 2-flat costs more to build than it would sell for, so lots stay empty even where zoning already allows homes. Chicago’s Missing Middle program sells city lots for $1 and covers up to $150,000 per home; its fourth round is 62 homes on 30 lots. There are also about 31,000 privately owned vacant parcels in the city (Cook County Assessor, 2025). This scales the idea up to them.",
     model:"Assumption: at up to $150,000 per home, 15% of private vacant parcels get a 2-flat by 2041 (about 9,400 homes, roughly $1.4B in subsidy, or about $94M a year), and rezoned projects in soft-market neighborhoods (demand under 0.9×) are 50% more likely to get built. The map shows the two-flats it builds.",
     src:[["Hoodline, Sep 2026","https://hoodline.com/2026/09/chicago-turns-30-vacant-south-side-lots-into-27-6m-housing-push/"],["City of Chicago: Missing Middle","https://www.chicago.gov/missingmiddle"],["Cook County Assessor parcels","https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Parcel-Universe/nj4t-kc8j"]]},
-  {key:"pre", title:"Rein in aldermanic prerogative", status:["idea","Reform idea"],
+  {key:"pre", title:"Limit aldermanic prerogative", status:["idea","Reform idea"],
     what:"Alderpeople can effectively veto housing in their wards. A 2023 federal HUD investigation found the practice blocks affordable housing (HUD withdrew the finding in 2025).",
     model:"Assumption: 15% more projects get built everywhere because fewer are blocked.",
     src:[["WTTW, 2023","https://news.wttw.com/2023/11/28/aldermanic-prerogative-fuels-segregation-and-violates-black-latino-chicagoans-civil"],["Inside Climate News, 2025","https://insideclimatenews.org/news/07082025/trump-chicago-housing-environmental-racism/"]]},
   // ---- Worked in other cities (not under consideration in Chicago) ----
-  {key:"mpls", group:"else", title:"Do what Minneapolis did", status:["else","Minneapolis, 2020"],
+  {key:"mpls", group:"else", title:"Minneapolis 2040 zoning", status:["else","Minneapolis, 2020"],
     what:"The 2040 plan allowed 3 homes on any lot and 3–6 stories on transit corridors; the city ended parking minimums in 2021. From 2017 to 2022 Minneapolis grew its housing 12% (vs 4% in the rest of Minnesota) and rents rose 1% (vs 14%). 87% of new homes were in buildings of 20+ units; only 1% were 2–4-unit buildings.",
     model:"Every lot with 1–4 homes gets 3-flat zoning, corridor lots get mid-rise, and the no-parking boost applies citywide.",
     src:[["Pew, 2024","https://www.pew.org/en/research-and-analysis/articles/2024/01/04/minneapolis-land-use-reforms-offer-a-blueprint-for-housing-affordability"]]},
@@ -2821,7 +2821,7 @@ const POLICIES = [
     what:"In July 2025 Chicago voted to end parking requirements near transit, about 74% of the city. Bringing them back means every new building has to carve out space for cars again. Garage parking adds about $1,700 a year, or 17% of rent, to a typical apartment; even renters without a car pay about $621 a year for it.",
     model:"Assumption: 15% fewer rezoned projects get built (parking eats lot space and budget), and 10% fewer of the homes Chicago builds anyway. Turns off \"No parking minimums anywhere.\"",
     src:[["Chicago Cityscape, 2025","https://www.chicagocityscape.com/blog/chicago-eliminates-parking-requirements-across-most-of-the-city-8d87a6b21f"],["Gabbe & Pierce, 2017","https://accessmagazine.org/spring-2017/the-hidden-cost-of-bundled-parking/"],["Hess & Rehler, 2021","https://doi.org/10.1080/01944363.2020.1864225"]]},
-  {key:"mora", group:"worse", title:"Slow it down: moratoriums and extra review", status:["worse","Chicago, 606 & Pilsen, 2021"],
+  {key:"mora", group:"worse", title:"Moratoriums and extended review", status:["worse","Chicago, 606 & Pilsen, 2021"],
     what:"Since 2021 Chicago has charged a fee to demolish homes near the 606 trail and in Pilsen, to slow gentrification; since 2024 it’s $20,000 per home lost or $60,000 per building. Demolitions there fell 88% and 25% in the first year. It keeps the old buildings, but every one kept is a bigger building that doesn’t go up. Research finds metros with slow approvals get 20–25% fewer permits.",
     model:"Assumption: 20% fewer rezoned projects get built and they arrive 25% later (some slip past 2041), and 15% fewer of the homes Chicago builds anyway.",
     src:[["WTTW, 2022","https://news.wttw.com/2022/03/21/effort-extend-demolition-fee-pilsen-along-606-trail-advances"],["City of Chicago: 2024 fee","https://www.chicago.gov/NWSPreservation"],["Mayer & Somerville","https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/331.pdf"]]},
@@ -3007,7 +3007,7 @@ const MYTHS = {
   tower:{t:"“Why not just build skyscrapers everywhere?”", a:"Towers are the priciest homes to build, so they only work where rents are highest.",
     b:"Steel-and-concrete high-rises cost about $65–71 more per square foot to build than shorter buildings (a Terner Center study of California projects), and they need elevators, deep foundations and extra fire safety. They pencil out downtown and next to the busiest stations, not on most blocks. Demand runs out too: even in 2021, forecast to be its best year since at least 1999, downtown Chicago was expected to fill about 6,500 more apartments. Loop zoning already allows supertalls; cost and financing are what stop them. That’s why spreading mid-rises and 3–6-flats across the city adds more homes in the simulation than stacking towers in a few spots.",
     s:[["Terner Center, 2020","https://ternercenter.berkeley.edu/wp-content/uploads/2020/08/Hard_Construction_Costs_March_2020.pdf"],["Integra Realty via Connect CRE, 2021","https://www.connectcre.com/stories/downtown-chicago-apartment-market-enjoys-stunning-rebound/"],["Bisnow","https://www.bisnow.com/news/chicago/multifamily/why-doesnt-chicago-build-more-apartments-133834"]]},
-  illegal:{t:"“They don’t build them like they used to.”", a:"They can’t. It’s illegal on most of the city’s land.",
+  illegal:{t:"“Buildings that would be illegal to build today.”", a:"They can’t. It’s illegal on most of the city’s land.",
     b:"The 2-flats and 3-flats that define Chicago’s neighborhoods are banned in much of the city today. 41% of Chicago is zoned for single-family homes or two-flats only (just 11% allows three-flats and up), and about a third of the single-family lots are smaller than the zoning code’s minimum, so even a single house there needs special approval.",
     s:[["MPC, 2023","https://archive.metroplanning.org/news/10453/Data-Points-A-deep-dive-into-Chicagos-zoning-map-and-major-zoning-changes-in-the-last-two-decades"],["MPC, 2025","https://metroplanning.org/wp-content/uploads/2025/03/ZLUA_Affordable-Housing-Data-Brief.pdf"]]},
   lux:{t:"“New luxury buildings make rents go up.”", a:"Usually the opposite: rents nearby tend to go down.",
@@ -3533,7 +3533,7 @@ const deckgl = new deck.Deck({
     else if (layer.id === "stations") text = object.name + " (CTA)";
     else if (layer.id === "busy") text = object.name + ": about " + fmt(object.rides) + " riders enter on an average weekday (CTA, 2025)";
     else if (layer.id === "corrLines") text = corrName(object.name);
-    else if (layer.id === "mega") text = object.n + ": " + fmt(object.homes) + " homes planned, not yet built\n" + object.st + (plan.p.mega ? "" : "\nPolicies → Get the megaprojects built");
+    else if (layer.id === "mega") text = object.n + ": " + fmt(object.homes) + " homes planned, not yet built\n" + object.st + (plan.p.mega ? "" : "\nPolicies → Fund the megaprojects");
     return text ? {text, style:{fontFamily:"Instrument Sans, Arial, sans-serif", fontSize:"12px", background:"#1b2320", color:"#fff", borderRadius:"6px", padding:"6px 8px"}} : null;
   },
   onClick: (info) => { if (info.layer && info.layer.id === "areas" && info.object) selectArea(info.object.properties.num, true); },
@@ -3956,8 +3956,8 @@ function renderImpact(t){
   $("impTax").textContent = money(t.total * TAX2);
   { const rev = t.total * TAX2, pct = Math.round(Math.abs(rev) / BUDGET_GAP * 100);
     $("impBudget").textContent = Math.abs(t.total) < 1 ? "Add some homes to see what they’d do for the city budget." :
-      rev > 0 ? "By 2041 these homes would bring in about " + money(rev) + " a year in local taxes and fees, about " + pct + "% of the gap the city projects for 2027. Not all of it reaches City Hall: property taxes are split among the city, Chicago Public Schools, Cook County and others, and new neighbors need services too. Homes near existing streets, pipes and trains are the cheapest to serve."
-      : "Your plan means about " + money(-rev) + " a year less in local taxes and fees than doing nothing, about " + pct + "% of the gap the city projects for 2027. Fewer homes means a smaller tax base to cover the same bills."; }
+      rev > 0 ? "By 2041 these homes would bring in about " + money(rev) + " a year in local taxes and fees, about " + pct + "% of the gap we estimate for 2028. Not all of it reaches City Hall: property taxes are split among the city, Chicago Public Schools, Cook County and others, and new neighbors need services too. Homes near existing streets, pipes and trains are the cheapest to serve."
+      : "Your plan means about " + money(-rev) + " a year less in local taxes and fees than doing nothing, about " + pct + "% of the gap we estimate for 2028. Fewer homes means a smaller tax base to cover the same bills."; }
   const sum = t.sides.reduce((a, b) => a + b, 0) || 1;
   const sb = $("sideBar"), sk = $("sideKeys"); sb.innerHTML = ""; sk.innerHTML = "";
   SIDES.forEach((s, i) => {
@@ -4340,7 +4340,7 @@ function showResult(){
   $("resHard").hidden = plan.g < 3 || homes[end] < needed() * 0.85;   // an A in normal mode: point to hard mode
   $("resAff").textContent = fmt(totals(false).aff);
   { const rev = homes[end] * TAX2; $("resTax").textContent = money(rev);
-    $("resTaxLbl").textContent = (rev < 0 ? "Fewer homes than doing nothing means less local revenue, " : "Local taxes and fees from the new homes (NAHB estimate), ") + "equal to " + Math.round(Math.abs(rev) / BUDGET_GAP * 100) + "% of the city’s 2027 budget gap."; }
+    $("resTaxLbl").textContent = (rev < 0 ? "Fewer homes than doing nothing means less local revenue, " : "Local taxes and fees from the new homes (NAHB estimate), ") + "equal to " + Math.round(Math.abs(rev) / BUDGET_GAP * 100) + "% of the city’s 2028 budget gap."; }
   {   // box score: no change vs. your plan
     $("bxBuiltNo").textContent = fmt(CITY_PACE * YEARS); $("bxBuilt").textContent = fmt(CITY_PACE * YEARS + homes[end]);
     $("bxShortNo").textContent = fmt(noShort[end]); $("bxRentNo").textContent = "$" + fmt(rNo[end]);
@@ -4840,7 +4840,7 @@ function openInfo(title, src){
   const N = [];
   if (src){ const c = src.cloneNode(true); c.hidden = false; c.classList.remove("tinfo", "more"); c.removeAttribute("style"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); c.removeAttribute("id"); N.push(c); }
   { const t = title.toLowerCase(), k = /illegal|build them like/.test(t) ? "illegal" : /afford|aro/.test(t) ? "aro" : /prerogative/.test(t) ? "prerogative" : /megaproject|big project/.test(t) ? "megaprojects" : /goal|shortage|hard mode/.test(t) ? "shortage" : /rent/.test(t) ? "rents" : /zon|go up|level|neighborhood|metra|main street|corridor/.test(t) ? "zoning" : "";
-    const p = document.createElement("p"); p.className = "learnmore"; p.innerHTML = '<a href="../learn/' + (k ? "#" + k : "") + '" target="_blank" rel="noopener">' + (k ? "Learn the basics behind this" : "New to this? Learn the basics") + '</a>'; N.push(p); }
+    const p = document.createElement("p"); p.className = "learnmore"; p.innerHTML = '<a href="../learn/' + (k ? "#" + k : "") + '" target="_blank" rel="noopener">' + (k ? "Learn the basics behind this" : "For background, Learn the basics") + '</a>'; N.push(p); }
   return scInfo(title, N);
 }
 function infoizeBox(box, head, nodes, title){   // move explanation paragraphs into a hidden block, opened by an (i) beside the heading

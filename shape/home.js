@@ -1,97 +1,28 @@
-/* The living city on the home page: a sharp picture of downtown in the season and hour it is right now (when.js picks it), with the traffic,
-   trains, boats and everything else that moves drawn on top (shape/live.js). The view drifts slowly and can be dragged; picking a problem flies
-   the camera in. A few things answer a tap. Art: tools/art/real -> shape/art/home/. Everything holds still for people who turn motion off. */
+/* The living city on the home page: a sharp picture of downtown in the season and hour it is right now (when.js picks it), with the traffic, trains, boats and everything else that moves
+   drawn on top (shape/live.js). The view drifts slowly and can be dragged, and a few things answer a tap. Art: tools/art/real -> shape/art/home/. Everything holds still for people who turn motion off. */
 (function(){
-  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), fit = $("fit"), pins = $("pins"), tags = $("tags"), still = $("still");
+  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), fit = $("fit"), pins = $("pins"), still = $("still");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, DIR = "/shape/art/home/", ASPECT = 3040 / 1600, clamp = (a, v, b) => Math.max(a, Math.min(b, v));
-  let at = null, turn = 0, seen = true, W = 1, H = 1, w = 1, h = 1, pan = .3, drag = null, drift = !RM, live = null;
+  let seen = true, W = 1, H = 1, w = 1, h = 1, pan = .3, drag = null, drift = !RM, live = null, frame = 0, t0 = 0, t1 = 0, rest = 0, egAt = 0;
   const look = () => city.dataset.look, part = i => look().split("-")[i];
-
-  /* where each topic is (share of the picture), how near the camera goes on a computer and on a phone, and how high on the screen it sits */
-  const VIEW = {housing: [.2393, .150, 2.6, 1.5, .36], transit: [.6579, .4226, 8.6, 6.4, .4], budget: [.6239, .3777, 3.7, 3.3, .46], pensions: [.5023, .2608, 3.1, 2.8, .46], bears: [.0577, .3416, 3.7, 2.6, .16]};
-
-  /* camera: the picture always covers the screen. cam eases toward goal(); the picture, the markers and the drawing share it */
-  const cam = {x: 0, y: 0, z: 1}; let fly = null, t0Pan = 0, frame = 0;
-  let ct = 0;                                                              // where the words start
-  function words(){ const c = city.querySelector(".cin"); ct = c.offsetTop; city.style.setProperty("--ct", ct + "px"); const e = [...city.querySelectorAll(".hh")].find(e => !e.hidden), r = document.createRange(); if (e) e.style.setProperty("--tw", Math.ceil(Math.max(...[...e.children].map(q => { r.selectNodeContents(q); return r.getBoundingClientRect().width; }))) + "px"); }
-  let TG = [];                                                              // the labels sit on the screen, not in the zoomed picture, so their text stays sharp
-  function lay(){
-    const cin = city.querySelector(".cin"), wh = $("whole"), to = pic.clientWidth <= 640 ? city : cin; if (wh.parentNode !== to) to.prepend(wh);
-    TG = [...tags.children].map(e => { const c = getComputedStyle(e); return [e, c.getPropertyValue("--x") / 100, c.getPropertyValue("--y") / 100]; });
-    words(); W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`);
-    if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); Object.assign(cam, goal()); fly = null; put(); crisp(!!at); if (RM) paint(performance.now());
-  }
-  function goal(){
-    if (!at) return {x: -(w - W) * pan, y: -Math.max(0, h - H) * (W <= 640 ? .1 : .5), z: 1};
-    const ph = W <= 640, [sx, sy, z0, z1, ty0] = VIEW[at], left = !ph && sx < .3, z = ph ? z1 : z0, tx = ph ? .5 : .66, tag = TG.find(([e]) => e.dataset.k === at), ty = ph ? clamp(.16, (62 + ct - (tag ? tag[0].offsetHeight + 24 : 0)) / 2 / H, .5) : ty0;
-    return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
-  }
-  function put(){ if (at) TG.forEach(([e, x, y]) => { const hw = e.offsetWidth / 2 + 12; e.style.left = Math.round(clamp(hw, cam.x + x * w * cam.z, W - hw)) + "px"; e.style.top = Math.round(W <= 640 ? Math.min(cam.y + y * h * cam.z, ct - e.offsetHeight - 14) : cam.y + y * h * cam.z) + "px"; }); const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; }
-  /* while it moves the picture is its own layer (smooth); once a close-up has arrived it's redrawn at full sharpness */
-  const crisp = on => { fit.style.willChange = on ? "auto" : "transform"; };
-  function go(ms){ crisp(false); fly = RM || !ms ? null : {a: {...cam}, t: performance.now(), ms}; if (!fly){ Object.assign(cam, goal()); put(); crisp(!!at); if (RM) paint(performance.now()); } wake(); }
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
-  /* the picked topic stands out: a sharp close-up of its place (tools/art/real/zoom.py) with the rest dimmed fades in over the picture. City Hall, the Board of Trade and Clark/Lake
-     are hidden from this side, so there the towers in front are cut down. Housing builds The 78's plan group by group; Transit lays the eight L lines over the city. */
-  const dim = $("dim"), hl = $("hl"); let since = 0, net = null;
-  const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  function show_(k, swap){
-    const id = turn; dim.style.opacity = k ? 1 : 0; const old = [...hl.children]; const gone = () => old.forEach(e => { e.style.opacity = 0; setTimeout(() => e.remove(), 700); }); if (!swap) since = performance.now(); if (!k){ gone(); if (live) live.zone(null); return; }
-    if (!live) return; const b = live.D.zooms[k], D = live.D, e = document.createElement("div"), pc = v => v * 100 + "%", f = DIR + "zoom-" + look() + "-" + k, n = k === "housing" ? 5 : 0; if (!b) return gone(); if (!swap) gone();
-    Object.assign(e.style, {left: pc(b[0] / D.w), top: pc(b[1] / D.h), width: pc(b[2] / D.w), height: pc(b[3] / D.h)});
-    if (k === "transit" && !net) fetch(DIR + "live-net.json").then(r => r.json()).then(q => { net = q; if (RM) paint(performance.now()); }).catch(() => {});
-    Promise.all([img(f + ".webp"), ...Array.from({length: n}, (_, i) => img(`${f}-${i + 1}.webp`))]).then(I => {
-      if (id !== turn || at !== k) return; I.forEach((i, j) => { i.alt = ""; if (j) i.style.transitionDelay = swap ? "0s" : 1.1 + j * .32 + "s"; e.append(i); }); hl.append(e); void e.offsetWidth; e.classList.add("in"); if (swap) setTimeout(gone, 500);
-    }).catch(() => {});
-    if (!swap) Promise.all(["g", "l", "m"].map(q => img(`${DIR}live-z-${k}-${q}.webp`))).then(([g, l, m]) => { if (id === turn && at === k) live.zone({box: b, g, l, m}); if (RM) paint(performance.now()); }).catch(() => {});
-  }
-  function extra(now){
-    if (at !== "transit" || !net) return; const g = live.g, D = live.D, k = w * cam.z / D.w * live.dpr(), d = live.dpr(), t = RM ? 1e6 : now - since - 900; if (t < 0) return;
-    g.setTransform(k, 0, 0, k, d * cam.x, d * cam.y); g.lineCap = "butt"; g.lineJoin = "round"; const a = Math.min(1, t / 900), P = net.map(([c, s, p]) => { if (!p.path){ p.path = new Path2D(); for (let i = 0; i < p.length; i += 2) i ? p.path.lineTo(p[i], p[i + 1]) : p.path.moveTo(p[i], p[i + 1]); } return [c, s, p.path]; });
-    const [cx, cy] = [.6565 * D.w, .4226 * D.h], fade = c => { const q = g.createRadialGradient(cx, cy, 58, cx, cy, 84); q.addColorStop(0, c + "00"); q.addColorStop(1, c); return q; };      // the lines run into the station and leave it clear
-    g.globalAlpha = a; g.strokeStyle = fade("#ffffff"); g.lineWidth = 2.8; P.forEach(([, s, p]) => { if (!s) g.stroke(p); });
-    P.forEach(([c, s, p]) => { g.globalAlpha = s ? .9 * a : a; g.strokeStyle = fade(c); g.lineWidth = s ? 1.7 : 1.75; g.setLineDash(s ? [6, 3.4] : []); g.stroke(p); });
-    g.strokeStyle = fade("#ffffff"); g.lineWidth = .8; g.setLineDash([7, 60]); P.forEach(([, s, p], i) => { g.lineDashOffset = -now / 60 * (i % 2 ? 1 : -1) + i * 23; g.stroke(p); }); g.setLineDash([]); g.globalAlpha = 1;
-  }
-  function paint(now){ if (live) live.draw(now, {x: cam.x, y: cam.y, k: w * cam.z / live.D.w}, RM); if (live && at) extra(now); if (live && acts.length) stage(now); }
+  const cam = {x: 0, y: 0, z: 1}, aim = () => { cam.x = -(w - W) * pan; cam.y = -Math.max(0, h - H) * (W <= 640 ? .1 : .34); const t = `translate(${cam.x}px,${cam.y}px)`; fit.style.transform = t; pins.style.transform = t; };
+  function lay(){ W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => { e.style.width = w + "px"; e.style.height = h + "px"; }); if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); aim(); if (RM) paint(performance.now()); }
+  function paint(now){ if (!live) return; live.draw(now, {x: cam.x, y: cam.y, k: w / live.D.w}, RM); if (acts.length) stage(now); }
+  const settle = now => { t0 = Math.asin(clamp(-1, (pan - .5) / .46, 1)); t1 = now; }, wake = () => { if (!frame && !RM) frame = requestAnimationFrame(tick); };
   function tick(now){
     frame = 0; if (!seen || document.hidden) return;
-    if (fly){ const u = clamp(0, (now - fly.t) / fly.ms, 1), e = ease(u), g = goal(), a = fly.a, z = a.z * (g.z / a.z) ** e, q = Math.abs(g.z - a.z) < .01 ? e : (z - a.z) / (g.z - a.z); cam.z = z; cam.x = a.x + (g.x - a.x) * q; cam.y = a.y + (g.y - a.y) * q; if (u >= 1){ fly = null; settle(now); crisp(!!at); } put(); }
-    else if (drift && !at && w > W + 8 && !drag){ pan = .5 + .46 * Math.sin(t0Pan + (now - t0Pan0) / (W <= 640 ? 24000 : 20000)); Object.assign(cam, goal()); put(); }
-    paint(now); if (live){ const p = live.train(), b = $("egT"); if (p && b && now - egAt > 120){ egAt = now; b.style.left = p[0] / 40 + "%"; b.style.top = p[1] / live.D.h * 100 + "%"; } }
-    if (!RM) wake();
+    if (drift && w > W + 8 && !drag){ pan = .5 + .46 * Math.sin(t0 + (now - t1) / (W <= 640 ? 24000 : 20000)); aim(); }
+    paint(now); if (live){ const p = live.train(), b = $("egT"); if (p && b && now - egAt > 120){ egAt = now; b.style.left = p[0] / 40 + "%"; b.style.top = p[1] / live.D.h * 100 + "%"; } } wake();
   }
-  let t0Pan0 = 0, egAt = 0; const settle = now => { t0Pan = Math.asin(clamp(-1, (pan - .5) / .46, 1)); t0Pan0 = now; }, wake = () => { if (!frame && !RM) frame = requestAnimationFrame(tick); };
-  let rest = 0;
-  pic.addEventListener("pointerdown", e => { if (!at) drag = {x: e.clientX, pan, on: false}; });
-  addEventListener("pointermove", e => { if (!drag) return; const d = e.clientX - drag.x; if (!drag.on && Math.abs(d) < 7) return; if (!drag.on){ drag.on = true; drift = false; clearTimeout(rest); } pan = clamp(0, drag.pan - d / Math.max(1, w - W), 1); fly = null; Object.assign(cam, goal()); put(); if (RM) paint(performance.now()); });
+  pic.addEventListener("pointerdown", e => { drag = {x: e.clientX, pan, on: false}; });
+  addEventListener("pointermove", e => { if (!drag) return; const d = e.clientX - drag.x; if (!drag.on && Math.abs(d) < 7) return; if (!drag.on){ drag.on = true; drift = false; clearTimeout(rest); } pan = clamp(0, drag.pan - d / Math.max(1, w - W), 1); aim(); if (RM) paint(performance.now()); });
   ["pointerup", "pointercancel"].forEach(n => addEventListener(n, () => { if (drag && drag.on){ pic.dataset.dragged = 1; setTimeout(() => delete pic.dataset.dragged, 60); rest = setTimeout(() => { settle(performance.now()); drift = !RM; }, 7000); } drag = null; }));
-
-  function pick(k){
-    const id = ++turn; at = k; city.classList.toggle("zoom", !!k); city.dataset.at = k || ""; $("whole").hidden = !k;
-    city.querySelectorAll(".hh").forEach(e => e.hidden = e.dataset.k !== (k || "all")); city.querySelectorAll(".pi").forEach(e => e.hidden = e.dataset.k !== k);
-    city.querySelectorAll(".pk").forEach(e => e.setAttribute("aria-pressed", e.dataset.k === k));
-    words(); show_(k); go(1500); if (!k) return;
-  }
-
-  /* scrolling: the page slides up over the picture, which dims; nothing is drawn once it's covered */
-  let near_ = true, open_ = true; const cinE = city.querySelector(".cin"), veil = $("veil"), look2 = () => { const v = near_ && open_; if (v !== seen){ seen = v; settle(performance.now()); wake(); fall(); } };
-  function slid(){ const p = clamp(0, scrollY / Math.max(1, H), 1); veil.style.opacity = p * .55; if (!RM){ cinE.style.transform = p ? `translateY(${-p * 46}px)` : ""; } cinE.style.opacity = clamp(0, 1.15 - p * 1.7, 1); open_ = p < .97; look2(); }
-  addEventListener("scroll", slid, {passive: true}); slid();
-  document.addEventListener("visibilitychange", () => { settle(performance.now()); wake(); fall(); });
-  new IntersectionObserver(es => { near_ = es[es.length - 1].isIntersecting; look2(); }).observe(pic);
-  fetch(DIR + "live.json").then(r => r.json()).then(D => { live = SCLive($("live"), D, {base: DIR + "live", ready: () => RM && paint(performance.now()), look, get fountain(){ return fountainOn(); }}); live.size(W, H, Math.min(2, devicePixelRatio || 1)); if (RM) paint(performance.now()); wake(); }).catch(() => {});
+  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v !== seen){ seen = v; settle(performance.now()); wake(); fall(); } }).observe(pic);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden){ settle(performance.now()); wake(); fall(); } });
   const fountainOn = () => { const s = part(0), t = SCWhen.chi(new Date()), n = t.getMonth() * 100 + t.getDate(); return s === "summer" || (s === "fall" && (n < 1015 || SCWhen.season(new Date()) !== "fall")); };      // it runs from early May to mid October
-
-  /* season and hour buttons */
-  const IC = {day: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/>', night: '<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>', dawn: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 3v6M9.600 5.400L12 3l2.400 2.400M4.800 10.800l1.600 1.600M19.200 10.800l-1.600 1.600M7 21.500h10"/>', dusk: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 3v6M9.600 6.600L12 9l2.400-2.400M4.800 10.800l1.600 1.600M19.200 10.800l-1.600 1.600M7 21.500h10"/>',
-    winter: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4l2.4 2.3L14.4 4M9.6 20l2.4-2.3 2.4 2.3"/>', fall: '<path d="M5 19C4 10 9 4.5 20 4c.4 10-4.6 16-13 14.6M5 21c.6-4.4 3.4-8 8-10"/>', spring: '<circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-3-1.600-2.400-6 0-6s3 4.400 0 6zM14.300 11.200c.700-3.400 5-4 5.700-1.800s-2.900 4.300-5.700 1.800zM13.400 14c3.400.400 5.200 4.300 3.400 5.700s-4.700-1.900-3.400-5.700zM10.600 14c1.300 3.800-1.600 7.100-3.400 5.700s0-5.300 3.400-5.700zM9.700 11.200c-2.800 2.500-6.400.400-5.700-1.800s5-1.600 5.700 1.800z"/>', summer: '<path d="M4 13a8 8 0 0 1 16 0zM12 5V3.500M12 13v6a2 2 0 0 0 4 0"/>', holiday: '<path d="M12 3l4.500 6H14l4 5h-3l3.500 4.500h-13L9 14H6l4-5H7.500zM12 18.500V21.500"/>'};
-  const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`, ORDER = {spring: "summer", green: "summer", summer: "fall", fall: "winter", winter: "spring", holiday: "spring"}, HOURS = {dawn: "day", day: "dusk", dusk: "night", night: "dawn"};
-  const nextS = () => part(0) === "fall" && SCWhen.season(new Date()) === "holiday" ? "holiday" : ORDER[part(0)];
-  function icons(){ $("lkS").innerHTML = svg(nextS()); $("lkH").innerHTML = svg(HOURS[part(1)]); }
-  let worn = 0;
-  function wear(l){ const id = ++worn, im = new Image(); im.onload = () => { if (id !== worn) return; const g = still.cloneNode(); g.removeAttribute("id"); g.alt = ""; still.after(g); g.animate([{opacity: 1}, {opacity: 0}], RM ? 1 : 900).onfinish = () => g.remove(); city.dataset.look = l; still.src = im.src; icons(); if (at) show_(at, true); F = []; fall(); if (RM) paint(performance.now()); }; im.src = DIR + "city-" + l + ".webp"; }
-  $("lkS").onclick = () => wear(SCWhen.fix(nextS(), part(1))); $("lkH").onclick = () => wear(SCWhen.fix(part(0) === "green" ? "spring" : part(0), HOURS[part(1)]));
+  fetch(DIR + "live.json").then(r => r.json()).then(D => { live = SCLive($("live"), D, {base: DIR + "live", ready: () => RM && paint(performance.now()), look, get fountain(){ return fountainOn(); }}); live.size(W, H, Math.min(2, devicePixelRatio || 1)); if (RM) paint(performance.now()); wake(); }).catch(() => {});
+  /* the light follows the day */
+  let worn = 0; function wear(l){ const id = ++worn, im = new Image(); im.onload = () => { if (id !== worn) return; city.dataset.look = l; still.src = im.src; F = []; fall(); if (RM) paint(performance.now()); }; im.src = DIR + "city-" + l + ".webp"; }
 
   /* what is in the air: snow, petals, leaves */
   const sn = $("flakes"), sc = sn.getContext("2d"), AIR = {winter: [1, 14, "#fff"], holiday: [1, 14, "#fff"], fall: [.16, 24, "#d9822f", "#c1452b", "#e6b13c"], spring: [.16, 15, "#f7c9d5", "#fbe1e8"], green: [.16, 15, "#f7c9d5", "#fbe1e8"]}; let F = [], falling = false;
@@ -143,8 +74,6 @@
   }
   { const d = SCWhen.chi(new Date()), m = d.getMonth(), hr = d.getHours(); if (!RM && ((m === 6 && d.getDate() === 4 && hr >= 21) || (m === 0 && d.getDate() === 1 && hr === 0) || (part(0) === "summer" && (d.getDay() === 3 ? hr === 21 : d.getDay() === 6 && hr === 22)))) setTimeout(() => live && fireworks(14), 4000); }      // summer Wednesdays and Saturdays, the Fourth, New Year
 
-  city.addEventListener("click", e => { if (pic.dataset.dragged) return; const g_ = e.target.closest(".eg"); if (g_) return egg(g_.dataset.e); const b = e.target.closest(".pk,.spot"); if (b) pick(at === b.dataset.k && b.matches(".pk") ? null : b.dataset.k); });
-  $("whole").onclick = () => pick(null); addEventListener("keydown", e => { if (e.key === "Escape" && at) pick(null); });
-  city.querySelectorAll(".pk").forEach(b => { const s = pins.querySelector(`.spot[data-k=${b.dataset.k}]`); b.onpointerenter = e => { if (e.pointerType === "mouse") s.classList.add("hot"); }; b.onpointerleave = () => s.classList.remove("hot"); });
-  new ResizeObserver(lay).observe(pic); if (document.fonts) document.fonts.ready.then(words); let ws = 0; new MutationObserver(() => { clearTimeout(ws); ws = setTimeout(words, 120); }).observe(cinE, {childList: true, characterData: true, subtree: true}); icons(); lay(); settle(performance.now()); fall(); wake(); setInterval(() => { if (!at && SCWhen.look === look()){ const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } } }, 6e4);
+  city.addEventListener("click", e => { if (pic.dataset.dragged) return; const g_ = e.target.closest(".eg"); if (g_) egg(g_.dataset.e); });
+  new ResizeObserver(lay).observe(pic); lay(); settle(performance.now()); fall(); wake(); setInterval(() => { if (SCWhen.look !== look()) return; const n = SCWhen.fix(SCWhen.season(new Date()), SCWhen.hour(new Date())); if (n !== look()){ SCWhen.look = n; wear(n); } }, 6e4);
 })();

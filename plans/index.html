@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plans people made · Shape Chicago</title>
-<meta name="description" content="Housing, transit, budget and pension plans people built in Shape Chicago’s simulators. What people choose in each simulator, and the plans they shared.">
+<title>Community plans · Shape Chicago</title>
+<meta name="description" content="Housing, transit, budget and pension plans people built in Shape Chicago’s simulators. The most common choices in each simulator, and plans shared by users.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Plans people made for Chicago">
-<meta property="og:description" content="Housing, transit, budget and pension plans people built and shared. What people choose in each simulator, and the plans they shared.">
+<meta property="og:title" content="Community plans for Chicago">
+<meta property="og:description" content="Housing, transit, budget and pension plans people built and shared. The most common choices in each simulator, and plans shared by users.">
 <meta property="og:image" content="https://shapechicago.city/shape/art/og-plans.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,12 +126,12 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <body>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt" aria-current="page">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants">Your address</a><a href="/progress/" data-s="Housing, getting around, city money">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans" aria-current="page">Tools</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main id="app" class="sc-main">
   <section id="list">
-    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Plans people made</p><h1>Plans people made</h1><p class="sc-lede">What people choose in each simulator, and the plans they shared.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
+    <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/simulators/">Tools</a> › Community plans</p><h1>Community plans</h1><p class="sc-lede">The most common choices in each simulator, and plans shared by users.</p></div><img class="sc-pgart" src="/shape/art/plans.webp" width="1216" height="427" alt="" decoding="async"></div>
 
     <div class="kinds sc-seg" role="radiogroup" aria-label="Which simulator" id="kinds"><button type="button" role="radio" aria-checked="true" data-k="housing">Housing</button><button type="button" role="radio" aria-checked="false" data-k="transit">Transit</button><button type="button" role="radio" aria-checked="false" data-k="budget">Budget</button><button type="button" role="radio" aria-checked="false" data-k="pensions">Pensions</button></div>
     <div class="mine" id="mine" hidden></div>
@@ -217,7 +217,7 @@ async function one(id){
     const used = new Set([p.tod, p.metra, p.corr, ...Object.values(p.areas)].filter(Boolean));
     const group = (k, h) => { const L = c.filter(x => x.kind === k); return L.length ? '<h3>' + h + '</h3><ul class="pchips">' + L.map(x => '<li class="' + k + '">' + S.esc(x.t) + '</li>').join("") + '</ul>' : ""; };
     const rentLine = P.rent && P.rentno ? [("$" + S.fmt(P.rent)), "median rent in 2041 ($" + S.fmt(P.rentno) + " with no change)"] : null;
-    const K = S.kind(p); document.title = S.nameOf(P) + " · Plans people made · Shape Chicago";
+    const K = S.kind(p); document.title = S.nameOf(P) + " · Community plans · Shape Chicago";
     el.innerHTML = '<a class="back" href="#">← All plans</a><div class="det"><div class="dmap">' + S.map(p, G, "big")
       + '<div class="key">' + [...used].sort().map(t => '<span><i style="background:' + COLORS[t] + '"></i>' + TIERN[t] + '</span>').join("") + (used.size ? "" : '<span>No rezoning in this plan</span>') + '</div>' + scKy([p.tod ? null : ["dot", "#9aa3ad", "L stations"], p.tod || p.metra ? ["dot", COLORS[Math.min(p.tod || p.metra, 6)], "Stations with new zoning around them"] : null, p.corr ? ["line", COLORS[p.corr], "Main streets with new zoning"] : null], "pk") + '</div>'
       + '<div class="dside"><div class="dcard"><div class="dtop"><span class="pgr" data-g="' + S.esc(g) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + S.STAR + '"/></svg><i>' + S.esc(g) + '</i></span><div><span class="pkind k-' + K.c + '">' + K.t + '</span><h1>' + S.esc(S.nameOf(P)) + '</h1><p class="psum">' + S.esc(S.title(p)) + '</p><p class="pwho">' + by(P, P.hood && S.AREAS[P.hood] ? S.AREAS[P.hood] : "") + ' · shared ' + S.ago(P.ts) + ' · ' + S.MODE(p.g) + '</p></div></div>'
@@ -240,7 +240,7 @@ async function oneSim(k, id){
     if (!r.ok) throw r.status;
     const P = await r.json(), K = S.SIMS[P.kind]; if (!K || P.kind !== k) throw 404;
     const c = K.chips(P), kd = K.kind(P), nums = K.nums(P);
-    document.title = S.simName(P) + " · Plans people made · Shape Chicago";
+    document.title = S.simName(P) + " · Community plans · Shape Chicago";
     el.innerHTML = back + '<div class="det"><div class="dmap">' + K.art(P, G, true) + '<div class="key">' + K.key + (k === "transit" ? '<span><i style="background:#aab2ba;border-radius:50%"></i>L stations today</span>' : "") + '</div></div>'
       + '<div class="dside"><div class="dcard"><div class="dtop"><div><span class="pkind k-' + kd.c + '">' + S.esc(kd.t) + '</span><h1>' + S.esc(S.simName(P)) + '</h1><p class="psum">' + S.esc(K.sum(P)) + '</p><p class="pwho">' + K.label + ' plan · ' + by(P, "") + ' · shared ' + S.ago(P.ts) + '</p></div></div>'
       + '<div class="nums">' + nums.map(n => '<div><b>' + S.esc(n[0]) + '</b><span>' + S.esc(n[1]) + '</span></div>').join("") + '<div><b>' + S.fmt(P.likes) + '</b><span>' + (P.likes === 1 ? "endorsement" : "endorsements") + '</span></div></div>'
@@ -256,7 +256,7 @@ function route(){
   const id = +(location.hash.match(/^#(\d+)$/) || [])[1] || 0, sm = location.hash.match(/^#(transit|budget|pensions)-(\d+)$/);
   $("list").hidden = !!(id || sm); $("one").hidden = !(id || sm);
   if (sm){ kind = sm[1]; oneSim(sm[1], +sm[2]); }
-  else if (id) one(id); else { document.title = "Plans people made · Shape Chicago"; list(); }
+  else if (id) one(id); else { document.title = "Community plans · Shape Chicago"; list(); }
   scrollTo(0, 0);
 }
 addEventListener("hashchange", () => { route(); if (!location.hash) mine(); });

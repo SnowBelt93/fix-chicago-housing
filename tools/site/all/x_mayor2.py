@@ -7,7 +7,7 @@ A ballot box | Una urna | 投票箱 | Urna wyborcza
 Who’s running | Quiénes se postulan | 候选人 | Kto kandyduje
 Who’s backing them | Quién los apoya | 谁支持他们 | Kto ich popiera
 Where to vote | Dónde votar | 去哪里投票 | Gdzie głosować
-What’s waiting for the next mayor | Lo que le espera al próximo alcalde | 下任市长面临什么 | Co czeka nowego burmistrza
+What the next mayor will face | Lo que le espera al próximo alcalde | 下任市长面临什么 | Co czeka nowego burmistrza
 gap forecast in the 2028 budget | faltante previsto en el presupuesto de 2028 | 2028年预算的预计缺口 | prognozowana luka w budżecie na 2028 r.
 27 cents | 27 centavos | 27美分 | 27 centów
 saved for every $1 owed in city pensions | ahorrados por cada $1 que se debe en pensiones de la ciudad | 市政府每欠1美元养老金所存的钱 | odłożone na każdego dolara należnych emerytur miejskich
@@ -23,15 +23,15 @@ Last day for regular registration | Último día del registro regular | 常规�
 Early voting opens in every ward | Empieza el voto anticipado en todos los distritos | 各选区开始提前投票 | Rusza wczesne głosowanie w każdym okręgu
 Election Day | Día de las elecciones | 选举日 | Dzień wyborów
 Runoff, if needed | Segunda vuelta, si hace falta | 决选（如需要） | Druga tura, jeśli będzie potrzebna
-In ballot order. Tap a name for their background, record, plans and backers. | En el orden de la boleta. Toca un nombre para ver sus antecedentes, trayectoria, planes y apoyos. | 按选票顺序排列。点击名字，查看其背景、履历、主张和支持者。 | W kolejności z karty do głosowania. Dotknij nazwiska, by zobaczyć życiorys, dorobek, plany i poparcie.
-Compare them | Compáralos | 比较候选人 | Porównaj ich
+In ballot order. Select a name for background, record, plans, endorsements and funding. | En el orden de la boleta. Toca un nombre para ver sus antecedentes, trayectoria, planes y apoyos. | 按选票顺序排列。点击名字，查看其背景、履历、主张和支持者。 | W kolejności z karty do głosowania. Dotknij nazwiska, by zobaczyć życiorys, dorobek, plany i poparcie.
+Compare candidates | Compáralos | 比较候选人 | Porównaj ich
 Two or three people | Dos o tres personas | 比较两三个人 | Dwie lub trzy osoby
 Pick two or three people | Elige dos o tres personas | 选择两三个人 | Wybierz dwie lub trzy osoby
-Pick two people | Elige dos personas | 请选两个人 | Wybierz dwie osoby
+Choose two candidates | Elige dos personas | 请选两个人 | Wybierz dwie osoby
 Pick one more | Elige una más | 再选一人 | Wybierz jeszcze jedną
 All 14 on one issue | Los 14 en un tema | 14人谈同一议题 | Cała czternastka na jeden temat
 Endorsements | Apoyos públicos | 公开支持 | Poparcie
-Everyone who has endorsed | Todos los que han dado su apoyo | 所有公开表态支持的人和团体 | Wszyscy, którzy kogoś poparli
+All endorsements | Todos los que han dado su apoyo | 所有公开表态支持的人和团体 | Wszyscy, którzy kogoś poparli
 Alderpeople, by ward | Concejales, por distrito | 市议员（括号内为选区） | Radni, według okręgów
 Others | Otros | 其他 | Inni
 Groups | Grupos | 团体 | Grupy
@@ -50,8 +50,8 @@ Weekdays 9 a.m. to 6 p.m., Saturday 9 to 5, Sunday 10 to 4 | Lunes a viernes de 
 Feb. 8 to 22 | Del 8 al 22 de febrero | 2月8日至22日 | 8–22 lutego
 Feb. 23, Election Day | 23 de febrero, día de las elecciones | 2月23日，选举日 | 23 lutego, dzień wyborów
 6 a.m. to 7 p.m. | De 6 a. m. a 7 p. m. | 上午6点至晚上7点 | 6–19
-Want to vote sooner? 137 S. State St. and the board’s office at 69 W. Washington St. open Jan. 21. | ¿Quieres votar antes? 137 S. State St. y la oficina de la junta en 69 W. Washington St. abren el 21 de enero. | 想早点投票？137 S. State St. 和选举委员会办公室（69 W. Washington St.）于1月21日开放。 | Chcesz głosować wcześniej? 137 S. State St. i biuro komisji przy 69 W. Washington St. otwierają się 21 stycznia.
-Want to vote sooner? 137 S. State St. and the board’s office at 69 W. Washington St. are open now. | ¿Quieres votar antes? 137 S. State St. y la oficina de la junta en 69 W. Washington St. ya están abiertas. | 想早点投票？137 S. State St. 和选举委员会办公室（69 W. Washington St.）现已开放。 | Chcesz głosować wcześniej? 137 S. State St. i biuro komisji przy 69 W. Washington St. są już otwarte.
+Earlier voting: 137 S. State St. and the board’s office at 69 W. Washington St. open Jan. 21. | ¿Quieres votar antes? 137 S. State St. y la oficina de la junta en 69 W. Washington St. abren el 21 de enero. | 想早点投票？137 S. State St. 和选举委员会办公室（69 W. Washington St.）于1月21日开放。 | Chcesz głosować wcześniej? 137 S. State St. i biuro komisji przy 69 W. Washington St. otwierają się 21 stycznia.
+Earlier voting: 137 S. State St. and the board’s office at 69 W. Washington St. are open now. | ¿Quieres votar antes? 137 S. State St. y la oficina de la junta en 69 W. Washington St. ya están abiertas. | 想早点投票？137 S. State St. 和选举委员会办公室（69 W. Washington St.）现已开放。 | Chcesz głosować wcześniej? 137 S. State St. i biuro komisji przy 69 W. Washington St. są już otwarte.
 Check the hours at the elections board | Consulta los horarios en la junta electoral | 到选举委员会网站查看开放时间 | Sprawdź godziny na stronie komisji wyborczej
 Election Day was Feb. 23. For the April 6 runoff, | La elección fue el 23 de febrero. Para la segunda vuelta del 6 de abril, | 选举日为2月23日。关于4月6日的决选，请 | Wybory odbyły się 23 lutego. O drugiej turze 6 kwietnia
 check the elections board | consulta la junta electoral | 查看选举委员会网站 | dowiesz się na stronie komisji wyborczej
@@ -71,7 +71,7 @@ We couldn’t get your location. Type an address. | No pudimos obtener tu ubicac
 We couldn’t find that street. Try a number and a street name. | No encontramos esa calle. Prueba con un número y el nombre de la calle. | 找不到这条街。请输入门牌号和街名。 | Nie znaleźliśmy tej ulicy. Wpisz numer i nazwę ulicy.
 Want your own polling place? | ¿Buscas tu propio lugar de votación? | 想找你所属的投票站？ | Szukasz swojego lokalu wyborczego?
 On Election Day you can also vote at the one assigned to your address. Only the elections board can tell you which it is. | El día de las elecciones también puedes votar en el que corresponde a tu dirección. Solo la junta electoral puede decirte cuál es. | 选举日当天，你也可以在按地址分配的投票站投票。只有选举委员会能告诉你是哪一个。 | W dniu wyborów możesz też głosować w lokalu przypisanym do twojego adresu. Tylko komisja wyborcza może ci powiedzieć, który to lokal.
-Look it up at the board | Consúltalo en la junta | 到选举委员会网站查询 | Sprawdź na stronie komisji
+Check with the elections board | Consúltalo en la junta | 到选举委员会网站查询 | Sprawdź na stronie komisji
 Register to vote | Regístrate para votar | 登记投票 | Zarejestruj się do głosowania
 Chicago Board of Elections | Junta Electoral de Chicago | 芝加哥选举委员会 | komisji wyborczej (Chicago Board of Elections)
 Candidates are in the order the elections board put them on the ballot. Plans come from their own sites, interviews and questionnaires. Backgrounds come from their sites and news profiles, and we leave out family, age and health. | Los candidatos van en el orden que la junta electoral les dio en la boleta. Los planes vienen de sus propios sitios, entrevistas y cuestionarios. Los antecedentes vienen de sus sitios y de perfiles de prensa; no incluimos familia, edad ni salud. | 候选人按选举委员会排定的选票顺序排列。主张来自其网站、采访和问卷。背景来自其网站和新闻报道；我们不列家庭、年龄和健康信息。 | Kandydaci są w kolejności ustalonej na karcie przez komisję wyborczą. Plany pochodzą z ich stron, wywiadów i ankiet. Życiorysy pochodzą z ich stron i artykułów prasowych; pomijamy rodzinę, wiek i zdrowie.
@@ -116,9 +116,9 @@ An elected board runs the public schools starting in January 2027. The mayor sti
 City law limits when Chicago police can help federal agents with immigration arrests. The Council can change it. | La ley de la ciudad limita cuándo la policía de Chicago puede ayudar a agentes federales en arrestos migratorios. El Concejo puede cambiarla. | 市法律限制芝加哥警察协助联邦人员进行移民逮捕的情形。市议会可以修改该法。 | Prawo miejskie ogranicza, kiedy policja w Chicago może pomagać agentom federalnym przy zatrzymaniach imigracyjnych. Rada może je zmienić.
 The mayor and Council set the city’s minimum wage, business taxes, licenses and fees. | El alcalde y el Concejo fijan el salario mínimo de la ciudad, los impuestos a negocios, las licencias y las tarifas. | 市长和市议会决定全市最低工资、商业税、执照和费用。 | Burmistrz i Rada ustalają płacę minimalną w mieście, podatki od firm, licencje i opłaty.
 The city owns the water system and signs the agreement with the electric company. | La ciudad es dueña del sistema de agua y firma el acuerdo con la compañía eléctrica. | 市政府拥有供水系统，并与电力公司签订协议。 | Miasto jest właścicielem wodociągów i podpisuje umowę z firmą energetyczną.
-Try rezoning the city yourself | Prueba a rezonificar la ciudad | 亲自试试重新分区 | Spróbuj zmienić strefy w mieście
-Try closing the gap yourself | Intenta cerrar el faltante | 亲自试试填补缺口 | Spróbuj zamknąć lukę
-See what paying sooner does | Mira qué pasa si se paga antes | 看看提前付款的效果 | Zobacz, co daje wcześniejsza spłata
+Open the housing simulator | Prueba a rezonificar la ciudad | 亲自试试重新分区 | Spróbuj zmienić strefy w mieście
+Open the budget simulator | Intenta cerrar el faltante | 亲自试试填补缺口 | Spróbuj zamknąć lukę
+Open the pensions simulator | Mira qué pasa si se paga antes | 看看提前付款的效果 | Zobacz, co daje wcześniejsza spłata
 Draw your own line | Dibuja tu propia línea | 画出你自己的线路 | Narysuj własną linię
 Compare the candidates for mayor › | Compara a los candidatos a la alcaldía › | 比较市长候选人 › | Porównaj kandydatów na burmistrza ›
 Background, record, plans and backers of all 14 | Antecedentes, trayectoria, planes y apoyos de los 14 | 14人的背景、履历、主张和支持者 | Życiorysy, dorobek, plany i poparcie całej czternastki

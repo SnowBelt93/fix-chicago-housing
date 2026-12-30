@@ -83,7 +83,7 @@ HTML = f'''<!doctype html>
 <body class="pg st sp">
 {header}
 <main class="sc-main">
-<section class="gs" id="guess"><div class="gt"><p class="sc-trail"><a href="/">Home</a> › <a href="/stories/">Stories</a></p><h1>{T}</h1>
+<section class="gs" id="guess"><div class="gt"><p class="sc-trail"><a href="/">Home</a> › <a href="/stories/">Our analysis</a></p><h1>{T}</h1>
 <p class="sc-lede">Hundreds of Chicago’s new apartment buildings came with a shop on the ground floor. We checked {N} of them. {len(none)} have no business today.</p></div>
 <div class="gp"><img class="on" src="/shape/art/stories/shops_guess.webp" width="1538" height="851" alt="Two identical apartment buildings with ground-floor shops. Cars pass one. People walk by the other."><img id="now" src="/shape/art/stories/shops_now.webp" width="1538" height="851" alt=""></div>
 <div class="gq" id="gq"><h2>You’re opening a shop. Which building do you want?</h2><div class="gb"><button type="button" data-g="cars"><b>The one on the busy street</b><span>More cars go by every day</span></button><button type="button" data-g="people"><b>The one with people around</b><span>More neighbors and workers nearby</span></button></div></div>
@@ -99,7 +99,7 @@ HTML = f'''<!doctype html>
 <div class="zb" role="img" aria-label="{'; '.join(f'{n} {t}' for n, t, _ in bar)}">{''.join(f'<i class="{c}" style="flex:{n}"></i>' for n, t, c in bar)}</div><ul class="zl">{''.join(f'<li class="{c}"><b>{n}</b><span>{t}</span></li>' for n, t, c in bar)}</ul>
 <p class="ex">The rule is loosening. Since 2025, owners can ask to turn an empty shop into a home <a href="https://www.chicagocityscape.com/blog/the-zoning-codes-two-new-ways-to-convert-retail-to-residential-8623e66b31">without a public hearing</a>. In October, the Metropolitan Planning Council said the shop <a href="https://metroplanning.org/wp-content/uploads/2026/10/mpc-ZoningAssessment-Report2026.pdf">should be optional near transit</a>.</p></section>
 
-<section class="ch fd" id="find" aria-labelledby="h4c"><div><h2 id="h4c">How’s your neighborhood doing?</h2>
+<section class="ch fd" id="find" aria-labelledby="h4c"><div><h2 id="h4c">Results by neighborhood</h2>
 <select id="hood" aria-label="Neighborhood"><option value="">All of Chicago</option>{opts}</select><p class="fs" id="fs"></p><ul class="fl" id="fl"></ul><p class="go"><a class="sc-btn primary" href="/lot/">See what your block requires</a></p></div><div><div class="fm"><canvas id="map" role="img" aria-label="Map of the buildings. The list beside it says the same."></canvas></div><ul class="sc-ky" style="margin-top:12px"><li><i class="dot" style="--k:#e4002b" aria-hidden="true"></i><span>No business today</span></li><li><i class="dot" style="--k:#6f9ad0" aria-hidden="true"></i><span>Business open</span></li><li><i class="line" style="--k:#c9d1d8" aria-hidden="true"></i><span>Expressway</span></li><li><i class="line" style="--k:#a9cfe6" aria-hidden="true"></i><span>River</span></li></ul></div></section>
 
 <a class="ns" href="/stories/approved/"><span>Next story</span><b>The City Council said yes. Then what?</b></a>
@@ -108,7 +108,7 @@ HTML = f'''<!doctype html>
 <details><summary>Shops with no business, by cars and by people</summary><div class="nb">{table(['', 'Shops', 'No business', 'Share'], [[f'<b>Cars: {l}</b>', q[1], q[0], f'{q[2]}%'] for l, q in zip(('quietest quarter', 'second', 'third', 'busiest quarter'), qc)] + [[f'<b>People: {l}</b>', q[1], q[0], f'{q[2]}%'] for l, q in zip(('fewest', 'second', 'third', 'most'), qp)])}</div></details>
 <details><summary>By neighborhood</summary><div class="nb">{table(['Neighborhood', 'Shops', 'No business'], [[k, *v] for k, v in sorted(A.items(), key=lambda t: -t[1][0])])}</div></details>
 <details><summary>Every building</summary><div class="nb"><p class="fine">{N} rows: address, permit date, homes, traffic, people nearby and what we found.</p><a class="sc-btn csv" href="shops.csv" download>Download as CSV</a></div></details>
-<details><summary>How we count, and sources</summary><div class="nb hc"><ol>
+<details><summary>Methodology and sources</summary><div class="nb hc"><ol>
 <li><b>The buildings.</b> New-construction permits from 2014 through 2023 that name both homes and a shop, store, restaurant or commercial space, for buildings the city lists as finished. We checked them against Cook County’s 2022 building outlines and left out one that was never built.</li>
 <li><b>A business is open.</b> An active city business license at the address, inside the building’s outline or around its corner, or a business shown there on OpenStreetMap. Licenses for home businesses and upstairs units don’t count.</li>
 <li><b>No business today.</b> None of those as of December 2026. {len(never)} of the {len(none)} never had one that we could find. Some offices, clinics and nonprofits need no city license, so a few of these spaces may be in use. We checked every one a second time and moved the ones we could see were open.</li>

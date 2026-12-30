@@ -93,7 +93,7 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 <body>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/" aria-current="page">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants">Your address</a><a href="/progress/" data-s="Housing, getting around, city money">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans">Tools</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main class="sc-main sc-rail">
@@ -102,7 +102,7 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
     <img class="sc-pgart" src="/shape/art/news.webp" width="1206" height="545" alt="" decoding="async"></div>
   <div class="filters sc-side" id="chips"></div>
   <div class="sc-body" style="display:block"><div id="list"><p class="empty">Loading…</p></div>
-  <details class="srcd"><summary>Where these stories come from</summary><p class="fine" id="srcs"></p></details></div>
+  <details class="srcd"><summary>News sources</summary><p class="fine" id="srcs"></p></details></div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script src="/shape/newsart.js"></script>
@@ -139,7 +139,7 @@ function big(items){
 let bigAll = false;
 function bigCard(B){
   const i = B.L.find(x => x.i) || B.L[0], n = B.L.length, li = x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(x.t)}</a><span><b translate="no">${esc(x.s)}</b> ${scFmt.date(new Date(x.d.replace("Z", ":00Z")), {year:false})}</span></li>`;
-  return `<section class="bigs"><div class="ph">${pic(i)}</div><div class="tx"><p class="bk">The biggest story this week</p><h2>${B.name}</h2><ul>${(bigAll ? B.L : B.L.slice(0, 4)).map(li).join("")}</ul><div class="bgo"><a class="sc-btn primary" href="${B.u}">${B.go}</a>${n > 4 ? `<button type="button" class="sc-btn" id="bAll">${bigAll ? "Show fewer" : "All " + n + " stories"}</button>` : ""}</div></div></section>`;
+  return `<section class="bigs"><div class="ph">${pic(i)}</div><div class="tx"><p class="bk">Top story this week</p><h2>${B.name}</h2><ul>${(bigAll ? B.L : B.L.slice(0, 4)).map(li).join("")}</ul><div class="bgo"><a class="sc-btn primary" href="${B.u}">${B.go}</a>${n > 4 ? `<button type="button" class="sc-btn" id="bAll">${bigAll ? "Show fewer" : "All " + n + " stories"}</button>` : ""}</div></div></section>`;
 }
 function render(){
   const items = D.items.filter(i => (topic === "all" || (topic === "ward" ? (i.w || []).includes(myWard) : i.g.includes(topic))) && (!src || i.s === src) && (!q || (i.t + " " + i.s).toLowerCase().includes(q)) && (!since || i.d > since));
@@ -177,8 +177,11 @@ function chips(){
   $("src").onchange = e => { src = e.target.value; chips(); render(); };
   $("q").value = q; $("q").oninput = e => { q = e.target.value.toLowerCase(); render(); };
 }
+/* /news/#budget opens on that topic, /news/#q=mayoral on that search (links from the pages on each subject) */
+function fromHash(){ const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith("q=")){ q = h.slice(2).toLowerCase(); topic = "all"; } else if (TOP.some(([k]) => k === h)) topic = h; else return false; shown = 10; return true; }
+addEventListener("hashchange", () => { if (D && fromHash()){ chips(); render(); } });
 fetch("data/news.json").then(r => r.json()).then(d => {
-  D = d; chips(); render();
+  D = d; fromHash(); chips(); render();
   const ok = Object.entries(d.sources).filter(([, n]) => n >= 0).map(([s]) => s);
   $("srcs").innerHTML = `From the public feeds of ${ok.join(", ")}. We check them through the day, and stories stay for about six weeks. They’re picked by keywords, so a few misses get through. <a href="/news/feed.xml">RSS feed</a>`;
   try { localStorage.setItem("sc-news-seen", d.updated); } catch (e){}

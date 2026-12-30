@@ -1,4 +1,4 @@
-/* What people picked: the choices that turn up most in the plans, drawn above the plans themselves on /plans/. */
+/* Most common choices: the choices that turn up most in the plans, drawn above the plans themselves on /plans/. */
 (() => {
 const MORE = '<details class="srcf pmore"><summary>Everything people picked</summary>';
 const S = window.SCPlans, $ = id => document.getElementById(id), esc = S.esc, fmt = S.fmt;
@@ -159,6 +159,6 @@ window.SCPicked = {async draw(k){
   got = got || Promise.all([fetch("/api/community").then(r => r.ok ? r.json() : null).catch(() => null), S.geo(), Promise.all(["levers", "levers-2027"].map(f => fetch("/budget/data/" + f + ".json").then(r => r.json()).catch(() => null)))]);
   [D, G, LVS] = await got; if (kind !== k) return;
   let h = ""; try { h = D ? ({housing, transit, budget, pensions})[k]() : ""; } catch (e) { console.error(e); }
-  host.hidden = !h; host.innerHTML = h ? '<h2>What people picked</h2>' + h : ""; if (h && k === "housing") wireHousing();
+  host.hidden = !h; host.innerHTML = h ? '<h2>Most common choices</h2>' + h : ""; if (h && k === "housing") wireHousing();
 }};
 })();

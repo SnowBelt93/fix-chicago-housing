@@ -498,7 +498,7 @@ dialog.sumdlg::backdrop{background:rgba(20,24,30,.35)}
 <div id="loading" data-noload><div class="sc-loading" role="status"><picture><source srcset="/shape/art/motion/train_still.png" media="(prefers-reduced-motion: reduce)"><img src="/shape/art/motion/train.webp" alt="" width="280" height="130"></picture><span>Loading Chicago’s transit…</span></div></div>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="../" aria-label="Shape Chicago home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/" aria-current="page">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants">Your address</a><a href="/progress/" data-s="Housing, getting around, city money">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans" aria-current="page">Tools</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago, CTA or Metra.</span><button class="sc-btn" id="srcBtn" type="button">Sources</button><button class="sc-btn sc-share" id="share" type="button">Share</button></div>
 </header>
 <section class="sc-bar" id="tbar" aria-live="polite"></section>
@@ -526,21 +526,21 @@ dialog.sumdlg::backdrop{background:rgba(20,24,30,.35)}
         <div id="freshBox"></div>
       </div>
       <div class="tpane" data-t="prop" hidden>
-        <p class="tlede">Lines CTA, Metra and the regional plan have actually studied. Switch on as many as you like.</p>
+        <p class="tlede">Projects studied by CTA, Metra and the regional plan. Select any number.</p>
         <div class="gcards" id="groupCards"></div>
       </div>
       <div class="tpane" data-t="tools" hidden>
         <div class="tcards">
           <button type="button" class="tcard" id="tripCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l5-4 5 4v7H3zM8 18v-4"/><path d="M15 21h6V8h-6M18 12v0M18 16v0"/></svg></span><span class="tt"><b>Fix my commute</b><span>Enter home and work. See which project would help you most.</span></span></button>
-          <button type="button" class="tcard" id="saveCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="tt"><b>Who gets a faster trip</b><span>Light up the neighborhoods your plan helps</span></span></button>
-          <button type="button" class="tcard" id="laneCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20M19 2v20"/><path d="M12 3v3M12 10v4M12 18v3"/></svg></span><span class="tt"><b>Bus lanes</b><span>Give buses their own lane on a street and see how much faster they get</span></span></button>
-          <button type="button" class="tcard" id="cleanCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="tt"><b>Cleaner transit</b><span>Switch buses and trains to electric, and clean up the grid</span></span></button>
+          <button type="button" class="tcard" id="saveCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="tt"><b>Who gets a faster trip</b><span>See which neighborhoods your plan helps</span></span></button>
+          <button type="button" class="tcard" id="laneCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20M19 2v20"/><path d="M12 3v3M12 10v4M12 18v3"/></svg></span><span class="tt"><b>Bus lanes</b><span>Add a bus lane to a street and see the time saved</span></span></button>
+          <button type="button" class="tcard" id="cleanCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="tt"><b>Cleaner transit</b><span>Convert buses and trains to electric power</span></span></button>
         </div>
       </div>
       <div class="tpane" data-t="learn" hidden>
         <div class="tcards">
-          <button type="button" class="tcard" id="fundCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span class="tt"><b>Who pays, and when</b><span>What your plan costs each level of government, and when lines could open</span></span></button>
-          <button type="button" class="tcard" id="nitaCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17V7h12v10M9 21l-2-4M15 21l2-4M9 11h6"/></svg></span><span class="tt"><b>NITA</b><span>The new regional transit agency, and the cuts it stopped</span></span></button>
+          <button type="button" class="tcard" id="fundCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span class="tt"><b>Funding and timeline</b><span>Cost to each level of government, and possible opening dates</span></span></button>
+          <button type="button" class="tcard" id="nitaCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17V7h12v10M9 21l-2-4M15 21l2-4M9 11h6"/></svg></span><span class="tt"><b>NITA</b><span>The new regional transit agency and the service cuts it prevented</span></span></button>
         </div>
         <span class="sec">The basics</span>
         <div class="basics">
@@ -550,7 +550,7 @@ dialog.sumdlg::backdrop{background:rgba(20,24,30,.35)}
           <a href="../learn/#riders"><b>How this tool estimates riders</b><span>And why new lines mostly move riders around</span></a>
         </div>
       </div>
-      <p class="fan2">A fan-made planning tool. Not affiliated with the City of Chicago, CTA or Metra.</p>
+      <p class="fan2">An independent planning tool. Not affiliated with the City of Chicago, CTA or Metra.</p>
     </div>
   </section>
   <!-- share and save -->
@@ -565,7 +565,7 @@ dialog.sumdlg::backdrop{background:rgba(20,24,30,.35)}
         <button type="button" class="tcard" id="sumCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 13h7M9 17h7"/></svg></span><span class="tt"><b>One-page summary</b><span>A map and the key numbers, to print or save as a PDF</span></span></button>
         <button type="button" class="tcard" id="cmpCard"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></span><span class="tt"><b>Compare plans</b><span>Save versions of your plan and put two side by side</span></span></button>
       </div>
-      <div class="nbshare"><span class="sec">Post it to Plans people made</span><div id="nbBox"></div><a href="/plans/?sim=transit">See the transit plans people posted</a></div>
+      <div class="nbshare"><span class="sec">Post it to Community plans</span><div id="nbBox"></div><a href="/plans/?sim=transit">See the transit plans people posted</a></div>
     </div>
   </section>
   <!-- a group of proposals -->
@@ -589,7 +589,7 @@ dialog.sumdlg::backdrop{background:rgba(20,24,30,.35)}
     <div class="vhead">
       <button class="navback" type="button" id="nitaBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
       <h1>NITA</h1>
-      <p>The new regional transit agency, and the cuts it stopped.</p>
+      <p>The new regional transit agency and the service cuts it prevented.</p>
     </div>
     <div class="vbody"><div class="cleanbox nita" id="nitaBox"></div></div>
   </section>
@@ -623,7 +623,7 @@ dialog.sumdlg::backdrop{background:rgba(20,24,30,.35)}
   <section class="view" id="vFund">
     <div class="vhead">
       <button class="navback" type="button" id="fundBack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
-      <h1>Who pays, and when</h1>
+      <h1>Funding and timeline</h1>
       
     </div>
     <div class="vbody" id="fundBody"></div>

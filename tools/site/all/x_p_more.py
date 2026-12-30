@@ -5,7 +5,7 @@ T = {
 }
 R = [
     P('Rides: federal monthly count through Sept. 2026, checked every morning · yearly totals through 2025 · projects as of June to Aug. 2026 · checked Nov. 9, 2026', 'Viajes: conteo mensual federal hasta @1, revisado cada mañana · totales anuales hasta #2 · proyectos de junio a @3 · revisado el @4', '乘车人次：联邦月度统计截至 @1，每天早上检查 · 年度总数截至 #2 年 · 项目信息为 6 月至 @3 · 核查于 @4', 'Przejazdy: federalne dane miesięczne do @1, sprawdzane co rano · sumy roczne do #2 · projekty od czerwca do @3 · sprawdzono @4'),
-    P('of $75M in ward street money committed by Sept. 30, 2026', 'de los #1 de dinero de calles de distrito comprometidos hasta el @2', '（#1 选区街道资金中截至 @2 已承诺的部分）', 'z #1 pieniędzy ulicznych okręgów rozdysponowano do @2'),
+    P('of $75M in ward street funding committed by Sept. 30, 2026', 'de los #1 de dinero de calles de distrito comprometidos hasta el @2', '（#1 选区街道资金中截至 @2 已承诺的部分）', 'z #1 pieniędzy ulicznych okręgów rozdysponowano do @2'),
     P('8,900 needed by now', '#1 necesarias hasta ahora', '目前需要 #1 套', '#1 potrzebnych do tej pory'),
     P('of 2025’s zoning changes for new homes had a building permit within a year', 'de los cambios de zonificación de #1 para viviendas nuevas tuvo permiso de construcción en un año', '#1 年的新建住房分区变更在一年内获得了建筑许可', 'zmian strefowania z #1 dla nowych mieszkań dostało pozwolenie budowlane w ciągu roku'),
     P('The highest since 2021', 'La más alta desde #1', '#1 年以来最高', 'Najwięcej od #1'),

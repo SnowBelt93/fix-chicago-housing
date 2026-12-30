@@ -11,16 +11,16 @@ Dec. 10–14, 2026 | Del 10 al 14 de diciembre de 2026 | 2026年12月10–14日 
 Sept. 13–23, 2026 | Del 13 al 23 de septiembre de 2026 | 2026年9月13–23日 | 13–23 września 2026 r.
 <1% | <1% | <1% | <1%
 Pick a poll | Elige una encuesta | 选择一项民调 | Wybierz sondaż
-Nobody is near the 50% it takes to win outright. | Nadie se acerca al 50% que hace falta para ganar en la primera vuelta. | 没有人接近直接胜选所需的50%。 | Nikt nie zbliża się do 50% potrzebnych do wygranej w pierwszej turze.
+No candidate is near the 50% needed to win outright. | Nadie se acerca al 50% que hace falta para ganar en la primera vuelta. | 没有人接近直接胜选所需的50%。 | Nikt nie zbliża się do 50% potrzebnych do wygranej w pierwszej turze.
 Which choice | Qué opción | 哪个选择 | Który wybór
 First choice | Primera opción | 首选 | Pierwszy wybór
 Second choice | Segunda opción | 第二选择 | Drugi wybór
 50% wins outright | Con 50% se gana directo | 过50%直接胜选 | 50% daje wygraną
 Not sure | No saben | 不确定 | Niezdecydowani
 The lighter part is the margin of error. The real number could be anywhere in it. | La parte más clara es el margen de error. La cifra real podría estar en cualquier punto de ella. | 浅色部分是误差范围，真实数字可能落在其中任何位置。 | Jaśniejsza część to margines błędu. Prawdziwa liczba może leżeć w dowolnym jej miejscu.
-Who ran it | Quién la hizo | 执行机构 | Kto przeprowadził
-Who paid | Quién la pagó | 出资方 | Kto zapłacił
-Who was asked | A quién se preguntó | 调查对象 | Kogo pytano
+Pollster | Quién la hizo | 执行机构 | Kto przeprowadził
+Sponsor | Quién la pagó | 出资方 | Kto zapłacił
+Sample | A quién se preguntó | 调查对象 | Kogo pytano
 When | Cuándo | 时间 | Kiedy
 Margin of error | Margen de error | 误差范围 | Margines błędu
 NORC, a University of Chicago research group | NORC, un grupo de investigación de la Universidad de Chicago | NORC，芝加哥大学的研究机构 | NORC, ośrodek badawczy przy University of Chicago
@@ -33,7 +33,7 @@ We couldn’t find it. It’s usually 4 to 5 points for a poll this size. | No l
 About 4 points for all 1,108 adults asked. Not given for voters alone. | Unos 4 puntos para los 1,108 adultos encuestados. No se publicó solo para votantes. | 全部1,108名受访成年人约4个百分点，未单独公布选民部分的数字。 | Około 4 punktów dla wszystkich 1108 pytanych dorosłych. Dla samych wyborców nie podano.
 How much should you trust a poll? | ¿Cuánto confiar en una encuesta? | 民调有多可信？ | Na ile ufać sondażom?
 Polls this early can miss. At this point in the 2023 race, one had Brandon Johnson at 3%. He won. | Las encuestas tan tempranas pueden fallar. A estas alturas de la contienda de 2023, una le daba 3% a Brandon Johnson. Ganó. | 这么早的民调可能不准。2023年选举同一时期，有一项民调显示布兰登·约翰逊只有3%的支持率，而他最终胜选。 | Tak wczesne sondaże bywają mylne. Na tym etapie wyścigu w 2023 r. jeden dawał Brandonowi Johnsonowi 3%. Wygrał.
-Polls we left out | Encuestas que no incluimos | 未收录的民调 | Sondaże, które pominęliśmy
+Polls not included | Encuestas que no incluimos | 未收录的民调 | Sondaże, które pominęliśmy
 M3 Strategies asked 475 public employees, not voters across the city. | M3 Strategies preguntó a 475 empleados públicos, no a votantes de toda la ciudad. | M3 Strategies调查的是475名公职人员，而不是全市选民。 | M3 Strategies pytało 475 pracowników publicznych, a nie wyborców z całego miasta.
 NORC asked 1,194 adults how they feel about the candidates, not whom they’d pick. | NORC preguntó a 1,194 adultos qué opinan de los candidatos, no a quién elegirían. | NORC询问1,194名成年人对候选人的看法，而没有问会选谁。 | NORC pytał 1194 dorosłych, co sądzą o kandydatach, a nie kogo by wybrali.
 Suffolk University and the Tribune asked 500 adults the same kind of question. | La Universidad de Suffolk y el Tribune hicieron a 500 adultos el mismo tipo de pregunta. | 萨福克大学与《论坛报》向500名成年人提出了同类问题。 | Suffolk University i „Tribune” zadały 500 dorosłym podobne pytanie.
@@ -61,14 +61,14 @@ Five invited | Cinco invitados | 邀请五人 | Pięcioro zaproszonych
 All candidates | Todos los candidatos | 全体候选人 | Wszyscy kandydaci
 Tomorrow | Mañana | 明天 | Jutro
 Nine candidates on schools, crime, housing and more | Nueve candidatos hablan de escuelas, crimen, vivienda y más | 九位候选人谈学校、治安、住房等议题 | Dziewięcioro kandydatów o szkołach, przestępczości, mieszkaniach i nie tylko
-See what’s been spent | Ver en qué se ha gastado | 查看支出情况 | Zobacz wydatki
+See spending | Ver en qué se ha gastado | 查看支出情况 | Zobacz wydatki
 The polls are the ones that asked Chicago voters whom they’d pick for mayor since people began running. Percentages are rounded. We work out the margin for each number from the one the pollster published, which is for a number near 50%. | Las encuestas son las que preguntaron a votantes de Chicago a quién elegirían para la alcaldía desde que empezó la contienda. Los porcentajes están redondeados. Calculamos el margen de cada cifra a partir del que publicó la encuestadora, que es para una cifra cercana al 50%. | 所列民调均为竞选开始后询问芝加哥选民会选谁当市长的调查。百分比已四舍五入。每个数字的误差范围由我们根据民调机构公布的误差推算，公布值适用于接近50%的数字。 | Pokazujemy sondaże, w których od początku kampanii pytano wyborców z Chicago, kogo wybraliby na burmistrza. Procenty są zaokrąglone. Margines dla każdej liczby wyliczamy z podanego przez ośrodek, który dotyczy wyniku bliskiego 50%.
 Money left | Dinero restante | 剩余资金 | Pozostałe pieniądze
 In the latest poll that asked about all 14 | En la última encuesta que preguntó por los 14 | 最近一次涵盖全部14人的民调 | W najnowszym sondażu o całej 14
 See the polls | Ver las encuestas | 查看民调 | Zobacz sondaże
 › Debates | › Debates | › 辩论 | › Debaty
 Debates and forums | Debates y foros | 辩论与论坛 | Debaty i spotkania
-When to watch, and what they’ve said so far. | Cuándo verlos y qué han dicho hasta ahora. | 何时观看，以及他们至今说过什么。 | Kiedy oglądać i co dotąd powiedzieli.
+Upcoming events, and what candidates have said at past ones. | Cuándo verlos y qué han dicho hasta ahora. | 何时观看，以及他们至今说过什么。 | Kiedy oglądać i co dotąd powiedzieli.
 Five speakers on a stage in front of an audience | Cinco oradores en un escenario frente al público | 五位发言人站在台上，面对观众 | Pięcioro mówców na scenie przed publicznością
 Coming up | Próximos | 即将举行 | Wkrótce
 Thurs. | Jue. | 周四 | czw.
@@ -111,20 +111,20 @@ Two mayors, Emanuel and Lightfoot, gave him city jobs. | Dos alcaldes, Emanuel y
 He spent 20 years on the City Council. | Pasó 20 años en el Concejo Municipal. | 他曾任市议员20年。 | Przez 20 lat był radnym.
 was at a town hall on the budget. | ~ estaba en una reunión pública sobre el presupuesto. | 当时在参加预算市民会议。 | ~ był na spotkaniu z mieszkańcami o budżecie.
 wasn’t there either. | ~ tampoco estuvo. | 也没有出席。 | ~ też nie przyszedł.
-What we haven’t heard yet | Lo que aún no hemos oído | 我们还没听到的 | Czego jeszcze nie usłyszeliśmy
+Issues without a stated position | Lo que aún no hemos oído | 我们还没听到的 | Czego jeszcze nie usłyszeliśmy
 We couldn’t find a breakdown for the other 12. | No encontramos un desglose de los otros 12. | 我们没有找到其余12人的支出明细。 | Nie znaleźliśmy podziału wydatków pozostałych 12 osób.
 We read their sites, interviews and questionnaires through Dec. 26. Tap an issue for what the others said. | Leímos sus sitios, entrevistas y cuestionarios hasta el 26 de diciembre. Toca un tema para ver qué dijeron los demás. | 我们查阅了截至12月26日的网站、采访和问卷。点击议题，查看其他人的说法。 | Przeczytaliśmy ich strony, wywiady i ankiety do 26 grudnia. Dotknij tematu, aby zobaczyć, co powiedzieli pozostali.
-Dates, times and guests come from each host’s own page, last read Dec. 26, 2026. Plans change, so check before you go. | Las fechas, horas e invitados vienen de la página de cada organizador, leída el 26 de diciembre de 2026. Los planes cambian, así que confirma antes de ir. | 日期、时间和嘉宾来自各主办方的页面，最后查阅于2026年12月26日。安排可能变动，出发前请确认。 | Daty, godziny i goście pochodzą ze stron organizatorów, odczytanych 26 grudnia 2026 r. Plany się zmieniają, więc sprawdź przed wyjściem.
+Dates, times and guests come from each host’s own page, last read Dec. 26, 2026. Confirm details with the host before attending. | Las fechas, horas e invitados vienen de la página de cada organizador, leída el 26 de diciembre de 2026. Los planes cambian, así que confirma antes de ir. | 日期、时间和嘉宾来自各主办方的页面，最后查阅于2026年12月26日。安排可能变动，出发前请确认。 | Daty, godziny i goście pochodzą ze stron organizatorów, odczytanych 26 grudnia 2026 r. Plany się zmieniają, więc sprawdź przed wyjściem.
 What people said comes from news reports, in our words. We’ll add each debate after it happens. We don’t say who won. | Lo que dijeron viene de las noticias, con nuestras palabras. Agregaremos cada debate después de que ocurra. No decimos quién ganó. | 发言内容来自新闻报道，由我们转述。每场辩论结束后会补充进来。我们不评判胜负。 | Wypowiedzi pochodzą z mediów i są podane naszymi słowami. Każdą debatę dodamy po jej zakończeniu. Nie piszemy, kto wygrał.
-Who gave to each campaign, and what’s been spent. | Quién dio a cada campaña y cuánto se ha gastado. | 谁捐给了各个竞选团队，以及花了多少。 | Kto wpłacił na każdą kampanię i ile wydano.
+Donors to each campaign, and how the money has been spent. | Quién dio a cada campaña y cuánto se ha gastado. | 谁捐给了各个竞选团队，以及花了多少。 | Kto wpłacił na każdą kampanię i ile wydano.
 Campaign money | Dinero de campaña | 竞选资金 | Pieniądze kampanii
 What’s been spent | Lo que se ha gastado | 支出情况 | Ile wydano
 What to show | Qué mostrar | 显示内容 | Co pokazać
 Spent so far | Gastado hasta ahora | 已支出 | Dotychczas wydane
 Owed | Deudas | 欠款 | Długi
-What it bought | En qué se gastó | 钱花在哪里 | Na co poszły
+How it was spent | En qué se gastó | 钱花在哪里 | Na co poszły
 spent $5.7 million from July to September, mostly on TV ads | ~ gastó $5.7 millones de julio a septiembre, sobre todo en anuncios de TV | 7月至9月花了570万美元，主要用于电视广告 | ~: 5,7 mln dol. wydane od lipca do września, głównie na reklamy w telewizji
-spent most of his in those months on consultants for his ground game, the people who meet voters in person. About $25,000 went to online ads and video | ~ gastó en esos meses la mayor parte en asesores para su trabajo de calle, la gente que habla con los votantes en persona. Unos $25,000 fueron a anuncios y videos en línea | 同期的大部分支出用于基层动员顾问，即当面接触选民的团队；约2.5万美元用于网络广告和视频 | ~ wydał w tych miesiącach większość na doradców od pracy w terenie, czyli ludzi, którzy spotykają się z wyborcami. Około 25 000 dol. poszło na reklamy i filmy w internecie
+spent most of his in those months on consultants for his field campaign, which contacts voters in person. About $25,000 went to online ads and video | ~ gastó en esos meses la mayor parte en asesores para su trabajo de calle, la gente que habla con los votantes en persona. Unos $25,000 fueron a anuncios y videos en línea | 同期的大部分支出用于基层动员顾问，即当面接触选民的团队；约2.5万美元用于网络广告和视频 | ~ wydał w tych miesiącach większość na doradców od pracy w terenie, czyli ludzi, którzy spotykają się z wyborcami. Około 25 000 dol. poszło na reklamy i filmy w internecie
 Outside groups | Grupos externos | 外部团体 | Grupy zewnętrzne
 . We found nothing for or against anyone else. | . No encontramos nada a favor ni en contra de nadie más. | 。没有发现支持或反对其他人的支出。 | . Nie znaleźliśmy wydatków za nikim innym ani przeciw nikomu innemu.
 We couldn’t find a breakdown for the other 12. The next reports are due Jan. 15. | No encontramos un desglose de los otros 12. Los próximos informes deben entregarse el 15 de enero. | 我们没有找到其余12人的支出明细。下一批报告应于1月15日提交。 | Nie znaleźliśmy podziału wydatków pozostałych 12 osób. Następne sprawozdania mają termin 15 stycznia.

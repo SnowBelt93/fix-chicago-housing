@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.min.js"}}</script>
-<link rel="stylesheet" href="/shape/shape.css">
-<script src="/shape/shape.js" defer></script>
+<link rel="stylesheet" href="/shape/shape.css"><link rel="stylesheet" href="/shape/hub.css">
+<script src="/shape/shape.js" defer></script><script src="/shape/topics.js" defer></script>
 <style>
 html,body{margin:0;font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 .stage{position:relative;height:100vh;height:100svh;min-height:600px;padding-top:var(--sc-head);box-sizing:border-box;overflow:hidden;background:var(--sc-map);display:block}
@@ -173,14 +173,14 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
 <body>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/" aria-current="page">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants">Your address</a><a href="/progress/" data-s="Housing, getting around, city money">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans" aria-current="page">Tools</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago or the Chicago Bears.</span></div>
 </header>
 <main class="stage" id="stage">
   <div id="map" role="application" aria-label="Map of the stadium sites"></div>
   <section class="btop" aria-label="What matters to you">
     <h1>Where Should the Bears Play?</h1>
-    <p>What matters most? Pick up to three.</p>
+    <p>What matters most to you? Choose up to three.</p>
     <div class="wants" id="wants" role="group" aria-label="What matters most"></div>
   </section>
   <button class="allb" type="button" id="allBtn" hidden>All sites</button>
@@ -189,13 +189,14 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
   <button class="nudge l" type="button" id="nuL" aria-label="Earlier sites" hidden><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></button>
   <button class="nudge r" type="button" id="nuR" aria-label="More sites"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></button>
   <aside class="sheet" id="sheet" aria-label="Stadium site" hidden></aside>
-  <button class="peek" type="button" id="peek">Votes, and what a stadium does for a city <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+  <button class="peek" type="button" id="peek">Votes and economic effects <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
 </main>
 <div class="rest" id="rest">
-  <section class="rc" id="voteCard"><h2>Compare them, then vote</h2><p id="voteTot">One vote per person a day.</p><div class="tw"><table class="cmp" id="cmp"></table></div><button class="sc-btn" type="button" id="heatBtn" aria-pressed="false">Show where people dropped their own pins</button></section>
+  <section class="rc" id="voteCard"><h2>Compare and vote</h2><p id="voteTot">One vote per person a day.</p><div class="tw"><table class="cmp" id="cmp"></table></div><button class="sc-btn" type="button" id="heatBtn" aria-pressed="false">Show sites suggested by others</button></section>
+  <section class="rc" data-news="bears" hidden></section>
   <section class="rc"><h2>What does a stadium do for a city?</h2><div class="myths" id="myths"></div>
     <details><summary>Why not just build on the lake?</summary><div id="lakeCard"></div></details>
-    <details><summary>How this works, and sources</summary><div id="how"></div></details></section>
+    <details><summary>Methodology and sources</summary><div id="how"></div></details></section>
 </div>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago or the Chicago Bears.</footer>
 <div class="toast" id="toast" role="status"></div>
@@ -262,7 +263,7 @@ const SITES = [
    facts:["The Bears bought the former Arlington International Racecourse, 326 acres, for $197.2 million in 2023.", "The 2022 master plan put a 120-acre stadium district on the west side and a mixed-use district on the rest, next to the existing Metra Arlington Park station."],
    money:["The Bears said the stadium structure itself wouldn’t need public money; they’ve asked for help with roads and utilities.", "Illinois’ new stadium law (House Bill 881, signed Dec. 15, 2026) lets a Cook County town of 70,000 or more, such as Arlington Heights, set up an authority that owns the stadium, so it would pay no property taxes; the team would pay to build it.", "Leaving Soldier Field early would leave the stadium’s debt with Chicago taxpayers (see Soldier Field)."],
    src:["shaw", "bdc", "st27", "cbssp", "trd", "wttw1215", "espn1215"]},
-  {id:"southworks", short:"South Works", tag:"A developer’s pitch", stand:"Chicago’s plan is due to the Bears by Jan. 19, 2027, and the city hasn’t said which sites are in it. The Bears haven’t shown interest in this one.", ask:"Not set", taxes:"Chicago and Illinois", kw:"South Works|Related Midwest", name:"South Works", c:"#1f7a8c", ll:[-87.5395, 41.7375], rot:-10, where:"South Chicago, Chicago", acres:200, lake:true,
+  {id:"southworks", short:"South Works", tag:"Developer proposal", stand:"Chicago’s plan is due to the Bears by Jan. 19, 2027, and the city hasn’t said which sites are in it. The Bears haven’t shown interest in this one.", ask:"Not set", taxes:"Chicago and Illinois", kw:"South Works|Related Midwest", name:"South Works", c:"#1f7a8c", ll:[-87.5395, 41.7375], rot:-10, where:"South Chicago, Chicago", acres:200, lake:true,
    who:"Related Midwest (Nov 2026)", status:"Developer pitch; not a Bears proposal",
    facts:["Related Midwest pitched a domed stadium on about 200 acres of the former U.S. Steel South Works site near 87th Street and Lake Shore Drive, next to the Illinois Quantum and Microelectronics Park.", "The developer cites existing roads and utilities, room for parking, Metra service and boat docks, and says it could open for the 2032 season."],
    money:["Financing hasn’t been set; the developer mentions a public-private partnership.", "Illinois’ new stadium law (signed Dec. 15, 2026) lets Chicago set up an authority that owns a stadium, so it would pay no property taxes. The Bears have said Arlington Park and Hammond are their two options."],
@@ -277,7 +278,7 @@ const SITES = [
    facts:["In 2022 the city floated three makeovers, from about $900 million to $2.2 billion, including a dome on new columns.", "The Bears’ lease runs through 2033. Soldier Field holds about 61,500, the smallest in the NFL."],
    money:["About $534 million was still owed on the 2003 renovation as of September 2025, paid from a state hotel tax; when that falls short, Chicago’s share of state income taxes covers the gap.", "The governor has said the Bears should pay off that debt if they leave."],
    src:["bb22", "trd", "bdc", "fox32"]},
-  {id:"reese", short:"Michael Reese", tag:"A developer’s pitch", stand:"Chicago’s plan is due to the Bears by Jan. 19, 2027, and the city hasn’t said which sites are in it. The Bears have called this site too narrow.", ask:"No public figure published", taxes:"Chicago and Illinois", kw:"Michael Reese|Bronzeville|Prairie Shores", name:"Michael Reese site", c:"#b5651d", ll:[-87.6118, 41.8405], rot:-22, where:"Bronzeville, Chicago", acres:48,
+  {id:"reese", short:"Michael Reese", tag:"Developer proposal", stand:"Chicago’s plan is due to the Bears by Jan. 19, 2027, and the city hasn’t said which sites are in it. The Bears have called this site too narrow.", ask:"No public figure published", taxes:"Chicago and Illinois", kw:"Michael Reese|Bronzeville|Prairie Shores", name:"Michael Reese site", c:"#b5651d", ll:[-87.6118, 41.8405], rot:-22, where:"Bronzeville, Chicago", acres:48,
    who:"GRIT Chicago (Farpoint Development) and Capri Investment Group (Nov 2026)", status:"Developer pitch, Nov. 12, 2026; not a Bears proposal",
    facts:["On Nov. 12, 2026 the site’s owners and Capri Investment Group pitched a domed, publicly owned 75,000-seat stadium on about 100 acres: the 48.6-acre Michael Reese site, the Prairie Shores apartments and air rights over McCormick Place’s truck marshaling yard.",
      "The plan counts 5,000+ homes on and near the site. Phase one would replace up to 1,000 Prairie Shores apartments with about 1,500 new ones, built before the old ones come down.",
@@ -290,7 +291,7 @@ const SITES = [
      "It only works if the White Sox move to the South Loop. That ballpark needs Amtrak to move a rail yard first."],
    money:["No price or public share has been published.", "The state owns Rate Field, so the state would have to agree."],
    src:["st1028", "bis1028", "st1201"]},
-  {id:"onecentral", short:"North end", tag:"A developer’s pitch", stand:"Chicago’s plan is due to the Bears by Jan. 19, 2027, and the city hasn’t said which sites are in it. This one was pitched Nov. 30.", ask:"Sales taxes from the site would repay about $1.95B of rail work", taxes:"Chicago and Illinois", kw:"One Central|Landmark Development", name:"North end of Soldier Field", c:"#7a4f9a", ll:[-87.6168, 41.8646], rot:0, where:"Museum Campus, Chicago", acres:null,
+  {id:"onecentral", short:"North end", tag:"Developer proposal", stand:"Chicago’s plan is due to the Bears by Jan. 19, 2027, and the city hasn’t said which sites are in it. This one was pitched Nov. 30.", ask:"Sales taxes from the site would repay about $1.95B of rail work", taxes:"Chicago and Illinois", kw:"One Central|Landmark Development", name:"North end of Soldier Field", c:"#7a4f9a", ll:[-87.6168, 41.8646], rot:0, where:"Museum Campus, Chicago", acres:null,
    who:"Landmark Development (Nov 2026)", status:"Developer pitch; not a Bears proposal",
    facts:["Landmark Development drew a 70,000-seat dome just north of Soldier Field, inside the old stadium’s original footprint. Soldier Field would shrink to about 16,000 seats.",
      "It goes with One Central, a 34-acre district and transit hub over the rail yards west of DuSable Lake Shore Drive. The developer says One Central doesn’t depend on a team."],
@@ -744,7 +745,7 @@ const siteOf = id => SITES.find(s => s.id === id), nm = id => id === "pin" ? "Yo
 function renderStrip(){
   const el = $("strip"), ids = ORDER.filter(i => i !== "pin").concat("pin");
   el.innerHTML = ids.map((id, i) => { const s = siteOf(id), r = WT.length ? ORDER.indexOf(id) : -1;
-    return `<button class="bc${cur === id ? " on" : ""}" type="button" data-id="${id}"${r >= 0 && r < 3 ? ` data-rk="${r}"` : ""}><span class="pic">${art("bears/" + id)}</span><span class="tx"><h2>${s ? esc(id === "lakefront" || id === "onecentral" || id === "hammond" ? s.name.replace("Hammond, Wolf Lake", "Hammond") : s.name) : pin ? "Your spot" : "Your own spot"}</h2><span class="tag">${s ? esc(s.tag) : pin ? "Drag the dome to move it" : "Anywhere in the region"}</span><span class="say">${AN[id] ? esc(say(AN[id])) : "Drop a stadium on the map and see how it does."}</span></span><span class="rk">${["Best match", "Second", "Third"][r] || ""}</span></button>`; }).join("");
+    return `<button class="bc${cur === id ? " on" : ""}" type="button" data-id="${id}"${r >= 0 && r < 3 ? ` data-rk="${r}"` : ""}><span class="pic">${art("bears/" + id)}</span><span class="tx"><h2>${s ? esc(id === "lakefront" || id === "onecentral" || id === "hammond" ? s.name.replace("Hammond, Wolf Lake", "Hammond") : s.name) : pin ? "Your spot" : "Your own site"}</h2><span class="tag">${s ? esc(s.tag) : pin ? "Drag the dome to move it" : "Anywhere in the region"}</span><span class="say">${AN[id] ? esc(say(AN[id])) : "Place a stadium anywhere on the map to compare it."}</span></span><span class="rk">${["Best match", "Second", "Third"][r] || ""}</span></button>`; }).join("");
   el.querySelectorAll(".bc").forEach(b => b.onclick = () => { const id = b.dataset.id; id === "pin" ? (pin ? whenPin() : startPin()) : openSite(id); });
   if (window.scAlive) scAlive(el); nudges();
 }
@@ -997,7 +998,7 @@ function shareOf(id){ const v = VOTES && VOTES.sites || {}, tot = Object.values(
 function renderVotes(){
   const d = VOTES || {sites:{}}, tot = shareOf("").tot, mine = myVote(), n = id => (d.sites || {})[id] || 0, pin_ = !pin ? "Drop a pin on the map first" : !pinOk() ? "Your pin needs land big enough for a stadium" : "";
   const vote = id => `<span class="vt"><button type="button" class="sc-btn vbtn" data-v="${id}"${mine === id ? ' data-on' : ""}${(id === "pin" && !pinOk()) || (mine && mine !== id) ? " disabled" : ""}>${mine === id ? "Voted" : "Vote"}</button>${tot ? `<b>${Math.round(n(id) / tot * 100)}%</b>` : ""}</span>`;
-  $("cmp").innerHTML = `<thead><tr><th></th>${Q.map(([, t, ic]) => `<th scope="col">${art(ic)}${t}</th>`).join("")}</tr></thead><tbody>${SITES.map(s => `<tr><th scope="row"><button type="button" class="nm" data-id="${s.id}">${esc(phone() ? s.short : s.name)}</button>${vote(s.id)}</th>${Q.map(([k]) => `<td><span class="${AN[s.id][k].c}" data-i="Answer: ${AN[s.id][k].w}">${AN[s.id][k].w}</span></td>`).join("")}</tr>`).join("")}<tr><th scope="row"><button type="button" class="nm" data-id="pin">${pin ? "My own pin" : "Your own spot"}</button>${vote("pin")}</th><td colspan="${Q.length}" class="why">${pin_}</td></tr></tbody>`;
+  $("cmp").innerHTML = `<thead><tr><th></th>${Q.map(([, t, ic]) => `<th scope="col">${art(ic)}${t}</th>`).join("")}</tr></thead><tbody>${SITES.map(s => `<tr><th scope="row"><button type="button" class="nm" data-id="${s.id}">${esc(phone() ? s.short : s.name)}</button>${vote(s.id)}</th>${Q.map(([k]) => `<td><span class="${AN[s.id][k].c}" data-i="Answer: ${AN[s.id][k].w}">${AN[s.id][k].w}</span></td>`).join("")}</tr>`).join("")}<tr><th scope="row"><button type="button" class="nm" data-id="pin">${pin ? "My own pin" : "Your own site"}</button>${vote("pin")}</th><td colspan="${Q.length}" class="why">${pin_}</td></tr></tbody>`;
   $("voteTot").textContent = "One vote per person a day." + (tot ? ` ${fmt(tot)} vote${tot === 1 ? "" : "s"} so far.` : "");
   $("cmp").querySelectorAll(".nm").forEach(b => b.onclick = () => { const id = b.dataset.id; toMap(); id !== "pin" ? openSite(id) : pin ? whenPin() : startPin(); });
   $("cmp").querySelectorAll(".vbtn").forEach(b => b.onclick = () => { if (myVote() !== b.dataset.v) pickIt(b.dataset.v); });
@@ -1014,7 +1015,7 @@ function voted(){ const b = $("kVote"), r = $("kRes"); if (!b || !KICK) return; 
 /* ---------- what a stadium does, how we measure ---------- */
 const MYTHS = [
   ["A stadium will revitalize the neighborhood.", "The research says it rarely does.", "A 2023 survey of more than 130 studies found “near-universal consensus” that stadiums don’t create large local economic gains. Areas next to stadiums sit empty most of the year; what does grow tends to come from new homes and offices around them, not the games."],
-  ["Fans bring new money into the area.", "Mostly, they move it around.", "Money spent on tickets and beer is money not spent at other local restaurants, movie theaters and bars. Economists find most stadium spending is a transfer from other local spending, not new spending. That’s why a stadium in Hammond would still pull dollars out of Illinois."],
+  ["Fans bring new money into the area.", "Mostly, they shift existing spending.", "Money spent on tickets and beer is money not spent at other local restaurants, movie theaters and bars. Economists find most stadium spending is a transfer from other local spending, not new spending. That’s why a stadium in Hammond would still pull dollars out of Illinois."],
   ["It pays for itself in taxes.", "Not when the public pays for the building.", "From 1970 to 2020, state and local governments put about $33 billion into major-league venues; the typical public share was 73% of construction. Studies find the tax gains are far smaller. Soldier Field’s 2003 renovation is still being paid off from a hotel tax, with Chicago covering the shortfalls."],
 ];
 function renderLearn(){
@@ -1055,7 +1056,7 @@ window.info = info;
 /* ---------- misc ---------- */
 const toMap = () => scrollTo({top:0, behavior:reduce ? "auto" : "smooth"});
 $("peek").onclick = () => $("rest").scrollIntoView({block:"start", behavior:reduce ? "auto" : "smooth"});
-$("heatBtn").onclick = () => { const on = $("heatBtn").getAttribute("aria-pressed") !== "true"; $("heatBtn").setAttribute("aria-pressed", String(on)); $("heatBtn").textContent = on ? "Hide people’s pins" : "Show where people dropped their own pins"; map.setLayoutProperty("heat", "visibility", on ? "visible" : "none"); bkey(); if (on){ if (mode !== "list") back(); toMap(); } };
+$("heatBtn").onclick = () => { const on = $("heatBtn").getAttribute("aria-pressed") !== "true"; $("heatBtn").setAttribute("aria-pressed", String(on)); $("heatBtn").textContent = on ? "Hide people’s pins" : "Show sites suggested by others"; map.setLayoutProperty("heat", "visibility", on ? "visible" : "none"); bkey(); if (on){ if (mode !== "list") back(); toMap(); } };
 let toastT; function toast(t, ms){ const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), ms || 2600); }
 function setHash(){ const h = cur && cur !== "pin" && mode !== "list" ? "#s=" + cur : cur === "pin" && pin ? `#p=${pin.lon.toFixed(4)},${pin.lat.toFixed(4)},${pin.rot}` : ""; try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {} }
 addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]") && mode !== "list"){ if (mode === "pin") endPin(); back(); } });

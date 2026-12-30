@@ -51,7 +51,7 @@ H = {
         ('<b>Simuladores:</b> Vivienda, Transporte, Presupuesto, Pensiones y Estadio de los Bears, y los planes que la gente comparte desde ellos.',
          '<b>模拟器：</b>住房、交通、预算、养老金和熊队体育场，以及人们从中分享的方案。',
          '<b>Symulatory:</b> Mieszkania, Transport, Budżet, Emerytury i Stadion Bears oraz plany, które ludzie z nich udostępniają.'),
-    '<b>Your address:</b> Zoning and rules, Grants and help, and the Affordable deal check.':
+    '<b>Your address:</b> Zoning and rules, Grants and assistance, and the Affordable deal check.':
         ('<b>Tu dirección:</b> Zonificación y reglas, Ayudas y apoyo, y el Análisis de proyecto asequible.',
          '<b>你的地址：</b>分区与规则、补助与帮助，以及可负担住房项目测算。',
          '<b>Twój adres:</b> Strefy i przepisy, Dotacje i pomoc oraz Analiza przystępnej inwestycji.'),
@@ -67,7 +67,7 @@ H = {
         ('<b>Zonificación y reglas</b> es un primer vistazo a registros públicos. No es una certificación de zonificación, una revisión de permisos ni un levantamiento topográfico. Los tamaños de lote y los datos de edificios pueden estar mal o desactualizados. Antes de comprar, construir o presentar una solicitud, confírmalo con el Departamento de Edificios de la ciudad, el Administrador de Zonificación o un profesional con licencia.',
          '<b>分区与规则</b>只是对公开记录的初步查看，不是分区证明、许可审查或测量。地块面积和建筑数据可能有误或过时。购买、建造或申请之前，请向市建筑局、分区管理员或持证专业人士确认。',
          '<b>Strefy i przepisy</b> to pierwszy rzut oka na dane publiczne. To nie jest zaświadczenie o strefie, przegląd pozwolenia ani pomiar geodezyjny. Wielkości działek i dane budynków mogą być błędne lub nieaktualne. Zanim kupisz, zbudujesz lub złożysz wniosek, potwierdź to w miejskim Wydziale Budownictwa, u Administratora Stref albo u licencjonowanego specjalisty.'),
-    '<b>Grants and help</b> lists programs run by others. Only the program decides who qualifies, and rules, amounts and deadlines change. Applying through the program is free; be wary of anyone who asks for a fee to apply or promises approval.':
+    '<b>Grants and assistance</b> lists programs run by others. Only the program decides who qualifies, and rules, amounts and deadlines change. Applying through the program is free; be wary of anyone who asks for a fee to apply or promises approval.':
         ('<b>Ayudas y apoyo</b> enumera programas que administran otros. Solo el programa decide quién califica, y las reglas, los montos y las fechas límite cambian. Solicitar a través del programa es gratis; desconfía de quien te cobre por solicitar o te prometa la aprobación.',
          '<b>补助与帮助</b>列出的是由他人运营的项目。只有项目方才能决定谁符合资格，规则、金额和截止日期都会变化。通过项目本身申请是免费的；对任何收取申请费或保证获批的人都要提高警惕。',
          '<b>Dotacje i pomoc</b> wymienia programy prowadzone przez innych. Tylko program decyduje, kto się kwalifikuje, a zasady, kwoty i terminy się zmieniają. Wniosek składany przez sam program jest bezpłatny; uważaj na każdego, kto żąda opłaty za złożenie wniosku albo obiecuje zgodę.'),

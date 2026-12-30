@@ -4,7 +4,7 @@ T = {
     'Contact': ('Contacto', '联系我们', 'Kontakt'),
 }
 H = {
-    "<b>Grants and help</b>: grants, loans and tax breaks you might qualify for, whether you're buying, own a home, rent or run a business.":
+    "<b>Grants and assistance</b>: grants, loans and tax breaks you might qualify for, whether you're buying, own a home, rent or run a business.":
         ('<b>Ayudas y apoyo</b>: subvenciones, préstamos y beneficios fiscales para los que podrías calificar, ya sea que estés comprando, tengas casa, alquiles o tengas un negocio.',
          '<b>补助与帮助</b>：你可能符合条件的补助、贷款和税收优惠，无论你是在买房、已有住房、租房还是经营生意。',
          '<b>Dotacje i pomoc</b>: dotacje, pożyczki i ulgi podatkowe, do których możesz się kwalifikować, niezależnie od tego, czy kupujesz, masz dom, wynajmujesz czy prowadzisz firmę.'),
@@ -20,7 +20,7 @@ H = {
         (f'¿Preguntas sobre estos términos? Escríbenos a {M}.',
          f'对这些条款有疑问？请发邮件至 {M}。',
          f'Pytania o te warunki? Napisz na {M}.'),
-    '<b>Your address:</b> Zoning and rules, and Grants and help.':
+    '<b>Your address:</b> Zoning and rules, and Grants and assistance.':
         ('<b>Tu dirección:</b> Zonificación y reglas, y Ayudas y apoyo.',
          '<b>你的地址：</b>分区与规则，以及补助与帮助。',
          '<b>Twój adres:</b> Strefowanie i zasady oraz Dotacje i pomoc.'),

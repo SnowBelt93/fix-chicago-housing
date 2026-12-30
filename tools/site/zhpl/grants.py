@@ -9,7 +9,7 @@ T = {
     "Answer a few questions and see the city, county, state and federal programs you might qualify for in Chicago: what each pays, whether it's open, and where to apply.":
         ('回答几个问题，看看你在芝加哥可能符合哪些市、县、州和联邦项目：每项提供多少、是否开放、去哪里申请。', 'Odpowiedz na kilka pytań i zobacz programy miejskie, powiatowe, stanowe i federalne w Chicago, do których możesz się kwalifikować: ile dają, czy są otwarte i gdzie składać wniosek.'),
     'Nothing you type leaves this page. No account. Programs you star stay in this browser.': ('你输入的内容不会离开本页面。无需账户。你加星的项目只保存在这个浏览器里。', 'Nic, co wpiszesz, nie opuszcza tej strony. Bez konta. Programy oznaczone gwiazdką zostają w tej przeglądarce.'),
-    'What are you working on?': ('你在做什么？', 'Czym się zajmujesz?'), 'Pick any that apply': ('可多选', 'Wybierz wszystkie pasujące'),
+    'Which of these describe you?': ('你在做什么？', 'Czym się zajmujesz?'), 'Pick any that apply': ('可多选', 'Wybierz wszystkie pasujące'),
     'Buying a home': ('买房', 'Kupuję dom'), 'A home I own': ('我拥有的房子', 'Mój własny dom'), 'Renting': ('租房', 'Wynajmuję mieszkanie'), 'A building I rent out': ('我出租的楼房', 'Budynek, który wynajmuję'),
     'A storefront or business building': ('商铺或商业楼', 'Lokal lub budynek firmy'), 'Building housing': ('建造住房', 'Buduję mieszkania'),
     'Address': ('地址', 'Adres'), '(optional, in Chicago)': ('（可选，芝加哥市内）', '(opcjonalnie, w Chicago)'), 'Your household': ('你的家庭', 'Twoje gospodarstwo domowe'), 'People': ('人数', 'Osoby'), 'Choose': ('请选择', 'Wybierz'),
@@ -17,7 +17,7 @@ T = {
     'Someone has a disability': ('有人有残障', 'Ktoś ma niepełnosprawność'), 'A veteran lives here': ('这里住着退伍军人', 'Mieszka tu weteran'),
     'A veteran with a VA disability rating': ('有退伍军人事务部残障评级的退伍军人', 'Weteran z orzeczeniem niepełnosprawności VA'), 'I live in the building': ('我住在这栋楼里', 'Mieszkam w tym budynku'),
     'Homes in the building': ('楼里的住房套数', 'Mieszkania w budynku'), '2 to 4': ('2 到 4', '2 do 4'), '5 or more': ('5 或以上', '5 lub więcej'), "I haven't owned a home in the last three years": ('我过去三年没有拥有过房子', 'Nie miałem domu przez ostatnie trzy lata'),
-    'Programs check your papers themselves; this only points you to the right ones.': ('各项目会自己审核你的材料；这里只是帮你找到合适的项目。', 'Programy same sprawdzają twoje dokumenty; ta strona tylko wskazuje właściwe.'),
+    'Each program makes its own eligibility decision.': ('各项目会自己审核你的材料；这里只是帮你找到合适的项目。', 'Programy same sprawdzają twoje dokumenty; ta strona tylko wskazuje właściwe.'),
     'Building affordable housing?': ('在建经济适用房？', 'Budujesz przystępne mieszkania?'),
     "The deal check scores a site against the city's tax credit plan, estimates the cost and builds a capital stack from the sources it qualifies for.":
         ('项目评估会按照市政府的税收抵免计划给地块打分、估算成本，并用它符合条件的资金来源搭建融资结构。', 'Analiza ocenia działkę według miejskiego planu ulg podatkowych, szacuje koszt i układa strukturę finansowania ze źródeł, do których się kwalifikuje.'),

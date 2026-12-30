@@ -4,14 +4,14 @@ T = {
     'Shape Chicago is a free, independent site about how Chicago builds homes, runs transit and spends its money. It counts what actually happens, explains why, and lets you test a change before City Hall votes on it.':
         ('Shape Chicago 是一个免费的独立网站，关注芝加哥如何建造住房、运营公共交通以及如何花钱。它统计真实发生的事情，解释原因，并让你在市政厅投票之前先试试一项改变。',
          'Shape Chicago to bezpłatna, niezależna strona o tym, jak Chicago buduje mieszkania, prowadzi transport publiczny i wydaje pieniądze. Liczy to, co naprawdę się dzieje, wyjaśnia dlaczego i pozwala sprawdzić zmianę, zanim ratusz nad nią zagłosuje.'),
-    'Who makes it': ('谁在做这个网站', 'Kto to robi'),
+    'Who runs the site': ('谁在做这个网站', 'Kto to robi'),
     "It's built by a Chicago development and housing professional. It started as a side project to answer one question: why doesn't Chicago build more homes? It grew from there.":
         ('网站由一位芝加哥的开发和住房领域从业者制作。它最初是一个业余项目，想回答一个问题：为什么芝加哥不多建些住房？后来逐渐发展起来。',
          'Tworzy ją specjalista od inwestycji i mieszkalnictwa z Chicago. Zaczęło się od projektu po godzinach, który miał odpowiedzieć na jedno pytanie: dlaczego Chicago nie buduje więcej mieszkań? Potem się rozrosło.'),
-    "It's independent and fan-made: not affiliated with the City of Chicago, the CTA, Metra, Pace, any alderperson, campaign or party, or the builder's employer.":
+    "The site is independent and is not affiliated with the City of Chicago, the CTA, Metra, Pace, any alderperson, campaign or party, or the builder's employer.":
         ('它是独立的爱好者作品：与芝加哥市政府、CTA、Metra、Pace、任何市议员、竞选团队或政党，以及作者的雇主均无关。',
          'Jest niezależna i amatorska: niezwiązana z miastem Chicago, CTA, Metrą, Pace, żadnym radnym, kampanią ani partią, ani z pracodawcą autora.'),
-    "What's here": ('网站内容', 'Co tu jest'), 'How the numbers are handled': ('我们如何处理数字', 'Jak traktujemy liczby'),
+    "What's here": ('网站内容', 'Co tu jest'), 'Data and sources': ('我们如何处理数字', 'Jak traktujemy liczby'),
     'Every number links to its source or is labeled as an estimate, with the assumption written out.': ('每个数字都链接到来源，或者标明是估算并写出假设。', 'Każda liczba ma link do źródła albo jest oznaczona jako szacunek z wypisanym założeniem.'),
     'Data comes from public records: the City of Chicago, Cook County, the State of Illinois, the CTA, Metra and federal agencies. Each page shows the date its data runs through.':
         ('数据来自公开记录：芝加哥市政府、库克县、伊利诺伊州、CTA、Metra 和联邦机构。每个页面都会显示数据截至的日期。',
@@ -29,7 +29,7 @@ H = {
     "<b>Simulators</b> for housing, transit, the city budget, pensions and the Bears stadium. They're estimates, not forecasts, and each one lists every assumption it makes.":
         ('<b>模拟器</b>：住房、公共交通、城市预算、养老金和熊队体育场。它们是估算而非预测，每个模拟器都列出了全部假设。', '<b>Symulatory</b> mieszkań, transportu, budżetu miasta, emerytur i stadionu Bears. To szacunki, nie prognozy, a każdy wymienia wszystkie swoje założenia.'),
     '<b>What can I build on my lot?</b> Type an address to see what the zoning allows there.': ('<b>我的地块上能建什么？</b>输入地址，看看那里的分区允许建什么。', '<b>Co mogę zbudować na swojej działce?</b> Wpisz adres i zobacz, na co pozwala tam strefowanie.'),
-    '<b>Grants and help</b> and the <b>Affordable deal check</b>: the housing programs you might qualify for, and a first look at how an affordable building on a site would pencil.':
+    '<b>Grants and assistance</b> and the <b>Affordable deal check</b>: the housing programs you might qualify for, and a first look at how an affordable building on a site would pencil.':
         ('<b>补助和帮助</b>与<b>经济适用房项目评估</b>：你可能符合的住房项目，以及在某块地上建经济适用房的初步测算。', '<b>Dotacje i pomoc</b> oraz <b>Analiza projektu przystępnego</b>: programy mieszkaniowe, do których możesz się kwalifikować, i pierwsze spojrzenie na to, czy budynek z przystępnymi mieszkaniami na danej działce by się spinał.'),
     '<b>Progress</b>: homes permitted, zoning, rents, transit, streets and city money, counted from public records and updated every day.':
         ('<b>进展</b>：获批住房、分区、租金、交通、街道和市政资金，根据公开记录统计，每日更新。', '<b>Postępy</b>: pozwolenia na mieszkania, strefowanie, czynsze, transport, ulice i pieniądze miasta, liczone z rejestrów publicznych i aktualizowane codziennie.'),
@@ -37,7 +37,7 @@ H = {
     "<b>News</b> and <b>Learn</b>: the day's planning stories from local newsrooms, and short explainers.": ('<b>新闻</b>和<b>了解</b>：本地媒体当天的规划新闻，以及简短的解说。', '<b>Wiadomości</b> i <b>Wiedza</b>: dzisiejsze wiadomości o planowaniu z lokalnych redakcji i krótkie objaśnienia.'),
     'Ask you to make an account, or use ad networks or tracking cookies (<a href="/privacy/">Privacy</a> lists exactly what we receive).':
         ('要求你注册账户，或使用广告网络或跟踪 Cookie（<a href="/privacy/">隐私</a>页面列出了我们收到的全部信息）。', 'Prosić o założenie konta ani używać sieci reklamowych czy śledzących ciasteczek (<a href="/privacy/">Prywatność</a> wymienia dokładnie, co otrzymujemy).'),
-    'Spotted something wrong? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Send a note</a> with the page and what\'s off. We fix errors and list the ones that changed a number here.':
+    'To report an error: <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Send a note</a> with the page and what\'s off. We fix errors and list the ones that changed a number here.':
         ('发现错误？<a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">给我们留言</a>，写明页面和问题。我们会修正错误，并在这里列出改动了数字的更正。',
          'Widzisz błąd? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Napisz do nas</a>, podając stronę i co się nie zgadza. Poprawiamy błędy, a te, które zmieniły liczbę, wymieniamy tutaj.'),
     'Charts and figures are free to use and embed with credit. See <a href="/press/">For media</a>. Terms of use are <a href="/terms/">here</a>.':

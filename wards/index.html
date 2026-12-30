@@ -112,13 +112,13 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 <body>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/" aria-current="page">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants" aria-current="page">Your address</a><a href="/progress/" data-s="Housing, getting around, city money">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans">Tools</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main class="sc-main">
   <section class="wtop">
     <div class="wl">
-      <p class="sc-trail"><a href="/">Home</a> › Your ward</p>
+      <p class="sc-trail"><a href="/">Home</a> › <a href="/address/">Your address</a> › Ward records</p>
       <h1><span id="hTitle">Your ward</span> <button class="ib" data-i="nums" aria-label="About these numbers">i</button></h1>
       <div class="ald wardonly"><img id="hPhoto" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true"><div><p class="to" id="hAld"></p><div class="contact" id="contact"></div></div></div>
       <ul id="facts"></ul>
@@ -150,11 +150,11 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
         <p class="fine" id="spanNote"></p><p class="fine" id="zby"></p><div class="zlist" id="zlist"></div></details></div>
   </section>
   <section class="card sc-beat wardonly" id="menuCard" hidden>
-    <div class="btx"><h2 id="mH">Neighborhood street money</h2><p class="say" id="msub"></p><p class="bacts"><button type="button" data-i="menu">About this money</button></p></div>
+    <div class="btx"><h2 id="mH">Ward street funding</h2><p class="say" id="msub"></p><p class="bacts"><button type="button" data-i="menu">About this money</button></p></div>
     <div class="bf mbars" id="mbars"></div>
   </section>
   <section class="card" id="calCard" hidden>
-    <h2>Coming up at City Hall <button class="ib" data-i="cal" aria-label="About the hearing calendar">i</button></h2>
+    <h2>Upcoming City Hall meetings <button class="ib" data-i="cal" aria-label="About the hearing calendar">i</button></h2>
     <ul class="cal" id="cal"></ul>
     <div class="subcal"><span>Add every meeting to your own calendar.</span><a class="sc-btn" id="calApple" href="/api/calendar.ics">Apple or Outlook</a><a class="sc-btn" id="calGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
   </section>
@@ -274,7 +274,7 @@ const K0 = rows => scKy([...rows, ["out", "#2b5da0", "Ward boundary"], ["box", "
 function land(w, run, g){                     /* each dot lands in order, with the year ticking by */
   if (!G || !g) return; const me = G.find(x => x.ward === w), v = view(w), yr = $("mapyr"); let pts, note = "", key = "";
   const here = (x, y) => me.polys.some(q => inPoly(x, y, q)), col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  if (BY === "homes"){ if (!PTS) return; pts = PTS.filter(p => p[3] >= SINCE && here(p[0], p[1])).map(p => ({x: p[0], y: p[1], n: p[2], yr: p[3], c: "#2b5da0", t: `${N0(p[2])} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}`})); key = pts.length ? K0([["dot", "#2b5da0", "A building permitted since 2023"], ["size", "#2b5da0", "Bigger dot, more homes"]]) : K0([["h", "No new buildings permitted here since 2023"]]); }
+  if (BY === "homes"){ if (!PTS) return; pts = PTS.filter(p => p[3] >= SINCE && here(p[0], p[1])).map(p => ({x: p[0], y: p[1], n: p[2], yr: p[3], c: "#2b5da0", t: `${N0(p[2])} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}`})); key = pts.length ? K0([["dot", "#2b5da0", "A building permitted since 2023"], ["size", "#2b5da0", "Larger dots have more homes"]]) : K0([["h", "No new buildings permitted here since 2023"]]); }
   else if (BY === "aff"){ if (!AFFR) return; pts = AFFR.filter(r => here(r[3], r[2])).map(r => ({x: r[3], y: r[2], n: r[0], yr: 0, c: "#2b5da0", t: `${N0(r[0])} affordable ${r[0] === 1 ? "home" : "homes"}`})); key = pts.length ? K0([["dot", "#2b5da0", "A building on the city’s affordable list"], ["size", "#2b5da0", "Bigger dot, more affordable homes"]]) : K0([["h", "The city’s list has no affordable buildings here"]]); }
   else { if (!ZP) return; const C = {1: "#2b5da0", 0: col("--sc-c-light"), "-1": col("--sc-c-red")}, gray = col("--sc-c-gray"), L = {1: "allowed more homes", 0: "same number of homes", "-1": "allowed fewer homes"};
     pts = ZP.filter(p => p[2] === w).map(p => ({x: p[0], y: p[1], n: 0, yr: +p[5].slice(0, 4), c: p[3] === null ? gray : C[p[3]], t: `${p[4]}: ${p[3] === null ? "homes not stated" : L[p[3]]}, ${p[5].slice(0, 4)}`})); note = "";
@@ -394,13 +394,13 @@ function renderM(){
   const [, budget, committed, , carry, cumulative] = r, cats = r.slice(6, 12), mx = Math.max(...cats, 1);
   const order = M.cats.map((k, i) => [k, cats[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   const rank = M.rows.map(x => x[2]).sort((a, b) => b - a).indexOf(committed) + 1;
-  { const tot = cats.reduce((a, b) => a + b, 0) || 1, [k, v] = order[0] || [["", "small projects"], 0]; $("mH").textContent = order.length ? `${Math.round(100 * v / tot)}% of its street money went to ${k[1][0].toLowerCase() + k[1].slice(1)}` : "No street projects listed yet";
+  { const tot = cats.reduce((a, b) => a + b, 0) || 1, [k, v] = order[0] || [["", "small projects"], 0]; $("mH").textContent = order.length ? `${Math.round(100 * v / tot)}% of its street funding went to ${k[1][0].toLowerCase() + k[1].slice(1)}` : "No street projects listed yet";
     $("msub").textContent = `The alderperson picks how to spend ${usd(budget)} a year on streets here. By Sept. 30, Ward ${W} had committed ${usd(committed)} to ${r[12]} projects.${cumulative >= 1000 ? ` ${usd(cumulative)} was left${carry >= 1000 ? ", counting past years" : ""}.` : ""}`; }
   $("mbars").innerHTML = order.map(([k, v]) => `<div class="r"><span>${k[1]}<small>${k[2]}</small></span><b>${usd(v)}</b><span class="t"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span></div>`).join("");
 }
 fetch("data/menu.json").then(r => r.json()).then(m => { M = m; if (D) { renderM(); facts(); renderAll(); } }).catch(() => {});
 function renderAll(){
-  const cols = [["w", "Ward"], ["name", "Alderperson"], ["n", "Zoning changes this term"], ["up", "Allowed more homes"], ["down", "Allowed fewer homes"], ["homes", "Homes permitted"], ["menu", "Street money committed, 2026"]];
+  const cols = [["w", "Ward"], ["name", "Alderperson"], ["n", "Zoning changes this term"], ["up", "Allowed more homes"], ["down", "Allowed fewer homes"], ["homes", "Homes permitted"], ["menu", "Street funding committed, 2026"]];
   const rows = D.wards.map(w => { const t = w.z.filter(z => z.d >= "2023-05-15"), ok = t.filter(z => z.hf != null && z.ht != null);
     return {w: w.w, name: w.ald.name.split(",")[0], n: t.length, up: ok.filter(z => z.ht > z.hf).length, down: ok.filter(z => z.ht < z.hf).length, homes: w.permits?.homes || 0, menu: M ? (M.rows.find(x => x[0] === w.w) || [])[2] || 0 : 0}; });
   rows.sort((a, b) => (a[sortK] > b[sortK] ? 1 : a[sortK] < b[sortK] ? -1 : 0) * sortDir);
@@ -436,7 +436,7 @@ $("wSel").onchange = e => go(+e.target.value);
 addEventListener("hashchange", () => { const w = +location.hash.slice(1); if (D && w >= 1 && w <= 50 && w !== W){ W = w; render(); } });
 Promise.all([fetch("data/wards.json").then(r => r.json()), fetch("/wards.json").then(r => r.json()), fetch("/shape/wardshapes.json").then(r => r.json()).catch(() => null)]).then(([d, g, sh]) => {
   D = d; G = g; SH = sh; let w = +location.hash.slice(1); if (!(w >= 1 && w <= 50)) { try { w = +localStorage.getItem("sc-ward"); } catch (e){} } if (!(w >= 1 && w <= 50) && window.SCWard) w = +SCWard.get(); W = w >= 1 && w <= 50 ? w : 0; render();
-  $("srcs").innerHTML = `Votes and rezonings: City of Chicago Office of the City Clerk (eLMS), ${D.zoningSince.slice(0, 4)} to today, updated daily. Ward lines: 2023 map. Permits: the Shape Chicago permit tracker. Contact details: City of Chicago ward offices dataset. Street money: City of Chicago, <a href="https://www.chicago.gov/content/dam/city/depts/obm/2027_Operations/CAPITAL/Aldermanic_Menu/Q3_2026_Aldermanic_Menu_Report.pdf" target="_blank" rel="noopener">2026 Q3 Aldermanic Menu Report</a>.`;
+  $("srcs").innerHTML = `Votes and rezonings: City of Chicago Office of the City Clerk (eLMS), ${D.zoningSince.slice(0, 4)} to today, updated daily. Ward lines: 2023 map. Permits: the Shape Chicago permit tracker. Contact details: City of Chicago ward offices dataset. Street funding: City of Chicago, <a href="https://www.chicago.gov/content/dam/city/depts/obm/2027_Operations/CAPITAL/Aldermanic_Menu/Q3_2026_Aldermanic_Menu_Report.pdf" target="_blank" rel="noopener">2026 Q3 Aldermanic Menu Report</a>.`;
 });
 
 /* the bodies that decide housing, streets and money, in plain words; the clerk's page lists the rest */

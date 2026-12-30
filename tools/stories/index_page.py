@@ -42,7 +42,7 @@ open(P('stories', 'index.html'), 'w').write(f'''<!doctype html>
 <body class="pg">
 {header}
 <main class="sc-main">
-<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Stories</p><h1>Stories</h1><p class="sc-lede">Questions we answered ourselves, from the city’s own records.</p></div></div>
+<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Our analysis</p><h1>Our analysis</h1><p class="sc-lede">Original reporting from the city’s own records.</p></div></div>
 <div class="sis">{rows}</div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>

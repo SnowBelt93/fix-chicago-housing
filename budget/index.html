@@ -227,7 +227,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 <body>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/" aria-current="page">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants">Your address</a><a href="/progress/" data-s="Housing, getting around, city money">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans" aria-current="page">Tools</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <section class="hero" aria-label="Your budget">
@@ -330,7 +330,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <h2 class="bigh step" id="step4"><i>4</i>Who decides the real one</h2>
     <div class="nowr" id="nowr"></div>
     <div data-ad="budget"></div>
-    <details class="srcf"><summary>How this works, and sources</summary><p class="fine" id="srcs"></p></details>
+    <details class="srcf"><summary>Methodology and sources</summary><p class="fine" id="srcs"></p></details>
   </section>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
@@ -465,7 +465,7 @@ const L = [
    info:"The Equitable Employer Tax, on companies with over 125 full-time workers outside disadvantaged areas.", num:"It would bring in $113.8 million; $12 million of that goes to a job-growth fund in the same plan, which leaves $101.8 million.", bg:"The Council struck down a $21 version for 2026. Seattle’s similar tax led Amazon to pause its headquarters plans; Chicago ended its old $4 head tax in 2014.", pro:["Only the biggest employers pay", "Exempts disadvantaged areas"], con:["Taxes hiring itself", "Can push jobs and offices to the suburbs"], s:["forecast", "budgit", "tfip"]},
   {id:"hotel", g:"tax", sub:"Taxes on businesses", kind:"rec", who:"cons", t:"Hotel tax", type:"opts", opts:[["3.5%", -35.6], ["4.5% today", 0], ["5.5%", 35.6]], start:1,
    info:"The city’s 4.5% hotel tax brings in $160 million in 2027.", num:"A point up or down scales the city’s part in proportion (an assumption).", bg:"With state, county and convention taxes, a Chicago hotel bill carried 17.4% in taxes in 2019, high next to New York, Los Angeles, Las Vegas and Orlando.", s:["hotel", "cfhotel", "data"]},
-  {id:"amuse", g:"tax", sub:"Taxes on what people buy", kind:"rec", who:"cons", t:"Amusement tax (tickets, streaming)", type:"opts", opts:[["Cut to 5%", -157.2], ["Back to 9%", -18.4], ["10% today", 0]], start:2, now:"The 2027 budget raised it from 9% to 10% for two years. It goes back to 9% on Jan. 1, 2029.", info:"A tax on tickets, cable and streaming.", num:"The Council counts the extra point as $18.4 million a year. The rest brought in $312.4 million in the 2027 proposal; 5% scales that in proportion (an assumption).", s:["trib1229", "data"]},
+  {id:"amuse", g:"tax", sub:"Taxes on what people buy", kind:"rec", who:"cons", t:"Amusement tax on event tickets", type:"opts", opts:[["Cut to 5%", -92], ["Back to 9%", -18.4], ["10% today", 0]], start:2, now:"The 2027 budget raised it from 9% to 10% for two years. It goes back to 9% on Jan. 1, 2029.", info:"A tax on tickets to concerts, sports, theater and other events. Streaming and cable are taxed separately at 10.25%, and that rate isn’t part of this option.", num:"The Council counts each point as $18.4 million a year. The cut to 5% is five points at that rate (an assumption).", s:["trib1229", "data"]},
   {id:"soda", g:"tax", sub:"Taxes on what people buy", kind:"rec", who:"cons", t:"Repeal the soft drink tax", type:"sw", amt:-37.2,
    info:"The city’s non-alcoholic beverage tax brings in $37.2 million in 2027.", bg:"Cook County repealed its own penny-an-ounce soda tax in 2017, four months after it started.", s:["data", "soda"]},
   {id:"util", g:"tax", sub:"Taxes on what people buy", kind:"rec", who:"home", t:"Utility, phone and cable taxes", type:"opts", opts:[["A tenth lower", -39.1], ["Today", 0]], start:1,
@@ -766,7 +766,7 @@ function saveAs(inp, btn, label){
   v.unshift({name, hash:location.hash, left:Math.max(0, totals().left), t:Date.now()}); putSaves(v); inp.value = ""; renderSaves();
   btn.textContent = "Saved"; setTimeout(() => btn.textContent = label, 1600);
 }
-/* Share or save dialog: link, saved copies and Plans people made in one place */
+/* Share or save dialog: link, saved copies and Community plans in one place */
 function openShare(){
   save(); const T = totals(), bal = T.left <= .05, hb = CITY_SHARE_BILL * amt(L[0]) / LEVY, d = $("shareDlg"), phone = matchMedia("(pointer:coarse)").matches;
   d.innerHTML = `<header class="ihd"><h2 id="shTitle">Share or save</h2><button class="sc-btn" type="button" id="shClose">Close</button></header>
@@ -774,7 +774,7 @@ function openShare(){
     <img class="shpic" id="shPic" width="1080" height="1350" alt="">
     <div class="shrow"><button class="sc-btn sc-primary" type="button" id="shImg">${phone ? "Share picture" : "Save picture"}</button><button class="sc-btn" type="button" id="shCopy">Copy link</button></div>
     <details class="srcf"><summary>Save in this browser</summary><div class="saverow"><input id="shName" maxlength="60" aria-label="Name this budget" placeholder="Name this budget"><button class="sc-btn" type="button" id="shSave">Save</button></div><ul class="svlist" id="saveList2"></ul></details>
-    <details class="srcf"><summary>Post it to Plans people made</summary><div id="shBox"></div><p class="learnmore"><a href="/plans/?sim=budget">See the budgets people posted</a></p></details>
+    <details class="srcf"><summary>Post it to Community plans</summary><div id="shBox"></div><p class="learnmore"><a href="/plans/?sim=budget">See the budgets people posted</a></p></details>
   </div>`;
   picture().then(p => { PIC = p; $("shPic").src = p.url; $("shPic").alt = p.alt; });
   $("shClose").onclick = () => d.close();

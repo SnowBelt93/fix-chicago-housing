@@ -154,7 +154,6 @@ html body .toggle input[type="checkbox"]:checked::after{transform:translateX(18p
 .sc-nav.more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
 .sc-nav.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 /* the edge fade would also hide an open menu, which hangs below the bar */
-.sc-nav:has(.sc-simbtn[aria-expanded="true"]){-webkit-mask-image:none !important;mask-image:none !important}
 .sc-head .sc-l{flex:1 1 auto}
 .sc-head .sc-r{flex:none}
 /* first-visit tool intro */
@@ -166,31 +165,16 @@ dialog.sc-intro{width:min(520px,calc(100vw - 32px));padding:0;overflow:hidden}
 .sc-intro ul{margin:0 0 10px;padding-left:20px}
 .sc-intro-go{display:flex;justify-content:flex-end;margin-top:14px}
 /* Simulators menu in the header (v61): Housing, Transit, Budget, Pensions, Your lot */
-.sc-sims{display:flex}
-.sc-simbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:0;border-radius:16px;background:transparent;color:var(--sc-mute);font:inherit;white-space:nowrap;cursor:pointer}
-.sc-simbtn svg{width:10px;height:6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
-.sc-simbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
-.sc-simbtn[aria-current="page"]{background:#fff;color:var(--sc-ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.sc-simbtn:not([aria-current]):hover,.sc-simbtn[aria-expanded="true"]:not([aria-current]){color:var(--sc-ink);background:rgba(255,255,255,.65)}
-.sc-simmenu{position:fixed;z-index:1000;min-width:190px;padding:6px;background:#fff;border:1px solid var(--sc-line,#e3e5e8);border-radius:12px;box-shadow:0 10px 30px rgba(20,30,50,.16);display:flex;flex-direction:column;gap:2px;font-size:15px}
-.sc-simmenu[hidden]{display:none}
-.sc-simhd{padding:6px 10px 4px;font-size:12px;color:var(--sc-mute)}
-.sc-simmenu a{padding:9px 10px;border-radius:8px;color:var(--sc-ink);text-decoration:none}
-.sc-simmenu a:hover,.sc-simmenu a:focus-visible{background:var(--sc-chip)}
-.sc-simmenu a[aria-current="page"]{font-weight:600;color:var(--sc-navy)}
-@media (max-width:860px){ .sc-simbtn{padding:7px 9px} }
-@media (max-width:440px){ .sc-simbtn{padding:7px 8px} }
 @media (prefers-reduced-motion:no-preference){ .sc-simmenu:not([hidden]){animation:scMenuIn .14s ease-out} @keyframes scMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}} }
 
 /* Nov 8 (the owner picked A): what's selected is solid navy everywhere, so it never reads as white on white */
-.sc-nav a[aria-current="page"],.sc-simbtn[aria-current="page"]{background:var(--sc-navy);color:#fff;box-shadow:none}
-.sc-head .sc-nav > a[aria-current="page"],.sc-head .sc-simbtn[aria-current="page"]{font-weight:400;-webkit-text-stroke:.4px currentColor}   /* looks bold, takes no more room, so the tabs after it stay put */
+.sc-nav a[aria-current="page"]{background:var(--sc-navy);color:#fff;box-shadow:none}
+.sc-head .sc-nav > a[aria-current="page"]{font-weight:400;-webkit-text-stroke:.4px currentColor}   /* looks bold, takes no more room, so the tabs after it stay put */
 .sc-ghost{position:absolute;right:0;top:0;height:0;overflow:hidden;visibility:hidden;display:flex;gap:8px;pointer-events:none}   /* shape.js "What the header drops" */
-.sc-simbtn[aria-current="page"] svg{stroke:#fff}
 .sc-seg button[aria-checked="true"]{background:var(--sc-navy);color:#fff;box-shadow:none}
 .sc-seg button.hard[aria-checked="true"]{background:var(--sc-hard);color:#fff}
 .sc-seg button:not([aria-checked="true"]):hover{background:#e3e7ec;color:var(--sc-ink)}
-.sc-nav a:not([aria-current]):hover,.sc-simbtn:not([aria-current]):hover{background:#e3e7ec}
+.sc-nav a:not([aria-current]):hover{background:#e3e7ec}
 /* one hover rule: things you can open lift a little and get a navy edge; buttons darken; switches and sliders stay put */
 @media (hover:hover){
   .sc-lift{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
@@ -241,7 +225,6 @@ body.sc-gray{background:var(--sc-page)}
 .pend.on{background:var(--sc-navy);border-color:var(--sc-navy);color:#fff;cursor:default}
 .pend.on b{color:#fff;border-left-color:rgba(255,255,255,.4)}
 .pend.on svg{fill:rgba(255,255,255,.25)}
-.sc-simmenu a.sc-simalt{margin-top:4px;border-top:1px solid var(--sc-line);border-radius:0 0 8px 8px;padding-top:10px}
 /* transit, budget and pensions plan cards: a chart instead of a map, and the simulator's name in the corner */
 .pmap.wide{height:auto;width:calc(100% - 28px);max-width:420px;align-self:center}
 .pmap.wide text,svg.big.wide text{font-family:var(--sc-font)}
@@ -296,7 +279,7 @@ body.sc-gray{background:var(--sc-page)}
 @media (max-width:1180px){ .sc-fanline{display:block} }
 /* touch targets: nav pills 36 px; on touch screens option pills and buttons are at least 40 px tall, footer links sit in 44 px rows,
    and the small (i) keeps its size but answers taps within a 44 px square */
-.sc-nav > a,.sc-simbtn{min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+.sc-nav > a{min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
 .sc-nav > a .sc-nl{white-space:pre}   /* keeps the space in "Permit tracker" now that the pill is a flex box */
 @media (pointer:coarse){
   .ib{position:relative}
@@ -339,14 +322,10 @@ dialog.sc-menu{border:0;padding:0;margin:0 0 0 auto;width:min(360px,100vw);max-w
 dialog.sc-menu::backdrop{background:rgba(20,30,50,.35)}
 .sc-menu-top{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--sc-line)}
 .sc-menu-top b{font-size:16px}
-html body dialog.sc-menu h2{font-size:13px;letter-spacing:normal;line-height:1.4;font-weight:600;color:var(--sc-mute);margin:16px 16px 4px}
 .sc-menu-g{display:flex;flex-direction:column;padding:0 8px}
 dialog.sc-menu .sc-menu-g a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;color:var(--sc-ink);text-decoration:none;font-size:16px}
-dialog.sc-menu .sc-menu-g a.alt{margin-top:6px;border-top:1px solid var(--sc-line);border-radius:0 0 10px 10px}
 dialog.sc-menu .sc-menu-g a[aria-current="page"]{background:var(--sc-navy);color:#fff;font-weight:600;border-radius:10px}
 dialog.sc-menu .sc-menu-g a:not([aria-current]):hover{background:var(--sc-chip)}
-.sc-menu-race{margin-top:8px}dialog.sc-menu .sc-menu-race a{font-weight:600}
-.sc-menu-more{margin:14px 0 24px;border-top:1px solid var(--sc-line);padding-top:10px}
 @media (max-width:640px){ .sc-head .sc-nav{display:none !important} .sc-menubtn{display:inline-flex} .sc-head .sc-l{flex:1;min-width:0} .sc-head .sc-brand span{display:inline;font-size:17px} }
 @media (max-width:374px){ .sc-head .sc-r{gap:6px} .sc-head .sc-r .sc-menubtn{padding:0 11px} .sc-head .sc-r .sc-btn{padding:0 10px} }   /* small phones: room for the name beside Sources and Menu */
 @media (max-width:345px){ .sc-head .sc-r .sc-menubtn{font-size:0;gap:0;padding:0;width:40px;justify-content:center} }
@@ -407,8 +386,7 @@ a.sc-brand,a.sc-brand:visited,a.sc-brand:hover{color:var(--sc-ink) !important;te
 .sc-menu-lang button[aria-pressed="true"]{background:var(--sc-navy);color:#fff}
 .sc-menu-lang button:focus-visible{outline:2px solid var(--sc-navy);outline-offset:1px}
 .sc-menu-fb{align-self:flex-start}
-dialog.sc-menu .sc-menu-more{margin-bottom:10px}
-@media (max-width:640px){ .sc-head .sc-langw,.sc-head .sc-fbbtn{display:none !important} }
+dialog.sc-menu @media (max-width:640px){ .sc-head .sc-langw,.sc-head .sc-fbbtn{display:none !important} }
 
 /* ======================================================================================================
    ONE SET OF CONTROLS (Nov. 12, 2026). Every page's buttons, switches, chips, menus and fields look the same.
@@ -552,8 +530,8 @@ html body button.sc-switch{width:46px !important;height:28px !important;min-heig
 
 /* Page pills slide across pages (shape.js "Page pills"): one navy pill behind the current header item / address tab */
 .sc-pagepill{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--sc-navy);pointer-events:none;transition:transform .34s cubic-bezier(.3,.8,.25,1),width .34s cubic-bezier(.3,.8,.25,1),height .34s}
-.sc-haspill > a,.sc-haspill > .sc-sims > .sc-simbtn{position:relative;z-index:1}
-html body .sc-haspill > a[aria-current="page"],html body .sc-haspill > .sc-sims > .sc-simbtn[aria-current="page"]{background:transparent !important;box-shadow:none !important}
+.sc-haspill > a{position:relative;z-index:1}
+html body .sc-haspill > a[aria-current="page"]{background:transparent !important;box-shadow:none !important}
 html body .sc-haspill [aria-current="page"]{transition:color .18s .1s} html body .sc-haspill.sc-pillgo [aria-current="page"]{color:var(--sc-ink) !important;transition:none}   /* the name turns white when the pill gets there, not before */
 @media (prefers-reduced-motion:reduce){ .sc-pagepill{transition:none} }
 
@@ -568,7 +546,7 @@ html.sc-fixhead{scroll-padding-top:calc(var(--sc-head) + 12px)}
    home's squeezed columns, budget/news/wards 40 px wider). These pin it to one look everywhere. */
 html body footer.sc-foot{display:block !important;margin:12px 0 0 !important;padding:0 !important;border:0 !important;border-top:1px solid var(--sc-line) !important;background:#fff !important;font:400 14px/1.4 var(--sc-font) !important;color:var(--sc-mute) !important;text-align:left !important;max-width:none !important;width:auto !important}
 html body footer.sc-foot .sc-foot-in{box-sizing:border-box !important;max-width:1240px !important;width:100% !important;margin:0 auto !important;padding:32px 20px 28px !important;display:grid !important;grid-template-columns:minmax(200px,1.2fr) 3.8fr !important;gap:24px 32px !important}
-html body footer.sc-foot nav{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:20px 24px !important;margin:0 !important;padding:0 !important;max-width:none !important;flex:none !important;justify-content:normal !important}
+html body footer.sc-foot nav{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:20px 24px !important;margin:0 !important;padding:0 !important;max-width:none !important;flex:none !important;justify-content:normal !important}
 html body footer.sc-foot .sc-fcol{display:flex !important;flex-direction:column !important;gap:2px !important;min-width:0 !important}
 html body footer.sc-foot .sc-fcol h2{font:600 13px/1.3 var(--sc-font) !important;color:var(--sc-ink) !important;margin:0 0 6px !important;padding:0 !important;letter-spacing:0 !important;text-transform:none !important;border:0 !important}
 html body footer.sc-foot nav a{font-size:14px !important;color:var(--sc-ink2) !important;text-decoration:none !important;padding:4px 0 !important;line-height:1.3 !important;white-space:normal !important;background:none !important}
@@ -584,7 +562,7 @@ html body footer.sc-foot .sc-fextra{font-size:13px !important}
      page top (.sc-pghead)      trail, name, one or two sentences, "updated", clay picture
      left rail (long pages)     <main class="sc-main sc-rail"> … <nav class="toc"> … <div class="sc-body">
                                 the rail lists the page's sections (shape.js builds it from the cards' headings);
-                                on phones it becomes the "Jump to" menu
+                                on phones it becomes the "On this page" menu
      white cards                .card (or .sc-card): heading, then one line of explanation, then the content,
                                 then the small print (sources, caveats) last
 
@@ -614,7 +592,7 @@ html body:not(.emb) main .sc-card > h2 + :is(p,ul,ol):not(.sub):not(.cap){margin
 /* small print and tables */
 html body:not(.emb) main :is(p,span,div).fine:not(.paper .fine),html body:not(.emb) main p.src,html body:not(.emb) main p.note:not(.lv .note){font-size:13px !important;line-height:1.5 !important;color:var(--sc-mute) !important}
 html body:not(.emb) main table:not(.paper table):not(.rc) td{font-size:14px;line-height:1.45}
-html body:not(.emb) main table:not(.paper table):not(.rc) th{font-size:13px;font-weight:600;color:var(--sc-mute);line-height:1.35}
+html body:not(.emb) main table:not(.paper table):not(.rc,.h-cmp) th{font-size:13px;font-weight:600;color:var(--sc-mute);line-height:1.35}
 
 /* page top: the trail and the name sit at the same height on every page, whatever the picture's shape */
 html body .sc-pghead{align-items:start !important}
@@ -733,9 +711,9 @@ html body footer.sc-foot .sc-fextra{border-color:#33557f !important}
   html body .sc-pghead:has(> .sc-pgart) > div > :is(.sc-trail,h1){max-width:calc(100% - min(42vw,170px) + 6px) !important}
   html body .sc-pghead:has(> .sc-pgart) > div > h1{min-height:62px;font-size:28px !important;text-wrap:balance}
 }
-@media (min-width:861px) and (max-width:990px){ .sc-head.sc-tight .sc-nav > a,.sc-head.sc-tight .sc-simbtn{padding-inline:7px !important;font-size:13px !important} }
-@media (min-width:861px){ .sc-head.sc-snug .sc-nav > a,.sc-head.sc-snug .sc-simbtn{padding-inline:7px !important;font-size:13px !important} }
-@media (min-width:641px){ .sc-head.sc-slim{gap:8px} .sc-head.sc-slim .sc-nav > a,.sc-head.sc-slim .sc-simbtn{padding-inline:5px !important;font-size:13px !important;letter-spacing:-.01em} .sc-head.sc-slim .sc-simbtn{gap:4px} .sc-head.sc-slim .sc-r{gap:5px} .sc-head.sc-slim :is(.sc-r,.sc-ghost) .sc-btn{padding-inline:10px !important} }
+@media (min-width:861px) and (max-width:990px){ .sc-head.sc-tight .sc-nav > a{padding-inline:7px !important;font-size:13px !important} }
+@media (min-width:861px){ .sc-head.sc-snug .sc-nav > a{padding-inline:7px !important;font-size:13px !important} }
+@media (min-width:641px){ .sc-head.sc-slim{gap:8px} .sc-head.sc-slim .sc-nav > a{padding-inline:5px !important;font-size:13px !important;letter-spacing:-.01em} .sc-head.sc-slim .sc-r{gap:5px} .sc-head.sc-slim :is(.sc-r,.sc-ghost) .sc-btn{padding-inline:10px !important} }
 
 @media (min-width:641px) and (max-width:800px){ .sc-head.sc-slim .sc-fbbtn{display:none} }   /* the smallest iPad: feedback is in the footer */
 
@@ -762,8 +740,8 @@ main :is(h1,h2,h3){text-wrap:balance}
 @media (max-width:760px){
   html body footer.sc-foot .sc-foot-in{gap:14px !important}
   html body footer.sc-foot nav{display:block !important}
-  html body footer.sc-foot .sc-fcol:not(:last-child),html body footer.sc-foot .sc-fcol h2{display:none !important}
-  html body footer.sc-foot .sc-fcol:last-child{flex-direction:row !important;flex-wrap:wrap !important;gap:0 20px !important}
+  html body footer.sc-foot .sc-fcol:not(:last-child,.sc-fph),html body footer.sc-foot .sc-fcol h2{display:none !important}
+  html body footer.sc-foot .sc-fcol:is(:last-child,.sc-fph){display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;gap:0 20px !important}
 }
 
 /* A PAGE'S SECTIONS AS ONE LIST (Race for mayor, Your ballot): a picture, a name and its main finding. A <details> opens in place, an <a> goes to its page. */
@@ -805,3 +783,12 @@ html body .sc-kyb summary::before{display:none !important}.sc-kyb summary::-webk
 .sc-kyb summary::after{content:"";width:7px;height:7px;border:solid var(--sc-mute);border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:3px;transition:transform .2s}.sc-kyb details[open] > summary::after{transform:rotate(45deg);margin-top:-4px}
 .sc-kyb details > div{padding-top:8px;max-height:min(58vh,460px);overflow:auto}
 @media (pointer:coarse){.sc-kyb details > summary{min-height:30px}}
+
+/* ---------- the five-item menu on phones: each name with a line under it (Dec. 29, 2026) ---------- */
+.sc-menu-g{padding:10px 8px 14px}
+html body dialog.sc-menu .sc-menu-g a{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:60px;padding:11px 14px;border-radius:12px}
+dialog.sc-menu .sc-menu-g b{font-weight:500;font-size:18px;line-height:1.25}
+dialog.sc-menu .sc-menu-g small{font-size:14px;line-height:1.35;color:var(--sc-mute)}
+dialog.sc-menu .sc-menu-g a[aria-current="page"] :is(b,small){color:#fff}
+html body footer.sc-foot .sc-fph{display:none !important}
+@media (max-width:640px){ html body footer.sc-foot .sc-fph{display:flex !important;margin:0 0 2px !important} }

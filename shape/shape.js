@@ -64,12 +64,12 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|a
   addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });
 }
 /* The left rail on long pages: <nav class="toc"></nav> left empty is filled from the headings of the cards in .sc-body,
-   follows the section being read, and becomes a "Jump to" menu on phones (styles in shape.css, "ONE CARD, ONE TEXT SCALE, ONE RAIL") */
+   follows the section being read, and becomes a "On this page" menu on phones (styles in shape.css, "ONE CARD, ONE TEXT SCALE, ONE RAIL") */
 addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector("main.sc-rail > nav.toc"); if (!nav || nav.children.length) return;
   const secs = [...document.querySelectorAll("main.sc-rail .sc-body > section[id]")].filter(s => s.querySelector("h2")); if (secs.length < 3){ nav.remove(); return; }
   const ul = document.createElement("ul"), wrap = document.createElement("div"), sel = document.createElement("select"), lab = document.createElement("label");
-  wrap.className = "tocsel"; sel.id = "tocSel"; lab.htmlFor = "tocSel"; lab.textContent = "Jump to"; wrap.append(lab, sel);
+  wrap.className = "tocsel"; sel.id = "tocSel"; lab.htmlFor = "tocSel"; lab.textContent = "On this page"; wrap.append(lab, sel);
   const by = {};
   for (const s of secs){ const t = s.querySelector("h2").textContent.trim(), li = document.createElement("li"), a = document.createElement("a"), o = document.createElement("option");
     a.href = "#" + s.id; a.textContent = t; o.value = s.id; o.textContent = t; li.append(a); ul.append(li); sel.append(o); by[s.id] = a; }
@@ -103,32 +103,9 @@ addEventListener("DOMContentLoaded", () => {
   addEventListener("scroll", on, {passive:true}); on();
 })();
 
-/* Header menus (Simulators, Progress): each button opens a list under it (fixed, so the scrolling tab bar can't clip it) */
+/* Race for mayor leaves the header after the runoff (the footer and the home page keep it). */
 (function(){
-  function f(){
-    const groups = [...document.querySelectorAll(".sc-sims")].map(g => ({b: g.querySelector(".sc-simbtn"), m: g.querySelector(".sc-simmenu")})).filter(g => g.b && g.m);
-    if (!groups.length) return;
-    const place = g => { const r = g.b.getBoundingClientRect(); g.m.style.top = (r.bottom + 6) + "px"; g.m.style.left = Math.max(8, Math.min(r.left, innerWidth - g.m.offsetWidth - 8)) + "px"; };
-    const open = (g, on) => { if (on) groups.forEach(o => { if (o !== g && !o.m.hidden){ o.m.hidden = true; o.b.setAttribute("aria-expanded", false); } });
-      g.m.hidden = !on; g.b.setAttribute("aria-expanded", on); if (on){ place(g); const a = g.m.querySelector('[aria-current="page"]') || g.m.querySelector("a"); a && a.focus({preventScroll:true}); } };
-    for (const g of groups){
-      g.b.addEventListener("click", e => { e.stopPropagation(); open(g, g.m.hidden); });
-      g.m.addEventListener("keydown", e => { const L = [...g.m.querySelectorAll("a")], i = L.indexOf(document.activeElement);
-        if (e.key === "ArrowDown"){ e.preventDefault(); L[(i + 1) % L.length].focus(); } if (e.key === "ArrowUp"){ e.preventDefault(); L[(i - 1 + L.length) % L.length].focus(); } });
-    }
-    document.addEventListener("click", e => groups.forEach(g => { if (!g.m.hidden && !g.m.contains(e.target)) open(g, false); }));
-    document.addEventListener("keydown", e => { if (e.key === "Escape") groups.forEach(g => { if (!g.m.hidden){ open(g, false); g.b.focus(); } }); });
-    const again = () => groups.forEach(g => { if (!g.m.hidden) place(g); });
-    addEventListener("resize", again);
-    const n = document.querySelector(".sc-nav"); n && n.addEventListener("scroll", again, {passive:true});
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); })();
-/* Race for mayor has its own tab until the runoff; after that day it goes back to the end of the Progress menu. */
-(function(){
-  function f(){
-    const a = document.querySelector(".sc-nav > a.sc-race"); if (!a) return; const now = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Chicago"}).format(new Date()); if (now <= a.dataset.off) return;
-    const m = [...document.querySelectorAll(".sc-nav .sc-sims")].find(g => g.querySelector('a[href="/progress/"]')); a.className = ""; a.textContent = a.querySelector(".sc-nl").textContent; if (m){ if (a.getAttribute("aria-current")) m.querySelector(".sc-simbtn").setAttribute("aria-current", "page"); m.querySelector(".sc-simmenu").appendChild(a); }
-  }
+  function f(){ const a = document.querySelector(".sc-nav > a.sc-race"); if (!a) return; const now = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Chicago"}).format(new Date()); if (now > a.dataset.off) a.remove(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); })();
 /* Phones: one Menu button instead of the tab bar. The sheet is built from the same nav markup (tools/site/nav.py). */
 (function(){
@@ -139,13 +116,7 @@ addEventListener("DOMContentLoaded", () => {
     (head.querySelector(".sc-r") || head).appendChild(btn);
     const dlg = document.createElement("dialog"); dlg.className = "sc-menu"; dlg.setAttribute("aria-label", "Pages");
     let html = '<div class="sc-menu-top"><b>Shape Chicago</b><button type="button" class="sc-btn" data-close>Close</button></div>';
-    const item = a => '<a href="' + a.getAttribute("href") + '"' + (a.getAttribute("aria-current") ? ' aria-current="page"' : "") + '>' + (a.querySelector(".sc-nl") || a).textContent + '</a>', race = nav.querySelector(":scope > a.sc-race");
-    if (race) html += '<div class="sc-menu-g sc-menu-race">' + item(race) + '</div>';
-    nav.querySelectorAll(".sc-sims").forEach(g => {
-      const t = g.querySelector(".sc-simhd"); html += '<h2>' + (t ? t.textContent : "") + '</h2><div class="sc-menu-g">';
-      g.querySelectorAll(".sc-simmenu a").forEach(a => { html += '<a href="' + a.getAttribute("href") + '"' + (a.classList.contains("sc-simalt") ? ' class="alt"' : "") + (a.getAttribute("aria-current") ? ' aria-current="page"' : "") + '>' + a.textContent + '</a>'; });
-      html += '</div>'; });
-    html += '<div class="sc-menu-g sc-menu-more">'; nav.querySelectorAll(":scope > a:not(.sc-race)").forEach(a => { html += item(a); }); html += '</div>';
+    html += '<div class="sc-menu-g">'; nav.querySelectorAll(":scope > a").forEach(a => { html += '<a href="' + a.getAttribute("href") + '"' + (a.getAttribute("aria-current") ? ' aria-current="page"' : "") + '><b>' + (a.querySelector(".sc-nl") || a).textContent + '</b><small>' + (a.dataset.s || "") + '</small></a>'; }); html += '</div>';
     // language and feedback live here on phones, so the header keeps the name and one Menu button
     const LN = [["en", "English"], ["es", "Español"], ["zh", "中文"], ["pl", "Polski"]], cur = window.scLang || "en";
     html += '<div class="sc-menu-foot"><div class="sc-menu-lang" role="group" aria-label="Language">' + LN.map(([k, n]) => '<button type="button" translate="no" data-lang="' + k + '"' + (k === cur ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + n + '</button>').join("") + '</div><button type="button" class="sc-btn sc-menu-fb">Send feedback</button></div>';
@@ -202,16 +173,17 @@ addEventListener("DOMContentLoaded", () => {
     });
   }
   window.scShowAds = () => load().then(render);
-  const FOOT = [["Simulators", [["/housing/","Housing"],["/transit/","Transit"],["/budget/","Budget"],["/pensions/","Pensions"],["/bears/","Bears stadium"],["/plans/","Plans people made"]]],
-    ["Your address", [["/lot/","Zoning and rules"],["/grants/","Grants and help"]]],
-    ["Follow along", [["/stories/","Stories"],["/progress/","Progress"],["/progress/projects/","Big projects"],["/mayor/","Race for mayor"],["/wards/","Your ward"],["/news/","News"],["/learn/","Learn"]]],
+  const FOOT = [["Follow", [["/2027-budget/","2027 budget"],["/mayor/","Race for mayor"],["/ballot/","Your ballot"],["/progress/decisions/","What’s next"],["/news/","News"],["/stories/","Our analysis"]]],
+    ["Your address", [["/address/","Look up an address"],["/wards/","Ward records"],["/lot/","Zoning and rules"],["/grants/","Grants and assistance"]]],
+    ["City data", [["/progress/housing/","Housing"],["/progress/around/","Getting around"],["/progress/money/","City money"],["/tracker/","Permit tracker"]]],
+    ["Tools", [["/housing/","Housing"],["/transit/","Transit"],["/budget/","Budget"],["/pensions/","Pensions"],["/bears/","Bears stadium"],["/learn/","Learn"],["/plans/","Community plans"]]],
     ["About", [["/about/","About this site"],["/press/","For media"],["/support/","Support"],["/privacy/","Privacy"],["/terms/","Terms"]]]];
   function footer(){
     /* the shared footer: <footer class="sc-foot" data-sc-foot>Not affiliated…</footer> keeps its line and gets the brand,
        four columns of page links, and a bottom row (feedback, languages, support) that later scripts fill (.sc-fextra) */
     document.querySelectorAll("footer[data-sc-foot]").forEach(el => {
       const line = el.textContent.trim() || "Not affiliated with the City of Chicago.";
-      el.innerHTML = `<div class="sc-foot-in"><div class="sc-fbrand"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a><p>${esc(line)}</p></div><nav aria-label="All pages">${FOOT.map(([h, L]) => `<div class="sc-fcol"><h2>${esc(h)}</h2>${L.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join("")}</div>`).join("")}</nav><div class="sc-fextra"></div></div>`;
+      el.innerHTML = `<div class="sc-foot-in"><div class="sc-fbrand"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a><p>${esc(line)}</p></div><nav aria-label="All pages"><div class="sc-fcol sc-fph"><a href="/progress/decisions/">What’s next</a><a href="/news/">News</a><a href="/stories/">Our analysis</a></div>${FOOT.map(([h, L]) => `<div class="sc-fcol"><h2>${esc(h)}</h2>${L.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join("")}</div>`).join("")}</nav><div class="sc-fextra"></div></div>`;
       el.removeAttribute("data-sc-foot");
     });
     const f = document.querySelector("footer");
@@ -486,11 +458,11 @@ window.scMap = {
   b.setAttribute("data-cf-beacon", JSON.stringify({token: CF_TOKEN, spa: false})); document.head.appendChild(b);
 })();
 
-/* "Your address": the lot tool and grants finder share one address. Any element with [data-atabs] becomes a tab row
+/* "Your address": the address page, the lot tool and the grants finder share one address. Any element with [data-atabs] becomes a tab row
    linking the three, each carrying ?q=<address>. Pages call window.scSetAddr(label) when someone picks an address; the address is
    kept in this browser (localStorage "sc-addr") so the next tab opens on it. */
 (function(){
-  const TABS = [["/lot/", "Zoning and rules", "Zoning"], ["/grants/", "Grants and help", "Grants"]];   // long and phone labels
+  const TABS = [["/address/", "Overview", "Overview"], ["/lot/", "Zoning and rules", "Zoning"], ["/grants/", "Grants and assistance", "Grants"]];   // long and phone labels
   const get = () => { try { return localStorage.getItem("sc-addr") || ""; } catch(e){ return ""; } };
   function draw(){
     const a = get();
@@ -672,7 +644,7 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
   if (window.scPagePill) return; window.scPagePill = true;
   const KEY = "sc-pill", reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tracks = () => [["nav", document.querySelector(".sc-head .sc-nav")], ["atab", document.querySelector(".sc-atl")]].filter(x => x[1]);
-  const cur = t => t.querySelector(':scope > a[aria-current="page"]') || (t.querySelector(':scope > .sc-sims > .sc-simbtn[aria-current="page"]'));
+  const cur = t => t.querySelector(':scope > a[aria-current="page"]');
   function rect(t, el){ const a = t.getBoundingClientRect(), b = el.getBoundingClientRect(); return {x: b.left - a.left + t.scrollLeft, y: b.top - a.top + t.scrollTop, w: b.width, h: b.height}; }
   function put(p, r){ p.style.width = r.w + "px"; p.style.height = r.h + "px"; p.style.transform = `translate(${r.x}px,${r.y}px)`; }
   let saved = {}; try { const s = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (s && Date.now() - s.t < 4000) saved = s.r; sessionStorage.removeItem(KEY); } catch (e) {}

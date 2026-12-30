@@ -9,7 +9,7 @@ Decisions | Decisiones | 待决事项 | Decyzje
 The race for mayor | La carrera por la alcaldía | 市长竞选 | Wybory burmistrza
 Fourteen people want the job. See who they are, what they’d do and who’s behind them. | Catorce personas quieren el puesto. Mira quiénes son, qué harían y quién los respalda. | 14人竞选市长。看看他们是谁、想做什么、谁在支持他们。 | O urząd ubiega się czternaście osób. Zobacz, kim są, co chcą zrobić i kto je popiera.
 Meet the candidates | Conoce a los candidatos | 认识候选人 | Poznaj kandydatów
-Compare them | Compáralos | 对比候选人 | Porównaj ich
+Compare candidates | Compáralos | 对比候选人 | Porównaj ich
 people running for mayor › | personas que buscan la alcaldía › | 人竞选市长 › | osób kandyduje na burmistrza ›
 Follow the campaign money › | Sigue el dinero de las campañas › | 追踪竞选资金 › | Śledź pieniądze na kampanie ›
 Who gave to whom, and who deals with City Hall | Quién le dio a quién, y quién tiene tratos con el Ayuntamiento | 谁捐给了谁，谁与市政厅有往来 | Kto komu dał i kto ma interesy z Ratuszem
@@ -190,7 +190,7 @@ Ranked by homes added with your current map | Ordenadas por viviendas agregadas 
 What happened and sources | Qué pasó y fuentes | 结果与来源 | Co się stało i źródła
 Citywide | En toda la ciudad | 全市 | W całym mieście
 Worked in other cities, not on the table here | Funcionó en otras ciudades, aquí no se discute | 在其他城市有效，这里尚未讨论 | Zadziałało w innych miastach, tu nie jest rozważane
-Ones that cut supply: what not to do | Las que reducen la oferta: qué no hacer | 减少供给的政策：不该做的事 | Te, które zmniejszają podaż: czego nie robić
+Policies that reduce supply | Las que reducen la oferta: qué no hacer | 减少供给的政策：不该做的事 | Te, które zmniejszają podaż: czego nie robić
 Already law, built into today’s numbers | Ya es ley, incluido en los números de hoy | 已成法律，计入今天的数字 | Już obowiązuje, uwzględnione w dzisiejszych liczbach
 No parking minimums near transit | Sin mínimos de estacionamiento cerca del transporte | 公交附近无最低停车要求 | Bez minimów parkingowych przy transporcie
 Passed July 2025 | Aprobado en julio de 2025 | 2025年7月通过 | Przyjęte w lipcu 2025
@@ -226,7 +226,7 @@ No plans yet. Finish a simulation to be the first. | Aún no hay planes. Termina
 Plan gallery | Galería de planes | 方案库 | Galeria planów
 My neighborhood | Mi barrio | 我的社区 | Moja dzielnica
 The gallery is offline right now. Try again in a few minutes; your own plans stay saved in this browser. | La galería no está disponible ahora. Intenta en unos minutos; tus planes siguen guardados en este navegador. | 方案库暂时离线。请几分钟后再试；你自己的方案仍保存在此浏览器中。 | Galeria jest teraz niedostępna. Spróbuj za kilka minut; twoje plany są zapisane w tej przeglądarce.
-See every plan, with maps, on Plans people made | Ve todos los planes, con mapas, en Planes que hizo la gente | 在“大家的方案”中查看全部方案和地图 | Zobacz wszystkie plany z mapami w Planach mieszkańców
+See every plan, with maps, on Community plans | Ve todos los planes, con mapas, en Planes que hizo la gente | 在“大家的方案”中查看全部方案和地图 | Zobacz wszystkie plany z mapami w Planach mieszkańców
 Post your plan from the results screen after you simulate. Open any plan to remix it. | Publica tu plan desde la pantalla de resultados después de simular. Abre cualquier plan para modificarlo. | 模拟后可在结果页发布方案。打开任一方案即可在其基础上修改。 | Opublikuj plan z ekranu wyników po symulacji. Otwórz dowolny plan, by go przerobić.
 City permits | Permisos de la ciudad | 市政府许可 | Pozwolenia miejskie
 Big project (from its site plan) | Proyecto grande (según su plano) | 大型项目（依其总平面图） | Duży projekt (z jego planu)
@@ -299,8 +299,8 @@ Permits come after the zoning vote they are matched to | Los permisos son poster
 All 50 wards have an alderperson | Los 50 distritos tienen concejal | 50个选区均有市议员 | Wszystkie 50 okręgów ma radnego
 This term’s zoning changes are never more than all years’ | Los cambios de zonificación de este periodo nunca superan los de todos los años | 本届的分区变更不多于历年合计 | Zmian stref w tej kadencji nie jest więcej niż we wszystkich latach
 Every contact address is the city’s or the ward’s own | Cada dirección de contacto es de la ciudad o del propio distrito | 每个联系地址都属于市政府或该选区 | Każdy adres kontaktowy należy do miasta lub okręgu
-Street money: budget minus committed equals the balance in all 50 wards | Dinero para calles: el presupuesto menos lo comprometido da el saldo en los 50 distritos | 街道经费：预算减已承诺等于余额，50个选区均如此 | Pieniądze na ulice: budżet minus przydzielone równa się saldu we wszystkich 50 okręgach
-Street money: the kinds of work add up to what each ward committed | Dinero para calles: los tipos de obra suman lo que comprometió cada distrito | 街道经费：各类工程相加等于各选区承诺额 | Pieniądze na ulice: rodzaje prac sumują się do kwoty każdego okręgu
+Street funding: budget minus committed equals the balance in all 50 wards | Dinero para calles: el presupuesto menos lo comprometido da el saldo en los 50 distritos | 街道经费：预算减已承诺等于余额，50个选区均如此 | Pieniądze na ulice: budżet minus przydzielone równa się saldu we wszystkich 50 okręgach
+Street funding: the kinds of work add up to what each ward committed | Dinero para calles: los tipos de obra suman lo que comprometió cada distrito | 街道经费：各类工程相加等于各选区承诺额 | Pieniądze na ulice: rodzaje prac sumują się do kwoty każdego okręgu
 City Hall calendar has meetings ahead | El calendario del Ayuntamiento tiene reuniones por venir | 市政厅日历有即将召开的会议 | W kalendarzu Ratusza są nadchodzące posiedzenia
 All but a few buildings have a number of homes | Casi todos los edificios tienen un número de viviendas | 除少数外，建筑均有住房数 | Prawie wszystkie budynki mają podaną liczbę mieszkań
 Every building falls inside Chicago | Cada edificio está dentro de Chicago | 每栋建筑都在芝加哥境内 | Każdy budynek leży w Chicago

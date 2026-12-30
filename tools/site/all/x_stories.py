@@ -57,7 +57,7 @@ The rule is loosening. Since 2025, owners can ask to turn an empty shop into a h
 without a public hearing | sin audiencia pública | 无需公开听证 | bez publicznego wysłuchania
 . In October, the Metropolitan Planning Council said the shop | . En octubre, el Metropolitan Planning Council dijo que el local | 。10月，Metropolitan Planning Council 表示店铺 | . W październiku Metropolitan Planning Council uznała, że lokal
 should be optional near transit | debería ser opcional cerca del transporte | 在公交附近应可选建 | powinien być opcjonalny przy transporcie
-How’s your neighborhood doing? | ¿Cómo va tu barrio? | 你的社区怎么样？ | Jak wypada Twoja dzielnica?
+Results by neighborhood | ¿Cómo va tu barrio? | 你的社区怎么样？ | Jak wypada Twoja dzielnica?
 None today | Ninguno hoy | 如今没有 | Dziś brak
 Never had one | Nunca tuvo | 从未有过 | Nigdy nie było
 The one we checked has a business. | El que revisamos tiene un negocio. | 我们查的这一家有商家。 | W sprawdzonym lokalu działa firma.
@@ -126,7 +126,7 @@ Together they would hold 2,313 homes | Juntos tendrían 2,313 viviendas | 合计
 Here is each of the 111, drawn by how many homes it promised. Half of those homes were in just three plans, all in Fulton Market. | Aquí está cada uno de los 111, según cuántas viviendas prometía. La mitad estaba en solo tres planes, todos en Fulton Market. | 这里是111处，按承诺的住房数绘制。其中一半仅来自三个方案，全在 Fulton Market。 | Oto wszystkie 111, narysowane według liczby obiecanych mieszkań. Połowa z nich była w zaledwie trzech planach, wszystkie w Fulton Market.
 A yes goes further in some neighborhoods | Un sí rinde más en algunos barrios | 在有些社区，批准更能落地 | W niektórych dzielnicach zgoda znaczy więcej
 All seven approvals in Uptown have a new building permit. So do nine of the 11 in North Center. On the Near West Side, eight of 24 have nothing. | Las siete aprobaciones de Uptown tienen permiso para un edificio nuevo. También nueve de las 11 de North Center. En Near West Side, ocho de 24 no tienen nada. | Uptown 的七项批准都已有新建许可，North Center 的11项中有九项。Near West Side 的24项中有八项毫无动静。 | Wszystkie siedem zgód w Uptown ma pozwolenie na nowy budynek. Podobnie dziewięć z 11 w North Center. Na Near West Side osiem z 24 nie ma nic.
-What happened near you? | ¿Qué pasó cerca de ti? | 你附近的情况如何？ | Co się stało w Twojej okolicy?
+Results by neighborhood | ¿Qué pasó cerca de ti? | 你附近的情况如何？ | Co się stało w Twojej okolicy?
 Each bar is one neighborhood’s approvals. Open one to see every address. | Cada barra son las aprobaciones de un barrio. Ábrela para ver cada dirección. | 每条代表一个社区的批准。点开查看每个地址。 | Każdy pasek to zgody w jednej dzielnicy. Otwórz go, by zobaczyć adresy.
 New building permitted | Edificio nuevo con permiso | 新楼已获许可 | Pozwolenie na nowy budynek
 Homes being added to the old building | Viviendas agregadas al edificio viejo | 在旧楼中增加住房 | Mieszkania dodawane do starego budynku

@@ -9,7 +9,7 @@ T = {
     "Answer a few questions and see the city, county, state and federal programs you might qualify for in Chicago: what each pays, whether it's open, and where to apply.":
         'Responde unas preguntas y ve los programas de la ciudad, el condado, el estado y el gobierno federal para los que podrías calificar en Chicago: cuánto da cada uno, si está abierto y dónde solicitarlo.',
     'Nothing you type leaves this page. No account. Programs you star stay in this browser.': 'Nada de lo que escribes sale de esta página. Sin cuenta. Los programas que marcas con estrella se quedan en este navegador.',
-    'What are you working on?': '¿En qué estás trabajando?', 'Pick any that apply': 'Elige todas las que apliquen',
+    'Which of these describe you?': '¿En qué estás trabajando?', 'Pick any that apply': 'Elige todas las que apliquen',
     'Buying a home': 'Comprar una casa', 'A home I own': 'Una casa que es mía', 'Renting': 'Rento', 'A building I rent out': 'Un edificio que rento a otros',
     'A storefront or business building': 'Un local o edificio comercial', 'Building housing': 'Construir vivienda',
     'Address': 'Dirección', '(optional, in Chicago)': '(opcional, en Chicago)', 'Your household': 'Tu hogar', 'People': 'Personas', 'Choose': 'Elige',
@@ -17,7 +17,7 @@ T = {
     'Someone has a disability': 'Alguien tiene una discapacidad', 'A veteran lives here': 'Aquí vive un veterano',
     'A veteran with a VA disability rating': 'Un veterano con calificación de discapacidad del VA', 'I live in the building': 'Vivo en el edificio',
     'Homes in the building': 'Viviendas en el edificio', '2 to 4': '2 a 4', '5 or more': '5 o más', "I haven't owned a home in the last three years": 'No he sido dueño de una casa en los últimos tres años',
-    'Programs check your papers themselves; this only points you to the right ones.': 'Cada programa revisa tus documentos; esto solo te indica cuáles buscar.',
+    'Each program makes its own eligibility decision.': 'Cada programa revisa tus documentos; esto solo te indica cuáles buscar.',
     'Building affordable housing?': '¿Construyes vivienda asequible?',
     "The deal check scores a site against the city's tax credit plan, estimates the cost and builds a capital stack from the sources it qualifies for.":
         'El análisis evalúa un terreno según el plan de créditos fiscales de la ciudad, estima el costo y arma una estructura de financiamiento con las fuentes para las que califica.',

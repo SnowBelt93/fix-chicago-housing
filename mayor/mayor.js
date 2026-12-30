@@ -138,7 +138,7 @@
   }
 
   /* ---- all 14 on one issue, in ballot order ---- */
-  const TOOL = {housing: ["/housing/", "Try rezoning the city yourself"], taxes: ["/budget/", "Try closing the gap yourself"], pensions: ["/pensions/", "See what paying sooner does"], cta: ["/transit/", "Draw your own line"]};
+  const TOOL = {housing: ["/housing/", "Open the housing simulator"], taxes: ["/budget/", "Open the budget simulator"], pensions: ["/pensions/", "Open the pensions simulator"], cta: ["/transit/", "Draw your own line"]};
   function issue(i){
     const x = I[i], n = D.i.indexOf(x), yes = C.filter(c => plans(i, c[0]).length), no = C.filter(c => !yes.includes(c));
     return `${back}<div class="pt is">${icon(x[5])}<div><h1 tabindex="-1">${esc(x[1])}</h1><p>${esc(x[2])}${TOOL[i] ? ` <a href="${TOOL[i][0]}">${TOOL[i][1]}</a>` : ""}</p></div></div><section class="mc al14">${yes.map(c => `<section><h3><a href="/mayor/${c[0]}/">${nm(c[0])}</a></h3>${ul(plans(i, c[0]))}</section>`).join("")}${no.length ? `<p class="none">We found nothing on this from ${list(no.map(c => last(c[0])))}.</p>` : ""}</section>` +
@@ -149,7 +149,7 @@
   let picks = []; const go = $("cgo"), chips = [...$("ppl").children];
   function setp(){
     chips.forEach(b => { const on = picks.includes(b.dataset.k); b.setAttribute("aria-pressed", on); b.disabled = !on && picks.length > 2; }); const ok = picks.length > 1, P = C.map(c => c[0]).filter(k => picks.includes(k));
-    if (ok) go.href = "#" + P.join("+"); else go.removeAttribute("href"); go.setAttribute("aria-disabled", !ok); go.innerHTML = `<span>${ok ? `Compare ${list(P.map(last))}` : picks.length ? "Pick one more" : "Pick two people"}</span>`;
+    if (ok) go.href = "#" + P.join("+"); else go.removeAttribute("href"); go.setAttribute("aria-disabled", !ok); go.innerHTML = `<span>${ok ? `Compare ${list(P.map(last))}` : picks.length ? "Pick one more" : "Choose two candidates"}</span>`;
   }
   chips.forEach(b => b.onclick = () => { const k = b.dataset.k; picks = picks.includes(k) ? picks.filter(x => x !== k) : picks.concat(k); setp(); });
   /* the dates: what's behind us, and what's next */

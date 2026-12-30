@@ -5,7 +5,7 @@
   const LON0 = -87.945, LON1 = -87.52, LAT1 = 42.03, K = Math.cos(41.85 * Math.PI / 180), SC = 300 / ((LON1 - LON0) * K), VB = svg.viewBox.baseVal;
   const PLAY = '<svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>', STOP = '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
   const bar = document.createElement("div"); bar.className = "mplay"; bar.innerHTML = '<button type="button" aria-label="Play the years">' + PLAY + '</button><b></b><span>Watch every building permitted since 2019</span>'; document.querySelector("#homes-wards .mside").appendChild(bar);
-  const dk = document.createElement("div"); dk.hidden = true; dk.innerHTML = window.scKy ? scKy([["dot", "#c8354a", "A building permitted that year"], ["dot", "#8c8e91", "Permitted in an earlier year"], ["size", "#5a6069", "Bigger dot, more homes"]], "col") : ""; bar.after(dk);
+  const dk = document.createElement("div"); dk.hidden = true; dk.innerHTML = window.scKy ? scKy([["dot", "#c8354a", "A building permitted that year"], ["dot", "#8c8e91", "Permitted in an earlier year"], ["size", "#5a6069", "Larger dots have more homes"]], "col") : ""; bar.after(dk);
   const btn = bar.querySelector("button"), yr = bar.querySelector("b"), tx = bar.querySelector("span"); let P = null, cv = null, raf = 0, t0 = 0, shown = -1;
   function draw(t){ // t = years since the first one, fractional
     const c = cv.getContext("2d"), r = Math.min(2, devicePixelRatio || 1), w = box.clientWidth, h = box.clientHeight; if (cv.width !== Math.round(w * r)){ cv.width = Math.round(w * r); cv.height = Math.round(h * r); }

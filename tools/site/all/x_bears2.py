@@ -10,7 +10,7 @@ North end of Soldier Field | Lado norte de Soldier Field | Soldier Field 北端 
 Hammond, Wolf Lake | Hammond, Wolf Lake | Hammond, Wolf Lake | Hammond, Wolf Lake
 Satellite view | Vista satelital | 卫星视图 | Widok satelitarny
 What matters to you | Qué te importa | 你看重什么 | Co jest dla Ciebie ważne
-What matters most? Pick up to three. | ¿Qué importa más? Elige hasta tres. | 什么最重要？最多选三项。 | Co jest najważniejsze? Wybierz do trzech.
+What matters most to you? Choose up to three. | ¿Qué importa más? Elige hasta tres. | 什么最重要？最多选三项。 | Co jest najważniejsze? Wybierz do trzech.
 What matters most | Lo que más importa | 最看重的 | Co najważniejsze
 What matters to you: | Lo que te importa: | 你看重的： | Co jest dla Ciebie ważne:
 Traffic | Tráfico | 交通 | Ruch
@@ -19,9 +19,9 @@ The sites | Los sitios | 各地点 | Miejsca
 Earlier sites | Sitios anteriores | 前面的地点 | Poprzednie miejsca
 More sites | Más sitios | 更多地点 | Więcej miejsc
 Stadium site | Sitio del estadio | 球场地点 | Miejsce na stadion
-Votes, and what a stadium does for a city | Los votos, y qué hace un estadio por una ciudad | 投票，以及球场给城市带来什么 | Głosy i co stadion daje miastu
+Votes and economic effects | Los votos, y qué hace un estadio por una ciudad | 投票，以及球场给城市带来什么 | Głosy i co stadion daje miastu
 One vote per person a day. | Un voto por persona al día. | 每人每天一票。 | Jeden głos na osobę dziennie.
-Show where people dropped their own pins | Mostrar dónde puso la gente sus marcadores | 显示大家放的标记 | Pokaż, gdzie ludzie postawili pinezki
+Show sites suggested by others | Mostrar dónde puso la gente sus marcadores | 显示大家放的标记 | Pokaż, gdzie ludzie postawili pinezki
 Hide people's pins | Ocultar los marcadores | 隐藏大家的标记 | Ukryj pinezki
 All the sites, side by side | Todos los sitios, lado a lado | 所有地点对比 | Wszystkie miejsca obok siebie
 What does a stadium do for a city? | ¿Qué hace un estadio por una ciudad? | 球场给城市带来什么？ | Co stadion daje miastu?
@@ -31,12 +31,12 @@ are ours (assumptions). Trains: how many lines stop within a walk. Traffic: in t
 each answer you pick is scaled from the worst site to the best and averaged. Trains beyond a full stadium don’t earn more. Money isn’t scored: the public costs aren’t comparable yet. | cada respuesta que eliges se escala del peor sitio al mejor y se promedia. Trenes de más para un estadio lleno no suman. El dinero no se puntúa: los costos públicos aún no son comparables. | 你选的每项按最差到最好地点换算后取平均。火车运力超过满座不再加分。资金不计分：公共成本尚无法比较。 | każdą wybraną odpowiedź skalujemy od najgorszego do najlepszego miejsca i uśredniamy. Pociągi ponad pełny stadion nie dają więcej. Pieniędzy nie oceniamy: kosztów publicznych nie da się jeszcze porównać.
 cars start from where people live, 5 to 18 km away (2020 Census blocks), and take the fastest route on expressways and main streets mapped in OpenStreetMap (the same streets the transit tool uses), at about 85 km/h on expressways and 35 km/h on main streets. Each road carries about 4,000 cars an hour each way on expressways and 1,100 on main streets (assumptions); as a road fills past that, trips on it slow down along the standard BPR curve (travel time × 1 + 0.15 × load⁴). Ramps aren't in the map data, so expressways join main streets at each exit OpenStreetMap marks, and short gaps in the mapped expressways (bridges, toll plazas) are closed (1,500 cars an hour, assumption). Side streets aren't in the map, so real traffic spreads out more. Fans aim to arrive 10 minutes to 2½ hours before kickoff and leave home early enough to make it, so everyone gets in; the question is how long the drive takes. Trains run on the real tracks at the game-day frequency above, and each one lets its fans off at the station to walk to the gates. The run starts when the first fans leave home and ends at kickoff, in about 15 seconds. Each dot in the stands is about 25 fans. | los autos salen de donde vive la gente, a entre 5 y 18 km (manzanas del Censo 2020), y toman la ruta más rápida por autopistas y calles principales de OpenStreetMap (las mismas de la herramienta de transporte), a unos 85 km/h en autopistas y 35 km/h en calles principales. Cada vía lleva por hora y sentido unos 4,000 autos en autopistas y 1,100 en calles principales (supuestos); cuando se llena más, los viajes se hacen más lentos según la curva BPR estándar (tiempo × 1 + 0.15 × carga⁴). Las rampas no están en los datos, así que las autopistas se unen a las calles en cada salida que marca OpenStreetMap, y se cierran los huecos cortos (puentes, peajes; 1,500 autos por hora, supuesto). Las calles laterales no están en el mapa, así que el tráfico real se reparte más. Los aficionados buscan llegar entre 10 minutos y 2½ horas antes del inicio y salen con tiempo, así que todos entran; la cuestión es cuánto tarda el viaje. Los trenes circulan por las vías reales con la frecuencia de día de partido y dejan a los aficionados en la estación para caminar a las puertas. La simulación empieza cuando salen los primeros y termina al inicio del partido, en unos 15 segundos. Cada punto en las gradas son unos 25 aficionados. | 汽车从居民住处出发，距离5至18公里（2020年普查街区），沿 OpenStreetMap 标出的高速和主干道（与交通工具相同）走最快路线，高速约85公里/小时，主干道约35公里/小时。每条路每小时单向约可通行4000辆（高速）和1100辆（主干道）（假设）；超过后按标准 BPR 曲线变慢（行驶时间 × 1 + 0.15 × 负荷⁴）。数据没有匝道，因此高速在 OpenStreetMap 标出的每个出口与主干道相连，高速上的短缺口（桥梁、收费站）已接上（每小时1500辆，假设）。地图不含小街，实际车流更分散。球迷计划在开球前10分钟至2个半小时到达并提前出门，因此人人都能入场；问题是路上要多久。火车按比赛日班次在真实轨道上运行，把球迷送到车站后步行入场。模拟从第一批球迷出门开始，到开球结束，约15秒。看台上每个点约代表25名球迷。 | auta ruszają stamtąd, gdzie mieszkają ludzie, 5–18 km dalej (obwody spisu 2020), i jadą najszybszą trasą autostradami i głównymi ulicami z OpenStreetMap (tymi samymi co w narzędziu transportowym), około 85 km/h i 35 km/h. Każda droga mieści na godzinę w jedną stronę około 4000 aut na autostradzie i 1100 na głównej ulicy (założenia); powyżej tego jazda zwalnia według krzywej BPR (czas × 1 + 0,15 × obciążenie⁴). W danych nie ma zjazdów, więc autostrady łączą się z ulicami przy każdym zjeździe zaznaczonym w OpenStreetMap, a krótkie luki (mosty, bramki) są zamknięte (1500 aut na godzinę, założenie). Bocznych ulic nie ma na mapie, więc prawdziwy ruch bardziej się rozkłada. Kibice chcą dotrzeć od 10 minut do 2,5 godziny przed meczem i wyjeżdżają odpowiednio wcześnie, więc wejdą wszyscy; pytanie, jak długo potrwa droga. Pociągi jeżdżą po prawdziwych torach z częstotliwością z dnia meczu i wysadzają kibiców na stacji. Symulacja zaczyna się, gdy wyruszają pierwsi, i kończy z początkiem meczu, po około 15 sekundach. Każda kropka na trybunach to około 25 kibiców.
 One of the Bears’ two options | Una de las dos opciones de los Bears | 熊队两个选项之一 | Jedna z dwóch opcji Bears
-A developer’s pitch | Propuesta de un desarrollador | 开发商提案 | Propozycja dewelopera
+Developer proposal | Propuesta de un desarrollador | 开发商提案 | Propozycja dewelopera
 The Bears’ 2024 plan, shelved | El plan de los Bears de 2024, archivado | 熊队2024年方案，已搁置 | Plan Bears z 2024 r., odłożony
 City concepts from 2022 | Conceptos de la ciudad de 2022 | 市政府2022年概念 | Koncepcje miasta z 2022 r.
 An architect’s concept | Concepto de un arquitecto | 建筑师概念 | Koncepcja architekta
 Anywhere in the region | En cualquier lugar de la región | 区域内任意地点 | Gdziekolwiek w regionie
-Drop a stadium on the map and see how it does. | Pon un estadio en el mapa y mira cómo le va. | 在地图上放一座球场，看看效果。 | Postaw stadion na mapie i zobacz, jak wypadnie.
+Place a stadium anywhere on the map to compare it. | Pon un estadio en el mapa y mira cómo le va. | 在地图上放一座球场，看看效果。 | Postaw stadion na mapie i zobacz, jak wypadnie.
 Drag the dome to move it | Arrastra el domo para moverlo | 拖动穹顶来移动 | Przeciągnij kopułę, by ją przesunąć
 Your spot | Tu lugar | 你的位置 | Twoje miejsce
 Drop a pin on the map first | Primero pon un marcador en el mapa | 请先在地图上放标记 | Najpierw postaw pinezkę na mapie
@@ -119,7 +119,7 @@ Lights | Luces | 灯光 | Światła
 Fix my commute | Mejora mi viaje al trabajo | 改善我的通勤 | Popraw mój dojazd
 Enter home and work. See which project would help you most. | Escribe tu casa y tu trabajo. Mira qué proyecto te ayudaría más. | 输入住处和工作地点，看哪个项目最有帮助。 | Podaj dom i pracę. Zobacz, który projekt pomoże najbardziej.
 Who gets a faster trip | Quién viaja más rápido | 谁的出行更快 | Kto dojedzie szybciej
-Light up the neighborhoods your plan helps | Ilumina los barrios que tu plan ayuda | 点亮你的方案惠及的社区 | Podświetl dzielnice, którym pomaga Twój plan
+See which neighborhoods your plan helps | Ilumina los barrios que tu plan ayuda | 点亮你的方案惠及的社区 | Podświetl dzielnice, którym pomaga Twój plan
 Which project would help you most? | ¿Qué proyecto te ayudaría más? | 哪个项目对你帮助最大？ | Który projekt pomoże Ci najbardziej?
 Home: address or station | Casa: dirección o estación | 住处：地址或车站 | Dom: adres lub stacja
 Work: address or station | Trabajo: dirección o estación | 工作地点：地址或车站 | Praca: adres lub stacja
@@ -193,7 +193,7 @@ CH = 'Chicago\'s plan is due to the Bears by Jan. 19, 2027, and the city hasn\'t
 for e, s, z, p in (("The Bears haven't shown interest in this one.", 'Los Bears no han mostrado interés en este.', '熊队未对此地表示兴趣。', 'Bears nie wykazali nim zainteresowania.'), ('This plan was shelved in 2025.', 'Este plan se archivó en 2025.', '该方案2025年搁置。', 'Ten plan odłożono w 2025 r.'), ('The lease here runs through 2033.', 'El contrato aquí dura hasta 2033.', '此处租约至2033年。', 'Umowa najmu trwa tu do 2033 r.'),
     ('The Bears have called this site too narrow.', 'Los Bears han dicho que este sitio es demasiado angosto.', '熊队曾称此地太窄。', 'Bears uznali to miejsce za zbyt wąskie.'), ('This one also needs the White Sox to leave.', 'Este además necesita que se vayan los White Sox.', '此方案还需白袜队搬走。', 'Tu dodatkowo musieliby odejść White Sox.'), ('This one was pitched Nov. 30.', 'Este se propuso el 30 de noviembre.', '此方案11月30日提出。', 'Zaproponowano je 30 listopada.')):
     T[CH + ' ' + e] = ('Chicago debe entregar su plan a los Bears antes del 19 de enero de 2027, y la ciudad no ha dicho qué sitios incluye. ' + s, '芝加哥须在2027年1月19日前向熊队提交方案，市政府未说明包含哪些地点。' + z, 'Chicago ma przekazać Bears plan do 19 stycznia 2027 r.; miasto nie podało, które miejsca obejmuje. ' + p)
-TAG = '(One of the Bears’ two options|A developer’s pitch|The Bears’ 2024 plan, shelved|City concepts from 2022|An architect’s concept)'
+TAG = '(One of the Bears’ two options|Developer proposal|The Bears’ 2024 plan, shelved|City concepts from 2022|An architect’s concept)'
 R += [
   ['^' + TAG + r' · (.+)$', '[[$1]] · $2', '[[$1]] · $2', '[[$1]] · $2'],
   [r'^could ride in before kickoff\. The closest stop is (.+), ([\d.]+) miles away\.$', 'podrían llegar en tren antes del partido. La parada más cercana es $1, a $2 millas.', '可在开球前坐火车到达。最近的车站是 $1，距离$2英里。', 'mogłoby dojechać przed meczem. Najbliższa stacja to $1, $2 mili stąd.'],

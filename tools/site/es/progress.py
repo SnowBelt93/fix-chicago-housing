@@ -45,16 +45,16 @@ T = {
 H = {
     'Our charts, tables and the figures we calculate are free to use, quote and embed. Please credit <b>Shape Chicago</b> and link to the page the number came from. The underlying data belongs to the agencies that publish it; each chart names them.':
         'Nuestros gráficos, tablas y las cifras que calculamos son de uso libre: puedes citarlos e insertarlos. Por favor, da crédito a <b>Shape Chicago</b> y enlaza la página de donde salió la cifra. Los datos de base pertenecen a las agencias que los publican; cada gráfico las nombra.',
-    'Spotted something wrong? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback &amp;&amp; window.scFeedback()">Send a correction</a>. We fix errors and say what changed.':
+    'To report an error: <a href="#feedback" onclick="event.preventDefault(); window.scFeedback &amp;&amp; window.scFeedback()">Send a correction</a>. We correct errors and record each change.':
         '¿Viste un error? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback &amp;&amp; window.scFeedback()">Envía una corrección</a>. Corregimos los errores y decimos qué cambió.',
-    'The housing, transit, budget and pensions simulators are estimates, not forecasts. Each lists its sources and every assumption it makes: open <b>Sources</b> in the header of any simulator. Plans that people share are on <a href="/plans/">Plans people made</a>, with a summary of the most common choices on <a href="/community/">What people picked</a>.':
+    'The housing, transit, budget and pensions simulators are estimates, not forecasts. Each lists its sources and every assumption it makes: open <b>Sources</b> in the header of any simulator. Plans that people share are on <a href="/plans/">Community plans</a>, with a summary of the most common choices on <a href="/community/">Most common choices</a>.':
         'Los simuladores de vivienda, transporte, presupuesto y pensiones son estimaciones, no pronósticos. Cada uno indica sus fuentes y cada supuesto que usa: abre <b>Fuentes</b> en el encabezado de cualquier simulador. Los planes que comparte la gente están en <a href="/plans/">Planes de la gente</a>, con un resumen de las opciones más comunes en <a href="/community/">Lo que eligió la gente</a>.',
 }
 HR = [
     ['^Chicago needed <b>([\\d,]+)</b> by (\\w+)\\. (\\d+) to stay on pace to end its share of the housing shortage by 2041\\.$', 'Chicago necesitaba <b>$1</b> para el $3 de {{$2}} para ir al ritmo de cerrar su parte del déficit de vivienda en 2041.'],
     ['^<b>(\\d+)%</b> of the pace$', '<b>$1%</b> del ritmo'],
     ['^2026<br>so far$', '2026<br>hasta ahora'],
-    ['^Decisions coming up <a class="more" href="/progress/decisions/">All ›</a>$', 'Decisiones próximas <a class="more" href="/progress/decisions/">Todas ›</a>'],
+    ['^Upcoming decisions <a class="more" href="/progress/decisions/">All ›</a>$', 'Decisiones próximas <a class="more" href="/progress/decisions/">Todas ›</a>'],
     ['^(Zoning|Affordable|Rents and prices|Transit|Streets|Big projects|In Springfield|City money)<span aria-hidden="true">›</span>$', '[[$1]]<span aria-hidden="true">›</span>'],
 ]
 R = [

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="/shape/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/shape/icon-180.png"><link rel="manifest" href="/site.webmanifest"><script src="/shape/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Grants and help · Shape Chicago</title>
+<title>Grants and assistance · Shape Chicago</title>
 <meta name="description" content="Answer a few questions and see the city, county, state and federal housing programs you might qualify for in Chicago, with what each pays, when it’s open and where to apply.">
 <meta property="og:image" content="https://shapechicago.city/shape/art/og-grants.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -132,7 +132,7 @@ details.no .prog{opacity:.75}
 <body>
 <header class="sc-head">
 <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-<nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/" aria-current="page">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+<nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants" aria-current="page">Your address</a><a href="/progress/" data-s="Housing, getting around, city money">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans">Tools</a></nav></div>
 <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main class="sc-main">
@@ -198,7 +198,7 @@ const ANS = {size:0, inc:null, live:null, units:0, first:null, who:new Set()}, D
 const has = r => SEL.has(r), home = () => has("buyer") || has("owner") || has("renter");
 const WHOQ = [["a60", "Someone is 60 or older"], ["a65", "Someone is 65 or older"], ["dis", "Someone has a disability"], ["vet", "A veteran lives here"], ["vetdis", "A veteran with a VA disability rating"]];
 const Q = {
-  role:{t:"What are you working on?", s:"Pick any that apply.", on:() => true, a:() => [...SEL].map(r => RNAME[r])},
+  role:{t:"Which of these describe you?", s:"Select all that apply.", on:() => true, a:() => [...SEL].map(r => RNAME[r])},
   live:{t:"Do you live in the building?", l:"Living there", on:() => has("owner"), k:"live", o:YN("Yes, I live there", "No, I don’t"), a:() => ANS.live == null ? [] : [ANS.live ? "Yes, I live there" : "No, I don’t"]},
   units:{t:"How many homes are in it?", l:"Homes in the building", on:() => has("owner"), k:"units", o:[[1, "1"], [2, "2 to 4"], [5, "5 or more"]], a:() => ANS.units ? [{1:"1", 2:"2 to 4", 5:"5 or more"}[ANS.units]] : []},
   first:{t:"Have you owned a home in the last three years?", l:"Owned a home lately", on:() => has("buyer"), k:"first", o:YN("No, I haven’t", "Yes, I have"), a:() => ANS.first == null ? [] : [ANS.first ? "No, I haven’t" : "Yes, I have"]},
@@ -294,7 +294,7 @@ function nextDate(m, d){ const now = new Date(), y = now.getFullYear(); let t = 
 function remindIcs(p){
   const [m, d, txt] = p.remind, t = nextDate(m, d), pad = n => String(n).padStart(2, "0");
   const day = `${t.getFullYear()}${pad(t.getMonth() + 1)}${pad(t.getDate())}`, nx = new Date(t.getTime() + 864e5), day2 = `${nx.getFullYear()}${pad(nx.getMonth() + 1)}${pad(nx.getDate())}`;
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shape Chicago//Grants and help//EN", "BEGIN:VEVENT", `UID:${p.id}-${day}@shapechicago`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shape Chicago//Grants and assistance//EN", "BEGIN:VEVENT", `UID:${p.id}-${day}@shapechicago`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
     `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${day2}`, `SUMMARY:Check if ${p.name} is open`, `DESCRIPTION:${(txt + " " + p.link).replace(/[,;]/g, "\\$&")}`, `URL:${p.link}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); a.download = p.id + "-reminder.ics"; document.body.appendChild(a); a.click(); a.remove();
   toast("Reminder set for " + scFmt.date(t));
@@ -318,7 +318,7 @@ function card(p, res, s){
 const START = [["ihda", "buyer", "For buyers", "z_3flat"], ["ex_home", "owner", "For homeowners", "b_property"], ["ehrp", "owner", "For homeowners", "coach_house"], ["liheap", "renter", "For renters and homeowners", "b_savings"], ["cha_wait", "renter", "For renters", "social"], ["nof", "business", "For storefronts", "comm"]];
 function starts(){
   const L = START.map(([id, r, who, art]) => [DATA.programs.find(p => p.id === id), r, who, art]).filter(([p]) => p && ["open", "rolling", "waitlist"].includes(p.status[0]));
-  return `<section><h2 class="sth">Good places to start</h2><p class="empty">Open when we last checked.</p><div class="starts">` + L.map(([p, r, who, art]) => `<button type="button" class="start" data-start="${r}|${esc(p.id)}"><img src="/shape/art/icons/${art}.webp" alt="" loading="lazy" width="150" height="150"><b>${esc(p.short || p.amount)}</b><span>${esc(p.name)}</span><span class="w">${who}</span><span class="g">See if it fits ›</span></button>`).join("") + `</div></section>`;
+  return `<section><h2 class="sth">Programs open now</h2><p class="empty">Status as of our last check.</p><div class="starts">` + L.map(([p, r, who, art]) => `<button type="button" class="start" data-start="${r}|${esc(p.id)}"><img src="/shape/art/icons/${art}.webp" alt="" loading="lazy" width="150" height="150"><b>${esc(p.short || p.amount)}</b><span>${esc(p.name)}</span><span class="w">${who}</span><span class="g">Check eligibility ›</span></button>`).join("") + `</div></section>`;
 }
 function render(){
   const A = answers(), roles = [...SEL];
@@ -408,7 +408,7 @@ async function fetchG(lon, lat){
   let FLAGS; [DATA, LIM, FLAGS] = await Promise.all([fetch("data/programs.json").then(r => r.json()), fetch("data/limits.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/flags.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
   /* checked every morning by tools/grants/watch.py: an open program whose own page now says it isn't taking applications shows as closed */
   for (const p of DATA.programs){ const f = FLAGS && FLAGS.programs[p.id]; if (f && f.shut > p.checked && ["open", "rolling"].includes(p.status[0])) p.status = ["closed", "Its own page says it isn’t taking applications (seen " + scFmt.date(f.shut) + ")."]; }
-  $("checkedNote").innerHTML = `${LIM ? `<span>Income limits use HUD’s ${LIM.label} for the Chicago area.</span> ` : ""}<span>Programs check your papers themselves; this only points you to the right ones.</span> Each program shows when we last read its page. If someone calls about a grant you didn’t apply for, hang up and call 311. Something wrong or missing? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Tell us</a>.`;
+  $("checkedNote").innerHTML = `${LIM ? `<span>Income limits use HUD’s ${LIM.label} for the Chicago area.</span> ` : ""}<span>Each program makes its own eligibility decision.</span> Each program shows when we last read its page. Do not respond to calls about a grant you did not apply for. Report them to 311. To report an error or omission, <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Tell us</a>.`;
   $("next").onclick = next; $("back").onclick = () => { const S = steps(); go(S[Math.max(0, S.indexOf(AT) - 1)]); };
   $("cnt").onclick = () => $("out").scrollIntoView({behavior:"smooth", block:"start"});
   const sp = new URLSearchParams(location.search);

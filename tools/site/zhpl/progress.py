@@ -55,10 +55,10 @@ H = {
     'Our charts, tables and the figures we calculate are free to use, quote and embed. Please credit <b>Shape Chicago</b> and link to the page the number came from. The underlying data belongs to the agencies that publish it; each chart names them.':
         ('我们的图表、表格和计算出的数字可以免费使用、引用和嵌入。请注明 <b>Shape Chicago</b> 并链接到数字所在的页面。原始数据属于发布它们的机构，每张图表都写明了机构名称。',
          'Nasze wykresy, tabele i wyliczone liczby możesz za darmo używać, cytować i osadzać. Podaj <b>Shape Chicago</b> jako źródło i dodaj link do strony, z której pochodzi liczba. Dane źródłowe należą do instytucji, które je publikują; każdy wykres je wymienia.'),
-    'Spotted something wrong? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback &amp;&amp; window.scFeedback()">Send a correction</a>. We fix errors and say what changed.':
+    'To report an error: <a href="#feedback" onclick="event.preventDefault(); window.scFeedback &amp;&amp; window.scFeedback()">Send a correction</a>. We correct errors and record each change.':
         ('发现错误？<a href="#feedback" onclick="event.preventDefault(); window.scFeedback &amp;&amp; window.scFeedback()">发送更正</a>。我们会修正错误并说明改了什么。',
          'Widzisz błąd? <a href="#feedback" onclick="event.preventDefault(); window.scFeedback &amp;&amp; window.scFeedback()">Wyślij poprawkę</a>. Poprawiamy błędy i piszemy, co się zmieniło.'),
-    'The housing, transit, budget and pensions simulators are estimates, not forecasts. Each lists its sources and every assumption it makes: open <b>Sources</b> in the header of any simulator. Plans that people share are on <a href="/plans/">Plans people made</a>, with a summary of the most common choices on <a href="/community/">What people picked</a>.':
+    'The housing, transit, budget and pensions simulators are estimates, not forecasts. Each lists its sources and every assumption it makes: open <b>Sources</b> in the header of any simulator. Plans that people share are on <a href="/plans/">Community plans</a>, with a summary of the most common choices on <a href="/community/">Most common choices</a>.':
         ('住房、交通、预算和养老金模拟器给出的是估算，不是预测。每个模拟器都列出了来源和所有假设：打开任一模拟器顶部的<b>来源</b>。大家分享的方案在<a href="/plans/">大家做的方案</a>，最常见的选择汇总在<a href="/community/">大家选了什么</a>。',
          'Symulatory mieszkań, transportu, budżetu i emerytur to szacunki, nie prognozy. Każdy podaje źródła i wszystkie założenia: otwórz <b>Źródła</b> w nagłówku dowolnego symulatora. Plany udostępnione przez ludzi są w <a href="/plans/">Planach innych</a>, a podsumowanie najczęstszych wyborów w <a href="/community/">Co ludzie wybrali</a>.'),
 }
@@ -88,6 +88,6 @@ HR = [
      'Żeby do 2041 r. zlikwidować swoją część niedoboru mieszkań, Chicago potrzebowało <b>$1</b> do $3 {{$2}}.'],
     ['^<b>(\\d+)%</b> of the pace$', '达到所需进度的 <b>$1%</b>', '<b>$1%</b> potrzebnego tempa'],
     ['^2026<br>so far$', '2026<br>至今', '2026<br>do tej pory'],
-    ['^Decisions coming up <a class="more" href="/progress/decisions/">All ›</a>$', '即将做出的决定 <a class="more" href="/progress/decisions/">全部 ›</a>', 'Nadchodzące decyzje <a class="more" href="/progress/decisions/">Wszystkie ›</a>'],
+    ['^Upcoming decisions <a class="more" href="/progress/decisions/">All ›</a>$', '即将做出的决定 <a class="more" href="/progress/decisions/">全部 ›</a>', 'Nadchodzące decyzje <a class="more" href="/progress/decisions/">Wszystkie ›</a>'],
     ['^(Zoning|Affordable|Rents and prices|Transit|Streets|Big projects|In Springfield|City money)<span aria-hidden="true">›</span>$', '[[$1]]<span aria-hidden="true">›</span>', '[[$1]]<span aria-hidden="true">›</span>'],
 ]

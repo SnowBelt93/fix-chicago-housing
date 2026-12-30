@@ -15,12 +15,12 @@ This counts everything since the 2023 election for mayor, including money some o
 Unions | Sindicatos | 工会 | Związki
 Own money and loans | Dinero propio y préstamos | 自有资金和贷款 | Własne pieniądze i pożyczki
 Political funds | Fondos políticos | 政治基金 | Fundusze polityczne
-Tap a name to follow their money. | Toca un nombre para seguir su dinero. | 点击名字，查看其资金来源。 | Dotknij nazwiska, by prześledzić pieniądze.
+Select a name to see that candidate’s donors. | Toca un nombre para seguir su dinero. | 点击名字，查看其资金来源。 | Dotknij nazwiska, by prześledzić pieniądze.
 Chicago votes. A runoff, if needed, is April 6. | Chicago vota. Si hace falta, la segunda vuelta es el 6 de abril. | 芝加哥投票。如需决选，日期为4月6日。 | Chicago głosuje. Ewentualna druga tura 6 kwietnia.
 The new term starts. | Empieza el nuevo mandato. | 新任期开始。 | Zaczyna się nowa kadencja.
 Contracts with 30 city trade unions run out. | Vencen los contratos con 30 sindicatos de oficios de la ciudad. | 市政府与30个行业工会的合同到期。 | Wygasają umowy z 30 związkami branżowymi.
 So does the police contract. | También el contrato de la policía. | 警察合同也同时到期。 | Wygasa też umowa z policją.
-Who got their money | Quién recibió su dinero | 谁收到了他们的钱 | Kto dostał ich pieniądze
+Which candidates received it | Quién recibió su dinero | 谁收到了他们的钱 | Kto dostał ich pieniądze
 The biggest givers that deal with City Hall | Los mayores donantes que tratan con el Ayuntamiento | 与市政厅有往来的最大捐款方 | Najwięksi darczyńcy, którzy mają sprawy z ratuszem
 Look up anyone who gave | Busca a cualquier donante | 查找任何捐款方 | Sprawdź dowolnego darczyńcę
 Everyone’s plans, record and money. | Los planes, la trayectoria y el dinero de cada uno. | 每个人的主张、履历和资金。 | Plany, dorobek i pieniądze każdej osoby.
@@ -40,7 +40,7 @@ WTTW’s forum | foro de WTTW | WTTW 论坛 | debatę WTTW
 Election day. | Día de las elecciones. | 选举日。 | Dzień wyborów.
 How to register and vote | Cómo registrarse y votar | 如何登记和投票 | Jak się zarejestrować i głosować
 , and what else is on the ballot. | , y qué más hay en la boleta. | ，以及选票上的其他内容。 | , i co jeszcze jest na karcie.
-How we did this | Cómo lo hicimos | 我们怎么做的 | Jak to zrobiliśmy
+Methodology and sources | Cómo lo hicimos | 我们怎么做的 | Jak to zrobiliśmy
 Campaign money comes from reports filed with the state, sorted by type of giver by the Institute for the Public Good. It starts the day after the 2023 election for mayor, so it includes money raised for other offices. Unions, businesses and political groups are named as they were reported. People aren’t, and neither are law firms or businesses that carry a person’s full name. Loans may be from the candidate, family or others. We leave out interest and refunds, so our totals run up to 6% below Illinois Sunshine’s. | El dinero de campaña sale de los informes presentados al estado, clasificados por tipo de donante por el Institute for the Public Good. Empieza el día después de la elección de alcalde de 2023, así que incluye dinero para otros cargos. Nombramos a sindicatos, empresas y grupos políticos tal como se reportaron. No nombramos a personas, ni a bufetes o negocios con el nombre completo de una persona. Los préstamos pueden ser del candidato, su familia u otros. Dejamos fuera intereses y reembolsos, por eso nuestros totales quedan hasta un 6 % por debajo de los de Illinois Sunshine. | 竞选资金来自提交州政府的报告，由 Institute for the Public Good 按捐款类型分类。统计从2023年市长选举次日开始，因此包括为其他职位筹集的钱。工会、企业和政治团体按申报名称列出；个人不列名，律师事务所和带有个人全名的企业也不列名。贷款可能来自候选人、家人或他人。我们不计利息和退款，因此总额比 Illinois Sunshine 最多低6%。 | Dane pochodzą ze sprawozdań składanych stanowi, pogrupowanych według rodzaju darczyńcy przez Institute for the Public Good. Zaczynają się dzień po wyborach burmistrza w 2023 r., więc obejmują też pieniądze na inne urzędy. Związki, firmy i grupy polityczne podajemy z nazwy, jak w sprawozdaniach. Osób nie wymieniamy, podobnie kancelarii i firm z pełnym imieniem i nazwiskiem. Pożyczki mogą pochodzić od kandydata, rodziny lub innych. Pomijamy odsetki i zwroty, dlatego nasze sumy są do 6% niższe niż w Illinois Sunshine.
 ’s is higher because we count both of his committees. | ~ tiene un total mayor porque contamos sus dos comités. | 的总额更高，因为我们计入了他的两个委员会。 | ~ ma wyższą sumę, bo liczymy oba jego komitety.
 “Deals with City Hall” means one of three things: a labor contract covering | “Trata con el Ayuntamiento” significa una de tres cosas: un contrato laboral que cubre a | “与市政厅有往来”指三种情况之一：劳动合同覆盖 | „Ma sprawy z ratuszem” oznacza jedno z trzech: umowę zbiorową obejmującą
@@ -59,7 +59,7 @@ We don’t endorse or score anyone, and no campaign has paid for or reviewed thi
 Joe Holberg’s answer on the employer tax comes from | La respuesta de Joe Holberg sobre el impuesto a empleadores viene de | Joe Holberg 对雇主税的回答来自 | Odpowiedź Joego Holberga o podatku od pracodawców pochodzi z
 a candidate guide | una guía de candidatos | 一份候选人指南 | przewodnika po kandydatach
 that quotes The Real Deal. We couldn’t open the original. | que cita a The Real Deal. No pudimos abrir el original. | ，其中引用了 The Real Deal。我们未能打开原文。 | cytującego The Real Deal. Nie udało nam się otworzyć oryginału.
-Something wrong or missing? Write to | ¿Algo está mal o falta? Escribe a | 有错误或遗漏？请写信至 | Coś jest nie tak albo czegoś brakuje? Napisz na
+To report an error or omission, email | ¿Algo está mal o falta? Escribe a | 有错误或遗漏？请写信至 | Coś jest nie tak albo czegoś brakuje? Napisz na
 with a link. | con un enlace. | ，并附上链接。 | i dołącz link.
 They have a labor contract with the city, get paid by it or have hired lobbyists to work on it. A gift doesn’t prove a favor. | Tienen un contrato laboral con la ciudad, cobran de ella o han contratado cabilderos. Una donación no prueba un favor. | 他们与市政府有劳动合同、从市政府收款，或雇过游说者。捐款并不证明有利益交换。 | Mają umowę zbiorową z miastem, dostają od niego pieniądze lub wynajęli lobbystów. Wpłata nie dowodzi przysługi.
 We found nothing from groups that deal with City Hall. | No encontramos nada de grupos que traten con el Ayuntamiento. | 未发现来自与市政厅有往来的团体的捐款。 | Nie znaleźliśmy wpłat od grup mających sprawy z ratuszem.
@@ -124,8 +124,8 @@ Tech, media and communications | Tecnología, medios y comunicaciones | 科技�
 Transportation and logistics | Transporte y logística | 运输和物流 | Transport i logistyka
 Weapons | Armas | 武器 | Broń
 › Who gave | › Quién dio | › 谁捐了款 | › Kto wpłacił
-Look up who gave | Busca quién dio | 查找捐款方 | Sprawdź, kto wpłacił
-Look up who gave · Shape Chicago | Busca quién dio · Shape Chicago | 查找捐款方 · Shape Chicago | Sprawdź, kto wpłacił · Shape Chicago
+Search donors | Busca quién dio | 查找捐款方 | Sprawdź, kto wpłacił
+Search donors · Shape Chicago | Busca quién dio · Shape Chicago | 查找捐款方 · Shape Chicago | Sprawdź, kto wpłacił · Shape Chicago
 Unions, businesses and groups by name. | Sindicatos, empresas y grupos por nombre. | 按名称列出工会、企业和团体。 | Związki, firmy i grupy z nazwy.
 Kind of money | Tipo de dinero | 资金类型 | Rodzaj pieniędzy
 All money | Todo el dinero | 全部资金 | Wszystkie pieniądze

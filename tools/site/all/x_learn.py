@@ -31,7 +31,7 @@ T = {
     'What did NITA prevent?': ('¿Qué evitó la NITA?', 'NITA 避免了什么？', 'Czemu zapobiegła NITA?'),
     'Which line gets riders?': ('¿Qué línea consigue pasajeros?', '哪条线能吸引乘客？', 'Która linia przyciągnie pasażerów?'),
     'How Chicago got built': ('Cómo se construyó Chicago', '芝加哥是怎样建起来的', 'Jak powstało Chicago'),
-    'When did your block go up?': ('¿Cuándo se construyó tu cuadra?', '你的街区是什么时候建的？', 'Kiedy powstał twój kwartał?'),
+    'When was your block built?': ('¿Cuándo se construyó tu cuadra?', '你的街区是什么时候建的？', 'Kiedy powstał twój kwartał?'),
     'Why rents keep rising, and how far Chicago is from building enough.': ('Por qué las rentas siguen subiendo y qué tan lejos está Chicago de construir lo suficiente.', '房租为何不断上涨，芝加哥离建够房子还差多远。', 'Dlaczego czynsze rosną i jak daleko Chicago jest od budowania wystarczająco dużo.'),
     'How fast does Chicago need to build?': ('¿Qué tan rápido necesita construir Chicago?', '芝加哥需要建多快？', 'Jak szybko Chicago musi budować?'),
     'Chicago is about 54,141 homes short today, and the gap grows unless the city builds more than about 6,800 homes a year. Set the pace:':
@@ -130,7 +130,7 @@ T = {
          '大片土地会获得“规划开发”：专为这块地写的分区规定。例如 1901 Project 的分区允许在联合中心周围建最多 9,463 套住房。23 年后，增长部分回到学校、市政府和其他征税机构。',
          'Duży teren dostaje plan zagospodarowania: strefowanie napisane tylko dla niego. Na przykład dla projektu 1901 dopuszcza ono do 9463 mieszkań wokół United Center. Po 23 latach przyrost wraca do szkół, miasta i innych jednostek pobierających podatki.'),
     'Vote on the megaprojects': ('Vota por los megaproyectos', '对大型项目投票', 'Zagłosuj na megaprojekty'),
-    '“Get the megaprojects built” in Policies.': ('“Construir los megaproyectos” en Políticas.', '“政策”中的“建成大型项目”。', '„Zbuduj megaprojekty” w Politykach.'),
+    '“Fund the megaprojects” in Policies.': ('“Construir los megaproyectos” en Políticas.', '“政策”中的“建成大型项目”。', '„Zbuduj megaprojekty” w Politykach.'),
     'What a dollar of transit buys, and who puts up the dollars.': ('Qué compra un dólar de transporte y quién pone los dólares.', '一美元公共交通资金能买到什么，钱由谁出。', 'Co kupuje dolar wydany na transport i kto wykłada pieniądze.'),
     'What can $2 billion of transit buy?': ('¿Qué transporte se puede comprar con $2 mil millones?', '20 亿美元能建多少公共交通？', 'Jaki transport można kupić za 2 mld dolarów?'),
     "Set a budget and see how many miles of each you could build, at today's prices:": ('Fija un presupuesto y mira cuántas millas de cada uno podrías construir, a precios de hoy:', '设定预算，看看按今天的价格每种能建多少英里：', 'Ustal budżet i zobacz, ile mil każdego rodzaju dałoby się zbudować po dzisiejszych cenach:'),
@@ -149,7 +149,7 @@ T = {
          '联邦“资本投资补助”计划会支付新线路的一部分。大项目（New Starts）通常最多拿到 60%；4 亿美元以下的项目（Small Starts）最多 80%，上限 1.5 亿美元。其余是州和地方资金，现在通过 NITA 统筹。红线延伸项目已签署联邦拨款。',
          'Federalny program Capital Investment Grants pokrywa część kosztów nowych linii. Duże projekty (New Starts) dostają zwykle do 60%; projekty poniżej 400 mln dolarów (Small Starts) do 80%, maksymalnie 150 mln. Resztę dają stan i samorządy, planowane teraz przez NITA. Przedłużenie Czerwonej Linii ma podpisaną dotację federalną.'),
     "See your plan's split": ('Mira el reparto de tu plan', '查看你方案的资金构成', 'Zobacz podział swojego planu'),
-    '“Who pays, and when” in the Learn tab.': ('“Quién paga y cuándo” en la pestaña Aprende.', '“了解”标签中的“谁付钱、何时付”。', '„Kto płaci i kiedy” w zakładce Wiedza.'),
+    '“Funding and timeline” in the Learn tab.': ('“Quién paga y cuándo” en la pestaña Aprende.', '“了解”标签中的“谁付钱、何时付”。', '„Kto płaci i kiedy” w zakładce Wiedza.'),
     'The new regional agency, and what makes a line worth building.': ('La nueva agencia regional y qué hace que valga la pena construir una línea.', '新的区域机构，以及什么样的线路值得建。', 'Nowa agencja regionalna i to, co sprawia, że linię warto budować.'),
     'In March 2025 the agencies warned of about 40% less service without new money. Drag service down and see what riders lose:': ('En marzo de 2025 las agencias advirtieron de cerca de 40 % menos servicio sin dinero nuevo. Baja el servicio y mira lo que pierden los pasajeros:', '2025 年 3 月，各交通机构警告：没有新资金，服务将减少约 40%。把服务往下拖，看看乘客会失去什么：', 'W marcu 2025 roku przewoźnicy ostrzegli przed około 40% mniejszą liczbą kursów bez nowych pieniędzy. Zmniejsz kursy i zobacz, co tracą pasażerowie:'),
     'Since September 2026 the Northern Illinois Transit Authority sets fares, splits the money and plans service for CTA, Metra and Pace. The 2025 law behind it adds about $1.5 billion a year. Fares must cover 25% of running costs, 20% from 2029.':
@@ -171,7 +171,7 @@ T = {
     'Draw your own line': ('Dibuja tu propia línea', '画你自己的线路', 'Narysuj własną linię'),
     'Or start from scratch with no L at all.': ('O empieza desde cero sin ningún L.', '或者从零开始，一条 L 线都没有。', 'Albo zacznij od zera, bez żadnej linii L.'),
     'Why the city looks the way it does, block by block.': ('Por qué la ciudad se ve como se ve, cuadra por cuadra.', '城市为什么是现在的样子，一个街区一个街区地看。', 'Dlaczego miasto wygląda tak, jak wygląda, kwartał po kwartale.'),
-    "Every building standing today, colored by the decade it went up, with the city's population from 1870 to now. Press play and watch Chicago grow, then tap your neighborhood.":
+    "Every building standing today, colored by the decade it went up, with the city's population from 1870 to now. Press play to see Chicago grow, or select your neighborhood.":
         ('Cada edificio que sigue en pie, coloreado según la década en que se construyó, con la población de la ciudad desde 1870 hasta hoy. Dale a reproducir, mira crecer Chicago y luego toca tu barrio.',
          '今天仍然矗立的每一栋建筑，按建成年代着色，并附上 1870 年至今的城市人口。点播放，看芝加哥成长，再点你的社区。',
          'Każdy stojący dziś budynek, w kolorze dekady, w której powstał, z liczbą mieszkańców miasta od 1870 roku do dziś. Naciśnij odtwarzanie, patrz, jak rośnie Chicago, a potem stuknij swoją dzielnicę.'),
@@ -181,7 +181,7 @@ T = {
          '在已知建造年份的芝加哥建筑中，十栋里有六栋建于 1940 年以前——那是两户楼、三户楼和庭院式公寓楼的年代，而今天的分区常常不允许这些建筑。城市人口在 1950 年达到 360 万的顶峰。',
          'Sześć na 10 budynków w Chicago o znanym roku budowy powstało przed 1940 rokiem, w epoce domów dwu- i trzyrodzinnych oraz budynków z dziedzińcem, na które dzisiejsze strefowanie często by nie pozwoliło. Liczba mieszkańców osiągnęła szczyt 3,6 mln w 1950 roku.'),
     'Topics': ('Temas', '主题', 'Tematy'),
-    'Jump to': ('Ir a', '跳到', 'Przejdź do'),
+    'On this page': ('Ir a', '跳到', 'Przejdź do'),
     'Zoning district': ('Distrito de zonificación', '分区', 'Strefa'),
     'Tax credit': ('Crédito fiscal', '税收抵免', 'Ulga podatkowa'),
     'One city lot with a brick bungalow, a back yard and a garage on the alley.': ('Un lote con un bungalow de ladrillo, un patio y un garaje en el callejón.', '一块城市地块，上面有砖砌平房、后院和靠后巷的车库。', 'Działka z ceglanym parterowym domem, podwórkiem i garażem od alejki.'),

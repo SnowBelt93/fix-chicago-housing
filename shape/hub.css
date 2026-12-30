@@ -1,0 +1,74 @@
+/* The pages that lead to everything else (Dec. 29, 2026): 2027 budget, your address, City data and its three groups, What's next, Tools, and the bands of the home page under the picture.
+   White cards on the page's blue, one column on phones, two from 860px. Class names start with h- so page styles never touch them. */
+body{margin:0;font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
+:root{--h-line:#dce6ec}
+main.hub,.hub-in{max-width:1120px;margin:0 auto;padding:0 16px 40px;box-sizing:border-box}
+.hub *{box-sizing:border-box;min-width:0}
+.hub [hidden]{display:none !important}
+.h-card{background:#fff;border:1px solid #e2ebf1;border-radius:18px;padding:18px;margin:14px 0 0;color:var(--sc-ink)}
+.h-card > h2,.h-sec > h2,.h-two h2{font:600 22px/1.22 var(--sc-font);letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+.h-sec{margin:34px 0 0}.h-sec > h2{margin:0}
+.h-hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px}.h-hd h2{font:600 22px/1.22 var(--sc-font);letter-spacing:-.015em;margin:0}.h-hd a{color:var(--sc-navy2,#1d4580);font-size:15px;white-space:nowrap}
+.h-g2{display:grid;gap:14px;margin-top:14px}.h-g2 > .h-card{margin:0}
+.h-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.h-note{font-size:14.5px;line-height:1.45;color:var(--sc-mute);margin:12px 0 0}.h-note a{color:inherit}
+.h-p{margin:0;color:var(--sc-ink2);font-size:16px;line-height:1.5}
+/* what changes: a clay picture, a bold line, one plain line */
+.h-im{list-style:none;margin:0;padding:0}.h-im li{display:flex;gap:13px;align-items:center;padding:11px 0;border-top:1px solid var(--h-line)}.h-im li:first-child{border:0;padding-top:0}.h-im li:last-child{padding-bottom:0}
+.h-im :is(img,canvas){width:52px;height:52px;object-fit:contain;flex:none}.h-im b{display:block;font-weight:600;font-size:16.5px;line-height:1.3}.h-im span{display:block;color:var(--sc-ink2);font-size:15px;line-height:1.4}
+.h-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}.h-nums > div{background:var(--sc-chip);border-radius:12px;padding:13px}
+.h-nums b{display:block;font:600 25px/1.1 var(--sc-font);letter-spacing:-.01em}.h-nums span{display:block;font-size:14.5px;color:var(--sc-ink2);line-height:1.35;margin-top:4px}
+/* today, the Mayor's plan, what passed */
+.h-cmp{width:100%;border-collapse:collapse;font-size:15px}.h-cmp tr{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:0 10px;border-top:1px solid var(--h-line);padding:9px 0}
+.h-cmp thead tr{border:0;padding:0 0 8px}.h-cmp th,.h-cmp td{padding:0;text-align:left;line-height:1.35;background:none;border:0}.h-cmp thead th{font-weight:600;font-size:13.5px;color:var(--sc-mute)}
+html body .h-cmp tbody th{grid-column:1/-1;font-weight:600;font-size:15px;padding:0 0 3px;color:var(--sc-ink)}.h-cmp .n{font-weight:600}.h-cmp .ch{color:#1d4580;font-weight:600}
+.h-two > div + div{margin-top:22px}
+.h-more > summary{cursor:pointer;color:#1d4580;font-weight:600;font-size:15.5px;padding:13px 0 2px;list-style:none;min-height:40px;box-sizing:border-box}.h-more > summary::-webkit-details-marker{display:none}
+/* dates down the side */
+.h-tl{list-style:none;margin:0;padding:0}.h-tl li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--h-line)}.h-tl li:first-child{border:0;padding-top:0}.h-tl li:last-child{padding-bottom:0}
+.h-tl time{font-weight:600;font-size:15.5px;line-height:1.35}.h-tl b{display:block;font-weight:600;line-height:1.35;font-size:16px}.h-tl span{display:block;font-size:15px;color:var(--sc-ink2);line-height:1.4}
+/* a question or a page: picture, name, one line */
+.h-qg{display:grid;gap:12px;margin-top:14px}
+.h-q{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e2ebf1;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--sc-ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.h-q :is(img,canvas){width:92px;height:62px;object-fit:contain;flex:none}.h-q b{display:block;font:600 18px/1.25 var(--sc-font);letter-spacing:-.01em}.h-q > span{flex:1}.h-q > span > span{display:block;color:var(--sc-ink2);font-size:15.5px;line-height:1.4;margin-top:3px}
+.h-q > i{font-style:normal;color:#1d4580;font-size:22px;line-height:1}
+.h-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.h-ex a{background:#fff;border:1px solid #e2ebf1;border-radius:16px;padding:14px;text-decoration:none;color:var(--sc-ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.h-ex :is(img,canvas){height:66px;width:auto;display:block;margin-bottom:8px;max-width:100%;object-fit:contain;object-position:0 50%}.h-ex b{display:block;font-weight:600;font-size:17px}.h-ex span{font-size:14.5px;color:var(--sc-ink2);line-height:1.35;display:block}
+@media (hover:hover){ .h-q:hover,.h-ex a:hover,.h-ask a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)} }
+@media (prefers-reduced-motion:reduce){ .h-q,.h-ex a,.h-ask a{transition:none} .h-q:hover,.h-ex a:hover,.h-ask a:hover{transform:none} }
+/* the race for mayor, in one row */
+.h-lead{display:flex;gap:16px;align-items:center}.h-lead > :is(img,canvas){width:104px;flex:none;height:auto}.h-lead b{display:block;font-weight:600;font-size:19px;line-height:1.3}.h-lead p{margin:2px 0 0;color:var(--sc-ink2);font-size:16px;line-height:1.45}
+/* an address */
+.h-addr{display:flex;gap:8px;position:relative}.h-addr .h-in{flex:1;position:relative}.h-addr input{width:100%;height:46px !important;font-size:16px !important}.h-addr .sc-btn{min-height:46px !important}
+.h-addr .sugg{position:absolute;z-index:30;left:0;right:0;top:50px;background:#fff;border:1px solid var(--sc-line2);border-radius:12px;box-shadow:0 10px 26px rgba(20,30,50,.16);overflow:hidden}
+.h-addr .sugg button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 14px;font:16px/1.3 var(--sc-font);cursor:pointer;color:var(--sc-ink)}.h-addr .sugg button:is(:hover,[aria-selected="true"]){background:var(--sc-chip)}
+.h-loc{all:unset;cursor:pointer;color:#1d4580;font:500 15px/1.4 var(--sc-font);text-decoration:underline;text-underline-offset:3px;padding:10px 0;display:inline-block}.h-loc:focus-visible{outline:3px solid var(--sc-flag,#41b6e6);outline-offset:2px;border-radius:4px}
+.h-msg{margin:2px 0 0;font-size:15px;color:var(--sc-ink2)}.h-msg:empty{display:none}
+.h-ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.h-ask a{background:var(--sc-chip);border:1px solid transparent;border-radius:12px;padding:13px;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;color:var(--sc-ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.h-rows{list-style:none;margin:0;padding:0}.h-rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--h-line);font-size:15.5px;line-height:1.4}.h-rows li:first-child{border:0;padding-top:0}.h-rows span{color:var(--sc-ink2);text-align:right}.h-rows a{color:#1d4580}
+.h-name{display:block;font-weight:600;font-size:19px;line-height:1.3;margin:0 0 10px}
+.h-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.h-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--sc-line2);border-radius:999px;background:#fff;color:var(--sc-ink);font-weight:500;font-size:15px;text-decoration:none}.h-chips a:hover{border-color:var(--sc-navy);background:var(--sc-chip)}
+/* the calendar */
+.h-ev{border-top:1px solid var(--h-line)}.h-ev:first-of-type,.h-mon + .h-ev{border-top:0}
+.h-ev > summary{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:14px;padding:13px 0;cursor:pointer;list-style:none;align-items:start}.h-ev > summary::-webkit-details-marker{display:none}html body .h-ev > summary::before{content:none !important}
+.h-ev > summary::after{content:"";width:9px;height:9px;border-right:2px solid #5a6069;border-bottom:2px solid #5a6069;transform:rotate(45deg);margin:7px 0 0 4px;transition:transform .15s}.h-ev[open] > summary::after{transform:rotate(-135deg);margin-top:12px}
+.h-ev .d{text-align:center;line-height:1.1}.h-ev .d b{display:block;font:600 24px/1 var(--sc-font);margin-top:2px}.h-ev .d small{font-size:13px;color:var(--sc-mute);font-weight:600}
+.h-ev strong{display:block;font-weight:600;font-size:16.5px;line-height:1.3}.h-ev .l{display:block;font-size:15px;color:var(--sc-ink2);line-height:1.4}
+.h-tag{font-style:normal;font-size:13px;font-weight:600;border-radius:999px;padding:1px 9px;display:inline-block;margin-top:6px;background:var(--sc-chip);color:#1d4580}.h-tag.e{background:#fbe9ec;color:#9b1d31}.h-tag.s{background:#fdf3e1;color:#7a4b00}
+.h-evb{padding:0 0 15px 66px;font-size:15px;line-height:1.45;color:var(--sc-ink2)}.h-evb p{margin:0 0 6px}.h-evb a{color:#1d4580}
+.h-mon{font:600 15px/1 var(--sc-font);color:var(--sc-mute);margin:22px 0 4px}.h-mon:first-child{margin-top:2px}
+/* news on this subject */
+.h-nw{list-style:none;margin:0;padding:0}.h-nw li{padding:11px 0;border-top:1px solid var(--h-line)}.h-nw li:first-child{border:0;padding-top:0}
+.h-nw a{display:block;color:var(--sc-ink);font-weight:600;font-size:16.5px;line-height:1.35;text-decoration:none}.h-nw a:hover{text-decoration:underline}.h-nw span{font-size:14.5px;color:var(--sc-mute)}
+/* how each alderperson voted */
+.h-vote{display:grid;gap:14px}.h-vote h3{font:600 16px/1.3 var(--sc-font);margin:0 0 8px}.h-vote ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.h-vote a{display:inline-block;background:var(--sc-chip);border-radius:999px;padding:7px 12px;font-size:14.5px;color:var(--sc-ink);text-decoration:none}.h-vote a:hover{background:#dbe8f5}
+.h-src > summary{cursor:pointer;font-weight:600;color:var(--sc-ink)}.h-src p{font-size:15px;line-height:1.55;color:var(--sc-ink2)}.h-src a{color:#1d4580}
+dialog.h-pic{border:0;border-radius:18px;padding:16px;max-width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--sc-ink)}dialog.h-pic::backdrop{background:rgba(20,30,50,.45)}dialog.h-pic img{display:block;width:100%;border-radius:12px;border:1px solid var(--sc-line2)}dialog.h-pic .t{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}dialog.h-pic h2{font:600 19px/1.3 var(--sc-font);margin:0}
+@media (min-width:860px){
+  main.hub,.hub-in{padding-inline:20px}
+  .h-g2,.h-qg{grid-template-columns:repeat(2,minmax(0,1fr))}.h-card{padding:22px}.h-qg{gap:14px}
+  .h-ex{grid-template-columns:repeat(4,minmax(0,1fr))}.h-ask{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .h-cmp tr{grid-template-columns:1.35fr repeat(var(--c,3),minmax(0,1fr))}html body .h-cmp tbody th{grid-column:auto;padding:0}.h-cmp thead tr::before{content:""}
+  .h-two{display:grid;grid-template-columns:1.5fr 1fr;gap:36px}.h-two > div + div{margin:0}
+  .h-vote{grid-template-columns:1fr 1fr;gap:26px}
+}

@@ -79,7 +79,7 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:
 <body>
 <header class="sc-head">
   <div class="sc-l"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a>
-    <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" aria-current="page" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/" aria-current="page">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
+    <nav class="sc-nav" aria-label="Shape Chicago pages"><a href="/2027-budget/" data-s="What passed, and what changes">2027 budget</a><a href="/mayor/" class="sc-race" data-off="2027-04-06" data-s="Fourteen candidates, and your ballot"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/address/" data-s="Your ward, ballot, zoning and grants">Your address</a><a href="/progress/" data-s="Housing, getting around, city money" aria-current="page">City data</a><a href="/simulators/" data-s="Simulators, lessons and shared plans">Tools</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <main>
@@ -99,7 +99,7 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:
     <div class="sc-seg" id="tabs" role="tablist" aria-label="What to show"><button type="button" role="tab" data-t="new" aria-selected="true">Newest</button><button type="button" role="tab" data-t="places" aria-selected="false">Wards</button><button type="button" role="tab" data-t="next" aria-selected="false">Coming next</button></div>
   </div>
   <div class="scroll" id="out" aria-live="polite"></div>
-  <p class="foot" style="margin:0"><span id="thru"></span> <button type="button" id="how">How we count, and sources</button><span class="sc-fanline">Not affiliated with the City of Chicago.</span></p>
+  <p class="foot" style="margin:0"><span id="thru"></span> <button type="button" id="how">Methodology and sources</button><span class="sc-fanline">Not affiliated with the City of Chicago.</span></p>
 </section>
 </main>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -167,7 +167,7 @@ function key(){
   const sh = TAB === "places" && !AT;
   if (!window.scKeyBox) return; const M = ["--sc-m1", "--sc-m2", "--sc-m3", "--sc-m4", "--sc-m5"].map(v => `var(${v})`), c = sh ? counts().map(x => x[1]).sort((p, q) => p - q) : 0;
   scKeyBox($("key"), sh ? [["h", `Homes permitted since ${Y0}`], ["ramp", M, `${fmt(c[0])} to ${fmt(c[c.length - 1])}`]]
-    : [["h", "Each dot is a new building"], ...STAGE.map((t, i) => ["dot", COL[i], t]), ["size", "#5a6069", "Bigger dot, more homes"], AT && AT.kind === "near" && ["dot", "#e4002b", "Your address"]]);
+    : [["h", "Each dot is a new building"], ...STAGE.map((t, i) => ["dot", COL[i], t]), ["size", "#5a6069", "Larger dots have more homes"], AT && AT.kind === "near" && ["dot", "#e4002b", "Your address"]]);
 }
 const top0 = () => { $("out").scrollTop = 0; };
 function clear(){ AT = null; N = 12; draw(); top0(); paint(); if (pop) pop.remove(); home(); try { history.replaceState(null, "", location.pathname); } catch (e){} }
@@ -248,7 +248,7 @@ async function initMap(){
 /* ---------- how we count ---------- */
 function how(){
   const A = D.accuracy || {}, c = A.census || {}, h = A.holdout, G = D.goal, z = A.zoning, li = (b, t) => `<li><b>${b}</b> ${t}</li>`;
-  scInfo("How we count, and sources", `<p>The city’s permit data has no “number of homes” field, so we read it from each permit’s written description. Then we check it.</p><ul>`
+  scInfo("Methodology and sources", `<p>The city’s permit data has no “number of homes” field, so we read it from each permit’s written description. Then we check it.</p><ul>`
     + (c.ratio ? li(`${(c.ratio * 100).toFixed(0)}% of the Census count.`, `That’s our total next to the Census Bureau’s yearly permit survey for Chicago, ${esc((c.years || "").replace("-", "–"))}. A typical year differs by ${Math.round(c.median_abs_year_error * 100)}%.`) : "")
     + (h ? li(`${h.exact} of ${h.n} matched exactly`, `when randomly picked permits were read a second time by hand.`) : "")
     + li("A permit isn’t a finished home.", "Some are never built. Gray dots are permits that expired.")

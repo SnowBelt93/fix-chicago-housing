@@ -59,7 +59,7 @@ HTML = f'''<!doctype html>
 <body class="pg st">
 {header}
 <main class="sc-main">
-<div class="shead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/stories/">Stories</a></p>
+<div class="shead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/stories/">Our analysis</a></p>
 <h1>What happened to Chicago’s two-flats?</h1>
 <p class="sc-lede">From 2013 to {D['last']}, Chicago tore down {f(n)} two-, three- and four-flats. We checked what stands on every lot now. {SAY}</p>
 <p class="sc-updated">A Shape Chicago analysis · permits through {through}</p></div>
@@ -70,7 +70,7 @@ HTML = f'''<!doctype html>
 <p class="fine">The other {pc(S[3], n)}% became something else, like a shop, part of a rail yard or a building with fewer homes.</p>
 </section>
 
-<section class="card pad" id="map"><div class="hd"><h2>Find your neighborhood</h2><p class="cap">Every small flat torn down since 2013. Tap a neighborhood to see it building by building.</p></div>
+<section class="card pad" id="map"><div class="hd"><h2>Results by neighborhood</h2><p class="cap">Every small flat torn down since 2013. Tap a neighborhood to see it building by building.</p></div>
 <div class="mw"><div class="mc"><canvas id="cv" tabindex="0" aria-label="Map of every two- to four-flat torn down since 2013. Pick a neighborhood from the list to read its numbers."></canvas>
 <div class="mb"><button type="button" class="sc-btn" id="back" hidden>Whole city</button></div><div class="mz"><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zo" aria-label="Zoom out">−</button></div>
 <div class="yr"><button type="button" id="play" aria-label="Play the years"></button><b id="yv">{thr.year}</b><input type="range" id="ys" min="2013" max="{thr.year}" value="{thr.year}" step="1" aria-label="Year"></div></div>
@@ -93,7 +93,7 @@ HTML = f'''<!doctype html>
 
 <a class="ns" href="/stories/shops/"><span>Next story</span><b>Why is the shop downstairs empty?</b></a>
 
-<details class="howc"><summary>How we count, and sources</summary><div>
+<details class="howc"><summary>Methodology and sources</summary><div>
 <ol><li><b>What came down.</b> Every city demolition permit since 2013, matched to the building it names in the city’s 2013 building map. We kept buildings listed with two, three or four homes. {C['out'][6]} permits are left out because the old building still appears in later records.</li>
 <li><b>What’s there now.</b> New housing permits at the same address or within 12 meters. Where there was none, we used the Cook County Assessor’s 2026 class and year built for the lot, and the county’s 2022 building map.</li>
 <li><b>Why the shares stop at {D['last']}.</b> Lots cleared since then haven’t had much time to be rebuilt. The map shows them, but the percentages leave them out.</li>
@@ -110,10 +110,3 @@ HTML = f'''<!doctype html>
 '''
 open(os.path.join(ROOT, 'stories', 'two-flats', 'index.html'), 'w').write(HTML)
 print('wrote', len(HTML))
-
-# the same numbers on the home page's story card
-h = os.path.join(ROOT, 'index.html'); s = open(h).read(); i, j = s.index('<!--story-->'), s.index('<!--/story-->'); b = s[i:j]
-b = re.sub(r'<p>[\d,]+ small', f'<p>{f(n)} small', b)
-b = re.sub(r'<div class="stb".*?</div>', '<div class="stb" aria-hidden="true">' + ''.join(f'<i style="flex:{v};background:{c}"></i>' for v, c in zip(S, ('#e09a2b', '#c8354a', '#2b5da0', '#8a97a6'))) + '</div>', b)
-b = re.sub(r'<ul>.*?</ul>', f'<ul><li><b>{pc(S[0], n)}%</b> empty lots</li><li><b>{pc(S[1], n)}%</b> one house</li><li><b>{pc(S[2], n)}%</b> as many homes or more</li></ul>', b)
-open(h, 'w').write(s[:i] + b + s[j:])

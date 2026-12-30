@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Building footprints for the "Get the megaprojects built" policy, so the map can show the projects filled in.
+"""Building footprints for the "Fund the megaprojects" policy, so the map can show the projects filled in.
 
 Each megaproject's site is its planned-development (PD) area on Chicago's zoning map (tools/raw/zoning.geojson.gz,
 Chicago Data Portal dj47-wfun), trimmed as noted in SITES. Inside it, the script lays out building footprints square to

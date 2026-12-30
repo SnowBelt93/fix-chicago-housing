@@ -11,8 +11,8 @@ The typical asking rent | El alquiler típico anunciado | 典型挂牌租金 | T
 Rent and utilities that take no more than 30% of income, for people under an income limit. For a home of three, the usual limit is | Alquiler y servicios que no pasan del 30% del ingreso, para personas por debajo de un límite de ingresos. Para un hogar de tres, el límite habitual es de | 房租加水电费不超过收入的30%，面向收入低于上限的人。三口之家的常用上限是 | Czynsz i media, które nie przekraczają 30% dochodu, dla osób poniżej limitu dochodów. Dla trzyosobowego domu zwykły limit to
 a year, so rent tops out near | al año, así que el alquiler llega como máximo a cerca de | 一年，所以租金最高约为 | rocznie, więc czynsz sięga najwyżej około
 a month. | al mes. | 一个月。 | miesięcznie.
-Monthly rent with utilities. The dark bar is the usual limit: 60% of the area’s middle income. | Alquiler mensual con servicios. La barra oscura es el límite habitual: 60% del ingreso medio del área. | 含水电费的月租。深色条是常用上限：地区中位收入的60%。 | Miesięczny czynsz z mediami. Ciemny pasek to zwykły limit: 60% mediany dochodu w regionie.
-What HUD says a modest home rents for, with utilities. Pick yours, or tap the map. | Lo que cuesta alquilar una vivienda modesta según HUD, con servicios. Elige el tuyo o toca el mapa. | HUD认定的普通住房租金，含水电费。选择你的邮编，或点地图。 | Ile według HUD kosztuje wynajem skromnego mieszkania, z mediami. Wybierz swój kod albo dotknij mapy.
+Monthly rent with utilities. The dark bar is the usual limit: 60% of the area’s median income. | Alquiler mensual con servicios. La barra oscura es el límite habitual: 60% del ingreso medio del área. | 含水电费的月租。深色条是常用上限：地区中位收入的60%。 | Miesięczny czynsz z mediami. Ciemny pasek to zwykły limit: 60% mediany dochodu w regionie.
+What HUD says a modest home rents for, with utilities. Choose a ZIP code, or select one on the map. | Lo que cuesta alquilar una vivienda modesta según HUD, con servicios. Elige el tuyo o toca el mapa. | HUD认定的普通住房租金，含水电费。选择你的邮编，或点地图。 | Ile według HUD kosztuje wynajem skromnego mieszkania, z mediami. Wybierz swój kod albo dotknij mapy.
 Look up your street | Busca tu calle | 查查你的街道 | Sprawdź swoją ulicę
 Most bills are still in committee | La mayoría de los proyectos sigue en comité | 大多数法案仍在委员会 | Większość projektów nadal tkwi w komisjach
 bills that touch how Chicago builds, rides or pays became law this session. The rest have until January. | proyectos que afectan cómo Chicago construye, se mueve o paga se convirtieron en ley en este periodo. El resto tiene hasta enero. | 项影响芝加哥建设、出行或财政的法案在本届成为法律。其余的期限到一月。 | projektów dotyczących tego, jak Chicago buduje, jeździ i płaci, stało się prawem w tej kadencji. Reszta ma czas do stycznia.
@@ -56,7 +56,7 @@ Also | Además | 另外 | Ponadto
 Would start | Empezaría | 开始时间 | Początek
 Mostly July 1, 2027 | En su mayoría, el 1 de julio de 2027 | 大部分从2027年7月1日起 | Głównie 1 lipca 2027
 Filter | Filtrar | 筛选 | Filtr
-The biggest story this week | La noticia más grande de la semana | 本周最大新闻 | Najważniejszy temat tygodnia
+Top story this week | La noticia más grande de la semana | 本周最大新闻 | Najważniejszy temat tygodnia
 Where the vote stands | Cómo va la votación | 表决进展 | Na czym stoi głosowanie
 350 new buildings, 78 shops with no business. More traffic doesn’t help. | 350 edificios nuevos, 78 locales sin negocio. Más tráfico no ayuda. | 350栋新楼，78间没有商家的店铺。车流多也没用。 | 350 nowych budynków, 78 lokali bez firmy. Większy ruch nie pomaga.
 North Center | North Center | North Center | North Center
@@ -66,8 +66,8 @@ A Chicago block in 2013, with the small flats that later came down in brick red 
 Slide between 2013 and today | Desliza entre 2013 y hoy | 在2013年与今天之间滑动 | Przesuwaj między 2013 r. a dziś
 Small flat, since torn down | Edificio pequeño, ya demolido | 小型公寓，已拆除 | Mała kamienica, już zburzona
 What replaced them | Qué los reemplazó | 取而代之的是什么 | Co je zastąpiło
-Pick any that apply. | Elige todas las que apliquen. | 可多选。 | Wybierz wszystkie pasujące.
-Open when we last checked. | Abiertos cuando los revisamos por última vez. | 我们上次查看时开放申请。 | Otwarte, gdy ostatnio sprawdzaliśmy.
+Select all that apply. | Elige todas las que apliquen. | 可多选。 | Wybierz wszystkie pasujące.
+Status as of our last check. | Abiertos cuando los revisamos por última vez. | 我们上次查看时开放申请。 | Otwarte, gdy ostatnio sprawdzaliśmy.
 Do you live in the building? | ¿Vives en el edificio? | 你住在这栋楼里吗？ | Czy mieszkasz w tym budynku?
 Yes, I live there | Sí, vivo ahí | 是，我住在那里 | Tak, mieszkam tam
 No, I don’t | No | 不住 | Nie
@@ -106,7 +106,7 @@ For each Chicago household | Por cada hogar de Chicago | 平均每户芝加哥�
 The share for each household | La parte de cada hogar | 每户分摊 | Część przypadająca na gospodarstwo
 About the share for each household | Sobre la parte de cada hogar | 关于每户分摊 | O części na gospodarstwo
 The city’s 2027 payment divided by Chicago’s 1.17 million households, rounded to $10. It’s an average to show the size, not a bill: property taxes cover part of it, and businesses, visitors and other city money cover the rest. | El pago de la ciudad en 2027 dividido entre los 1.17 millones de hogares de Chicago, redondeado a $10. Es un promedio para mostrar el tamaño, no una factura: los impuestos a la propiedad cubren una parte, y negocios, visitantes y otros fondos de la ciudad cubren el resto. | 市政府2027年的支付额除以芝加哥117万户家庭，四舍五入到10美元。这是用来说明规模的平均数，不是账单：一部分来自房产税，其余来自企业、游客和其他市政收入。 | Wpłata miasta w 2027 r. podzielona przez 1,17 mln gospodarstw w Chicago, zaokrąglona do 10 dol. To średnia pokazująca skalę, a nie rachunek: część pokrywają podatki od nieruchomości, resztę firmy, goście i inne pieniądze miasta.
-What people choose in each simulator, and the plans they shared. | Lo que la gente elige en cada simulador y los planes que compartió. | 大家在每个模拟器里的选择，以及他们分享的方案。 | Co ludzie wybierają w każdym symulatorze i jakie plany udostępnili.
+The most common choices in each simulator, and plans shared by users. | Lo que la gente elige en cada simulador y los planes que compartió. | 大家在每个模拟器里的选择，以及他们分享的方案。 | Co ludzie wybierają w każdym symulatorze i jakie plany udostępnili.
 Shared plans | Planes compartidos | 分享的方案 | Udostępnione plany
 Based on | Basado en | 依据 | Na podstawie
 plans run to 2041. | planes llevados hasta 2041. | 个运行到2041年的方案。 | planów uruchomionych do 2041 r.
@@ -260,7 +260,7 @@ Census Bureau, Building Permits Survey | Oficina del Censo, encuesta de permisos
 Our code and method | Nuestro código y método | 我们的代码和方法 | Nasz kod i metoda
 Print | Imprimir | 打印 | Drukuj
 Each item on the docket says what it adds and where the number comes from. | Cada punto de la agenda dice cuánto suma y de dónde sale el número. | 议程上的每一项都写明增加多少，以及数字来源。 | Każdy punkt mówi, ile dodaje i skąd pochodzi liczba.
-Myths you’ve seen | Mitos que ya viste | 你看过的误区 | Mity, które już widziałeś
+Myths | Mitos que ya viste | 你看过的误区 | Mity, które już widziałeś
 Add 10,000 new homes any way you like. | Suma 10,000 viviendas nuevas como quieras. | 用任何方式新增1万套住房。 | Dodaj 10 000 nowych mieszkań dowolnym sposobem.
 Race for mayor | Carrera por la alcaldía | 市长竞选 | Wyścig o fotel burmistrza
 Mayor | Alcaldía | 市长 | Burmistrz

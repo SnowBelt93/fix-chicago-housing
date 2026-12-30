@@ -61,8 +61,8 @@ ok('All 50 wards have an alderperson', sorted(w['w'] for w in WD['wards']) == li
 ok('This term’s zoning changes are never more than all years’', all(w['term'][k] <= w['all'][k] for w in WD['wards'] for k in w['term']), '', F)
 ok('Every contact address is the city’s or the ward’s own', all(not w['ald'].get('email') or '@' in w['ald']['email'] for w in WD['wards']), '', F, 'look')
 M = J('wards/data/menu.json'); F = 'wards/data/menu.json'
-ci = {k: i for i, k in enumerate(M['cols'])}; ok('Street money: budget minus committed equals the balance in all 50 wards', len(M['rows']) == 50 and all(abs(r[ci['budget']] - r[ci['committed']] - r[ci['balance']]) <= 2 for r in M['rows']), f'through {M["thru"]}', F)
-b = [r[0] for r in M['rows'] if not near(sum(r[ci[k]] for k in ('streets', 'sidewalks', 'safety', 'lights', 'schools_parks', 'other')), r[ci['committed']], .01)]; ok('Street money: the kinds of work add up to what each ward committed', not b, f'off in wards {b}' if b else '', F, 'look')
+ci = {k: i for i, k in enumerate(M['cols'])}; ok('Street funding: budget minus committed equals the balance in all 50 wards', len(M['rows']) == 50 and all(abs(r[ci['budget']] - r[ci['committed']] - r[ci['balance']]) <= 2 for r in M['rows']), f'through {M["thru"]}', F)
+b = [r[0] for r in M['rows'] if not near(sum(r[ci[k]] for k in ('streets', 'sidewalks', 'safety', 'lights', 'schools_parks', 'other')), r[ci['committed']], .01)]; ok('Street funding: the kinds of work add up to what each ward committed', not b, f'off in wards {b}' if b else '', F, 'look')
 MT = J('wards/data/meetings.json'); F = 'wards/data/meetings.json'; up = [m for m in MT['meetings'] if m['d'][:10] >= TODAY]
 ok('City Hall calendar has meetings ahead', len(up) > 0, f'{len(up)} ahead', F, 'look')
 
@@ -138,7 +138,7 @@ if os.path.exists(os.path.join(ROOT, 'stories', 'two-flats', 'data.json')):
     ok('Outcomes add up to the total', sum(_c['out'][:6]) == _c['n'], f"{sum(_c['out'][:6]):,} of {_c['n']:,}"); ok('Neighborhoods add up to the city', sum(a['n'] for a in _a) == _c['n'] and all(sum(a['out'][k] for a in _a) == _c['out'][k] for k in range(7)))
     _e = [q for q in _l if q[2] <= _d['last']]; ok('The map holds the same lots as the numbers', len(_e) == _c['n'] and sum(q[4] == 0 for q in _e) == _c['out'][0] and sum(q[4] == 1 for q in _e) == _c['out'][1], f'{len(_e):,} lots')
     ok('No lot is counted twice', len({(q[0], q[1]) for q in _l}) == len(_l)); ok('Every lot is in Chicago', all(-87.95 < q[0] < -87.52 and 41.64 < q[1] < 42.03 for q in _l))
-    _t = open(os.path.join(ROOT, 'stories', 'two-flats', 'index.html')).read(); ok('The page prints the same total', f"{_c['n']:,}" in _t and f"{_c['n']:,}" in open(os.path.join(ROOT, 'index.html')).read())
+    _t = open(os.path.join(ROOT, 'stories', 'two-flats', 'index.html')).read(); ok('The page prints the same total', f"{_c['n']:,}" in _t and f"{_c['n']:,}" in open(os.path.join(ROOT, 'stories', 'index.html')).read())
 # the Bears page opens on answers worked out ahead (tools/bears/sites.cjs): they must come from the files that are there now
 if os.path.exists('bears/data/sites.json'):
     section('Bears stadium'); _b = J('bears/data/sites.json'); _o = [k for k, n in _b['files'].items() if os.path.getsize('bears/data/' + k) != n]
@@ -147,7 +147,7 @@ def says(p, *want):
     if not PAGES: return
     t = text(p); miss = [w for w in want if w not in t]; ok(f'/{os.path.dirname(p)}/ shows today’s numbers', not miss, 'missing ' + ', '.join(miss) if miss else ', '.join(want[:3]), p)
 says('progress/homes/index.html', f(T['ytd']['homes']), *[f(y['homes']) for y in T['years'] if y['year'] >= 2016 and y['year'] != yr])
-says('progress/index.html', f(T['ytd']['homes']), f(sum(r[0] for r in R)), '$' + f(se[ms[-1]]), f'{G["deaths"]["ytd"]} people had died')
+says('progress/index.html', f(T['ytd']['homes'])); says('progress/housing/index.html', f(T['ytd']['homes']), f(sum(r[0] for r in R)), '$' + f(se[ms[-1]])); says('progress/around/index.html', f'{G["deaths"]["ytd"]} people had died')
 says('progress/affordable/index.html', f(sum(r[0] for r in R)))
 says('progress/rents/index.html', '$' + f(se[ms[-1]])); says('progress/streets/index.html', f(G['deaths']['ytd']), f(G['serious']['ytd']), f(G['potholes']['ytd']))
 W1 = T['wards'] and sorted(T['wards'], key=lambda w: -w['last12'])[0]; says('progress/homes/index.html', f'Ward {W1["ward"]}', f(W1['last12']))
