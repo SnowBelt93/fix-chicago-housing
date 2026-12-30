@@ -304,7 +304,7 @@ window.scWhenReady = fn => { if (document.readyState === "loading") addEventList
       dlg.innerHTML = `<form method="dialog"><header class="ihd"><h2>Send feedback</h2><button type="button" class="sc-btn" data-x>Close</button></header><div class="ibd">
         <p>Something wrong, confusing or missing? Say what you’d change.</p>
         <label class="sc-fbl" for="scFbT">Your note</label><textarea id="scFbT" rows="5" maxlength="2000" placeholder="For example: the rent number on the housing page doesn’t match the source it links to."></textarea>
-        <p class="sm sc-fbn">Notes are anonymous, so we can’t reply. Please leave out names and contact details.</p>
+        <p class="sm sc-fbn">Please leave out names and contact details.</p>
         <p class="sm sc-fbn sc-fbmail"><a href="mailto:hello@shapechicago.city">Want a reply? Email hello@shapechicago.city</a></p>
         <p class="sm sc-fbm" role="status" aria-live="polite"></p>
         <div class="sc-fbr"><button type="submit" class="sc-btn primary sc-fbsend">Send</button></div></div></form>`;
