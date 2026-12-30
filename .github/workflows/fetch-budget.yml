@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/budget/fetch.py', 'tools/budget/fetch_irs.py', 'tools/budget/fetch_votes.py', '.github/workflows/fetch-budget.yml']
+    paths: ['tools/budget/fetch.py', 'tools/budget/fetch_irs.py', 'tools/budget/fetch_votes.py', 'tools/budget/fetch_2027.py', '.github/workflows/fetch-budget.yml']
 permissions:
   contents: write
 jobs:
@@ -18,6 +18,7 @@ jobs:
       - name: Download
         run: |
           sudo apt-get install -y poppler-utils >/dev/null
+          python3 tools/budget/fetch_2027.py || true
           python3 tools/budget/fetch_votes.py || true
           [ -f tools/raw/budget/irs/zip_il.csv.gz ] || python3 tools/budget/fetch_irs.py || true
           [ -n "$SKIP_MAIN" ] || python3 tools/budget/fetch.py
