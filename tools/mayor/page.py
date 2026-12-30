@@ -238,7 +238,7 @@ for u in B.UP: open(P('mayor', 'debates', u['id'] + '.ics'), 'w', newline='').wr
 open(P('mayor', 'debates', 'index.html'), 'w').write(HEAD(T3, DESC3, '/mayor/debates/', 'debates') + f'''<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/mayor/">Race for mayor</a> › Debates</p><h1>{T3}</h1><p class="sc-lede">Upcoming events, and what candidates have said at past ones.</p></div><img class="sc-pgart" src="/shape/art/debate.webp" width="1207" height="646" alt="Five speakers on a stage in front of an audience"></div>
 <h2 class="h14" id="next">Coming up</h2>
 <ol class="mc up" id="ds">{''.join(UPC(u) for u in B.UP)}</ol>
-<h2 class="h14">So far</h2>
+<h2 class="h14">Past debates</h2>
 {SAID}
 {ASKED}
 <section class="mf"><details><summary>Methodology and sources</summary><ul class="how"><li>Dates, times and guests come from each host’s own page, last read Dec. 26, 2026. Confirm details with the host before attending.</li><li>What people said comes from news reports, in our words. We’ll add each debate after it happens. We don’t say who won.</li></ul></details>

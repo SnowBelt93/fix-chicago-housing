@@ -279,6 +279,7 @@ body.sc-gray{background:var(--sc-page)}
 @media (max-width:1180px){ .sc-fanline{display:block} }
 /* touch targets: nav pills 36 px; on touch screens option pills and buttons are at least 40 px tall, footer links sit in 44 px rows,
    and the small (i) keeps its size but answers taps within a 44 px square */
+html body .sc-head,html body footer.sc-foot{font-variant-numeric:normal}   /* "2027" must be as wide on every page */
 .sc-nav > a{min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
 .sc-nav > a .sc-nl{white-space:pre}   /* keeps the space in "Permit tracker" now that the pill is a flex box */
 @media (pointer:coarse){
@@ -386,7 +387,7 @@ a.sc-brand,a.sc-brand:visited,a.sc-brand:hover{color:var(--sc-ink) !important;te
 .sc-menu-lang button[aria-pressed="true"]{background:var(--sc-navy);color:#fff}
 .sc-menu-lang button:focus-visible{outline:2px solid var(--sc-navy);outline-offset:1px}
 .sc-menu-fb{align-self:flex-start}
-dialog.sc-menu @media (max-width:640px){ .sc-head .sc-langw,.sc-head .sc-fbbtn{display:none !important} }
+@media (max-width:640px){ .sc-head .sc-langw,.sc-head .sc-fbbtn{display:none !important} }
 
 /* ======================================================================================================
    ONE SET OF CONTROLS (Nov. 12, 2026). Every page's buttons, switches, chips, menus and fields look the same.

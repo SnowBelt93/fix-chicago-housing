@@ -2,10 +2,10 @@
 # forms call them); descriptive names, amounts, reasons and the page itself are translated. Program details stay in English.
 from i18n_re import MA
 T = {
-    'Find money and help in Chicago': 'Encuentra dinero y ayuda en Chicago', 'Find money for buying a home': 'Encuentra dinero para comprar una casa',
+    'Grants and assistance in Chicago': 'Encuentra dinero y ayuda en Chicago', 'Find money for buying a home': 'Encuentra dinero para comprar una casa',
     'Find money for your home': 'Encuentra dinero para tu casa', 'Find help with rent and bills': 'Encuentra ayuda con la renta y las facturas',
     'Find money for your building': 'Encuentra dinero para tu edificio', 'Find money for your business building': 'Encuentra dinero para tu local o edificio comercial',
-    'Find money to build housing': 'Encuentra dinero para construir vivienda', 'Find money and help for your plans': 'Encuentra dinero y ayuda para tus planes',
+    'Find money to build housing': 'Encuentra dinero para construir vivienda', 'Grants and assistance for your plans': 'Encuentra dinero y ayuda para tus planes',
     "Answer a few questions and see the city, county, state and federal programs you might qualify for in Chicago: what each pays, whether it's open, and where to apply.":
         'Responde unas preguntas y ve los programas de la ciudad, el condado, el estado y el gobierno federal para los que podrías calificar en Chicago: cuánto da cada uno, si está abierto y dónde solicitarlo.',
     'Nothing you type leaves this page. No account. Programs you star stay in this browser.': 'Nada de lo que escribes sale de esta página. Sin cuenta. Los programas que marcas con estrella se quedan en este navegador.',

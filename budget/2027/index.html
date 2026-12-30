@@ -248,7 +248,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 <h1 class="sc-vh">Balance the Chicago Budget</h1>
 <p class="sc-vh" id="gapLive" aria-live="polite"></p>
   <section class="opt" aria-label="Your options">
-    <h2 class="bigh step"><i>1</i>Pick your fixes</h2>
+    <h2 class="bigh step"><i>1</i>Choose changes</h2>
     <div class="cats" role="tablist" id="tabs" aria-label="Kinds of options"></div>
     <div class="levers" id="levers"></div>
   </section>
@@ -256,14 +256,14 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
     <h2 tabindex="-1">Your plan</h2>
     <div class="planks" id="planks"></div>
     <div class="stats" id="stats"></div>
-    <button class="sc-btn sc-primary" id="finish">See the picture</button>
+    <button class="sc-btn sc-primary" id="finish">View your budget</button>
   </aside></div>
   <section class="wide" aria-label="What your budget does">
-    <h2 class="bigh step" id="step2"><i>2</i><span class="hasplan">See what they do</span><span class="noplan">Want a goal? Try a mission</span></h2>
+    <h2 class="bigh step" id="step2"><i>2</i><span class="hasplan">Results</span><span class="noplan">Goals</span></h2>
     <section class="card" id="extraCard" hidden>
-      <h2 id="exH">Your extra money <button class="ib" id="exInfo" aria-label="How this is estimated">i</button></h2>
+      <h2 id="exH">Your surplus <button class="ib" id="exInfo" aria-label="How this is estimated">i</button></h2>
       <p class="sub" id="exSub"></p>
-      <div class="seg2" role="radiogroup" id="exPick" aria-label="What to do with the extra money"><button role="radio" aria-checked="true" data-k="debt">Pay down debt</button><button role="radio" aria-checked="false" data-k="pen">Pensions</button><button role="radio" aria-checked="false" data-k="resv">Reserves</button><button role="radio" aria-checked="false" data-k="carry">Save for 2028</button></div>
+      <div class="seg2" role="radiogroup" id="exPick" aria-label="What to do with the surplus"><button role="radio" aria-checked="true" data-k="debt">Pay down debt</button><button role="radio" aria-checked="false" data-k="pen">Pensions</button><button role="radio" aria-checked="false" data-k="resv">Reserves</button><button role="radio" aria-checked="false" data-k="carry">Save for 2028</button></div>
       <div id="exBody"></div>
     </section>
     <div class="group" id="gMean">
@@ -288,7 +288,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
       <div id="nextBody"></div>
     </section>
     <section class="card" id="rateCard">
-      <h2>What it does to the city’s credit <button class="ib" id="rateInfo" aria-label="About credit ratings">i</button></h2>
+      <h2>Credit ratings <button class="ib" id="rateInfo" aria-label="About credit ratings">i</button></h2>
             <div id="rateBody"></div>
       <table class="rtab">
         <tr><th>Agency</th><th>Rating</th><th>Outlook</th></tr>
@@ -299,7 +299,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
       </table>
     </section>
     <section class="card" id="misCard">
-      <h2>Balance it the hard way</h2>
+      <h2>Goals</h2>
       <div class="missions" id="misBody"></div>
       <p class="missay" id="misSay" aria-live="polite"></p>
     </section>
@@ -329,7 +329,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
       <p class="fine" id="cmpNote"></p>
     </section>
     <section class="card" id="histCard">
-      <h2>How Chicago got here</h2>
+      <h2>Past budget gaps</h2>
       <p class="sub">Budgets the Council passed. 2027 is the Mayor’s October proposal.</p>
       <div class="seg2" role="radiogroup" id="histSeg"><button role="radio" aria-checked="true" data-k="real">In today’s dollars</button><button role="radio" aria-checked="false" data-k="nom">As budgeted</button></div>
       <div id="chart"></div>
@@ -1092,7 +1092,7 @@ function renderExtra(){
     ${row("debt", "Pay down debt", m(debt) + " for 20 yrs", m(debt * DEBT_YEARS))}${row("pen", "Pensions", m(pen) + " for 29 yrs", m(pen * PEN_YEARS))}${row("resv", "Reserves", "$0", "Cushion")}${row("carry", "Save for 2028", "2028 only", m(E.x))}</tbody></table>`;
 }
 $("exPick").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (!b) return; exPick = b.dataset.k; try { localStorage.setItem(EX_K, exPick); } catch (er){} renderExtra(); renderNext(); renderRate(); renderMis(); });
-$("exInfo").onclick = () => info("What extra money can do", `<p>A surplus is spent once, but where it goes decides whether later budgets feel it.</p>
+$("exInfo").onclick = () => info("Uses of a surplus", `<p>A surplus is spent once, but where it goes decides whether later budgets feel it.</p>
   <p><b>Pay down debt:</b> retire city bonds that would otherwise be repaid in equal payments over about 20 years (an assumption) at 5.6%, the interest rate on the city’s June 2025 bonds. Every dollar retired skips that dollar plus its interest. Most city bonds can’t be paid off early until their call date, so the city would buy them back or set money aside to pay them (defeasance), which usually saves somewhat less. General obligation debt payments were $470.8 million in 2025 and come mostly from the property tax levy, so lower payments free levy money for other costs or a smaller tax bill.</p>
   <p><b>Pensions:</b> an extra payment earns the funds’ assumed return, about 6.7%, and state law’s payments are set to reach 90% funded by 2055–2058, so the required payments fall. This tool spreads that evenly over the 29 years from 2028 (an assumption); the pensions simulator models it year by year.</p>
   <p><b>Reserves:</b> no lower bills, but cash for a recession. Finance officers recommend at least two months of spending, about ${m(corpTotal() / 6)} for the main budget.</p>
@@ -1139,15 +1139,15 @@ $("rateInfo").onclick = () => info("Chicago’s credit ratings", `<p>Lower ratin
 
 /* ---- Missions ---- */
 const MIS = [
-  ["bal", "Balance it", "Close the whole gap.", T => T.left <= 0.05],
-  ["noprop", "Leave property taxes alone", "Balance it without raising the property tax.", T => T.left <= 0.05 && amt(L[0]) <= 0],
-  ["noone", "No gimmicks", "Balance it with no one-time money at all.", T => T.left <= 0.05 && T.one < 0.05],
-  ["local", "No help needed", "Balance it with nothing from Springfield or the voters.", T => T.left <= 0.05 && T.state < 0.05],
-  ["cuts", "Cut your way there", "Balance it with no new taxes or fees.", T => T.left <= 0.05 && L.every(l => l.kind === "cost" || l.g === "dept" || l.g === "one" || l.growth || amt(l) <= 0)],
-  ["rich", "Tax the top", "Balance it where every new tax falls on people earning over $200,000 or businesses.", T => T.left <= 0.05 && Object.keys(T.by).every(k => ["rich", "biz", "city", "svc", "none", "workers", "growth"].includes(k))],
-  ["cut", "Cut taxes and still balance", "Lower at least one tax, use no one-time money, and still balance.", T => T.left <= 0.05 && T.back > 0.05 && T.one < 0.05],
+  ["bal", "Balanced budget", "Close the whole gap.", T => T.left <= 0.05],
+  ["noprop", "No property tax increase", "Balance it without raising the property tax.", T => T.left <= 0.05 && amt(L[0]) <= 0],
+  ["noone", "No one-time money", "Balance it with no one-time money at all.", T => T.left <= 0.05 && T.one < 0.05],
+  ["local", "City authority only", "Balance it with nothing from Springfield or the voters.", T => T.left <= 0.05 && T.state < 0.05],
+  ["cuts", "Spending cuts only", "Balance it with no new taxes or fees.", T => T.left <= 0.05 && L.every(l => l.kind === "cost" || l.g === "dept" || l.g === "one" || l.growth || amt(l) <= 0)],
+  ["rich", "Taxes on high incomes and businesses", "Balance it where every new tax falls on people earning over $200,000 or businesses.", T => T.left <= 0.05 && Object.keys(T.by).every(k => ["rich", "biz", "city", "svc", "none", "workers", "growth"].includes(k))],
+  ["cut", "Cut taxes and balance", "Lower at least one tax, use no one-time money, and still balance.", T => T.left <= 0.05 && T.back > 0.05 && T.one < 0.05],
   ["pass", "Get 26 votes", "Balance it with a plan that would likely pass the Council.", T => T.left <= 0.05 && voteCount() >= 26],
-  ["aaa", "Make the agencies happy", "Balance it with nothing the rating agencies would flag.", T => T.left <= 0.05 && !rateFlags().some(f => f[0] === "bad")],
+  ["aaa", "No rating concerns", "Balance it with nothing the rating agencies would flag.", T => T.left <= 0.05 && !rateFlags().some(f => f[0] === "bad")],
 ];
 let MDONE = {}; try { MDONE = JSON.parse(localStorage.getItem("sc-budget-missions") || "{}"); } catch (e){}
 let misOn = 0;

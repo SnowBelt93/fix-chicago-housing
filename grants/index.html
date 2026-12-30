@@ -138,7 +138,7 @@ details.no .prog{opacity:.75}
 <main class="sc-main">
 <nav class="sc-atabs" data-atabs aria-label="Your address"></nav>
 <div class="sc-pghead"><div>
-<h1 id="ttl">Find money and help in Chicago</h1>
+<h1 id="ttl">Grants and assistance in Chicago</h1>
 <p class="sc-lede">Answer a few questions to see the programs you may qualify for.</p>
 </div><img class="sc-pgart" src="/shape/art/grants.webp" width="1207" height="602" alt="" decoding="async"></div>
 
@@ -322,7 +322,7 @@ function starts(){
 }
 function render(){
   const A = answers(), roles = [...SEL];
-  $("ttl").textContent = roles.length === 1 ? TITLE[roles[0]] : roles.length ? "Find money and help for your plans" : "Find money and help in Chicago";
+  $("ttl").textContent = roles.length === 1 ? TITLE[roles[0]] : roles.length ? "Grants and assistance for your plans" : "Grants and assistance in Chicago";
   const L80 = limit(80, A.n);
   $("amiNote").textContent = L80 ? `For ${A.n} ${A.n > 1 ? "people" : "person"}: 50% of area median income is ${money(limit(50, A.n))}, 80% is ${money(L80)}, 120% is ${money(limit(120, A.n))}.` : "";
   const fors = new Set(roles.flatMap(r => ROLES[r]));

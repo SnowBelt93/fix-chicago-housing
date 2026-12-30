@@ -22,4 +22,4 @@ PAST = [dict(id='nov12', day='2026-11-12', n='Temple Sholom forum', src='forum',
         ('housing', 'Housing', 'build', [('quigley', 'Build 50,000 affordable homes in neighborhoods that need them.'), ('holberg', 'Build 100,000 homes.')]),
         ('taxes', 'City money', 'b_spend', [('quigley', 'Give the City Council its own budget office, like the one Congress has.'), ('ma', 'Start a basic income for the city.')]),
         ('', 'Antisemitism', 'b_people', [('mendoza', 'Redo the city’s report on it, which she called incomplete.')]),
-        ('', 'Why them', 'm_vs', [('kelly', 'Years as a lobbyist taught him to bring sides together.'), ('brewer', 'Two mayors, Emanuel and Lightfoot, gave him city jobs.'), ('cardenas', 'He spent 20 years on the City Council.')])])]
+        ('', 'Reasons to vote for them', 'm_vs', [('kelly', 'Years as a lobbyist taught him to bring sides together.'), ('brewer', 'Two mayors, Emanuel and Lightfoot, gave him city jobs.'), ('cardenas', 'He spent 20 years on the City Council.')])])]

@@ -28,15 +28,15 @@ const opt = main.querySelector(".opt"), h1 = opt.querySelector("h2"); h1.classNa
 { const w = document.createElement("div"); w.className = "chd"; h1.before(w); w.append(h1); w.insertAdjacentHTML("beforeend", seg("budget")); w.insertAdjacentHTML("afterend", `<p class="csub">The city is ${GAPT} short for ${YR}. Pick what you’d do. You can send a plan that doesn’t close the whole gap.</p><div id="cFrom"></div><p class="cundo" id="cUndo" role="status" hidden></p>`); }
 $("finish").textContent = "Next: add comments"; $("finish").onclick = () => show("why");
 main.insertAdjacentHTML("beforeend",
-  box("start", "h-start", "Start with a few words", "", `<div class="card" id="cIntro"></div><div class="cgo3" id="cGo3"></div>`, `<aside class="card cside" aria-label="How this works"><h3>How this works</h3><ul class="chow">
+  box("start", "h-start", "Introduction", "", `<div class="card" id="cIntro"></div><div class="cgo3" id="cGo3"></div>`, `<aside class="card cside" aria-label="How this works"><h3>How this works</h3><ul class="chow">
     <li><b>Everything is optional.</b> Fill in one part or all three, and write as much as you like.</li>
     <li><b>We publish your words as you wrote them.</b> We don’t score or rank anyone, and all 14 campaigns get the same form.</li>
     <li><b>It saves as you go.</b> Several people on your team can work on it at once with this link.</li>
     <li><b>The numbers are ours.</b> The (i) beside each idea has its source. If one looks wrong, tell us before you send.</li>
     <li><b>You don’t have to use this form.</b> Email your plan to <a href="mailto:${MAIL}">${MAIL}</a> in any format and we’ll publish it the same way.</li></ul><p class="ch" id="cPg"></p></aside>`) +
-  box("why", "h-why", "Explain your budget", "", `<div class="card" id="cSay"></div><div class="card" id="cPicks"></div><div class="card" id="cOut"></div><div class="card" id="own-b"></div>`, `<aside class="card cside" id="cSum" aria-label="Your budget so far"></aside>`) +
+  box("why", "h-why", "Budget comments", "", `<div class="card" id="cSay"></div><div class="card" id="cPicks"></div><div class="card" id="cOut"></div><div class="card" id="own-b"></div>`, `<aside class="card cside" id="cSum" aria-label="Your budget so far"></aside>`) +
   Object.entries(PART).map(([k, v]) => box(v, "h-" + v, k === "t" ? "Your transit plan" : "Your housing plan", "For each idea, say whether you’d do it. Skip any you like.", `<div class="card" id="say-${k}"></div><div id="its-${k}"></div><div class="card" id="own-${k}"></div><div class="card" id="map-${k}"></div>`, `<aside class="card cside" id="sum-${k}" aria-label="Your ${v} plan so far"></aside>`)).join("") +
-  box("send", "h-send", "Review it", "This is what your page will show.", `<article class="card csheet"><h3 class="cname" id="cName" translate="no"></h3><div id="cSheet"></div></article>`, `<aside class="card cside" id="cSend" aria-label="Send your plan"></aside>`));
+  box("send", "h-send", "Review and send", "This is what your page will show.", `<article class="card csheet"><h3 class="cname" id="cName" translate="no"></h3><div id="cSheet"></div></article>`, `<aside class="card cside" id="cSend" aria-label="Send your plan"></aside>`));
 
 /* ---------- the budget part ---------- */
 const lev = k => L.find(l => l.id === k.slice(2)), key = k => k.replace(":", "-");

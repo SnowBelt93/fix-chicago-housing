@@ -2,10 +2,10 @@
 # name next to the translation (that's what the agencies and their forms say); program details stay in English.
 from i18n_re import MA
 T = {
-    'Find money and help in Chicago': ('查找芝加哥的资金和帮助', 'Znajdź pieniądze i pomoc w Chicago'), 'Find money for buying a home': ('查找购房资金', 'Znajdź pieniądze na zakup domu'),
+    'Grants and assistance in Chicago': ('查找芝加哥的资金和帮助', 'Znajdź pieniądze i pomoc w Chicago'), 'Find money for buying a home': ('查找购房资金', 'Znajdź pieniądze na zakup domu'),
     'Find money for your home': ('查找房屋资金', 'Znajdź pieniądze na swój dom'), 'Find help with rent and bills': ('查找租金和账单帮助', 'Znajdź pomoc z czynszem i rachunkami'),
     'Find money for your building': ('查找楼房资金', 'Znajdź pieniądze na swój budynek'), 'Find money for your business building': ('查找商铺或商业楼资金', 'Znajdź pieniądze na lokal lub budynek firmy'),
-    'Find money to build housing': ('查找建房资金', 'Znajdź pieniądze na budowę mieszkań'), 'Find money and help for your plans': ('为你的计划查找资金和帮助', 'Znajdź pieniądze i pomoc dla swoich planów'),
+    'Find money to build housing': ('查找建房资金', 'Znajdź pieniądze na budowę mieszkań'), 'Grants and assistance for your plans': ('为你的计划查找资金和帮助', 'Znajdź pieniądze i pomoc dla swoich planów'),
     "Answer a few questions and see the city, county, state and federal programs you might qualify for in Chicago: what each pays, whether it's open, and where to apply.":
         ('回答几个问题，看看你在芝加哥可能符合哪些市、县、州和联邦项目：每项提供多少、是否开放、去哪里申请。', 'Odpowiedz na kilka pytań i zobacz programy miejskie, powiatowe, stanowe i federalne w Chicago, do których możesz się kwalifikować: ile dają, czy są otwarte i gdzie składać wniosek.'),
     'Nothing you type leaves this page. No account. Programs you star stay in this browser.': ('你输入的内容不会离开本页面。无需账户。你加星的项目只保存在这个浏览器里。', 'Nic, co wpiszesz, nie opuszcza tej strony. Bez konta. Programy oznaczone gwiazdką zostają w tej przeglądarce.'),

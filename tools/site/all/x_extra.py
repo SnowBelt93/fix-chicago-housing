@@ -33,8 +33,8 @@ T = {
     'Cushion': ('Colchón', '缓冲', 'Poduszka'),
     '2028 only': ('Solo 2028', '仅 2028 年', 'Tylko 2028'),
     'Extra money': ('Dinero extra', '额外资金', 'Dodatkowe pieniądze'),
-    'What extra money can do': ('Lo que puede hacer el dinero extra', '额外资金能做什么', 'Co mogą dać dodatkowe pieniądze'),
-    'What to do with the extra money': ('Qué hacer con el dinero extra', '额外资金怎么用', 'Co zrobić z dodatkowymi pieniędzmi'),
+    'Uses of a surplus': ('Lo que puede hacer el dinero extra', '额外资金能做什么', 'Co mogą dać dodatkowe pieniądze'),
+    'What to do with the surplus': ('Qué hacer con el dinero extra', '额外资金怎么用', 'Co zrobić z dodatkowymi pieniędzmi'),
     'A surplus is spent once, but where it goes decides whether later budgets feel it.': (
         'Un superávit se gasta una sola vez, pero a dónde va decide si los presupuestos siguientes lo notan.',
         '盈余只能花一次，但它的去向决定了以后的预算能否受益。',

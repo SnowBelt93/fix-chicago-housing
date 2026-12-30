@@ -24,7 +24,7 @@ What the three goals mean | Qué significan las tres metas | 三个目标的含�
 The same goal, and all 50 wards have to allow their part | La misma meta, y los 50 distritos tienen que permitir su parte | 目标相同，但50个选区都要放开各自的份额 | Ten sam cel, a każdy z 50 okręgów musi dopuścić swoją część
 Switch on what you’d change | Activa lo que cambiarías | 打开你想改变的项目 | Włącz to, co chcesz zmienić
 Where to go next | Qué ver ahora | 接下来看什么 | Dokąd dalej
-Want a goal? Try a mission | ¿Quieres una meta? Prueba una misión | 想要目标？试试任务 | Chcesz mieć cel? Spróbuj misji
+Goals | ¿Quieres una meta? Prueba una misión | 想要目标？试试任务 | Chcesz mieć cel? Spróbuj misji
 398 housing plans passed. 111 have nothing to show for it. | Se aprobaron 398 planes de vivienda. 111 no tienen nada que mostrar. | 398个住房方案获批，其中111个毫无动静。 | Przyjęto 398 planów mieszkaniowych. Po 111 nie ma śladu.
 398 housing plans passed. We followed every one to the building site. 111 have nothing to show for it. | Se aprobaron 398 planes de vivienda. Seguimos cada uno hasta la obra. 111 no tienen nada que mostrar. | 398个住房方案获批。我们逐一追踪到工地，其中111个毫无动静。 | Przyjęto 398 planów mieszkaniowych. Każdy prześledziliśmy aż na plac budowy. Po 111 nie ma śladu.
 Short lessons on housing, transit and city money, each with an interactive example. | Abre una pregunta y pruébalo tú. | 打开一个问题，亲自试试。 | Otwórz pytanie i sprawdź samodzielnie.
