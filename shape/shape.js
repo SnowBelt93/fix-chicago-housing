@@ -383,7 +383,7 @@ window.scMap = {
     document.body.appendChild(d);
   }
   // Pages translated in full; on any other page a reader in another language gets one short note (once per page per visit).
-  const FULL = ["/", "/stories/", "/stories/two-flats/", "/stories/shops/", "/stories/approved/", "/mayor/", "/mayor/money/", "/mayor/debates/", "/ballot/", "/index.html", "/wards/", "/news/", "/press/", "/progress/", "/grants/", "/404.html", "/about/", "/learn/", "/privacy/", "/terms/", "/support/", "/plans/", "/community/", "/tracker/", "/lot/", "/budget/", "/pensions/", "/bears/", "/history/", "/housing/", "/transit/", "/advertise/"];
+  const FULL = ["/", "/2027-budget/", "/budget/2027/", "/address/", "/simulators/", "/stories/", "/stories/two-flats/", "/stories/shops/", "/stories/approved/", "/mayor/", "/mayor/money/", "/mayor/debates/", "/ballot/", "/index.html", "/wards/", "/news/", "/press/", "/progress/", "/grants/", "/404.html", "/about/", "/learn/", "/privacy/", "/terms/", "/support/", "/plans/", "/community/", "/tracker/", "/lot/", "/budget/", "/pensions/", "/bears/", "/history/", "/housing/", "/transit/", "/advertise/"];
   const fullAt = p => FULL.includes(p) || /^\/(progress|mayor)\//.test(p) || /^\/embed\//.test(p);
   function partial(){
     if (lang === "en" || fullAt(location.pathname) || document.querySelector(".sc-err404")) return;
