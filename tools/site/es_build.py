@@ -43,4 +43,6 @@ if mods:
         for m in mods:
             T.update({k: v[i] for k, v in getattr(m, 'T', {}).items()}); H.update({k: v[i] for k, v in getattr(m, 'H', {}).items()})
             R += [[a, x[i]] for a, *x in getattr(m, 'R', [])]; HR += [[a, x[i]] for a, *x in getattr(m, 'HR', [])]; W.update({k: v[i] for k, v in getattr(m, 'W', {}).items()})
+        for m in ALL:       # relabeled since (x_zy_*): the newest wording wins over the first tables, as it does in Spanish
+            if m.__name__.startswith('x_zy_'): T.update({k: v[i + 1] for k, v in getattr(m, 'T', {}).items()}); H.update({k: v[i + 1] for k, v in getattr(m, 'H', {}).items()})
         write(lang, T, H, R, HR, W)

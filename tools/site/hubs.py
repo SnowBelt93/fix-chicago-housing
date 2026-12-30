@@ -111,7 +111,7 @@ def votes27():
     return '<div class="h-vote">' + ''.join(f'<div><h3>{k}, {len(L)}</h3><ul>' + ''.join(f'<li><a href="/wards/#{w}" translate="no">{esc(n)}, {w}</a></li>' for w, n in sorted(L)) + '</ul></div>' for k, L in g.items()) + '</div>'
 def budget():
     V = votes27(); im = lambda L: '<ul class="h-im">' + ''.join(f'<li>{img(i)}<div><b>{b}</b><span>{s}</span></div></li>' for i, b, s in L) + '</ul>'
-    b = (top('The 2027 budget', 'The City Council passed a $17.6 billion budget 27–23 on Dec. 29, the last day before a shutdown.', art('capital'), updated=f'Checked {CHECKED27}')
+    b = (top('The 2027 budget', 'The City Council passed a $17.6 billion budget 27–23 on Dec. 29, hours before the deadline to avoid a shutdown.', art('capital'), updated=f'Checked {CHECKED27}')
          + f'<div class="h-g2">{card("What changes for you", im(YOU))}{card("What it means for the city", nums(CITY) + "<p class=h-note>Fitch cut the city’s credit rating to BBB-, one step above junk, on Dec. 7.</p>")}</div>'
          + card('Taxes, fees and borrowing', cmp(TAX[:6]) + '<p class="h-note">Blue marks a change from today.</p>' + f'<details class="h-more"><summary>Show the other {len(TAX) - 6}</summary>{cmp(TAX[6:])}</details>', ' id="compare"')
          + '<div class="h-g2">' + card('When each change starts', '<ol class="h-tl">' + ''.join(f'<li><time>{d}</time><div><b>{t}</b><span>{x}</span></div></li>' for d, t, x in WHEN) + '</ol>', ' id="dates"')
@@ -129,7 +129,7 @@ def budget():
   s.onclick = () => navigator.share({files: [f], text: url}).catch(() => {}); c.onclick = () => navigator.clipboard.writeText(url).then(() => { const t = c.textContent; c.textContent = "Copied"; setTimeout(() => c.textContent = t, 1500); }).catch(() => {});
   d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-x]")) d.close(); }); })();
 </script>'''
-    return doc('/2027-budget/', 'Chicago’s 2027 budget', 'What Chicago’s 2027 budget changes: every tax and fee today, in the Mayor’s plan and as passed, when each one starts, and what it means for 2028.', b, 'budget', tail)
+    return doc('/2027-budget/', 'Chicago’s 2027 budget', 'What Chicago’s 2027 budget changes: every tax and fee today, in the Mayor’s plan and as passed, when each one starts, and what it means for 2028.', b, 'budget-2027', tail)
 
 def share():
     """The 1080 x 1350 picture people share. `python3 tools/site/hubs.py share` writes tools/site/share-budget.html; open it from the site's own server at that size and save it as shape/art/share-budget-2027.jpg."""
@@ -151,14 +151,14 @@ def simulators():
          + qg(('z_mid', 'Housing', 'Change the zoning and see how many homes get built.', '/housing/'), ('train', 'Transit', 'Draw a new line and see who would ride it.', '/transit/'), ('b_spend', 'Budget', 'Close the 2028 gap: $614 million, by our estimate.', '/budget/'),
               ('p_pay', 'Pensions', 'Change the payments and see what the city owes.', '/pensions/'), ('stadium', 'Bears stadium', 'Compare eight sites, or add your own.', '/bears/'), ('b_people', 'Learn', 'Short lessons on housing, transit and city money.', '/learn/'),
               ('m_vs', 'Community plans', 'Plans other people have shared.', '/plans/'), ('/shape/art/stories/tf_before.webp', 'Then and now', 'Every building, by the decade it was built.', '/history/')))
-    return doc('/simulators/', 'Tools', 'Simulators for Chicago housing, transit, the city budget, pensions and the Bears stadium, plus short lessons and plans people have shared.', b, 'home')
+    return doc('/simulators/', 'Tools', 'Simulators for Chicago housing, transit, the city budget, pensions and the Bears stadium, plus short lessons and plans people have shared.', b, 'simulators')
 def address():
     b = (top('Your address', 'One address, everything we have on it.', '/shape/art/wards.webp').replace('class="top sc-pghead"', 'class="top sc-pghead" id="ph"')
          + '<section class="h-card"><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form>'
            '<button type="button" class="h-loc" id="aloc">Use my location</button><p class="h-msg" id="amsg" aria-live="polite"></p></section>'
          + '<div id="aout"></div>'
          + '<div id="amore">' + qg(('b_civic', 'Ward records', 'Votes, rezonings and street projects in all 50 wards.', '/wards/'), ('m_vote', 'Your ballot', 'Every race and question on Feb. 23.', '/ballot/'), ('coach_house', 'Zoning and rules', 'What can be built on a lot, in 3D.', '/lot/'), ('b_property', 'Grants and assistance', 'Programs for buyers, owners, renters and businesses.', '/grants/')) + '</div>')
-    return doc('/address/', 'Your address', 'Type a Chicago address for its alderperson, ballot, zoning, new buildings nearby, grants and ward news.', b, 'wards', '<script src="/shape/addr.js"></script><script src="/lot/rules.js"></script><script src="/address/address.js"></script>')
+    return doc('/address/', 'Your address', 'Type a Chicago address for its alderperson, ballot, zoning, new buildings nearby, grants and ward news.', b, 'address', '<script src="/shape/addr.js"></script><script src="/lot/rules.js"></script><script src="/address/address.js"></script>')
 
 # ------------------------------------------------------------------ What's next: every date, from four places, on one calendar
 KIND = {'h': ('City Hall', ''), 'e': ('Elections', 'e'), 's': ('Springfield', 's')}

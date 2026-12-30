@@ -226,7 +226,7 @@ No plans yet. Finish a simulation to be the first. | Aún no hay planes. Termina
 Plan gallery | Galería de planes | 方案库 | Galeria planów
 My neighborhood | Mi barrio | 我的社区 | Moja dzielnica
 The gallery is offline right now. Try again in a few minutes; your own plans stay saved in this browser. | La galería no está disponible ahora. Intenta en unos minutos; tus planes siguen guardados en este navegador. | 方案库暂时离线。请几分钟后再试；你自己的方案仍保存在此浏览器中。 | Galeria jest teraz niedostępna. Spróbuj za kilka minut; twoje plany są zapisane w tej przeglądarce.
-See every plan, with maps, on Community plans | Ve todos los planes, con mapas, en Planes que hizo la gente | 在“大家的方案”中查看全部方案和地图 | Zobacz wszystkie plany z mapami w Planach mieszkańców
+See every plan, with maps, on Community plans | Ve todos los planes, con mapas, en Planes de la comunidad | 在“社区方案”中查看全部方案和地图 | Zobacz wszystkie plany z mapami w Planach społeczności
 Post your plan from the results screen after you simulate. Open any plan to remix it. | Publica tu plan desde la pantalla de resultados después de simular. Abre cualquier plan para modificarlo. | 模拟后可在结果页发布方案。打开任一方案即可在其基础上修改。 | Opublikuj plan z ekranu wyników po symulacji. Otwórz dowolny plan, by go przerobić.
 City permits | Permisos de la ciudad | 市政府许可 | Pozwolenia miejskie
 Big project (from its site plan) | Proyecto grande (según su plano) | 大型项目（依其总平面图） | Duży projekt (z jego planu)

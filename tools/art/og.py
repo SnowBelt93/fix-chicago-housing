@@ -10,16 +10,19 @@ INK, INK2, MUTE, FLAG, STAR = (26, 29, 33), (61, 67, 75), (90, 96, 105), (65, 18
 STARP = [(12, 1), (14.4, 7.84), (21.53, 6.5), (16.8, 12), (21.53, 17.5), (14.4, 16.16), (12, 23), (9.6, 16.16), (2.47, 17.5), (7.2, 12), (2.47, 6.5), (9.6, 7.84)]
 
 PAGES = [
-    ("home", "hero.png", "Everyone has a plan for Chicago. Test yours.", "Free simulations on the real city: housing, transit and what Chicago actually builds."),
+    ("home", "home/city-summer-day.webp", "How would you shape Chicago?", "The budget, the race for mayor, your address and what’s next at City Hall."),
     ("housing", "og_housing.png", "Fix Chicago Housing", "Rezone the real city, vote on real policies, and watch 15 years of building."),
     ("transit", "og_transit.png", "Expand Chicago Transit", "Switch on real proposals or draw your own line, and see riders, cost and cars off the road."),
     ("tracker", "og_tracker.png", "Chicago Permit Tracker", "Every new-home permit since 2006, updated daily from the city's own data."),
-    ("progress", "progress.png", "Progress", "What Chicago built, rezoned and ran, counted from public records and updated daily."),
-    ("budget", "budget.png", "Balance the Chicago Budget", "Close the 2027 gap your way: every tax, cut and one-time option, with what it costs you."),
+    ("progress", "progress.webp", "City data", "Housing, transit, streets and city money, from public records and updated daily."),
+    ("budget", "budget.webp", "Balance the Chicago Budget", "Close the 2028 gap with real taxes, cuts and one-time money, and see who pays."),
+    ("budget-2027", "progress/capital.webp", "Chicago’s 2027 budget", "Every tax and fee: today, in the Mayor’s plan and as passed. And what it means for 2028."),
+    ("address", "wards.webp", "Your address", "Your alderperson, ballot, zoning, new buildings nearby, grants and ward news."),
+    ("simulators", "stadium.webp", "Tools", "Simulators for housing, transit, the budget, pensions and the Bears stadium, plus short lessons."),
     ("pensions", "pensions.png", "Pay Down Chicago's Pensions", "See what it takes to fill the four city pension funds, and what each path costs."),
     ("bears", "bears/soldier.webp", "Where Should the Bears Play?", "Eight sites, five questions: trains, traffic, parking, hotels and neighbors. Then run game day."),
     ("lot", "lot.png", "Zoning and rules", "Look up any Chicago address: what its zoning allows, the rules on it and what sells nearby."),
-    ("grants", "grants.png", "Grants and help", "City, county, state and federal programs you might qualify for, and where to apply."),
+    ("grants", "grants.webp", "Grants and assistance", "City, county, state and federal programs you might qualify for, and where to apply."),
     ("learn", "zoning.png", "Learn", "Short, hands-on explainers on how Chicago builds homes, runs transit and pays for it."),
     ("news", "news.png", "Chicago planning news", "Headlines on housing, transit and the budget from Chicago outlets, every few hours."),
     ("wards", "wards.png", "Your ward", "Your alderperson's votes, the rezonings and permits in your ward, and meetings coming up."),
@@ -30,8 +33,8 @@ PAGES = [
     ("stories", "stories/tf_before.webp", "Stories", "Questions we answered ourselves, from the city’s own records."),
     ("shops", "stories/shops_now.webp", "Why is the shop downstairs empty?", "We checked 350 new buildings. 78 have no business today."),
     ("approved", "progress/zoning.webp", "The City Council said yes. Then what?", "398 housing plans got a yes. 111 have nothing to show for it."),
-    ("decisions", "progress/decisions.webp", "What’s about to be decided?", "The votes coming up in Chicago, and how to have a say before each one."),
-    ("plans", "plans.png", "Plans people made", "Housing, transit, budget and pension plans Chicagoans built and shared."),
+    ("decisions", "progress/decisions.webp", "What’s next", "City Hall meetings, elections, debates and Springfield deadlines on one calendar."),
+    ("plans", "plans.webp", "Community plans", "Housing, transit, budget and pension plans Chicagoans built and shared."),
 ]
 ONLY = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
 
@@ -54,10 +57,13 @@ for key, art, title, sub in PAGES:
     d = ImageDraw.Draw(im)
     # the render, right side
     a = Image.open(os.path.join(R, art)).convert("RGBA")
-    if key == "home":
-        a = a.resize((int(a.width * 0.66), int(a.height * 0.66)), Image.LANCZOS); im.paste(a, (W - a.width + 30, H - a.height + 26), a)
+    if key == "home":      # the living city, edge to edge, fading into the ground behind the words
+        k = max(W / a.width, H / a.height); a = a.resize((int(a.width * k), int(a.height * k)), Image.LANCZOS)
+        x0, y0 = (a.width - W) // 2, (a.height - H) // 2; a = a.crop((x0, y0, x0 + W, y0 + H))
+        ramp = Image.new("L", (W, 1)); [ramp.putpixel((x, 0), int(255 * min(1, max(0, (x - 500) / 280)))) for x in range(W)]
+        a.putalpha(ramp.resize((W, H))); im.paste(a, (0, 0), a)
     else:
-        k = {"housing": 0.66, "transit": 0.6, "tracker": 0.6, "progress": 0.56}.get(key) or min(660 / a.width, 470 / a.height)
+        k = {"housing": 0.66, "transit": 0.6, "tracker": 0.6}.get(key) or min(660 / a.width, 470 / a.height)
         a = a.resize((int(a.width * k), int(a.height * k)), Image.LANCZOS)
         if key == "transit":   # its ground runs off both ends: trim the left and fade that edge into the background
             a = a.crop((int(a.width * 0.22), 0, a.width, a.height))
@@ -67,7 +73,7 @@ for key, art, title, sub in PAGES:
                 for y in range(a.height): px[x, y] = v
             from PIL import ImageChops
             a.putalpha(ImageChops.multiply(a.getchannel("A"), ramp))
-        old = key in ("housing", "transit", "tracker", "progress")
+        old = key in ("housing", "transit", "tracker")
         im.paste(a, (W - a.width + 40, H - a.height - 20) if old else (W - a.width - 36, (H - a.height) // 2 + 30), a)
     # brand
     s = 1.6; ox, oy = 64, 50
@@ -76,7 +82,7 @@ for key, art, title, sub in PAGES:
     # title and line
     tf = font(600, 62 if len(title) < 26 else 56)
     y = 150
-    for ln in wrap(d, title, tf, 500 if key != "home" else 640):
+    for ln in wrap(d, title, tf, 500):
         d.text((64, y), ln, font=tf, fill=INK); y += int(tf.size * 1.08)
     y += 18
     sf = font(400, 27)

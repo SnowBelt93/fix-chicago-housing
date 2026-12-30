@@ -56,7 +56,7 @@ R += [
     ['^Alderperson (.+)$', 'Concejal $1'],
     ['^Email Ald\\. (.+)$', 'Escribe a $1'],
     ['^In (\\d+) days$', 'En $1 días'],
-    ['^Updated (.+)$', 'Actualizado: $1'],
+    ['^Updated (.+)$', 'Actualizado: [[$1]]'],
     ['^Endorse this plan\\. (\\d+) endorsements?$', 'Respaldar este plan. $1 respaldos'],
     ['^\\+(\\d+) more$', '+$1 más'],
     ['^By (.+) from (.+) · today$', 'De $1, de $2 · hoy'],

@@ -116,7 +116,7 @@ T = {
     'Before 1880': ('Antes de 1880', '1880 年以前', 'Przed 1880'),
     'Unknown': ('Desconocido', '未知', 'Nieznany'),
     '2000 on': ('2000 en adelante', '2000 年以后', 'Od 2000'),
-    '› Simulators › Community plans': ('› Simuladores › Planes de la gente', '› 模拟器 › 大家做的方案', '› Symulatory › Plany innych'),
+    '› Simulators › Community plans': ('› Simuladores › Planes de la comunidad', '› 模拟器 › 社区方案', '› Symulatory › Plany społeczności'),
     # pensions
     'Keep the city\'s extra "advance" payment': ('Mantener el pago "adelantado" adicional de la ciudad', '保留市政府额外的"预付款"', 'Utrzymać dodatkową „zaliczkową” wpłatę miasta'),
     'A one-time deposit in 2027': ('Un depósito único en 2027', '2027 年一次性存入', 'Jednorazowa wpłata w 2027'),

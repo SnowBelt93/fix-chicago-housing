@@ -407,7 +407,7 @@ window.scMap = {
     if (lang === "zh"){ const m = k.match(/^\$([\d.,]+) (million|billion)$/); if (m){ const v = parseFloat(m[1].replace(/,/g, "")) * YI[m[2]]; return v >= 1e8 ? +(v / 1e8).toFixed(3) + "亿美元" : Math.round(v / 1e4) + "万美元"; } }
     for (const [re, to] of R) if (re.test(k)){ const v = words(k.replace(re, to)); if (v !== k) return v; }
     // a long note: sentence by sentence, but only when every sentence has a translation
-    if (k.length > 120 && depth === 0){ const L = []; let a = 0, m; const cut = /([^\s]+[.!?]["”)]?) (?=[A-Z“"0-9])/g;
+    if (k.length > 30 && depth === 0){ const L = []; let a = 0, m; const cut = /([^\s]+[.!?]["”)]?) (?=[A-Z“"0-9])/g;
       while ((m = cut.exec(k))) if (!/^[("“]?(St|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec|U\.S|vs|No|Ald|[A-Z])\.$/.test(m[1])){ L.push(k.slice(a, m.index + m[1].length)); a = m.index + m[0].length; }
       if (L.length){ L.push(k.slice(a)); depth++; const v = L.map(s => tr(s)); depth--; if (v.every(x => x != null)) return v.join(lang === "zh" ? "" : " "); } }
     return null; }
