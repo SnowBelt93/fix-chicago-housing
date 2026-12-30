@@ -3,7 +3,7 @@ body:has(main .sc-pghead) .sc-head{position:sticky;top:0}
 html body main.hub:has(> .sc-pghead,> * > .sc-pghead){padding-top:36px !important}
 @media (max-width:640px){html body main.hub:has(> .sc-pghead,> * > .sc-pghead){padding-top:20px !important}}
 /* The pages that lead to everything else (Dec. 29, 2026): 2027 budget, your address, City data and its three groups, What's next, Tools, and the bands of the home page under the picture.
-   White cards on the page's blue, one column on phones, two from 860px. Class names start with h- so page styles never touch them. */
+   White cards on the page's blue, one column on phones, two from 700px. Class names start with h- so page styles never touch them. */
 body{margin:0;font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}
 :root{--h-line:#dce6ec}
 main.hub,.hub-in{max-width:1120px;margin:0 auto;padding:0 16px 40px;box-sizing:border-box}
@@ -68,11 +68,22 @@ html body .h-cmp tbody th{grid-column:1/-1;font-weight:600;font-size:15px;paddin
 .h-vote{display:grid;gap:14px}.h-vote h3{font:600 16px/1.3 var(--sc-font);margin:0 0 8px}.h-vote ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.h-vote a{display:inline-block;background:var(--sc-chip);border-radius:999px;padding:7px 12px;font-size:14.5px;color:var(--sc-ink);text-decoration:none}.h-vote a:hover{background:#dbe8f5}
 .h-src > summary{cursor:pointer;font-weight:600;color:var(--sc-ink)}.h-src p{font-size:15px;line-height:1.55;color:var(--sc-ink2)}.h-src a{color:#1d4580}
 dialog.h-pic{border:0;border-radius:18px;padding:16px;max-width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--sc-ink)}dialog.h-pic::backdrop{background:rgba(20,30,50,.45)}dialog.h-pic img{display:block;width:100%;border-radius:12px;border:1px solid var(--sc-line2)}dialog.h-pic .t{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}dialog.h-pic h2{font:600 19px/1.3 var(--sc-font);margin:0}
-@media (min-width:860px){
+/* the same picture list, as links */
+.h-ln li{padding:0;display:block}.h-ln a{display:flex;gap:13px;align-items:center;padding:11px 0;color:var(--sc-ink);text-decoration:none}.h-ln a > div{flex:1}.h-ln li:first-child a{padding-top:0}.h-ln li:last-child a{padding-bottom:0}.h-ln i{font-style:normal;color:#1d4580;font-size:22px;line-height:1}@media (hover:hover){.h-ln a:hover b{text-decoration:underline;text-underline-offset:3px}}
+.h-g2 > :only-child{grid-column:1/-1}
+/* an upright iPad gets the desktop's two columns, with less air */
+@media (min-width:700px){
   main.hub,.hub-in{padding-inline:20px}
-  .h-g2,.h-qg{grid-template-columns:repeat(2,minmax(0,1fr))}.h-card{padding:22px}.h-qg{gap:14px}
-  .h-ex{grid-template-columns:repeat(4,minmax(0,1fr))}.h-ask{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .h-g2,.h-qg{grid-template-columns:repeat(2,minmax(0,1fr))}.h-card{padding:20px}.h-qg{gap:14px}
+  .h-ex{grid-template-columns:repeat(4,minmax(0,1fr))}
   .h-cmp tr{grid-template-columns:1.35fr repeat(var(--c,3),minmax(0,1fr))}html body .h-cmp tbody th{grid-column:auto;padding:0}.h-cmp thead tr::before{content:""}
-  .h-two{display:grid;grid-template-columns:1.5fr 1fr;gap:36px}.h-two > div + div{margin:0}
+  .h-two{display:grid;grid-template-columns:1.5fr 1fr;gap:26px}.h-two > div + div{margin:0}
   .h-vote{grid-template-columns:1fr 1fr;gap:26px}
 }
+@media (min-width:900px){ .h-card{padding:22px}.h-two{gap:36px} }
+@media (min-width:700px){ .h-g2 > .h-card:has(> .h-ln){display:flex;flex-direction:column} .h-g2 .h-ln{flex:1;display:flex;flex-direction:column} .h-g2 .h-ln li{flex:1;display:flex} .h-g2 .h-ln a{width:100%} }
+/* cards of different heights stack in two columns; on a phone they go back to one, in the order set by --o */
+.h-cols{display:grid;gap:14px;margin-top:14px}.h-cols .h-card{margin:0;order:var(--o,0)}.h-cols > div{display:contents}
+@media (min-width:700px){ .h-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.h-cols.h-one{grid-template-columns:minmax(0,1fr)}.h-cols.h-one > div:not(:has(> :not([hidden]))){display:none}.h-cols > div{display:grid;gap:14px;align-content:start}
+  main > .h-card > .h-nw,#aout > .h-card > .h-nw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px} main > .h-card > .h-nw li:nth-child(2),#aout > .h-card > .h-nw li:nth-child(2){border-top:0;padding-top:0} }
+.h-rows li > span:last-child{flex:0 0 auto;max-width:62%}
