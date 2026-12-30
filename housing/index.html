@@ -252,16 +252,11 @@ select.pick, input.txt{width:100%;min-width:0;border:1px solid var(--line);borde
 .code{font-family:var(--f-data);font-size:11.5px;word-break:break-all;background:var(--paper-2);border-radius:8px;padding:8px 10px;user-select:all}
 
 .legend{position:absolute;z-index:2;right:12px;bottom:calc(min(46%, calc(100% - var(--hudH, 300px) - 22px)) + 10px);display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:11px;color:var(--ink-2)}
-.legend div{display:flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:2px;background:var(--c);border:1px solid rgba(0,0,0,.12)}
 .lgtoggle{display:none;border:0;background:none;padding:0;font:inherit;font-size:11px;font-weight:700;color:var(--ink-2);cursor:pointer;text-align:left}
 @media (max-width:859px){
   body:not(.sheetmin) .hud .stats{display:none}      /* phones: keep the map visible while the tool sheet is open */
   .lgtoggle{display:block}
-  .legend:not(.open) > div{display:none}
-  .lgtoggle::after{content:" ▸"} .legend.open .lgtoggle::after{content:" ▾"}
 }
-.legend i.ring{border-radius:50%;background:rgba(43,93,160,.18);border:1.5px solid rgba(43,93,160,.7)}
 .policy .more-btn{align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:12px;font-weight:650;color:var(--nav);cursor:pointer}
 .policy .more-btn::after{content:" ▾"}
 .policy .more-btn[aria-expanded="true"]::after{content:" ▴"}
@@ -312,7 +307,6 @@ select.pick, input.txt{width:100%;min-width:0;border:1px solid var(--line);borde
 body:not(.sheetmin) .mapctl button[data-cam="in"],body:not(.sheetmin) .mapctl button[data-cam="out"]{display:none}
 @media (min-width:860px){body:not(.sheetmin) .mapctl button[data-cam="in"],body:not(.sheetmin) .mapctl button[data-cam="out"]{display:block}}
 .card .hook{margin:0;padding:10px 12px;border-radius:10px;background:#fdf0f1;font-size:13.5px;color:var(--ink)}
-.legend i.ill{background:#d64a56}
 /* simulation headlines */
 .ticker{position:absolute;z-index:7;left:12px;right:12px;top:var(--hud-h,190px);margin-top:8px;max-width:420px;background:#fbfaf6;border:1px solid #e3ded2;border-radius:10px;padding:8px 12px 9px;box-shadow:0 10px 28px rgba(20,30,50,.22);pointer-events:none}
 .ticker span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--star,#e4002b);font-weight:800}
@@ -738,13 +732,7 @@ body.hard #goalLbl{color:var(--star);font-weight:700}
 .target{border-radius:2px}
 /* map key, camera, credit */
 .legend{border:1px solid var(--line);border-radius:0;padding:12px 14px;gap:6px;font-size:13px;color:var(--ink);min-width:200px;box-shadow:none}
-.legend .lghead{font:700 14px var(--f-body);margin-bottom:2px}
-.legend > div:not(.lghead){display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center}
-.legend > div[hidden]{display:none}
-.legend i{width:14px;height:14px;border-radius:1px}
-.legend em{font-style:normal;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.legend i.ring{border-radius:50%;background:rgba(43,93,160,.08);border:1.25px dashed var(--nav)}
-.legend .lglayer{display:flex;gap:8px;align-items:center;font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px;cursor:pointer}
+.legend:has(details:not([open])){min-width:0}.legend .lglayer{display:flex;gap:8px;align-items:center;font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px;cursor:pointer}
 .legend .lglayer input{width:16px;height:16px;margin:0;accent-color:var(--nav)}
 .mapctl{border:1px solid var(--line);border-bottom:0;border-radius:0;box-shadow:none;overflow:visible}
 .mapctl button{width:44px;height:44px;display:grid;place-items:center;border-bottom:1px solid var(--line) !important}
@@ -920,8 +908,6 @@ body.hard #goalLbl{color:var(--star);font-weight:700}
   .sheetfoot .tline{font-size:11px;gap:6px}
   .sheetfoot .tline .y0{display:none}
   .legend{padding:8px 12px;min-width:0}
-  .legend .lghead{display:none}
-  .legend:not(.open) > .lglayer,.legend:not(.open) > div{display:none !important}
   .lgtoggle{font-size:12px;color:var(--nav)}
   .mapctl{right:12px}
   .mapctl button{width:40px;height:40px}
@@ -1016,7 +1002,6 @@ body.hard #goalLbl{color:var(--star);font-weight:700}
   .hoodbanner,.hoodcard,.sheet.min ~ .hoodbanner{bottom:calc(var(--sheetH) + 12px) !important}
   .legend,.credit,.hoodbanner,.toast{transition:bottom .28s cubic-bezier(.2,.8,.2,1)}
   .comment{top:calc(var(--hudH, 150px) + 6px) !important;margin-top:0 !important}
-  .legend .lgtoggle{font-size:14px;min-height:30px}
   /* edge to edge (v43): the map runs under the status bar and under Safari's floating toolbar instead of white bars */
   html,body{background:#e9edf1}
   .hud{background:linear-gradient(transparent 0 var(--sat), #fff var(--sat)) !important}
@@ -1158,7 +1143,6 @@ body.hard #goalLbl{color:var(--sc-hard);font-weight:600}
 .fact b{font-family:var(--sc-font) !important;font-weight:600 !important;letter-spacing:-.01em}
 .mapctl,.legend{border-radius:16px !important;border:0 !important;box-shadow:var(--sc-shadow2) !important;overflow:hidden}
 .legend{font-family:var(--sc-font)}
-.legend :is(b,span,label,button,div){font-family:var(--sc-font)}
 
 /* info pop-up content copied from .tinfo */
 dialog.sc-info .ibd > div > .goaleq:first-child{margin-top:2px !important}
@@ -1216,13 +1200,6 @@ dialog.sc-info .goaleq{font-weight:600;color:var(--sc-ink) !important;background
 }
 .hbar h1.sr{position:absolute !important;margin:0}
 /* Oct 28 feedback: collapsible map key and sections, clear Aye/Nay, controls that answer the pointer */
-.legend .lghead{display:none !important}
-.legend .lgtoggle{display:flex !important;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:22px;font:600 14px var(--sc-font) !important;color:var(--sc-ink) !important}
-.legend .lgtoggle::after{content:"" !important;width:7px;height:7px;border-right:2px solid var(--sc-mute);border-bottom:2px solid var(--sc-mute);transform:rotate(45deg);margin:-4px 2px 0 0;transition:transform .2s}
-.legend:not(.open) .lgtoggle::after{transform:rotate(-45deg);margin:0 4px 0 0}
-.legend:not(.open) > div{display:none !important}
-.legend:not(.open){min-width:0 !important;padding-block:10px !important}
-.legend.open > div{animation:paneIn .22s ease-out}
 .pgroup > summary::after{content:"" !important;flex:none;width:7px;height:7px;border-right:2px solid var(--sc-mute);border-bottom:2px solid var(--sc-mute);transform:rotate(-45deg);margin:0 4px;transition:transform .22s}
 .pgroup[open] > summary::after{transform:rotate(45deg);margin:-4px 4px 0}
 .pgroup > summary{padding:12px 2px 10px !important;border-bottom:1px solid var(--sc-line) !important;border-radius:8px}
@@ -1251,7 +1228,7 @@ dialog.sc-info .goaleq{font-weight:600;color:var(--sc-ink) !important;background
 .mapctl button:hover{background:var(--sc-seg)}
 .policy:hover{border-color:var(--sc-line2) !important}
 .hbar .play button:active{transform:translateY(1px)}
-@media (prefers-reduced-motion:reduce){ .tier:hover{transform:none} .legend.open > div{animation:none} }
+@media (prefers-reduced-motion:reduce){ .tier:hover{transform:none} }
 
 @media (max-width:400px){ .hlbl{display:none} }
 .hbar .load{display:none !important}
@@ -1870,24 +1847,7 @@ html body .easyb .sc-btn{min-height:56px !important;height:auto;flex-direction:c
     <div class="sheetfoot" id="sheetFoot"><button type="button" class="toolsbtn" id="toolsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Tools</button><div class="mini"><b id="rentMini">–</b><span id="rentMiniLbl">rent in 2041</span></div></div>
   </section>
 
-  <div class="legend sc-mapkey" id="legend">
-    <button type="button" class="lgtoggle" id="lgToggle" aria-expanded="false">Map key</button>
-    <div class="lghead">Map key</div>
-    <div><i style="--c:#f4f3ee"></i><span>Existing building</span></div>
-    <div><i class="lt"></i><span>3-flat</span><em>RT-4</em></div>
-    <div><i class="lt"></i><span>6-flat</span><em>RM-5</em></div>
-    <div><i class="lt"></i><span>Mid-rise</span><em>RM-6</em></div>
-    <div><i class="lt"></i><span>High-rise</span><em>RM-6.5</em></div>
-    <div id="lgTower" hidden><i style="--c:#0f7c86"></i><span>Tower</span><em>DX-12</em></div>
-    <div id="lgSuper" hidden><i style="--c:#161820"></i><span>Supertall</span><em>DX-16+</em></div>
-    <div id="lgMega" hidden><i style="--c:#765caa"></i><span>Big project (from its site plan)</span></div>
-    <div id="lgVacP" hidden><i style="--c:#6f9a3a"></i><span>New two-flat on a vacant lot</span></div>
-    <div id="lgVacC" hidden><i style="--c:#7a4fb3"></i><span>New two-flat on a city-owned lot</span></div>
-    <div><i class="lo"></i><span>Offices to homes</span></div>
-    <div id="lgIll" hidden><i class="ill"></i><span>Illegal to build today</span></div>
-    <div id="lgRing" hidden><i class="ring"></i><span>Half mile of a station</span></div>
-    <label class="lglayer" id="lgIllWrap" hidden><input type="checkbox" id="lgIllChk"> Show buildings illegal to build today</label>
-  </div>
+  <div class="legend" id="legend"></div>
   <div class="hoodbanner hoodcard" id="hoodBanner" hidden><button type="button" class="hbx" id="hbClose" aria-label="Close neighborhood">×</button><b id="hbName"></b><span id="hbLine"></span><div class="tiers hbt" id="hbTiers"></div></div>
   <div class="hoodbanner cinecap" id="cineCap" hidden><b id="ccName"></b><span id="ccLine"></span></div>
   <div class="ticker" id="ticker" hidden aria-live="polite"><span id="tkYear"></span><b id="tkText"></b></div>
@@ -2160,6 +2120,17 @@ const PLAYFUL = {lake:[88,196,232], land:[214,240,196], tiers:[null,[255,210,63]
   pastels:[[255,214,224],[204,232,255],[255,241,196],[220,210,255],[206,245,226]]};
 let look = "model";
 const tierColor = (t) => t === 7 ? TIERS[5].color : t === 5 ? (look === "playful" ? PLAYFUL.office : OFFICE_COLOR) : (look === "playful" ? PLAYFUL.tiers[t] : TIERS[t].color);
+/* the map key: only what is on the map right now (scKeyBox in guard.js), and a box to show the buildings that couldn't be built today */
+function houseKey(){
+  if (!window.scKeyBox) return; const el = $("legend"), c = a => `rgb(${a.slice(0, 3).join(",")})`, V = Object.values(plan.areas), P = plan.p, top = Math.max(plan.tod || 0, plan.metra || 0, plan.corr || 0, ...V, 0), any = top > 0 || P.build || P.mpls || P.camb || P.comm;
+  scKeyBox(el, [["box edge", "#f4f3ee", "Buildings today"], any && ["h", "New buildings"], ...(any ? [1, 2, 3, 4].map(t => ["box", c(tierColor(t)), TIERS[t].name]) : []), any && (plan.tod >= 5 || V.some(v => v >= 5)) && ["box", c(TIERS[5].color), "Tower"], any && (plan.tod >= 6 || V.includes(6)) && ["box", "#161820", "Supertall"],
+    any && ["box", "#cfe0ee", "Tinted ground: zoned for that height"], plan.office && ["box", c(tierColor(5)), "Offices turned into homes"], P.vland && ["box", "#6f9a3a", "New two-flat on a vacant lot"], P.lots && ["box", "#7a4fb3", "New two-flat on a city-owned lot"],
+    ["ring", "#5b3f8c", "Big project. Tap for its plan"], P.mega && ["box", "#765caa", "Its buildings"], (showIllegal || introHook) && ["box", "#d64a56", "Couldn’t be built today"],
+    plan.g === 4 && ["box", "#cfe8d9", "Ward has zoned its share"], plan.g === 4 && ["box", "#fbd5db", "Ward hasn’t yet"],
+    ["dot", "#1b2320", "L station"], ["dot", "#4f7fa8", "Metra station"]]);
+  if (!$("tool-illegal").hidden && !$("lgIllChk")){ const l = document.createElement("label"); l.className = "lglayer"; l.innerHTML = '<input type="checkbox" id="lgIllChk"><span>Show buildings that couldn’t be built today</span>'; el.firstChild.append(l); $("lgIllChk").addEventListener("change", () => { if ($("lgIllChk").checked !== showIllegal) $("illegalBtn").click(); }); }
+  if ($("lgIllChk")) $("lgIllChk").checked = showIllegal;
+}
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => { const r = Math.round(n); return (r < 0 ? "−" : "") + Math.abs(r).toLocaleString("en-US"); };
 const money = (n) => { const a = Math.abs(n); if (a < 0.5) return "$0"; return (n < 0 ? "−" : "") + (a >= 999.5e6 ? "$" + (a / 1e9).toFixed(a >= 1e10 ? 0 : 1) + "B" : a >= 1e6 ? "$" + (a / 1e6).toFixed(a >= 1e8 ? 0 : 1) + "M" : "$" + fmt(a)); };
@@ -3508,7 +3479,7 @@ async function boot(){
   { const ld = $("loading"); ld.classList.add("done"); setTimeout(() => { ld.hidden = true; }, reduceMotion ? 0 : 650); }
   if (hasZoning){
     let n = 0, tot = 0; for (const k in AREAS){ const A = AREAS[k]; for (let i = 0; i < A.n; i++){ if (A.ext && (A.ext[i] & 64)) continue; tot++; if (A.fl[i] & 64) n++; } }
-    $("tool-illegal").hidden = false; $("lgIllWrap").hidden = false;
+    $("tool-illegal").hidden = false; houseKey();
     $("illegalTxt").textContent = fmt(n) + " of the city’s " + fmt(tot) + " buildings have more homes than today’s zoning allows on their lot (real lot sizes and apartment counts from the Cook County Assessor for about 4 in 5 of them; estimated for the rest).";
     $("wdCity").textContent = Math.round(n / tot * 100) + "%";
   }
@@ -3517,10 +3488,9 @@ async function boot(){
 $("illegalBtn").addEventListener("click", () => {
   showIllegal = !showIllegal; $("illegalBtn").setAttribute("aria-pressed", String(showIllegal));
   $("illegalBtn").textContent = showIllegal ? "Hide the illegal buildings" : "Show buildings that would be illegal to build today";
-  $("lgIllChk").checked = showIllegal;
+  houseKey();
   recompute(); if (showIllegal) maybeMyth("illegal");
 });
-$("lgIllChk").addEventListener("change", () => { if ($("lgIllChk").checked !== showIllegal) $("illegalBtn").click(); });
 
 // phones: the simulate button and timeline live at the bottom of the tool sheet, next to the rent; desktop: under the score
 { const mq = matchMedia("(max-width:859px)"), place = () => (mq.matches ? $("sheetFoot") : $("hud")).appendChild($("playRow"));
@@ -3694,8 +3664,7 @@ document.documentElement.style.setProperty("--table", BASES[MAPSTYLE].bg);
 function layers(){
   const L = [];
   if (!META) return L;
-  $("lgRing").hidden = !(plan.tod || plan.metra);
-  $("lgIll").hidden = !(showIllegal || introHook);
+  houseKey();
   const P = look === "playful";
   { // basemap: region land, Lake Michigan, the city, a crisp city edge, and neighboring towns for context
     const B = BASES[MAPSTYLE];
@@ -3908,8 +3877,7 @@ function render(){
   if (loaded === 77) lastGrade = g;
   $("loadTxt").textContent = loaded < 77 ? loaded + " / 77 neighborhoods" : ""; $("loadTxt").hidden = loaded >= 77;
   $("yrTxt").textContent = START + year;
-  { const tall = Object.values(plan.areas); $("lgTower").hidden = plan.tod < 5 && !tall.some(v => v >= 5); $("lgSuper").hidden = plan.tod < 6 && !tall.includes(6); $("lgMega").hidden = !plan.p.mega; $("todNote").hidden = plan.tod < 5; }
-  $("lgVacP").hidden = !plan.p.vland; $("lgVacC").hidden = !plan.p.lots;
+  { const tall = Object.values(plan.areas); $("todNote").hidden = plan.tod < 5; }
   if ((plan.p.vland || plan.p.lots) && !VACANT) loadVacant();
   { const r = $("yrRange"); r.value = year; r.disabled = playing; r.style.setProperty("--p", (year / YEARS * 100) + "%"); }
   ["todTiers","metraTiers","corrTiers","hoodTiers","typeTiers0","typeTiers1","typeTiers2","hbTiers"].forEach(id => $(id) && $(id)._sync && $(id)._sync());
@@ -4112,7 +4080,6 @@ document.querySelectorAll("#secBtns button").forEach(b => b.addEventListener("cl
     sheetState(order[Math.max(0, Math.min(2, i + (dy < 0 ? step : -step)))]);
   }, {passive: true}); }
 if (!isWide()) sheetState("menu");   // phones start with the map in view
-$("lgToggle").addEventListener("click", () => { const o = $("legend").classList.toggle("open"); $("lgToggle").setAttribute("aria-expanded", String(o)); });
 $("goalBtn").addEventListener("click", () => { showTab("missions"); openSheet(); $("targetGroup").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"}); });
 $("hardBtn").addEventListener("click", () => { const box = document.createElement("div"), h = document.querySelector("#targets .hardmode .tinfo"), n = i => fmt(TARGETS[i].n + (TARGETS[i].growth || GAP_GROWTH) * YEARS);   // what each of the three goals asks for
   box.innerHTML = `<div class="modes3"><div><b>Normal</b><span>Chicago builds its share of the region’s shortage</span><i>${n(3)} homes</i></div><div><b>Every ward</b><span>The same goal, and all 50 wards have to allow their part</span><i>${n(4)} homes</i></div><div><b>Hard mode</b><span>Chicago builds the whole region’s shortage</span><i>${n(lastHard)} homes</i></div></div>`;
@@ -4837,8 +4804,7 @@ $("savePlan").addEventListener("click", () => {
 function setLook(l){
   look = l === "playful" ? "playful" : "model";
   document.documentElement.dataset.look = look;
-  document.querySelectorAll(".legend .lt").forEach((i, k) => i.style.setProperty("--c", "rgb(" + tierColor(k + 1).join(",") + ")"));
-  document.querySelector(".legend .lo").style.setProperty("--c", "rgb(" + tierColor(5).join(",") + ")");
+  houseKey();
   if (META) render();
 }
 $("lookBtn").addEventListener("click", () => { showTab("math"); openSheet(); });
@@ -4906,11 +4872,6 @@ $("modeWard").addEventListener("click", () => setMode("ward"));
 $("modeHard").addEventListener("click", () => setMode("hard"));
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#targets .target"); if (b && plan.g < 3) { lastHard = plan.g; lsSet("fch-hardg", plan.g); } });
 $("shareTop").addEventListener("click", () => { showTab("share"); openSheet(); });
-// map key: collapsible everywhere; open by default on desktop, remembered per browser
-{ const lg = $("legend"), saved = lsGet("fch-key", null);
-  if (isWide() ? saved !== false : saved === true) lg.classList.add("open");
-  $("lgToggle").setAttribute("aria-expanded", String(lg.classList.contains("open")));
-  $("lgToggle").addEventListener("click", () => lsSet("fch-key", lg.classList.contains("open"))); }
 // Missions and Impact: each section folds open and shut, like the policy groups
 function collapsify(g){
   const head = g.querySelector(":scope > .thead, :scope > .eyebrow"); if (!head) return;

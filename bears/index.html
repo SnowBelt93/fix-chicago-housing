@@ -66,6 +66,7 @@ body.gameday .mk:not(.on){display:none}
 .nudge[hidden]{display:none}
 .allb{position:absolute;z-index:3;right:14px;top:calc(var(--sc-head) + 14px);background:#fff;border:0;border-radius:12px;box-shadow:var(--sc-shadow2);font:600 13.5px var(--sc-font);color:var(--sc-ink);padding:0 14px;height:40px;cursor:pointer}
 .allb[hidden]{display:none}
+#bkey{position:absolute;z-index:2;right:60px;top:calc(var(--sc-head) + 66px);max-width:250px}
 .stage .maplibregl-ctrl-top-right{top:62px;right:4px}
 body.quiet .btop,body.quiet .strip,body.quiet .nudge{opacity:0;pointer-events:none;transform:translateY(8px)}
 body.quiet .nudge.l{transform:scaleX(-1)}
@@ -161,6 +162,7 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
   .stage .maplibregl-ctrl-top-right{top:auto;bottom:0;right:0}.stage .maplibregl-ctrl-top-right .maplibregl-ctrl:has(.maplibregl-ctrl-zoom-in){display:none}
   .stage .maplibregl-ctrl-top-right{display:none}
   .allb{top:auto;bottom:226px;right:10px}
+  #bkey{right:auto;left:10px;top:calc(var(--sc-head) + 162px);z-index:4}body:has(#sheet:not([hidden])) #bkey,body.quiet #bkey{top:calc(var(--sc-head) + 10px)}#bkey details > div{max-height:30vh}
   .sheet{left:0;right:0;top:auto;bottom:0;width:auto;height:64%;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(20,40,60,.18)}
   .sheet.game{bottom:0;height:auto;max-height:76%}.bowl canvas{max-height:34svh}
   .shpic{padding:8px 0 0}.shpic :is(img,canvas){max-height:176px;width:auto !important;max-width:74%}
@@ -188,6 +190,7 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
     <div class="wants" id="wants" role="group" aria-label="What matters most"></div>
   </section>
   <button class="allb" type="button" id="allBtn" hidden>All sites</button>
+  <div id="bkey" hidden></div>
   <div class="strip" id="strip" role="group" aria-label="The sites"></div>
   <button class="nudge l" type="button" id="nuL" aria-label="Earlier sites" hidden><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></button>
   <button class="nudge r" type="button" id="nuR" aria-label="More sites"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></button>
@@ -456,6 +459,7 @@ async function initMap(){
     map.addLayer({id:"rail", type:"line", source:"rail", paint:{"line-color":["get", "c"], "line-width":["interpolate", ["linear"], ["zoom"], 9, 1, 14, 3], "line-opacity":0.75}});
   }
   for (const id of ["ring", "near", "ref", "fp", "fans", "heat", "traffic", "trains", "under"]) map.addSource(id, {type:"geojson", data:FC()});
+  for (const id of ["ring", "near", "ref", "traffic", "trains", "fans", "under"]){ const S = map.getSource(id), f = S.setData.bind(S); S.setData = d => { const n = d.features.length; if (!!n !== !!ON[id]){ ON[id] = n; clearTimeout(bkey.t); bkey.t = setTimeout(bkey, 30); } return f(d); }; }
   map.addLayer({id:"ring-f", type:"fill", source:"ring", paint:{"fill-color":"#2b5da0", "fill-opacity":0.07}});
   map.addLayer({id:"ring", type:"line", source:"ring", paint:{"line-color":"#2b5da0", "line-width":1.6, "line-dasharray":[2, 2]}});
   map.addLayer({id:"ref", type:"fill", source:"ref", paint:{"fill-color":["match", ["get", "t"], "parking", "#9aa3ad", "stadium", "#c8354a", "#6b7280"], "fill-opacity":["match", ["get", "t"], "parking", 0.45, 0.35]}});
@@ -471,7 +475,7 @@ async function initMap(){
   map.on("click", e => { if (mode === "pin") placePin(e.lngLat.lng, e.lngLat.lat); });
   class SatCtl { onAdd(){ const d = document.createElement("div"); d.className = "maplibregl-ctrl maplibregl-ctrl-group"; d.innerHTML = '<button type="button" class="satbtn" aria-pressed="false" title="Satellite view">Satellite</button>'; this.b = d.firstChild; this.b.onclick = () => setSat(this.b.getAttribute("aria-pressed") !== "true"); return d; } onRemove(){} }
   map.addControl(new SatCtl(), "top-right");
-  makeMarks(); map.on("zoom", layMarks);
+  makeMarks(); map.on("zoom", layMarks); bkey();
   const keys = () => window.scKeyCam && scKeyCam(scKeyCam.maplibre(map)); if (window.scKeyCam) keys(); else addEventListener("DOMContentLoaded", keys);
 }
 // main streets under everything where the online base map isn't available
@@ -783,8 +787,22 @@ function sheet(html, id){
   if (window.scAlive) scAlive(el);
 }
 // tap an answer and the map shows it
-let whyN = 0;
-function showWhy(k, id){
+let whyN = 0, WHY = "";
+/* the map key: only what is on the map right now (scKeyBox in guard.js) */
+const ON = {};
+function bkey(){
+  if (!window.scKeyBox || !map) return; const see = id => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none", W = ON.near ? WHY : "";
+  const RING = {trains:"¾ mile from the stadium", parking:"1 mile from the stadium", hotels:"5 miles from the stadium", neighbors:"½ mile from the stadium"};
+  scKeyBox($("bkey"), [
+    ON.fans && ["dot", "#2b5da0", "Fans on trains"], ON.fans && ["dot", "#e09a2b", "Fans in cars"], ON.trains && ["line", "#2b5da0", "Game-day trains"],
+    W === "trains" && ["dot", "#2b5da0", "Train stations"], W === "parking" && ["size", "#5b6470", "Parking lots. Bigger dots hold more cars"], W === "hotels" && ["dot", "#b4376b", "Hotels"], W === "neighbors" && ["size", "#e09a2b", "Blocks with homes. Bigger dots have more"],
+    ON.ring && RING[WHY] && ["dash", "#2b5da0", RING[WHY]],
+    ...(ON.traffic ? [["h", "Game-day traffic"], ["line", "#3f9c5a", "Moving"], ["line", "#e09a2b", "Busy"], ["line", "#d9531e", "Full"], ["line", "#b3001e", "Far over full"]] : []),
+    ON.ref && ["h", "A stadium today, at the same scale"], ON.ref && ["box", "#e3a0a9", "Stadium"], ON.ref && ["box", "#cfd3d8", "Parking"], ON.ref && ["box", "#b3b7bd", "Buildings"],
+    ON.under && ["out", "#c8354a", "Buildings under the stadium"], see("land") && ["hatch", "#e09a2b", "Land big enough for a stadium"], see("heat") && ["ramp", ["#dbeafe", "#38bdf8", "#facc15", "#ef4444"], "Where more people dropped pins"],
+    !ON.fans && ["line", "#00a1de", "L lines, in their own colors"], !ON.fans && ["line", "#9aa0a8", "Metra"], !ON.fans && ["line", "#e09a2b", "South Shore Line"]]);
+}
+function showWhy(k, id){ WHY = k;
   const p = spot(id), m = p.m, [x, y] = xy(...p.ll), pt = (q, c, r, o = .95) => ({type:"Feature", properties:{c, r, o}, geometry:{type:"Point", coordinates:q}}), within = (L, d) => L.filter(q => (q.x - x) ** 2 + (q.y - y) ** 2 < d * d);
   clearLayers("near", "ring", "ref", "traffic"); const ring = r => map.getSource("ring").setData(FC([{type:"Feature", geometry:{type:"Polygon", coordinates:[circle(x, y, r)]}}]));
   const cam = z => go({center:p.ll, zoom:z - (phone() ? .7 : 0), pitch:30, bearing:0}, 1100);
@@ -871,7 +889,7 @@ async function shareSite(s, m){
 
 
 /* ---------- your own spot ---------- */
-function showLand(on){ if (on) need("land").catch(() => {}); for (const id of ["land", "land-l"]) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
+function showLand(on){ setTimeout(bkey, 0); if (on) need("land").catch(() => {}); for (const id of ["land", "land-l"]) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
 function startPin(){ need(...ALL).catch(() => {}); $("sheet").hidden = true; mode = "pin"; cur = null; document.body.classList.add("quiet"); showLand(true); map.getCanvas().style.cursor = "crosshair"; $("allBtn").hidden = false; $("allBtn").textContent = "Cancel"; $("allBtn").onclick = () => { endPin(); back(); };
   go({...HOME(), pitch:0, bearing:0}, 700); toast("Tap a striped area: land big enough for a stadium", 5000); }
 function endPin(){ map.getCanvas().style.cursor = ""; $("allBtn").textContent = "All sites"; $("allBtn").onclick = home; $("allBtn").hidden = true; }
@@ -1053,7 +1071,7 @@ window.info = info;
 /* ---------- misc ---------- */
 const toMap = () => scrollTo({top:0, behavior:reduce ? "auto" : "smooth"});
 $("peek").onclick = () => $("rest").scrollIntoView({block:"start", behavior:reduce ? "auto" : "smooth"});
-$("heatBtn").onclick = () => { const on = $("heatBtn").getAttribute("aria-pressed") !== "true"; $("heatBtn").setAttribute("aria-pressed", String(on)); $("heatBtn").textContent = on ? "Hide people’s pins" : "Show where people dropped their own pins"; map.setLayoutProperty("heat", "visibility", on ? "visible" : "none"); if (on){ if (mode !== "list") back(); toMap(); } };
+$("heatBtn").onclick = () => { const on = $("heatBtn").getAttribute("aria-pressed") !== "true"; $("heatBtn").setAttribute("aria-pressed", String(on)); $("heatBtn").textContent = on ? "Hide people’s pins" : "Show where people dropped their own pins"; map.setLayoutProperty("heat", "visibility", on ? "visible" : "none"); bkey(); if (on){ if (mode !== "list") back(); toMap(); } };
 let toastT; function toast(t, ms){ const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), ms || 2600); }
 function setHash(){ const h = cur && cur !== "pin" && mode !== "list" ? "#s=" + cur : cur === "pin" && pin ? `#p=${pin.lon.toFixed(4)},${pin.lat.toFixed(4)},${pin.rot}` : ""; try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {} }
 addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]") && mode !== "list"){ if (mode === "pin") endPin(); back(); } });

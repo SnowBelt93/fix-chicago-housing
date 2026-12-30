@@ -703,3 +703,15 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
 
 /* Clay pictures that move (shape/alive.js): every page gets them. */
 (function(){ if (document.querySelector("script[data-alive]")) return; const s = document.createElement("script"); s.src = "/shape/alive.js"; s.async = true; s.dataset.alive = ""; document.head.appendChild(s); })();
+
+/* "Jan. 13" never breaks across two lines: the space in a date becomes one that doesn't wrap (English only; other languages set their own dates). */
+(function(){
+  if (window.scLang && window.scLang !== "en") return;
+  const RE = /\b(Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.) (?=\d{1,2}\b)/g, SKIP = "script,style,textarea,select,code,pre";
+  const one = n => { const v = n.nodeValue; if (v.length > 5 && RE.test(v)){ RE.lastIndex = 0; n.nodeValue = v.replace(RE, "$1\u00a0"); } RE.lastIndex = 0; };
+  const glue = r => { if (r.nodeType === 3){ if (r.parentElement && !r.parentElement.closest(SKIP)) one(r); return; } if (r.nodeType !== 1 || r.closest(SKIP)) return;
+    const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) L.push(w.currentNode); L.forEach(n => n.parentElement && !n.parentElement.matches(SKIP) && one(n)); };
+  const go = () => { glue(document.body); let q = new Set(), busy = false;
+    new MutationObserver(ms => { ms.forEach(m => m.addedNodes.forEach(n => q.add(n))); if (!busy && q.size){ busy = true; requestAnimationFrame(() => { busy = false; const L = [...q]; q = new Set(); L.forEach(n => n.isConnected && glue(n)); }); } }).observe(document.body, {childList: true, subtree: true}); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();

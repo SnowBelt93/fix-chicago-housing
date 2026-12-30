@@ -171,9 +171,7 @@ aside#panel{position:fixed;left:20px;top:84px;bottom:20px;width:380px;background
 #tip b{font-size:15px;color:var(--ink);font-weight:600}
 #tip .row{display:flex;align-items:center;gap:6px}
 #hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:20px;padding:10px 16px;font-size:14px;font-weight:600;display:none;z-index:6;box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center}
-#legend{position:fixed;right:20px;top:140px;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(20,28,40,.12);padding:10px 12px;font-size:12px;color:var(--ink2);display:none;z-index:3}
-#legend .ramp{width:160px;height:8px;border-radius:4px;margin:6px 0 3px}
-#legend .rl{display:flex;justify-content:space-between}
+#legend{position:fixed;right:20px;top:140px;z-index:3;max-width:230px}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:20;font-size:15px;color:var(--mute);transition:opacity .3s}
 dialog.srcwide{width:min(760px,calc(100vw - 32px))}@media (max-width:859px){dialog.srcwide{width:100vw}}
 .ibd table{border-collapse:collapse;width:100%;font-size:13.5px}
@@ -692,7 +690,7 @@ dialog.sumdlg::backdrop{background:rgba(20,24,30,.35)}
   <button type="button" data-l="people" aria-pressed="false">People</button>
   <button type="button" data-l="jobs" aria-pressed="false">Jobs</button>
 </div>
-<div id="legend" class="sc-mapkey"><div id="legT">People per square mile</div><div class="ramp" id="legRamp"></div><div class="rl"><span>1,000</span><span>50,000+</span></div></div>
+<div id="legend" hidden></div>
 <div id="tip" role="status"></div>
 <div id="hint"></div>
 
@@ -1379,7 +1377,7 @@ function saveBox(el, r, n){   // the card under the riders: how many people, and
 // the glow on the map: each square a soft disk, added in the order it was worked out, never faster than about 1.5 s for the lot
 const SV_RAMP = {up:[[205, 236, 200], [116, 196, 118], [35, 139, 69], [0, 78, 38]], dn:[[253, 224, 178], [240, 140, 50]]};
 function saveMap(r){
-  saveCur = r; if (!map || !map.getLayer("dens-anchor")) return;
+  saveCur = r; setTimeout(mapKey, 0); if (!map || !map.getLayer("dens-anchor")) return;
   if (!r){ if (map.getLayer("saves")) map.setLayoutProperty("saves", "visibility", "none"); return; }
   const Z = NW.Z; if (!saveCv){ let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let z = 0; z < NW.nz; z++){ a = Math.min(a, Z.x[z]); b = Math.max(b, Z.x[z]); c = Math.min(c, Z.y[z]); d = Math.max(d, Z.y[z]); } a -= 2000; c -= 2000; b += 2000; d += 2000;
     const cv = document.createElement("canvas"); cv.width = Math.ceil((b - a) / SV_CELL); cv.height = Math.ceil((d - c) / SV_CELL); saveCv = {cv, x0:a, y1:c + cv.height * SV_CELL, box:[toLL(a, c + cv.height * SV_CELL), toLL(a + cv.width * SV_CELL, c + cv.height * SV_CELL), toLL(a + cv.width * SV_CELL, c), toLL(a, c)]}; }
@@ -2435,6 +2433,7 @@ function show(id){ if (map && map.getLayer("metra-hi") && id !== "vMetra") map.s
   if (id !== "vLine" && id !== "vSave" && saveCur) saveMap(null);
   if (map && id !== "vTrip" && map.getSource("trial")) map.getSource("trial").setData(fc([]));
   for (const v of document.querySelectorAll(".view")) v.classList.toggle("on", v.id === id);
+  setTimeout(mapKey, 0);
   if (SHEET === "peek") setSheet("half");
   const pm = $("planMini"); if (pm && !pm.classList.contains("empty")) pm.classList.toggle("hide", !(id === "vStart" || id === "vGroup")); $("panel").scrollTop = 0; padMap(); requestAnimationFrame(padMap); }
 var SHEET = "half";
@@ -2748,7 +2747,7 @@ function renderFreshBar(bar){
     <div class="sc-push">${modeSeg()}<button class="sc-btn" type="button" id="planClear"${A.length ? "" : " disabled"}>Start over</button></div>`;
   bindInfo(bar); bindMode(bar);
 }
-function renderBar(){   // the plan's effects, in the shared Shape Chicago metrics bar
+function renderBar(){ setTimeout(mapKey, 0);   // the plan's effects, in the shared Shape Chicago metrics bar
   const A = active(), bar = $("tbar"), mini = $("planMini");
   mini.className = "hide"; mini.innerHTML = "";
   bar.classList.remove("empty");
@@ -3127,7 +3126,7 @@ function tripClick(e){
   const [x, y] = toXY(e.lngLat.lng, e.lngLat.lat), nm = placeName(x, y);
   setTripPoint(TRIP.field, {x, y, ll:[e.lngLat.lng, e.lngLat.lat], name:nm ? "Near " + nm : "Point on the map"});
 }
-function setTripLayer(on){
+function setTripLayer(on){ setTimeout(mapKey, 0);
   if (!map.getSource("tripz")){ map.addSource("tripz", {type:"geojson", data:fc([])});
     map.addLayer({id:"tripz", type:"fill", source:"tripz", paint:{"fill-antialias":false, "fill-color":["match", ["get", "c"], "plan", "#2e9d57", "#6f93c4"], "fill-opacity":["match", ["get", "c"], "plan", 0.55, 0.28]}}, "dens-anchor"); }
   map.setLayoutProperty("tripz", "visibility", on ? "visible" : "none");
@@ -3167,7 +3166,7 @@ function renderTrip(){
 }
 function showTrial(r){   // the picked project's line on the map, dashed, until it's added
   if (!map.getSource("trial")){ map.addSource("trial", {type:"geojson", data:fc([])}); map.addLayer({id:"trial", type:"line", source:"trial", layout:{"line-cap":"round", "line-join":"round"}, paint:{"line-color":"#2e9d57", "line-width":6, "line-opacity":.9}}); }
-  if (!r){ map.getSource("trial").setData(fc([])); return; }
+  map.getSource("trial")._n = r ? 1 : 0; setTimeout(mapKey, 0); if (!r){ map.getSource("trial").setData(fc([])); return; }
   const L = r.L || presetToLine(r.P), paths = lineCoords(L); map.getSource("trial").setData(fc(paths.map(c => ({type:"Feature", properties:{}, geometry:{type:"LineString", coordinates:c}})))); fitTo([TRIP.a.ll, TRIP.b.ll, ...paths.flat()]);
 }
 function reachHtml(A, g, plan){   // 800 m squares reached within the time, today and with the plan
@@ -3375,10 +3374,20 @@ function setLayer(k, on){
       } catch (e){ map.once("idle", () => { if (layerOn[k]) setLayer(k, true); }); }
     }
     if (map.getLayer(k)) map.setLayoutProperty(k, "visibility", vis(on));
-    const lg = $("legend"); lg.style.display = layerOn.people || layerOn.jobs ? "block" : "none";
-    $("legT").textContent = layerOn.jobs ? "Jobs per square mile" : "People per square mile";
-    const rp = DENS_RAMP[layerOn.jobs ? "jobs" : "pop"]; $("legRamp").style.background = `linear-gradient(90deg, ${rp.map((c, i) => `rgba(${c},${i ? 0.9 : 0.5}) ${Math.round(i / (rp.length - 1) * 100)}%`).join(", ")})`;
   }
+  mapKey();
+}
+/* what's on the map right now, in words (scKeyBox in guard.js) */
+function mapKey(){
+  if (!window.scKeyBox || !map) return; const on = id => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none", rp = f => DENS_RAMP[f].map(c => `rgb(${c})`), act = active(), rail = act.filter(L => L.mode !== "lane" && MODES[L.mode]);
+  const has = act.length || drawing, glow = saveCur && on("saves"), dn = glow && saveCur.v && saveCur.v.some(v => v < 0);
+  scKeyBox($("legend"), [
+    has && ["h", "Your plan"], (rail.length || drawing) && ["line", "#1a1d21", "A line you added"], act.some(L => L.mode === "lane") && ["line", MODES.lane.color, "A bus lane"], has && ["ring", "#1a1d21", "Its stops"], cur && ["dot", "#dfe2e6", "A 10-minute walk around each stop"],
+    glow && ["ramp", SV_RAMP.up.map(c => `rgb(${c})`), "Trips here get 2 to 15 minutes faster"], dn && ["ramp", SV_RAMP.dn.map(c => `rgb(${c})`), "Trips here get slower"],
+    on("tripz") && ["box", "#b3c5df", "Places you can reach today"], on("tripz") && ["box", "#7fc299", "Only with your plan"], on("trial") && map.getSource("trial")._n && ["line", "#2e9d57", "The project that saves you the most time"],
+    ["h", "Today"], layerOn.L && ["ramp", ["#c60c30 0 20%", "#00a1de 0 40%", "#009b3a 0 60%", "#62361b 0 80%", "#f9461c 0"], "L lines, in their own colors"], layerOn.commuter && ["dash", "#6b7480", "Metra and the South Shore Line"], (layerOn.L || layerOn.commuter) && ["ring", "#1a1d21", "Stations. Bigger ones have more than one line"],
+    layerOn.bus && ["line", "#a9b0b8", "Bus routes"],
+    layerOn.people && ["ramp", rp("pop"), "1,000 to 50,000 or more people a square mile"], layerOn.jobs && ["ramp", rp("jobs"), "1,000 to 50,000 or more jobs a square mile"]]);
 }
 
 /* ---------- save + share ---------- */

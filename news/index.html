@@ -51,7 +51,8 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 .empty{color:var(--sc-mute);font-size:14px;padding:20px 4px}
 .fine{font-size:12px;color:var(--sc-mute);line-height:1.55;margin-top:24px}
 .fine a{color:var(--sc-mute)}
-.follow{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:12px}
+@media (min-width:701px){html body .ctl .fbtn{display:none !important}}
+.srcd{margin-top:22px;border-top:1px solid var(--sc-line);padding-top:12px}.srcd summary{cursor:pointer;font-size:15px;font-weight:600;padding:6px 0}.srcd .fine{margin-top:6px;font-size:14px;color:var(--sc-ink2)}.srcd .fine a{color:var(--sc-navy)}
 .tlink{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--sc-navy);min-height:32px}
 .tlink:hover{text-decoration:underline} .tlink:focus-visible{outline:2px solid var(--sc-navy);outline-offset:2px;border-radius:4px}
 .tlink svg{width:14px;height:14px}
@@ -60,8 +61,8 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 .chiprow{display:flex;gap:6px;flex-wrap:wrap}
 .ctl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px}
 .ctl select,.ctl input{font:inherit;font-size:14px;min-height:38px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink);min-width:0;width:100%}
-.ctl .topicsel{display:none}
-@media (max-width:700px){ .item .sm{font-size:13.5px;-webkit-line-clamp:3} .item{grid-template-columns:96px minmax(0,1fr);gap:12px} .item .ph{width:96px;height:72px} .item b{font-size:15px} .item.lead b{font-size:19px} .top{grid-template-columns:1fr} .top img{display:none} main{padding:16px 12px 40px} .chiprow{display:none} .ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .ctl .topicsel{display:block} .ctl input{grid-column:1/-1} .sc-fan{display:none} }
+.ctl .topicsel{display:none}.ctl .fp{display:grid;gap:10px;order:3}.ctl .tlink[hidden]{display:none}
+@media (max-width:700px){ .item .sm{font-size:13.5px;-webkit-line-clamp:3} .item{grid-template-columns:96px minmax(0,1fr);gap:12px} .item .ph{width:96px;height:72px} .item b{font-size:15px} .item.lead b{font-size:19px} .top{grid-template-columns:1fr} .top img{display:none} main{padding:16px 12px 40px} .chiprow{display:none} .ctl{grid-template-columns:minmax(0,1fr) auto} .ctl .topicsel{display:block} .ctl .fbtn{display:inline-flex} .ctl .fp{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px} .ctl .fp:not(.on){display:none} .ctl .fp .tlink{grid-column:1/-1} .sc-fan{display:none} }
 /* the filters are the page's left rail on wide screens */
 @media (min-width:861px){ .filters.sc-side{border:0;padding:0;margin:0;gap:16px} .sc-side .chiprow{flex-direction:column;gap:2px}
   html body #chips .chiprow > button.chip{justify-content:flex-start;text-align:left;border:0 !important;background:transparent !important;border-radius:10px !important;font-weight:500 !important;padding:0 12px !important}
@@ -79,7 +80,7 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 .item .also{position:relative;z-index:1;font:600 13px var(--sc-font);color:var(--sc-navy);background:none;border:0;padding:6px 0;cursor:pointer}
 .alsol{position:relative;z-index:1;list-style:none;margin:6px 0 2px;padding:8px 0 0;border-top:1px solid var(--sc-line);display:grid;gap:8px;font-size:14px;line-height:1.35}.alsol[hidden]{display:none}.alsol a{color:var(--sc-ink);text-decoration:none}.alsol a:hover{text-decoration:underline}
 .nmore{display:block;margin:18px auto 0 !important}
-@media (max-width:700px){ .item .hl{font-size:15.5px}.item.lead .hl{font-size:21px} .follow{margin-top:4px} }
+@media (max-width:700px){ .item .hl{font-size:15.5px}.item.lead .hl{font-size:21px} }
 /* Dec. 28, 2026: the biggest story of the week, all its coverage in one card */
 .bigs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);background:#fff;border:1px solid var(--sc-line);border-radius:18px;overflow:hidden;margin-bottom:8px}
 .bigs .ph{background:linear-gradient(180deg,#eaf4f9,#cfe5f0);min-height:220px;position:relative}.bigs .ph :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bigs .ph .tart{object-fit:contain}
@@ -97,12 +98,11 @@ main{max-width:860px;margin:0 auto;padding:22px 20px 60px}
 </header>
 <main class="sc-main sc-rail">
   <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › News</p><h1>Chicago planning news</h1>
-    <p class="sc-lede">Chicago housing, transit and City Hall, from local newsrooms.</p><p class="sc-updated" id="upd"></p>
-    <div class="follow"><button type="button" class="tlink" id="newOnly" aria-pressed="false">New since my last visit</button><a class="tlink" href="/news/feed.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="1.6" fill="currentColor"/><path d="M2 7.5a6.5 6.5 0 0 1 6.5 6.5M2 2.5A11.5 11.5 0 0 1 13.5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>RSS feed</a></div></div>
+    <p class="sc-lede">Housing, transit and City Hall, from local newsrooms.</p><p class="sc-updated" id="upd"></p></div>
     <img class="sc-pgart" src="/shape/art/news.webp" width="1206" height="545" alt="" decoding="async"></div>
   <div class="filters sc-side" id="chips"></div>
   <div class="sc-body" style="display:block"><div id="list"><p class="empty">Loading…</p></div>
-  <p class="fine" id="srcs"></p></div>
+  <details class="srcd"><summary>Where these stories come from</summary><p class="fine" id="srcs"></p></details></div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <script src="/shape/newsart.js"></script>
@@ -124,7 +124,7 @@ function pic(i){
 const myWard = window.SCWard ? SCWard.get() : 0;
 /* The story everyone covered this week, all its coverage in one card, with a link to our own page on it. The subject with the most stories in seven days wins; it needs three stories from two outlets. */
 const BIG = [
-  ["The 2027 city budget", /\bbudget|shutdown|head tax|lease tax|cloud tax|garbage fee/i, /state budget|school board|\bCPS\b|transit budget|NITA/i, "/progress/decisions/city-budget-2027/", "Where the vote stands", "2027-02-01"],
+  ["The 2027 city budget", /\bbudget|shutdown|head tax|lease tax|cloud tax|garbage fee/i, /state budget|school board|\bCPS\b|transit budget|NITA/i, "/progress/decisions/city-budget-2027/", "What passed", "2027-02-01"],
   ["The Bears stadium", /\bBears\b.*(stadium|site|Hammond|Arlington|Indiana|Soldier Field|Reese|South Works)|(stadium|Soldier Field|Arlington Heights).*\bBears\b/i, /fight|fans|Packers|score/i, "/bears/", "Compare the sites"],
   ["The race for mayor", /mayoral|race for mayor|run(ning)? for mayor|candidates? for mayor|mayor.s race|Giannoulias|Quigley|Mendoza|Pappas/i, null, "/mayor/", "Meet the candidates", "2027-04-10"],
   ["Trains and buses", /\bCTA\b|\bMetra\b|\bNITA\b|Red Line|Blue Line|\bL station/i, /shot|stab|attack|robber/i, "/progress/transit/", "Are riders coming back?"],
@@ -164,24 +164,25 @@ const sig = t => new Set(t.toLowerCase().replace(/[’']/g, "").split(/[^a-z0-9]
 function groups(items){ const G = []; for (const i of items){ const s = sig(i.t), t = +new Date(i.d.replace("Z", ":00Z"));
     const g = q ? null : G.find(g => Math.abs(g.t - t) < 1.2e8 && [...s].filter(w => g.s.has(w)).length >= 2 && [...s].filter(w => g.s.has(w)).length >= .34 * Math.min(s.size, g.s.size));
     if (g) g.push(i); else { const a = [i]; a.s = s; a.t = t; G.push(a); } } return G; }
+let open_ = false;
 function chips(){
   const T = (myWard ? [["ward", "Ward " + myWard]] : []).concat(TOP);
   $("chips").innerHTML = `<div class="chiprow" role="group" aria-label="Topic">${T.map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === topic}">${t}</button>`).join("")}</div>`
-    + `<div class="ctl"><select class="topicsel" id="topicSel" aria-label="Topic">${T.map(([k, t]) => `<option value="${k}"${k === topic ? " selected" : ""}>${t}</option>`).join("")}</select>`
-    + `<select id="src" aria-label="Filter by outlet"><option value="">Every outlet</option>${[...new Set(D.items.map(i => i.s))].sort().map(n => `<option${n === src ? " selected" : ""}>${esc(n)}</option>`).join("")}</select><input type="search" id="q" placeholder="Search headlines" aria-label="Search headlines"></div>`;
+    + `<div class="ctl"><input type="search" id="q" placeholder="Search headlines" aria-label="Search headlines"><button type="button" class="sc-btn fbtn" id="fbtn" aria-expanded="${open_}" aria-controls="fp">${topic === "all" && !src ? "Filter" : "Filter: on"}</button><div class="fp${open_ ? " on" : ""}" id="fp"><select class="topicsel" id="topicSel" aria-label="Topic">${T.map(([k, t]) => `<option value="${k}"${k === topic ? " selected" : ""}>${t}</option>`).join("")}</select>`
+    + `<select id="src" aria-label="Filter by outlet"><option value="">Every outlet</option>${[...new Set(D.items.map(i => i.s))].sort().map(n => `<option${n === src ? " selected" : ""}>${esc(n)}</option>`).join("")}</select><button type="button" class="tlink" id="newOnly" aria-pressed="${!!since}"${last ? "" : " hidden"}>${since ? "Show everything" : "New since my last visit"}</button></div></div>`;
+  $("fbtn").onclick = () => { open_ = !open_; $("fp").classList.toggle("on", open_); $("fbtn").setAttribute("aria-expanded", open_); };
+  $("newOnly").onclick = () => { since = since ? null : last; chips(); render(); };
   $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { topic = b.dataset.k; shown = 10; chips(); render(); });
   $("topicSel").onchange = e => { topic = e.target.value; shown = 10; chips(); render(); };
-  $("src").onchange = e => { src = e.target.value; render(); };
+  $("src").onchange = e => { src = e.target.value; chips(); render(); };
   $("q").value = q; $("q").oninput = e => { q = e.target.value.toLowerCase(); render(); };
 }
-$("newOnly").onclick = () => { since = since ? null : last; $("newOnly").textContent = since ? "Show everything" : "New since my last visit"; $("newOnly").setAttribute("aria-pressed", String(!!since)); render(); };
 fetch("data/news.json").then(r => r.json()).then(d => {
   D = d; chips(); render();
-  if (!last) $("newOnly").style.display = "none";
   const ok = Object.entries(d.sources).filter(([, n]) => n >= 0).map(([s]) => s);
-  $("srcs").innerHTML = `From the public feeds of ${ok.join(", ")}. Checked every three hours; stories stay for about six weeks. Each summary is the outlet’s own short description of its story. Read the full stories at the outlets. Stories are picked by keywords, so a few misses get through.`;
+  $("srcs").innerHTML = `From the public feeds of ${ok.join(", ")}. We check them through the day, and stories stay for about six weeks. They’re picked by keywords, so a few misses get through. <a href="/news/feed.xml">RSS feed</a>`;
   try { localStorage.setItem("sc-news-seen", d.updated); } catch (e){}
-  if (d.updated && window.scFmt) $("upd").textContent = ("Updated " + scFmt.dateTime(d.updated) + ".").replace(/\.\.$/, ".") + " Checked every three hours.";
+  if (d.updated && window.scFmt) $("upd").textContent = ("Updated " + scFmt.dateTime(d.updated) + ".").replace(/\.\.$/, ".");
 }).catch(() => { $("list").innerHTML = `<p class="empty">The news list isn’t available right now. Refresh the page in a minute.</p>`; });
 </script>
 </body>

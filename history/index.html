@@ -37,9 +37,7 @@ input[type=range]{width:100%;accent-color:var(--sc-navy);margin:10px 0 0}
 .era b{color:var(--sc-ink)}
 h2{font-size:15px;font-weight:600;margin:16px 0 8px}
 svg.pop{width:100%;height:auto;display:block}
-.key{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--sc-ink2);margin:6px 0 4px}
-.key span{display:inline-flex;align-items:center;gap:5px}
-.key i{width:11px;height:11px;border-radius:3px}
+.key{margin:6px 0 4px}
 .area{border:1px solid var(--sc-line);border-radius:14px;padding:12px 14px;margin-top:12px;animation:rin .25s ease-out}
 @keyframes rin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .area h3{margin:0 0 2px;font-size:17px;font-weight:600}
@@ -107,6 +105,7 @@ const ERAS = [[1870, "<b>1871:</b> the Great Fire burns 17,000 buildings. The ci
 const DEC = [[1880, [146, 52, 38]], [1900, [184, 92, 62]], [1920, [214, 140, 90]], [1940, [232, 192, 128]], [1960, [189, 206, 180]], [1980, [126, 182, 196]], [2000, [72, 132, 196]], [2027, [43, 70, 160]]];
 function decCol(y){ if (!y) return [190, 194, 199]; for (const [u, c] of DEC) if (y < u) return c; return DEC[DEC.length - 1][1]; }
 let META, AREAS = [], YEAR = 2026, POP = null, HABS = [], deckgl, HVS = null;
+function histKey(){ if (window.scKy) $("key").innerHTML = scKy([["h", "The year each building went up"], ...[["Before 1880", 0], ["1880–99", 1], ["1900–19", 2], ["1920–39", 3], ["1940–59", 4], ["1960–79", 5], ["1980–99", 6], ["2000 on", 7]].map(([t, i]) => ["box", `rgb(${DEC[i][1]})`, t]), ["box", "rgb(190,194,199)", "Year unknown"], HABS.length && ["dot", "#e4002b", "Old photo. Tap to see it"]]); }
 function render(){
   const L = [];
   L.push(new deck.SolidPolygonLayer({id:"lake", data:META.lake, getPolygon:d => d, getFillColor:[196, 222, 236], parameters:{depthCompare:"always", depthWriteEnabled:false}}));
@@ -205,7 +204,7 @@ function play(){
     set:v => { HVS = {...HVS, longitude:v.lng, latitude:v.lat, zoom:v.zoom, bearing:v.bearing, pitch:v.pitch}; deckgl.setProps({initialViewState:HVS}); },
     size:() => [$("map").clientWidth, $("map").clientHeight]});
   if (window.scKeyCam) keys(); else addEventListener("DOMContentLoaded", keys);
-  $("key").innerHTML = [["Before 1880", 0], ["1880–99", 1], ["1900–19", 2], ["1920–39", 3], ["1940–59", 4], ["1960–79", 5], ["1980–99", 6], ["2000 on", 7]].map(([t, i]) => `<span><i style="background:rgb(${DEC[i][1]})"></i>${t}</span>`).join("") + `<span><i style="background:rgb(190,194,199)"></i>Unknown</span>`;
+  histKey();
   setYear(2026);
   await loadYears();
   // closest areas to the view first, a few at a time
@@ -213,7 +212,7 @@ function play(){
   for (let i = 0; i < order.length; i += 6){ AREAS.push(...await Promise.all(order.slice(i, i + 6).map(loadArea))); render(); }
   buildHist(); setYear(YEAR);
   fetch("data/pop.json").then(r => r.ok ? r.json() : null).then(d => { POP = d; }).catch(() => {});
-  fetch("data/photos.json").then(r => r.ok ? r.json() : []).then(d => { HABS = d; render(); }).catch(() => {});
+  fetch("data/photos.json").then(r => r.ok ? r.json() : []).then(d => { HABS = d; histKey(); render(); }).catch(() => {});
 })();
 $("yr").addEventListener("input", e => { if (timer) play(); setYear(+e.target.value); });
 $("play").onclick = play;

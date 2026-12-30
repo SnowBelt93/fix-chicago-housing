@@ -111,3 +111,14 @@ window.scOops = (function(){
   addEventListener("error", e => { const t = e.target; if (t && t.tagName === "SCRIPT" && t.src && !/cloudflareinsights/.test(t.src)){ note(); scOops("script", t.src.replace(/^https?:\/\//, "")); } }, true);
   window.scDataError = note;
 })();
+
+/* ONE MAP KEY (Dec. 29, 2026, the owner: "Every map needs to describe what the icons, dots, and gradients mean").
+   rows = [kind, color, words]; kinds: box, dot, size (a small and a big dot), ring, line, dash, road, ramp (color = a list), hatch, num, star; ["h", words] = a heading. Styles: "ONE MAP KEY" in shape.css.
+   scKy() writes the list; scKeyBox() keeps it in a box over a full-screen map that folds to a button. */
+window.scKy = (rows, cls) => `<ul class="sc-ky${cls ? " " + cls : ""}">` + rows.filter(Boolean).map(([k, c, t]) => k === "h" ? `<li class="h">${c}</li>` : `<li><i class="${k}" style="${Array.isArray(c) ? "--g:" + c.join(",") : "--k:" + c}"${k === "num" ? "" : ' aria-hidden="true"'}>${k === "num" ? "1" : ""}</i><span>${t}</span></li>`).join("") + "</ul>";
+window.scKeyBox = (el, rows) => {
+  rows = rows.filter(Boolean); let d = el.querySelector("details");
+  if (!d){ el.classList.add("sc-mapkey", "sc-kyb"); el.innerHTML = "<details><summary>Map key</summary><div></div></details>"; d = el.firstChild; let o = null; try { o = localStorage.getItem("sc-key"); } catch (e){}
+    d.open = innerWidth >= 860 ? o !== "0" : false; d.firstChild.addEventListener("click", () => { if (innerWidth >= 860) try { localStorage.setItem("sc-key", d.open ? "0" : "1"); } catch (e){} }); }
+  const h = scKy(rows, "col"); if (d._h !== h){ d._h = h; d.children[1].innerHTML = h; } el.hidden = !rows.length;
+};

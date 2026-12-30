@@ -757,3 +757,51 @@ main :is(h1,h2,h3){text-wrap:balance}
 .lv h3:has(> .ib){padding-right:27px}.lv h3 > .ib{margin-right:-27px !important}
 @media (max-width:640px){.pg .pn > span:empty{display:none}}
 
+
+/* PHONE FOOTER (Dec. 29, 2026): the Menu button already lists every page, so a phone shows only the pages that aren't in it */
+@media (max-width:760px){
+  html body footer.sc-foot .sc-foot-in{gap:14px !important}
+  html body footer.sc-foot nav{display:block !important}
+  html body footer.sc-foot .sc-fcol:not(:last-child),html body footer.sc-foot .sc-fcol h2{display:none !important}
+  html body footer.sc-foot .sc-fcol:last-child{flex-direction:row !important;flex-wrap:wrap !important;gap:0 20px !important}
+}
+
+/* A PAGE'S SECTIONS AS ONE LIST (Race for mayor, Your ballot): a picture, a name and its main finding. A <details> opens in place, an <a> goes to its page. */
+.sc-rows{background:#fff;border:1px solid var(--sc-line);border-radius:18px;margin:0 0 18px;padding:4px 22px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
+.sc-rows > * + *{border-top:1px solid var(--sc-line)}
+.sc-rows > details{scroll-margin-top:calc(var(--sc-head,56px) + 12px)}
+html body .sc-rows > details > summary,html body .sc-rows > a{display:grid;grid-template-columns:60px minmax(0,1fr) 18px;gap:0 16px;align-items:center;padding:11px 0;margin:0;color:inherit;text-decoration:none;cursor:pointer;font:400 16px/1.38 var(--sc-font);min-height:60px}
+html body .sc-rows > details > summary::before{display:none !important}
+.sc-rows > :is(details > summary,a) > :is(img,canvas),.sc-rows > details > summary > :is(img,canvas){width:60px !important;height:60px !important;object-fit:contain;margin:0 !important}
+.sc-rows .rt{display:grid;gap:1px;min-width:0}.sc-rows .rt b{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.014em}.sc-rows .rt span{color:var(--sc-ink2);text-wrap:pretty}
+.sc-rows > details > summary::after,.sc-rows > a::after{content:"";width:9px;height:9px;box-sizing:border-box;border:solid var(--sc-navy);border-width:0 2.2px 2.2px 0;transform:rotate(45deg);margin:-5px 0 0 3px;transition:transform .22s}
+.sc-rows > a::after{transform:rotate(-45deg);margin:0}
+.sc-rows > details[open] > summary::after{transform:rotate(225deg);margin-top:5px}
+.sc-rows .rb{padding:4px 0 22px}.sc-rows.sc-once > details[open] > summary .rt > span{display:none}   /* .sc-once: what's inside opens with the same finding */
+@media (hover:hover){.sc-rows > :is(details > summary,a):hover .rt b,.sc-rows > details > summary:hover .rt b{color:var(--sc-navy)}}
+@media (max-width:640px){.sc-rows{padding:2px 16px}html body .sc-rows > details > summary,html body .sc-rows > a{grid-template-columns:54px minmax(0,1fr) 16px;gap:0 13px}.sc-rows > details > summary > :is(img,canvas),.sc-rows > a > :is(img,canvas){width:54px !important;height:54px !important}.sc-rows .rt b{font-size:18px}.sc-rows .rt span{font-size:15.5px}}
+@media (prefers-reduced-motion:reduce){.sc-rows > details > summary::after{transition:none}}
+
+/* ONE MAP KEY (Dec. 29, 2026): what every dot, icon, line and color on a map means. Written by scKy() in guard.js and ky() in tools/progress/story.py */
+.sc-ky{list-style:none !important;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:400 13.5px/1.35 var(--sc-font);color:var(--sc-ink2)}
+.sc-ky.col{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.sc-ky li{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.sc-ky .h{flex-basis:100%;font-weight:600;color:var(--sc-ink)}.sc-ky li + .h{margin-top:4px}
+.sc-ky i{flex:none;box-sizing:border-box;width:12px;height:12px;margin:0 3px;background:var(--k);border-radius:3px;font-style:normal}
+.sc-ky i.edge{border:1px solid #aeb8c1}
+.sc-ky i.dot{border-radius:50%;box-shadow:0 0 0 1px #fff,0 0 0 1.6px rgba(20,30,50,.18)}
+.sc-ky i.ring{border-radius:50%;background:#fff;border:2px solid var(--k)}
+.sc-ky i.size{width:18px;height:14px;margin:0;border-radius:0;background:radial-gradient(circle at 3px 11px,var(--k) 2.4px,transparent 3px),radial-gradient(circle at 12px 7px,var(--k) 5.4px,transparent 6px)}
+.sc-ky i.line{width:18px;height:4px;margin:0;border-radius:2px}
+.sc-ky i.dash{width:18px;height:0;margin:0;background:none;border-top:2.5px dashed var(--k);border-radius:0}
+.sc-ky i.road{width:18px;height:6px;margin:0;border-radius:0;background:linear-gradient(#fff 0 2px,var(--k) 2px 4px,#fff 4px);box-shadow:0 0 0 .5px #cfd6dc}
+.sc-ky i.ramp{width:84px;height:9px;margin:0;border-radius:5px;background:linear-gradient(90deg,var(--g))}
+.sc-ky i.hatch{background:repeating-linear-gradient(135deg,var(--k) 0 2px,transparent 2px 5px);border:1px solid var(--k)}
+.sc-ky i.out{background:none;border:2px solid var(--k)}
+.sc-ky i.num{width:18px;height:18px;margin:0;border-radius:50%;color:#fff;font:600 11.5px/18px var(--sc-font);text-align:center}
+.sc-ky i.star{width:18px;height:18px;margin:0;border-radius:0;background:var(--k);clip-path:polygon(50% 4%,60% 31%,90% 27%,71% 50%,90% 73%,60% 69%,50% 96%,40% 69%,10% 73%,29% 50%,10% 27%,40% 31%)}
+.sc-kyb details > summary{display:flex;align-items:center;gap:10px;justify-content:space-between;cursor:pointer;list-style:none;font-weight:600;font-size:14px;color:var(--sc-ink);min-height:22px;padding:0}
+html body .sc-kyb summary::before{display:none !important}.sc-kyb summary::-webkit-details-marker{display:none}
+.sc-kyb summary::after{content:"";width:7px;height:7px;border:solid var(--sc-mute);border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:3px;transition:transform .2s}.sc-kyb details[open] > summary::after{transform:rotate(45deg);margin-top:-4px}
+.sc-kyb details > div{padding-top:8px;max-height:min(58vh,460px);overflow:auto}
+@media (pointer:coarse){.sc-kyb details > summary{min-height:30px}}

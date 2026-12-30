@@ -629,13 +629,13 @@ def rents():
                 + bottom('rents', note, 'Zillow Observed Rent Index (city of Chicago); Census American Community Survey 2024; Cook County Assessor parcel sales; Bureau of Labor Statistics CPI-U; HUD Small Area Fair Market Rents, fiscal 2019 and 2027; Federal Housing Finance Agency house price index by ZIP code.'))
 
 PMO = 'https://nita.illinois.gov/uploads/files/general/Transit-Funding/Improving-the-System/2026-06-Report-on-Project-Management-Oversight-1.pdf'
-# name, budget, status, chip class, where it stands, due, source label, source date, url.  Budgets and percentages: NITA's June 2026 oversight report (budgets as of March 2026, status as of late May).
-CTA_PROJ = [('Red Line Extension', '$5.75 billion', 'Under way', 'go', '5.5 miles and four new stations from 95th to 130th. Broke ground Apr. 24, 2026; 20% complete in June', 'In service 2030', 'CTA', 'Apr. 24, 2026', 'https://www.transitchicago.com/cta-celebrates-start-of-the-historic-red-line-extension-project-by-breaking-ground-at-the-future-michigan-avenue-station/'),
-            ('Red and Purple Modernization, phase one', '$2.2 billion', 'Nearly done', 'good', 'Two miles of rebuilt track, four rebuilt stations and the bypass at Belmont. Builders reported the main work finished July 1, 2026', 'Final sign-off Nov. 2026 to April 2027', 'Construction Dive', 'July 6, 2026', 'https://www.constructiondive.com/news/fluor-walsh-substantial-completion-chicago-red-line/824503/'),
-            ('State/Lake station rebuild', 'Not in the report', 'Under way', 'go', 'The Loop station closed Jan. 5, 2026 to be replaced by a new, fully accessible one. The city’s transportation department is building it', 'Opens 2029', 'CTA', 'Dec. 4, 2025', 'https://www.transitchicago.com/construction-to-begin-in-january-on-new-fully-accessible-statelake-cta-station/'),
-            ('Blue Line Forest Park branch, phase one', '$126.7 million', 'Behind schedule', 'bad', 'Track and station work at Racine, Morgan and Hermitage. 80% complete in June', 'February 2027', 'NITA oversight report', 'June 2026', PMO),
-            ('New 7000-series rail cars', '$713.7 million', 'Under way', 'go', '252 cars delivered and accepted by June', 'March 2027', 'NITA oversight report', 'June 2026', PMO),
-            ('Elevators at more stations (All Stations Accessibility)', '$25.6 million to $88.7 million each', 'Mixed', '', 'Austin (Green Line) reopened fully accessible in Aug. 2026. Irving Park and Belmont (Blue) are in design; California (Blue) has to be bid again', '2028 to 2029', 'WTTW', 'Aug. 7, 2026', 'https://news.wttw.com/2026/08/07/officials-celebrate-completion-25m-project-improve-accessibility-cta-green-line-station'),
+# name, budget, status, chip class, where it stands, due, source label, source date, url.  Budgets and percentages: NITA's June 2026 oversight report (budgets as of March 2026, status as of late May). Read again Dec. 29, 2026.
+CTA_PROJ = [('Red Line Extension', '$5.75 billion', 'Under way', 'go', '5.5 miles and four new stations from 95th to 130th. Broke ground Apr. 24, 2026. By mid-December, 117 of 207 foundations and 55 of 180 columns were done', 'In service 2030', 'Streetsblog Chicago', 'Dec. 15, 2026', 'https://chi.streetsblog.org/2026/12/15/cta-explores-smoking-detection-technology-as-ridership-grows-and-red-line-extension-advances'),
+            ('Red and Purple Modernization, phase one', '$2.2 billion', 'Nearly done', 'good', 'Two miles of rebuilt track, four rebuilt stations and the bypass at Belmont. Builders reported the main work finished July 1, 2026', 'Final sign-off by April 2027', 'Construction Dive', 'July 6, 2026', 'https://www.constructiondive.com/news/fluor-walsh-substantial-completion-chicago-red-line/824503/'),
+            ('State/Lake station rebuild', '$445 million on its building permit', 'Under way', 'go', 'The Loop station closed Jan. 5, 2026 and has been torn down. The city’s transportation department is building a new, fully accessible one', 'Opens 2029', 'Chicago YIMBY', 'Apr. 14, 2026', 'https://chicagoyimby.com/2026/04/now-demolished-state-lake-cta-platform-gets-its-renovation-permit.html'),
+            ('Blue Line Forest Park branch, phase one', '$126.7 million', 'Behind schedule', 'bad', 'Racine’s second entrance, at Loomis, reopened Oct. 5, 2026, and the station is accessible. Work was 80% complete in June, with power substations at Morgan and Hermitage still to finish', 'February 2027', 'CTA', 'Oct. 7, 2026', 'https://www.transitchicago.com/cta-goes-retro-with-newly-rebuilt-loomis-entrance-at-racine-blue-line-station-/'),
+            ('New 7000-series rail cars', '$713.7 million', 'Under way', 'go', '252 cars delivered and accepted by June. The regional agency expects nearly 100 more in service during 2027', 'More through 2027', 'NITA', 'Nov. 2, 2026', 'https://nita.illinois.gov/about-rta/press-releases/northern-illinois-transit-authoritys-first-regional-budget-proposal-expands-service-creates-jobs-and-improves-safety-across-six-counties'),
+            ('Elevators at more stations (All Stations Accessibility)', '$25.6 million to $88.7 million each', 'Mixed', '', 'Austin (Green Line) reopened fully accessible in Aug. 2026. California (Blue) has a contract for up to $39.9 million, with work to start in late 2027. Irving Park and Belmont (Blue) are in design', 'California starts late 2027', 'Chicago Construction News', 'Nov. 2, 2026', 'https://www.chicagoconstructionnews.com/cta-approves-40-million-contract-for-california-blue-line-station-upgrades/'),
             ('Tap-to-pay fare system upgrade (Ventra)', '$127.2 million', 'Under way', 'go', 'The behind-the-scenes move to new systems was 90% done in June', 'December 2027', 'NITA oversight report', 'June 2026', PMO)]
 NITA_SUM = 'https://nita.illinois.gov/uploads/files/general/NITA-Act-Summary-June-2026-Update.pdf'
 NITA_DATES = [('2026-06-01', 'June 1, 2026', 'The law takes effect. The regional board approves a quarter-point sales tax increase'), ('2026-09-01', 'Sept. 1, 2026', 'New boards are seated at the regional agency (NITA), CTA, Metra and Pace'),
@@ -698,18 +698,20 @@ def transit():
         chg = sorted(((nm_, ch(sum(ysum(k, yr) for k in ks), sum(ysum(k, yr - 1) for k in ks))) for nm_, ks in (('CTA buses', ['cta_bus']), ('The L', ['cta_rail']), ('Metra', ['metra']), ('Pace buses', ['pace_bus']))), key=lambda r: -r[1])
         RH = ['', f'{span} {yr - 1}', f'{span} {yr}', 'Change']; best = chg[0]
         allm = sorted(se['cta_bus'], reverse=True); mh = ['Month', 'CTA buses', 'The L', 'Metra', 'Pace buses']; mr = [[f'{MON[int(m[5:]) - 1]} {m[:4]}'] + [f(se[k].get(m, 0)) if se[k].get(m) else '–' for k in ('cta_bus', 'cta_rail', 'metra', 'pace_bus')] for m in allm]
-        live = beat(('Rides so far this year', f'{"The L is" if best[0] == "The L" else best[0] + (" is" if best[0] == "Metra" else " are")} gaining riders fastest this year' if best[1] > 0 else 'Rides are down this year'),
-                    f'{span} {yr}, next to the same months of {yr - 1}. CTA as a whole is {"up" if pc >= 0 else "down"} {abs(pc):.1f}%, to {cta[1] / 1e6:.0f} million rides.',
-                    hbars([(n, max(0, v), sign(v)) for n, v in chg], w=110, hi=[0]) + f'<h3 style="margin-top:8px">CTA rides by month, millions</h3>'
-                    + bars([round((se['cta_bus'].get(m, 0) + se['cta_rail'].get(m, 0)) / 1e6, 1) for m in mons], [MON[int(m[5:]) - 1].rstrip('.')[:3] for m in mons], fmt=lambda v: f'{v:.1f}', short=lambda v: f'{v:.0f}', h=130,
-                           aria=f'CTA rides each month of {yr} in millions, {MON[0]} through {MON[mo - 1]}.'), data=('transit-rides-by-month', mh, mr))
+        find = f'{"The L is" if best[0] == "The L" else best[0] + (" is" if best[0] == "Metra" else " are")} gaining riders fastest this year' if best[1] > 0 else 'Rides are down this year'
+        live = (f'<h3>{find}</h3><p class="sub">{span} {yr}, next to the same months of {yr - 1}. CTA as a whole is {"up" if pc >= 0 else "down"} {abs(pc):.1f}%, to {cta[1] / 1e6:.0f} million rides.</p>'
+                + hbars([(n, max(0, v), sign(v)) for n, v in chg], w=110, hi=[0]) + '<h3 style="margin-top:18px">CTA rides by month, millions</h3>'
+                + bars([round((se['cta_bus'].get(m, 0) + se['cta_rail'].get(m, 0)) / 1e6, 1) for m in mons], [MON[int(m[5:]) - 1].rstrip('.')[:3] for m in mons], fmt=lambda v: f'{v:.1f}', short=lambda v: f'{v:.0f}', h=130,
+                       aria=f'CTA rides each month of {yr} in millions, {MON[0]} through {MON[mo - 1]}.'))
         titems = [('This year against last year', 'transit-this-year', RH, rows, '', (1, 2, 3)), ('Every month since 2019', 'transit-rides-by-month', mh, mr, '<p class="fine">CTA changed how it counts in January 2025, so compare months only from then on.</p>', (1, 2, 3, 4))]
         LIVE['transit'] = (pc, yr)
         thru_live = f'federal monthly count through {MON[mo - 1]} {yr}, checked every morning'
     ys = list(range(2015, 2026))
     RV = [626, 605, 586, 571, 550, 231, 226, 285, 331, 367, 381]
-    c1 = beat(('Rides a year, millions', 'Transit carried 381 million rides in 2025, down from 550 million in 2019'), 'That is CTA, Metra and Pace together, in millions. Against 2019, CTA is back to 70%, Pace buses to 67% and Metra to 62%.',
-              bars(RV, [f'’{str(y)[2:]}' for y in ys], h=220, hi=[4, 10], aria='Rides on CTA, Metra and Pace in millions a year: 626 in 2015, 550 in 2019, 231 in 2020 and 381 in 2025.'), emb='transit-rides', data=('transit-rides-by-year', ['Year', 'Rides on CTA, Metra and Pace, millions'], [[str(y), str(v)] for y, v in zip(ys, RV)]))
+    yb = bars(RV, [f'’{str(y)[2:]}' for y in ys], h=220, hi=[4, 10], aria='Rides on CTA, Metra and Pace in millions a year: 626 in 2015, 550 in 2019, 231 in 2020 and 381 in 2025.')
+    c1 = beat(('Rides a year, millions', 'Transit carried 381 million rides in 2025, down from 550 million in 2019'), 'CTA, Metra and Pace together, in millions. Against 2019, CTA is back to 70%, Pace buses to 67% and Metra to 62%.',
+              yb, emb='transit-rides', data=('transit-rides-by-year', ['Year', 'Rides on CTA, Metra and Pace, millions'], [[str(y), str(v)] for y, v in zip(ys, RV)]))
+    if live: c1 = c1.replace(yb, toggle(('Every year', yb), (f'{yr} so far', live)))      # the embed keeps the yearly bars alone
     late = sum(p[3] == 'bad' for p in CTA_PROJ)
     c2 = beat(('CTA’s big projects', f'{ {1: "One", 2: "Two", 3: "Three"}.get(late, late)} of CTA’s {len(CTA_PROJ)} big projects {"is" if late == 1 else "are"} behind schedule' if late else 'CTA’s big projects are on schedule'), 'The numbers on the map match the list. Tap a project to see where it stands and what it costs. Rail cars and the fare system aren’t in one place, so they have no marker.', cls='wide', fig='<div class="mapr"><div class="mp">' + lmap() + '</div><div class="plist">' + ''.join(prow(f'<i class="pnum">{i}</i>{n}', stt, c, due, f'{t}.', b, src, d, u) for i, (n, b, stt, c, t, due, src, d, u) in enumerate(CTA_PROJ, 1)) + '</div></div>')
     nd = [x for x in NITA_DATES if x[0] >= TODAY][:4]
@@ -723,7 +725,7 @@ def transit():
     note = ('In 2025 CTA changed how it counts riders: new fareboxes and passenger counters, and rides the old system missed. That added 5.9% to its 2025 total (8.5% on buses, 2.4% on the L). '
             'On the new count 2025 was 338.0 million rides; on the old count, 319.2 million, which is the figure compared with 2019 here. The 2026 gain compares two years on the new count. '
             'Frequent routes come every 10 minutes or better and were chosen because they were already busy. Project budgets, percentages and due dates are from the regional agency’s June 2026 oversight report unless a project links elsewhere; it rates the Red Line Extension on schedule. Project budgets are as of March 2026 and status as of late May 2026, except where a row cites a later story.')
-    return page('transit', 'Transit', h1, top('transit', 'Transit', 'Are riders coming back to transit?', a, f'Rides: {thru_live} · yearly totals through 2025 · projects as of June to Aug. 2026 · checked {SNAP}') + c1 + live + c2 + c3
+    return page('transit', 'Transit', h1, top('transit', 'Transit', 'Are riders coming back to transit?', a, f'Rides: {thru_live} · yearly totals through 2025 · projects checked Dec. 29, 2026') + c1 + c2 + c3
                 + nxt('Where would you put the next line?', 'Draw a rail or bus line on the map and see who would ride it, what it would cost and how much faster trips get.', [('Draw a line', '/transit/'), ('Why new lines cost so much', '/learn/#modes')], 'learn/cards/modes.webp') + numbers(titems)
                 + bottom('transit', note + ' This year’s month-by-month rides come from the Federal Transit Administration’s National Transit Database, which counts every boarding; CTA changed how it counts in January 2025, so those months are compared only with the same months a year earlier.', 'Federal Transit Administration, National Transit Database, Complete Monthly Ridership; CTA ridership restatement memo (Mar. 20, 2026); CTA annual ridership reports 2019 and 2025; CTA daily ridership (Chicago Data Portal); RTA regional ridership; NITA 2025 ridership release (Jan. 30, 2026); NITA Report on Project Management Oversight (June 2026); NITA Act summary (June 2026).'))
 
@@ -735,14 +737,14 @@ STR0 = {'deaths': {'years': dict(zip(map(str, range(2019, 2027)), [120, 153, 186
 def street(n):   # 'WESTERN AVE' -> 'Western Ave'
     return re.sub(r'\b(\d+)(St|Nd|Rd|Th)\b', lambda m: m[1] + m[2].lower(), n.title()).replace('Dr Martin Luther King Jr', 'King').replace('Lake Shore Dr', 'Lake Shore Drive')
 WAYS = [('walk', 'w', 'Walking'), ('bike', 'b', 'Biking'), ('moto', 'm', 'On a motorcycle'), ('car', 'c', 'In a car')]
-def ways_card(SB, DB, through, dthru):
+def ways_card(SB, DB, through, dthru, alld=None):
     """Who gets seriously hurt: walking, biking, on a motorcycle, in a car, each year since 2019 (police reports). The sentences follow the numbers."""
     yr, full = through[:4], str(int(through[:4]) - 1); ys = [y for y in sorted(SB['car']['years']) if y >= '2019']; end = yr if through[5:] >= '12-15' else full      # a year counts as whole from mid-December
     v = lambda w, y: SB[w]['years'].get(y, 0); ch = {w: round(100 * (v(w, end) / v(w, '2019') - 1)) for w, _, _ in WAYS}; up = lambda c: f'up {c}%' if c > 0 else f'down {-c}%' if c < 0 else 'the same'
-    best = max(ys, key=lambda y: v('bike', y)); less = [n for w, n in (('walk', 'walking'), ('car', 'in cars')) if ch[w] < 0]
+    best = max(ys, key=lambda y: v('bike', y))
     t = ('More people biking have been seriously hurt this year than in any year since at least 2019' if best == yr else f'More people biking were seriously hurt in {full} than in any year since at least 2019' if best == full
          else f'Serious injuries are {up(ch["car"])} in cars and {up(ch["bike"])} on bikes since 2019')
-    say = (f'Fewer people {" or ".join(less)} are seriously hurt than in 2019. ' if less else '') + 'These are counts, so more people riding would raise them too.'
+    say = (f'All together, serious injuries are {up(alld)} since 2019. ' if alld is not None else '') + 'These are counts, so more people riding would raise them too.'
     def mini(w, n):
         m = max(v(w, y) for y in ys); b = ''.join(f'<i class="{"hi" if y == end else ""}{" so" if y == yr else ""}" style="height:{max(3, 100 * v(w, y) / m):.0f}%" title="{y}: {f(v(w, y))}"></i>' for y in ys)
         return f'<div class="wy" role="img" aria-label="{n}: {f(v(w, "2019"))} seriously hurt in 2019 and {f(v(w, end))} in {end}"><h3>{n}</h3><p><b>{f(v(w, end))}</b><span>{up(ch[w])} since 2019</span></p><div class="wb">{b}</div><p class="wa"><span>2019</span><span>{ys[-1]}</span></p></div>'
@@ -794,14 +796,14 @@ def streets():
         sitems[1:1] = [('Crashes by ward, last 12 months', 'streets-by-ward', wh, wr, '', (1, 2)), ('Crashes by street, last 12 months', 'streets-by-street', ch, crw, '', (1, 2))]
     cw = ''
     if D.get('serious_by') and D.get('deaths_by'):
-        cw = ways_card(D['serious_by'], D['deaths_by'], sthru, dthru); db, sb = D['deaths_by'], D['serious_by']; wh_ = ['Year'] + [n for _, _, n in WAYS]; wys = [y for y in yall if y in sb['car']['years']]
+        cw = ways_card(D['serious_by'], D['deaths_by'], sthru, dthru, sd); db, sb = D['deaths_by'], D['serious_by']; wh_ = ['Year'] + [n for _, _, n in WAYS]; wys = [y for y in yall if y in sb['car']['years']]
         sitems[1:1] = [('People killed, by how they were getting around', '', wh_, [[y + (' so far' if y == yr else '')] + [f(db[w]['years'].get(y, 0)) for w, _, _ in WAYS] for y in wys], '', (1, 2, 3, 4)),
                        ('People seriously hurt, by how they were getting around', '', wh_, [[y + (' so far' if y == yr else '')] + [f(sb[w]['years'].get(y, 0)) for w, _, _ in WAYS] for y in wys], '', (1, 2, 3, 4))]
     note = ('Deaths are the city’s reviewed Vision Zero list, which is published about a month behind. Serious injuries come from police crash reports, which count a little differently '
             f'(they show {f(cd.get("ytd", 0))} deaths through {day(cd.get("through", sthru))}, against {f(cd.get("ytd_prev", 0))} a year earlier). '
             'The crash map uses the same police reports; the few without a location are left off, and a street’s total counts everyone killed or seriously hurt anywhere along it. Pothole figures cover finished repairs only; open requests are not in the data, and counts follow the winter as much as the crews. The repair time covers requests finished in the last 12 months.' + ('</p><p class="fine note">“In a car” includes trucks, vans and buses, and “On a motorcycle” includes mopeds. The few people on scooters or in wheelchairs count in the totals and under Everyone on the map.' if cw else ''))
     chk = day(TODAY, True) if D is STR else SNAP
-    return page('streets', 'Streets', h1, top('streets', 'Streets', 'Are Chicago’s streets getting safer?', a, f'Deaths through {day(dthru, True)} · crashes through {day(sthru)} · potholes through {day(pthru)} · updated daily, checked {chk}') + c1 + cw + c4 + c2
+    return page('streets', 'Streets', h1, top('streets', 'Streets', 'Are Chicago’s streets getting safer?', a, f'Deaths through {day(dthru, True)} · crashes through {day(sthru)} · potholes through {day(pthru)} · updated daily, checked {chk}') + c1 + cw + c4 + ('' if cw else c2)
                 + nxt('Know a street that needs fixing?', 'Your alderperson has $1.5 million a year for streets and picks how to spend it. See what they picked and how to reach them.', [('Find your ward', '/wards/'), ('Weigh in on bus lanes', 'https://www.transitchicago.com/betterstreetsforbuses/')], 'progress/capital.webp') + numbers(sitems)
                 + bottom('streets', note, 'City of Chicago Vision Zero traffic fatalities, traffic crashes, pothole repairs, and speed and red-light camera violations (Chicago Data Portal).'))
 
@@ -822,6 +824,16 @@ def pmap(sid):
            + f'<g class="ld">{l}</g><g class="pn_">{o}</g></svg>')
     return f'<section class="card pad pmc"><div class="pmm">{svg}{key([("Under way", NAVY, ""), ("Planning", LIGHT, ""), ("Stalled", AMBER, "")])}</div><ol class="pml">{row}</ol></section>'
 
+PONE = """<script>(function(){      /* one project at a time: the map, the list and Back / Next all pick it; the address keeps the choice */
+  const G = document.querySelector(".mgrid"), M = [...G.querySelectorAll(".mega")], N = G.querySelector(".mnav"), B = N.querySelector(".mbk"), F = N.querySelector(".mfw"), nm = m => m.querySelector("h2").lastChild.textContent, L = [...document.querySelectorAll(".pml a,.pn_ a")]; let at = 0;
+  const show = (i, move) => { at = (i + M.length) % M.length; M.forEach((m, k) => m.classList.toggle("on", k === at)); L.forEach(a => a.getAttribute("href") === "#" + M[at].id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    B.innerHTML = "‹ <span>" + nm(M[(at + M.length - 1) % M.length]) + "</span>"; F.innerHTML = "<span>" + nm(M[(at + 1) % M.length]) + "</span> ›"; N.children[1].textContent = (at + 1) + " of " + M.length;
+    if (move){ const y = G.getBoundingClientRect().top; if (move === 2 || y < 60 || y > innerHeight - 260) scrollTo({top: y + scrollY - 76, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); } };
+  const pick = i => { show(i, 1); history.replaceState(null, "", "#" + M[at].id); };
+  G.classList.add("one"); N.hidden = false; if (innerWidth > 900) M.forEach(m => { const d = m.querySelector("details.all"); if (d) d.open = true; });
+  L.forEach(a => a.addEventListener("click", e => { e.preventDefault(); const i = M.findIndex(m => "#" + m.id === a.getAttribute("href")); show(i, 2); history.replaceState(null, "", "#" + M[at].id); })); B.onclick = () => pick(at - 1); F.onclick = () => pick(at + 1);
+  const hash = f => { const i = M.findIndex(m => "#" + m.id === location.hash); show(i < 0 ? 0 : i, i < 0 ? 0 : 2); }; addEventListener("hashchange", () => hash()); hash();
+})();</script>"""
 def projects():
     tot = sum(p[1] for p in PROJ); built = sum(p[2] for p in PROJ); n_ = {9: 'Nine', 10: 'Ten'}.get(len(PROJ), str(len(PROJ)))
     h1 = f'{n_} big projects plan {f(tot)} homes. {f(built)} are built, all at North Union.'
@@ -853,10 +865,10 @@ def projects():
     n_go = sum(1 for p in PROJ if p[3] in ('Under way', 'Partly built'))
     a = f'Some, slowly. {n_} projects plan <b>{f(tot)}</b> homes, and <b>{f(built)}</b> are finished. Work has started on {n_go} of them.'
     ph_ = ['Project', 'Homes planned', 'Homes built', 'Status', 'Status source', 'Date']; pr_ = [[esc(n.split(' (')[0]), f(h), f(b), s_, src_, d_] for n, h, b, s_, t, src_, d_, u in PROJ]
-    return page('projects', 'Big projects', h1, top('projects', 'Big projects', 'Will Chicago’s big projects get built?', a, f'Statuses checked {PCHECK} · news updated every morning') + pmap(sid) + c0 + c1
+    return page('projects', 'Big projects', h1, top('projects', 'Big projects', 'Will Chicago’s big projects get built?', a, f'Statuses checked {PCHECK} · news updated every morning') + pmap(sid) + c1.replace('</section>', c0 + '<nav class="mnav" aria-label="Projects" hidden><button type="button" class="mbk"></button><span></span><button type="button" class="mfw"></button></nav></section>')
                 + nxt('What if all of them got built?', 'Switch on the big projects in the housing simulator and see how much of the shortage they would close.', [('Open the housing simulator', '/housing/'), ('How megaprojects get paid for', '/learn/#megaprojects')], 'learn/cards/megaprojects.webp') + numbers([('Every project', 'big-projects', ph_, pr_, '', (1, 2))])
                 + bottom('projects', note, 'Home counts: each project’s Plan Commission approval, zoning or published plan. Status: the dated story linked on each project. North Union homes built: Power Construction project pages. Surroundings: Cook County, City of Chicago zoning map, © OpenStreetMap contributors.')
-                + '<script src="/progress/models.js" defer></script>')
+                + PONE + '<script src="/progress/models.js" defer></script>')
 
 # ---------------------------------------------------------------- capital spending (snapshot: the city's PDFs, read by hand)
 # The five-year Capital Improvement Program, 2025–2029: program totals from the charts on pp. 6–22 (they add to $18.1B).
@@ -905,20 +917,20 @@ def capital():
 # property taxes (topic rules in tools/bills/fetch.py on main). WATCH gives a few bills a plain name; each was checked
 # against the bill's own synopsis. Shell bills ("makes a technical change") are left out by the fetcher.
 WATCH = {
-    'HB881': 'The stadium law: a Cook County town of 70,000 or more (Chicago or Arlington Heights) can set up an authority to own a stadium for a team such as the Bears',
-    'SB2111': 'Became the 2025 transit law: the new regional transit agency and its funding, plus the People Over Parking Act',
-    'HB5626': 'The BUILD Act: up to 4–8 homes on single-family lots by lot size, coach houses everywhere, single-stair buildings, no parking minimums for small homes',
-    'HB1814': 'Middle housing (two- to four-flats and similar) allowed on residential lots over 5,000 sq ft in cities of 25,000 or more',
-    'SB4060': 'Single-family homes allowed on lots as small as 2,500 sq ft',
-    'SB4064': 'Parking caps: no more than 0.5 spaces per apartment or 1 per house required, and none for small homes or affordable projects',
-    'SB4071': 'Coach houses (accessory dwelling units) allowed wherever single-family homes are, from 2027',
-    'HB1813': 'Towns may not ban coach houses (accessory dwelling units)',
-    'HB5223': 'Towns with zoning must adopt at least 5 of 14 listed housing strategies',
-    'HB2754': 'Zoning votes: mayors get a vote, and some zoning changes need a simple majority instead of two-thirds',
-    'HB2545': 'Appeals when a town turns down supportive housing for people with disabilities',
-    'HB957': 'Tenants of buildings with 6 or more homes get a first chance to buy when the building is sold',
-    'HB3269': 'A fee on monthly rents above $1,200 at landlords with more than 5 units, to help households buy homes',
-    'SB3212': 'Shops, restaurants and other uses allowed by right within a mile of transit-oriented development',
+    'HB881': 'The stadium law: a public authority can own a stadium',
+    'SB2111': 'The 2025 transit law: one agency, new money',
+    'HB5626': 'The BUILD Act: small apartment buildings on house lots',
+    'HB1814': 'Two- to four-flats on bigger lots',
+    'SB4060': 'Houses on lots as small as 2,500 sq ft',
+    'SB4064': 'Less required parking, and none for small homes',
+    'SB4071': 'Coach houses wherever houses are allowed',
+    'HB1813': 'Towns may not ban coach houses',
+    'HB5223': 'Towns must adopt 5 of 14 housing strategies',
+    'HB2754': 'Mayors get a vote on zoning changes',
+    'HB2545': 'Appeals when a town turns down supportive housing',
+    'HB957': 'Tenants get a first chance to buy their building',
+    'HB3269': 'A fee on rents over $1,200 at bigger landlords',
+    'SB3212': 'Shops allowed by right near transit',
 }
 TOPIC = {'housing': 'Housing and zoning', 'transit': 'Transit', 'budget': 'City budget and taxes', 'pensions': 'City pensions', 'property': 'Property taxes'}
 VANDALIA = 'https://www.vandaliaradio.com/2026/10/19/163417/'
@@ -964,12 +976,12 @@ def springfield():
                 + ''.join(f'<span class="ts{" on" if i <= now else ""}{" now" if i == now else ""}"><i></i>{t}</span>' for i, t in enumerate(STOPS)) + '</div>')
     def row(b):
         name = WATCH.get(b['id']) or bill_title(b['t'])
-        tags = ''.join(f'<span class="btag">{TOPIC[t]}</span>' for t in b['tp'])
+        tags = f'<span class="btag">{TOPIC[b["tp"][0]]}</span>' if b['tp'] else ''
         last = b['last']; when = day(last[0], True) if last[0] else ''
         hist = ''.join(f'<li><span>{day(d, True) if d else ""}</span> {esc(c)}: {esc(act(a))}</li>' for d, c, a in b['hist'])
-        return (f'<li class="bill" data-tp="{" ".join(b["tp"])}" data-st="{b["st"]}"><div class="bh"><a class="bid" href="{b["url"]}" target="_blank" rel="noopener">{b["id"][:2]} {b["id"][2:]}</a>'
-                f'{tags}</div><b class="bt">{esc(name)}</b>{track(b)}'
-                f'<details><summary>What it does</summary><p class="sub" translate="no" lang="en">{esc(syn_clean(b["syn"]))}{"…" if len(b["syn"]) >= 900 else ""}</p><p class="fine" translate="no" lang="en">Sponsor: {b["bych"]} {esc(b["by"])} · last action {when}: {esc(act(last[2]))}{" · rewritten by an amendment" if b.get("rewritten") else ""}</p>' + (f'<ol class="bhist" translate="no" lang="en">{hist}</ol>' if hist else '') + '</details></li>')
+        return (f'<li class="bill" data-tp="{" ".join(b["tp"])}" data-st="{b["st"]}"><details><summary><div class="bh"><span class="bid">{b["id"][:2]} {b["id"][2:]}</span>'
+                f'{tags}</div><b class="bt">{esc(name)}</b>{track(b)}</summary>'
+                f'<p class="sub" translate="no" lang="en">{esc(syn_clean(b["syn"]))}{"…" if len(b["syn"]) >= 900 else ""}</p><p class="fine" translate="no" lang="en">Sponsor: {b["bych"]} {esc(b["by"])} · last action {when}: {esc(act(last[2]))}{" · rewritten by an amendment" if b.get("rewritten") else ""}</p>' + (f'<ol class="bhist" translate="no" lang="en">{hist}</ol>' if hist else '') + f'<p class="fine"><a href="{b["url"]}" target="_blank" rel="noopener">Read it at the legislature’s site ›</a></p></details></li>')
     order = sorted(L, key=lambda b: (-(b['id'] in WATCH), -b['st'], -int((b['last'][0] or '0').replace('-', ''))))
     STAGES = (('0', 'Any stage'), ('3', 'Passed a chamber or more'), ('6', 'Became law'))
     cnt = {k: sum(1 for b in L if k in b["tp"]) for k in TOPIC}
@@ -980,7 +992,7 @@ def springfield():
             + '</div></div><div class="bsels"><label><span>Topic</span><select data-f="t"><option value="">All (' + str(len(L)) + ')</option>'
             + ''.join(f'<option value="{k}">{v} ({cnt[k]})</option>' for k, v in TOPIC.items())
             + '</select></label><label><span>Stage</span><select data-f="s">' + ''.join(f'<option value="{k}">{v}</option>' for k, v in STAGES) + '</select></label></div></div>')
-    c1 = card('Most bills are still in committee', f'{f(com)} of the {f(n)} are. This legislature’s term ends in January 2027, and a bill that hasn’t passed both chambers by then has to start over. The ones that matter most to Chicago come first.',
+    c1 = card('Most bills are still in committee', f'A bill that hasn’t passed both chambers by January starts over. Tap one for what it does.',
               filt + f'<ol class="bills" id="bills">{"".join(row(b) for b in order)}</ol><p class="fine" id="bcount"></p><button type="button" class="sc-btn" id="bmore" hidden>Show more</button>')
     g = goal('Bills die when the session ends', 'This General Assembly’s term ends in January 2027. Bills that haven’t passed both chambers by then have to be filed again and start over. The governor said in October that his housing plan may wait until the new session.', 'Vandalia Radio, Oct. 19, 2026', VANDALIA, none=True)
     note = ('A bill is listed if what it amends (the Illinois Compiled Statutes sections) or its synopsis is about zoning and housing, the transit agencies, Chicago’s taxes and budget, the four city pension funds, or property taxes in Cook County. '
@@ -1006,24 +1018,25 @@ NITA_BUDGET = 'https://nita.illinois.gov/about-rta/press-releases/northern-illin
 NITA_COMMENT = 'https://nita.illinois.gov/transit-funding/2027-regional-transit-budget'
 DECISIONS = [
   {'slug': 'city-budget-2027', 'vote': '2026-12-29', 'done': 'Passed Dec. 29', 'what': 'Council vote', 'mon': 'DEC', 'd': '29', 'checked': 'Dec. 29, 2026',
-   'name': 'The 2027 city budget', 'card': 'Passed 27–23, without the Mayor’s tax on big employers or a higher lease tax',
-   'h1': 'The City Council passed a 2027 budget 27–23 on Dec. 29, hours before the deadline to avoid a shutdown. It leaves out the Mayor’s tax on big employers and his lease tax increase.',
+   'name': 'The 2027 city budget', 'card': 'Passed 27–23, without the Mayor’s tax on big employers',
+   'h1': 'The 2027 budget passed 27–23 on Dec. 29, without the Mayor’s tax on big employers or a higher lease tax.',
    'who': 'The Mayor proposes the budget and the City Council passes it. It takes 26 of the 50 alderpeople’s votes.',
-   'tiles': [('27–23', 'the final vote'), ('$17.6B', 'for the city to spend in 2027'), ('$60M+', 'could come up short, the Mayor’s budget office says')],
+   'tiles': [('27–23', 'final vote'), ('$17.6B', 'to spend in 2027'), ('$60M+', 'could come up short')],
    'sides': [('The Mayor’s plan, as amended Dec. 24', ['Raises the tax on leased equipment and cloud software from 15% to 16.25%, about $75.7 million a year. He first asked for 20%', 'Raises fees on Uber and Lyft trips, about $98.1 million', 'Adds new taxes on vacant property, about $26.1 million', 'Adds $30.5 million for homelessness, $30.1 million for libraries, $14 million for summer jobs and $4 million for violence prevention', 'Drops the $25-a-month tax on big employers (Dec. 11)', 'Borrows $351 million for police settlements, down from $481 million (Dec. 11)']),
              ('What passed', ['No lease tax increase and no tax on big employers', 'Airport and McCormick Place trips on Uber and Lyft go from $5 to $7', 'Amusement tax goes from 9% to 10% for two years', 'Adds $15.5 million for homelessness and $4.1 million for violence prevention', 'Freezes 304 empty positions'])],
    'vhead': 'What the Mayor wanted, and what passed', 'cols': ('The Mayor’s last plan', 'What passed'),
-   'rows': [('Property tax', 'No increase', 'No increase'),
-            ('Tax on leased equipment and cloud software', 'Up from 15% to 16.25%, about $75.7 million a year. He first asked for 20%', 'Stays at 15%'),
+   'top': 5,      # these show first; the rest wait behind a tap
+   'rows': [('Tax on leased equipment and cloud software', 'Up to 16.25%', 'Stays at 15%'),
             ('Tax on big employers', 'Dropped Dec. 11', 'None'),
-            ('Uber and Lyft', 'Higher fees on trips, about $98.1 million', 'Only trips to or from the airports and McCormick Place, from $5 to $7. About $23.5 million'),
+            ('Uber and Lyft', 'All trips, about $98.1 million', 'Airport and McCormick Place trips only, about $23.5 million'),
+            ('Other taxes', 'A tax on package deliveries', 'More on tickets, short-term rentals, cigarettes and nicotine pouches'),
+            ('Summer jobs', 'Adds $14 million', 'Leaves it out'),
+            ('Property tax', 'No increase', 'No increase'),
             ('Empty lots', 'New taxes on vacant property, about $26.1 million', '$2,500 a lot, plus a tax on vacant buildings. About $27.5 million'),
             ('Alcohol and sports betting', 'Store-bought alcohol from 1.5% to 3%, sports betting from 10.25% to 20%', 'The same'),
-            ('Other taxes', 'A tax on package deliveries', 'No package tax. Amusement tax from 9% to 10% for two years, 2 points more on short-term rentals, cigarettes from $1.18 to $2 a pack, and $1.75 a can on nicotine pouches'),
             ('Bus and bike lane cameras', 'Citywide in 2028', 'Citywide in 2027, for about $28.6 million more'),
             ('Homelessness', 'Adds $30.5 million', 'Adds $15.5 million'),
             ('Violence prevention', 'Adds $4 million', 'Adds $4.1 million'),
-            ('Summer jobs', 'Adds $14 million', 'Leaves it out'),
             ('Libraries', 'Adds $30.1 million', 'Adds about $30 million, mostly from social media tax money the Mayor had set aside for mental health. Tech companies are suing over that tax'),
             ('City jobs', 'Cuts some empty positions, about $10 million', 'Those cuts, plus a freeze on 304 more empty positions and on raises for non-union staff, about $37.7 million'),
             ('Police settlements', 'Borrows $351 million, down from $481 million', 'Borrows about $350 million, by Illinois Policy’s count')],
@@ -1031,9 +1044,9 @@ DECISIONS = [
              ('2026-12-11', 'Dec. 11', 'The Mayor drops the employer tax'), ('2026-12-21', 'Dec. 21', 'The Council majority presents its own plan; the finance committee sets the Mayor’s aside, 22–12'), ('2026-12-22', 'Dec. 23', 'A push to vote on the majority’s plan right away gets 28 votes; it needed 34'), ('2026-12-24', 'Dec. 24', 'The Mayor sends alderpeople an amended plan with a smaller lease tax increase'), ('2026-12-26', 'Dec. 27', 'The finance committee sets the Mayor’s plan aside again, 23–13. A second push to vote on the majority’s plan gets 26 votes; it needed 34'), ('2026-12-28', 'Dec. 28', 'The Budget Committee adjourns without taking up either plan. The Council meets but doesn’t vote on a budget'), ('2026-12-29', 'Dec. 29', 'The Council votes 49–1 to take up a compromise right away, then passes it 27–23'), ('2027-01-01', 'Jan. 1', 'The new budget year starts. WTTW reports that the Mayor won’t veto the budget. He hasn’t said whether he’ll sign it')],
    'weigh': [('What the candidates say', '/mayor/#taxes', 'Where each person running for mayor stands on taxes and the budget'), ('Try closing the gap yourself', '/budget/', 'Every tax, cut and one-time option, with what it costs you'), ('Follow the news', '/news/', 'Headlines on the budget from Chicago outlets, updated every few hours')],
    'sources': [src('Chicago Sun-Times, Dec. 29, 2026', 'https://chicago.suntimes.com/city-hall/2026/12/29/chicago-city-council-budget-mayor-brandon-johnson'), src('NBC Chicago, Dec. 29, 2026', 'https://www.nbcchicago.com/news/local/hours-before-deadline-chicago-lawmakers-vote-to-pass-budget-and-avoid-shutdown/4033962/'), src('FOX 32, Dec. 29, 2026', 'https://www.fox32chicago.com/news/chicago-government-shutdown-midnight-budget-deadline'), src('Illinois Policy, Dec. 29, 2026', 'https://www.illinoispolicy.org/chicago-passes-record-17-6-billion-budget-that-risks-credit-downgrade/'), src('CBS Chicago, Dec. 29, 2026', 'https://www.cbsnews.com/chicago/news/chicago-city-council-less-than-24-hours-2027-budget/'), src('WTTW, Dec. 29, 2026', 'https://news.wttw.com/2026/12/29/budget-set-vote-would-use-funds-earmarked-mental-health-services-prevent-library-cuts'), src('WBEZ, Dec. 29, 2026', 'https://www.wbez.org/city-hall/2026/12/29/chicago-city-council-budget-mayor-brandon-johnson'), src('WTTW, Dec. 28, 2026', 'https://news.wttw.com/2026/12/28/chicago-city-council-adjourns-without-budget-deal-1-day-until-shutdown'), src('Chicago Sun-Times, Dec. 28, 2026', 'https://chicago.suntimes.com/city-hall/2026/12/28/city-council-budget-vote-mayor-johnson-government-shutdown'), src('WTTW, Dec. 27, 2026', 'https://news.wttw.com/2026/12/27/push-opposition-chicago-city-council-members-force-budget-vote-fails-again-2-days-until'), src('ABC7, Dec. 27, 2026', 'https://abc7chicago.com/post/chicago-budget-latest-council-holding-special-meeting-sunday-avoid-government-shutdown-brandon-johnson-offers-compromise/20199372/'), src('ABC7, Dec. 24, 2026', 'https://abc7chicago.com/post/mayor-brandon-johnson-shares-amended-budget-proposal-chicago-city-council-christmas-eve-deadline-looms/20194472/'), src('FOX 32, Dec. 23, 2026', 'https://www.fox32chicago.com/news/chicago-alternative-budget-vote-fails-sunday-meeting'), src('City Clerk meeting calendar', 'https://chicityclerkelms.chicago.gov/Meetings/'), src('WTTW, Dec. 23, 2026', 'https://news.wttw.com/2026/12/23/push-opposition-chicago-city-council-members-force-budget-vote-fails'), src('Chicago Sun-Times, Dec. 21, 2026', 'https://chicago.suntimes.com/city-hall/2026/12/21/city-council-2027-budget-proposal-mayor-brandon-johnson'), src('Block Club Chicago, Dec. 21, 2026', 'https://blockclubchicago.org/2026/12/21/alders-propose-rival-budget-as-last-resort-in-another-rebuke-of-mayor/'), src('WTTW, Dec. 16, 2026', 'https://news.wttw.com/2026/12/16/how-mayor-brandon-johnson-and-his-foes-lost-control-debate-over-chicago-s-2027-budget'), src('Fitch downgrade, Dec. 7, 2026', 'https://sg.finance.yahoo.com/news/fitch-cuts-chicago-credit-rating-223421219.html'), src('CBS Chicago, Nov. 11, 2026', CBS_BUDGET), src('City of Chicago, 2027 Budget Overview', OV27)],
-   'note': 'We last checked the afternoon of Dec. 29. The vote was 27–23 on the taxes and the spending, and 26–24 on the ordinance that carries them out. The Mayor’s office says the budget counts on money that may not come in. The Mayor’s column is his Dec. 24 plan. Dollar figures are the ones each side or the outlets above gave.'},
+   'note': 'We last checked the afternoon of Dec. 29. The vote was 27–23 on the taxes and the spending, and 26–24 on the ordinance that carries them out. The Mayor’s budget office says more than $60 million of it may not come in. The Mayor’s column is his Dec. 24 plan. His lease tax increase would have raised about $75.7 million a year; he first asked for 20%. What passed takes the amusement tax from 9% to 10% for two years, adds 2 points on short-term rentals, takes cigarettes from $1.18 to $2 a pack and adds $1.75 a can on nicotine pouches. Uber and Lyft trips to or from the airports and McCormick Place go from $5 to $7. Dollar figures are the ones each side or the outlets above gave.'},
   {'slug': 'transit-budget-2027', 'vote': '2026-12-10', 'done': 'Approved Dec. 10', 'what': 'Board vote', 'mon': 'DEC', 'd': '10', 'checked': 'Dec. 21, 2026',
-   'name': 'The first regional transit budget', 'card': 'Approved: $5.04 billion for CTA, Metra and Pace, and no fare increase in 2027',
+   'name': 'The first regional transit budget', 'card': 'Approved: $5.04 billion, and no fare increase in 2027',
    'h1': 'The new regional transit agency approved its first budget on Dec. 10: $5.04 billion to run CTA, Metra and Pace in 2027, with no fare increase.',
    'who': 'The Northern Illinois Transit Authority (NITA), set up by the 2025 state transit law, writes one budget for CTA, Metra and Pace. Its board voted on it Dec. 10.',
    'tiles': [('$5.04B', 'to run CTA, Metra and Pace in 2027'), ('$1.3B', 'of that is new money from the 2025 transit law'), ('$9.73B', 'for repairs and new projects, 2027–2031'), ('No increase', 'in fares in 2027')],
@@ -1045,7 +1058,7 @@ DECISIONS = [
    'note': 'Project amounts are from NITA’s November proposal, which the board approved.'},
   {'slug': 'bears-stadium', 'vote': '2027-01-19', 'stay': True, 'what': 'Chicago’s deadline', 'mon': 'JAN', 'd': '19', 'checked': 'Dec. 25, 2026',
    'lead': 7, 'big': 'Chicago has {n} to make its case to the Bears.', 'last': 'Chicago’s Bears stadium plan is due today.', 'cta': 'Compare the sites', 'go': '/bears/',
-   'name': 'Where the Bears build', 'card': 'The Bears gave Chicago until Jan. 19 to hand in a stadium plan. Arlington Heights and Hammond are still in it',
+   'name': 'Where the Bears build', 'card': 'Chicago’s stadium plan is due',
    'h1': 'The Bears gave Chicago until Jan. 19 to hand in a stadium plan. Arlington Heights and Hammond, Indiana, are still in the running.',
    'who': 'The Bears pick the site. Under the new Illinois law, a town of 70,000 or more in Cook County can set up a stadium authority, once it has an agreement with a team. Indiana set up its own authority in February 2026.',
    'tiles': [('4 to 6', 'Chicago sites have been discussed, the Mayor said Dec. 17'), ('$197.2M', 'what the Bears paid for Arlington Park in 2023'), ('$1B+', 'in public money on offer in Indiana')],
@@ -1059,7 +1072,7 @@ DECISIONS = [
    'note': 'No site had been chosen when this was checked. The Bears haven’t taken part in or endorsed any of the four Chicago pitches.'},
   {'slug': 'city-election-2027', 'ahead': 6, 'vote': '2027-02-23', 'what': 'Election Day', 'mon': 'FEB', 'd': '23', 'checked': 'Dec. 26, 2026',
    'lead': 90, 'first': True, 'big': 'Chicago picks a mayor in {n}.', 'last': 'Chicago votes for mayor today.', 'say': 'Fourteen people are running. See who they are, what they’d do and who’s paying for it.', 'cta': 'Meet the candidates', 'go': '/mayor/',
-   'name': 'The city election', 'card': 'Mayor, all 50 City Council seats and three citywide questions are on the Feb. 23 ballot',
+   'name': 'The city election', 'card': 'Mayor, all 50 City Council seats and three questions', 'also': ('Meet the 14 running for mayor', '/mayor/'),
    'h1': 'Chicago votes on Feb. 23 for mayor, city clerk, city treasurer, all 50 City Council seats and police district councils.',
    'who': 'Any registered Chicago voter. If no one gets more than half the votes for mayor or for a Council seat, the top two meet in a runoff on April 6.',
    'tiles': [('14', 'people running for mayor', '/mayor/'), ('35 of 50', 'wards where more than one person is running'), ('3', 'questions every voter gets'), ('April 6', 'runoff, if no one gets more than half')],
@@ -1072,7 +1085,7 @@ DECISIONS = [
    'note': 'Dates, hours and ballot questions come from the Chicago Board of Elections. Challenges to some candidates were still being decided when this was checked, so names can come off the ballot. Questions are shortened here; the full wording is in the Board’s list. After the regular deadline you can still register and vote in person during grace-period registration.'},
   {'slug': 'state-housing-bill', 'vote': '2027-01-13', 'what': 'Session ends', 'mon': 'JAN', 'd': '13', 'checked': 'Dec. 25, 2026',
    'lead': 5, 'big': 'Springfield has {n} left on the state housing bill.', 'last': 'The state housing bill runs out of time today.', 'cta': 'See what’s in it',
-   'name': 'The state housing bill', 'card': 'The governor’s plan to allow small apartment buildings and coach houses statewide dies if it doesn’t pass by Jan. 13',
+   'name': 'The state housing bill', 'card': 'Small apartment buildings and coach houses statewide. It dies if it doesn’t pass',
    'h1': 'The governor’s plan would allow small apartment buildings and coach houses across Illinois. It hasn’t had a floor vote, and it has to start over if it doesn’t pass before the new legislature is sworn in on Jan. 13.',
    'who': 'The Illinois House and Senate, then the governor. A bill that hasn’t passed both chambers when the term ends has to be filed again.',
    'tiles': [('0', 'floor votes so far'), ('4 to 8', 'homes allowed on a residential lot, depending on its size'), ('Jan. 13', 'the new General Assembly is sworn in')],
@@ -1083,7 +1096,7 @@ DECISIONS = [
    'sources': [src('Illinois General Assembly, House Bill 5626', 'https://www.ilga.gov/ftp/legislation/104/BillStatus/HTML/10400HB5626.html'), src('Evanston RoundTable, June 1, 2026', 'https://evanstonroundtable.com/2026/06/01/state-legislators-reel-in-parking-minimum-ban-adjourn-without-passing-build-plan/'), src('Daily Herald, May 28, 2026', 'https://www.dailyherald.com/20260528/illinois-state-politics/will-lawmakers-pass-bill-that-could-lead-to-more-multifamily-housing/')],
    'note': 'No January session date for this bill had been announced when this was checked.'},
   {'slug': 'renter-rules', 'vote': None, 'what': 'Council vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
-   'name': 'New rules for renting', 'card': 'The Mayor and a group of alderpeople each have a plan. Both are waiting for a Council vote',
+   'name': 'New rules for renting', 'card': 'Two plans, both waiting for a Council vote',
    'h1': 'Two plans would rewrite Chicago’s rental rules for the first time in 40 years. Both cleared committee in September, and neither has a vote date.',
    'who': 'The City Council. Either plan needs 26 of 50 votes.',
    'tiles': [('54%', 'of Chicago households rent'), ('12–9', 'the committee vote on the Mayor’s plan'), ('12–6', 'the committee vote on the other plan')],
@@ -1098,7 +1111,7 @@ DECISIONS = [
    'sources': [src('City of Chicago: Protecting Renters Ordinance', 'https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2026/may/protecting-renters-ordinance.html'), src('Axios Chicago, Sept. 23, 2026', 'https://www.axios.com/local/chicago/2026/09/23/chicago-rental-rules-pro-fair-ordinance-landlords-tenants'), src('HousingWire, Sept. 2026', 'https://www.housingwire.com/articles/chicago-pro-fair-rental-ordinances/'), src('CBS Chicago, June 29, 2026', 'https://www.cbsnews.com/chicago/news/chicago-mayor-brandon-johnson-introduces-protect-renters-ordinance/'), src('A side-by-side reading of both texts (SO2026-0026554 and SO2026-0027202)', 'https://keepchicagolandmoving.com/chicago-renter-protections-pro-vs-fair-2026/')],
    'note': 'Neither version the Council has now requires a “just cause” to end a lease; the Mayor’s first draft did. Either plan can still change.'},
   {'slug': 'divvy-contract', 'meet': 'Traffic Committee', 'vote': None, 'what': 'Council vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
-   'name': 'Who runs Divvy', 'card': 'The Council sent a five-year deal with Lyft back to committee on Dec. 16',
+   'name': 'Who runs Divvy', 'card': 'A five-year deal with Lyft, back in committee',
    'h1': 'A deal would keep Lyft running Divvy until January 2033 and add thousands of bikes and scooters. The Council sent it back to committee on Dec. 16.',
    'who': 'The Council’s traffic and transportation committees meet on it together, then the full City Council votes.',
    'tiles': [('31–17', 'the Council’s vote against deciding right away'), ('4,000', 'more bikes, scooters and docks'), ('2028', 'when the current contract runs out')],
@@ -1109,7 +1122,7 @@ DECISIONS = [
    'sources': [src('Streetsblog Chicago, Dec. 16, 2026', 'https://chi.streetsblog.org/2026/12/16/the-divvy-lyft-contract-extension-caught-another-flat-as-city-council-voted-to-send-it-back-to-a-joint-committee'), src('CBS Chicago, Dec. 16, 2026', 'https://www.cbsnews.com/chicago/news/chicago-city-council-vote-extending-contract-lyft-divvy/'), src('Daily Herald, Dec. 16, 2026', 'https://www.dailyherald.com/2026/12/16/chicago-divvy-contract/'), src('Chicago Transportation Breakdown, Dec. 2026', 'https://chicagotransportationbreakdown.substack.com/p/ohare-braces-for-record-holiday-rush')],
    'note': ''},
   {'slug': 'edgewater-lakefront', 'meet': 'Zoning Committee', 'vote': None, 'what': 'Zoning vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
-   'name': 'Apartments on the Edgewater lakefront', 'card': 'About 600 apartments on a synagogue’s land by the lake. The Zoning Committee is next',
+   'name': 'Apartments on the Edgewater lakefront', 'card': 'About 600 apartments by the lake',
    'h1': 'A synagogue and a developer want to build about 600 apartments on the lakefront in Edgewater. The Plan Commission said yes on Dec. 17. The Zoning Committee and the City Council still have to vote.',
    'who': 'The Zoning Committee, then the full City Council.',
    'tiles': [('603', 'apartments in the plan'), ('25', 'stories in the tallest building'), ('2 more', 'votes before it can be built')],
@@ -1134,19 +1147,19 @@ def tline(D, past=3, ahead=None):
     li = lambda x, c, tag='': f'<li class="{c}"><b>{x[1]}</b><span>{x[2]}</span>{tag}</li>'
     return '<ol class="tl">' + ''.join(li(x, 'past') for x in P) + ''.join(li(x, 'next' if i == 0 else 'later', '<em>Next</em>' if i == 0 else '') for i, x in enumerate(N)) + '</ol>'
 def dwide(D):
-    return (f'<section class="card pad dw"><a class="dwh" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]} ›</b><span>{D["h1"]}</span></span>{dgo(D)}</a>{tline(D)}</section>')
+    return (f'<section class="card pad dw"><a class="dwh" href="/progress/decisions/{D["slug"]}/"><span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span><span class="tx"><b>{D["name"]} ›</b><span>{D["card"]}.</span></span>{dgo(D)}</a></section>')
 DART = {'transit-budget-2027': 'progress/transit', 'bears-stadium': 'stadium', 'city-election-2027': 'mayor', 'state-housing-bill': 'progress/springfield', 'renter-rules': 'progress/rents', 'divvy-contract': 'progress/streets', 'edgewater-lakefront': 'progress/zoning'}   # each decision's picture (the rest show the Council chamber)
 def versus(D):   # two plans, the same questions asked of both
-    a, b = D['cols']
-    return (f'<section class="card pad"><h2>{D.get("vhead", "The two plans, side by side")}</h2><table class="pvp"><thead><tr><td></td><th scope="col">{a}</th><th scope="col">{b}</th></tr></thead><tbody>'
-            + ''.join(f'<tr><th scope="row">{t}</th><td>{x}</td><td>{y}</td></tr>' for t, x, y in D['rows']) + '</tbody></table></section>')
+    a, b = D['cols']; k = D.get('top') or len(D['rows']); tr = lambda L: ''.join(f'<tr><th scope="row">{t}</th><td>{x}</td><td>{y}</td></tr>' for t, x, y in L); hd = f'<thead><tr><td></td><th scope="col">{a}</th><th scope="col">{b}</th></tr></thead>'
+    rest = more(f'See the other {len(D["rows"]) - k}', f'<table class="pvp">{hd}<tbody>{tr(D["rows"][k:])}</tbody></table>') if D['rows'][k:] else ''
+    return (f'<section class="card pad"><h2>{D.get("vhead", "The two plans, side by side")}</h2><table class="pvp">{hd}<tbody>{tr(D["rows"][:k])}</tbody></table>{rest}</section>')
 def decision(D):
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in D['dates'] if dpast(D, iso) == past)
     sides = ''.join(f'<section class="card pad"><h2>{t}</h2><ul class="dot">' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></section>' for t, L in D['sides'])
     weigh = ''.join(f'<a class="card wy" href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'><b>{t} ›</b><span>{x}</span></a>' for t, u, x in D['weigh'])
     body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/">Progress</a> › <a href="/progress/decisions/">Decisions</a></p><h1>{D["name"]}</h1>'
             f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: {D["done"] if D.get("done") else ('<span data-until="' + D["vote"] + '"></span>') if D["vote"] else "no date set"} · checked {D["checked"]}</p></div>{pic(DART.get(D["slug"], "progress/decisions"))}</div>'
-            + tiles(D['tiles'], cols=len(D['tiles']))
+            + tiles(D['tiles'], cols=len(D['tiles'])).replace('class="strip', 'class="dts strip', 1)
             + (story.nxt(*D['promo']) if D.get('promo') else '')
             + (versus(D) if D.get('rows') else f'<div class="strip c{len(D['sides'])}">{sides}</div>')
             + card('Where it stands', '', tline(D) + (more('Every date so far', f'<ol class="dl">{li(True)}</ol>') if len([1 for x in D['dates'] if dpast(D, x[0])]) > 3 else ''))
@@ -1167,6 +1180,7 @@ def meetings():
     return [x[1:] for x in sorted(out)]
 def dmini(D, M=()):
     m = next((x for x in M if x[3] == D.get('meet')), None); D = {**D, 'card': D['card'] + (f'.<span class="nm_"><b>{m[3]}</b> meets {m[1]}, {m[2]}</span>' if m else '')}
+    if D.get('also'): t, u = D['also']; return dmini({k: v for k, v in D.items() if k != 'also'}, M).replace('<a class="card dm"', '<div class="card dm2"><a class="dm"') + f'<a class="dmx" href="{u}">{t} ›</a></div>'
     return (f'<a class="card dm{"" if D["vote"] else " nd"}" href="/progress/decisions/{D["slug"]}/">' + (f'<span class="dt"><span>{D["mon"]}</span><b>{D["d"]}</b></span>' if D["vote"] else '') + f'<span class="tx"><b>{D["name"]}</b><span>{D["card"]}{"" if "nm_" in D["card"] else "."}</span></span>{dgo(D) if D["vote"] else ""}</a>')
 def decisions_index():
     key = lambda D: D['vote'] or '9999'
@@ -1174,7 +1188,6 @@ def decisions_index():
     grid = lambda L: f'<div class="strip c{3 if len(L) % 3 == 0 or len(L) == 1 else 2}">' + ''.join(dmini(D, M) for D in L) + '</div>'
     M = meetings(); rows = ''.join(f'<li data-date="{iso}"><b>{d}</b><span>{h}</span><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{a}</span></li>' for iso, d, h, n, a, u in M[:14])
     cards = (dwide(dated[0]) if dated else '') + (f'<section class="blk"><h2>After that</h2>{grid(dated[1:])}</section>' if dated[1:] else '') + (f'<section class="blk"><h2>Waiting for a vote date</h2>{grid(wait)}' + ('<p class="fine">Agendas come out a few days before a meeting, so an item may not be on the next one.</p>' if any(D.get('meet') for D in wait) else '') + '</section>' if wait else '')
-    cards += ''.join(story.nxt(*D['promo']) for D in opn if D.get('promo') and D['vote'] >= TODAY)
     cards += (card('Coming up at City Hall', 'Anyone can watch, speak or send a comment.', more(f'Every housing, street and budget meeting ({min(14, len(M))})', f'<ul class="mtg">{rows}</ul>') + f'<p class="fine mtl"><a href="/wards/">Find your alderperson ›</a> <a href="/api/calendar.ics">Add every meeting to your calendar ›</a></p>') if rows else '')
     cards += (f'<section class="blk"><h2>Decided</h2>{grid(shut)}</section>' if shut else '')
     n = {1: 'One vote', 2: 'Two votes', 3: 'Three votes', 4: 'Four votes', 5: 'Five votes', 6: 'Six votes', 7: 'Seven votes', 8: 'Eight votes'}.get(len(opn), f'{len(opn)} votes')
@@ -1309,6 +1322,8 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .tile{padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pg .tile > b{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .pg .tile span{font-size:14px;line-height:20px;color:var(--sc-ink2)}.pg .tile b.in{color:var(--sc-ink)}
+.pg .dm2{display:flex;flex-direction:column}.pg main .dm2 > a.dm{text-decoration:none;color:inherit}.pg .dm2:hover{border-color:var(--sc-navy)}.pg .dm2 > .dm{flex:1}.pg .dm2 .dmx{display:block;border-top:1px solid var(--sc-line);padding:12px 18px;font-weight:600;font-size:15px;color:var(--sc-navy);text-decoration:none}.pg .dm2 .dmx:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.pg .strip.dts{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px}.pg .strip.dts.c4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.pg .dts .tile{padding:12px 13px;gap:3px}.pg .dts .tile > b{font-size:21px !important}.pg .dts .tile span{font-size:13.5px;line-height:1.35}}
 .pg .tile.row{flex-direction:row;align-items:center;gap:14px}.pg .tile.row > b{flex:none}
 .pg .tile.go{justify-content:space-between}.pg .tile.go b.t{display:block;font-size:15.5px;color:var(--sc-ink)}.pg .tile.go em{font-style:normal;font-weight:600;color:var(--sc-navy);white-space:nowrap}
 /* bar charts */
@@ -1358,7 +1373,12 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .mega{scroll-margin-top:calc(var(--sc-head) + 16px)}
 .pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}
 @media(min-width:960px){.pg .mega:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.pg .mega:last-child:nth-child(odd) .mtx{align-self:center}}
-.pg .mkey{margin:0 0 14px}.pg .mview{position:relative;aspect-ratio:var(--ar);background:#d9dfe4;overflow:hidden}.pg .mview > img,.pg .mview > canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.pg .mview.live > img{visibility:hidden}
+.pg .mgrid.one{grid-template-columns:minmax(0,1fr);gap:12px}.pg .mgrid.one > .mega:not(.on){display:none}.pg .mgrid .mkey{margin:0;order:2}.pg .mnav{order:1;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-size:15px;color:var(--sc-ink2)}.pg .mnav[hidden]{display:none}
+.pg .mnav button{appearance:none;border:1px solid var(--sc-line);background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px/1.2 var(--sc-font);color:var(--sc-navy);cursor:pointer;justify-self:start;max-width:100%}.pg .mnav .mfw{justify-self:end}.pg .mnav button:hover{border-color:var(--sc-navy)}
+.pg :is(.pml,.pn_) a[aria-current] b{color:var(--sc-navy)}.pg .pml a[aria-current]{background:#e6eff9;border-radius:12px;box-shadow:0 0 0 6px #e6eff9}.pg .pml li:has(a[aria-current]),.pg .pml li:has(a[aria-current]) + li{border-top-color:transparent}.pg .pmap .pn_ a[aria-current] circle{stroke:#1a1d21;stroke-width:1.1;r:3.9px}
+@media(min-width:960px){.pg .mgrid.one > .mega.on,.pg .mgrid.one > .mega.on:last-of-type{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:0}.pg .mgrid.one .mtx{padding:22px 26px}.pg .mgrid.one .mtx h2{font-size:24px}}
+@media(max-width:760px){.pg .mnav button{padding:0 13px;font-size:14.5px}}
+.pg .mkey{margin:0 0 14px}.pg .tog .sub{margin:4px 0 12px}.pg .mview{position:relative;aspect-ratio:var(--ar);background:#d9dfe4;overflow:hidden}.pg .mview > img,.pg .mview > canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.pg .mview.live > img{visibility:hidden}
 .pg .mbar{position:absolute;left:14px;bottom:12px;width:var(--mile);min-width:max-content;font-size:12.5px;font-weight:600;color:#33414d;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff}.pg .mbar i{display:block;width:100%;height:6px;border:2px solid #33414d;border-top:0;box-sizing:border-box;margin-bottom:3px;filter:drop-shadow(0 0 2px #fff)}
 .pg .mnow{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 6px rgba(20,40,70,.22);font:600 14px/1 inherit;font-family:inherit;color:var(--sc-ink);cursor:pointer;display:none}.pg .mview.live .mnow{display:block}.pg .mnow:hover{background:#fff}.pg .mnow:focus-visible{outline:3px solid var(--sc-navy);outline-offset:2px}
 .pg .mhd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pg .mhd .chip{margin:0 !important}
@@ -1391,11 +1411,12 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .blk{display:flex;flex-direction:column;gap:10px}
 .pg .dec{display:flex;gap:14px;align-items:center;padding:14px 16px}
 .pg ol.bills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.pg li.bill{padding:14px 0;border-bottom:1px solid #f1f2f4;display:flex;flex-direction:column;gap:5px}.pg li.bill[hidden]{display:none}
+.pg li.bill{border-bottom:1px solid #e8eef2}.pg li.bill[hidden]{display:none}.pg li.bill > details > summary{position:relative;display:grid;gap:5px;padding:14px 26px 12px 0;cursor:pointer}html body .pg li.bill > details > summary::before,html body.pg li.bill > details > summary::before{display:none !important}
+.pg li.bill > details > summary::after{content:"";position:absolute;right:4px;top:22px;width:9px;height:9px;box-sizing:border-box;border:solid var(--sc-navy);border-width:0 2.2px 2.2px 0;transform:rotate(45deg);transition:transform .22s}.pg li.bill > details[open] > summary::after{transform:rotate(225deg);top:27px}.pg li.bill > details > summary:hover .bt{color:var(--sc-navy)}.pg li.bill > details > :not(summary){margin-bottom:12px}@media (max-width:760px){.pg li.bill .trk{margin-right:-26px}}
 .pg .bh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.pg .bid{font-weight:700;font-size:14px;text-decoration:none;min-width:64px}
 .pg .btag{font-size:12px;font-weight:600;color:var(--sc-ink2);background:#f1f3f6;border-radius:999px;padding:2px 9px}
 .pg .bt{font-size:15.5px;font-weight:600;line-height:21px}
-.pg li.bill details summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--sc-navy)}.pg li.bill details .sub{margin-top:6px}
+
 .pg ol.bhist{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--sc-ink2);display:flex;flex-direction:column;gap:3px}.pg ol.bhist span{display:inline-block;min-width:96px;color:var(--sc-mute)}
 .pg .bfilts{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--sc-line);border-bottom:1px solid var(--sc-line);padding:12px 0;margin:4px 0 8px}
 .pg .frow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start}.pg .flab{font-size:13px;font-weight:600;color:var(--sc-mute);padding-top:8px}

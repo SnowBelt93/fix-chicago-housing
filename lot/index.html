@@ -84,6 +84,8 @@ table.nd th{font-size:12px;color:var(--sc-mute);font-weight:600}
 @keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .addr{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0}
 .sub{font-size:13px;color:var(--sc-mute);margin:2px 0 12px}
+.ans{border-radius:16px;padding:14px 16px 15px;margin:10px 0 14px;background:#eaf2fb;color:#163a66}.ans.no{background:#fdecee;color:#6e0f1c}.ans.ok{background:var(--sc-greenbg);color:#174d32}.ans b{display:block;font-size:23px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--sc-ink)}.ans span{display:block;margin-top:4px;font-size:15px;line-height:1.45}.ans span b{display:inline;font-size:inherit;letter-spacing:0}.ans a{color:inherit;text-underline-offset:2px}
+.nor{margin:0;font-size:15px}.rl .tx{appearance:none;border:0;background:none;padding:6px 0;font:600 14.5px/1.3 var(--sc-font);color:var(--sc-navy);cursor:pointer;justify-self:start;text-align:left}
 .big{background:var(--sc-chip);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .big .n{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1}
 .big .t{font-size:14.5px;color:var(--sc-ink2);margin-top:4px;line-height:1.45}
@@ -97,7 +99,7 @@ table.nd th{font-size:12px;color:var(--sc-mute);font-weight:600}
 svg.mass{width:100%;height:auto;display:block;margin:0 0 4px}
 .masskey{display:flex;gap:14px;font-size:12px;color:var(--sc-mute);margin:0 0 12px;flex-wrap:wrap}
 .masskey span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--k)}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--sc-line);border:1px solid var(--sc-line);border-radius:14px;overflow:hidden;margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:1px;background:var(--sc-line);border:1px solid var(--sc-line);border-radius:14px;overflow:hidden;margin:0 0 14px}
 .facts div{background:#fff;padding:10px 12px}
 .facts b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .facts span{font-size:12px;color:var(--sc-mute);line-height:1.35;display:block}
@@ -120,10 +122,7 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
 .empty .tryrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .empty .tryrow button{font:inherit;font-size:13px;padding:6px 11px;border-radius:14px;border:1px solid var(--sc-line2);background:#fff;cursor:pointer;color:var(--sc-ink2)}
 .empty .tryrow button:hover{background:var(--sc-seg)}
-.zkey{position:absolute;z-index:2;right:14px;top:calc(var(--sc-head) + 14px);background:#fff;border-radius:14px;box-shadow:var(--sc-shadow2);padding:10px 12px;font-size:12px;color:var(--sc-ink2);display:none}
-.zkey.show{display:block}
-.zkey div{display:flex;align-items:center;gap:7px;margin:3px 0}
-.zkey i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.zkey{position:absolute;z-index:2;right:14px;top:calc(var(--sc-head) + 14px)}.zkey[hidden]{display:none}
 .maplibregl-ctrl-bottom-right{bottom:6px}
 @media (max-width:859px){
   #map{inset:var(--sc-head) 0 0 0}
@@ -136,7 +135,7 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
   .lede{display:none}
   .panel.fresh .lede{display:block;font-size:14px}
   .sc-fan{display:none}
-  .zkey,.zkey.show{display:none}
+  .zkey{right:auto;left:10px;top:calc(var(--sc-head) + 10px)}
   .panel:not(.fresh):not(.ex) h1{display:none}
   .panel.ex .lede{display:block;font-size:14px}
   .grab{display:block;width:40px;height:5px;border-radius:3px;background:var(--sc-line2);margin:8px auto 0;border:0;padding:0}
@@ -153,7 +152,7 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
 <div id="map" aria-label="Map of Chicago lots"></div>
-<div class="zkey" id="zkey" aria-hidden="true"></div>
+<div class="zkey" id="zkey" hidden></div>
 <section class="panel fresh" id="panel">
   <button class="grab" id="grab" aria-label="Show or hide the details"></button>
   <div class="pin">
@@ -343,8 +342,11 @@ async function initMap(){
   addEventListener("blur", () => KEYS.clear());
 }
 let drawTok = 0;
+let FAMS = [], HAS = null;   // what the key has to explain: the zoning colors in view, and the picked lot
+function lotKey(){ window.scKeyBox && scKeyBox(document.getElementById("zkey"), [HAS && ["h", "This lot"], HAS && ["dot", "#e4002b", "The spot you picked"], HAS && HAS.line && ["dash", "#1d4580", "Edge of the lot"], HAS && HAS.now && ["box", "#7d8791", "Building there now"], HAS && HAS.env && ["box", "#a3bbda", "Biggest building allowed"],
+  FAMS.length && ["h", "Zoning"], ...FAMS.map(k => ["box", k[1], k[2]]), map.getZoom() >= 15 && ["box edge", "#dfe2e6", "Other buildings"]]); }
 async function drawZones(){
-  if (map.getZoom() < 14){ document.getElementById("zkey").classList.remove("show"); return; }
+  if (map.getZoom() < 14){ document.getElementById("zkey").hidden = true; return; }
   const b = map.getBounds(), tok = ++drawTok, list = [];
   const [ix0, iy0] = tkey(b.getWest(), b.getSouth()), [ix1, iy1] = tkey(b.getEast(), b.getNorth());
   if ((ix1 - ix0 + 1) * (iy1 - iy0 + 1) > 16) return;
@@ -361,8 +363,7 @@ async function drawZones(){
   map.getSource("zones").setData({type:"FeatureCollection", features:zf});
   map.getSource("blds").setData({type:"FeatureCollection", features:bf});
   const key = document.getElementById("zkey"), KEYS = [["RS", "#cfe3f1", "Houses (RS)"], ["RT", "#9fcbe8", "Flats and townhouses (RT)"], ["RM", "#5ea2d4", "Apartments (RM)"], ["B", "#b48fd1", "Shops + homes (B, C)"], ["D", "#2b5da0", "Downtown (D)"], ["PD", "#e0a24a", "Planned development"], ["M", "#9aa3ad", "No homes allowed"], ["P", "#8cc084", "Parks"]];
-  key.innerHTML = "<b>Zoning</b>" + KEYS.filter(k => fams.has(k[0])).map(k => `<div><i style="background:${k[1]}"></i>${k[2]}</div>`).join("");
-  key.classList.toggle("show", fams.size > 0);
+  FAMS = KEYS.filter(k => fams.has(k[0])); lotKey();
 }
 function famKey(zc){ const i = zoneInfo(zc); if (i.fam === "R") return i.z.slice(0, 2); if (i.fam === "C") return i.nohomes ? "M" : "B"; return i.fam === "?" ? "M" : i.fam; }
 
@@ -406,19 +407,19 @@ function show(T, k, fly){
   else map.jumpTo({center:[lon, lat], zoom:17.6, ...tilt, padding:padFor()});
   if (!ex) try { history.replaceState(null, "", "#" + lon.toFixed(5) + "," + lat.toFixed(5)); } catch (e){}
   $("panel").classList.remove("fresh", "min"); $("hint").textContent = "";
-  // verdict
-  let verdict = "";
-  if (I.pd) verdict = `<div class="verdict room">This lot is inside <b>${zc}</b>, a planned development. The City Council approved a custom plan for this site, and that ordinance (not the usual district rules) sets what can be built. <a href="https://chicityclerkelms.chicago.gov/Search/Legislation?keywords=${encodeURIComponent(zc.replace(/\s+/g, " ").replace("PD ", "Planned Development No. "))}" target="_blank" rel="noopener">Look it up</a>.</div>`;
-  else if (I.nohomes) verdict = `<div class="verdict no">Homes aren’t allowed in <b>${I.z}</b> at all. Building any would take a zoning change.</div>`;
-  else if (lotEst && (B[1] || 1) >= 5) verdict = `<div class="verdict room">We don’t have this lot’s real size, and for a building this tall an estimate isn’t good enough to say whether it could be built today. ${I.mla ? `The rule here is one home per ${fmt(I.mla)} sq ft of lot.` : ""}</div>`;
-  else if (!lotKnown) verdict = `<div class="verdict room">We don’t have this lot’s size, so the count above is for a standard 3,125 sq ft lot. ${I.mla ? `The rule here is one home per ${fmt(I.mla)} sq ft of lot.` : ""}</div>`;
-  else if (now !== null && now > allowed && now >= 2) verdict = `<div class="verdict no"><b>This building ${lotEst ? "probably couldn’t" : "couldn’t"} be built today.</b> It has ${now} homes; today’s zoning allows ${allowed} on a lot this size${lotEst ? " (lot size estimated)" : ""}.${I.z === "RS-3" && now === 2 ? " (A two-flat can still be allowed in RS-3 if most of the block already has them.)" : ""}</div>`;
-  else if (now !== null && allowed > now) verdict = `<div class="verdict room">Today’s rules allow <b>${allowed - now} more ${allowed - now === 1 ? "home" : "homes"}</b> here than there are now.</div>`;
-  else if (now !== null) verdict = `<div class="verdict ok">The building fits today’s rules: ${now} ${now === 1 ? "home" : "homes"}, and ${allowed} allowed.</div>`;
+  // the answer: how many homes the rules allow, how many are there now, and what that means
+  const HM = n => `${fmt(n)} ${n === 1 ? "home" : "homes"}`, there = now === null ? "" : now === 0 ? " None there now." : ` ${fmt(now)} there now.`;
+  let head = `${I.downtown ? "About " : ""}${HM(allowed)} allowed.${there}`, mood = "room", why = "";
+  const rule = I.mla ? ` The rule here is one home for every ${fmt(I.mla)} sq ft of lot.` : "", extra = `${I.upstairs ? " Homes go above a ground-floor shop." : ""}${I.downtown ? " That’s estimated from the floor area allowed." : ""}`;
+  if (I.pd){ head = "This site has its own custom plan."; why = `The City Council approved <b>${zc}</b> for it, and that ordinance sets what can be built. <a href="https://chicityclerkelms.chicago.gov/Search/Legislation?keywords=${encodeURIComponent(zc.replace(/\s+/g, " ").replace("PD ", "Planned Development No. "))}" target="_blank" rel="noopener">Look it up</a>`; }
+  else if (I.nohomes){ head = "No homes allowed."; mood = "no"; why = "Building any would take a zoning change."; }
+  else if (lotEst && (B[1] || 1) >= 5) why = `We don’t have this lot’s real size, so for a building this tall that’s only a guess.${rule}`;
+  else if (!lotKnown){ head = `${HM(allowed)} allowed on a standard lot.${there}`; why = `We don’t have this lot’s size, so this is for 3,125 sq ft.${rule}`; }
+  else if (now !== null && now > allowed && now >= 2){ mood = "no"; why = `This building ${lotEst ? "probably couldn’t" : "couldn’t"} be built today.${lotEst ? " Its lot size is an estimate." : ""}${I.z === "RS-3" && now === 2 ? " A two-flat can still be allowed here if most of the block already has them." : ""}`; }
+  else if (now !== null && allowed > now) why = `Today’s rules leave room for ${allowed - now === 1 ? "one more" : fmt(allowed - now) + " more"}.`;
+  else if (now !== null){ mood = "ok"; why = "The building fits today’s rules."; }
+  why += extra;
   const addrTxt = addr ? title(addr) : "Lot at " + lat.toFixed(5) + ", " + lon.toFixed(5);
-  const bigN = I.pd ? "PD" : I.nohomes ? "0" : (I.downtown ? "≈" : "") + fmt(allowed);
-  const bigT = I.nohomes ? "homes allowed here" :
-    `${allowed === 1 ? "home" : "homes"} allowed on this lot by today’s zoning${I.res && allowed === 1 && Math.floor(lot / I.mla) < 1 ? " (any existing lot can hold one house)" : ""}${I.upstairs ? ", above a ground-floor shop" : ""}${I.downtown ? ", estimated from its floor area" : ""}.`;
   const coach = coachText(I);
   const opts = [];
   if (UI && !I.pd) opts.push(`<div class="opt up"><div class="on">Rezone to ${up}</div><div class="od">${UI.name}</div><div class="oh">${fmt(upHomes)}<small>homes</small></div></div>`);
@@ -431,23 +432,22 @@ function show(T, k, fly){
   draw3d(T, B, stories, I, lot, lon, lat);
   $("out").innerHTML = `<div class="res">
     <div class="ponly"><b>Shape Chicago · What can I build on my lot?</b> Printed ${new Date().toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"})} · ${esc(location.origin + "/lot/" + location.hash)} · Not affiliated with the City of Chicago. A quick check, not legal advice.</div>
-    ${ex ? `<div class="exl"><b>An example. Type your address above, or see:</b><div class="chips">${tries.map((t, i) => t[0] === ex ? "" : `<button type="button" class="chip" data-ex="${i}">${t[0]}</button>`).join("")}</div></div>` : ""}
     <p class="addr">${esc(addrTxt)}</p>
-    <p class="sub">${ward ? "Ward " + ward + " · " : ""}${esc(clsName(cls))}</p>
+    <p class="sub">${ex ? "An example. " : ""}${ward ? "Ward " + ward + " · " : ""}${esc(clsName(cls))}</p>
+    <div class="ans ${mood}"><b>${head}</b>${why ? `<span>${why.trim()}</span>` : ""}</div>
     <div class="ltabs sc-seg" role="tablist" aria-label="About this lot"><button type="button" role="tab" data-s="over">Overview</button><button type="button" role="tab" data-s="build">Build</button><button type="button" role="tab" data-s="price">Prices</button><button type="button" role="tab" data-s="biz">Shops</button><button type="button" role="tab" data-s="next">Next</button></div>
     <section id="sOver" class="sec" data-t="over">
     ${zc ? `<div class="zchip"><i style="background:${famColor(zc)};color:${inkOn(famColor(zc))}">${esc(zc)}</i>${esc(I.name)}</div>` : ""}
-    ${I.pd ? "" : `<div class="big"><div class="n">${bigN}</div><div class="t">${bigT}</div></div>`}
-    ${verdict}
     ${floorsOK ? `<div class="masskey"><span style="--k:#9aa3ad">Building now</span><span style="--k:rgba(43,93,160,.45)">Biggest the rules allow: ${floorsOK} ${floorsOK === 1 ? "story" : "stories"}</span></div>` : ""}
     <div class="facts">
       <div><b>${fmt(lot)} sq ft</b><span>Lot${lotKnown && !lotEst ? "" : lotEst ? " (estimated)" : " (assumed)"}</span></div>
-      <div><b>${now === null ? "–" : fmt(now)}</b><span>${now === null ? "Homes now: not listed" : "Homes there now"}</span></div>
+      ${now === null ? `<div><b>–</b><span>Homes now: not listed</span></div>` : ""}
       ${I.pd || I.nohomes ? "" : `<div><b>${I.h ? I.h + " ft" : "No limit"}</b><span>Height limit</span></div>`}
       ${yr ? `<div><b>${yr}</b><span>Built</span></div>` : ""}
     </div>
     </section>
     <section id="sRules" class="sec" data-t="over"><h2>Rules that apply here</h2><div class="rl" id="rules"><p class="how">Checking…</p></div></section>
+    ${ex ? `<section class="sec exl" data-t="over"><b>See another example</b><div class="chips">${tries.map((t, i) => t[0] === ex ? "" : `<button type="button" class="chip" data-ex="${i}">${t[0]}</button>`).join("")}</div></section>` : ""}
     <section id="sBuild" class="sec" data-t="build"><h2>Build more homes here</h2>
       <div class="cards2">
         <div class="c2"><b>${I.pd ? "Set by the planned development" : I.nohomes ? "No homes allowed" : now !== null && allowed > now ? `Room for ${allowed - now} more ${allowed - now === 1 ? "home" : "homes"}` : "No extra homes under today’s rules"}</b><span>${I.pd || I.nohomes || !(now !== null && allowed > now) ? "Needs a zoning change." : "No zoning change needed."}</span></div>
@@ -555,8 +555,8 @@ async function rules(lon, lat, pts){
   if (F.fl) out.push(`<div class="c2"><b>In a FEMA flood zone (${esc(F.fl[0][1])})</b><span>Federally backed mortgages here require flood insurance, and new buildings and big additions must meet the city’s flood rules. Check the official map before you buy or build.${src("fl")}</span></div>`);
   if (F.oz) out.push(`<div class="c2"><b>In a federal Opportunity Zone</b><span>Census tract ${esc(F.oz[0][1].slice(5))}. Investors who put capital gains into new building or major rehab here can cut their federal taxes. This is the 2018 map: new zones take effect Jan. 1, 2027, and the current ones end after 2028.${src("oz")}</span></div>`);
   if (F.ssa) out.push(`<div class="c2"><b>In Special Service Area #${esc(F.ssa[0][1])}${F.ssa[0][0] ? " (" + esc(F.ssa[0][0]) + ")" : ""}</b><span>Property owners here pay a small extra property tax that funds local services such as street cleaning, safety programs and events.${src("ssa")}</span></div>`);
-  box.innerHTML = (out.length ? out.join("") : `<div class="c2"><b>No special rules found</b><span>Not a Chicago Landmark or in a landmark district, not rated in the historic survey, not on the National Register, and not in a flood zone, Opportunity Zone or Special Service Area.</span></div>`)
-    + `<p class="how" style="margin-top:6px">Checked against city, federal and FEMA maps. A quick check, not a title search: easements, deed limits and pending landmark nominations aren’t included.</p>`;
+  box.innerHTML = (out.length ? out.join("") : `<p class="nor">No special rules found.</p>`) + `<button type="button" class="tx" id="rAbout">What we checked</button>`;
+  $("rAbout").onclick = () => scInfo("What we checked", "<p>Chicago Landmarks and landmark districts, the city’s historic survey, the National Register, FEMA flood zones, federal Opportunity Zones and Special Service Areas.</p><p>It’s a quick check of public maps, not a title search. Easements, deed limits and pending landmark nominations aren’t in it.</p>");
 }
 // "What sells nearby": medians only (tools/lot/prep_sales.py), never a single sale or address
 let SALES = null;
@@ -652,6 +652,7 @@ function draw3d(T, B, stories, I, lot, lon, lat){
     map.getSource("lotline").setData({type:"FeatureCollection", features:[feat(rect(E.W * ft, E.D * ft, 0))]});
   }
   map.getSource("nowB").setData(B ? {type:"FeatureCollection", features:[feat(ringLL(T, B[4]), {h: Math.max(1, stories || 1) * 3.4})]} : empty);
+  const plain = !(I.pd || I.nohomes || I.unknown); HAS = {line:plain, env:plain, now:!!B}; lotKey();
 }
 /* ---------- address search: street names, then house numbers (tools/prep_lots.py) ---------- */
 let STREETS = null, SHARDS = new Map();
