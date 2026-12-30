@@ -984,7 +984,7 @@ def springfield():
         hist = ''.join(f'<li><span>{day(d, True) if d else ""}</span> {esc(c)}: {esc(act(a))}</li>' for d, c, a in b['hist'])
         return (f'<li class="bill" data-tp="{" ".join(b["tp"])}" data-st="{b["st"]}"><details><summary><div class="bh"><span class="bid">{b["id"][:2]} {b["id"][2:]}</span>'
                 f'{tags}</div><b class="bt">{esc(name)}</b>{track(b)}</summary>'
-                f'<p class="sub" translate="no" lang="en">{esc(syn_clean(b["syn"]))}{"…" if len(b["syn"]) >= 900 else ""}</p><p class="fine" translate="no" lang="en">Sponsor: {b["bych"]} {esc(b["by"])} · last action {when}: {esc(act(last[2]))}{" · rewritten by an amendment" if b.get("rewritten") else ""}</p>' + (f'<ol class="bhist" translate="no" lang="en">{hist}</ol>' if hist else '') + f'<p class="fine"><a href="{b["url"]}" target="_blank" rel="noopener">Read it at the legislature’s site ›</a></p></details></li>')
+                f'<p class="sub" translate="no" lang="en">{esc(syn_clean(b["syn"]))}{"…" if len(b["syn"]) >= 900 else ""}</p>{hubs.tryit(tryit.num(BILLS[b["id"]])) if b["id"] in BILLS else ""}<p class="fine" translate="no" lang="en">Sponsor: {b["bych"]} {esc(b["by"])} · last action {when}: {esc(act(last[2]))}{" · rewritten by an amendment" if b.get("rewritten") else ""}</p>' + (f'<ol class="bhist" translate="no" lang="en">{hist}</ol>' if hist else '') + f'<p class="fine"><a href="{b["url"]}" target="_blank" rel="noopener">Read it at the legislature’s site ›</a></p></details></li>')
     order = sorted(L, key=lambda b: (-(b['id'] in WATCH), -b['st'], -int((b['last'][0] or '0').replace('-', ''))))
     STAGES = (('0', 'Any stage'), ('3', 'Passed a chamber or more'), ('6', 'Became law'))
     cnt = {k: sum(1 for b in L if k in b["tp"]) for k in TOPIC}
@@ -1153,6 +1153,11 @@ def versus(D):   # two plans, the same questions asked of both
     a, b = D['cols']; k = D.get('top') or len(D['rows']); tr = lambda L: ''.join(f'<tr><th scope="row">{t}</th><td>{x}</td><td>{y}</td></tr>' for t, x, y in L); hd = f'<thead><tr><td></td><th scope="col">{a}</th><th scope="col">{b}</th></tr></thead>'
     rest = more(f'See the other {len(D["rows"]) - k}', f'<table class="pvp">{hd}<tbody>{tr(D["rows"][k:])}</tbody></table>') if D['rows'][k:] else ''
     return (f'<section class="card pad"><h2>{D.get("vhead", "The two plans, side by side")}</h2><table class="pvp">{hd}<tbody>{tr(D["rows"][:k])}</tbody></table>{rest}</section>')
+TRYIT = {'bears-stadium': 'b-all', 'state-housing-bill': 'h-build'}      # an open decision one of our tools can put a number on
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'news')); import tryit
+for D in DECISIONS:
+    if D['slug'] in TRYIT: D['try'] = tryit.num(TRYIT[D['slug']])
+BILLS = {'HB5626': 'h-build', 'SB4071': 'h-adu', 'HB1813': 'h-adu', 'HB881': 'b-all'}
 def decision(D):
     if D.get('moved'): return MOVED.replace('Homes added', D['name']).replace('/progress/homes/#lost', D['moved']).replace('/progress/homes/', D['moved'])
     li = lambda past: ''.join(f'<li data-date="{iso}"><span class="when">{d}</span><span class="what">{t}</span><span class="st"></span></li>' for iso, d, t in D['dates'] if dpast(D, iso) == past)
@@ -1161,6 +1166,7 @@ def decision(D):
     body = (f'<div class="top sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/progress/decisions/">What’s next</a></p><h1>{D["name"]}</h1>'
             f'<p class="sc-lede">{D["h1"]}</p><p class="sc-updated">{D["what"]}: {D["done"] if D.get("done") else ('<span data-until="' + D["vote"] + '"></span>') if D["vote"] else "no date set"} · checked {D["checked"]}</p></div>{pic(DART.get(D["slug"], "progress/decisions"))}</div>'
             + tiles(D['tiles'], cols=len(D['tiles'])).replace('class="strip', 'class="dts strip', 1)
+            + (hubs.tryit(D['try']) if D.get('try') else '')
             + (story.nxt(*D['promo']) if D.get('promo') else '')
             + (versus(D) if D.get('rows') else f'<div class="strip c{len(D['sides'])}">{sides}</div>')
             + card('Where it stands', '', tline(D) + (more('Every date so far', f'<ol class="dl">{li(True)}</ol>') if len([1 for x in D['dates'] if dpast(D, x[0])]) > 3 else ''))
@@ -1192,13 +1198,28 @@ def whats_next():
     wait = [(D['name'], u(D), 'Waiting' if D['vote'] else 'No date set') for D in opn if not D['vote'] or D['vote'] < TODAY]; done = [(D['name'], u(D), D['done']) for D in sorted([D for D in DECISIONS if not dopen(D) and D.get('done')], key=lambda D: D['vote'], reverse=True)]
     return hubs.next_page(E, wait, done, spr_card()[0]), E
 def home_next(E):
-    """The next three dates inside index.html (between <!--next--> markers), so they show before any script runs. The page swaps in progress/data/next.json, which the daily job keeps current; that job can't commit index.html.
-    The budget tool's "what's next" card reads dates.json."""
+    """The budget tool's "what's next" card reads dates.json."""
     L = sorted([dict(d=D['vote'], n=D['name'], c=D['card'], u=D.get('go') or f'/progress/decisions/{D["slug"]}/', p=f'/progress/decisions/{D["slug"]}/') for D in DECISIONS if not D.get('done') and D['vote']], key=lambda x: x['d'])
     with open(os.path.join(ROOT, 'progress', 'data', 'dates.json'), 'w', encoding='utf-8') as fh: json.dump(L, fh, ensure_ascii=False, separators=(',', ':'))
-    if os.environ.get('GITHUB_ACTIONS'): return
-    p = os.path.join(ROOT, 'index.html'); h = open(p, encoding='utf-8').read(); a, b = '<!--next-->', '<!--/next-->'
-    if a in h: open(p, 'w', encoding='utf-8').write(h[:h.index(a) + len(a)] + hubs.evs(E[:3], months=False) + h[h.index(b):])
+
+def home_data(E, A):
+    """progress/data/home.json: each subject's number, the newest thing in our own records and its coming dates, for the cards on the home page (shape/today.js). The news side is news/data/top.json."""
+    import datetime as dt, polls
+    nx = lambda rx, no=None: [[x['d'], x['n'], x['u'], x.get('t') or 0] for x in E if re.search(rx, x['n'] + ' ' + x['l'], re.I) and not (no and re.search(no, x['n'], re.I))][:6]
+    y = lambda n, l, b, u: dict(n=n, l=l, b=b, u=u)
+    end = T['through']; wk = (dt.date.fromisoformat(end) - dt.timedelta(7)).isoformat(); new = [p for p, w in zip(T['points'], T['where']) if wk < w[1] <= end]
+    Z = {}; [Z.setdefault(z['d'], []).append(z['a']) for w in json.load(open(os.path.join(ROOT, 'wards', 'data', 'wards.json'), encoding='utf-8'))['wards'] for z in w['z']]; zd = max(Z)
+    own = [[end, f'{f(len(new))} new building{"s" if len(new) != 1 else ""} permitted, with {f(sum(p[2] for p in new))} homes', 'City permits, one week', '/tracker/']] if new else []
+    if zd >= end: own.insert(0, [zd, f'City Council approves {len(Z[zd])} zoning changes', 'City Council vote', '/progress/zoning/'])
+    P0 = polls.P[-1]; m = re.match(r'([A-Z][a-z]+\.?) (\d+)(?:[–-](?:([A-Z][a-z]+\.?) )?(\d+))?, (\d{4})', P0['when']); pd = f'{m[5]}-{hubs.MON.index(m[3] or m[1]):02d}-{int(m[4] or m[2]):02d}'
+    S = [dict(k='budget', t='City budget', u='/2027-budget/', i='icons/b_civic', y=y(f'${json.load(open(os.path.join(ROOT, "tools", "news", "facts.json")))["gap"]}M', 'short in the 2028 budget, by our estimate', 'Close the gap', '/budget/'), own=[['2026-12-29', 'City Council passes the 2027 budget, 27–23', 'See what changed', '/2027-budget/']], next=nx(r'budget|\btax\b|\bfees?\b|finance committee|pouches|empty lot|tickets')),
+         dict(k='housing', t='Housing', u='/progress/housing/', i='progress/homes', y=y(f(ytd['homes']), f'homes permitted in {ytd["year"]}. The city needs {f(goal_["close"])} a year.', 'Change the zoning', '/housing/'), own=own, next=nx(r'housing|zoning|plan commission')),
+         dict(k='transit', t='Transit and streets', u='/progress/around/', i='progress/transit', y=y(re.search(r'\d+%', A['transit'][2])[0], 'of the CTA’s 2019 riders are back', 'Draw a new line', '/transit/'), next=nx(r'traffic committee|transit|\bCTA\b|\bNITA\b', 'tax')),
+         dict(k='bears', t='Bears stadium', u='/progress/decisions/bears-stadium/', i='icons/stadium', y=y(f'{len(json.load(open(os.path.join(ROOT, "bears", "data", "sites.json"), encoding="utf-8"))["sites"])} sites', 'compared on trains, traffic, parking and hotels', 'Compare the sites', '/bears/'), next=nx(r'bears|stadium')),
+         dict(k='race', t='Race for mayor', u='/mayor/', i='icons/m_vote', y=None, own=[[pd, 'New poll of the race for mayor', P0['by'].split(',')[0], '/mayor/#polls', ', '.join(f'{k.title()} {v:.0f}%' for k, v in sorted(P0['r'].items(), key=lambda x: -x[1])[:3]) + f'. Another {P0["un"]:.0f}% aren’t sure.']], next=nx(r'voting|debate|forum|election day|runoff|voter registration')),
+         dict(k='state', t='Springfield', u='/progress/springfield/', i='progress/springfield', y=y(f'{spr_card()[0]} bills', 'on Chicago housing, transit, taxes and pensions', 'See the bills', '/progress/springfield/'), next=[[x['d'], x['n'], x['u'], x.get('t') or 0] for x in E if x['k'] == 's'][:4])]
+    with open(os.path.join(ROOT, 'progress', 'data', 'home.json'), 'w', encoding='utf-8') as fh: json.dump(dict(subjects=S), fh, ensure_ascii=False, separators=(',', ':'))
+    if not os.environ.get('GITHUB_ACTIONS'): hubs.home_cards()
 
 # ---------------------------------------------------------------- overview
 def answers():
@@ -1532,7 +1553,7 @@ document.querySelectorAll("[data-code]").forEach(b => b.addEventListener("click"
 def main():
     nxt, E = whats_next(); home_next(E)
     pages = {'decisions': nxt, **{'decisions/' + D['slug']: decision(D) for D in DECISIONS}, 'homes': homes(), 'zoning': zoning(), 'room': MOVED_ROOM, 'lost': MOVED, 'affordable': affordable(), 'rents': rents(), 'transit': transit(), 'streets': streets(), 'projects': projects(), 'capital': capital(), 'springfield': springfield()}
-    A = answers(); pages[''] = hubs.data_hub(A, UPDATED); pages.update({k: hubs.group(k, A, UPDATED) for k in hubs.GROUPS})
+    A = answers(); home_data(E, A); pages[''] = hubs.data_hub(A, UPDATED); pages.update({k: hubs.group(k, A, UPDATED) for k in hubs.GROUPS})
     for slug, html in pages.items():
         d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(html)

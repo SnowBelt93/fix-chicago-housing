@@ -129,3 +129,7 @@ window.scKeyBox = (el, rows) => {
     b.style.maxHeight = Math.max(96, y - t0 - 18) + "px"; };
   if (!d._f){ d._f = 1; d.addEventListener("toggle", fit); addEventListener("resize", fit); el._fit = fit; } fit();
 };
+/* a story on another page opened this tool at one option, such as /budget/?try=head. Read here because the tools start before shape.js does. */
+window.scTryQ = (new URLSearchParams(location.search).get("try") || "").match(/^[\w:,+-]{1,60}$/) ? new URLSearchParams(location.search).get("try").split(",").map(x => x.split(":")) : null;
+/* our own number beside a story, with the tool behind it (tools/news/tryit.py chooses it). seen = a Set, so a list shows each general one once */
+window.scTry = (y, seen) => { if (!y || seen && y.k !== "lot" && seen.has(y.k)) return ""; if (seen) seen.add(y.k); const e = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); return `<a class="sc-try" href="${e(y.u)}"><b>${e(y.n)}</b><span>${e(y.l)}</span><em>${e(y.b)}</em></a>`; };

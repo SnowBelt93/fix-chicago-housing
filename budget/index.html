@@ -1201,7 +1201,12 @@ L.forEach(l => st[l.id] = startOf(l));
 $("histSeg").querySelectorAll("button").forEach(b => b.onclick = () => { histMode = b.dataset.k; $("histSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); renderHist(); });
 $("srcs").innerHTML = `Numbers are millions of dollars for the Corporate Fund. The city hasn’t published 2028 estimates for most options, so amounts are the latest ones it or its consultants gave, mostly for 2027. Sources: ${src("forecast", "release", "data", "tf", "bga", "ipi", "budgit", "treas", "cf")}. Past budgets are what the City Council passed (Budget Ordinance data); pensions before 2024 are the city’s own historic contribution figures. “Today’s dollars” uses the U.S. consumer price index (BLS CPI-U). Position counts spread a change evenly over a department: the share of its Corporate Fund money that pays people, divided by its average 2027 salary (an assumption; benefits aren’t counted). Task force figures are its 2025 estimates for 2026. Department budgets are the Mayor’s October 2026 proposal until the city posts the final ones. This is a teaching tool, not the city’s budget model: the options interact in ways it doesn’t capture.`;
 load(); renderSaves(); renderStart();
-fetch("data/budget.json").then(r => r.json()).then(d => { DATA = d; renderWhere(); renderHist(); renderCmp(); update(); });
+/* opened from a story (/budget/?try=head, or ?try=amuse:1 for one choice of several): set that option on top of the reader's own plan and show it */
+function tryIt(){ const q = window.scTryQ; if (!q || CAMP) return; let l = null;
+  for (const [id, v] of q){ const x = L.find(y => y.id === id && !y.gone); if (!x) continue; l = x; if (x.type === "sw") st[id] = v === "0" ? 0 : 1; else if (x.type === "opts"){ openL.add(id); if (v !== undefined && x.opts[+v]) st[id] = +v; } else if (x.type === "range" && isFinite(+v) && v !== undefined) st[id] = Math.min(x.max, Math.max(x.min, +v)); }
+  window.scTryQ = null; history.replaceState(null, "", location.pathname + location.hash); if (!l) return; tab = l.g; OPENG.add(l.g + "|" + l.sub); update();
+  const go = () => { const e = $("levers").querySelector(`[data-id="${l.id}"]`); if (e){ e.scrollIntoView({block:"center"}); scFlash(e); } }; document.readyState === "complete" ? setTimeout(go, 120) : addEventListener("load", () => setTimeout(go, 120)); }
+fetch("data/budget.json").then(r => r.json()).then(d => { DATA = d; renderWhere(); renderHist(); renderCmp(); update(); tryIt(); });
 update();
 if (CAMP) document.write('<script src="/campaign/plan.js"><\/script><script src="/campaign/form.js"><\/script>');
 </script>

@@ -793,3 +793,8 @@ dialog.sc-menu .sc-menu-g small{font-size:14px;line-height:1.35;color:var(--sc-m
 dialog.sc-menu .sc-menu-g a[aria-current="page"] :is(b,small){color:#fff}
 html body footer.sc-foot .sc-fph{display:none !important}
 @media (max-width:640px){ html body footer.sc-foot .sc-fph{display:flex !important;margin:0 0 2px !important} }
+/* OUR NUMBER BESIDE A STORY, a decision or a bill, with the tool behind it (shape/guard.js scTry, tools/site/hubs.py tryit) */
+html body a.sc-try{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;box-sizing:border-box;margin:10px 0 0;padding:9px 14px;border-radius:12px;background:var(--sc-chip);color:var(--sc-ink);text-decoration:none;font-size:14.5px;line-height:1.36}
+a.sc-try b{font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}a.sc-try span{color:var(--sc-ink2);font-weight:400;text-wrap:pretty}a.sc-try em{font-style:normal;font-weight:600;color:#1d4580;white-space:nowrap}
+@media (hover:hover){a.sc-try:hover em{text-decoration:underline;text-underline-offset:3px}}
+@media (max-width:560px){html body a.sc-try{grid-template-columns:auto minmax(0,1fr)}a.sc-try em{grid-column:1/-1}}

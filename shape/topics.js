@@ -25,7 +25,8 @@
     const w = +el.dataset.ward, k = el.dataset.news, t = T[k] || T.budget;
     const [h, all, url, f] = w ? ["News in Ward " + w, "", "", i => (i.w || []).includes(w) && i.w.length <= 6] : t;
     const L = pick(await load(), f, +el.dataset.n || 4); el.hidden = !L.length; if (!L.length) return;
-    el.innerHTML = `<h2>${esc(el.dataset.h || h)}</h2><ul class="h-nw">${L.map(i => `<li><a href="${esc(i.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(i.t.replace(/\s*\|\s*(LIVE|Opinion|Video)$/i, ""))}</a><span><span translate="no">${esc(i.s)}</span>, ${esc(day(i.d))}</span></li>`).join("")}</ul>${url ? `<div class="h-go"><a class="sc-btn" href="${url}">${all}</a></div>` : ""}`;
+    const y = (L.find(i => i.y && !["gap", "b-all", "lot"].includes(i.y.k)) || {}).y;   // one number a card, and only when a story is about something our tools can test
+    el.innerHTML = `<h2>${esc(el.dataset.h || h)}</h2><ul class="h-nw">${L.map(i => `<li><a href="${esc(i.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(i.t.replace(/\s*\|\s*(LIVE|Opinion|Video)$/i, ""))}</a><span><span translate="no">${esc(i.s)}</span>, ${esc(day(i.d))}</span>${y && i.y === y ? scTry(y) : ""}</li>`).join("")}</ul>${url ? `<div class="h-go"><a class="sc-btn" href="${url}">${all}</a></div>` : ""}`;
   }
   window.scNews = r => (r || document).querySelectorAll("[data-news]").forEach(fill);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => scNews()) : scNews();

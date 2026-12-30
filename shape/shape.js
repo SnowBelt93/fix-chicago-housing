@@ -212,7 +212,9 @@ window.scInfo = function(title, html){
 
 /* A short first-visit intro for each tool: scIntro("budget", {title, body, art, go}) shows once per browser
    (localStorage sc-intro-<key>); scIntro(key, opts, true) shows it again (e.g. from an "About" link). */
+window.scFlash = e => { if (e.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) e.animate([{boxShadow:"0 0 0 0 rgba(43,93,160,0)"}, {boxShadow:"0 0 0 4px rgba(43,93,160,.55)", offset:.2}, {boxShadow:"0 0 0 4px rgba(43,93,160,.55)", offset:.7}, {boxShadow:"0 0 0 0 rgba(43,93,160,0)"}], {duration:2200}); };
 window.scIntro = function(key, o, force){
+  if (window.scTryQ && !force) return;
   let seen = false; try { seen = localStorage.getItem("sc-intro-" + key) === "1"; } catch (e){}
   if (seen && !force) return;
   const d = document.createElement("dialog"); d.className = "sc-info sc-intro";

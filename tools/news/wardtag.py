@@ -132,6 +132,9 @@ if __name__ == "__main__":
     path = P("news", "data", "news.json")
     N = json.load(open(path))
     for it in N["items"]: tag(it)
+    try:   # our own number beside a story, and the newest stories on each subject for the home page
+        import tryit; tryit.run(N)
+    except Exception as e: print("tryit:", e, file=sys.stderr)
     json.dump(N, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     n = sum(1 for it in N["items"] if it.get("w"))
     print(f"tagged {n} of {len(N['items'])} stories with wards", file=sys.stderr)

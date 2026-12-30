@@ -53,6 +53,7 @@ def top(h, lede, art='', trail=None, updated=''):
 def q(i, name, line, url): return f'<a class="h-q" href="{url}">{img(i)}<span><b>{name}</b><span>{line}</span></span><i aria-hidden="true">›</i></a>'
 def qg(*L): return '<div class="h-qg">' + ''.join(q(*x) for x in L) + '</div>'
 def card(h, body, extra=''): return f'<section class="h-card"{extra}><h2>{h}</h2>{body}</section>'
+def tryit(y): return f'<a class="sc-try" href="{y["u"]}"><b>{y["n"]}</b><span>{y["l"]}</span><em>{y["b"]}</em></a>'      # our number and the tool behind it (tools/news/tryit.py); shape/guard.js scTry() writes the same
 def news(k, **d): return f'<section class="h-card" data-news="{k}"' + ''.join(f' data-{a}="{b}"' for a, b in d.items()) + ' hidden></section>'
 def art(slug): return f'/shape/art/progress/{slug}.webp'
 
@@ -181,7 +182,7 @@ def next_events(decisions, meetings, debates):
     fx = {e['d'] for e in E if e['k'] == 'e'}
     for D in decisions:
         if D['vote'] in fx: continue
-        E.append(dict(d=D['vote'], k=D.get('kind', 'h'), n=D.get('cal') or D['name'], l=D.get('calx') or D['card'].rstrip('.') + '.', x=D['h1'], u=f'/progress/decisions/{D["slug"]}/', c='How it gets decided'))
+        E.append(dict(d=D['vote'], k=D.get('kind', 'h'), n=D.get('cal') or D['name'], l=D.get('calx') or D['card'].rstrip('.') + '.', x=D['h1'], u=f'/progress/decisions/{D["slug"]}/', c='How it gets decided', y=D.get('try')))
     for iso, d, h, n, a, u, due, ts in meetings: E.append(dict(d=iso, t=ts, k='h', n='City Council meeting' if 'full City Council' in n else n, l=f'{h[:1].upper() + h[1:]}, City Hall. {a}.', x=(f'Written comments are due {due}. ' if due else '') + 'Open to the public, in person and online.', u=u, c='Agenda and how to comment', m=1))
     for x, src in debates: E.append(dict(d=x['day'], k='e', n=x['n'], l=f'{x["t"].rstrip(".")}. {x["see"].rstrip(".")}.', x=f'{x["who"].rstrip(".")}. {x["at"].rstrip(".")}.', u=src[1], c=src[0]))
     return sorted(E, key=lambda e: (e['d'], e['k'] != 'e'))
@@ -191,7 +192,7 @@ def evs(E, months=True):
         y, mo, d = e['d'].split('-'); mo = int(mo); name, cl = KIND[e['k']]
         if months and mo != m: out.append(f'<h3 class="h-mon" data-m="{y}-{mo:02d}">{FULL[mo]}</h3>')
         m = mo; ext = ' target="_blank" rel="noopener"' if e['u'].startswith('http') else ''
-        out.append(f'<details class="h-ev" data-d="{e["d"]}"{f' data-t="{e["t"]}"' if e.get("t") else ""} data-k="{e["k"]}"><summary><span class="d"><small>{MON[mo]}</small><b>{int(d)}</b></span><span><strong>{e["n"]}</strong><span class="l">{e["l"]}</span><em class="h-tag {cl}">{name}</em></span></summary><div class="h-evb">' + (f'<p>{e["x"]}</p>' if e['x'] else '') + f'<a href="{e["u"]}"{ext}>{e["c"]}</a></div></details>')
+        out.append(f'<details class="h-ev" data-d="{e["d"]}"{f' data-t="{e["t"]}"' if e.get("t") else ""} data-k="{e["k"]}"><summary><span class="d"><small>{MON[mo]}</small><b>{int(d)}</b></span><span><strong>{e["n"]}</strong><span class="l">{e["l"]}</span><em class="h-tag {cl}">{name}</em></span></summary><div class="h-evb">' + (f'<p>{e["x"]}</p>' if e['x'] else '') + (tryit(e['y']) if e.get('y') else '') + f'<a href="{e["u"]}"{ext}>{e["c"]}</a></div></details>')
     return ''.join(out)
 CALADD = card('Add City Hall to your calendar', '<p class="h-p">Every City Council and committee meeting, kept up to date.</p><div class="h-go"><a class="sc-btn" href="webcal://shapechicago.city/api/calendar.ics">Apple or Outlook</a><a class="sc-btn" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fshapechicago.city%2Fapi%2Fcalendar.ics" target="_blank" rel="noopener">Google Calendar</a></div>')
 def next_page(E, waiting, decided, bills):
@@ -228,14 +229,19 @@ def group(k, A, updated):
 # ------------------------------------------------------------------ the home page
 EGGS = [('wheel', 'Navy Pier', 55.8, 81.7), ('willis', 'Willis Tower', 56.8, 20), ('fountain', 'Buckingham Fountain', 34.7, 47.3), ('soldier', 'Soldier Field', 6.2, 39.7), ('adler', 'Adler Planetarium', 4.3, 53.1), ('train', 'The L', 49.3, 37.1),
         ('crane', '1010 S. Wells, under construction', 36.3, 16.1), ('fire', 'The Fire’s new stadium, under construction', 25.3, 15.9)]
-# From Jan. 21 (early voting) to Election Day the race for mayor leads and the budget goes second (owner, Dec. 29, 2026). After that, change what leads by hand.
-RACE = ('2027-01-21', '2027-02-23')
-HERO = {'budget': ('Chicago’s 2027 budget passed', '$17.6 billion, approved 27–23 on Dec. 29, with no city property tax increase.'), 'race': ('Chicago votes for mayor Feb. 23', 'Early voting is open. Fourteen candidates are on the ballot.')}
+def home_cards():
+    """The six cards inside index.html, written by the page's own script (shape/today.js) run in node, so they show before any script does. The page then swaps in the newest stories and numbers."""
+    import subprocess
+    H, T = P('progress', 'data', 'home.json'), P('news', 'data', 'top.json')
+    if not os.path.exists(H): return
+    js = 'require(process.argv[1]);const cards=globalThis.scToday,R=f=>JSON.parse(require("fs").readFileSync(f,"utf8"));process.stdout.write(cards(R(process.argv[2]),R(process.argv[3]),new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date()),{plain:1}))'
+    out = subprocess.run(['node', '-e', js, P('shape', 'today.js'), H, T], capture_output=True, text=True, check=True).stdout
+    p = P('index.html'); h = open(p, encoding='utf-8').read(); a, b = '<!--new-->', '<!--/new-->'; open(p, 'w', encoding='utf-8').write(h[:h.index(a) + len(a)] + out + h[h.index(b):])
 def home():
     eg = ''.join(f'<button type="button" class="eg" data-e="{k}"{" id=egT" if k == "train" else ""} aria-label="{n}" style="left:{x}%;top:{y}%"></button>' for k, n, x, y in EGGS)
     star = 'M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z'
-    more = ''.join(f'<li><a href="{u}">{img(i)}<div><b>{n}</b><span>{t}</span></div><i aria-hidden="true">›</i></a></li>' for u, i, n, t in (('/progress/', art('homes'), 'City data', 'Housing, getting around and city money'), ('/simulators/', 'z_mid', 'Tools', 'Simulators, lessons and shared plans'), ('/stories/', 'z_3flat', 'Our analysis', 'Two-flats, empty shops and stalled projects'), ('/news/', 'm_tv', 'News', 'Headlines from local newsrooms')))
-    h1, sub = HERO['budget']; desc = 'Chicago’s 2027 budget, the race for mayor, your address, and what’s next at City Hall, with tools to test a change.'
+    more = ''.join(f'<a href="{u}">{img(i)}<b>{n}</b><span>{t}</span></a>' for u, i, n, t in (('/progress/', art('homes'), 'City data', 'Housing, getting around and city money'), ('/simulators/', 'z_mid', 'Tools', 'Simulators, lessons and shared plans'), ('/stories/', 'z_3flat', 'Our analysis', 'Two-flats, empty shops and stalled projects'), ('/tracker/', '/shape/art/tracker.webp', 'Permit tracker', 'Every new building, on a map')))
+    desc = 'What’s new in Chicago: the city budget, housing, transit, the Bears stadium, the race for mayor and Springfield, with tools to test a change.'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -265,7 +271,7 @@ def home():
 .eg{{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}}
 .shade{{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 22%,rgba(8,20,38,.86) 86%)}}
 .cin{{position:absolute;left:0;right:0;bottom:0;pointer-events:none;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:0 20px 26px}}
-.city h1{{font:600 clamp(31px,5vw,50px)/1.06 var(--sc-font);letter-spacing:-.022em;margin:0 0 8px;text-wrap:balance;max-width:16em;color:#fff}}.city .sub{{margin:0;font-size:17px;line-height:1.42;max-width:34em;color:#fff}}
+.city .day{{margin:0 0 4px;font-size:15.5px;font-weight:600;color:#fff}}.city .day{{min-height:1.35em}}.city #hU{{font-weight:500;margin-left:10px}}.city h1{{font:600 clamp(31px,5vw,50px)/1.06 var(--sc-font);letter-spacing:-.022em;margin:0 0 8px;text-wrap:balance;max-width:16em;color:#fff}}.city .sub{{margin:0;font-size:17px;line-height:1.42;max-width:34em;color:#fff}}
 .egg{{position:absolute;left:50%;top:18px;transform:translateX(-50%);margin:0;background:#fff;color:var(--sc-ink);border-radius:14px;padding:9px 16px;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(10,20,40,.3);z-index:5;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;text-align:center;animation:eggin .35s cubic-bezier(.2,.8,.2,1)}}.egg small{{display:block;font-weight:500;color:var(--sc-mute);font-size:13.5px}}
 @keyframes eggin{{from{{opacity:0;transform:translate(-50%,-8px)}}}}
 .city :focus-visible{{outline:3px solid #41b6e6;outline-offset:2px}}
@@ -281,25 +287,17 @@ def home():
     <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="Downtown Chicago seen from over the lake: Soldier Field, Grant Park, the towers of the Loop, the river and Navy Pier." width="3040" height="1600" fetchpriority="high"></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins">{eg}</div></div>
     <script src="/shape/when.js"></script>
     <canvas id="flakes" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
-    <div class="cin"><h1 id="hT">{h1}</h1><p class="sub" id="hS">{sub}</p></div>
+    <div class="cin"><p class="day"><span id="hD"></span><span id="hU" hidden></span></p><h1>What’s new in Chicago</h1><p class="sub">News, votes and city records, with the tools to test a change.</p></div>
     <p class="egg" id="egg" role="status" hidden></p>
   </section>
   <script src="/shape/live.js"></script><script src="/shape/home.js"></script>
   <main class="hub" role="presentation">
-  <section class="h-card h-two" id="secB"><div><h2>What changed</h2>{cmp(HOME)}</div><div><h2>What it means</h2>{nums([CITY[0], ('$350M', 'borrowed for police settlements')])}<div class="h-go"><a class="sc-btn primary" href="/2027-budget/">See the full 2027 budget</a></div></div></section>
-  <div class="h-g2" id="gA">
-  <section class="h-card" id="secM"><h2>Race for mayor</h2><div class="h-lead">{img('m_vote')}<div><b>Election Day is Feb. 23</b><p>The next mayor inherits this budget. Fourteen candidates are on the ballot.</p></div></div><div class="h-go"><a class="sc-btn primary" href="/mayor/">Compare candidates</a><a class="sc-btn" href="/ballot/">See your ballot</a></div></section>
-  <section class="h-card" id="secA"><h2>Look up your address</h2><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form><p class="h-msg" id="amsg" aria-live="polite"></p>
+  <div class="n-grid" id="new6"><!--new--><!--/new--></div>
+  <script src="/shape/today.js"></script>
+  <div class="h-go n-go"><a class="sc-btn" href="/news/">All news</a><a class="sc-btn" href="/progress/decisions/">Full calendar</a></div>
+  <section class="h-card n-adr" id="secA"><div><h2>Look up your address</h2><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form><p class="h-msg" id="amsg" aria-live="polite"></p></div>
     <div class="h-ask"><a href="/wards/">Your alderperson</a><a href="/ballot/">Your ballot</a><a href="/lot/">Zoning and new buildings</a><a href="/grants/">Grants</a></div></section>
-  </div>
-  <script>(function(){{ const q = new URLSearchParams(location.search).get("day"), d = /^\\d{{4}}-\\d\\d-\\d\\d$/.test(q || "") ? q : new Intl.DateTimeFormat("en-CA", {{timeZone: "America/Chicago"}}).format(new Date()), b = document.getElementById("secB"), m = document.getElementById("secM");
-    if (d >= "{RACE[0]}" && d <= "{RACE[1]}"){{ document.getElementById("hT").textContent = d === "{RACE[1]}" ? "Chicago votes for mayor today" : {json.dumps(HERO['race'][0], ensure_ascii=False)}; document.getElementById("hS").textContent = d === "{RACE[1]}" ? "Polls are open 6 a.m. to 7 p.m. Fourteen candidates are on the ballot." : {json.dumps(HERO['race'][1], ensure_ascii=False)};
-      const g = document.getElementById("gA"); g.after(b); b.querySelector("h2").textContent = "What the 2027 budget changed"; }}   // the race and the address first, then the budget
-    else if (d > "{RACE[1]}") m.remove(); }})();</script>
-  <div class="h-g2">
-  <section class="h-card"><h2>What’s next</h2><div id="nx"><!--next--><!--/next--></div><div class="h-go"><a class="sc-btn" href="/progress/decisions/">See the full calendar</a></div></section>
-  <section class="h-card"><h2>More from Shape Chicago</h2><ul class="h-im h-ln">{more}</ul></section>
-  </div>
+  <section class="h-sec"><h2>More from Shape Chicago</h2><div class="h-ex">{more}</div></section>
   <div data-ad="home"></div>
   </main>
 </main>
@@ -311,9 +309,6 @@ addEventListener("DOMContentLoaded", () => {{ const $ = i => document.getElement
   const find = () => {{ say(""); hit = false; return box.pickText().then(() => {{ if (!hit && !$("amsg").textContent) say("We couldn’t find that street. Try a number and a street name."); }}); }};
   $("af").addEventListener("submit", e => {{ e.preventDefault(); to = ""; $("ain").value.trim() ? find() : $("ain").focus(); }});
   document.querySelectorAll(".h-ask a").forEach(a => a.addEventListener("click", e => {{ if (!$("ain").value.trim()) return; e.preventDefault(); to = a.getAttribute("href") === "/wards/" ? "" : a.getAttribute("href"); find(); }})); }});
-/* the calendar's next three; the list is rebuilt every day */
-fetch("/progress/data/next.json").then(r => r.ok ? r.json() : 0).then(L => {{ if (!L) return; const now = new Intl.DateTimeFormat("en-CA", {{timeZone: "America/Chicago"}}).format(new Date()), M = "Jan. Feb. March April May June July Aug. Sept. Oct. Nov. Dec.".split(" "), K = {{h: ["City Hall", ""], e: ["Elections", "e"], s: ["Springfield", "s"]}}, E = L.filter(x => x[0] >= now && !(x[7] && x[7] * 1000 < Date.now() - 36e5)).slice(0, 3), box = document.getElementById("nx");
-  if (E.length && [...box.querySelectorAll(".h-ev strong")].map(e => e.textContent).join() !== E.map(x => x[2]).join()) box.innerHTML = E.map(([d, k, n, l, x, u, c]) => `<details class="h-ev"><summary><span class="d"><small>${{M[+d.slice(5, 7) - 1]}}</small><b>${{+d.slice(8)}}</b></span><span><strong>${{n}}</strong><span class="l">${{l}}</span><em class="h-tag ${{K[k][1]}}">${{K[k][0]}}</em></span></summary><div class="h-evb">${{x ? "<p>" + x + "</p>" : ""}}<a href="${{u}}"${{/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}}>${{c}}</a></div></details>`).join(""); }}).catch(() => {{}});
 </script>
 </body>
 </html>
@@ -323,4 +318,4 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['share']: open(P('tools', 'site', 'share-budget.html'), 'w', encoding='utf-8').write(share()); sys.exit()
     for d, h in (('2027-budget', budget()), ('address', address()), ('simulators', simulators()), ('', home())):
         os.makedirs(P(d) if d else ROOT, exist_ok=True); open(P(d, 'index.html') if d else P('index.html'), 'w', encoding='utf-8').write(h)
-    print('home, budget, address and tools pages written; now run tools/progress/build.py (it fills in the calendar)')
+    home_cards(); print('home, budget, address and tools pages written; now run tools/progress/build.py (it writes the numbers and dates the home page shows)')

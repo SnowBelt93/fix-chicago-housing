@@ -857,7 +857,8 @@ async function load(){
   fetch("data/presets.json").then(r => r.json()).then(p => { PRESETS = p;
     // a plan restored before the proposals loaded: read it again so its lines pick up their proposal (alignment, official cost)
     if ((lines.length || PEND.length) && typeof restore === "function"){ restore(); AFTER = null; if (map && map.getSource && map.getSource("plan")) renderPlan(); renderBar(); }
-    if ($("vStart").classList.contains("on")) openStart(); }).catch(() => {});
+    if ($("vStart").classList.contains("on")) openStart();
+    if (window.scTryQ){ const P = PRESETS.find(q => q.id === scTryQ[0][0]); window.scTryQ = null; history.replaceState(null, "", location.pathname + location.hash); if (P) loadPreset(P); } }).catch(() => {});
   fetch("data/costindex.json").then(r => r.json()).then(c => { COSTIX = c; if (cur) openLine(cur); else renderBar(); }).catch(() => {});
   const n = new DataView(buf).getUint32(0, true);
   const xs = new Int16Array(buf, 4, n), ys = new Int16Array(buf, 4 + 2 * n, n);

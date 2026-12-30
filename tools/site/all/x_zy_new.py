@@ -1,0 +1,86 @@
+"""Dec. 30, 2026: the home page that leads with what's new, and our own number beside a story (tools/news/tryit.py)."""
+from i18n_re import rows, P, Q
+T = rows("""
+What’s new in Chicago | Lo nuevo en Chicago | 芝加哥最新动态 | Co nowego w Chicago
+News, votes and city records, with the tools to test a change. | Noticias, votaciones y registros de la ciudad, con herramientas para probar un cambio. | 新闻、表决和市政记录，以及测试各种改变的工具。 | Wiadomości, głosowania i dane miasta oraz narzędzia do sprawdzania zmian.
+City budget | Presupuesto de la ciudad | 市预算 | Budżet miasta
+Transit and streets | Transporte y calles | 公交与街道 | Transport i ulice
+Today, the date | Hoy | 今天 | Dziś
+Yesterday | Ayer | 昨天 | Wczoraj
+Next | Próximo | 接下来 | Następne
+All news | Todas las noticias | 全部新闻 | Wszystkie wiadomości
+Full calendar | Calendario completo | 完整日历 | Cały kalendarz
+City Council passes the 2027 budget, 27–23 | El Concejo Municipal aprueba el presupuesto 2027, 27–23 | 市议会以27比23通过2027年预算 | Rada Miasta przyjmuje budżet na 2027 r., 27–23
+See what changed | Ver qué cambió | 查看变化 | Zobacz, co się zmieniło
+City permits, one week | Permisos de la ciudad, una semana | 市政府许可，一周 | Pozwolenia miejskie, jeden tydzień
+City Council vote | Votación del Concejo Municipal | 市议会表决 | Głosowanie Rady Miasta
+New poll of the race for mayor | Nueva encuesta sobre la alcaldía | 市长竞选最新民调 | Nowy sondaż przed wyborami burmistrza
+short in the 2028 budget, by our estimate | faltan en el presupuesto 2028, según nuestro cálculo | 是我们估算的2028年预算缺口 | brakuje w budżecie na 2028 r., według naszych szacunków
+Close the gap | Cerrar el déficit | 填补缺口 | Zamknij lukę
+Change the zoning | Cambiar la zonificación | 修改区划 | Zmień plan zabudowy
+of the CTA’s 2019 riders are back | de los pasajeros de la CTA de 2019 han vuelto | 的CTA 2019年客流已恢复 | pasażerów CTA z 2019 r. wróciło
+Draw a new line | Dibujar una línea nueva | 画一条新线路 | Narysuj nową linię
+compared on trains, traffic, parking and hotels | comparados en trenes, tráfico, estacionamiento y hoteles | 按列车、交通、停车和酒店比较 | porównane pod kątem pociągów, ruchu, parkingów i hoteli
+stadium sites compared on trains, traffic, parking and hotels | sitios para el estadio comparados en trenes, tráfico, estacionamiento y hoteles | 个球场选址，按列车、交通、停车和酒店比较 | lokalizacji stadionu porównanych pod kątem pociągów, ruchu, parkingów i hoteli
+Compare the sites | Comparar los sitios | 比较选址 | Porównaj lokalizacje
+on Chicago housing, transit, taxes and pensions | de ley sobre vivienda, transporte, impuestos y pensiones de Chicago | 涉及芝加哥住房、公交、税收和养老金 | ustaw o mieszkaniach, transporcie, podatkach i emeryturach w Chicago
+See the bills | Ver los proyectos | 查看法案 | Zobacz projekty
+is Election Day | es el día de la elección | 是选举日 | to dzień wyborów
+to the runoff, if one is needed | para la segunda vuelta, si hace falta | 距第二轮投票（如需举行） | do drugiej tury, jeśli będzie potrzebna
+Every new building, on a map | Cada edificio nuevo, en un mapa | 地图上的每栋新建筑 | Każdy nowy budynek na mapie
+Look up your address | Busca tu dirección | 查询您的地址 | Sprawdź swój adres
+Try it in the budget | Probarlo en el presupuesto | 在预算中试试 | Wypróbuj w budżecie
+Try a change | Probar un cambio | 试着调整 | Wypróbuj zmianę
+Try it on the map | Probarlo en el mapa | 在地图上试试 | Wypróbuj na mapie
+See the route | Ver la ruta | 查看线路 | Zobacz trasę
+See this site | Ver este sitio | 查看此选址 | Zobacz tę lokalizację
+See the zoning here | Ver la zonificación aquí | 查看此处区划 | Zobacz plan zabudowy
+Change the payments | Cambiar los pagos | 调整付款 | Zmień wpłaty
+a year from $25 a month per worker at large employers | al año con $25 al mes por trabajador en empresas grandes | 每年，若大型雇主每名员工每月缴25美元 | rocznie z opłaty 25 $ miesięcznie od pracownika w dużych firmach
+more a year if the lease and cloud tax goes to 20% | más al año si el impuesto a la nube y al arrendamiento de equipos sube a 20% | 每年增收，若设备租赁和云软件税升至20% | rocznie więcej, jeśli podatek od leasingu i chmury wzrośnie do 20%
+a year if the garbage fee covered the full cost | al año si la tarifa de basura cubriera todo el costo | 每年，若垃圾费覆盖全部成本 | rocznie, gdyby opłata za śmieci pokrywała cały koszt
+a year from a $3 downtown fee, by the Metropolitan Planning Council’s estimate | al año con una tarifa de $3 en el centro, según el Metropolitan Planning Council | 每年，来自3美元的市中心通行费（Metropolitan Planning Council 估算） | rocznie z opłaty 3 $ za wjazd do centrum, według Metropolitan Planning Council
+a year from 77 cents more on every Uber and Lyft trip | al año con 77 centavos más por cada viaje de Uber y Lyft | 每年，若每次 Uber 和 Lyft 行程加收77美分 | rocznie z 77 centów więcej za każdy przejazd Uberem i Lyftem
+a year from a 1% city tax on groceries | al año con un impuesto municipal de 1% a los comestibles | 每年，来自1%的市食品杂货税 | rocznie z 1% miejskiego podatku od żywności
+a year from raising the ticket tax to 10% | al año por subir a 10% el impuesto a las entradas | 每年，来自门票税升至10% | rocznie z podwyżki podatku od biletów do 10%
+a year from raising the sports betting tax to 20% | al año por subir a 20% el impuesto a las apuestas deportivas | 每年，来自体育博彩税升至20% | rocznie z podwyżki podatku od zakładów sportowych do 20%
+a year from a higher tax on sales over $1 million | al año con un impuesto mayor a las ventas de más de $1 millón | 每年，来自对100万美元以上房产交易提高税率 | rocznie z wyższego podatku od sprzedaży powyżej 1 mln $
+a year from the new charge on empty lots and buildings | al año por el nuevo cargo a lotes y edificios vacíos | 每年，来自对空地和空置建筑的新收费 | rocznie z nowej opłaty za puste działki i budynki
+a year from citywide bus and bike lane cameras | al año por las cámaras en carriles de bus y bici en toda la ciudad | 每年，来自全市公交和自行车道摄像头 | rocznie z kamer na buspasach i drogach rowerowych w całym mieście
+more for the city if the TIF surplus matched 2026’s $1 billion | más para la ciudad si el excedente TIF igualara los $1,000 millones de 2026 | 市政府可多得，若TIF盈余达到2026年的10亿美元 | więcej dla miasta, gdyby nadwyżka TIF dorównała 1 mld $ z 2026 r.
+a year at most from the city’s share of a sales tax on services | al año, como máximo, por la parte de la ciudad de un impuesto a los servicios | 每年最多，来自服务业销售税的市级分成 | rocznie co najwyżej z miejskiej części podatku od usług
+of a police settlement comes due in 2028. The city can borrow it or pay it | de un acuerdo policial vencen en 2028. La ciudad puede pedirlos prestados o pagarlos | 的警察案件和解金将于2028年到期。市政府可以借款或直接支付 | ugody policyjnej przypada na 2028 r. Miasto może pożyczyć lub zapłacić
+more a year on a typical home for each $100 million added to the city’s levy | más al año en una casa típica por cada $100 millones que se sumen al impuesto de la ciudad | 每年，市房产税每增加1亿美元，普通住宅多付的金额 | rocznie więcej od typowego domu za każde 100 mln $ dodane do podatku miejskiego
+the city’s pension payment in 2027 | el pago de pensiones de la ciudad en 2027 | 2027年市政府的养老金付款 | wpłata miasta na emerytury w 2027 r.
+weekday trips that wouldn’t be on transit today, in our model | viajes por día hábil que hoy no se hacen en transporte público, según nuestro modelo | 个工作日行程，是目前不乘公交的新增出行（我们的模型） | przejazdów w dzień roboczy, których dziś nie ma w transporcie publicznym, według naszego modelu
+homes by 2041 from coach houses and basement units citywide, in our simulator | viviendas para 2041 con casas traseras y sótanos en toda la ciudad, según nuestro simulador | 套住房，到2041年来自全市后院屋和地下室单元（我们的模拟器） | mieszkań do 2041 r. z domków na tyłach i suteren w całym mieście, według naszego symulatora
+homes in Chicago by 2041 from allowing two- and three-flats on every residential lot | viviendas en Chicago para 2041 si se permiten edificios de dos y tres pisos en cada lote residencial | 套住房，到2041年来自允许所有住宅地块建两至三户楼 | mieszkań w Chicago do 2041 r., jeśli na każdej działce mieszkalnej wolno będzie budować domy z 2–3 mieszkaniami
+more homes by 2041 with six stories allowed near the L, in our simulator | viviendas más para 2041 si se permiten seis pisos cerca del L, según nuestro simulador | 套新增住房，到2041年，若L站附近允许六层楼（我们的模拟器） | mieszkań więcej do 2041 r., jeśli przy stacjach L wolno będzie budować sześć pięter, według naszego symulatora
+affordable homes by 2041 at today’s 20%, with six stories allowed near the L | viviendas asequibles para 2041 con el 20% actual, si se permiten seis pisos cerca del L | 套可负担住房，到2041年，按现行20%且L站附近允许六层楼 | przystępnych mieszkań do 2041 r. przy obecnych 20%, jeśli przy stacjach L wolno będzie budować sześć pięter
+homes by 2041 if a quarter of the office space that could convert does | viviendas para 2041 si se convierte una cuarta parte de las oficinas que podrían convertirse | 套住房，到2041年，若四分之一可改造的办公空间完成改造 | mieszkań do 2041 r., jeśli przebudowana zostanie jedna czwarta nadających się do tego biur
+homes back on the market if short-term rentals were limited to main homes | viviendas de vuelta al mercado si los alquileres de corto plazo se limitaran a la residencia principal | 套住房重回市场，若短租仅限自住房 | mieszkań wróciłoby na rynek, gdyby najem krótkoterminowy ograniczyć do głównych mieszkań
+homes by 2041 from tripling the city’s social housing fund | viviendas para 2041 si se triplica el fondo de vivienda social de la ciudad | 套住房，到2041年来自将市社会住房基金增至三倍 | mieszkań do 2041 r. z potrojenia miejskiego funduszu mieszkań społecznych
+homes back in use by 2041 from a tax on empty homes | viviendas de nuevo en uso para 2041 con un impuesto a las viviendas vacías | 套住房重新启用，到2041年来自空置房税 | mieszkań wróci do użytku do 2041 r. dzięki podatkowi od pustostanów
+fewer homes by 2041 if rent control covers new buildings, in our simulator | viviendas menos para 2041 si el control de rentas cubre edificios nuevos, según nuestro simulador | 套住房减少，到2041年，若租金管制涵盖新建筑（我们的模拟器） | mieszkań mniej do 2041 r., jeśli kontrola czynszów obejmie nowe budynki, według naszego symulatora
+fewer homes by 2041 from downzoning, in our simulator | viviendas menos para 2041 al reducir la zonificación, según nuestro simulador | 套住房减少，到2041年，因降低区划密度（我们的模拟器） | mieszkań mniej do 2041 r. po zaostrzeniu planu zabudowy, według naszego symulatora
+homes by 2041 from allowing six stories near every L station | viviendas para 2041 si se permiten seis pisos cerca de cada estación del L | 套住房，到2041年来自允许每个L站附近建六层楼 | mieszkań do 2041 r., jeśli przy każdej stacji L wolno będzie budować sześć pięter
+homes by 2041 from two-flats on half of the city’s empty lots | viviendas para 2041 con edificios de dos pisos en la mitad de los lotes vacíos de la ciudad | 套住房，到2041年来自在市属空地的一半上建两户楼 | mieszkań do 2041 r. z domów dwurodzinnych na połowie pustych działek miasta
+of fans would take a train to Hammond, by our estimate | de los aficionados iría en tren a Hammond, según nuestro cálculo | 的球迷会乘列车去 Hammond（我们的估算） | kibiców pojechałoby pociągiem do Hammond, według naszych szacunków
+of fans would take a train to Arlington Park, by our estimate | de los aficionados iría en tren a Arlington Park, según nuestro cálculo | 的球迷会乘列车去 Arlington Park（我们的估算） | kibiców pojechałoby pociągiem do Arlington Park, według naszych szacunków
+of fans would take a train to South Works, by our estimate | de los aficionados iría en tren a South Works, según nuestro cálculo | 的球迷会乘列车去 South Works（我们的估算） | kibiców pojechałoby pociągiem do South Works, według naszych szacunków
+of fans would take a train to Michael Reese, by our estimate | de los aficionados iría en tren a Michael Reese, según nuestro cálculo | 的球迷会乘列车去 Michael Reese（我们的估算） | kibiców pojechałoby pociągiem do Michael Reese, według naszych szacunków
+of fans would take a train to Rate Field, by our estimate | de los aficionados iría en tren a Rate Field, según nuestro cálculo | 的球迷会乘列车去 Rate Field（我们的估算） | kibiców pojechałoby pociągiem do Rate Field, według naszych szacunków
+of fans would take a train to Soldier Field, by our estimate | de los aficionados iría en tren a Soldier Field, según nuestro cálculo | 的球迷会乘列车去 Soldier Field（我们的估算） | kibiców pojechałoby pociągiem do Soldier Field, według naszych szacunków
+of fans would take a train to the north end of Soldier Field, by our estimate | de los aficionados iría en tren al extremo norte de Soldier Field, según nuestro cálculo | 的球迷会乘列车去 Soldier Field 北端（我们的估算） | kibiców pojechałoby pociągiem na północny kraniec Soldier Field, według naszych szacunków
+""")
+R = [
+ Q('{} {#}%, {} {#}%, {} {#}%. Another {#}% aren’t sure.', '{1} {2}%, {3} {4}%, {5} {6}%. Otro {7}% no está seguro.', '{1} {2}%，{3} {4}%，{5} {6}%。另有{7}%尚未决定。', '{1} {2}%, {3} {4}%, {5} {6}%. Kolejne {7}% nie wie.'),
+ Q('{#} new buildings permitted, with {#} homes', '{1} edificios nuevos con permiso, con {2} viviendas', '{1}栋新建筑获批，共{2}套住房', 'Pozwolenia na nowe budynki: {1}, mieszkań: {2}'),
+ Q('{#} new building permitted, with {#} homes', '{1} edificio nuevo con permiso, con {2} viviendas', '{1}栋新建筑获批，共{2}套住房', 'Pozwolenia na nowe budynki: {1}, mieszkań: {2}'),
+ Q('City Council approves {#} zoning changes', 'El Concejo Municipal aprueba {1} cambios de zonificación', '市议会批准{1}项区划变更', 'Rada Miasta zatwierdza zmiany planu zabudowy: {1}'),
+ Q('homes permitted in {#}. The city needs {#} a year.', 'viviendas con permiso en {1}. La ciudad necesita {2} al año.', '套住房在{1}年获批。全市每年需要{2}套。', 'mieszkań z pozwoleniem w {1} r. Miasto potrzebuje {2} rocznie.'),
+ Q('homes permitted in Ward {#} in the past year', 'viviendas con permiso en el Distrito {1} en el último año', '套住房过去一年在第{1}选区获批', 'mieszkań z pozwoleniem w okręgu {1} w ostatnim roku'),
+ Q('home permitted in Ward {#} in the past year', 'vivienda con permiso en el Distrito {1} en el último año', '套住房过去一年在第{1}选区获批', 'mieszkanie z pozwoleniem w okręgu {1} w ostatnim roku'),
+ Q('{#} bills', '{1} proyectos', '{1}项法案', '{1} projektów'), Q('{#} sites', '{1} sitios', '{1}个选址', 'Lokalizacje: {1}'), Q('{#} days', '{1} días', '{1}天', 'Dni: {1}'), Q('{#} day', '{1} día', '{1}天', '{1} dzień'),
+ P('to Election Day, Feb. 23', 'para el día de la elección, @1', '距选举日@1', 'do dnia wyborów, @1'),
+]

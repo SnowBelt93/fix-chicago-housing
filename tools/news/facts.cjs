@@ -1,0 +1,7 @@
+/* What each option in the 2028 budget tool is worth, read from the tool itself, for the numbers beside news stories (tools/news/tryit.py).
+   node tools/news/facts.cjs ../work/kit.js   (a server on 8765 must be serving this folder) → tools/news/facts.json. Rerun after any change to the budget or pensions tool. */
+const K = require(require("path").resolve(process.argv[2])), fs = require("fs"), path = require("path"), BASE = K.BASE || "http://localhost:8765";
+(async () => { const b = await K.launch(), c = await b.newContext(); await K.route(c); const p = await c.newPage(); await p.goto(BASE + "/budget/"); await p.waitForFunction(() => typeof DATA !== "undefined" && DATA, null, {timeout:30000});
+  const o = await p.evaluate(() => ({read: new Date().toISOString().slice(0, 10), gap: Math.round(GAP), home100: Math.round(CITY_SHARE_BILL * 100 / LEVY), levers: Object.fromEntries(L.filter(l => !l.gone).map(l => [l.id, l.type === "opts" ? l.opts.map(x => [x[0], x[1]]) : l.type === "sw" ? l.amt : null]).filter(x => x[1] != null))}));
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, "../../pensions/data/pensions.json"))); await p.goto(BASE + "/pensions/"); await p.waitForTimeout(4000); o.pensionsText = await p.evaluate(() => document.querySelector("main").innerText.slice(0, 900));
+  fs.writeFileSync(path.join(__dirname, "facts.json"), JSON.stringify(o, null, 1) + "\n"); console.log(JSON.stringify(o)); await b.close(); })();

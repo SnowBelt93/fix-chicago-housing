@@ -139,16 +139,17 @@ function big(items){
 let bigAll = false;
 function bigCard(B){
   const i = B.L.find(x => x.i) || B.L[0], n = B.L.length, li = x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(x.t)}</a><span><b translate="no">${esc(x.s)}</b> ${scFmt.date(new Date(x.d.replace("Z", ":00Z")), {year:false})}</span></li>`;
-  return `<section class="bigs"><div class="ph">${pic(i)}</div><div class="tx"><p class="bk">Top story this week</p><h2>${B.name}</h2><ul>${(bigAll ? B.L : B.L.slice(0, 4)).map(li).join("")}</ul><div class="bgo"><a class="sc-btn primary" href="${B.u}">${B.go}</a>${n > 4 ? `<button type="button" class="sc-btn" id="bAll">${bigAll ? "Show fewer" : "All " + n + " stories"}</button>` : ""}</div></div></section>`;
+  return `<section class="bigs"><div class="ph">${pic(i)}</div><div class="tx"><p class="bk">Top story this week</p><h2>${B.name}</h2><ul>${(bigAll ? B.L : B.L.slice(0, 4)).map(li).join("")}</ul>${scTry((B.L.find(x => x.y && !["gap", "b-all"].includes(x.y.k)) || B.L.find(x => x.y) || {}).y, ys)}<div class="bgo"><a class="sc-btn primary" href="${B.u}">${B.go}</a>${n > 4 ? `<button type="button" class="sc-btn" id="bAll">${bigAll ? "Show fewer" : "All " + n + " stories"}</button>` : ""}</div></div></section>`;
 }
-function render(){
+let ys = new Set();
+function render(){ ys = new Set();
   const items = D.items.filter(i => (topic === "all" || (topic === "ward" ? (i.w || []).includes(myWard) : i.g.includes(topic))) && (!src || i.s === src) && (!q || (i.t + " " + i.s).toLowerCase().includes(q)) && (!since || i.d > since));
   if (!items.length){ $("list").innerHTML = `<p class="empty">${since ? "Nothing new since your last visit. Tap Show everything to see the full list." : "No stories match. Try another topic or outlet, or clear the search."}</p>`; return; }
   const B = topic === "all" && !src && !q && !since ? big(items) : null, G = groups(B ? items.filter(i => !B.L.includes(i)) : items), full = G.length; let h = B ? bigCard(B) : "", day = "";
   G.slice(0, shown).forEach((g, n) => {
     const i = g[0], d = new Date(i.d.replace("Z", ":00Z")), k = scFmt.date(d, {weekday:true, year:false}), lead = n === 0 && !B && !q && !since;
     if (k !== day){ day = k; h += `<div class="day">${k}</div>`; }
-    h += `<div class="item${lead ? " lead" : ""}"><div class="ph">${pic(i)}</div><div class="tx"><a class="hl" href="${esc(i.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(i.t)}</a>${lead && i.x ? `<p class="sm" translate="no" lang="en">${esc(i.x)}</p>` : ""}<span class="by"><b translate="no">${esc(i.s)}</b>${myWard && (i.w || []).includes(myWard) ? `<span class="t">Ward ${myWard}</span>` : ""}${g.length > 1 ? `<button type="button" class="also" aria-expanded="false">${g.length - 1} more ${g.length === 2 ? "outlet" : "stories"}</button>` : ""}</span>${g.length > 1 ? `<ul class="alsol" hidden>${g.slice(1).map(o => `<li><a href="${esc(o.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(o.t)}</a> <span>${esc(o.s)}</span></li>`).join("")}</ul>` : ""}</div></div>`;
+    h += `<div class="item${lead ? " lead" : ""}"><div class="ph">${pic(i)}</div><div class="tx"><a class="hl" href="${esc(i.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(i.t)}</a>${lead && i.x ? `<p class="sm" translate="no" lang="en">${esc(i.x)}</p>` : ""}<span class="by"><b translate="no">${esc(i.s)}</b>${myWard && (i.w || []).includes(myWard) ? `<span class="t">Ward ${myWard}</span>` : ""}${g.length > 1 ? `<button type="button" class="also" aria-expanded="false">${g.length - 1} more ${g.length === 2 ? "outlet" : "stories"}</button>` : ""}</span>${g.length > 1 ? `<ul class="alsol" hidden>${g.slice(1).map(o => `<li><a href="${esc(o.u)}" target="_blank" rel="noopener" translate="no" lang="en">${esc(o.t)}</a> <span>${esc(o.s)}</span></li>`).join("")}</ul>` : ""}${scTry(i.y, ys)}</div></div>`;
     if (G.length >= 4 && n === Math.min(7, G.length - 1)) h += `<div data-ad="news"></div>`;
   });
   if (full > shown) h += `<button type="button" class="sc-btn nmore" id="nmore">Show more</button>`;

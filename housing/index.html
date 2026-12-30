@@ -2002,6 +2002,7 @@ const SHARE_BASE = (location.protocol.startsWith("http") && !/claude|anthropic|u
   ? location.origin + location.pathname   // hosted on its own site
   : "https://claude.ai/artifact/XHPMwjqFSW9C4Rbmg8Xe81";
 const FORCAMP = /[?&]plan\b/.test(location.search);   // opened from a campaign’s plan (campaign/map.js): no myth cards or comments
+let hush = !!window.scTryQ;   // opened from a story at one policy: nothing pops up over it until the visitor changes something
 const YEAR_MS = 1100;   // one simulated year; buildings rise continuously across it
 // Rent effect, shown as a range: the cautious end is 0.19% lower rent per 1% more homes (Mense 2025, measured on the yearly flow of new homes);
 // the strong end is 2% per 1% (stock-based estimates: demand elasticity around −0.5, Lauster & von Bergmann 2024). Constant-elasticity form, so big plans don't go below zero.
@@ -2705,7 +2706,7 @@ function renderMissions(t){
   MISSIONS.forEach((m, i) => {
     const d = $("mis-" + m.id), pr = Math.max(0, Math.min(1, m.prog(t))), ok = (m.ok ? m.ok(t) : true) && !cuts;
     const done = pr >= 1 && ok && loaded === 77 && dataReady;   // wait for the zoning-capacity data, or early totals run high
-    if (done){ count++; if (!won.has(m.id)){ won.add(m.id); lsSet("upzone-medals", [...won]); celebrate("Mission complete: " + m.title); } }
+    if (done){ count++; if (!won.has(m.id)){ won.add(m.id); lsSet("upzone-medals", [...won]); if (!hush) celebrate("Mission complete: " + m.title); } }
     d.classList.toggle("done", done);
     d.querySelector(".medal").textContent = done ? "✓" : String(i + 1);
     d.querySelector(".mprog i").style.width = (pr * 100) + "%";
@@ -3038,12 +3039,12 @@ const MYTHS = {
 let seenMyths = new Set(lsGet("fch-myths", []));
 let mythQueue = [];
 function maybeMyth(id){
-  if (seenMyths.has(id) || !MYTHS[id]) return;
+  if (hush || seenMyths.has(id) || !MYTHS[id]) return;
   seenMyths.add(id); lsSet("fch-myths", [...seenMyths]); renderMythList();
   if (!$("myth").hidden || !$("result").hidden || !$("intro").hidden || !$("tip").hidden || tourPending){ mythQueue.push(id); return; }
   showMyth(id);
 }
-function showMyth(id){ if (FORCAMP) return;
+function showMyth(id){ if (FORCAMP || hush) return;
   const m = MYTHS[id];
   closeAllComments();
   $("mythEyebrow").textContent = "Myth check"; $("mythFix").hidden = true;
@@ -3248,7 +3249,7 @@ function closeCard(card){
   card.animate(COUT, {duration:180, easing:"cubic-bezier(.4,0,1,1)", fill:"forwards"}).finished.then(done, done);
 }
 function closeAllComments(){ commentEpoch++; liveCards().forEach(closeCard); }
-function showComment(line, by, town){ if (FORCAMP) return;
+function showComment(line, by, town){ if (FORCAMP || hush) return;
   // wait until the map has finished redrawing after the change, so the card animates on an idle frame instead of stuttering
   const ep = commentEpoch;
   if (!$("myth").hidden || !$("tip").hidden) return;   // one pop-up at a time: no comment slips over a myth card or a walkthrough tip
@@ -4819,7 +4820,12 @@ setLook("model");
   else if (cur && decodePlan(cur.code)){ plan = decodePlan(cur.code); if (!lsGet("fch-city-goal", false)) plan.g = 3; if (cur.name) $("planName").value = String(cur.name).slice(0, 60); }   // saved before the city goal became the default: switch once
   lsSet("fch-city-goal", true);
   buildPolicies(); renderTargets(); renderMyPlans(); renderMythList(); renderTown();
-  if (!lsGet("upzone-intro", false) && !fromHash) $("intro").hidden = false;
+  const TRY = window.scTryQ;   // opened from a story: /housing/?try=adu, ?try=str:2 or ?try=tod:3,stair
+  if (TRY){ introHook = false; history.replaceState(null, "", location.pathname + location.hash);
+    const go = () => { if (loaded < 77 || !dataReady) return setTimeout(go, 300); let last = null;
+      for (const [k, v] of TRY){ const P = POLICIES.find(p => p.key === k); if (P){ setPolicy(k, v === undefined ? 1 : +v); last = "pol-" + k; } else if (k === "tod" || k === "metra" || k === "corr" || k === "office"){ const n = +v || 3; k === "tod" ? setTod(n) : (plan[k] = n, recompute()); last = last || "tool-" + k; } }
+      if (!last) return; showTab(last.startsWith("pol-") ? "policies" : "zoning"); openSheet(); const e = $(last), g = e.closest("details"); if (g) g.open = true; if (e.classList.contains("folded")) e.querySelector(".foldbtn").click(); setTimeout(() => { e.scrollIntoView({block:"center"}); scFlash(e); }, 350); setTimeout(() => { hush = false; }, 4000); }; go(); }
+  if (!lsGet("upzone-intro", false) && !fromHash && !TRY) $("intro").hidden = false;
   { const at = (new URLSearchParams(location.search).get("at") || "").split(",").map(Number);   // test hook: ?at=lon,lat,zoom[,bearing] points the camera there once loaded
     if (at.length >= 3 && at.every(isFinite)){ const go = () => loaded === 77 ? setTimeout(() => deckgl.setProps({initialViewState:{...viewState, longitude:at[0], latitude:at[1], zoom:at[2], bearing:at[3] || 0}}), 800) : setTimeout(go, 500); go(); } }
   if (/[?&]qa=results/.test(location.search)){ const go = () => (loaded === 77 || /[?&]qafast/.test(location.search) && loaded >= 3) && hasExtra ? setTimeout(showResult, 1500) : setTimeout(go, 500); go(); }   // test hook (qafast: don't wait for every neighborhood): open the front page without waiting for a 15-year simulation
