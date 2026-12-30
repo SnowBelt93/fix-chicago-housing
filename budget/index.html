@@ -1160,13 +1160,15 @@ function planCode(){ return "b3." + L.map(l => l.type === "income" ? "1" + st.in
 function save(){
   if (CAMP){ if (window.campChanged) campChanged(); return; }
   const code = planCode().slice(3);
-  try { history.replaceState(null, "", "#b2." + code); } catch (e){}
-  try { localStorage.setItem(LAST_K, "#b2." + code); } catch (e){}
+  try { history.replaceState(null, "", "#b3." + code); } catch (e){}
+  try { localStorage.setItem(LAST_K, "#b3." + code); } catch (e){}
 }
 function load(){
   if (CAMP) return;
+  const mine = h => /^#b2\./.test(h) && h.slice(4).split("~")[0].split(".").length === 69 ? "#b3." + h.slice(4) : h;   // on Dec. 30, 2026 this page marked its own links b2 for a day; a 2027 plan never had 69 options
+  if (mine(location.hash) !== location.hash) history.replaceState(null, "", mine(location.hash));
   if (/^#b2\./.test(location.hash)){ location.replace("/budget/2027/" + location.hash); return; }
-  if (!/^#b3\./.test(location.hash)){ try { const last = localStorage.getItem(LAST_K); if (last) history.replaceState(null, "", last); } catch (e){} }
+  if (!/^#b3\./.test(location.hash)){ try { const last = localStorage.getItem(LAST_K); if (last) history.replaceState(null, "", mine(last)); } catch (e){} }
   readCode(location.hash.slice(1));
 }
 function readCode(code){
