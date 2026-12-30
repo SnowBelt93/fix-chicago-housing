@@ -1,3 +1,7 @@
+/* the header takes its own room, so a page's title starts below it (the home page's picture runs under it on purpose) */
+body:has(main .sc-pghead) .sc-head{position:sticky;top:0}
+html body main.hub:has(> .sc-pghead,> * > .sc-pghead){padding-top:36px !important}
+@media (max-width:640px){html body main.hub:has(> .sc-pghead,> * > .sc-pghead){padding-top:20px !important}}
 /* The pages that lead to everything else (Dec. 29, 2026): 2027 budget, your address, City data and its three groups, What's next, Tools, and the bands of the home page under the picture.
    White cards on the page's blue, one column on phones, two from 860px. Class names start with h- so page styles never touch them. */
 body{margin:0;font-family:var(--sc-font);color:var(--sc-ink);-webkit-font-smoothing:antialiased}

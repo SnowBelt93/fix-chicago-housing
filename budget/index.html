@@ -823,7 +823,7 @@ $("mini").onclick = () => $("resCard").scrollIntoView({block:"start", behavior: 
 function renderResult(){ { const t = totals(); document.body.classList.toggle("blank", !t.rec && !t.one && !t.cost && !t.back); } 
   const T = totals(), left = T.left;
   const none = !(T.rec + T.one + T.cost);
-  $("verdict").textContent = none ? "Every fix lowers the bridge. Close it." : left > 0.05 ? "The budget has to balance before the Council can pass it." :
+  $("verdict").textContent = none ? "Each change lowers the bridge." : left > 0.05 ? "The budget has to balance before the Council can pass it." :
     T.state > 0.05 && T.state > -left ? `Balanced on paper, but only if Springfield or the voters approve ${m(T.state)} of it.` :
     T.one > 0.05 ? `Balanced, but ${m(T.one)} of it disappears next year.` : "Balanced with lasting fixes. Next year starts even.";
   renderPlanks(T, none);
@@ -838,7 +838,7 @@ function renderPlanks(T, none){
   const M = moves(), C = costs(), show = plAll ? M : M.slice(0, 7), sig = M.map(r => r[4]).join();
   const row = (r, c) => `<div class="pl1${c ? " cost" : ""}"><i class="pk${r[3] === "one" ? " one" : ""}" style="--c:${c ? "#b3001e" : WHO[r[2]][1]}"></i><span>${r[0]}${c ? "" : `<small>${WHO[r[2]][0]}</small>`}</span><em>${c ? "−" : ""}${m(r[1])}</em><button type="button" data-u="${r[4]}" aria-label="Take off ${r[0]}">×</button></div>`;
   $("planks").classList.toggle("still", sig === plSeen); plSeen = sig;
-  $("planks").innerHTML = none ? `<div class="none"><img src="/shape/art/icons/b_civic.webp" width="110" height="110" alt=""><b>No planks yet</b>Pick options to lower the bridge.</div>` :
+  $("planks").innerHTML = none ? `<div class="none"><img src="/shape/art/icons/b_civic.webp" width="110" height="110" alt=""><b>No changes yet</b>Choose options to lower the bridge.</div>` :
     show.map(r => row(r)).join("") + (M.length > 7 ? `<button type="button" class="lkb" id="plMore">${plAll ? "Show fewer" : `${M.length - 7} more, worth ${m(M.slice(7).reduce((t, r) => t + r[1], 0))}`}</button>` : "") + (C.length ? (plAll ? C : C.slice(0, 3)).map(r => row(r, 1)).join("") + (!plAll && C.length > 3 ? `<button type="button" class="lkb" id="plMoreC">${C.length - 3} more costs, ${m(C.slice(3).reduce((t, r) => t + r[1], 0))}</button>` : "") : "");
   for (const id of ["plMore", "plMoreC"]) if ($(id)) $(id).onclick = () => { plAll = !plAll; renderPlanks(totals(), false); };
   $("planks").querySelectorAll("[data-u]").forEach(b => b.onclick = () => { const [k, id] = b.dataset.u.split(":"); if (k === "d") delete dpct[id]; else { const l = L.find(x => x.id === id); st[id] = l.type === "income" ? [0, 0, 0, 0, 0] : l.type === "opts" ? l.opts.findIndex(o => !o[1]) : 0; } const at = [...$("planks").querySelectorAll("[data-u]")].indexOf(b); update(); const X = $("planks").querySelectorAll("[data-u]"); (X[Math.min(at, X.length - 1)] || $("resCard").querySelector("h2")).focus({preventScroll:true}); });
