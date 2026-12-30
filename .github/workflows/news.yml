@@ -1,9 +1,9 @@
-# Chicago planning and policy news feed for Shape Chicago (tools/news/fetch.py), every three hours.
+# Chicago planning and policy news feed for Shape Chicago (tools/news/fetch.py), asked for every hour; GitHub skips many of these runs, so the page doesn't promise a schedule.
 name: News feed
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '23 * * * *'
   push:
     branches: [main]
     paths: ['tools/news/fetch.py', '.github/workflows/news.yml']
