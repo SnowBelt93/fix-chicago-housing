@@ -27,7 +27,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 20px 60px;display:flex;flex-dir
 .card h2{margin:0 0 4px;font-size:20px;font-weight:600;letter-spacing:-.015em;display:flex;align-items:center;gap:8px}
 .cal{list-style:none;margin:0;padding:0}.cal > li + li{border-top:1px solid var(--sc-line)}.cal li.off{opacity:.55}
 .cal summary{display:grid;grid-template-columns:62px minmax(0,1fr) 16px;gap:0 12px;align-items:center;padding:12px 0;cursor:pointer;line-height:1.35}html body .cal summary::before{display:none !important}.cal summary::after{content:"";width:9px;height:9px;box-sizing:border-box;border:solid var(--sc-navy);border-width:0 2.2px 2.2px 0;transform:rotate(45deg);margin:-5px 0 0 3px;transition:transform .22s}.cal details[open] > summary::after{transform:rotate(225deg);margin-top:5px}
-.cal .dt{font-size:16px;font-weight:600;color:var(--sc-navy);white-space:nowrap}.cal .bd b{display:block;font-size:16.5px;font-weight:600}.cal .bd span{font-size:15px;color:var(--sc-ink2)}.cal .mt{margin:0;padding:0 0 14px 74px;font-size:15px;line-height:1.5;color:var(--sc-ink2)}.cal .ln{display:flex;gap:16px;margin-top:6px;font-weight:600}.cal .ln a,.cal .more a{color:var(--sc-navy)}.cal .more{padding:12px 0;font-size:15px;color:var(--sc-ink2)}
+html:not([lang=en]) .cal summary{grid-template-columns:82px minmax(0,1fr) 16px}.cal .dt{font-size:16px;font-weight:600;color:var(--sc-navy);white-space:nowrap}.cal .bd b{display:block;font-size:16.5px;font-weight:600}.cal .bd span{font-size:15px;color:var(--sc-ink2)}.cal .mt{margin:0;padding:0 0 14px 74px;font-size:15px;line-height:1.5;color:var(--sc-ink2)}.cal .ln{display:flex;gap:16px;margin-top:6px;font-weight:600}.cal .ln a,.cal .more a{color:var(--sc-navy)}.cal .more{padding:12px 0;font-size:15px;color:var(--sc-ink2)}
 @media (max-width:560px){.cal .mt{padding-left:0}}
 .card .sub{margin:0 0 14px;font-size:14px;color:var(--sc-mute);line-height:1.5}
 .ib{font:inherit;font-size:11px;font-weight:700;font-style:italic;width:19px;height:19px;border-radius:50%;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-mute);cursor:pointer;display:inline-grid;place-items:center;padding:0}
@@ -96,7 +96,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .rackw{background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:4px 22px}
 .rackw .tfold{margin:0;border:0}.rackw .tfold > summary{color:var(--sc-ink)}
 /* the map's own filters: what the shading and the dots show */
-.mtop{position:absolute;z-index:2;left:16px;right:16px;top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none}.mtop > *{pointer-events:auto}#rackBy{display:flex;flex-wrap:wrap;gap:8px}#rackBy button{box-shadow:0 1px 4px rgba(20,30,50,.16)}html body #rackBy button .x{color:inherit !important;font:inherit !important;opacity:1}
+.mtop{position:absolute;z-index:2;left:16px;right:16px;top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none}.mtop > *{pointer-events:auto}#rackBy{display:flex;flex-wrap:wrap;gap:8px}#rackBy .sm{display:none}#rackBy button{box-shadow:0 1px 4px rgba(20,30,50,.16)}html body #rackBy button .x{color:inherit !important;font:inherit !important;opacity:1}
 #map .lb text{font-family:var(--sc-font);font-weight:600;pointer-events:none;text-anchor:middle}
 #maptip{position:absolute;z-index:3;margin:0;padding:7px 11px;background:var(--sc-ink);color:#fff;border-radius:9px;font-size:13.5px;line-height:1.35;pointer-events:none;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}#maptip[hidden]{display:none}#maptip b{display:block}
 .kn{margin:7px 0 0}
@@ -106,7 +106,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 @media (max-width:1080px){.wtop{grid-template-columns:320px minmax(0,1fr);gap:14px}}
 @media (max-width:800px){.wtop{grid-template-columns:minmax(0,1fr);gap:14px}.wtop h1{font-size:30px}.wmapw{min-height:0;height:auto;display:flex;flex-direction:column;background:#fff}.mtop{position:static;inset:auto;padding:14px 14px 12px}#map{flex:none;height:min(112vw,560px);background:#e7ebe6}#mapk{border:0}.find select{flex:0 0 136px}.find #geo{flex:1 1 auto}.find input{flex:1 1 100%;order:3}#mapyr{top:76px}}
 @media (max-width:620px){.wact .sc-btn{flex:1 1 auto}}
-@media (max-width:520px){.mtop{padding:12px 12px 10px;gap:6px;flex-wrap:nowrap}#rackBy{gap:6px;flex-wrap:nowrap}html body #rackBy button{padding:0 11px;font-size:13px}#rackBy .x{display:none}.mtop{position:relative;inset:auto}#mapall{position:absolute;right:12px;top:64px;padding:0 12px !important;font-size:13px !important;white-space:nowrap}}
+@media (max-width:520px){.mtop{padding:12px 12px 10px;gap:6px;flex-wrap:nowrap}#rackBy{gap:6px;flex-wrap:nowrap}html body #rackBy button{padding:0 11px;font-size:13px}#rackBy .lg{display:none}#rackBy .sm{display:inline}.mtop{position:relative;inset:auto}#mapall{position:absolute;right:12px;top:64px;padding:0 12px !important;font-size:13px !important;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -131,7 +131,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
       <div class="wact wardonly"><button class="sc-btn" type="button" id="followBtn">Follow this ward</button><button class="sc-btn" type="button" id="shareBtn">Share</button><button class="sc-btn" type="button" id="chgBtn">Change ward</button><span id="followNote"></span></div>
     </div>
     <div class="wmapw" id="mapbox">
-      <div class="mtop"><div class="chips" id="rackBy" role="radiogroup" aria-label="What the map shows"><button type="button" role="radio" aria-checked="true" data-k="homes">New homes</button><button type="button" role="radio" aria-checked="false" data-k="aff" aria-label="Affordable homes">Affordable<span class="x"> homes</span></button><button type="button" role="radio" aria-checked="false" data-k="n" aria-label="Zoning changes">Zoning<span class="x"> changes</span></button></div><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button></div>
+      <div class="mtop"><div class="chips" id="rackBy" role="radiogroup" aria-label="What the map shows"><button type="button" role="radio" aria-checked="true" data-k="homes">New homes</button><button type="button" role="radio" aria-checked="false" data-k="aff" aria-label="Affordable homes"><span class="lg">Affordable homes</span><span class="sm">Affordable</span></button><button type="button" role="radio" aria-checked="false" data-k="n" aria-label="Zoning changes"><span class="lg">Zoning changes</span><span class="sm">Zoning</span></button></div><button type="button" class="sc-btn" id="mapall" hidden>Whole city</button></div>
       <div id="map"></div><span id="mapyr" aria-hidden="true"></span><p id="maptip" hidden></p><div id="mapk"></div></div>
   </section>
   <section class="card sc-beat wardonly" id="runCard" hidden>
@@ -333,7 +333,7 @@ function factList(){
   const all = !W, sum = k => D.wards.reduce((t, w) => t + NUM[k](w), 0), w = W && D.wards[W - 1], up = L => L.filter(z => z.d >= "2023-05-15" && dir(z) === 1).length, F = [];
   F.push([N0(all ? sum("homes") : NUM.homes(w)), "homes permitted since 2023", all ? "" : `#${rank("homes")} of 50`]);
   if (AFF) F.push([N0(all ? sum("aff") : NUM.aff(w)), "affordable homes on the city’s list", all ? "" : `#${rank("aff")} of 50`]);
-  F.push([`${N0(all ? D.wards.reduce((t, x) => t + up(x.z), 0) : up(w.z))} of ${N0(all ? sum("n") : NUM.n(w))}`, "zoning changes allowed more homes", ""]);
+  F.push([N0(all ? D.wards.reduce((t, x) => t + up(x.z), 0) : up(w.z)), `of ${N0(all ? sum("n") : NUM.n(w))} zoning changes allowed more homes`, ""]);
   if (M){ const r = W && M.rows.find(x => x[0] === W); F.push([all ? `$${(M.rows.reduce((t, x) => t + x[2], 0) / 1e6).toFixed(0)}M` : usd(r ? r[2] : 0), "for streets this year", ""]); }
   return F;
 }

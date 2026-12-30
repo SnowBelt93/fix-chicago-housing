@@ -358,4 +358,5 @@ R = [
  [r'^Written comments are due (.+?) at (\d+(?::\d+)?) (a|p)\.m\. (Open to the public, in person and online\.)$', 'Los comentarios escritos se reciben hasta el [[$1]] a las $2 $3.m. [[$4]]', '书面意见截止[[$1]] $2 $3.m.。[[$4]]', 'Uwagi na piśmie do [[$1]], $2 $3.m. [[$4]]'],
  Q('Yes, {#}', 'Sí, {1}', '赞成，{1}', 'Za, {1}'), Q('No, {#}', 'No, {1}', '反对，{1}', 'Przeciw, {1}'),
  Q('Passed {}', 'Aprobado: {1}', '{1} 通过', 'Przyjęto {1}'), Q('Approved {}', 'Aprobado: {1}', '{1} 批准', 'Zatwierdzono {1}'),
+ Q('of {#} zoning changes allowed more homes', 'de {1} cambios de zonificación permitieron más viviendas', '项（共 {1} 项分区变更）允许更多住房', 'z {1} zmian planu pozwoliło na więcej mieszkań'),
 ]
