@@ -3,7 +3,7 @@ Lists any style that draws one: a thick border on a single side, a shadow with n
 or a hard-edged gradient strip. Rules between sections, chart axes, map keys and arrows are listed in OK.
 Run: python3 tools/checks/edges.py   (exits 1 if it finds one)"""
 import os, re, sys
-OK = ("summary::", "lgtoggle::", ".pb", " th{", ".paper", ".cls", ".brand", ".hd1", ".pend", ".mast", "footer", ".tab", ".legs", ".sw-base", ".lname", "style=", "background:none", "height:0", ".policy.on", ".seg button")
+OK = ("summary::", ".sc-ky", "lgtoggle::", ".pb", " th{", ".paper", ".cls", ".brand", ".hd1", ".pend", ".mast", "footer", ".tab", ".legs", ".sw-base", ".lname", "style=", "background:none", "height:0", ".policy.on", ".seg button")
 SKIP = {"node_modules", ".git", "raw", "embed", "data", "b", ".walkart", "tools"}
 R = re.compile(r"(border-(?:left|right|top|bottom)\s*:\s*([\d.]+)px[^;}\"']*|box-shadow\s*:\s*[^;}\"']+|background(?:-image)?\s*:\s*linear-gradient\((?:180deg,)?#?[^;}]*?0 [2-9]px[^;}]*)")
 bad = []

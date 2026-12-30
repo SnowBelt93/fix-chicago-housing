@@ -121,4 +121,11 @@ window.scKeyBox = (el, rows) => {
   if (!d){ el.classList.add("sc-mapkey", "sc-kyb"); el.innerHTML = "<details><summary>Map key</summary><div></div></details>"; d = el.firstChild; let o = null; try { o = localStorage.getItem("sc-key"); } catch (e){}
     d.open = innerWidth >= 860 ? o !== "0" : false; d.firstChild.addEventListener("click", () => { if (innerWidth >= 860) try { localStorage.setItem("sc-key", d.open ? "0" : "1"); } catch (e){} }); }
   const h = scKy(rows, "col"); if (d._h !== h){ d._h = h; d.children[1].innerHTML = h; } el.hidden = !rows.length;
+  // on phones the list stays inside the open part of the map, and scrolls
+  const fit = () => { const b = d.children[1], top = q => { const e = document.querySelector(q); return e ? e.getBoundingClientRect() : null; }; b.style.maxHeight = ""; if (!d.open || innerWidth >= 860) return;
+    const t1 = el.getBoundingClientRect().top; b.style.maxHeight = "0px"; const r0 = el.getBoundingClientRect(), t0 = b.getBoundingClientRect().top;
+    if (r0.top - t1 > 4){ const h = top("#hud") || top(".sc-head"); b.style.maxHeight = Math.max(60, r0.top - (h ? h.bottom : 0) - 12) + "px"; return; }   // hangs from the bottom of the map
+    let y = innerHeight; for (const q of document.querySelectorAll("#panel,#sheet,.sheet,#strip")){ const r = q.getBoundingClientRect(); if (r.height && r.width > innerWidth * .6 && r.top > t0 + 40) y = Math.min(y, r.top); }
+    b.style.maxHeight = Math.max(96, y - t0 - 18) + "px"; };
+  if (!d._f){ d._f = 1; d.addEventListener("toggle", fit); addEventListener("resize", fit); el._fit = fit; } fit();
 };

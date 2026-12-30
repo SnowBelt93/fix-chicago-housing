@@ -269,7 +269,7 @@ select.pick, input.txt{width:100%;min-width:0;border:1px solid var(--line);borde
 .pgroup > summary .eyebrow{margin:0}
 .pgroup > .group{margin-top:10px}
 .expandall{border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:650;color:var(--nav);cursor:pointer;align-self:flex-start}
-.credit{position:absolute;z-index:2;left:12px;bottom:calc(46% + 10px);font-size:10.5px;color:var(--ink-2);background:rgba(255,255,255,.75);padding:2px 6px;border-radius:4px}
+.credit{position:absolute;z-index:1;left:12px;bottom:calc(46% + 10px);font-size:10.5px;color:var(--ink-2);background:rgba(255,255,255,.75);padding:2px 6px;border-radius:4px}
 .toast{position:absolute;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(46% + 14px);background:var(--ink);color:#fff;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1}
 /* public comment bubble */
@@ -448,6 +448,7 @@ body:not(.sheetmin) .mapctl button[data-cam="in"],body:not(.sheetmin) .mapctl bu
   .hoodcard .hbt .tier{padding:5px 1px;gap:2px}
   .hoodcard .hbt .tier .sw{display:none}
   body:has(#hoodBanner:not([hidden])) .legend{display:none}
+  body:has(#legend details[open]) .mapctl{display:none}
 }
 .resgrade{position:relative;width:76px;height:76px;flex:0 0 auto}
 .resgrade svg{width:76px;height:76px;fill:var(--star)}
@@ -1073,7 +1074,7 @@ body.hard #goalLbl{color:var(--sc-hard);font-weight:600}
 .hacts{display:flex;align-items:center;gap:8px}
 #reset svg{display:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:360px){ .secbtns{gap:5px !important;padding-inline:10px !important} .secbtns button{font-size:12.5px !important} }
-@media (max-width:380px){ .hacts #reset{padding:0 !important;width:34px;justify-content:center} .hacts #reset svg{display:block} .hacts #reset span{display:none} }
+@media (max-width:400px){ .hacts #reset{padding:0 !important;width:34px;justify-content:center} .hacts #reset svg{display:block} .hacts #reset span{display:none} }
 .hbar .play{flex-direction:column;align-items:stretch;gap:4px;margin:0 !important;padding:0 !important;flex:none;width:208px}
 .hbar .play button{height:40px;border-radius:20px;background:var(--sc-navy);font:600 14.5px var(--sc-font);letter-spacing:0;gap:8px;padding:0 16px}
 .hbar .play button:hover{background:var(--sc-navy2)}
@@ -2125,11 +2126,12 @@ function houseKey(){
   if (!window.scKeyBox) return; const el = $("legend"), c = a => `rgb(${a.slice(0, 3).join(",")})`, V = Object.values(plan.areas), P = plan.p, top = Math.max(plan.tod || 0, plan.metra || 0, plan.corr || 0, ...V, 0), any = top > 0 || P.build || P.mpls || P.camb || P.comm;
   scKeyBox(el, [["box edge", "#f4f3ee", "Buildings today"], any && ["h", "New buildings"], ...(any ? [1, 2, 3, 4].map(t => ["box", c(tierColor(t)), TIERS[t].name]) : []), any && (plan.tod >= 5 || V.some(v => v >= 5)) && ["box", c(TIERS[5].color), "Tower"], any && (plan.tod >= 6 || V.includes(6)) && ["box", "#161820", "Supertall"],
     any && ["box", "#cfe0ee", "Tinted ground: zoned for that height"], plan.office && ["box", c(tierColor(5)), "Offices turned into homes"], P.vland && ["box", "#6f9a3a", "New two-flat on a vacant lot"], P.lots && ["box", "#7a4fb3", "New two-flat on a city-owned lot"],
-    ["ring", "#5b3f8c", "Big project. Tap for its plan"], P.mega && ["box", "#765caa", "Its buildings"], (showIllegal || introHook) && ["box", "#d64a56", "Couldn’t be built today"],
+    [P.mega ? "dot" : "ring", "#5b3f8c", "Big project. Tap for its plan"], P.mega && ["box", "#765caa", "Its buildings"], (showIllegal || introHook) && ["box", "#d64a56", "Couldn’t be built today"],
     plan.g === 4 && ["box", "#cfe8d9", "Ward has zoned its share"], plan.g === 4 && ["box", "#fbd5db", "Ward hasn’t yet"],
     ["dot", "#1b2320", "L station"], ["dot", "#4f7fa8", "Metra station"]]);
   if (!$("tool-illegal").hidden && !$("lgIllChk")){ const l = document.createElement("label"); l.className = "lglayer"; l.innerHTML = '<input type="checkbox" id="lgIllChk"><span>Show buildings that couldn’t be built today</span>'; el.firstChild.append(l); $("lgIllChk").addEventListener("change", () => { if ($("lgIllChk").checked !== showIllegal) $("illegalBtn").click(); }); }
   if ($("lgIllChk")) $("lgIllChk").checked = showIllegal;
+  const d = el.firstChild; if (d && !d._s){ d._s = 1; d.addEventListener("toggle", () => { if (d.open && innerWidth < 860 && sheetNow() === "open"){ sheetState("menu"); setTimeout(() => el._fit(), 350); } }); }   // on phones, make room for it
 }
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => { const r = Math.round(n); return (r < 0 ? "−" : "") + Math.abs(r).toLocaleString("en-US"); };

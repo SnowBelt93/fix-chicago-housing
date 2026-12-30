@@ -433,7 +433,7 @@ function show(T, k, fly){
     <p class="addr">${esc(addrTxt)}</p>
     <p class="sub">${ex ? "An example. " : ""}${ward ? "Ward " + ward + " · " : ""}${esc(clsName(cls))}</p>
     <div class="ans ${mood}"><b>${head}</b>${why ? `<span>${why.trim()}</span>` : ""}</div>
-    <div class="ltabs sc-seg" role="tablist" aria-label="About this lot"><button type="button" role="tab" data-s="over">Overview</button><button type="button" role="tab" data-s="build">Build</button><button type="button" role="tab" data-s="price">Prices</button><button type="button" role="tab" data-s="biz">Shops</button><button type="button" role="tab" data-s="next">Next</button></div>
+    <div class="ltabs sc-seg" role="tablist" aria-label="About this lot"><button type="button" role="tab" data-s="over">Overview</button><button type="button" role="tab" data-s="build">Build</button><button type="button" role="tab" data-s="price">Prices</button><button type="button" role="tab" data-s="biz">Shops</button><button type="button" role="tab" data-s="next"><span data-i="Next tab">Next</span></button></div>
     <section id="sOver" class="sec" data-t="over">
     ${zc ? `<div class="zchip"><i style="background:${famColor(zc)};color:${inkOn(famColor(zc))}">${esc(zc)}</i>${esc(I.name)}</div>` : ""}
     <div class="facts">
