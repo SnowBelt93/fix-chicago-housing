@@ -44,7 +44,7 @@ const T_OTHER = /^(?:C[01]{3}|F[0-9a-z]{1,12}\.[0-9a-z]{1,12}\.(?:a|n|[of][0-9A-
 const SIM = {
   transit: {ok: c => c.length <= 8000 && c.split("~").every(p => { if (T_OTHER.test(p)) return true; const m = p.match(T_DRAW); return !!m && /^[A-Za-z0-9%]{0,120}$/.test(p.slice(m[0].length)); }),
     num: {n:[0, 80], rail:[0, 80], bus:[0, 80], metra:[0, 20], riders:[0, 5e6], cap:[0, 1e12], op:[-2e10, 5e10], cars:[0, 5e6]}},
-  budget: {ok: c => /^b2\.[-\d.]{1,500}~[-\d:,]{0,800}$/.test(c),
+  budget: {ok: c => /^b[23]\.[-\d.]{1,500}~[-\d:,]{0,800}$/.test(c),
     num: {left:[-50000, 50000], need:[0, 50000], rec:[0, 50000], one:[0, 50000], cost:[0, 50000], state:[0, 50000], home:[-50000, 50000], yes:[0, 50]}},   // $ millions; home = $ a year for a typical homeowner
   pensions: {ok: c => /^p[23]\.\d\.\d{1,9}\.\d\.\d\.\d\.\d\.\d(?:\.\d\.\d)?$/.test(c),
     num: {y90:[0, 2100], cost:[0, 1e10], base:[0, 1e10], peak:[0, 1e9], peakY:[2025, 2100], broke:[0, 2100]}},   // $ thousands, as the simulator counts

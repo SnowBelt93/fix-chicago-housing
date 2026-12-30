@@ -232,7 +232,7 @@
       key: '<span><i style="background:#2b5da0"></i>Rail (subway dashed)</span><span><i style="background:#e07a3f"></i>Streetcar</span><span><i style="background:#2e9d57"></i>Bus rapid transit</span><span><i style="background:#7a5ea8"></i>Metra</span><span><i style="background:#c8102e"></i>Bus lane</span>',
     },
     budget: {
-      label:"Budget", sim:"/budget/", simName:"the budget simulator", open: P => "/budget/#" + P.code,
+      label:"Budget", sim:"/budget/", simName:"the budget simulator", open: P => (/^b2/.test(P.code) ? "/budget/2027/#" : "/budget/#") + P.code,
       chips(P){ const s = P.stats || {}, c = [];
         if (s.rec > 0.05) c.push({t:"Lasting fixes " + mm(s.rec), kind:"zone"});
         if (s.one > 0.05) c.push({t:"One-time money " + mm(s.one), kind:"policy"});
@@ -245,9 +245,9 @@
         if (s.state > 0.05) return {t:"Leans on Springfield", c:"main"};
         if (!(s.one > 0.05)) return {t:"No one-time money", c:"pol"};
         return {t:"Balanced", c:"tod"}; },
-      sum(P){ const s = P.stats || {}; return s.need != null ? "Closes " + mm(Math.min(s.need, (s.rec || 0) + (s.one || 0))) + " of a " + mm(s.need) + " gap" : "A 2027 city budget"; },
+      sum(P){ const s = P.stats || {}; return s.need != null ? "Closes " + mm(Math.min(s.need, (s.rec || 0) + (s.one || 0))) + " of a " + mm(s.need) + " gap" : "A city budget"; },
       nums(P){ const s = P.stats || {}, o = [];
-        if (s.left != null) o.push(s.left > 0.05 ? [mm(s.left), "still short"] : ["Balanced", "the 2027 budget"]);
+        if (s.left != null) o.push(s.left > 0.05 ? [mm(s.left), "still short"] : ["Balanced", "the " + (/^b2/.test(P.code) ? 2027 : 2028) + " budget"]);
         if (s.home != null) o.push([(s.home > 0 ? "+" : s.home < 0 ? "−" : "") + "$" + fmt(Math.abs(Math.round(s.home))), "a year for a typical homeowner"]);
         return o; },
       art(P, G, big){ const s = P.stats || {}, need = Math.max(1, s.need || 1), rec = Math.max(0, s.rec || 0), one = Math.max(0, s.one || 0), tot = Math.max(need, rec + one);

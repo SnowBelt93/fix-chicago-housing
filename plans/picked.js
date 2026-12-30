@@ -3,7 +3,7 @@
 const MORE = '<details class="srcf pmore"><summary>Everything people picked</summary>';
 const S = window.SCPlans, $ = id => document.getElementById(id), esc = S.esc, fmt = S.fmt;
 const MIN = 3;   // fewer plans than this: say so instead of drawing shares of almost nothing
-let D = null, G = null, LV = null, kind = "housing", got = null;
+let D = null, G = null, LVS = [], kind = "housing", got = null;
 const pct = (n, of) => of ? Math.round(n / of * 100) : 0;
 const pctTxt = (n, of) => { const p = of ? n / of * 100 : 0; return p > 0 && p < 1 ? "<1%" : Math.round(p) + "%"; };
 const bar = (label, n, of, o) => { o = o || {}; const w = of ? Math.max(n ? 1.5 : 0, n / (o.max || of) * 100) : 0;
@@ -94,12 +94,12 @@ function transit(){
 
 /* ---------- budget: shared plans ---------- */
 function budget(){
-  const B = D.budget || [], n = B.length;
+  const all = D.budget || [], b28 = all.filter(([c]) => /^b3/.test(c)), yr = b28.length >= MIN ? 2028 : 2027, B = yr === 2028 ? b28 : all.filter(([c]) => /^b2/.test(c)), n = B.length, LV = yr === 2028 ? LVS[0] : LVS[1];   // the tool moved to the 2028 budget; 2027 plans show until three 2028 ones are shared
   if (n < MIN) return "";
   if (!LV) return "";
   const Ls = LV.levers, ch = Ls.map(() => ({n: 0, v: {}})), dep = {};
   for (const [code] of B){
-    const m = code.match(/^b2\.([-\d.]+)~([-\d:,]*)$/); if (!m) continue;
+    const m = code.match(/^b[23]\.([-\d.]+)~([-\d:,]*)$/); if (!m) continue;
     const v = m[1].split(".");
     Ls.forEach((l, i) => { const raw = v[i]; if (raw === undefined) return;
       let val = l.type === "income" ? (raw.slice(1).split("").some(d => d !== "0") ? 1 : 0) : +raw;
@@ -118,11 +118,11 @@ function budget(){
   const st = B.map(([, s]) => s || {}), bal = st.filter(s => s.left != null && s.left <= 0.05).length, spr = st.filter(s => (s.state || 0) > 0.05).length, oneT = st.filter(s => (s.one || 0) > 0.05).length;
   const ptax = Ls.findIndex(l => l.id === "ptax");
   let h = '<p class="basis">Based on <b>' + fmt(n) + '</b> shared budget plans.</p>';
-  h += tops([[pctTxt(bal, n), "close the whole 2027 gap"], [pctTxt(oneT, n), "use some one-time money"], [pctTxt(spr, n), "count on Springfield or the voters"]]);
+  h += tops([[pctTxt(bal, n), "close the whole " + yr + " gap"], [pctTxt(oneT, n), "use some one-time money"], [pctTxt(spr, n), "count on Springfield or the voters"]]);
   h += MORE + '<div class="grid"><section class="card"><h2>Options people changed most</h2><p class="sub">Share of plans that moved each option away from today.</p><ul class="bars">' + (rows.length ? rows.slice(0, 16).map(([l, c]) => bar(l.t, c.n, n, {small: [GRP[l.g], choiceTxt(l, c)].filter(Boolean).join(" · ")})).join("") : "<li>No changes yet.</li>") + '</ul></section>';
   const D2 = Object.entries(dep).map(([id, o]) => [id, o, o.cut + o.add]).sort((a, b) => b[2] - a[2]), dm = D2.length ? Math.max(...D2.map(([, o]) => Math.max(o.cut, o.add))) : 1;
   const nm = id => { const t = (LV.depts && LV.depts[id]) || "Department " + id; return t[0].toUpperCase() + t.slice(1); };
-  h += '<section class="card"><h2>Departments people funded up or down</h2><p class="sub">How many plans cut or raised each department’s 2027 budget.</p>' + (D2.length
+  h += '<section class="card"><h2>Departments people funded up or down</h2><p class="sub">How many plans cut or raised each department’s budget.</p>' + (D2.length
     ? '<ul class="dbars"><li class="hd"><span></span><span>Cut</span><span>Raised</span></li>' + D2.slice(0, 14).map(([id, o]) => '<li><span>' + esc(nm(id)) + '<span class="n">' + (o.cut ? o.cut + " cut" : "") + (o.cut && o.add ? ", " : "") + (o.add ? o.add + " raised" : "") + '</span></span><span class="l" aria-hidden="true"><i style="width:' + (o.cut / dm * 100).toFixed(1) + '%"></i></span><span class="r" aria-hidden="true"><i style="width:' + (o.add / dm * 100).toFixed(1) + '%"></i></span></li>').join("") + '</ul>'
     : '<p class="note">No plan has changed a department yet.</p>');
   if (ptax >= 0 && ch[ptax].n){ const up = Object.entries(ch[ptax].v).filter(([v]) => +v > 0).reduce((s, [, c]) => s + c, 0); h += '<p class="note">Property tax: ' + pctTxt(up, n) + ' of plans raised the levy and ' + pctTxt(ch[ptax].n - up, n) + ' cut it.</p>'; }
@@ -156,8 +156,8 @@ function pensions(){
 /* draw(simulator): fills #picked, or hides it while there are too few plans to say anything */
 window.SCPicked = {async draw(k){
   kind = k; const host = $("picked");
-  got = got || Promise.all([fetch("/api/community").then(r => r.ok ? r.json() : null).catch(() => null), S.geo(), fetch("/budget/data/levers.json").then(r => r.json()).catch(() => null)]);
-  [D, G, LV] = await got; if (kind !== k) return;
+  got = got || Promise.all([fetch("/api/community").then(r => r.ok ? r.json() : null).catch(() => null), S.geo(), Promise.all(["levers", "levers-2027"].map(f => fetch("/budget/data/" + f + ".json").then(r => r.json()).catch(() => null)))]);
+  [D, G, LVS] = await got; if (kind !== k) return;
   let h = ""; try { h = D ? ({housing, transit, budget, pensions})[k]() : ""; } catch (e) { console.error(e); }
   host.hidden = !h; host.innerHTML = h ? '<h2>What people picked</h2>' + h : ""; if (h && k === "housing") wireHousing();
 }};

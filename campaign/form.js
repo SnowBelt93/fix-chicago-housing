@@ -6,7 +6,7 @@
    Loaded by budget/index.html after its own script, so st, dpct, L, totals(), moves(), costs(), update() and the rest are the tool's. */
 "use strict";
 {
-const YR = 2027, FIRST = 8, GAPT = `$${GAP} million`, MAIL = "hello@shapechicago.city";       // YR: change it when the tool moves to another year (old choices are cleared, words stay)
+const YR = 2028, FIRST = 8, GAPT = `$${Math.round(GAP)} million`, MAIL = "hello@shapechicago.city";       // YR: change it when the tool moves to another year (old choices are cleared, words stay)
 const TOK = (location.hash.match(/^#([0-9a-f]{24})$/) || [])[1] || "", VIEW = /[?&]view\b/.test(location.search), KEEP = "sc-camp-" + TOK.slice(0, 8);
 const E = SCPlan.E, num = s => { const v = parseFloat(String(s || "").replace(/[$,\s]|million|m$/gi, "")); return isFinite(v) && v > 0 && v <= 20000 ? v : 0; };
 const at = t => (window.scFmt ? scFmt.dateTime(t) : new Date(t).toLocaleString("en-US")).replace(/\.$/, "");
@@ -26,7 +26,7 @@ main.insertAdjacentHTML("beforebegin", `<div class="ctop" role="region" aria-lab
 <div role="region" aria-label="Messages"><div class="cwarn" id="cWarn" role="alert" hidden></div><p class="sc-vh" id="cLive" aria-live="polite"></p></div>`);
 const opt = main.querySelector(".opt"), h1 = opt.querySelector("h2"); h1.className = "chead"; h1.tabIndex = -1; h1.id = "h-budget"; h1.textContent = "Close the budget gap";
 { const w = document.createElement("div"); w.className = "chd"; h1.before(w); w.append(h1); w.insertAdjacentHTML("beforeend", seg("budget")); w.insertAdjacentHTML("afterend", `<p class="csub">The city is ${GAPT} short for ${YR}. Pick what you’d do. You can send a plan that doesn’t close the whole gap.</p><div id="cFrom"></div><p class="cundo" id="cUndo" role="status" hidden></p>`); }
-$("cFrom").append(document.querySelector("#bar .from")); $("finish").textContent = "Next: add comments"; $("finish").onclick = () => show("why");
+$("finish").textContent = "Next: add comments"; $("finish").onclick = () => show("why");
 main.insertAdjacentHTML("beforeend",
   box("start", "h-start", "Start with a few words", "", `<div class="card" id="cIntro"></div><div class="cgo3" id="cGo3"></div>`, `<aside class="card cside" aria-label="How this works"><h3>How this works</h3><ul class="chow">
     <li><b>Everything is optional.</b> Fill in one part or all three, and write as much as you like.</li>
@@ -213,9 +213,9 @@ addEventListener("popstate", e => { if (ready) show(e.state && e.state.s || "sta
 function redraw(){                              // after someone else's change arrives: same screen, same field, same place in the text
   const a = document.activeElement, id = a && a.id, s = a && "selectionStart" in a && a.type !== "radio" ? [a.selectionStart, a.selectionEnd] : null, y = scrollY; DRAW[view](); growAll(); scrollTo({top:y, behavior:"instant"}); const b = id && $(id); if (b && b !== document.activeElement){ b.focus({preventScroll:true}); if (s) try { b.setSelectionRange(...s); } catch (e){} } }
 const bar = renderBar; renderBar = function(){ bar(); const v = totals().left; $("cGap").textContent = v > .05 ? m(v) : v < -.05 ? m(-v) : "Balanced"; $("cGap").className = v > .05 ? "" : "ok"; $("cGapL").textContent = v > .05 ? "to close" : v < -.05 ? "extra" : ""; };
-/* starting from a real plan replaces everything, so it can be undone for as long as you like */
-const start = loadPlan; loadPlan = function(k){ const was = planCode(); start(k); if (planCode() === was) return; const u = $("cUndo"); u.hidden = false;
-  u.innerHTML = `<span>${k === "blank" ? "Your choices were cleared." : `Your choices are now the ${k === "mayor" ? "Mayor" : "Council"}’s plan.`}</span> <button type="button" class="ctx">Undo</button>`; u.querySelector("button").onclick = () => { fill(was); u.hidden = true; $("from").querySelector('[aria-checked="true"]')?.focus(); update(); }; };
+/* starting over clears everything, so it can be undone for as long as you like */
+const start = loadPlan; loadPlan = function(){ const was = planCode(); start(); if (planCode() === was) return; const u = $("cUndo"); u.hidden = false;
+  u.innerHTML = `<span>Your choices were cleared.</span> <button type="button" class="ctx">Undo</button>`; u.querySelector("button").onclick = () => { fill(was); u.hidden = true; $("reset").focus(); update(); }; };
 function fill(code){ L.forEach(l => st[l.id] = startOf(l)); for (const k in dpct) delete dpct[k]; if (code) readCode(code); }
 
 /* ---------- saving ---------- */
@@ -244,7 +244,7 @@ addEventListener("online", () => ready && changed());
 const O = v => v && typeof v === "object" && !Array.isArray(v), norm = v => typeof v === "string" ? v.replace(/\n{3,}/g, "\n\n").trim() || undefined : Array.isArray(v) ? (v.length ? v.map(norm) : undefined) : O(v) ? (() => { const o = {}; Object.keys(v).sort().forEach(k => { const x = norm(v[k]); if (x !== undefined && x !== null) o[k] = x; }); return Object.keys(o).length ? o : undefined; })() : v, same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 function mix(b, me, them, path, X, pick){
   if (same(me, them) || same(b, them)) return me; if (same(b, me)) return them;
-  if (path === "code"){ const cut = c => { const m = String(c || "").match(/^b2\.([-\d.]+)~([-\d:,]*)$/); return m && [m[1].split("."), Object.fromEntries(m[2].split(",").filter(Boolean).map(x => x.split(":")))]; }, [B, M, T] = [b, me, them].map(cut);
+  if (path === "code"){ const cut = c => { const m = String(c || "").match(/^b3\.([-\d.]+)~([-\d:,]*)$/); return m && [m[1].split("."), Object.fromEntries(m[2].split(",").filter(Boolean).map(x => x.split(":")))]; }, [B, M, T] = [b, me, them].map(cut);
     if (M && T && (!B || B[0].length === M[0].length) && M[0].length === T[0].length){ const l = M[0].map((v, i) => mix(B ? B[0][i] : undefined, v, T[0][i], "code.x", X, pick)), D = mix(B ? B[1] : {}, M[1], T[1], "code.d", X, pick) || {}; return "b2." + l.join(".") + "~" + Object.entries(D).map(x => x.join(":")).join(","); } }
   if (Array.isArray(me) && Array.isArray(them)){ b = Array.isArray(b) ? b : []; const id = x => O(x) ? x.id : x, has = (A, i) => A.find(x => id(x) === i), out = []; for (const i of new Set(them.map(id).concat(me.map(id)))){ const x = has(b, i), y = has(me, i), z = has(them, i); if (y && z) out.push(O(y) ? mix(x, y, z, path + "." + i, X, pick) : y); else if (!x || !same(x, y || z)) out.push(y || z); } return out; }
   if (O(me) && O(them) && !/\.map$/.test(path)){ const o = {}; for (const k of new Set(Object.keys(them).concat(Object.keys(me)))){ const v = mix(O(b) ? b[k] : undefined, me[k], them[k], path ? path + "." + k : k, X, pick); if (v !== undefined) o[k] = v; } return o; }
