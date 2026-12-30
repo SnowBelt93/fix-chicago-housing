@@ -115,6 +115,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 #picked .mapw svg path.a{cursor:pointer;transition:opacity .15s}
 #picked .mapw svg path.a.hl{stroke:#1a1d21;stroke-width:6}
 #picked .cap{font-size:14px;color:var(--sc-ink2);min-height:1.5em;text-align:center;margin:0}
+.pk.sc-ky{justify-content:center;margin-top:8px}#gkey{margin:0 0 14px}
 #picked .ramp{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sc-mute)}
 #picked .ramp i{display:block;width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,#e7ebef,#a9c3e6,#2b5da0,#1d4580)}
 #picked{margin:0 0 30px}#picked[hidden]{display:none}#picked > h2,#list > h2{font:600 24px/1.2 var(--sc-font);letter-spacing:-.02em;margin:0 0 4px}#picked .basis{margin:0 0 14px}#picked .tops{margin:0 0 4px}#picked .stk .bar{gap:0;margin:0;flex-wrap:nowrap}#picked .pmore > .grid{margin-top:12px}#picked .note{margin:14px 0 0}
@@ -141,6 +142,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
       <select id="hood" aria-label="Neighborhood"><option value="0">From anywhere</option></select>
       <span class="n" id="count"></span>
     </div>
+    <div id="gkey"></div>
     <div class="pgrid" id="grid"><div class="empty">Loading plans…</div></div>
     <p class="note" style="margin-top:22px">These are choices people made in the simulators, not a poll of Chicago. Housing counts every plan someone ran, with no names; the others count shared plans.</p>
   </section>
@@ -168,9 +170,10 @@ async function list(){
     const [G, r] = await Promise.all([S.geo(), fetch(sim ? "/api/sgallery?limit=60&kind=" + kind + "&sort=" + sort : "/api/gallery?limit=60&sort=" + sort + (hood ? "&hood=" + hood : ""))]);
     if (!r.ok) throw 0;
     const {plans} = await r.json();
-    grid.innerHTML = "";
+    grid.innerHTML = $("gkey").innerHTML = "";
     $("count").textContent = plans.length ? plans.length + (plans.length === 60 ? "+" : "") + (plans.length === 1 ? " plan" : " plans") : "";
     if (!plans.length){ grid.innerHTML = none(); if (hood && !sim) $("nh").textContent = " from " + S.AREAS[hood]; return; }
+    $("gkey").innerHTML = sim ? '<div class="key">' + S.SIMS[kind].key + '</div>' : scKy([["h", "On the maps: what each neighborhood, main street and station is zoned for"], ...COLORS.map((c, i) => c && ["box", c, TIERN[i]]), ["dot", "#9aa3ad", "L station, nothing new"]], "pk");
     for (const P of plans){ const c = sim ? S.simCard(P, G) : S.card(P, G); if (c) grid.appendChild(c); }
   } catch (e) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Plans show up here once the site is connected to its plan gallery.</div>'; }
 }
@@ -216,7 +219,7 @@ async function one(id){
     const rentLine = P.rent && P.rentno ? [("$" + S.fmt(P.rent)), "median rent in 2041 ($" + S.fmt(P.rentno) + " with no change)"] : null;
     const K = S.kind(p); document.title = S.nameOf(P) + " · Plans people made · Shape Chicago";
     el.innerHTML = '<a class="back" href="#">← All plans</a><div class="det"><div class="dmap">' + S.map(p, G, "big")
-      + '<div class="key">' + [...used].sort().map(t => '<span><i style="background:' + COLORS[t] + '"></i>' + TIERN[t] + '</span>').join("") + (used.size ? "" : '<span>No rezoning in this plan</span>') + '</div></div>'
+      + '<div class="key">' + [...used].sort().map(t => '<span><i style="background:' + COLORS[t] + '"></i>' + TIERN[t] + '</span>').join("") + (used.size ? "" : '<span>No rezoning in this plan</span>') + '</div>' + scKy([p.tod ? null : ["dot", "#9aa3ad", "L stations"], p.tod || p.metra ? ["dot", COLORS[Math.min(p.tod || p.metra, 6)], "Stations with new zoning around them"] : null, p.corr ? ["line", COLORS[p.corr], "Main streets with new zoning"] : null], "pk") + '</div>'
       + '<div class="dside"><div class="dcard"><div class="dtop"><span class="pgr" data-g="' + S.esc(g) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + S.STAR + '"/></svg><i>' + S.esc(g) + '</i></span><div><span class="pkind k-' + K.c + '">' + K.t + '</span><h1>' + S.esc(S.nameOf(P)) + '</h1><p class="psum">' + S.esc(S.title(p)) + '</p><p class="pwho">' + by(P, P.hood && S.AREAS[P.hood] ? S.AREAS[P.hood] : "") + ' · shared ' + S.ago(P.ts) + ' · ' + S.MODE(p.g) + '</p></div></div>'
       + '<div class="nums"><div><b>' + S.fmt(P.homes) + '</b><span>new homes by 2041</span></div>' + (rentLine ? '<div><b>' + rentLine[0] + '</b><span>' + rentLine[1] + '</span></div>' : '<div><b>' + S.esc(g) + '</b><span>grade against the ' + (p.g === 4 ? "every-ward" : p.g < 3 ? "hard mode" : "city") + ' goal</span></div>')
       + (P.aff ? '<div><b>' + S.fmt(P.aff) + '</b><span>affordable homes</span></div>' : "") + '<div><b>' + S.fmt(P.likes) + '</b><span>' + (P.likes === 1 ? "endorsement" : "endorsements") + '</span></div></div>'
@@ -238,7 +241,7 @@ async function oneSim(k, id){
     const P = await r.json(), K = S.SIMS[P.kind]; if (!K || P.kind !== k) throw 404;
     const c = K.chips(P), kd = K.kind(P), nums = K.nums(P);
     document.title = S.simName(P) + " · Plans people made · Shape Chicago";
-    el.innerHTML = back + '<div class="det"><div class="dmap">' + K.art(P, G, true) + '<div class="key">' + K.key + '</div></div>'
+    el.innerHTML = back + '<div class="det"><div class="dmap">' + K.art(P, G, true) + '<div class="key">' + K.key + (k === "transit" ? '<span><i style="background:#aab2ba;border-radius:50%"></i>L stations today</span>' : "") + '</div></div>'
       + '<div class="dside"><div class="dcard"><div class="dtop"><div><span class="pkind k-' + kd.c + '">' + S.esc(kd.t) + '</span><h1>' + S.esc(S.simName(P)) + '</h1><p class="psum">' + S.esc(K.sum(P)) + '</p><p class="pwho">' + K.label + ' plan · ' + by(P, "") + ' · shared ' + S.ago(P.ts) + '</p></div></div>'
       + '<div class="nums">' + nums.map(n => '<div><b>' + S.esc(n[0]) + '</b><span>' + S.esc(n[1]) + '</span></div>').join("") + '<div><b>' + S.fmt(P.likes) + '</b><span>' + (P.likes === 1 ? "endorsement" : "endorsements") + '</span></div></div>'
       + '<div class="acts" id="acts"><a class="sc-btn primary" href="' + K.open(P) + '">Open it in the simulator</a><button class="sc-btn" type="button" id="copy">Copy link</button></div><div class="dmore" id="dmore"></div></div>'

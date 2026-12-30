@@ -4,7 +4,9 @@ import json, math, os, re, sys, html, pickle, csv, gzip, struct, collections
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.join(ROOT, 'tools', 'site')); from nav import nav_for
 P_ = lambda *a: os.path.join(ROOT, *a); os.makedirs(P_('stories', 'shops'), exist_ok=True); f = lambda n: f'{n:,}'; pc = lambda a, b: round(100 * a / b)
-R = pickle.load(open('/tmp/shops.pkl', 'rb')); N = len(R); KX, KY = 111319.49 * math.cos(math.radians(41.85)), 111319.49
+R = pickle.load(open('/tmp/shops.pkl', 'rb')); N = len(R)
+for r in R: r['ca'] = {'Mckinley Park': 'McKinley Park', 'Ohare': 'O’Hare'}.get(r['ca'], r['ca'])
+KX, KY = 111319.49 * math.cos(math.radians(41.85)), 111319.49
 none = [r for r in R if not r['now']]; never = [r for r in R if not r['ever']]; foot = lambda r: r['ppl'] + r['jobs'] + r['l'] + r['bus']
 def quarters(k):
     s = sorted(R, key=k); q = [s[round(N * i / 4):round(N * (i + 1) / 4)] for i in range(4)]
@@ -59,8 +61,9 @@ table = lambda h, B: '<div class="tw"><table><thead><tr>' + ''.join(f'<th{" clas
 hd = open(P_('press', 'index.html')).read(); header = re.sub(r'<nav class="sc-nav".*?</nav>', lambda m: nav_for('/stories/shops/'), re.search(r'<header class="sc-head">.*?</header>', hd, re.S).group(0), flags=re.S)
 T = 'Why is the shop downstairs empty?'; DESC = f'Chicago’s new apartment buildings keep coming with a shop on the ground floor. We checked {N} of them. {len(none)} have no business today.'
 a, b = ex; hood = lambda r: round(r['ppl'], -2)
+NV, RD = '#2b5da0', '#e4002b'
 corner = lambda r, i, t, x: (f'<figure class="cn {"ok" if r["now"] else "no"}"><canvas data-ex="{i}" role="img" aria-label="Map of the block around {nice(r["addr"])}, with cars passing on the main street and people on the sidewalks."></canvas><figcaption><h3>{t}</h3>'
-    f'<dl><div><dt>{f(r["cars"])}</dt><dd>cars a day</dd></div><div><dt>{f(hood(r))}</dt><dd>neighbors within a 5-minute walk</dd></div></dl><p>{x}</p></figcaption></figure>')
+    f'<dl><div><dt>{f(r["cars"])}</dt><dd>cars a day</dd></div><div><dt>{f(hood(r))}</dt><dd>neighbors within a 5-minute walk</dd></div></dl><p>{x}</p><ul class="sc-ky"><li><i class="dot" style="--k:{NV if r["now"] else RD}" aria-hidden="true"></i><span>The shop</span></li><li><i class="line" style="--k:#5f7d8c" aria-hidden="true"></i><span>Cars, in proportion</span></li><li><i class="dot" style="--k:#2e8f58;width:8px;height:8px" aria-hidden="true"></i><span>People, in proportion</span></li></ul></figcaption></figure>')
 dots = lambda k, t, l, r: (f'<div class="dc" data-by="{k}"><canvas role="img" aria-label="{t}"></canvas><div class="tip" hidden></div></div><ol class="qts">' + ''.join(f'<li{" class=hi" if i == 3 else ""}><b>{q[2]}%</b><span>{(l, "", "", r)[i] or "&nbsp;"}</span></li>' for i, q in enumerate(qc if k == 'cars' else qp)) + '</ol>')
 rest = N - need - pd - len(b2); bar = [(need, 'need a shop, or a special exception', 'a'), (pd, 'follow rules written for that one project', 'b'), (len(b2) + rest, 'allow homes on the ground floor', 'c')]
 HTML = f'''<!doctype html>
@@ -97,7 +100,7 @@ HTML = f'''<!doctype html>
 <p class="ex">The rule is loosening. Since 2025, owners can ask to turn an empty shop into a home <a href="https://www.chicagocityscape.com/blog/the-zoning-codes-two-new-ways-to-convert-retail-to-residential-8623e66b31">without a public hearing</a>. In October, the Metropolitan Planning Council said the shop <a href="https://metroplanning.org/wp-content/uploads/2026/10/mpc-ZoningAssessment-Report2026.pdf">should be optional near transit</a>.</p></section>
 
 <section class="ch fd" id="find" aria-labelledby="h4c"><div><h2 id="h4c">How’s your neighborhood doing?</h2>
-<select id="hood" aria-label="Neighborhood"><option value="">All of Chicago</option>{opts}</select><p class="fs" id="fs"></p><ul class="fl" id="fl"></ul><p class="go"><a class="sc-btn primary" href="/lot/">See what your block requires</a></p></div><div class="fm"><canvas id="map" role="img" aria-label="Map of the buildings. The list beside it says the same."></canvas></div></section>
+<select id="hood" aria-label="Neighborhood"><option value="">All of Chicago</option>{opts}</select><p class="fs" id="fs"></p><ul class="fl" id="fl"></ul><p class="go"><a class="sc-btn primary" href="/lot/">See what your block requires</a></p></div><div><div class="fm"><canvas id="map" role="img" aria-label="Map of the buildings. The list beside it says the same."></canvas></div><ul class="sc-ky" style="margin-top:12px"><li><i class="dot" style="--k:#e4002b" aria-hidden="true"></i><span>No business today</span></li><li><i class="dot" style="--k:#6f9ad0" aria-hidden="true"></i><span>Business open</span></li><li><i class="line" style="--k:#c9d1d8" aria-hidden="true"></i><span>Expressway</span></li><li><i class="line" style="--k:#a9cfe6" aria-hidden="true"></i><span>River</span></li></ul></div></section>
 
 <a class="ns" href="/stories/approved/"><span>Next story</span><b>The City Council said yes. Then what?</b></a>
 

@@ -82,7 +82,7 @@
   /* ---- words beside the map ---- */
   function info(){ const name = sel ? area[sel].name : "Chicago", a = sel ? D.areas[sel] : D.city, q = four(a), t = q.reduce((x, y) => x + y, 0), later = a.all - a.n;
     $("info").innerHTML = `<h3${sel ? ' translate="no"' : ""}>${name}</h3><p class="nn">${F(t)}</p><p>torn down, 2013 to ${D.last}</p>` + (t ? `<span class="sb big">${q.map((v, i) => v ? `<i class="c${i}" style="flex:${v}"></i>` : "").join("")}</span>` : "") +
-      `<ul class="kk">${LAB.map((l, i) => `<li><button type="button" class="c${i}" aria-pressed="${!!on[i]}" data-k="${i}"><span>${l}</span><b>${F(q[i])}</b></button></li>`).join("")}</ul>` + (later > 0 ? `<p class="fine">The map also shows ${F(later)} more since ${D.last + 1}. Those lots have had less time to be rebuilt.</p>` : "");
+      `<p class="kh">Each dot is a building torn down. Its color is what’s there now.</p><ul class="kk">${LAB.map((l, i) => `<li><button type="button" class="c${i}" aria-pressed="${!!on[i]}" data-k="${i}"><span>${l}</span><b>${F(q[i])}</b></button></li>`).join("")}</ul>` + (later > 0 ? `<p class="fine">The map also shows ${F(later)} more since ${D.last + 1}. Those lots have had less time to be rebuilt.</p>` : "") + (window.scKy ? scKy([sel && ["box", "#cdd6dd", "Buildings standing today"], sel && ["ring", "#1a1d21", "The lot you tapped"]].filter(Boolean), "km") : "");
     $("back").hidden = !sel; $("pick").value = sel ? name : ""; }
   $("info").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; on[b.dataset.k] = on[b.dataset.k] ? 0 : 1; if (!on.some(Boolean)) on = [1, 1, 1, 1]; info(); draw(); });
   function lot(p){ pick = p; const el = $("lot"); if (!p){ el.innerHTML = ""; draw(); return; }

@@ -38,6 +38,14 @@ footer nav a{color:var(--sc-ink2);text-decoration:none;white-space:nowrap}
 footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 @media (max-width:640px){ main{padding:32px 16px 48px} h1{font-size:32px} .lede{font-size:16px} footer .wrap{flex-direction:column;align-items:flex-start;padding-inline:16px} }
 </style>
+<style>
+/* the short version first; the full text, word for word, behind one line (Dec. 29, 2026) */
+html body main .sc-body{display:grid;gap:16px;max-width:none}.short ul{margin:0;padding-left:20px}.short li{margin:7px 0;font-size:16.5px;line-height:1.5}
+details.full{background:#fff;border-radius:18px;border:1px solid var(--sc-line);padding:4px 26px}details.full > summary{font-size:17px;font-weight:600;padding:16px 0;cursor:pointer}
+html body:not(.emb) main.sc-main .sc-body details.full .sc-card.sc-card.sc-card.sc-card.sc-card{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:18px 0 !important;border-top:1px solid var(--sc-line) !important;margin:0 !important}
+@media (min-width:861px){html body:not(.emb) main .short.sc-card > ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 44px;max-width:none !important}}
+@media (max-width:640px){details.full{padding:2px 18px}}
+</style>
 </head>
 <body>
 <header class="sc-head">
@@ -45,10 +53,12 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
     <nav class="sc-nav" aria-label="Shape Chicago tools"><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Simulators">Simulators<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Simulators</span><a href="/housing/">Housing</a><a href="/transit/">Transit</a><a href="/budget/">Budget</a><a href="/pensions/">Pensions</a><a href="/bears/">Bears stadium</a><a href="/plans/" class="sc-simalt">Plans people made</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Your address">Your address<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Your address</span><a href="/lot/">Zoning and rules</a><a href="/grants/">Grants and help</a></div></div><div class="sc-sims"><button type="button" class="sc-simbtn" aria-haspopup="true" aria-expanded="false" data-menu="Progress">Progress<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="sc-simmenu" role="menu" hidden><span class="sc-simhd">Progress</span><a href="/progress/">Overview</a><a href="/progress/projects/">Big projects</a><a href="/progress/homes/">Homes</a><a href="/progress/zoning/">Zoning</a><a href="/progress/affordable/">Affordable</a><a href="/progress/rents/">Rents and prices</a><a href="/progress/transit/">Transit</a><a href="/progress/streets/">Streets</a><a href="/progress/capital/">City money</a><a href="/progress/springfield/" class="sc-simalt">In Springfield</a><a href="/progress/decisions/">Decisions coming up</a></div></div><a href="/mayor/" class="sc-race" data-off="2027-04-06"><span class="sc-nl">Race for mayor</span><span class="sc-ns" aria-hidden="true">Mayor</span></a><a href="/stories/">Stories</a><a href="/wards/">Your ward</a><a href="/news/">News</a><a href="/learn/">Learn</a></nav></div>
   <div class="sc-r"><span class="sc-fan">Not affiliated with the City of Chicago.</span></div>
 </header>
-<main class="sc-main sc-rail">
-<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Privacy</p><h1>Privacy</h1><p class="sc-lede">Shape Chicago has no accounts, no ad networks and no cookies. Almost everything you do stays in your own browser. Here is exactly what leaves it.</p><p class="sc-updated">Last updated Dec. 27, 2026</p></div><img class="sc-pgart" src="/shape/art/legal.webp" width="1207" height="643" alt="" decoding="async"></div>
-<nav class="toc" aria-label="On this page"></nav>
+<main class="sc-main">
+<div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › Privacy</p><h1>Privacy</h1><p class="sc-lede">What leaves your browser, and what doesn’t.</p><p class="sc-updated">Last updated Dec. 27, 2026</p></div><img class="sc-pgart" src="/shape/art/legal.webp" width="1207" height="643" alt="" decoding="async"></div>
 <div class="sc-body">
+<section class="sc-card short"><h2>The short version</h2><ul><li>No accounts, no ad networks and no cookies.</li><li>The plans you save stay in your browser.</li><li>When you finish or share a plan, we keep its choices and totals. A name goes with it only if you type one.</li><li>Looking up a lot asks the city’s own records about that address, so the city sees it. We don’t.</li><li>We count visits to each page, not people, and we don’t sell or share data.</li></ul></section>
+<details class="full"><summary>Read the full privacy policy</summary>
+<p>Shape Chicago has no accounts, no ad networks and no cookies. Almost everything you do stays in your own browser. Here is exactly what leaves it.</p>
 <section class="sc-card" id="what-stays-on-your-device">
 <h2>What stays on your device</h2>
 <p>Your plans, saved transit plans, settings (like which tips you’ve seen) and medals are kept in your browser’s local storage. We can’t see them. Clearing your browser’s site data deletes them.</p>
@@ -108,8 +118,13 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 <h2>Changes</h2>
 <p>If this changes, we’ll update this page and the date at the top.</p>
 </section>
+</details>
 </div>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
+<script>
+/* a link to one part of the full text opens it */
+(function(){ const go = () => { const e = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), d = e && e.closest("details.full"); if (d){ d.open = true; e.scrollIntoView(); } }; go(); addEventListener("hashchange", go); })();
+</script>
 </body>
 </html>

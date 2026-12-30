@@ -76,7 +76,7 @@
   new ResizeObserver(size).observe(fig); size();
   /* the step whose card crosses the reading line sets the scene */
   const ST = [...document.querySelectorAll(".step")], PG = [...$("pgs").children], leg = $("leg"); let tick = 0;
-  function pick(){ tick = 0; const line = innerHeight * (ph ? .86 : .62); let b = 0; ST.forEach((s, i) => { if (s.firstElementChild.getBoundingClientRect().top < line) b = i; }); PG.forEach((e, i) => e.classList.toggle("on", ph ? i <= b : i === b)); leg.classList.toggle("on", ["out", "where"].includes(ST[b].dataset.s)); go(ST[b].dataset.s); }
+  function pick(){ tick = 0; const line = innerHeight * (ph ? .86 : .62); let b = 0; ST.forEach((s, i) => { if (s.firstElementChild.getBoundingClientRect().top < line) b = i; }); PG.forEach((e, i) => e.classList.toggle("on", ph ? i <= b : i === b)); const k = ST[b].dataset.s; leg.classList.toggle("on", ["all", "out", "where", "homes"].includes(k)); if (k !== "groups" && k !== "lot" && k !== "intro") leg.dataset.s = k; go(ST[b].dataset.s); }
   addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(pick); }, {passive: true}); addEventListener("resize", pick); pick();
   document.fonts && document.fonts.ready.then(wake);
   /* tap or point at a dot */

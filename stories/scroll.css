@@ -24,7 +24,7 @@ html body.sy .stx h2{font:600 28px/1.1 var(--sc-font) !important;letter-spacing:
 .sy .pgs{position:absolute;z-index:1;right:26px;top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sy .pgs li{width:5px;height:26px;border-radius:3px;background:rgba(26,29,33,.16);transition:background .3s}.sy .pgs li.on{background:var(--sc-ink)}
 .sy .leg{position:absolute;z-index:1;right:64px;bottom:28px;list-style:none;margin:0;padding:14px 18px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(16,28,52,.13);display:grid;gap:7px;font-size:15px;color:var(--sc-ink2);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
-.sy .leg.on{opacity:1;transform:none;transition-delay:.5s}
+.sy .leg .lh{display:block;grid-column:1/-1;font-weight:600;color:var(--sc-ink);max-width:230px}.sy .leg .lh::before{display:none}.sy .leg .hl::before{background:#ffe3a8 !important;border-radius:3px !important}.sy .leg:not([data-s=homes]) .lc,.sy .leg[data-s=homes] li:not(.lc),.sy .leg[data-s=all] li:not(.lh),.sy .leg:not([data-s=where]) .hl{display:none}.sy .leg.on{opacity:1;transform:none;transition-delay:.5s}
 .sy .leg li{display:grid;grid-template-columns:12px 34px auto;gap:9px;align-items:center}.sy .leg li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--k)}.sy .leg b{color:var(--sc-ink);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
 .sy #tip{position:absolute;z-index:2;width:230px;box-sizing:border-box;background:var(--sc-ink);color:#fff;border-radius:12px;padding:10px 14px 11px;font-size:14.5px;line-height:1.4;pointer-events:none}
 .sy #tip[hidden]{display:none}.sy #tip b{display:block;font-weight:600}

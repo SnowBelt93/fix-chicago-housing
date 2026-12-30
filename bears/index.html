@@ -66,7 +66,7 @@ body.gameday .mk:not(.on){display:none}
 .nudge[hidden]{display:none}
 .allb{position:absolute;z-index:3;right:14px;top:calc(var(--sc-head) + 14px);background:#fff;border:0;border-radius:12px;box-shadow:var(--sc-shadow2);font:600 13.5px var(--sc-font);color:var(--sc-ink);padding:0 14px;height:40px;cursor:pointer}
 .allb[hidden]{display:none}
-#bkey{position:absolute;z-index:2;right:60px;top:calc(var(--sc-head) + 66px);max-width:250px}
+#bkey{position:absolute;z-index:2;left:14px;top:calc(var(--sc-head) + 200px);max-width:250px}body:has(#sheet:not([hidden])) #bkey,body.quiet #bkey{left:auto;right:112px;top:calc(var(--sc-head) + 66px)}
 .stage .maplibregl-ctrl-top-right{top:62px;right:4px}
 body.quiet .btop,body.quiet .strip,body.quiet .nudge{opacity:0;pointer-events:none;transform:translateY(8px)}
 body.quiet .nudge.l{transform:scaleX(-1)}
@@ -135,23 +135,18 @@ dialog.sc-info{max-width:520px}
 .rc{background:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 1px 2px rgba(20,40,60,.06)}
 .rc h2{font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
 .rc p{font-size:15.5px;line-height:1.55;color:var(--sc-ink2);margin:0 0 10px}
-.vl{list-style:none;margin:14px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
-.vl li{display:grid;grid-template-columns:74px minmax(0,1fr) 44px auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--sc-line);font-size:15px}
-.vl img{width:74px;height:56px;object-fit:contain;display:block}
-.vl .nm{background:none;border:0;padding:0;font:600 15px var(--sc-font);color:var(--sc-ink);text-align:left;cursor:pointer}.vl .nm:hover{color:var(--sc-navy)}
-.vl .bar{height:8px;border-radius:4px;background:var(--sc-seg);overflow:hidden;margin-top:6px}.vl .bar i{display:block;height:100%;background:var(--sc-c-main);border-radius:4px;transition:width .6s ease}
-.vl b.pc{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.vl .why{display:block;font-size:12.5px;color:var(--sc-mute);margin-top:2px}
-.vl li.mine .sc-btn{background:var(--sc-navy) !important;color:#fff !important}
+.vt{display:flex;align-items:center;gap:10px;margin-top:6px}.vt .vbtn{min-height:34px !important;padding:0 16px !important;font-size:14px !important}.vt b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.vbtn[data-on]{background:var(--sc-navy) !important;color:#fff !important;border-color:var(--sc-navy) !important;opacity:1}
+table.cmp td.why{font-size:14px;color:var(--sc-mute)}#heatBtn{margin-top:16px}
 .tw{overflow-x:auto;margin:12px -4px 0}
 table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
 table.cmp :is(th,td){padding:9px 6px;border-bottom:1px solid var(--sc-line);text-align:left;vertical-align:middle}
 table.cmp thead th{font-size:13px;color:var(--sc-ink2);font-weight:600;vertical-align:bottom}
 table.cmp thead :is(img,canvas){width:46px !important;height:40px !important;object-fit:contain;display:block}
-table.cmp tbody th{font-weight:600}table.cmp tbody th button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}table.cmp tbody th button:hover{color:var(--sc-navy)}
+table.cmp tbody th{font-weight:600}table.cmp tbody th .nm{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}table.cmp tbody th .nm:hover{color:var(--sc-navy)}
 table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-radius:8px;padding:3px 8px;white-space:nowrap}
 .myths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:16px 0 8px}
 .myth q{display:block;font-size:17px;font-weight:600;line-height:1.3;quotes:"\201C" "\201D";margin-bottom:8px}.myth .v{font-weight:600;color:#14603a;margin-bottom:6px}
-.rc details{border-top:1px solid var(--sc-line)}.rc details summary{font-size:16px;font-weight:600;padding:14px 0;cursor:pointer}
+.rc > details{border-top:1px solid var(--sc-line)}.myth details summary{font-size:15px !important;padding:4px 0 !important;color:var(--sc-navy)}.myth details p{margin:4px 0 0}.rc details summary{font-size:16px;font-weight:600;padding:14px 0;cursor:pointer}
 @media (max-width:859px){
   .btop{left:8px;right:8px;top:calc(var(--sc-head) + 8px);width:auto;padding:11px 12px 10px;border-radius:16px}
   h1{font-size:20px}.btop p{margin:3px 0 6px;font-size:13.5px}
@@ -162,15 +157,14 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
   .stage .maplibregl-ctrl-top-right{top:auto;bottom:0;right:0}.stage .maplibregl-ctrl-top-right .maplibregl-ctrl:has(.maplibregl-ctrl-zoom-in){display:none}
   .stage .maplibregl-ctrl-top-right{display:none}
   .allb{top:auto;bottom:226px;right:10px}
-  #bkey{right:auto;left:10px;top:calc(var(--sc-head) + 162px);z-index:4}body:has(#sheet:not([hidden])) #bkey,body.quiet #bkey{top:calc(var(--sc-head) + 10px)}#bkey details > div{max-height:30vh}
+  #bkey{left:10px;top:auto;bottom:222px;z-index:4}body:has(#sheet:not([hidden])) #bkey,body.quiet #bkey{right:auto;left:10px;bottom:auto;top:calc(var(--sc-head) + 10px)}#bkey details > div{max-height:21vh}
   .sheet{left:0;right:0;top:auto;bottom:0;width:auto;height:64%;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(20,40,60,.18)}
   .sheet.game{bottom:0;height:auto;max-height:76%}.bowl canvas{max-height:34svh}
   .shpic{padding:8px 0 0}.shpic :is(img,canvas){max-height:176px;width:auto !important;max-width:74%}
   .shb{padding:14px 16px 24px}
   .rest{padding:28px 12px 40px}.rc{padding:20px 16px;border-radius:18px}.rc h2{font-size:22px}
-  .vl{grid-template-columns:minmax(0,1fr)}.vl li{grid-template-columns:62px minmax(0,1fr) 40px auto;gap:10px}.vl img{width:62px;height:48px}
   .myths{grid-template-columns:minmax(0,1fr);gap:18px}
-  table.cmp{font-size:12.5px}.tw{margin:12px -8px 0}table.cmp tbody th{width:66px}table.cmp :is(th,td){padding:8px 2px}table.cmp thead :is(img,canvas){width:34px !important;height:30px !important}table.cmp td span{font-size:11.5px;padding:2px 5px;white-space:normal;line-height:1.2}table.cmp thead th{font-size:10.5px}
+  table.cmp{font-size:12.5px}.tw{margin:12px -8px 0}table.cmp tbody th{width:78px}.vt{gap:6px;margin-top:5px}.vt .vbtn{min-height:36px !important;padding:0 9px !important;font-size:13px !important}.vt b{font-size:12.5px}table.cmp :is(th,td){padding:8px 2px}table.cmp thead :is(img,canvas){width:34px !important;height:30px !important}table.cmp td span{font-size:11.5px;padding:2px 5px;white-space:normal;line-height:1.2}table.cmp thead th{font-size:10.5px}
 }
 @media (max-height:640px) and (min-width:860px){.btop p{display:none}.wants{margin-top:10px}}
 @media (prefers-reduced-motion:reduce){.peek svg,.sheet,.end{animation:none}.mk button img,.strip,.btop{transition:none}}
@@ -198,9 +192,8 @@ table.cmp td span{display:inline-block;font-size:13px;font-weight:600;border-rad
   <button class="peek" type="button" id="peek">Votes, and what a stadium does for a city <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
 </main>
 <div class="rest" id="rest">
-  <section class="rc" id="voteCard"><h2>Vote for the best spot</h2><p>One vote per person a day.</p><ul class="vl" id="picks"></ul><p class="small" id="voteTot"></p><button class="sc-btn" type="button" id="heatBtn" aria-pressed="false">Show where people dropped their own pins</button></section>
-  <section class="rc"><h2>All the sites, side by side</h2><div class="tw"><table class="cmp" id="cmp"></table></div></section>
-  <section class="rc"><h2>What does a stadium do for a city?</h2><div class="myths" id="myths"></div><p class="src" id="mythsrc"></p>
+  <section class="rc" id="voteCard"><h2>Compare them, then vote</h2><p id="voteTot">One vote per person a day.</p><div class="tw"><table class="cmp" id="cmp"></table></div><button class="sc-btn" type="button" id="heatBtn" aria-pressed="false">Show where people dropped their own pins</button></section>
+  <section class="rc"><h2>What does a stadium do for a city?</h2><div class="myths" id="myths"></div>
     <details><summary>Why not just build on the lake?</summary><div id="lakeCard"></div></details>
     <details><summary>How this works, and sources</summary><div id="how"></div></details></section>
 </div>
@@ -743,7 +736,7 @@ function rank(moved){
   for (const id of ids){ const el = MK[id] && MK[id].el; if (!el) continue; const u = WT.length && hi > lo ? (sc[id] - lo) / (hi - lo) : null;
     el.style.setProperty("--s", u == null ? 1 : (.6 + u * (phone() ? .75 : .9)).toFixed(2)); el.classList.toggle("best", !!WT.length && id === ORDER[0]); }
   renderStrip(); layMarks();
-  if (moved){ $("strip").scrollTo({left:0, behavior:reduce ? "auto" : "smooth"}); if (cur && mode === "list"){ cur = null; clearLayers("fp", "ring", "near"); } home(); }
+  bkey(); if (moved){ $("strip").scrollTo({left:0, behavior:reduce ? "auto" : "smooth"}); if (cur && mode === "list"){ cur = null; clearLayers("fp", "ring", "near"); } home(); }
 }
 
 /* ---------- the row of sites: swipe, and the map flies there ---------- */
@@ -800,7 +793,7 @@ function bkey(){
     ...(ON.traffic ? [["h", "Game-day traffic"], ["line", "#3f9c5a", "Moving"], ["line", "#e09a2b", "Busy"], ["line", "#d9531e", "Full"], ["line", "#b3001e", "Far over full"]] : []),
     ON.ref && ["h", "A stadium today, at the same scale"], ON.ref && ["box", "#e3a0a9", "Stadium"], ON.ref && ["box", "#cfd3d8", "Parking"], ON.ref && ["box", "#b3b7bd", "Buildings"],
     ON.under && ["out", "#c8354a", "Buildings under the stadium"], see("land") && ["hatch", "#e09a2b", "Land big enough for a stadium"], see("heat") && ["ramp", ["#dbeafe", "#38bdf8", "#facc15", "#ef4444"], "Where more people dropped pins"],
-    !ON.fans && ["line", "#00a1de", "L lines, in their own colors"], !ON.fans && ["line", "#9aa0a8", "Metra"], !ON.fans && ["line", "#e09a2b", "South Shore Line"]]);
+    !ON.fans && !ON.ref && mode === "list" && ["dot", "#1a1d21", "Where each stadium would stand"], !ON.fans && ["line", "#00a1de", "L lines, in their own colors"], !ON.fans && ["line", "#9aa0a8", "Metra"], !ON.fans && ["line", "#e09a2b", "South Shore Line"]]);
 }
 function showWhy(k, id){ WHY = k;
   const p = spot(id), m = p.m, [x, y] = xy(...p.ll), pt = (q, c, r, o = .95) => ({type:"Feature", properties:{c, r, o}, geometry:{type:"Point", coordinates:q}}), within = (L, d) => L.filter(q => (q.x - x) ** 2 + (q.y - y) ** 2 < d * d);
@@ -895,8 +888,8 @@ function startPin(){ need(...ALL).catch(() => {}); $("sheet").hidden = true; mod
 function endPin(){ map.getCanvas().style.cursor = ""; $("allBtn").textContent = "All sites"; $("allBtn").onclick = home; $("allBtn").hidden = true; }
 function placePin(lon, lat, drag){ pin = {lon, lat, rot:pin ? pin.rot : 0}; endPin(); showLand(true); whenPin(); }
 // a spot of your own needs every file: put the dome down at once, measure it when they're in
-function whenPin(){ if (ALL.every(k => HAVE[k])) return openPin(); drawPin(); const p = pin, w = setTimeout(() => toast("Measuring your spot…", 20000), 400);
-  need(...ALL).then(() => { clearTimeout(w); $("toast").classList.remove("on"); if (pin === p) openPin(); }).catch(() => { clearTimeout(w); toast("Couldn’t load the map data. Try again."); }); }
+function whenPin(){ if (ALL.every(k => HAVE[k])){ openPin(); renderVotes(); return; } drawPin(); const p = pin, w = setTimeout(() => toast("Measuring your spot…", 20000), 400);
+  need(...ALL).then(() => { clearTimeout(w); $("toast").classList.remove("on"); if (pin === p){ openPin(); renderVotes(); } }).catch(() => { clearTimeout(w); toast("Couldn’t load the map data. Try again."); }); }
 
 /* ---------- game day ---------- */
 let kickT = null, KICK = null, waveT = 0;
@@ -1000,16 +993,14 @@ async function pickIt(id, m){
 }
 const thumb = id => `/shape/art/bears/${id}-s.webp`;
 function shareOf(id){ const v = VOTES && VOTES.sites || {}, tot = Object.values(v).reduce((a, b) => a + b, 0); return {n:v[id] || 0, tot, pc:tot ? Math.round((v[id] || 0) / tot * 100) : 0}; }
+/* one table: how each site does, and a vote under its name */
 function renderVotes(){
-  const d = VOTES || {sites:{}}, tot = shareOf("").tot, top = Math.max(1, ...Object.values(d.sites || {})), mine = myVote();
-  const rows = SITES.map(s => ({id:s.id, name:s.name, n:(d.sites || {})[s.id] || 0}));
-  rows.push({id:"pin", name:pin ? "My own pin" : "Your own spot", n:(d.sites || {}).pin || 0, why:!pin ? "Drop a pin on the map first" : !pinOk() ? "Your pin needs land big enough for a stadium" : ""});
-  rows.sort((a, b) => b.n - a.n);
-  $("picks").innerHTML = rows.map(r => `<li data-id="${r.id}"${mine === r.id ? ' class="mine"' : ""}><img src="${thumb(r.id)}" alt="" loading="lazy"><span><button type="button" class="nm">${esc(r.name)}</button>${r.why ? `<span class="why">${esc(r.why)}</span>` : ""}<div class="bar"><i style="width:${r.n / top * 100}%"></i></div></span><b class="pc">${tot ? Math.round(r.n / tot * 100) + "%" : "–"}</b><button type="button" class="sc-btn vbtn"${(r.id === "pin" && !pinOk()) || (mine && mine !== r.id) ? " disabled" : ""}>${mine === r.id ? "Voted" : "Vote"}</button></li>`).join("");
-  $("voteTot").textContent = VOTES ? (tot ? `${fmt(tot)} vote${tot === 1 ? "" : "s"} so far.` : "No votes yet. Be the first.") + (mine ? " You voted today; vote again tomorrow." : "") : "";
-  $("picks").querySelectorAll("li").forEach(li => { const id = li.dataset.id;
-    li.querySelector(".nm").onclick = () => { toMap(); id !== "pin" ? openSite(id) : pin ? whenPin() : startPin(); };
-    li.querySelector(".vbtn").onclick = () => { if (myVote() !== id) pickIt(id); }; });
+  const d = VOTES || {sites:{}}, tot = shareOf("").tot, mine = myVote(), n = id => (d.sites || {})[id] || 0, pin_ = !pin ? "Drop a pin on the map first" : !pinOk() ? "Your pin needs land big enough for a stadium" : "";
+  const vote = id => `<span class="vt"><button type="button" class="sc-btn vbtn" data-v="${id}"${mine === id ? ' data-on' : ""}${(id === "pin" && !pinOk()) || (mine && mine !== id) ? " disabled" : ""}>${mine === id ? "Voted" : "Vote"}</button>${tot ? `<b>${Math.round(n(id) / tot * 100)}%</b>` : ""}</span>`;
+  $("cmp").innerHTML = `<thead><tr><th></th>${Q.map(([, t, ic]) => `<th scope="col">${art(ic)}${t}</th>`).join("")}</tr></thead><tbody>${SITES.map(s => `<tr><th scope="row"><button type="button" class="nm" data-id="${s.id}">${esc(phone() ? s.short : s.name)}</button>${vote(s.id)}</th>${Q.map(([k]) => `<td><span class="${AN[s.id][k].c}" data-i="Answer: ${AN[s.id][k].w}">${AN[s.id][k].w}</span></td>`).join("")}</tr>`).join("")}<tr><th scope="row"><button type="button" class="nm" data-id="pin">${pin ? "My own pin" : "Your own spot"}</button>${vote("pin")}</th><td colspan="${Q.length}" class="why">${pin_}</td></tr></tbody>`;
+  $("voteTot").textContent = "One vote per person a day." + (tot ? ` ${fmt(tot)} vote${tot === 1 ? "" : "s"} so far.` : "");
+  $("cmp").querySelectorAll(".nm").forEach(b => b.onclick = () => { const id = b.dataset.id; toMap(); id !== "pin" ? openSite(id) : pin ? whenPin() : startPin(); });
+  $("cmp").querySelectorAll(".vbtn").forEach(b => b.onclick = () => { if (myVote() !== b.dataset.v) pickIt(b.dataset.v); });
 }
 async function loadPicks(){
   renderVotes();
@@ -1020,13 +1011,6 @@ async function loadPicks(){
 
 function voted(){ const b = $("kVote"), r = $("kRes"); if (!b || !KICK) return; const mine = myVote(); if (mine !== KICK.id) return; b.disabled = true; b.textContent = "You voted for this one"; const v = shareOf(KICK.id); if (VOTES && v.tot){ r.hidden = false; r.textContent = `${v.pc}% of ${fmt(v.tot)} vote${v.tot === 1 ? "" : "s"} picked it too.`; } }
 
-/* ---------- all the sites, side by side ---------- */
-function renderCmp(){
-  const ids = SITES.map(s => s.id);
-  $("cmp").innerHTML = `<thead><tr><th></th>${Q.map(([, t, ic]) => `<th scope="col">${art(ic)}${t}</th>`).join("")}</tr></thead><tbody>${ids.map(id => `<tr><th scope="row"><button type="button" data-id="${id}">${esc(phone() ? siteOf(id).short : siteOf(id).name)}</button></th>${Q.map(([k]) => `<td><span class="${AN[id][k].c}" data-i="Answer: ${AN[id][k].w}">${AN[id][k].w}</span></td>`).join("")}</tr>`).join("")}</tbody>`;
-  $("cmp").querySelectorAll("button").forEach(b => b.onclick = () => { toMap(); openSite(b.dataset.id); });
-}
-
 /* ---------- what a stadium does, how we measure ---------- */
 const MYTHS = [
   ["A stadium will revitalize the neighborhood.", "The research says it rarely does.", "A 2023 survey of more than 130 studies found “near-universal consensus” that stadiums don’t create large local economic gains. Areas next to stadiums sit empty most of the year; what does grow tends to come from new homes and offices around them, not the games."],
@@ -1034,14 +1018,14 @@ const MYTHS = [
   ["It pays for itself in taxes.", "Not when the public pays for the building.", "From 1970 to 2020, state and local governments put about $33 billion into major-league venues; the typical public share was 73% of construction. Studies find the tax gains are far smaller. Soldier Field’s 2003 renovation is still being paid off from a hotel tax, with Chicago covering the shortfalls."],
 ];
 function renderLearn(){
-  $("myths").innerHTML = MYTHS.map(([q, v, b]) => `<div class="myth"><q>${esc(q)}</q><p class="v">${esc(v)}</p><p>${esc(b)}</p></div>`).join(""); $("mythsrc").innerHTML = src("bch", "bchpdf", "conv", "trd");
+  $("myths").innerHTML = MYTHS.map(([q, v, b]) => `<div class="myth"><q>${esc(q)}</q><p class="v">${esc(v)}</p><details><summary>Why</summary><p>${esc(b)}</p></details></div>`).join("");
   $("lakeCard").innerHTML = LAKE;
-  $("how").innerHTML = HOW;
+  $("how").innerHTML = HOW();
 }
 const LAKE = `<p>Chicago’s lakefront is protected by the <b>public trust doctrine</b>: land that was once lake bottom, and parkland held for everyone, can’t simply be handed to a private user. Courts have found violations only when there’s no legislative approval and the deal mainly benefits a private party.</p>
 <ul class="facts"><li><b>Lucas Museum:</b> Friends of the Parks sued in 2014. After nearly two years in court, George Lucas took the museum to Los Angeles.</li><li><b>Soldier Field:</b> the 2003 renovation survived a public trust challenge in the Illinois Supreme Court; the Park District kept ownership.</li><li><b>Obama Presidential Center:</b> won in court in 2022; the legislature had approved it and the city kept control.</li><li><b>The Bears' 2024 plan:</b> Friends of the Parks said it was “prepared to fight for the lakefront”, but the plan stalled first, in Springfield, over the public money.</li></ul>
 <p>So the lakefront isn’t off-limits, but it’s slower, costlier and harder to predict.</p><p class="src">${src("st24", "stfop")}</p>`;
-const HOW = `<ul class="facts">
+const HOW = () => `<p class="src">The claims about stadiums: ${src("bch", "bchpdf", "conv", "trd")}</p><ul class="facts">
 <li><b>Land that fits:</b> OpenStreetMap areas mapped as industrial, brownfield, rail yard, commercial, retail, parking, racetrack, construction, port or open land, minus homes, parks, water, cemeteries, schools, hospitals, golf courses and airports. Pieces split only by a street are joined; anything narrower than 240 m is cut away (the stadium alone is 290 by 240 m), and only single areas of 50 acres or more count (assumption: a dome, plazas and some parking in one piece). Gaps inside an area that aren’t mapped as something else (a racetrack’s infield, say) count as part of it. OpenStreetMap is volunteer-made and can be out of date.</li>
 <li><b>Trains:</b> every L, Metra and South Shore line with a station within a 15-minute walk (1,200 m). On game day each line runs up to twice its usual trains, capped at 20 an hour each way for the L, 6 for Metra and 4 for the South Shore; trains carry about 800 (L), 1,200 (Metra) or 900 (South Shore) fans. All assumptions.</li>
 <li><b>Who takes the train:</b> 30% of fans where both the L and commuter rail are within a walk, 25% with the L only, 15% with commuter rail only, 5% with neither (shuttles). Assumptions; no public count of how fans get to Soldier Field exists.</li>
@@ -1061,7 +1045,7 @@ const INFO = {
   hotels:["Hotels", "Hotels and motels mapped in OpenStreetMap. Most don’t list rooms, so this is a count of places, not beds."],
   people:["Fans nearby", "Everyone within 10 and 25 miles as the crow flies, from the 2020 Census. Fans come from farther, but this is who’s close."],
   neighbors:["Neighbors", "Homes within half a mile, from the 2020 Census. They get the traffic, noise and lights on game days."],
-  kick:["How game day works", "<ul>" + (HOW.match(/<li><b>(Trains|Who takes the train|Cars and parking|Game-day traffic):[\s\S]*?<\/li>/g) || []).join("") + "</ul>"],   // only the parts about the run; the rest is under How this works
+  kick:["How game day works", "<ul>" + (HOW().match(/<li><b>(Trains|Who takes the train|Cars and parking|Game-day traffic):[\s\S]*?<\/li>/g) || []).join("") + "</ul>"],   // only the parts about the run; the rest is under How this works
   lake:["Building on the lakefront", LAKE],
 };
 
@@ -1086,7 +1070,7 @@ const SIG = () => { const t = JSON.stringify([A, SITES.map(x => [x.id, x.ll, x.r
   if (pre && pre.sig === SIG()) for (const x of SITES) M[x.id] = pre.sites[x.id];
   else { await need(...ALL); for (const x of SITES) M[x.id] = measure(x.ll[0], x.ll[1], x.rot, x); }   // the page changed since the answers were worked out: do it here (run tools/bears/sites.cjs)
   for (const x of SITES){ AN[x.id] = answers(M[x.id]); if (!M[x.id].day) await new Promise(r => setTimeout(r, 0)); }
-  rank(); renderCmp(); loadPicks(); document.body.classList.add("ready");
+  rank(); loadPicks(); document.body.classList.add("ready");
   if (!cur) map.jumpTo({...HOME(), padding:pad()});
   let m; if ((m = hash.match(/^#s=(\w+)/))) openSite(m[1]);
   else if ((m = hash.match(/^#p=(-?[\d.]+),(-?[\d.]+),?(\d*)/))){ pin = {lon:+m[1], lat:+m[2], rot:+m[3] || 0}; whenPin(); }

@@ -5,6 +5,7 @@
   const LON0 = -87.945, LON1 = -87.52, LAT1 = 42.03, K = Math.cos(41.85 * Math.PI / 180), SC = 300 / ((LON1 - LON0) * K), VB = svg.viewBox.baseVal;
   const PLAY = '<svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>', STOP = '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
   const bar = document.createElement("div"); bar.className = "mplay"; bar.innerHTML = '<button type="button" aria-label="Play the years">' + PLAY + '</button><b></b><span>Watch every building permitted since 2019</span>'; document.querySelector("#homes-wards .mside").appendChild(bar);
+  const dk = document.createElement("div"); dk.hidden = true; dk.innerHTML = window.scKy ? scKy([["dot", "#c8354a", "A building permitted that year"], ["dot", "#8c8e91", "Permitted in an earlier year"], ["size", "#5a6069", "Bigger dot, more homes"]], "col") : ""; bar.after(dk);
   const btn = bar.querySelector("button"), yr = bar.querySelector("b"), tx = bar.querySelector("span"); let P = null, cv = null, raf = 0, t0 = 0, shown = -1;
   function draw(t){ // t = years since the first one, fractional
     const c = cv.getContext("2d"), r = Math.min(2, devicePixelRatio || 1), w = box.clientWidth, h = box.clientHeight; if (cv.width !== Math.round(w * r)){ cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
@@ -18,7 +19,7 @@
         const per = {}; P = T.points.map((p, i) => { const k = p[3], n = per[k] = (per[k] || 0) + 1; return {x: (p[0] - LON0) * K * SC, y: (LAT1 - p[1]) * SC, h: p[2], yr: k, n}; }); P.forEach(p => p.t = p.yr - y0 + .9 * p.n / per[p.yr]);
         P.y0 = y0; P.n = y1 - y0 + 1; P.sum = Array.from({length: P.n}, (_, i) => { const y = T.years.find(q => q.year === y0 + i); return y0 + i === T.ytd.year ? T.ytd.homes : y ? y.homes : 0; });
         P.sort((a, b) => a.t - b.t); cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true"); box.appendChild(cv); } catch (e){ btn.disabled = false; tx.textContent = "The building list didn’t load. Try again."; return; } btn.disabled = false; }
-    if (still){ draw(P.n); yr.textContent = P.y0 + "–" + (P.y0 + P.n - 1); return; }
+    dk.hidden = false; if (still){ draw(P.n); yr.textContent = P.y0 + "–" + (P.y0 + P.n - 1); return; }
     btn.innerHTML = STOP; btn.setAttribute("aria-label", "Stop"); t0 = 0; shown = -1; raf = requestAnimationFrame(frame); }
   bar.style.cursor = "pointer"; bar.addEventListener("click", go); addEventListener("resize", () => { if (P && !raf) draw(P.n); });
 })();

@@ -90,7 +90,7 @@ HTML = f'''<!doctype html>
 <main class="sc-main">
 <div class="scr" id="scr"><div class="fig" id="fig"><canvas id="cv" role="img" aria-label="A map of {f(N)} approved sites. The text beside it says what each view shows."></canvas>
 <ol class="pgs" id="pgs" aria-hidden="true">{'<li></li>' * (len(STEPS) + 1)}</ol>
-<ul class="leg" id="leg" aria-hidden="true">{''.join(f'<li class="q{i}"><b>{n}</b>{t}</li>' for i, n, t in ((0, NEW, 'New building'), (1, OLD, 'Added to the old one'), (3, NO, 'Nothing on file'), (2, UNC, 'Not clear')))}</ul><div id="tip" hidden></div></div>
+<ul class="leg" id="leg" aria-hidden="true"><li class="lh">Each dot is one approval</li><li class="lh lc">Each circle is one approval. Bigger circle, more homes</li>{''.join(f'<li class="q{i}"><b>{n}</b>{t}</li>' for i, n, t in ((0, NEW, 'New building'), (1, OLD, 'Added to the old one'), (3, NO, 'Nothing on file'), (2, UNC, 'Not clear')))}<li class="hl"><b></b>Neighborhoods in the text</li></ul><div id="tip" hidden></div></div>
 <div class="steps"><section class="step open" data-s="intro"><div class="stx ttl"><p class="sc-trail"><a href="/">Home</a> › <a href="/stories/">Stories</a></p><h1>{T}</h1><p>A vote at City Hall can allow new homes. It can’t build them. We went looking for every home the Council approved over four years.</p><p class="by">A Shape Chicago analysis. Permits through {day(D['through'])}.</p><p class="cue"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll</p></div></section>{steps}</div></div>
 
 <div class="after"><div class="aft">

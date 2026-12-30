@@ -99,7 +99,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .mtop{position:absolute;z-index:2;left:16px;right:16px;top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none}.mtop > *{pointer-events:auto}#rackBy{display:flex;flex-wrap:wrap;gap:8px}#rackBy button{box-shadow:0 1px 4px rgba(20,30,50,.16)}html body #rackBy button .x{color:inherit !important;font:inherit !important;opacity:1}
 #map .lb text{font-family:var(--sc-font);font-weight:600;pointer-events:none;text-anchor:middle}
 #maptip{position:absolute;z-index:3;margin:0;padding:7px 11px;background:var(--sc-ink);color:#fff;border-radius:9px;font-size:13.5px;line-height:1.35;pointer-events:none;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}#maptip[hidden]{display:none}#maptip b{display:block}
-.kk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.kk i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}.kk .rp{display:inline-flex;align-items:center;gap:7px}.kk .rp s{display:block;width:26px;height:11px;text-decoration:none}.kk .rp s:first-of-type{border-radius:5px 0 0 5px}.kk .rp s:last-of-type{border-radius:0 5px 5px 0}.kk .rp span{display:flex}
+.kn{margin:7px 0 0}
 .tfold{margin-top:20px;border-top:1px solid var(--sc-line)}.tfold > summary{padding:14px 0;font-size:15px;font-weight:600;color:var(--sc-ink2);cursor:pointer}.tfold .wrap{padding:0}
 .noward #rackCard{order:1}.noward #calCard{order:2}.noward [data-ad],.noward #srcs{order:3}
 .shpic{display:block;width:100%;height:auto;border:1px solid var(--sc-line)}
@@ -260,7 +260,7 @@ function shade(){
   const u = city()[2] / $("map").clientWidth, ph = innerWidth <= 800, fs = (ph ? 10.5 : 13) * u;
   lb.innerHTML = D.wards.map(w => { const p = mid(w.w), s = stepOf(NUM[BY](w), c); if (p[2] < fs * .62) return ""; return `<text x="${p[0].toFixed(2)}" y="${(p[1] + fs * .35).toFixed(2)}" font-size="${fs.toFixed(2)}" fill="${s > 1 ? "#fff" : "#1a1d21"}" translate="no">${w.w}</text>`; }).join("");
   const top = [...D.wards].sort((a, b) => NUM[BY](b) - NUM[BY](a)).slice(0, 3);
-  $("mapk").innerHTML = `<div class="kk"><b>${UNIT[BY][1]}</b><span class="rp">Fewest<span>${STEP.map(x => `<s style="background:${x}"></s>`).join("")}</span>Most</span></div><div>Most: ${top.map(w => `Ward ${w.w} (${N0(NUM[BY](w))})`).join(", ")}. Tap a ward to open it.</div>`;
+  const V = D.wards.map(NUM[BY]); $("mapk").innerHTML = scKy([["h", UNIT[BY][1]], ["ramp", STEP, `${N0(Math.min(...V))} to ${N0(Math.max(...V))}. Each shade is 10 wards`]]) + `<p class="kn">Most: ${top.map(w => `Ward ${w.w} (${N0(NUM[BY](w))})`).join(", ")}. Tap a ward to open it.</p>`;
 }
 /* the roomiest spot inside a ward, for its number */
 const MID = {}; function mid(w){
@@ -270,14 +270,15 @@ const MID = {}; function mid(w){
   const n = 16; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++){ const x = x0 + (x1 - x0) * (i + .5) / n, y = y0 + (y1 - y0) * (j + .5) / n; if (inside(x, y)){ const d = far(x, y); if (d > best[2]) best = [x, y, d]; } }
   return MID[w] = best; }
 function tip(e, w){ const t = $("maptip"); if (!e || WM.on || e.pointerType === "touch"){ t.hidden = true; return; } const b = $("mapbox").getBoundingClientRect(); t.innerHTML = `<b>Ward ${w}</b>${N0(NUM[BY](D.wards[w - 1]))} ${UNIT[BY][0]}`; t.hidden = false; t.style.left = Math.max(110, Math.min(b.width - 110, e.clientX - b.left)) + "px"; t.style.top = e.clientY - b.top + "px"; }
+const K0 = rows => scKy([...rows, ["out", "#2b5da0", "Ward boundary"], ["box", "#c3dfb4", "Parks"], ["road", "#b9c3cc", "Expressways"], ["line", "#8fc3de", "River"]]);
 function land(w, run, g){                     /* each dot lands in order, with the year ticking by */
-  if (!G || !g) return; const me = G.find(x => x.ward === w), v = view(w), yr = $("mapyr"); let pts, note, key = "";
+  if (!G || !g) return; const me = G.find(x => x.ward === w), v = view(w), yr = $("mapyr"); let pts, note = "", key = "";
   const here = (x, y) => me.polys.some(q => inPoly(x, y, q)), col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  if (BY === "homes"){ if (!PTS) return; pts = PTS.filter(p => p[3] >= SINCE && here(p[0], p[1])).map(p => ({x: p[0], y: p[1], n: p[2], yr: p[3], c: "#2b5da0", t: `${N0(p[2])} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}`})); note = pts.length ? "Each dot is a building permitted since 2023. Bigger dots have more homes." : "No new buildings permitted here since 2023."; }
-  else if (BY === "aff"){ if (!AFFR) return; pts = AFFR.filter(r => here(r[3], r[2])).map(r => ({x: r[3], y: r[2], n: r[0], yr: 0, c: "#2b5da0", t: `${N0(r[0])} affordable ${r[0] === 1 ? "home" : "homes"}`})); note = pts.length ? "Each dot is a building on the city’s affordable housing list. Bigger dots have more affordable homes." : "The city’s list has no affordable buildings here."; }
+  if (BY === "homes"){ if (!PTS) return; pts = PTS.filter(p => p[3] >= SINCE && here(p[0], p[1])).map(p => ({x: p[0], y: p[1], n: p[2], yr: p[3], c: "#2b5da0", t: `${N0(p[2])} ${p[2] === 1 ? "home" : "homes"}, ${p[3]}`})); key = pts.length ? K0([["dot", "#2b5da0", "A building permitted since 2023"], ["size", "#2b5da0", "Bigger dot, more homes"]]) : K0([["h", "No new buildings permitted here since 2023"]]); }
+  else if (BY === "aff"){ if (!AFFR) return; pts = AFFR.filter(r => here(r[3], r[2])).map(r => ({x: r[3], y: r[2], n: r[0], yr: 0, c: "#2b5da0", t: `${N0(r[0])} affordable ${r[0] === 1 ? "home" : "homes"}`})); key = pts.length ? K0([["dot", "#2b5da0", "A building on the city’s affordable list"], ["size", "#2b5da0", "Bigger dot, more affordable homes"]]) : K0([["h", "The city’s list has no affordable buildings here"]]); }
   else { if (!ZP) return; const C = {1: "#2b5da0", 0: col("--sc-c-light"), "-1": col("--sc-c-red")}, gray = col("--sc-c-gray"), L = {1: "allowed more homes", 0: "same number of homes", "-1": "allowed fewer homes"};
     pts = ZP.filter(p => p[2] === w).map(p => ({x: p[0], y: p[1], n: 0, yr: +p[5].slice(0, 4), c: p[3] === null ? gray : C[p[3]], t: `${p[4]}: ${p[3] === null ? "homes not stated" : L[p[3]]}, ${p[5].slice(0, 4)}`})); note = "";
-    key = pts.length ? `<div class="kk"><b>Zoning changes since May 2023</b><span><i style="background:${C[1]}"></i>More homes</span><span><i style="background:${C[0]}"></i>Same</span><span><i style="background:${C["-1"]}"></i>Fewer</span><span><i style="background:${gray}"></i>Not stated</span></div>` : "No zoning changes passed here this term."; }
+    key = pts.length ? K0([["h", "Zoning changes since May 2023"], ["dot", C[1], "More homes allowed"], ["dot", C[0], "Same number"], ["dot", C["-1"], "Fewer"], ["dot", gray, "Not stated"]]) : K0([["h", "No zoning changes passed here this term"]]); }
   pts.sort((a, b) => a.yr - b.yr || b.n - a.n); $("mapk").innerHTML = key || note; if (!pts.length){ g.innerHTML = ""; return; }
   const R = n => v[2] * (n ? Math.min(.045, .0065 + .0032 * Math.sqrt(n)) : .0115), T = STILL ? 0 : 1500, yrs = [...new Set(pts.map(p => p.yr))];
   g.innerHTML = pts.map(p => { const [x, y] = WM.P([p.x, p.y]); return `<circle class="d" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${R(p.n).toFixed(3)}" fill="${p.c}" fill-opacity=".88" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"><title>${p.t.replace(/</g, "&lt;")}</title></circle>`; }).join("");
