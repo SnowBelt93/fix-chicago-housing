@@ -26,8 +26,8 @@
   }
   /* Follow the city: six pages, each with what is current on it */
   function follow(H, now){
-    const S = Object.fromEntries(H.subjects.map(s => [s.k, s])), up = e => e[0] >= now && !(e[3] && e[3] * 1000 < Date.now() - 36e5), B = (S.budget.next || []).filter(e => up(e) && e[2].startsWith("/2027-budget/"))[0];
-    const E = H.subjects.flatMap(s => s.next || []).filter(e => up(e) && !e[2].startsWith("/2027-budget/")).sort((a, b) => a[0].localeCompare(b[0]))[0], y = k => [S[k].y.n, S[k].y.l.split(". ")[0]], d = now <= RACE[1] ? RACE[1] : RACE[2], n = days(now, d);
+    const S = Object.fromEntries(H.subjects.map(s => [s.k, s])), up = e => e[0] >= now && !(e[3] && e[3] * 1000 < Date.now() - 36e5), B = (S.budget.next || []).filter(e => up(e) && e[2].includes("2027-budget/"))[0];
+    const E = H.subjects.flatMap(s => s.next || []).filter(e => up(e) && !e[2].includes("2027-budget/")).sort((a, b) => a[0].localeCompare(b[0]))[0], y = k => [S[k].y.n, S[k].y.l.split(". ")[0]], d = now <= RACE[1] ? RACE[1] : RACE[2], n = days(now, d);
     const L = [now <= RACE[2] && ["Race for mayor", "/mayor/", n ? n + (n === 1 ? " day" : " days") : "Today", d === RACE[2] ? "to the runoff, if one is needed" : n ? "to Election Day, " + md(d) : "is Election Day"],
       ["2027 budget", "/2027-budget/", ...B ? [md(B[0]), B[1].replace(/^The 2027 budget takes/, "Takes")] : ["27–23", "City Council vote, Dec. 29"]], E && ["What’s next", "/progress/decisions/", md(E[0]), E[1]], ["Springfield", "/progress/springfield/", ...y("state")], ["City data", "/progress/", ...y("housing")], ["Our analysis", "/stories/", "", "Two-flats, empty shops and stalled projects"]].filter(Boolean);
     return L.map(([t, u, b, l]) => `<li><a href="${u}"><strong>${t}</strong><span>${b ? `<b>${esc(b)}</b> ` : ""}<span>${esc(l)}</span></span><i aria-hidden="true">›</i></a></li>`).join("");
