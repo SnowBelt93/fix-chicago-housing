@@ -2,13 +2,13 @@
    drawn on top (shape/live.js). The news plays across it (shape/today.js): the words slide sideways and the camera goes to that story's place, six seconds each, round and round.
    Swiping, tapping a bar or an arrow stops it; the round button starts it again. A few things answer a tap. Art: tools/art/real -> shape/art/home/. Nothing moves by itself for people who turn motion off. */
 (function(){
-  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), fit = $("fit"), pins = $("pins"), still = $("still"), dim = $("dim"), hl = $("hl"), trk = $("trk"), bars = $("bars"), play = $("play"), cap = $("cap");
+  const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), fit = $("fit"), pins = $("pins"), still = $("still"), dim = $("dim"), hl = $("hl"), trk = $("trk"), bars = $("bars"), play = $("play");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, DIR = "/shape/art/home/", ASPECT = 3040 / 1600, clamp = (a, v, b) => Math.max(a, Math.min(b, v)), STAY = 6000;
   let seen = true, W = 1, H = 1, w = 1, h = 1, pan = .3, drift = !RM, live = null, frame = 0, t0 = 0, t1 = 0, egAt = 0;
   const look = () => city.dataset.look, part = i => look().split("-")[i], phone = () => W < 700;
 
-  /* where each story's place is (share of the picture), how near the camera goes on a computer and on a phone, and what the picture shows there */
-  const VIEW = {budget: [.6239, .3777, 3.7, 3.3, "City Hall"], housing: [.2393, .150, 2.6, 1.7, "The 78 as proposed", "Building heights are our estimate"], transit: [.6579, .4226, 7.4, 6.2, "Clark/Lake", "Six of the eight L lines stop here"], bears: [.0577, .3416, 3.7, 2.8, "Soldier Field"], race: [.5683, .3, 1.7, 1.45]};
+  /* where each story's place is (share of the picture), how near the camera goes on a computer and on a phone. The pictures carry no names (the owner, Dec. 31): a story shows its topic, not the place behind it */
+  const VIEW = {budget: [.6239, .3777, 3.7, 3.3], housing: [.2393, .150, 2.6, 1.7], transit: [.6579, .4226, 7.4, 6.2], bears: [.0577, .3416, 3.7, 2.8], race: [.5683, .3, 1.7, 1.45]};
   let at = null, turn = 0, fly = null, since = 0, net = null;
   const cam = {x: 0, y: 0, z: 1}, ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
   const room = () => { const st = trk.children[i] && trk.children[i].firstElementChild; return st ? st.getBoundingClientRect().top - city.getBoundingClientRect().top : H * .5; };      // where the words start
@@ -19,7 +19,7 @@
   }
   function put(){ const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; pins.style.setProperty("--iz", 1 / cam.z); }
   const crisp = on => { fit.style.willChange = on ? "auto" : "transform"; };      // a close-up that has arrived is redrawn at full sharpness
-  function lay(){ W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => { e.style.width = w + "px"; e.style.height = h + "px"; }); if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); fly = null; city.style.setProperty("--ct", room() + "px"); Object.assign(cam, goal()); put(); crisp(!!at); lock = performance.now() + 400; trk.scrollLeft = i * W; if (RM) paint(performance.now()); }
+  function lay(){ W = pic.clientWidth; H = pic.clientHeight; w = Math.max(W * 1.07, H * ASPECT); h = w / ASPECT; [fit, pins].forEach(e => { e.style.width = w + "px"; e.style.height = h + "px"; }); if (live) live.size(W, H, Math.min(2, devicePixelRatio || 1)); fly = null; Object.assign(cam, goal()); put(); crisp(!!at); lock = performance.now() + 400; trk.scrollLeft = i * W; if (RM) paint(performance.now()); }
   function paint(now){ if (!live) return; live.draw(now, {x: cam.x, y: cam.y, k: w * cam.z / live.D.w}, RM); if (at === "transit") lines(now); if (acts.length) stage(now); }
   const settle = now => { t0 = Math.asin(clamp(-1, (pan - .5) / .46, 1)); t1 = now; }, wake = () => { if (!frame && !RM) frame = requestAnimationFrame(tick); };
   let was = 0;
@@ -38,7 +38,7 @@
   /* the close-up: a sharp picture of the place (tools/art/real/zoom.py) fades in over the city. City Hall and Clark/Lake are hidden from this side, so the towers in front are cut down there.
      Housing builds The 78's plan group by group; Getting around lays the eight L lines over the streets. */
   const got = {}, img = src => got[src] = got[src] || new Promise((ok, no) => { const m = new Image(); m.onload = () => ok(m); m.onerror = () => { delete got[src]; no(src); }; m.src = src; });
-  const files = k => [`${DIR}zoom-${look()}-${k}.webp`, ...Array.from({length: k === "housing" ? 5 : 0}, (_, j) => `${DIR}zoom-${look()}-${k}-${j + 1}.webp`)];
+  const files = k => [k, ...Array.from({length: k === "housing" ? 5 : 0}, (_, j) => k + "-" + (j + 1))].map(q => `${DIR}zoom-${look()}-${q}${phone() ? "-s" : ""}.webp`);      // phones get smaller ones (tools/art/real/small.py)
   function near(k, swap){
     const id = turn, old = [...hl.children], gone = () => old.forEach(e => { e.style.opacity = 0; setTimeout(() => e.remove(), 700); }), b = live && k && live.D.zooms[k]; dim.style.opacity = b ? 1 : 0; if (!swap) since = performance.now();
     if (!b){ gone(); if (live) live.zone(null); return; }
@@ -56,7 +56,7 @@
     g.strokeStyle = fade("#ffffff"); g.lineWidth = .8; g.setLineDash([7, 60]); P.forEach(([, s, p], j) => { g.lineDashOffset = -now / 60 * (j % 2 ? 1 : -1) + j * 23; g.stroke(p); }); g.setLineDash([]); g.globalAlpha = 1;
   }
   function look_(k){                                                       // send the camera to a story's place
-    k = VIEW[k] ? k : null; if (k === at && turn) return; ++turn; at = k; city.dataset.at = k || ""; const v = VIEW[k], q = v && v[4]; cap.hidden = !q; if (q){ cap.innerHTML = `<b>${v[4]}</b>${v[5] ? `<span>${v[5]}</span>` : ""}`; if (window.scWalk) scWalk(cap); } city.style.setProperty("--ct", room() + "px");
+    k = VIEW[k] ? k : null; if (k === at && turn) return; ++turn; at = k; city.dataset.at = k || "";
     near(k); crisp(false); fly = RM ? null : {a: {...cam}, t: performance.now(), ms: 1500}; if (RM){ Object.assign(cam, goal()); put(); crisp(!!at); paint(performance.now()); } wake();
   }
 
@@ -64,7 +64,9 @@
   let i = 0, el = 0, going = false, held = 0, lock = 0, opened = false;
   const key = j => trk.children[j].dataset.k, n = () => trk.children.length;
   function mark(){ [...trk.children].forEach((e, j) => e.toggleAttribute("inert", j !== i)); [...bars.children].forEach((b, j) => { b.setAttribute("aria-current", j === i); b.firstElementChild.firstElementChild.style.transform = `scaleX(${j < i ? 1 : j > i ? 0 : going ? el / STAY : 1})`; }); play.setAttribute("aria-label", going ? "Pause" : "Play"); play.classList.toggle("on", going); if (window.scWalk) scWalk(play.parentNode); }
-  function to(j, keep){ if (!n()) return; const on = j > i; i = (j + n()) % n(); const from = Math.round(trk.scrollLeft / W); el = 0; const far = Math.abs(i - from) > 1; if (!keep) going = false; lock = performance.now() + 900; trk.scrollTo({left: i * W, behavior: RM || !opened || far ? "auto" : "smooth"}); if (far && !RM && opened) trk.children[i].firstElementChild.animate([{opacity: 0, transform: `translateX(${on ? 60 : -60}px)`}, {opacity: 1, transform: "none"}], {duration: 480, easing: "cubic-bezier(.2,.8,.2,1)"}); mark(); look_(key(i)); const nx = trk.children[(i + 1) % n()]; if (nx && live && live.D.zooms[nx.dataset.k] && going) setTimeout(() => files(nx.dataset.k).forEach(f => img(f).catch(() => {})), 2500); }
+  function to(j, keep){ if (!n()) return; const on = j > i; i = (j + n()) % n(); const from = Math.round(trk.scrollLeft / W); el = 0; const far = Math.abs(i - from) > 1; if (!keep) going = false; lock = performance.now() + 900; trk.scrollTo({left: i * W, behavior: RM || !opened || far ? "auto" : "smooth"}); if (far && !RM && opened) trk.children[i].firstElementChild.animate([{opacity: 0, transform: `translateX(${on ? 60 : -60}px)`}, {opacity: 1, transform: "none"}], {duration: 480, easing: "cubic-bezier(.2,.8,.2,1)"}); mark(); look_(key(i)); ahead(); }
+  /* the next close-up loads while this story plays, so it is sharp when the camera gets there */
+  function ahead(){ if (!n()) return; const k = key(i), nx = [...trk.children].map((_, j) => key((i + j) % n())).find(q => VIEW[q] && q !== "race" && q !== k); const q = VIEW[k] && k !== "race" ? files(k) : []; Promise.allSettled(q.map(img)).then(() => { if (nx) files(nx).forEach(f => img(f).catch(() => {})); }); }
   function count(dt){ if (!going || held || fly) return; el += dt; if (el >= STAY) return to(i + 1, true); const b = bars.children[i]; if (b) b.firstElementChild.firstElementChild.style.transform = `scaleX(${el / STAY})`; }
   let hand = -1e9; ["pointerdown", "touchmove", "wheel"].forEach(e => trk.addEventListener(e, () => { hand = performance.now(); }, {passive: true}));      // only a hand on it counts as a swipe
   trk.addEventListener("scroll", () => { const t = performance.now(); if (t < lock || trk.clientWidth !== W) return; if (t - hand > 3000){ if (Math.abs(trk.scrollLeft - i * W) > 2) trk.scrollLeft = i * W; return; } const j = clamp(0, Math.round(trk.scrollLeft / W), n() - 1); if (j !== i){ i = j; el = 0; going = false; mark(); look_(key(i)); } }, {passive: true});
@@ -76,7 +78,7 @@
   city.addEventListener("keydown", e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d){ e.preventDefault(); to(i + d); } });
   window.scReel = () => { if (!n()) return; i = Math.min(i, n() - 1); mark(); trk.scrollLeft = i * W; if (opened) look_(key(i)); };
   const open_ = () => { if (opened || !n()) return; going = !RM && !(navigator.connection && navigator.connection.saveData); to(0, true); opened = true; };      // the whole city first, then the first story's place
-  scReel(); setTimeout(open_, RM ? 0 : 1400);
+  scReel(); setTimeout(ahead, 500); setTimeout(open_, RM ? 0 : 1400);
 
   /* the light follows the day */
   let worn = 0; function wear(l){ const id = ++worn, im = new Image(); im.onload = () => { if (id !== worn) return; city.dataset.look = l; still.src = im.src; if (at) near(at, true); F = []; fall(); if (RM) paint(performance.now()); }; im.src = DIR + "city-" + l + ".webp"; }

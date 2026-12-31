@@ -278,7 +278,6 @@ def home():
 .shade{{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(8,20,38,.66),transparent 22%),linear-gradient(90deg,rgba(8,20,38,.82),rgba(8,20,38,.6) 34%,transparent 62%),linear-gradient(transparent 62%,rgba(8,20,38,.88) 88%)}}
 .top{{position:absolute;left:0;right:0;top:0;pointer-events:none;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:10px 20px 0;display:flex;align-items:center;gap:0 14px}}
 .city h1{{font:600 24px/1.2 var(--sc-font);letter-spacing:-.015em;margin:0;color:#fff}}.city .top a{{pointer-events:auto;margin-left:auto;color:#fff;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:8px 0;white-space:nowrap}}
-#cap{{position:absolute;right:max(20px,calc(50vw - 540px));top:auto;bottom:80px;margin:0;background:#fff;color:var(--sc-ink);border-radius:10px;padding:7px 12px;font-size:14px;line-height:1.35;box-shadow:0 3px 14px rgba(10,20,40,.3);pointer-events:none;animation:capin .5s 1.1s both}}#cap b{{display:block;font-weight:600}}#cap span{{color:var(--sc-ink2)}}@keyframes capin{{from{{opacity:0;transform:translateY(6px)}}}}
 #trk{{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}}#trk::-webkit-scrollbar{{display:none}}
 .st{{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:flex-end;justify-content:center;padding-bottom:78px;box-sizing:border-box}}.st-in{{width:100%;max-width:1120px;box-sizing:border-box;padding:0 20px}}.st-in > *{{max-width:640px}}
 .city .st-k{{margin:0 0 4px;font-size:16px;font-weight:600;color:#fff}}.city .st h2{{margin:0;font:600 32px/1.16 var(--sc-font);letter-spacing:-.018em;text-wrap:balance;color:#fff}}.st h2 a{{color:#fff;text-decoration:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
@@ -292,11 +291,11 @@ def home():
 .city[data-at=bears] .shade{{background:linear-gradient(rgba(8,20,38,.62),transparent 20%),linear-gradient(transparent 38%,rgba(8,20,38,.9) 78%)}}
 @media (hover:hover){{.st h2 a:hover{{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}#bars button:hover{{opacity:1}}}}
 @media (max-width:899px){{ #prev,#next{{display:none}} }}
-@media (max-width:699px){{ .city{{height:clamp(320px,46svh,360px)}} .top{{padding:5px 16px 0}} .city h1{{font-size:19px}} .city .top a{{font-size:15px}} #cap{{right:16px;top:auto;bottom:calc(100% - var(--ct,50%) + 2px);font-size:13px;padding:5px 10px}}
+@media (max-width:699px){{ .city{{height:clamp(320px,46svh,360px)}} .top{{padding:5px 16px 0}} .city h1{{font-size:19px}} .city .top a{{font-size:15px}}
   .st{{padding-bottom:58px}} .st-in{{padding:0 16px}} .city .st h2{{font-size:23px;line-height:1.2}} .city .st-k{{font-size:15px}}
   .ctl{{padding:0 16px 6px;gap:10px}} #bars{{gap:5px}} .shade{{background:linear-gradient(rgba(8,20,38,.62),transparent 22%),linear-gradient(transparent 26%,rgba(8,20,38,.92) 64%)}} }}
-@media (max-width:699px){{ .city:not([data-at=housing]) #cap span{{display:none}} .st{{padding-bottom:50px !important}} }}
-@media (prefers-reduced-motion:reduce){{ .egg,#cap{{animation:none}} }}
+@media (max-width:699px){{ .st{{padding-bottom:50px !important}} }}
+@media (prefers-reduced-motion:reduce){{ .egg{{animation:none}} }}
 </style>
 </head>
 <body>
@@ -308,7 +307,6 @@ def home():
     <canvas id="flakes" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
     <div id="trk"><!--st--><!--/st--></div>
     <div class="top"><h1>What’s new in Chicago</h1><a href="/news/">All news</a></div>
-    <p id="cap" hidden></p>
     <div class="ctl"><button type="button" id="prev" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="bars"><!--bars--><!--/bars--></div><button type="button" id="next" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5l11 6.500-11 6.500z" fill="#fff"/><path class="pa" d="M8.500 5.500v13M15.500 5.500v13"/></svg></button></div>
     <p class="egg" id="egg" role="status" hidden></p>
   </section>

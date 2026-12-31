@@ -92,6 +92,7 @@ All tools | Todas las herramientas | 所有工具 | Wszystkie narzędzia
 Two-flats, empty shops and stalled projects | Edificios de dos pisos, locales vacíos y proyectos detenidos | 两层公寓、空置店铺与停滞项目 | Dwupiętrowce, puste lokale i wstrzymane projekty
 City Council vote, Dec. 29 | Votación del Concejo Municipal, 29 de dic. | 市议会投票，12月29日 | głosowanie Rady Miasta, 29 grudnia
 Takes effect | Entra en vigor | 生效 | Wchodzi w życie
+Projects | Proyectos | 项目 | Inwestycje
 Follow the city | Sigue a la ciudad | 关注城市动态 | Śledź sprawy miasta
 """)
 R = [

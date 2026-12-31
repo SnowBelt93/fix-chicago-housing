@@ -18,9 +18,10 @@
   }
   const day = (d, now, o) => { const n = days(d, now), t = o.plain ? md(d) : n === 0 ? "Today" : n === 1 ? "Yesterday" : md(d); return `<span class="n-d"${t === "Today" ? ' data-i="Today, the date"' : ""}>${t}</span>`; };
   const BUILD = /develop|tower|zoning|construct|apartment|homes|units|build|stories|high-rise|permit/i;      // only a story about building goes to The 78's plan; the rest keep the whole city
+  const TOPIC = {budget: "Budget", transit: "Transit"};
   function html(H, T, now, o = {}){
     const L = list(H, T, now);
-    return {fo: follow(H, now), st: L.map(x => `<article class="st" data-k="${x.k === "housing" && !BUILD.test(x.h) ? "" : x.k}"><div class="st-in"><p class="st-k">${x.t}</p><h2><a href="${esc(x.u)}"${x.own ? "" : ' target="_blank" rel="noopener" translate="no" lang="en"'}>${esc(x.h)}</a></h2><p class="st-m"><span${x.own ? "" : ' translate="no"'}>${esc(x.s)}</span>${day(x.day, now, o)}${!x.own && o.seen && x.d > o.seen ? '<em class="n-new">New</em>' : ""}</p></div></article>`).join(""),
+    return {fo: follow(H, now), st: L.map(x => `<article class="st" data-k="${x.k === "housing" && !BUILD.test(x.h) ? "" : x.k}"><div class="st-in"><p class="st-k">${x.k === "housing" && BUILD.test(x.h) ? "Projects" : TOPIC[x.k] || x.t}</p><h2><a href="${esc(x.u)}"${x.own ? "" : ' target="_blank" rel="noopener" translate="no" lang="en"'}>${esc(x.h)}</a></h2><p class="st-m"><span${x.own ? "" : ' translate="no"'}>${esc(x.s)}</span>${day(x.day, now, o)}${!x.own && o.seen && x.d > o.seen ? '<em class="n-new">New</em>' : ""}</p></div></article>`).join(""),
       bars: L.map((x, j) => `<button type="button" aria-label="Story ${j + 1} of ${L.length}"><i><b></b></i></button>`).join("")};
   }
   /* Follow the city: six pages, each with what is current on it */
