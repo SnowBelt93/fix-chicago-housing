@@ -88,6 +88,10 @@ Housing, transit and money | Vivienda, transporte y dinero | 住房、交通与�
 Two-flats and empty shops | Edificios de dos pisos y locales vacíos | 两层公寓与空置店铺 | Dwupiętrowce i puste lokale
 Votes and meetings | Votaciones y reuniones | 投票与会议 | Głosowania i posiedzenia
 Short lessons | Lecciones breves | 简短课程 | Krótkie lekcje
+All tools | Todas las herramientas | 所有工具 | Wszystkie narzędzia
+Two-flats, empty shops and stalled projects | Edificios de dos pisos, locales vacíos y proyectos detenidos | 两层公寓、空置店铺与停滞项目 | Dwupiętrowce, puste lokale i wstrzymane projekty
+City Council vote, Dec. 29 | Votación del Concejo Municipal, 29 de dic. | 市议会投票，12月29日 | głosowanie Rady Miasta, 29 grudnia
+Takes effect | Entra en vigor | 生效 | Wchodzi w życie
 Follow the city | Sigue a la ciudad | 关注城市动态 | Śledź sprawy miasta
 """)
 R = [
@@ -98,6 +102,7 @@ R = [
  Q('homes permitted in {#}. The city needs {#} a year.', 'viviendas con permiso en {1}. La ciudad necesita {2} al año.', '套住房在{1}年获批。全市每年需要{2}套。', 'mieszkań z pozwoleniem w {1} r. Miasto potrzebuje {2} rocznie.'),
  Q('homes permitted in Ward {#} in the past year', 'viviendas con permiso en el Distrito {1} en el último año', '套住房过去一年在第{1}选区获批', 'mieszkań z pozwoleniem w okręgu {1} w ostatnim roku'),
  Q('home permitted in Ward {#} in the past year', 'vivienda con permiso en el Distrito {1} en el último año', '套住房过去一年在第{1}选区获批', 'mieszkanie z pozwoleniem w okręgu {1} w ostatnim roku'),
+ Q('homes permitted in {#}', 'viviendas con permiso en {1}', '套住房在{1}年获批', 'mieszkań z pozwoleniem w {1} r.'),
  Q('Story {#} of {#}', 'Noticia {1} de {2}', '第{1}条，共{2}条', 'Wiadomość {1} z {2}'),
  Q('{#} bills', '{1} proyectos', '{1}项法案', '{1} projektów'), Q('{#} sites', '{1} sitios', '{1}个选址', 'Lokalizacje: {1}'), Q('{#} days', '{1} días', '{1}天', 'Dni: {1}'), Q('{#} day', '{1} día', '{1}天', '{1} dzień'),
  P('to Election Day, Feb. 23', 'para el día de la elección, @1', '距选举日@1', 'do dnia wyborów, @1'),

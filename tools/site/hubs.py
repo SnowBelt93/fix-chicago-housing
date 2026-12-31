@@ -237,7 +237,7 @@ def home_cards():
     js = 'require(process.argv[1]);const f=globalThis.scToday,R=f=>JSON.parse(require("fs").readFileSync(f,"utf8"));process.stdout.write(JSON.stringify(f(R(process.argv[2]),R(process.argv[3]),new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date()),{plain:1})))'
     out = json.loads(subprocess.run(['node', '-e', js, P('shape', 'today.js'), H, T], capture_output=True, text=True, check=True).stdout)
     p = P('index.html'); h = open(p, encoding='utf-8').read()
-    for k in ('st', 'bars'): a, b = f'<!--{k}-->', f'<!--/{k}-->'; h = h[:h.index(a) + len(a)] + out[k] + h[h.index(b):]
+    for k in ('st', 'bars', 'fo'): a, b = f'<!--{k}-->', f'<!--/{k}-->'; h = h[:h.index(a) + len(a)] + out[k] + h[h.index(b):]
     open(p, 'w', encoding='utf-8').write(h)
 def home():
     eg = ''.join(f'<button type="button" class="eg" data-e="{k}"{" id=egT" if k == "train" else ""} aria-label="{n}" style="left:{x}%;top:{y}%"></button>' for k, n, x, y in EGGS)
@@ -245,8 +245,6 @@ def home():
     tg = lambda *L: '<div class="t-g">' + ''.join(f'<a href="{u}">{img(i)}<b>{n}</b><span>{t}</span></a>' for u, i, n, t in L) + '</div>'
     tools = tg(('/housing/', 'z_mid', 'Housing', 'Change the zoning'), ('/transit/', 'train', 'Transit', 'Draw a new line'), ('/budget/', 'b_spend', 'Budget', 'Close the gap'),
                ('/pensions/', 'p_pay', 'Pensions', 'Pay down the debt'), ('/bears/', 'stadium', 'Bears stadium', 'Compare the sites'), ('/tracker/', 'permits', 'Permit tracker', 'See what’s being built'))
-    follow = tg(('/mayor/', 'm_vote', 'Race for mayor', 'Who’s running'), ('/2027-budget/', 'b_civic', '2027 budget', 'What passed'), ('/progress/', art('homes'), 'City data', 'Housing, transit and money'),
-                ('/stories/', 'z_3flat', 'Our analysis', 'Two-flats and empty shops'), ('/progress/decisions/', art('decisions'), 'What’s next', 'Votes and meetings'), ('/learn/', 'b_people', 'Learn', 'Short lessons'))
     desc = 'Chicago news, and tools to test a change to housing, transit, the city budget, pensions and the Bears stadium. Look up your address, your ballot and the race for mayor.'
     return f"""<!doctype html>
 <html lang="en">
@@ -316,10 +314,10 @@ def home():
   </section>
   <main class="hub" role="presentation">
   <script src="/shape/today.js"></script><script src="/shape/live.js"></script><script src="/shape/home.js"></script>
-  <section class="t-s"><h2>Tools</h2>{tools}</section>
+  <section class="t-s"><div class="h-hd"><h2>Tools</h2><a href="/simulators/">All tools</a></div>{tools}</section>
   <section class="h-card n-adr" id="secA"><div><h2>Look up your address</h2><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form><p class="h-msg" id="amsg" aria-live="polite"></p></div>
     <div class="h-ask"><a href="/wards/">Your alderperson</a><a href="/ballot/">Your ballot</a><a href="/lot/">Zoning and new buildings</a><a href="/grants/">Grants</a></div></section>
-  <section class="t-s"><h2>Follow the city</h2>{follow}</section>
+  <section class="h-card f-c"><h2>Follow the city</h2><ul class="f-l" id="fol"><!--fo--><!--/fo--></ul></section>
   <div data-ad="home"></div>
   </main>
 </main>

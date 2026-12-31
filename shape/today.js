@@ -20,13 +20,21 @@
   const BUILD = /develop|tower|zoning|construct|apartment|homes|units|build|stories|high-rise|permit/i;      // only a story about building goes to The 78's plan; the rest keep the whole city
   function html(H, T, now, o = {}){
     const L = list(H, T, now);
-    return {st: L.map(x => `<article class="st" data-k="${x.k === "housing" && !BUILD.test(x.h) ? "" : x.k}"><div class="st-in"><p class="st-k">${x.t}</p><h2><a href="${esc(x.u)}"${x.own ? "" : ' target="_blank" rel="noopener" translate="no" lang="en"'}>${esc(x.h)}</a></h2><p class="st-m"><span${x.own ? "" : ' translate="no"'}>${esc(x.s)}</span>${day(x.day, now, o)}${!x.own && o.seen && x.d > o.seen ? '<em class="n-new">New</em>' : ""}</p></div></article>`).join(""),
+    return {fo: follow(H, now), st: L.map(x => `<article class="st" data-k="${x.k === "housing" && !BUILD.test(x.h) ? "" : x.k}"><div class="st-in"><p class="st-k">${x.t}</p><h2><a href="${esc(x.u)}"${x.own ? "" : ' target="_blank" rel="noopener" translate="no" lang="en"'}>${esc(x.h)}</a></h2><p class="st-m"><span${x.own ? "" : ' translate="no"'}>${esc(x.s)}</span>${day(x.day, now, o)}${!x.own && o.seen && x.d > o.seen ? '<em class="n-new">New</em>' : ""}</p></div></article>`).join(""),
       bars: L.map((x, j) => `<button type="button" aria-label="Story ${j + 1} of ${L.length}"><i><b></b></i></button>`).join("")};
+  }
+  /* Follow the city: six pages, each with what is current on it */
+  function follow(H, now){
+    const S = Object.fromEntries(H.subjects.map(s => [s.k, s])), up = e => e[0] >= now && !(e[3] && e[3] * 1000 < Date.now() - 36e5), B = (S.budget.next || []).filter(e => up(e) && e[2].startsWith("/2027-budget/"))[0];
+    const E = H.subjects.flatMap(s => s.next || []).filter(e => up(e) && !e[2].startsWith("/2027-budget/")).sort((a, b) => a[0].localeCompare(b[0]))[0], y = k => [S[k].y.n, S[k].y.l.split(". ")[0]], d = now <= RACE[1] ? RACE[1] : RACE[2], n = days(now, d);
+    const L = [now <= RACE[2] && ["Race for mayor", "/mayor/", n ? n + (n === 1 ? " day" : " days") : "Today", d === RACE[2] ? "to the runoff, if one is needed" : n ? "to Election Day, " + md(d) : "is Election Day"],
+      ["2027 budget", "/2027-budget/", ...B ? [md(B[0]), B[1].replace(/^The 2027 budget takes/, "Takes")] : ["27–23", "City Council vote, Dec. 29"]], E && ["What’s next", "/progress/decisions/", md(E[0]), E[1]], ["Springfield", "/progress/springfield/", ...y("state")], ["City data", "/progress/", ...y("housing")], ["Our analysis", "/stories/", "", "Two-flats, empty shops and stalled projects"]].filter(Boolean);
+    return L.map(([t, u, b, l]) => `<li><a href="${u}"><strong>${t}</strong><span>${b ? `<b>${esc(b)}</b> ` : ""}<span>${esc(l)}</span></span><i aria-hidden="true">›</i></a></li>`).join("");
   }
   root.scToday = html; if (typeof document === "undefined") return;   // node, writing the first version of the page
   const E = i => document.getElementById(i); if (!E("trk")) return;
   const q = new URLSearchParams(location.search).get("day"), now = /^\d{4}-\d\d-\d\d$/.test(q || "") ? q : ct(new Date()); let seen = ""; try { seen = localStorage.getItem("sc-home-seen") || ""; } catch (e){}
   const J = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([J("/progress/data/home.json"), J("/news/data/top.json")]).then(([H, T]) => { if (!H) return; const h = html(H, T, now, {seen: seen.length > 10 ? seen : ""}); [["trk", h.st], ["bars", h.bars]].forEach(([i, x]) => { E(i).innerHTML = x; if (window.scWalk) scWalk(E(i)); }); if (window.scReel) scReel();
+  Promise.all([J("/progress/data/home.json"), J("/news/data/top.json")]).then(([H, T]) => { if (!H) return; const h = html(H, T, now, {seen: seen.length > 10 ? seen : ""}); [["trk", h.st], ["bars", h.bars], ["fol", h.fo]].forEach(([i, x]) => { E(i).innerHTML = x; if (window.scWalk) scWalk(E(i)); }); if (window.scReel) scReel();
     try { localStorage.setItem("sc-home-seen", new Date().toISOString().slice(0, 16) + "Z"); } catch (e){} });
 })(typeof window === "undefined" ? globalThis : window);
