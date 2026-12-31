@@ -1,6 +1,10 @@
 """Dec. 30, 2026: the home page that leads with what's new, and our own number beside a story (tools/news/tryit.py)."""
 from i18n_re import rows, P, Q
 T = rows("""
+by then last year. | a esa fecha del año pasado. | 人。 | rok temu do tego dnia.
+by then in 2025. | a esa fecha de 2025. | 人（2025年）。 | do tego dnia w 2025 r.
+by then in 2026. | a esa fecha de 2026. | 人（2026年）。 | do tego dnia w 2026 r.
+by then in 2027. | a esa fecha de 2027. | 人（2027年）。 | do tego dnia w 2027 r.
 What’s new in Chicago | Lo nuevo en Chicago | 芝加哥最新动态 | Co nowego w Chicago
 News, votes and city records, with the tools to test a change. | Noticias, votaciones y registros de la ciudad, con herramientas para probar un cambio. | 新闻、表决和市政记录，以及测试各种改变的工具。 | Wiadomości, głosowania i dane miasta oraz narzędzia do sprawdzania zmian.
 City budget | Presupuesto de la ciudad | 市预算 | Budżet miasta
@@ -123,4 +127,20 @@ R = [
  Q('Story {#} of {#}', 'Noticia {1} de {2}', '第{1}条，共{2}条', 'Wiadomość {1} z {2}'),
  Q('{#} bills', '{1} proyectos', '{1}项法案', '{1} projektów'), Q('{#} sites', '{1} sitios', '{1}个选址', 'Lokalizacje: {1}'), Q('{#} days', '{1} días', '{1}天', 'Dni: {1}'), Q('{#} day', '{1} día', '{1}天', '{1} dzień'),
  P('to Election Day, Feb. 23', 'para el día de la elección, @1', '距选举日@1', 'do dnia wyborów, @1'),
+ # the change of year (tools/progress/newyear.py)
+ Q('homes so far in {#}. Closing the housing shortage by 2041 would take about', 'viviendas en lo que va de {1}. Cerrar el déficit para 2041 exigiría unas', '套住房（{1}年至今）。要在2041年前补上缺口，每年大约需要', 'mieszkań w {1} r. (do tej pory). Likwidacja niedoboru do 2041 r. wymagałaby rocznie około'),
+ Q('homes in {#}. Closing the housing shortage by 2041 would take about', 'viviendas en {1}. Cerrar el déficit para 2041 exigiría unas', '套住房（{1}年全年）。要在2041年前补上缺口，每年大约需要', 'mieszkań w {1} r. Likwidacja niedoboru do 2041 r. wymagałaby rocznie około'),
+ Q('It takes about {#} homes a year just to keep the shortage from growing, and Chicago last did that in {#}. Homes also come down: about {#} in {#}, which leaves a net gain of about {#}.', 'Hacen falta unas {1} viviendas al año solo para que el déficit no crezca, y Chicago lo logró por última vez en {2}. También se demuelen: unas {3} en {4}, lo que deja unas {5} netas.', '每年约需{1}套住房才能不让缺口扩大，上次做到是{2}年。也有住房被拆：{4}年约{3}套，净增约{5}套。', 'Potrzeba około {1} mieszkań rocznie, by niedobór nie rósł; ostatnio udało się to w {2} r. Mieszkań też ubywa: w {4} r. około {3}, co daje netto około {5}.'),
+ Q('{#} homes permitted in {#}.', '{1} viviendas con permiso en {2}.', '{2}年获批 {1} 套住房。', '{1} mieszkań z pozwoleniem w {2} r.'),
+ Q('CTA is at {#} of its 2019 riders, up {#} in {#}.', 'La CTA tiene {1} de los pasajeros de 2019, {2} más en {3}.', 'CTA 客流为2019年的 {1}，{3}年增长 {2}。', 'CTA ma {1} pasażerów z 2019 r., w {3} r. o {2} więcej.'),
+ Q('CTA is at {#} of its 2019 riders, down {#} in {#}.', 'La CTA tiene {1} de los pasajeros de 2019, {2} menos en {3}.', 'CTA 客流为2019年的 {1}，{3}年下降 {2}。', 'CTA ma {1} pasażerów z 2019 r., w {3} r. o {2} mniej.'),
+ *[Q('{#} people had died in traffic by {}, ' + e + ' {#} by then in {#}.', '{1} personas habían muerto en el tránsito al {2}, frente a {3} a esa fecha de {4}.', '截至 {2}，已有 {1} 人死于交通事故，{4}年同期为 {3} 人。', 'Do {2} w ruchu drogowym zginęło {1} osób, w {4} r. do tego dnia {3}.') for e in ('up from', 'down from', 'the same as')],
+ Q('Not in {#}.', 'En {1}, no.', '{1}年没有。', 'Nie w {1} r.'), Q('Yes, in {#}.', 'En {1}, sí.', '{1}年达到了。', 'Tak, w {1} r.'), Q('Filled in {#}, by the same date', 'Reparados en {1}, a la misma fecha', '{1}年同期已修补', 'Załatane w {1} r. do tej samej daty'), Q('Filled in {#}', 'Reparados en {1}', '{1}年已修补', 'Załatane w {1} r.'),
+ Q('They were. {#} had the fewest traffic deaths since at least {#}. {#} was worse:', 'Lo eran. {1} tuvo la menor cantidad de muertes viales desde al menos {2}. {3} fue peor:', '曾经是。{1}年交通死亡人数为至少{2}年以来最低。{3}年更糟：', 'Były. W {1} r. zginęło najmniej osób co najmniej od {2} r. {3} był gorszy:'),
+ Q('{#} had the fewest traffic deaths since at least {#}. {#} was higher', '{1} tuvo la menor cifra de muertes de tránsito desde al menos {2}. {3} fue más alto', '{1}年交通死亡人数为至少{2}年以来最低，{3}年有所上升', 'W {1} roku zginęło najmniej osób od co najmniej {2}. W {3} było ich więcej'),
+ Q('{#} had the fewest traffic deaths since at least {#}. {#} was lower', '{1} tuvo la menor cifra de muertes de tránsito desde al menos {2}. {3} fue más bajo', '{1}年交通死亡人数为至少{2}年以来最低，{3}年更低', 'W {1} roku zginęło najmniej osób od co najmniej {2}. W {3} było ich mniej'),
+ Q('{#} had the fewest traffic deaths since at least {#}. {#} was running higher', '{1} tuvo la menor cifra de muertes de tránsito desde al menos {2}. {3} iba más alto', '{1}年交通死亡人数为至少{2}年以来最低，{3}年同期更高', 'W {1} roku zginęło najmniej osób od co najmniej {2}. W {3} było ich dotąd więcej'),
+ Q('{#} had the fewest traffic deaths since at least {#}. {#} was running lower', '{1} tuvo la menor cifra de muertes de tránsito desde al menos {2}. {3} iba más bajo', '{1}年交通死亡人数为至少{2}年以来最低，{3}年同期更低', 'W {1} roku zginęło najmniej osób od co najmniej {2}. W {3} było ich dotąd mniej'),
+ Q('{#} against {#}', '{1} frente a {2}', '{1}年与{2}年对比', '{1} wobec {2}'), Q('for streets in {#}', 'para calles en {1}', '用于{1}年街道', 'na ulice w {1} r.'), Q('The biggest projects permitted in {#}', 'Los proyectos más grandes autorizados en {1}', '{1}年批准的最大项目', 'Największe projekty z pozwoleniem w {1} r.'),
+ Q('More people biking were seriously hurt in {#} than in any year since at least {#}', 'En {1} resultaron gravemente heridas más personas en bicicleta que en cualquier año desde al menos {2}', '{1}年骑车受重伤的人数是至少{2}年以来最多的', 'W {1} r. ciężko rannych zostało więcej rowerzystów niż w którymkolwiek roku co najmniej od {2}'),
 ]

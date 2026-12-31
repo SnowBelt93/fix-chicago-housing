@@ -334,7 +334,7 @@ function factList(){
   F.push([N0(all ? sum("homes") : NUM.homes(w)), "homes permitted since 2023", all ? "" : `#${rank("homes")} of 50`]);
   if (AFF) F.push([N0(all ? sum("aff") : NUM.aff(w)), "affordable homes on the city’s list", all ? "" : `#${rank("aff")} of 50`]);
   F.push([N0(all ? D.wards.reduce((t, x) => t + up(x.z), 0) : up(w.z)), `of ${N0(all ? sum("n") : NUM.n(w))} zoning changes allowed more homes`, ""]);
-  if (M){ const r = W && M.rows.find(x => x[0] === W); F.push([all ? `$${(M.rows.reduce((t, x) => t + x[2], 0) / 1e6).toFixed(0)}M` : usd(r ? r[2] : 0), "for streets this year", ""]); }
+  if (M){ const r = W && M.rows.find(x => x[0] === W); F.push([all ? `$${(M.rows.reduce((t, x) => t + x[2], 0) / 1e6).toFixed(0)}M` : usd(r ? r[2] : 0), `for streets in ${M.year}`, ""]); }
   return F;
 }
 function facts(){ if (!D) return; $("facts").innerHTML = factList().map(([a, b, c]) => `<li><b>${a}</b><span><i style="font-style:normal">${b}</i>${c ? ` <em>${c}</em>` : ""}</span></li>`).join(""); }

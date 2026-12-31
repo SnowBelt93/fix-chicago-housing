@@ -17,7 +17,9 @@ def load(d):
         spec = importlib.util.spec_from_file_location(os.path.basename(p)[:-3], p); m = importlib.util.module_from_spec(spec); sys.modules[spec.name] = m; spec.loader.exec_module(m); mods.append(m)
     sys.path.remove(d); return mods
 def write(lang, T, H, R, HR, W):
-    for a, b in R + HR: re.compile(a)
+    for a, b in R + HR:
+        re.compile(a); left = re.search(r'(?<![\w.&/"])[@#]\d(?!\d\d)', re.sub(r'\[\[.*?\]\]', '', b))
+        if left: raise SystemExit(f'{lang}: a translation points at a number or date its English doesn’t have ({left[0]}): {b[:120]}')
     out = {'t': {norm(k): v for k, v in T.items()}, 'h': {norm(k): v for k, v in H.items()}, 'r': [[quo(a), b] for a, b in R], 'hr': [[quo(a), b] for a, b in HR], 'w': W}
     json.dump(out, open(os.path.join(ROOT, 'shape', lang + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(lang + '.json:', len(out['t']), 'texts,', len(out['h']), 'html,', len(R) + len(HR), 'patterns')

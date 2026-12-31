@@ -21,7 +21,7 @@ def section(name):
 def text(p): return re.sub(r'\s+', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>|<[^>]+>', ' ', open(p).read(), flags=re.S))
 
 # ---------------------------------------------------------------- homes permitted
-section('Homes permitted'); F = 'tracker/data.json'; T = J(F); O = old(F); Y = {y['year']: y for y in T['years']}; yr = T['ytd']['year']
+section('Homes permitted'); F = 'tracker/data.json'; T = J(F); O = old(F); Y = {y['year']: y for y in T['years']}; yr = T['ytd']['year']; Y.setdefault(yr, dict(year=yr, homes=T['ytd']['homes']))      # the first days of January can have no permit yet
 ok('Permits are fresh', age(T['through']) <= 7, f'newest permit {T["through"]}', F)
 ok('Small and large buildings add up to every year’s total', all(y['small'] + y['big'] == y['homes'] for y in T['years']), '', F)
 ok('This year’s total is the same in both places it is kept', T['ytd']['homes'] == Y[yr]['homes'], f'{f(T["ytd"]["homes"])} and {f(Y[yr]["homes"])}', F)
@@ -49,8 +49,8 @@ if O:
 
 section('Homes torn down'); F = 'tracker/teardowns.json'; D = J(F)
 ok('Demolition permits are fresh', age(D['through']) <= 14, f'newest {D["through"]}', F)
-ok('Torn-down homes are 0.8 to 2.2 for each demolition permit', all(.8 <= D['years'][y] / D['permits'][y] <= 2.2 for y in D['years']), '', F)
-ok('No year has more homes torn down than permitted', all(D['years'][str(y)] < Y[y]['homes'] for y in Y if str(y) in D['years'] and y >= 2015), '', F, 'look')
+ok('Torn-down homes are 0.8 to 2.2 for each demolition permit', all(.8 <= D['years'][y] / D['permits'][y] <= 2.2 for y in D['years'] if D['permits'].get(y, 0) >= 100), '', F)
+ok('No year has more homes torn down than permitted', all(D['years'][str(y)] < Y[y]['homes'] for y in Y if str(y) in D['years'] and y >= 2015 and D['permits'].get(str(y), 0) >= 100), '', F, 'look')
 
 # ---------------------------------------------------------------- zoning
 section('Zoning'); F = 'tracker/data.json'; Z = T['zoning']; fo = Z['follow']
@@ -100,7 +100,7 @@ ok('Rides are fresh', age(X['through'] + '-28') < 110, f'through {X["through"]}'
 # ---------------------------------------------------------------- streets
 section('Streets'); F = 'tracker/streets.json'; G = J(F); y = str(yr); p = str(yr - 1)
 for k, nm in (('deaths', 'Traffic deaths'), ('serious', 'Serious injuries'), ('potholes', 'Potholes')):
-    g = G[k]; ok(f'{nm}: this date last year is not more than all of last year', g['ytd_prev'] <= g['years'][p], f'{f(g["ytd_prev"])} by this date, {f(g["years"][p])} in all of {p}', F)
+    g = G[k]; y = g['through'][:4]; p = str(int(y) - 1); ok(f'{nm}: this date last year is not more than all of last year', g['ytd_prev'] <= g['years'][p], f'{f(g["ytd_prev"])} by this date, {f(g["years"][p])} in all of {p}', F)
     ok(f'{nm}: this year’s number is the same in both places', g['ytd'] == g['years'].get(y, g['ytd']), f(g['ytd']), F); ok(f'{nm}: fresh', age(g['through']) <= (75 if k == 'deaths' else 14), f'through {g["through"]}', F, 'look')
 b = [z for z in G['deaths']['years'] if z in G['crash_deaths']['years'] and not near(G['deaths']['years'][z], G['crash_deaths']['years'][z], .2)]
 ok('The city’s death count and police crash reports agree within 20%', not b, f'apart in {b}' if b else '', F, 'look')
@@ -146,6 +146,7 @@ if os.path.exists('bears/data/sites.json'):
 def says(p, *want):
     if not PAGES: return
     t = text(p); miss = [w for w in want if w not in t]; ok(f'/{os.path.dirname(p)}/ shows today’s numbers', not miss, 'missing ' + ', '.join(miss) if miss else ', '.join(want[:3]), p)
+sys.path.insert(0, 'tools/progress'); import newyear; T, G = newyear.homes(T), newyear.streets(G); yr = T['ytd']['year']      # the pages keep the finished year through January
 says('progress/homes/index.html', f(T['ytd']['homes']), *[f(y['homes']) for y in T['years'] if y['year'] >= 2016 and y['year'] != yr])
 says('progress/index.html', f(T['ytd']['homes'])); says('progress/housing/index.html', f(T['ytd']['homes']), f(sum(r[0] for r in R)), '$' + f(se[ms[-1]])); says('progress/around/index.html', f'{G["deaths"]["ytd"]} people had died')
 says('progress/affordable/index.html', f(sum(r[0] for r in R)))

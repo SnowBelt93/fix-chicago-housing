@@ -39,7 +39,7 @@
     return race + budget + card("c-home", "/progress/housing/", "New homes", big(f(F.homes[0]), "permitted in the past year") + cols(F.homes[2], F.homes[1], `<b>${f(F.homes[1])}</b> <span>needed a year</span>`))
       + (E.length ? card("c-next", "/progress/decisions/", "What’s next", `<span class="dts">${E.map(e => `<span><small>${md(e[0]).split(" ")[0]}</small><b>${md(e[0]).split(" ")[1]}</b><span>${esc(e[1])}</span></span>`).join("")}</span>`) : "")
       + card("c-spr", "/progress/springfield/", "Springfield", big(F.bills[2], "bills that affect Chicago") + dots(F.bills[2], F.bills[0], F.bills[1]) + `<em><b>${F.bills[0]}</b> <span>became law</span></em>`)
-      + card("c-cta", "/progress/around/", "CTA riders", big(F.cta[0] + "%", "of 2019’s riders are back") + area(F.cta[1]) + (F.cta[2] ? `<em><b>${F.cta[2] > 0 ? "+" : "−"}${Math.abs(F.cta[2])}%</b> <span>so far this year</span></em>` : ""));
+      + card("c-cta", "/progress/around/", "CTA riders", big(F.cta[0] + "%", "of 2019’s riders are back") + area(F.cta[1]) + (F.cta[2] ? `<em><b>${F.cta[2] > 0 ? "+" : "−"}${Math.abs(F.cta[2])}%</b> <span>${F.cta[3]}</span></em>` : ""));
   }
   /* Our analysis: a different story leads each day, the others beside it */
   const turn = (L, now, k = 0) => { const n = (Math.floor(Date.parse(now) / 864e5) + k) % L.length; return [...L.slice(n), ...L.slice(0, n)]; };

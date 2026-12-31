@@ -31,7 +31,8 @@ except Exception: SRC = {}
 def _load(n):
     try: return json.load(open(os.path.join(ROOT, 'tracker', n + '.json')))
     except Exception: return None
-STR = _load('streets'); AFF = _load('affordable'); TL = _load('timelines'); RN = _load('rents')
+import newyear; from newyear import ty, then; T = newyear.homes(T)      # January shows the finished year
+STR = newyear.streets(_load('streets')); AFF = _load('affordable'); TL = _load('timelines'); RN = _load('rents')
 ZF = (T.get('zoning') or {}).get('follow')          # every zoning change passed since 2021 with a home count: [date, homes, first permit, homes permitted, homes finished]
 try: WJ = json.load(open(os.path.join(ROOT, 'wards', 'data', 'wards.json')))
 except Exception: WJ = None
@@ -66,8 +67,9 @@ CPI = {int(k): v for k, v in json.load(open(os.path.join(ROOT, 'budget', 'data',
 ytd, goal_, l12 = T['ytd'], T['goal'], T['last12']
 Y = {y['year']: y for y in T['years']}
 THRU = day(T['through']); UPDATED = day(T['updated'], True); TD_THRU = day(DEMO_THRU)
-pct = round(100 * ytd['homes'] / ytd['needed_so_far']); vs = round(100 * (ytd['homes'] / ytd['prev'] - 1))
-net26 = round((ytd['homes'] - DEMO[2026]) / 10) * 10
+pct = round(100 * ytd['homes'] / ytd['needed_so_far']); vs = round(100 * (ytd['homes'] / max(1, ytd['prev']) - 1))
+CY = ytd['year']; WHOLE = CY < newyear.TYR; DEMO = {y: n for y, n in DEMO.items() if y <= CY}; DEMO.setdefault(CY, 0)      # the year on the page, and whether it is over
+net26 = round((ytd['homes'] - DEMO[CY]) / 10) * 10
 behind = ytd['homes'] < ytd['needed_so_far']
 
 def ward_homes():
@@ -350,25 +352,25 @@ def bottom(slug, note, src):
     return f'<details class="how"><summary>Methodology and sources</summary>{gn}<p class="fine note">{note}</p><p class="fine src"><b>Sources:</b> {src}</p></details>{nav}'
 
 # ---------------------------------------------------------------- Homes permitted (live)
-YEARS = list(range(2016, 2027))
+YEARS = list(range(2016, CY + 1))
 def yearchart(net, h=210):
-    vals = [ytd['homes'] if y == 2026 else Y[y]['homes'] for y in YEARS]
-    return bars(vals, [str(y) if True else '' for y in YEARS], short=lambda v: f'{v / 1000:.1f}k', top=11000, partial=True, plabel='so far', h=h,
+    vals = [ytd['homes'] if y == CY else Y[y]['homes'] for y in YEARS]
+    return bars(vals, [str(y) if True else '' for y in YEARS], short=lambda v: f'{v / 1000:.1f}k', top=11000, partial=not WHOLE, plabel='so far', h=h,
                 caps=[DEMO[y] for y in YEARS] if net else None,
                 refs=[(goal_['close'], f'{f(goal_["close"])} a year closes the gap by 2041', f'{f(goal_["close"])} closes the gap', RED), (goal_['hold'], f'{f(goal_["hold"])} keeps it from growing', f'{f(goal_["hold"])} holds it', MUTE)],
-                aria=f'Homes permitted each year, 2016 to 2026: {f(Y[2016]["homes"])} in 2016, {f(Y[2025]["homes"])} in 2025 and {f(ytd["homes"])} so far in 2026. Every year is below the {f(goal_["close"])} a year needed.')
+                aria=f'Homes permitted each year, 2016 to {CY}: {f(Y[2016]["homes"])} in 2016, {f(Y[CY - 1]["homes"])} in {CY - 1} and {f(ytd["homes"])} {"" if WHOLE else "so far "}in {CY}. Every year is below the {f(goal_["close"])} a year needed.')
 PACE = f'<span class="chip {"bad" if behind else "good"}">{"▼ Behind pace" if behind else "▲ On pace"}</span>'
 def homes():
-    d26 = round(DEMO[2026] / 10) * 10
-    fy = max(y for y in YEARS if y < 2026); pk = max(YEARS[:-1], key=lambda y: Y[y]['homes']); dn = round(100 * (1 - Y[fy]['homes'] / Y[pk]['homes']))
+    d26 = round(DEMO[CY] / 10) * 10
+    fy = CY if WHOLE else CY - 1; pk = max((y for y in YEARS if y <= fy), key=lambda y: Y[y]['homes']); dn = round(100 * (1 - Y[fy]['homes'] / Y[pk]['homes']))
     held = [y for y in YEARS if y <= fy and Y[y]['homes'] >= goal_['hold']]
-    a = (f'{"Not yet" if behind else "Yes, this year"}. The city has permitted <b>{f(ytd["homes"])}</b> homes so far in 2026. Closing the housing shortage by 2041 would take about <b>{f(goal_["close"])}</b> a year.')
+    a = (f'{"Not yet" if behind else "Yes, in " + str(CY) if WHOLE else "Yes, this year"}. The city has permitted <b>{f(ytd["homes"])}</b> homes {"" if WHOLE else "so far "}in {CY}. Closing the housing shortage by 2041 would take about <b>{f(goal_["close"])}</b> a year.')
     say1 = (f'It takes about {f(goal_["hold"])} homes a year just to keep the shortage from growing' + (f', and Chicago last did that in {held[-1]}.' if held else '.')
-            + f' Homes also come down: about {f(d26)} this year, which leaves a net gain of about {f(net26)}.')
+            + f' Homes also come down: about {f(d26)} {ty(CY)}, which leaves a net gain of about {f(net26)}.')
     yh = ['Year', 'Homes permitted', 'Torn down (estimate)', 'Finished so far', 'Permit expired']
-    yr = [[str(y), f(ytd['homes'] if y == 2026 else Y[y]['homes']), f(DEMO[y]) if y in DEMO else '', f(Y[y]['finished']), f(Y[y]['expired'])] for y in sorted(Y)]
+    yr = [[str(y), f(ytd['homes'] if y == CY else Y[y]['homes']), f(DEMO[y]) if y in DEMO else '', f(Y[y]['finished']), f(Y[y]['expired'])] for y in sorted(Y)]
     b1 = beat(('Homes permitted each year', f'Chicago permitted {dn}% fewer homes in {fy} than in {pk}' if dn > 5 else f'{fy} was Chicago’s best year for new homes since {YEARS[0]}'), say1,
-              yearchart(True, 260) + key([('Net gain', NAVY, ''), ('Torn down (estimate)', HATCH('#8a9099', '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;'), ('2026 so far', HATCH(NAVY, '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;')]),
+              yearchart(True, 260) + key([('Net gain', NAVY, ''), ('Torn down (estimate)', HATCH('#8a9099', '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;'), *([] if WHOLE else [(f'{CY} so far', HATCH(NAVY, '#fff'), ' border: 1px solid #c9ced6; box-sizing: border-box;')])]),
               emb='homes-years', data=('homes-by-year', yh, yr))
     # where
     BIN = [(6, SEQ[4], '6 or more'), (3, SEQ[3], '3–6'), (1, SEQ[2], '1–3'), (0.0001, SEQ[0], 'Under 1'), (-1, '#eceff2', 'None')]
@@ -381,13 +383,13 @@ def homes():
               emb='homes-wards', data=('homes-by-ward', wh, wr))
     # finished
     rows = ''
-    for y in range(2019, 2027):
-        r = Y[y]; v = ytd['homes'] if y == 2026 else r['homes']; fi, ex = r['finished'], r['expired']; bu = max(0, v - fi - ex); p = lambda x: 100 * x / v
+    for y in range(2019, CY + 1):
+        r = Y[y]; v = ytd['homes'] if y == CY else r['homes']; fi, ex = r['finished'], r['expired']; bu = max(0, v - fi - ex); p = lambda x: 100 * x / max(1, v)
         rows += (f'<div><span class="y">{y}</span><div class="st"><i style="width: {p(fi):.1f}%; background: {NAVY};"></i><i style="width: {p(bu):.1f}%; background: {LIGHT};"></i><i style="width: {p(ex):.1f}%; background: #d3d9df;"></i></div>'
                  f'<span class="v"><b>{round(p(fi))}%</b> finished<span class="vl"> of {f(v)}</span></span></div>')
     fs = lambda y: round(100 * Y[y]['finished'] / Y[y]['homes']); tl = TL['years'][sorted(TL['years'])[-1]] if TL and TL.get('years') else None
     b3 = beat(('A permit is not a finished home', f'Most homes permitted by 2022 are finished. {fs(2024)}% of 2024’s are'), 'A permit isn’t a home yet.' + (f' Getting the permit takes about {tl["1"]["med"]} days for a house and {tl["50+"]["med"]} for a building with 50 or more homes. Then construction starts.' if tl and '50+' in tl and '1' in tl else ''),
-              f'<div class="fin" role="img" aria-label="Share of each year\'s permitted homes that are finished today, 2019 to 2026">{rows}</div>' + key([('Finished', NAVY, ''), ('Still under way', LIGHT, ''), ('Permit expired', '#d3d9df', '')]), emb='homes-finished')
+              f'<div class="fin" role="img" aria-label="Share of each year\'s permitted homes that are finished today, 2019 to {CY}">{rows}</div>' + key([('Finished', NAVY, ''), ('Still under way', LIGHT, ''), ('Permit expired', '#d3d9df', '')]), emb='homes-finished')
     # other cities
     b4 = ''; N = []; cnote = ''
     C = (SRC.get('bps') or {}).get('cities') or {}
@@ -400,9 +402,9 @@ def homes():
         sub = (SRC['bps'].get('suburbs') or {}); st = sorted(sub.items(), key=lambda kv: -kv[1]['2025']['u'])
         N.append(('Suburbs, homes permitted in 2025', 'homes-by-suburb', ['Suburb', 'Homes permitted'], [[n, f(v['2025']['u'])] for n, v in st], '', (1,)))
         cnote = ' The city comparison covers Chicago and 12 of the other 14 largest U.S. cities and uses the Census Building Permits Survey’s yearly place file and the population it carries for each place; Jacksonville, Indianapolis and Charlotte are filed under their county governments there and are left out. New York is its five boroughs added together. Suburbs are Illinois places of 25,000 or more people in the Chicago metro area.'
-    big = sorted((p for p in T['projects'] if p['date'][:4] == '2026'), key=lambda p: -p['homes'])[:25]
+    big = sorted((p for p in T['projects'] if p['date'][:4] == str(CY)), key=lambda p: -p['homes'])[:25]
     items = [('Every year since 2010', 'homes-by-year', yh, yr[::-1], '', (1, 2, 3, 4)), ('All 50 wards', 'homes-by-ward', wh, wr, '', (1, 2, 3)),
-             ('The biggest projects permitted this year', 'homes-biggest', ['Address', 'Neighborhood', 'Homes', 'Permitted'], [[esc(p['addr']), esc(p['ca']), f(p['homes']), day(p['date'], True)] for p in big], '<p class="fine"><a href="/tracker/">Search every permit ›</a></p>', (2, 3))]
+             (f'The biggest projects permitted {ty(CY)}', 'homes-biggest', ['Address', 'Neighborhood', 'Homes', 'Permitted'], [[esc(p['addr']), esc(p['ca']), f(p['homes']), day(p['date'], True)] for p in big], '<p class="fine"><a href="/tracker/">Search every permit ›</a></p>', (2, 3))]
     if tl:
         B = [('1', 'Single-family homes'), ('2-4', '2 to 4 homes'), ('5-49', '5 to 49 homes'), ('50+', '50 or more homes')]
         items.append(('How long a permit takes', 'homes-permit-days', ['Building', 'Median days', 'Permits counted'], [[l, str(tl[k]['med']), f(tl[k].get('n', 0))] for k, l in B if k in tl], timelines_more(), (1, 2)))
@@ -414,8 +416,8 @@ def homes():
             f'Torn-down homes are an estimate, counted every morning through the newest demolition permit ({TD_THRU}): each permit is matched to the building at its address in the city’s 2013 footprints (the one its point falls in, or the nearest within 12 m) to read how many homes it held. Permits for only a garage or porch are left out, and so are matches to a building much bigger than the one the permit describes. Looser or tighter matching moves a year’s figure by about a tenth. Most teardowns are followed by a new building, which the permit count includes. '
             'Renovation figures come from permits whose wording states the change (for example “convert from 3 units to 2”), leaving out permits that expired or were cancelled. We catch roughly half of the cuts and fewer of the additions, so both are floors, and neither is subtracted or added in the net figure. '
             'In all, at least 525 buildings lost homes (374 became single-family homes; 331 had been two-flats) and at least 281 gained them. About 1 in 4 demolition permits mention fire damage, a court order or a vacant building. Homes per ward come from the 2020 Census. “Finished” means the city marked the permit complete or issued a certificate of occupancy. Coach house applications are counted from Mar. 31, 2026; the 2021–2025 pilot cleared 907; cleared is not built.' + cnote)
-    d1 = f'So far this year: {f(ytd["homes"])} homes permitted, about {f(d26)} torn down, a net gain of about {f(net26)}.'
-    return page('homes', 'Homes', d1, top('homes', 'Homes', 'Is Chicago building enough homes?', a, f'Permits through {THRU}, 2026, updated every morning · teardowns through {TD_THRU}') + b1 + b2 + b3 + b4
+    d1 = f'{f"In {CY}" if WHOLE else "So far this year"}: {f(ytd["homes"])} homes permitted, about {f(d26)} torn down, a net gain of about {f(net26)}.'
+    return page('homes', 'Homes', d1, top('homes', 'Homes', 'Is Chicago building enough homes?', a, f'Permits through {day(T["through"], True)}, updated every morning · teardowns through {TD_THRU}') + b1 + b2 + b3 + b4
                 + nxt('What would it take?', 'Allow more homes near the L, on main streets or in your own neighborhood, then watch 15 years go by and see how close you get.', [('Open the housing simulator', '/housing/'), ('See your ward', '/wards/')], 'learn/cards/shortage.webp')
                 + '<a id="lost"></a>' + numbers(items)
                 + bottom('homes', note, 'City of Chicago building permits (new construction, demolition and renovation); City of Chicago 2013 building footprints; Census Building Permits Survey; 2020 Census housing counts by block; City of Chicago ADU pre-approval applications and shared housing registrations.') + '<script src="/progress/homesmap.js" defer></script>')
@@ -427,8 +429,8 @@ def timelines_more():
     return f'<h3>By type of review</h3><ul class="dot">{rvt}</ul><p class="sub">Half of all new home permits took between {a["p25"]} and {a["p75"]} days. This is only the city’s part: design, zoning changes and financing come first. The city changed how it records application dates in late 2023, so earlier years aren’t compared.</p>'
 def timelines_card():
     """How long a housing permit takes, from tracker/timelines.json (main's daily job): the embeddable chart."""
-    cur = sorted(TL['years'])[-1]; B = [('1', 'Single-family homes'), ('2-4', '2 to 4 homes'), ('5-49', '5 to 49 homes'), ('50+', '50 or more homes')]
-    rows = [(l, TL['years'][cur][k]['med'], f"{TL['years'][cur][k]['med']} days") for k, l in B if k in TL['years'][cur]]
+    cur = newyear.times(TL); B = [('1', 'Single-family homes'), ('2-4', '2 to 4 homes'), ('5-49', '5 to 49 homes'), ('50+', '50 or more homes')]
+    rows = [(l, TL['years'][cur][k]['med'], f"{TL['years'][cur][k]['med']} days") for k, l in B if TL['years'][cur].get(k)]
     return card(('How long a housing permit takes', f'A permit for a big building takes {rows[-1][1]} days. A house takes {rows[0][1]}'), f'Days from applying to approval, the median in {cur}.', hbars(rows, w=150), emb='homes-timelines')
 
 # ---------------------------------------------------------------- the snapshot sections
@@ -695,18 +697,18 @@ def transit():
             a, b = sum(ysum(k, yr - 1) for k in ks), sum(ysum(k, yr) for k in ks)
             rows.append([f'<b>{nm}</b>' if nm == 'CTA, all' else nm, f'{a / 1e6:.1f}M', f'{b / 1e6:.1f}M', f'<b>{sign(ch(b, a))}</b>'])
         pc = ch(cta[1], cta[0])
-        h1 = f'CTA carried 70% of its 2019 rides in 2025, counted the same way. So far in {yr}, rides are {"up" if pc >= 0 else "down"} {abs(pc):.1f}%.'
+        h1 = f'CTA carried 70% of its 2019 rides in 2025, counted the same way. {"So far in" if yr == newyear.TYR else "In"} {yr}, rides are {"up" if pc >= 0 else "down"} {abs(pc):.1f}%.'
         ytd_tile = (arrow(pc), f'CTA rides, {span} {yr} vs. {yr - 1}: buses {sign(ch(ysum("cta_bus", yr), ysum("cta_bus", yr - 1)))}, the L {sign(ch(ysum("cta_rail", yr), ysum("cta_rail", yr - 1)))}')
         mons = [f'{yr}-{m:02d}' for m in range(1, mo + 1)]
         chg = sorted(((nm_, ch(sum(ysum(k, yr) for k in ks), sum(ysum(k, yr - 1) for k in ks))) for nm_, ks in (('CTA buses', ['cta_bus']), ('The L', ['cta_rail']), ('Metra', ['metra']), ('Pace buses', ['pace_bus']))), key=lambda r: -r[1])
         RH = ['', f'{span} {yr - 1}', f'{span} {yr}', 'Change']; best = chg[0]
         allm = sorted(se['cta_bus'], reverse=True); mh = ['Month', 'CTA buses', 'The L', 'Metra', 'Pace buses']; mr = [[f'{MON[int(m[5:]) - 1]} {m[:4]}'] + [f(se[k].get(m, 0)) if se[k].get(m) else '–' for k in ('cta_bus', 'cta_rail', 'metra', 'pace_bus')] for m in allm]
-        find = f'{"The L is" if best[0] == "The L" else best[0] + (" is" if best[0] == "Metra" else " are")} gaining riders fastest this year' if best[1] > 0 else 'Rides are down this year'
+        find = f'{"The L is" if best[0] == "The L" else best[0] + (" is" if best[0] == "Metra" else " are")} gaining riders fastest {ty(yr)}' if best[1] > 0 else f'Rides are down {ty(yr)}'
         live = (f'<h3>{find}</h3><p class="sub">{span} {yr}, next to the same months of {yr - 1}. CTA as a whole is {"up" if pc >= 0 else "down"} {abs(pc):.1f}%, to {cta[1] / 1e6:.0f} million rides.</p>'
                 + hbars([(n, max(0, v), sign(v)) for n, v in chg], w=110, hi=[0]) + '<h3 style="margin-top:18px">CTA rides by month, millions</h3>'
                 + bars([round((se['cta_bus'].get(m, 0) + se['cta_rail'].get(m, 0)) / 1e6, 1) for m in mons], [MON[int(m[5:]) - 1].rstrip('.')[:3] for m in mons], fmt=lambda v: f'{v:.1f}', short=lambda v: f'{v:.0f}', h=130,
                        aria=f'CTA rides each month of {yr} in millions, {MON[0]} through {MON[mo - 1]}.'))
-        titems = [('This year against last year', 'transit-this-year', RH, rows, '', (1, 2, 3)), ('Every month since 2019', 'transit-rides-by-month', mh, mr, '<p class="fine">CTA changed how it counts in January 2025, so compare months only from then on.</p>', (1, 2, 3, 4))]
+        titems = [('This year against last year' if yr == newyear.TYR else f'{yr} against {yr - 1}', 'transit-this-year', RH, rows, '', (1, 2, 3)), ('Every month since 2019', 'transit-rides-by-month', mh, mr, '<p class="fine">CTA changed how it counts in January 2025, so compare months only from then on.</p>', (1, 2, 3, 4))]
         LIVE['transit'] = (pc, yr)
         thru_live = f'federal monthly count through {MON[mo - 1]} {yr}, checked every morning'
     ys = list(range(2015, 2026))
@@ -714,7 +716,7 @@ def transit():
     yb = bars(RV, [f'’{str(y)[2:]}' for y in ys], h=220, hi=[4, 10], aria='Rides on CTA, Metra and Pace in millions a year: 626 in 2015, 550 in 2019, 231 in 2020 and 381 in 2025.')
     c1 = beat(('Rides a year, millions', 'Transit carried 381 million rides in 2025, down from 550 million in 2019'), 'CTA, Metra and Pace together, in millions. Against 2019, CTA is back to 70%, Pace buses to 67% and Metra to 62%.',
               yb, emb='transit-rides', data=('transit-rides-by-year', ['Year', 'Rides on CTA, Metra and Pace, millions'], [[str(y), str(v)] for y, v in zip(ys, RV)]))
-    if live: c1 = c1.replace(yb, toggle(('Every year', yb), (f'{yr} so far', live)))      # the embed keeps the yearly bars alone
+    if live: c1 = c1.replace(yb, toggle(('Every year', yb), (f'{yr} so far' if yr == newyear.TYR else str(yr), live)))      # the embed keeps the yearly bars alone
     late = sum(p[3] == 'bad' for p in CTA_PROJ)
     c2 = beat(('CTA’s big projects', f'{ {1: "One", 2: "Two", 3: "Three"}.get(late, late)} of CTA’s {len(CTA_PROJ)} big projects {"is" if late == 1 else "are"} behind schedule' if late else 'CTA’s big projects are on schedule'), 'The numbers on the map match the list. Tap a project to see where it stands and what it costs. Rail cars and the fare system aren’t in one place, so they have no marker.', cls='wide', fig='<div class="mapr"><div class="mp">' + lmap() + ky([('num', '#1a1d21', 'A big project, numbered as in the list'), ('box edge', '#ffcf5c', 'Track being built or rebuilt'), ('ramp', '#c60c30 0 20%,#00a1de 0 40%,#009b3a 0 60%,#62361b 0 80%,#f9461c 0', 'L lines, in their own colors'), ('dash', '#c60c30', 'Not open yet'), ('ring', '#1a1d21', 'Station')], 'uk') + '</div><div class="plist">' + ''.join(prow(f'<i class="pnum">{i}</i>{n}', stt, c, due, f'{t}.', b, src, d, u) for i, (n, b, stt, c, t, due, src, d, u) in enumerate(CTA_PROJ, 1)) + '</div></div>')
     nd = [x for x in NITA_DATES if x[0] >= TODAY][:4]
@@ -724,7 +726,7 @@ def transit():
                ('What the agencies report', '', ['', ''], [['CTA service, 2025 vs. 2024', '+14%'], ['Riders on frequent bus routes', '+21%'], ['Riders on other routes', '+11%']], '', (1,)),
                ('The transit law’s dates so far', '', None, None, f'<ol class="dl">{li(True)}</ol><p class="fine">From the agency’s <a href="{NITA_SUM}" target="_blank" rel="noopener">summary of the law</a>. We don’t yet track whether each was met. <a href="/learn/#nita">What the law changed ›</a></p>', ())]
     goal('There is no official ridership target', 'What the 2025 transit law does set is a list of deadlines, plus a rule that fares and other income cover 25% of running costs from 2028 and 20% from 2029.', 'The agency’s summary', NITA_SUM, none=True)
-    a = 'Slowly. CTA carried <b>70%</b> of its 2019 rides in 2025, counted the same way' + (f', and rides are {"up" if pc >= 0 else "down"} <b>{abs(pc):.1f}%</b> so far this year.' if pc is not None else '.')
+    a = 'Slowly. CTA carried <b>70%</b> of its 2019 rides in 2025, counted the same way' + (f', and rides are {"up" if pc >= 0 else "down"} <b>{abs(pc):.1f}%</b> {ty(yr, True)}.' if pc is not None else '.')
     note = ('In 2025 CTA changed how it counts riders: new fareboxes and passenger counters, and rides the old system missed. That added 5.9% to its 2025 total (8.5% on buses, 2.4% on the L). '
             'On the new count 2025 was 338.0 million rides; on the old count, 319.2 million, which is the figure compared with 2019 here. The 2026 gain compares two years on the new count. '
             'Frequent routes come every 10 minutes or better and were chosen because they were already busy. Project budgets, percentages and due dates are from the regional agency’s June 2026 oversight report unless a project links elsewhere; it rates the Red Line Extension on schedule. Project budgets are as of March 2026 and status as of late May 2026, except where a row cites a later story.')
@@ -745,7 +747,7 @@ def ways_card(SB, DB, through, dthru, alld=None):
     yr, full = through[:4], str(int(through[:4]) - 1); ys = [y for y in sorted(SB['car']['years']) if y >= '2019']; end = yr if through[5:] >= '12-15' else full      # a year counts as whole from mid-December
     v = lambda w, y: SB[w]['years'].get(y, 0); ch = {w: round(100 * (v(w, end) / v(w, '2019') - 1)) for w, _, _ in WAYS}; up = lambda c: f'up {c}%' if c > 0 else f'down {-c}%' if c < 0 else 'the same'
     best = max(ys, key=lambda y: v('bike', y))
-    t = ('More people biking have been seriously hurt this year than in any year since at least 2019' if best == yr else f'More people biking were seriously hurt in {full} than in any year since at least 2019' if best == full
+    t = ((f'More people biking have been seriously hurt this year than in any year since at least 2019' if int(yr) == newyear.TYR else f'More people biking were seriously hurt in {yr} than in any year since at least 2019') if best == yr else f'More people biking were seriously hurt in {full} than in any year since at least 2019' if best == full
          else f'Serious injuries are {up(ch["car"])} in cars and {up(ch["bike"])} on bikes since 2019')
     say = (f'All together, serious injuries are {up(alld)} since 2019. ' if alld is not None else '') + 'These are counts, so more people riding would raise them too.'
     def mini(w, n):
@@ -759,21 +761,22 @@ def streets():
     dthru, sthru, pthru = de['through'], se['through'], ph['through']; yr = dthru[:4]; full = str(int(yr) - 1)
     dys = [y for y in sorted(de['years']) if y >= '2019']; sys_ = [y for y in sorted(se['years']) if y >= '2019']
     up = lambda a, b: 'up from' if a > b else ('down from' if a < b else 'the same as')
-    h1 = f'{f(de["ytd"])} people have died in traffic this year through {day(dthru)}, {up(de["ytd"], de["ytd_prev"])} {f(de["ytd_prev"])} by that date in {int(yr) - 1}.'
+    h1 = f'{f(de["ytd"])} people {"have died in traffic this year" if int(yr) == newyear.TYR else f"died in traffic in {yr}"} through {day(dthru)}, {up(de["ytd"], de["ytd_prev"])} {f(de["ytd_prev"])} by that date in {int(yr) - 1}.'
     LIVE['streets'] = (de['ytd'], day(dthru), de['ytd_prev'], [de['years'][y] for y in dys], yr)
     fewest = full == min(dys[:-1], key=lambda y: de['years'][y])
     worse = de['ytd'] > de['ytd_prev']; sp = D['speed']['years']; sy = [y for y in sorted(sp) if '2019' <= y < sthru[:4]]; rl = D['redlight']['years']
-    a = ((f'They were. {full} had the fewest traffic deaths since at least 2019. ' if fewest else '') + (f'This year is worse: <b>{f(de["ytd"])}</b> people had died by {day(dthru)}, up from <b>{f(de["ytd_prev"])}</b> by then last year.' if worse else f'This year, <b>{f(de["ytd"])}</b> people had died by {day(dthru)}, {up(de["ytd"], de["ytd_prev"])} <b>{f(de["ytd_prev"])}</b> by then last year.'))
+    a = ((f'They were. {full} had the fewest traffic deaths since at least 2019. ' if fewest else '') + (f'{"This year is" if int(yr) == newyear.TYR else yr + " was"} worse: <b>{f(de["ytd"])}</b> people had died by {day(dthru)}, up from <b>{f(de["ytd_prev"])}</b> {then(yr)}.' if worse else f'{"This year" if int(yr) == newyear.TYR else "In " + yr}, <b>{f(de["ytd"])}</b> people had died by {day(dthru)}, {up(de["ytd"], de["ytd_prev"])} <b>{f(de["ytd_prev"])}</b> {then(yr)}.'))
     yh = ['Year', 'Traffic deaths', 'Seriously hurt', 'Speed camera violations', 'Red-light camera violations']; yall = sorted(set(dys) | set(sys_), reverse=True)
-    yr_ = [[y + (' so far' if y == yr else ''), f(de['years'].get(y, 0)), f(se['years'].get(y, 0)), f(sp[y]) if y in sp else '–', f(rl[y]) if y in rl else '–'] for y in yall]
-    c1 = beat(('Traffic deaths each year', (f'{full} had the fewest traffic deaths since at least 2019. {yr} is running ' + ('higher' if worse else 'lower')) if fewest else 'Traffic deaths each year'), 'In 2017 the city promised no traffic deaths or serious injuries by 2026. <a href="https://www.chicago.gov/content/dam/city/sites/complete-streets/pdfs/17_0612%20VZ%20Action%20Plan_FOR%20WEB.pdf" target="_blank" rel="noopener">The plan was called Vision Zero ›</a>', bars([de['years'][y] for y in dys], [f'’{y[2:]}' for y in dys], partial=True, plabel=f'to {day(dthru)}', h=220, hi=[len(dys) - 2, len(dys) - 1],
+    sofar = lambda y, *th: y + (' so far' if any(y == t[:4] and t[5:] < '12-31' for t in th) else ''); nn = lambda Y_, y: f(Y_[y]) if y in Y_ else '–'      # a year can be over for one count and not for another
+    yr_ = [[sofar(y, dthru, sthru), nn(de['years'], y), nn(se['years'], y), f(sp[y]) if y in sp else '–', f(rl[y]) if y in rl else '–'] for y in yall]
+    c1 = beat(('Traffic deaths each year', (f'{full} had the fewest traffic deaths since at least 2019. {yr} {"is running" if int(yr) == newyear.TYR else "was running" if dthru[5:] < "12-31" else "was"} ' + ('higher' if worse else 'lower')) if fewest else 'Traffic deaths each year'), 'In 2017 the city promised no traffic deaths or serious injuries by 2026. <a href="https://www.chicago.gov/content/dam/city/sites/complete-streets/pdfs/17_0612%20VZ%20Action%20Plan_FOR%20WEB.pdf" target="_blank" rel="noopener">The plan was called Vision Zero ›</a>', bars([de['years'][y] for y in dys], [f'’{y[2:]}' for y in dys], partial=dthru[5:] < '12-31', plabel=f'to {day(dthru)}', h=220, hi=[len(dys) - 2, len(dys) - 1],
               aria=f'Traffic deaths each year: {de["years"]["2019"]} in 2019, {de["years"].get("2021", 0)} in 2021, {de["years"].get(full, 0)} in {full} and {de["ytd"]} through {day(dthru, True)}.'), emb='streets-deaths', data=('streets-by-year', yh, yr_))
     sd = round(100 * (se['years'][full] / se['years']['2019'] - 1))
-    c2 = beat(('People seriously hurt in crashes each year', f'Serious injuries are {"down" if sd < 0 else "up"} {abs(sd)}% since 2019'), f'{f(se["ytd"])} people have been seriously hurt this year through {day(sthru)}, next to {f(se["ytd_prev"])} by then last year. These come from police reports.', bars([se['years'][y] for y in sys_], [f'’{y[2:]}' for y in sys_], partial=True, plabel=f'to {day(sthru)}', short=lambda v: f'{v / 1000:.1f}k', h=200, hi=[0, len(sys_) - 2],
+    c2 = beat(('People seriously hurt in crashes each year', f'Serious injuries are {"down" if sd < 0 else "up"} {abs(sd)}% since 2019'), f'{f(se["ytd"])} people {"have been seriously hurt this year" if int(sthru[:4]) == newyear.TYR else f"were seriously hurt in {sthru[:4]}"} through {day(sthru)}, next to {f(se["ytd_prev"])} {then(sthru[:4])}. These come from police reports.', bars([se['years'][y] for y in sys_], [f'’{y[2:]}' for y in sys_], partial=sthru[5:] < '12-31', plabel=f'to {day(sthru)}', short=lambda v: f'{v / 1000:.1f}k', h=200, hi=[0, len(sys_) - 2],
               aria=f'People seriously hurt in crashes each year: {f(se["years"]["2019"])} in 2019, {f(se["years"].get(full, 0))} in {full} and {f(se["ytd"])} through {day(sthru, True)}.'), emb='streets-injuries')
     sh = pw.get('share_over_7_weeks', 0.1); one_in = round(1 / sh) if sh else 0
     sitems = [('Every year since 2019', 'streets-by-year', yh, yr_, '<p class="fine">Speed cameras began ticketing 6 to 10 mph over in 2021, which is why violations jump that year.</p>', (1, 2, 3, 4)),
-              ('Potholes', '', ['', ''], [['Filled this year', f(ph['ytd'])], ['Filled by this date last year', f(ph['ytd_prev'])], ['Typical wait', f'{pw.get("median_days", 6):g} days'], ['Take over 7 weeks', f'1 in {one_in}']], '', (1,))]
+              ('Potholes', '', ['', ''], [[f'Filled {ty(pthru[:4])}', f(ph['ytd'])], ['Filled by this date last year' if int(pthru[:4]) == newyear.TYR else f'Filled in {int(pthru[:4]) - 1}, by the same date', f(ph['ytd_prev'])], ['Typical wait', f'{pw.get("median_days", 6):g} days'], ['Take over 7 weeks', f'1 in {one_in}']], '', (1,))]
     c4 = ''
     CR = _load('crashes')
     if CR and CR.get('rows'):
@@ -800,8 +803,8 @@ def streets():
     cw = ''
     if D.get('serious_by') and D.get('deaths_by'):
         cw = ways_card(D['serious_by'], D['deaths_by'], sthru, dthru, sd); db, sb = D['deaths_by'], D['serious_by']; wh_ = ['Year'] + [n for _, _, n in WAYS]; wys = [y for y in yall if y in sb['car']['years']]
-        sitems[1:1] = [('People killed, by how they were getting around', '', wh_, [[y + (' so far' if y == yr else '')] + [f(db[w]['years'].get(y, 0)) for w, _, _ in WAYS] for y in wys], '', (1, 2, 3, 4)),
-                       ('People seriously hurt, by how they were getting around', '', wh_, [[y + (' so far' if y == yr else '')] + [f(sb[w]['years'].get(y, 0)) for w, _, _ in WAYS] for y in wys], '', (1, 2, 3, 4))]
+        sitems[1:1] = [('People killed, by how they were getting around', '', wh_, [[sofar(y, dthru)] + [f(db[w]['years'].get(y, 0)) for w, _, _ in WAYS] for y in wys if y in de['years']], '', (1, 2, 3, 4)),
+                       ('People seriously hurt, by how they were getting around', '', wh_, [[sofar(y, sthru)] + [f(sb[w]['years'].get(y, 0)) for w, _, _ in WAYS] for y in wys], '', (1, 2, 3, 4))]
     note = ('Deaths are the city’s reviewed Vision Zero list, which is published about a month behind. Serious injuries come from police crash reports, which count a little differently '
             f'(they show {f(cd.get("ytd", 0))} deaths through {day(cd.get("through", sthru))}, against {f(cd.get("ytd_prev", 0))} a year earlier). '
             'The crash map uses the same police reports; the few without a location are left off, and a street’s total counts everyone killed or seriously hurt anywhere along it. Pothole figures cover finished repairs only; open requests are not in the data, and counts follow the winter as much as the crews. The repair time covers requests finished in the last 12 months.' + ('</p><p class="fine note">“In a car” includes trucks, vans and buses, and “On a motorcycle” includes mopeds. The few people on scooters or in wheelchairs count in the totals and under Everyone on the map.' if cw else ''))
@@ -903,7 +906,7 @@ def capital():
         most = sorted(R, key=lambda r: -r[5])[:12]; side = sorted(R, key=lambda r: -r[7])[:12]
         wh = ['Ward', 'Budget 2026', 'Committed', 'Still to commit, with past years', 'Projects'] + [c[1] for c in M['cats']]; wr = [[f'<a href="/wards/#{r[0]}">Ward {r[0]}</a>', f'${f(r[1])}', f'${f(r[2])}', f'${f(r[5])}', str(r[12])] + [f'${f(r[6 + i])}' for i in range(len(M['cats']))] for r in R]
         c3 = beat(('Ward by ward', f'{sum(1 for r in R if r[2] >= r[1] - 1)} of 50 wards had committed all their money by Sept. 30'), 'What a ward doesn’t commit carries over to next year. Tap a ward to see where it stands.',
-                  mapfig(wardmap(col, 'Map of Chicago’s 50 wards shaded by the share of their 2026 street funding committed by Sept. 30.', info), mapkey('Share of this year’s street funding committed', key([(t, c, '') for _, c, t in BINS]))), side='<div class="blist"><h3>Most left to commit</h3>' + hbars([(f'Ward {r[0]}', r[5], kd(r[5])) for r in most[:8]]) + '</div>', data=('ward-street-money', wh, wr))
+                  mapfig(wardmap(col, 'Map of Chicago’s 50 wards shaded by the share of their 2026 street funding committed by Sept. 30.', info), mapkey('Share of 2026 street funding committed', key([(t, c, '') for _, c, t in BINS]))), side='<div class="blist"><h3>Most left to commit</h3>' + hbars([(f'Ward {r[0]}', r[5], kd(r[5])) for r in most[:8]]) + '</div>', data=('ward-street-money', wh, wr))
         items.append(('Every ward’s street funding', 'ward-street-money', wh, wr, '', tuple(range(1, 5 + len(M['cats'])))))
         body = c2 + c3
     h1 = f'Chicago plans ${tot / 1000:.1f} billion in building and repairs over five years. Each ward also gets $1.5 million a year for street projects its alderperson picks.'
@@ -1221,7 +1224,7 @@ def home_data(E, A):
          dict(k='race', t='Race for mayor', u='/mayor/', i='icons/m_vote', y=None, own=[[pd, 'New poll of the race for mayor', P0['by'].split(',')[0], '/mayor/#polls', ', '.join(f'{k.title()} {v:.0f}%' for k, v in sorted(P0['r'].items(), key=lambda x: -x[1])[:3]) + f'. Another {P0["un"]:.0f}% aren’t sure.']], next=nx(r'voting|debate|forum|election day|runoff|voter registration')),
          dict(k='state', t='Springfield', u='/progress/springfield/', i='progress/springfield', y=y(f'{spr_card()[0]} bills', 'on Chicago housing, transit, taxes and pensions', 'See the bills', '/progress/springfield/'), next=[[x['d'], x['n'], x['u'], x.get('t') or 0] for x in E if x['k'] == 's'][:4])]
     BL = [b['st'] for b in json.load(open(os.path.join(ROOT, 'tracker', 'bills.json'), encoding='utf-8'))['bills']]
-    FO = dict(vote=['2026-12-29', 27, 23], bills=[sum(b == 6 for b in BL), sum(1 < b < 6 for b in BL), len(BL)], homes=[l12['homes'], goal_['close'], [[r['year'], r['homes']] for r in T['years'] if r['year'] >= 2019]], cta=[int(re.search(r'(\d+)%', A['transit'][2])[1]), CTA_RIDES, round(LIVE.get('transit', (0,))[0], 1)])      # what Follow the city draws
+    FO = dict(vote=['2026-12-29', 27, 23], bills=[sum(b == 6 for b in BL), sum(1 < b < 6 for b in BL), len(BL)], homes=[l12['homes'], goal_['close'], [[r['year'], r['homes']] for r in T['years'] if r['year'] >= 2019]], cta=[int(re.search(r'(\d+)%', A['transit'][2])[1]), CTA_RIDES, round(LIVE.get('transit', (0,))[0], 1), ty(LIVE.get('transit', (0, newyear.TYR))[1], True)])      # what Follow the city draws
     with open(os.path.join(ROOT, 'progress', 'data', 'home.json'), 'w', encoding='utf-8') as fh: json.dump(dict(subjects=S, fol=FO, st=json.load(open(os.path.join(ROOT, 'stories', 'list.json'), encoding='utf-8'))), fh, ensure_ascii=False, separators=(',', ':'))
     if not os.environ.get('GITHUB_ACTIONS'): hubs.home_cards()
 
@@ -1232,12 +1235,12 @@ def answers():
     zf = [r for r in follow_rows() if r['s12'][0] is not None]; zl, z0 = zf[-1]['s12'][0], min(r['s12'][0] for r in zf)
     aT = LIVE['affordable'][0]; rV, rM, rY = LIVE['rents'][:3]; tP = LIVE.get('transit', (2.6, 2026))[0]; sD, sT, sP = LIVE['streets'][:3]; sc = spr_card()
     air = CIP[0][1] + CIP[1][1] + CIP[3][1]; ctot = sum(v for _, v in CIP)
-    Q = [('homes', 'Not yet' if behind else 'On pace this year', f'{f(ytd["homes"])} homes permitted this year. The city needs {f(goal_["close"])} a year.'),
+    Q = [('homes', 'Not yet' if behind else 'Yes, in ' + str(CY) if WHOLE else 'On pace this year', f'{f(ytd["homes"])} homes permitted {ty(CY)}. The city needs {f(goal_["close"])} a year.'),
          ('zoning', 'More often than before' if zl > z0 + 5 else 'Not often', f'{zl}% of {zf[-1]["y"]}’s votes had a building permit within a year.'),
          ('affordable', 'Mostly in a few places' if LIVE['aff5'] >= 35 else 'Spread across the city', f'Five of the 50 wards hold {LIVE["aff5"]}% of the {f(aT)} homes on the city’s list.'),
          ('rents', f'${f(rV)} a month', f'The typical asking rent, {rM}' + (f', {"up" if rY >= 0 else "down"} {abs(rY)}% in a year.' if rY is not None else '.')),
-         ('transit', 'Slowly' if tP >= 0 else 'Not this year', f'CTA is at 70% of its 2019 riders, {"up" if tP >= 0 else "down"} {abs(tP):.1f}% so far this year.'),
-         ('streets', 'Not this year' if sD > sP else 'So far, yes', f'{f(sD)} people had died in traffic by {sT}, {"up from" if sD > sP else "down from" if sD < sP else "the same as"} {f(sP)} by then last year.'),
+         ('transit', 'Slowly' if tP >= 0 else 'Not this year', f'CTA is at 70% of its 2019 riders, {"up" if tP >= 0 else "down"} {abs(tP):.1f}% {ty(LIVE.get("transit", (0, newyear.TYR))[1], True)}.'),
+         ('streets', ('Not this year' if int(LIVE['streets'][4]) == newyear.TYR else 'Not in ' + LIVE['streets'][4]) if sD > sP else 'So far, yes', f'{f(sD)} people had died in traffic by {sT}{"" if int(LIVE["streets"][4]) == newyear.TYR else ", " + LIVE["streets"][4]}, {"up from" if sD > sP else "down from" if sD < sP else "the same as"} {f(sP)} {then(LIVE["streets"][4])}.'),
          ('capital', '', f'${ctot / 1000:.1f} billion over five years. Airports, water and sewers get {round(100 * air / ctot)}% of it.'),
          ('projects', 'Some, slowly', f'{f(built)} of {f(tot)} planned homes are finished.'),
          ('springfield', f'{sc[3].split(" ")[0]} new laws', f'{sc[0]} bills touched housing, transit or city money this session.')]
