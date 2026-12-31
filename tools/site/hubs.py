@@ -230,13 +230,15 @@ def group(k, A, updated):
 EGGS = [('wheel', 'Navy Pier', 55.8, 81.7), ('willis', 'Willis Tower', 56.8, 20), ('fountain', 'Buckingham Fountain', 34.7, 47.3), ('soldier', 'Soldier Field', 6.2, 39.7), ('adler', 'Adler Planetarium', 4.3, 53.1), ('train', 'The L', 49.3, 37.1),
         ('crane', '1010 S. Wells, under construction', 36.3, 16.1), ('fire', 'The Fire’s new stadium, under construction', 25.3, 15.9)]
 def home_cards():
-    """The six cards inside index.html, written by the page's own script (shape/today.js) run in node, so they show before any script does. The page then swaps in the newest stories and numbers."""
+    """The stories, their bars and the list inside index.html, written by the page's own script (shape/today.js) run in node, so they show before any script does. The page then swaps in the newest ones."""
     import subprocess
     H, T = P('progress', 'data', 'home.json'), P('news', 'data', 'top.json')
     if not os.path.exists(H): return
-    js = 'require(process.argv[1]);const cards=globalThis.scToday,R=f=>JSON.parse(require("fs").readFileSync(f,"utf8"));process.stdout.write(cards(R(process.argv[2]),R(process.argv[3]),new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date()),{plain:1}))'
-    out = subprocess.run(['node', '-e', js, P('shape', 'today.js'), H, T], capture_output=True, text=True, check=True).stdout
-    p = P('index.html'); h = open(p, encoding='utf-8').read(); a, b = '<!--new-->', '<!--/new-->'; open(p, 'w', encoding='utf-8').write(h[:h.index(a) + len(a)] + out + h[h.index(b):])
+    js = 'require(process.argv[1]);const f=globalThis.scToday,R=f=>JSON.parse(require("fs").readFileSync(f,"utf8"));process.stdout.write(JSON.stringify(f(R(process.argv[2]),R(process.argv[3]),new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date()),{plain:1})))'
+    out = json.loads(subprocess.run(['node', '-e', js, P('shape', 'today.js'), H, T], capture_output=True, text=True, check=True).stdout)
+    p = P('index.html'); h = open(p, encoding='utf-8').read()
+    for k in ('st', 'bars', 'rows'): a, b = f'<!--{k}-->', f'<!--/{k}-->'; h = h[:h.index(a) + len(a)] + out[k] + h[h.index(b):]
+    open(p, 'w', encoding='utf-8').write(h)
 def home():
     eg = ''.join(f'<button type="button" class="eg" data-e="{k}"{" id=egT" if k == "train" else ""} aria-label="{n}" style="left:{x}%;top:{y}%"></button>' for k, n, x, y in EGGS)
     star = 'M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z'
@@ -265,35 +267,52 @@ def home():
 <script src="/shape/shape.js" defer></script><script src="/shape/addr.js" defer></script>
 <style>
 /* The home page (tools/site/hubs.py home()). The city fills the top; everything under it uses shape/hub.css. */
-.city{{position:relative;overflow:hidden;height:440px;background:#16203a;color:#fff;isolation:isolate}}.city [hidden]{{display:none !important}}
-.pic{{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab}}.fit{{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}}.fit img{{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none;user-select:none;-webkit-user-drag:none}}
-#live,#flakes{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}}#pins{{pointer-events:none}}#pins button{{pointer-events:auto}}
-.eg{{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}}
-.shade{{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 22%,rgba(8,20,38,.86) 86%)}}
-.cin{{position:absolute;left:0;right:0;bottom:0;pointer-events:none;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:0 20px 26px}}
-.city .day{{margin:0 0 4px;font-size:15.5px;font-weight:600;color:#fff}}.city .day{{min-height:1.35em}}.city #hU{{font-weight:500;margin-left:10px}}.city h1{{font:600 clamp(31px,5vw,50px)/1.06 var(--sc-font);letter-spacing:-.022em;margin:0 0 8px;text-wrap:balance;max-width:16em;color:#fff}}.city .sub{{margin:0;font-size:17px;line-height:1.42;max-width:34em;color:#fff}}
-.egg{{position:absolute;left:50%;top:18px;transform:translateX(-50%);margin:0;background:#fff;color:var(--sc-ink);border-radius:14px;padding:9px 16px;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(10,20,40,.3);z-index:5;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;text-align:center;animation:eggin .35s cubic-bezier(.2,.8,.2,1)}}.egg small{{display:block;font-weight:500;color:var(--sc-mute);font-size:13.5px}}
+.city{{position:relative;overflow:hidden;margin-top:var(--sc-head);height:clamp(480px,64vh,620px);background:#16203a;color:#fff;isolation:isolate}}.city [hidden]{{display:none !important}}
+.pic{{position:absolute;inset:0;overflow:hidden}}.fit{{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}}.fit img{{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none;user-select:none;-webkit-user-drag:none}}
+#live,#flakes{{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}}
+#dim{{position:absolute;inset:0;background:rgb(10,20,44,var(--dm,.42));opacity:0;transition:opacity .9s}}.city[data-look$=dawn]{{--dm:.38}}.city[data-look$=dusk]{{--dm:.32}}.city[data-look$=night]{{--dm:.24}}
+#hl div{{position:absolute;opacity:0;transition:opacity .7s}}#hl div.in{{opacity:1}}#hl img + img{{opacity:0;transform:translateY(1.6%);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}}#hl .in img{{opacity:1;transform:none}}
+.eg{{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;transform:scale(var(--iz,1))}}
+.shade{{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(8,20,38,.66),transparent 22%),linear-gradient(90deg,rgba(8,20,38,.82),rgba(8,20,38,.6) 34%,transparent 62%),linear-gradient(transparent 62%,rgba(8,20,38,.88) 88%)}}
+.top{{position:absolute;left:0;right:0;top:0;pointer-events:none;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:16px 20px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}}
+.city h1{{font:600 24px/1.2 var(--sc-font);letter-spacing:-.015em;margin:0;color:#fff}}.city .day{{margin:0;font-size:15.5px;font-weight:500;color:#fff}}.city #hU{{margin-left:8px}}
+#cap{{position:absolute;right:max(20px,calc(50vw - 540px));top:16px;margin:0;background:#fff;color:var(--sc-ink);border-radius:10px;padding:7px 12px;font-size:14px;line-height:1.35;box-shadow:0 3px 14px rgba(10,20,40,.3);pointer-events:none;animation:capin .5s 1.1s both}}#cap b{{display:block;font-weight:600}}#cap span{{color:var(--sc-ink2)}}@keyframes capin{{from{{opacity:0;transform:translateY(6px)}}}}
+#trk{{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}}#trk::-webkit-scrollbar{{display:none}}
+.st{{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:flex-end;justify-content:center;padding-bottom:84px;box-sizing:border-box}}.st-in{{width:100%;max-width:1120px;box-sizing:border-box;padding:0 20px}}.st-in > *{{max-width:640px}}
+.city .st-k{{margin:0 0 4px;font-size:16px;font-weight:600;color:#fff}}.city .st h2{{margin:0;font:600 32px/1.16 var(--sc-font);letter-spacing:-.018em;text-wrap:balance;color:#fff}}.st h2 a{{color:#fff;text-decoration:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+.city .st-m{{margin:7px 0 0;font-size:15px;color:#fff;display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}}.st .n-new{{background:#fff;color:var(--sc-navy)}}
+.st-y{{display:flex;align-items:center;gap:18px;margin-top:18px}}.st-y p{{margin:0;display:flex;align-items:center;gap:12px;color:#fff}}.st-y b{{font:600 34px/1 var(--sc-font);letter-spacing:-.02em;white-space:nowrap}}.st-y span{{font-size:15px;line-height:1.35;max-width:19.5em;text-wrap:pretty}}.st-y .sc-btn{{flex:none;border-color:#fff}}
+.ctl{{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;max-width:1120px;margin:0 auto;padding:0 20px 16px;display:flex;gap:14px;align-items:flex-start;pointer-events:none}}.ctl button{{pointer-events:auto;cursor:pointer;border:0;background:none;color:#fff;font:500 14.5px/1.3 var(--sc-font);padding:0}}
+#bars{{flex:1;display:flex;gap:10px}}#bars button{{flex:1 1 0;min-width:0;min-height:44px;text-align:left;padding:10px 0 0;display:flex;flex-direction:column;gap:8px;opacity:.86}}#bars i{{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.38);overflow:hidden}}#bars i b{{display:block;height:100%;background:#fff;border-radius:4px;transform:scaleX(0);transform-origin:0 50%}}#bars button[aria-current=true]{{opacity:1;font-weight:600}}
+.ctl > button{{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(8,20,38,.45) !important}}.ctl svg{{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}}#play .pa,#play.on .pl{{display:none}}#play.on .pa{{display:block}}#prev{{margin-right:-8px}}#play{{order:9}}
+.egg{{position:absolute;left:50%;top:58px;transform:translateX(-50%);margin:0;background:#fff;color:var(--sc-ink);border-radius:14px;padding:9px 16px;font-size:15px;font-weight:600;box-shadow:0 4px 18px rgba(10,20,40,.3);z-index:5;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;text-align:center;animation:eggin .35s cubic-bezier(.2,.8,.2,1)}}.egg small{{display:block;font-weight:500;color:var(--sc-mute);font-size:13.5px}}
 @keyframes eggin{{from{{opacity:0;transform:translate(-50%,-8px)}}}}
 .city :focus-visible{{outline:3px solid #41b6e6;outline-offset:2px}}
-@media (max-width:859px){{ .city{{height:300px}} .cin{{padding:0 20px 22px}} }}
-@media (max-width:699px){{ .cin{{padding:0 16px 22px}} }}
-@media (prefers-reduced-motion:reduce){{ .egg{{animation:none}} }}
+.city[data-at=bears] .shade{{background:linear-gradient(rgba(8,20,38,.62),transparent 20%),linear-gradient(transparent 38%,rgba(8,20,38,.9) 78%)}}
+@media (hover:hover){{.st h2 a:hover{{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}#bars button:hover{{opacity:1}}}}
+@media (max-width:899px){{ #prev,#next{{display:none}} }}
+@media (max-width:699px){{ .city{{height:clamp(440px,69svh,520px)}} .top{{padding:12px 16px 0}} .city h1{{font-size:19px;flex-basis:100%}} .city #hU{{display:none}} .city .day{{font-size:14.5px}} #cap{{right:16px;top:auto;bottom:calc(100% - var(--ct,50%) + 2px);font-size:13px;padding:5px 10px}}
+  .st{{padding-bottom:58px}} .st-in{{padding:0 16px}} .city .st h2{{font-size:23px;line-height:1.2}} .city .st-k{{font-size:15px}} .st-y{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-top:14px}} .st-y p{{display:contents}} .st-y b{{font-size:29px;grid-area:1/1}} .st-y .sc-btn{{grid-area:1/2}} .st-y span{{grid-area:2/1/auto/-1;max-width:none;font-size:14.5px}}
+  .ctl{{padding:0 16px 6px;gap:10px}} #bars{{gap:5px}} #bars span{{display:none}} #bars button{{padding-top:20px}} .shade{{background:linear-gradient(rgba(8,20,38,.62),transparent 22%),linear-gradient(transparent 26%,rgba(8,20,38,.92) 64%)}} }}
+@media (prefers-reduced-motion:reduce){{ .egg,#cap{{animation:none}} }}
 </style>
 </head>
 <body>
 {header('/')}
 <main>
-  <section class="city" id="city" aria-label="Chicago now">
-    <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="Downtown Chicago seen from over the lake: Soldier Field, Grant Park, the towers of the Loop, the river and Navy Pier." width="3040" height="1600" fetchpriority="high"></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins">{eg}</div></div>
+  <section class="city" id="city" aria-roledescription="carousel" aria-label="What’s new in Chicago">
+    <div class="pic" id="pic"><div class="fit" id="fit"><img id="still" alt="Downtown Chicago seen from over the lake: Soldier Field, Grant Park, the towers of the Loop, the river and Navy Pier." width="3040" height="1600" fetchpriority="high"><div id="dim"></div><div id="hl"></div></div><canvas id="live" aria-hidden="true"></canvas><div class="fit" id="pins">{eg}</div></div>
     <script src="/shape/when.js"></script>
     <canvas id="flakes" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
-    <div class="cin"><p class="day"><span id="hD"></span><span id="hU" hidden></span></p><h1>What’s new in Chicago</h1><p class="sub">News, votes and city records, with the tools to test a change.</p></div>
+    <div id="trk"><!--st--><!--/st--></div>
+    <div class="top"><h1>What’s new in Chicago</h1><p class="day"><span id="hD"></span><span id="hU" hidden></span></p></div>
+    <p id="cap" hidden></p>
+    <div class="ctl"><button type="button" id="prev" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="bars"><!--bars--><!--/bars--></div><button type="button" id="next" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5l11 6.500-11 6.500z" fill="#fff"/><path class="pa" d="M8.500 5.500v13M15.500 5.500v13"/></svg></button></div>
     <p class="egg" id="egg" role="status" hidden></p>
   </section>
-  <script src="/shape/live.js"></script><script src="/shape/home.js"></script>
   <main class="hub" role="presentation">
-  <div class="n-grid" id="new6"><!--new--><!--/new--></div>
-  <script src="/shape/today.js"></script>
+  <ul class="h-card r-l" id="new6" aria-label="Every subject"><!--rows--><!--/rows--></ul>
+  <script src="/shape/today.js"></script><script src="/shape/live.js"></script><script src="/shape/home.js"></script>
   <div class="h-go n-go"><a class="sc-btn" href="/news/">All news</a><a class="sc-btn" href="/progress/decisions/">Full calendar</a></div>
   <section class="h-card n-adr" id="secA"><div><h2>Look up your address</h2><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form><p class="h-msg" id="amsg" aria-live="polite"></p></div>
     <div class="h-ask"><a href="/wards/">Your alderperson</a><a href="/ballot/">Your ballot</a><a href="/lot/">Zoning and new buildings</a><a href="/grants/">Grants</a></div></section>

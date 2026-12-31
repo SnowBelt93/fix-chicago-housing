@@ -72,6 +72,11 @@ of fans would take a train to Michael Reese, by our estimate | de los aficionado
 of fans would take a train to Rate Field, by our estimate | de los aficionados iría en tren a Rate Field, según nuestro cálculo | 的球迷会乘列车去 Rate Field（我们的估算） | kibiców pojechałoby pociągiem do Rate Field, według naszych szacunków
 of fans would take a train to Soldier Field, by our estimate | de los aficionados iría en tren a Soldier Field, según nuestro cálculo | 的球迷会乘列车去 Soldier Field（我们的估算） | kibiców pojechałoby pociągiem do Soldier Field, według naszych szacunków
 of fans would take a train to the north end of Soldier Field, by our estimate | de los aficionados iría en tren al extremo norte de Soldier Field, según nuestro cálculo | 的球迷会乘列车去 Soldier Field 北端（我们的估算） | kibiców pojechałoby pociągiem na północny kraniec Soldier Field, według naszych szacunków
+Previous story | Noticia anterior | 上一条 | Poprzednia wiadomość
+Next story | Siguiente noticia | 下一条 | Następna wiadomość
+Pause | Pausa | 暂停 | Wstrzymaj
+Play | Reproducir | 播放 | Odtwórz
+Every subject | Todos los temas | 所有主题 | Wszystkie tematy
 """)
 R = [
  Q('{} {#}%, {} {#}%, {} {#}%. Another {#}% aren’t sure.', '{1} {2}%, {3} {4}%, {5} {6}%. Otro {7}% no está seguro.', '{1} {2}%，{3} {4}%，{5} {6}%。另有{7}%尚未决定。', '{1} {2}%, {3} {4}%, {5} {6}%. Kolejne {7}% nie wie.'),
