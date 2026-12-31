@@ -18,26 +18,18 @@
     return 0;
   }
   // an address: the lot tool's index (lot/data: streets, then house numbers, then the parcel's ward)
-  const ABBR = {AVENUE:"AVE", AV:"AVE", STREET:"ST", BOULEVARD:"BLVD", ROAD:"RD", PLACE:"PL", DRIVE:"DR", COURT:"CT", PARKWAY:"PKWY", TERRACE:"TER", NORTH:"N", SOUTH:"S", EAST:"E", WEST:"W"};
-  const norm = s => s.toUpperCase().replace(/[.,#]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").replace(/\s+/g, " ").trim().split(" ").map(w => ABBR[w] || w).join(" ");
+  let AD = null; const addrTool = () => window.SCAddr ? Promise.resolve(SCAddr) : AD = AD || new Promise((ok, no) => { const e = document.createElement("script"); e.src = "/shape/addr.js"; e.onload = () => ok(window.SCAddr); e.onerror = no; document.head.appendChild(e); });
   async function wardOfAddress(text){
-    const m = norm(text).match(/^(\d+)\s+(.+)$/); if (!m) return {err:"Type a house number and street, like 2200 N Milwaukee."};
-    const num = +m[1], words = m[2].split(" ");
-    const L = (await load("/lot/data/streets.json").catch(() => [])).map(([s, c]) => ({s, c, n:s.replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1")}));
-    let best = null, bs = -1;
-    for (const st of L){ const parts = st.n.split(" "); let ok = true, sc = 0; for (const w of words){ const i = parts.findIndex(p => p.startsWith(w)); if (i < 0){ ok = false; break; } sc += parts[i] === w ? 2 : 1; } if (ok){ const v = sc + Math.log10(st.c + 1) - st.n.length / 100; if (v > bs){ bs = v; best = st.s; } } }
-    if (!best) return {err:"Couldn’t find that street."};
-    const sh = (best.replace(/^[NSEW] /, "").replace(/[^A-Z0-9]/g, "").slice(0, 2)) || "_";
-    const R = (await load("/lot/data/a/" + sh + ".json").catch(() => ({})))[best]; if (!R || !R.length) return {err:"Couldn’t find that street."};
-    let r = R[0], bd = 1e9; for (const x of R){ const d = Math.abs(x[0] - num); if (d < bd){ bd = d; r = x; } }
-    const T = await load("/lot/data/t/" + r[1] + "_" + r[2] + ".json").catch(() => null);
-    const w = T && T.p[r[3]] ? +T.p[r[3]][10] : 0;
+    if (!/^\s*\d+\s+\S/.test(text)) return {err:"Type a house number and street, like 2300 N Milwaukee Ave."};
+    const A = await addrTool(), F = await A.find(text), best = F.top[0]; if (!best) return {err:"Couldn’t find that street."};
+    const r = A.near(await A.nums(best), F.num); if (!r) return {err:`No address near ${F.num} on ${A.title(best)}.`};
+    const T = await load("/lot/data/t/" + r[1] + "_" + r[2] + ".json").catch(() => null), w = T && T.p[r[3]] ? +T.p[r[3]][10] : 0;
     return w ? {ward:w, addr:r[0] + " " + best} : {err:"Couldn’t place that address in a ward."};
   }
 
   // the picker: address, location, or the list of 50
   async function picker(el, done, label){
-    el.innerHTML = '<form class="wpick"><label class="wpaddr"><span>Your address</span><input type="text" name="a" placeholder="2150 N Milwaukee Ave" autocomplete="street-address"></label><button class="sc-btn primary" type="submit">' + (label || 'Find my ward') + '</button>'
+    el.innerHTML = '<form class="wpick"><label class="wpaddr"><span>Your address</span><input type="text" name="a" placeholder="2300 N Milwaukee Ave" autocomplete="street-address"></label><button class="sc-btn primary" type="submit">' + (label || 'Find my ward') + '</button>'
       + '<button class="sc-btn" type="button" data-loc>Use my location</button><select aria-label="Or pick a ward"><option value="">Or pick a ward</option></select><p class="wmsg" aria-live="polite"></p></form>';
     const f = el.querySelector("form"), msg = el.querySelector(".wmsg"), sel = el.querySelector("select");
     load("/wards/data/wards.json").then(D => { sel.innerHTML += D.wards.map(w => '<option value="' + w.w + '">Ward ' + w.w + (w.ald && w.ald.name ? " · " + esc(w.ald.name.split(",").reverse().join(" ").trim()) : "") + '</option>').join(""); }).catch(() => { sel.innerHTML += Array.from({length:50}, (_, i) => '<option value="' + (i + 1) + '">Ward ' + (i + 1) + '</option>').join(""); });

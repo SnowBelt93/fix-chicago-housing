@@ -160,7 +160,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
   </section>
   <section class="rackw" id="rackCard"><details class="tfold"><summary>Compare all 50 wards in a table</summary><div class="wrap"><table class="all" id="all"></table></div></details></section>
   <div data-ad="wards"></div>
-  <p class="fine" id="srcs"></p>
+  <details class="srcf" id="srcs"><summary>Methodology and sources</summary><p class="fine"></p></details>
 </main>
 <footer class="sc-foot" data-sc-foot>Not affiliated with the City of Chicago.</footer>
 <dialog class="sc-info" id="infoDlg"></dialog>
@@ -436,7 +436,7 @@ $("wSel").onchange = e => go(+e.target.value);
 addEventListener("hashchange", () => { const w = +location.hash.slice(1); if (D && w >= 1 && w <= 50 && w !== W){ W = w; render(); } });
 Promise.all([fetch("data/wards.json").then(r => r.json()), fetch("/wards.json").then(r => r.json()), fetch("/shape/wardshapes.json").then(r => r.json()).catch(() => null)]).then(([d, g, sh]) => {
   D = d; G = g; SH = sh; let w = +location.hash.slice(1); if (!(w >= 1 && w <= 50)) { try { w = +localStorage.getItem("sc-ward"); } catch (e){} } if (!(w >= 1 && w <= 50) && window.SCWard) w = +SCWard.get(); W = w >= 1 && w <= 50 ? w : 0; render();
-  $("srcs").innerHTML = `Votes and rezonings: City of Chicago Office of the City Clerk (eLMS), ${D.zoningSince.slice(0, 4)} to today, updated daily. Ward lines: 2023 map. Permits: the Shape Chicago permit tracker. Contact details: City of Chicago ward offices dataset. Street funding: City of Chicago, <a href="https://www.chicago.gov/content/dam/city/depts/obm/2027_Operations/CAPITAL/Aldermanic_Menu/Q3_2026_Aldermanic_Menu_Report.pdf" target="_blank" rel="noopener">2026 Q3 Aldermanic Menu Report</a>.`;
+  $("srcs").lastElementChild.innerHTML = `Votes and rezonings: City of Chicago Office of the City Clerk (eLMS), ${D.zoningSince.slice(0, 4)} to today, updated daily. Ward lines: 2023 map. Permits: the Shape Chicago permit tracker. Contact details: City of Chicago ward offices dataset. Street funding: City of Chicago, <a href="https://www.chicago.gov/content/dam/city/depts/obm/2027_Operations/CAPITAL/Aldermanic_Menu/Q3_2026_Aldermanic_Menu_Report.pdf" target="_blank" rel="noopener">2026 Q3 Aldermanic Menu Report</a>.`;
 });
 
 /* the bodies that decide housing, streets and money, in plain words; the clerk's page lists the rest */

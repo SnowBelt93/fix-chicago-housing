@@ -129,7 +129,7 @@ T = {
     'Map of Chicago lots': ('Mapa de lotes de Chicago', '芝加哥地块地图', 'Mapa działek w Chicago'), 'Zoom in': ('Acercar', '放大', 'Przybliż'), 'Zoom out': ('Alejar', '缩小', 'Oddal'),
     'Reset bearing to north': ('Orientar al norte', '重置为正北', 'Ustaw na północ'), 'Toggle attribution': ('Mostrar créditos', '显示/隐藏署名', 'Pokaż źródła mapy'),
     'Show or hide the details': ('Mostrar u ocultar detalles', '显示或隐藏详情', 'Pokaż lub ukryj szczegóły'),
-    'Address, like 2150 N Milwaukee': ('Dirección, como 2150 N Milwaukee', '地址，例如 2150 N Milwaukee', 'Adres, np. 2150 N Milwaukee'),
+    'Address, like 2300 N Milwaukee': ('Dirección, como 2300 N Milwaukee', '地址，例如 2300 N Milwaukee', 'Adres, np. 2300 N Milwaukee'),
     'City of Chicago, Cook County Assessor': ('Ciudad de Chicago, Tasador del Condado de Cook', '芝加哥市、库克县估价办公室', 'Miasto Chicago, asesor hrabstwa Cook'),
     "Couldn't find that street.": ('No se encontró esa calle.', '找不到这条街道。', 'Nie znaleziono tej ulicy.'), "Couldn't load that lot.": ('No se pudo cargar ese lote.', '无法加载该地块。', 'Nie udało się wczytać tej działki.'),
     'Sun-Times': ('Sun-Times', 'Sun-Times', 'Sun-Times'),

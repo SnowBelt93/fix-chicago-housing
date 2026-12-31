@@ -103,7 +103,7 @@ CITY = 1000 * sum(r[1] for r in WR) / sum(r[2] for r in WR); LOW = sum(1 for r i
 
 # ---------------------------------------------------------------- pieces
 SECTIONS = [('homes', 'Homes'), ('zoning', 'Zoning'), ('affordable', 'Affordable'),
-            ('rents', 'Rents and prices'), ('transit', 'Transit'), ('streets', 'Streets'), ('capital', 'City money'), ('projects', 'Big projects'), ('springfield', 'In Springfield')]
+            ('rents', 'Rents and prices'), ('transit', 'Transit'), ('streets', 'Streets'), ('capital', 'Building and repairs'), ('projects', 'Big projects'), ('springfield', 'In Springfield')]
 HATCH = lambda c, bg: f'repeating-linear-gradient(135deg, {c} 0 3px, {bg} 3px 6px)'
 
 def bars(vals, labels, fmt=f, short=None, refs=(), partial=False, plabel='', top=None, caps=None, aria='', h=210, color=NAVY, hi=None):
@@ -914,7 +914,7 @@ def capital():
             'The plan lists what the city intends to spend, not what it spent.')
     g = goal('The plan is the city’s own list of intended projects', 'There is no outside target for capital spending. The five-year plan says what the city intends to build and how it expects to pay; the ward money has to be committed by each alderperson, and what isn’t committed carries over.', 'The 2025–2029 plan (PDF)', CIP_URL, none=True)
     a = f'Mostly under the ground and at the airports. The city plans <b>${tot / 1000:.1f} billion</b> in building and repairs over five years. On top of that, each ward picks <b>$1.5 million</b> a year in street projects.'
-    return page('capital', 'City money', h1, top('capital', 'City money', 'What is Chicago building with its money?', a, f'Five-year plan 2025–2029 · ward street funding through Sept. 30, 2026 · checked Nov. 11, 2026') + c1 + body
+    return page('capital', 'Building and repairs', h1, top('capital', 'Building and repairs', 'What is Chicago building with its money?', a, f'Five-year plan 2025–2029 · ward street funding through Sept. 30, 2026 · checked Nov. 11, 2026') + c1 + body
                 + nxt('This is the building budget. The yearly operating budget is separate.', 'We estimate the 2028 budget starts about $614 million short. Choose taxes, cuts and other changes, and see who pays.', [('Balance the budget', '/budget/'), ('See your ward’s projects', '/wards/')], 'budget.webp') + numbers(items)
                 + bottom('capital', note, f'{src("City of Chicago, 2025–2029 Capital Improvement Program", CIP_URL)} · {src("City of Chicago, 2026 Q3 Aldermanic Menu Report", M["url"]) if M else ""}'))
 
@@ -937,6 +937,9 @@ WATCH = {
     'HB957': 'Tenants get a first chance to buy their building',
     'HB3269': 'A fee on rents over $1,200 at bigger landlords',
     'SB3212': 'Shops allowed by right near transit',
+    'SB642': 'More years for Chicago and downstate TIF districts',
+    'HB690': 'More years for Chicago and suburban TIF districts',
+    'HB598': 'Cook County’s 2023 tax sale moves to December 2026',
 }
 TOPIC = {'housing': 'Housing and zoning', 'transit': 'Transit', 'budget': 'City budget and taxes', 'pensions': 'City pensions', 'property': 'Property taxes'}
 VANDALIA = 'https://www.vandaliaradio.com/2026/10/19/163417/'
@@ -946,7 +949,10 @@ ABBR = [(r'\bVEH CD\b', 'Vehicle Code'), (r'\bMUNI CD\b', 'Municipal Code'), (r'
         (r'\bCNTY\b', 'County'), (r'\bCOUNTIES CD\b', 'Counties Code'), (r'\bINC TX\b', 'Income tax'), (r'\bTRANS\b', 'Transportation'), (r'\bPROP\b', 'Property'), (r'\bDEV\b', 'Development')]
 KEEP = {'IHDA', 'DCEO', 'EPA', 'DHS', 'DCFS', 'CTA', 'RTA', 'NITA', 'TIF', 'ADU', 'PHA', 'CMS', 'OSFM', 'SURS', 'TRS', 'IMRF', 'MWRD', 'II', 'IL', 'SW', 'DOT', 'IDOT', 'HUD', 'LLC'}
 SMALL = {'and', 'or', 'of', 'the', 'to', 'in', 'on', 'for', 'by', 'at', 'a', 'an'}
-def bill_title(t):
+def bill_title(t, syn=''):
+    if re.search(r'-\s*TECH$', t):   # a placeholder title: say which law the bill changes instead
+        m = re.search(r'\b(Amends|Creates) the ([A-Z][^.;(]*?)(?: of the [^.;]*)?[.;(]', syn_clean(syn))
+        if m: return ('Changes to the ' if m.group(1) == 'Amends' else 'A new ') + m.group(2).strip()
     for a, b in ABBR: t = re.sub(a, b, t)
     out = []
     for i, w in enumerate(re.split(r'(\s+|-|/|&)', t)):
@@ -981,7 +987,7 @@ def springfield():
         return (f'<div class="trk{" law" if st == 6 else " dead" if dead else ""}" role="img" aria-label="{esc(b["lab"])}"><span class="tl"><i style="width:{at / 6 * 100:.0f}%"></i></span>'
                 + ''.join(f'<span class="ts{" on" if i <= now else ""}{" now" if i == now else ""}"><i></i>{t}</span>' for i, t in enumerate(STOPS)) + '</div>')
     def row(b):
-        name = WATCH.get(b['id']) or bill_title(b['t'])
+        name = WATCH.get(b['id']) or bill_title(b['t'], b['syn'])
         tags = f'<span class="btag">{TOPIC[b["tp"][0]]}</span>' if b['tp'] else ''
         last = b['last']; when = day(last[0], True) if last[0] else ''
         hist = ''.join(f'<li><span>{day(d, True) if d else ""}</span> {esc(c)}: {esc(act(a))}</li>' for d, c, a in b['hist'])
@@ -1008,7 +1014,7 @@ def springfield():
           'const S=document.querySelectorAll(".bsels select");const sync=()=>{F.forEach(x=>x.setAttribute("aria-pressed",String("t" in x.dataset?x.dataset.t===t:+x.dataset.s===s)));S.forEach(x=>x.value=x.dataset.f==="t"?t:String(s));lim=9;go();};'
           'F.forEach(b=>b.addEventListener("click",()=>{if("t" in b.dataset)t=b.dataset.t;else s=+b.dataset.s;sync();}));S.forEach(x=>x.addEventListener("change",()=>{if(x.dataset.f==="t")t=x.value;else s=+x.value;sync();}));go();})();</script>')
     a = f'<b>{f(law)}</b> of the <b>{f(n)}</b> bills that touch how Chicago builds, rides or pays became law this session. The rest have until January.'
-    bh = ['Bill', 'What it is', 'Topics', 'Stage', 'Last action', 'Link']; br = [[b['id'], esc(WATCH.get(b['id']) or bill_title(b['t'])), ', '.join(TOPIC[t] for t in b['tp']), esc(b['lab']), b['last'][0] or '', b['url']] for b in order]
+    bh = ['Bill', 'What it is', 'Topics', 'Stage', 'Last action', 'Link']; br = [[b['id'], esc(WATCH.get(b['id']) or bill_title(b['t'], b['syn'])), ', '.join(TOPIC[t] for t in b['tp']), esc(b['lab']), b['last'][0] or '', b['url']] for b in order]
     return page('springfield', 'In Springfield', h1, top('springfield', 'In Springfield', 'What did Springfield change for Chicago?', a, f'Bill statuses from the Illinois General Assembly, updated every morning · last updated {day(made, True) if made else ""}') + c1.replace('</section>', f'<p class="fine"><a href="{story.csv_file(ROOT, "springfield-bills", bh, br)}" download>Download the list</a></p></section>') + g
                 + bottom('springfield', note, src('Illinois General Assembly bill status files', 'https://www.ilga.gov/ftp/legislation/104/BillStatus/')) + js)
 
@@ -1073,7 +1079,7 @@ DECISIONS = [
              ('Hammond, Indiana', ['The Northwest Indiana Stadium Authority held its first meeting Dec. 16', 'Food, hotel and admissions taxes and toll road fees would pay for it', 'The Bears have been checking two sites near Wolf Lake'])],
    'dates': [('2026-02-26', 'Feb. 26', 'Indiana’s governor signs the stadium authority law'), ('2026-11-12', 'Nov. 12', 'Developers pitch a stadium at the Michael Reese site'), ('2026-12-03', 'Dec. 3', 'Illinois lawmakers pass House Bill 881'), ('2026-12-15', 'Dec. 15', 'Illinois’ governor signs it, and the Bears send Chicago a letter asking for a “concrete” plan'),
              ('2027-01-19', 'Jan. 19', 'Chicago’s plan is due'), ('2027-03-20', 'Spring', 'The Bears want to bring a choice to the other NFL owners')],
-   'weigh': [('Compare the sites', '/bears/', 'Trains, parking, hotels and neighbors, measured the same way at every site'), ('Email your alderperson', '/wards/', 'A Chicago stadium authority would go through the City Council'), ('Where candidates for mayor stand', '/mayor/#people', 'Open a name for what each has said, with links')],
+   'weigh': [('Compare the sites', '/bears/', 'Trains, parking, hotels and neighbors, measured the same way at every site'), ('Email your alderperson', '/wards/', 'A Chicago stadium authority would go through the City Council'), ('Where candidates for mayor stand', '/mayor/#compare', 'Open a name for what each has said, with links')],
    'sources': [src('Patch, Dec. 19, 2026', 'https://patch.com/illinois/chicago/johnson-says-4-6-chicago-sites-have-been-discussed-bears-stadium'), src('CBS Chicago, Dec. 16, 2026: the letter', 'https://www.cbsnews.com/chicago/news/bears-give-chicago-30-days-stadium-proposal/'), src('CBS Chicago, Dec. 16, 2026: where talks stand', 'https://www.cbsnews.com/chicago/news/with-chicago-bears-signaling-a-stadium-deal-deadline-is-near-where-do-talks-stand-with-potential-host-cities/'), src('Chicago Sun-Times, Dec. 1, 2026: every site', 'https://chicago.suntimes.com/bears-stadium/2026/12/01/chicago-bears-stadium-search-arlington-heights-hammond-indiana-potential-sites-lineup'), src('ESPN, Dec. 15, 2026', 'https://www.espn.com/nfl/story/_/id/50790548/illinois-governor-signs-act-aimed-keep-bears-illinois'), src('WTTW, Dec. 16, 2026', 'https://news.wttw.com/2026/12/16/after-stadium-bill-signed-arlington-heights-moves-forward-push-land-bears'), src('Illinois General Assembly, House Bill 881', 'https://www.ilga.gov/ftp/legislation/104/BillStatus/HTML/10400HB0881.html')],
    'note': 'No site had been chosen when this was checked. The Bears haven’t taken part in or endorsed any of the four Chicago pitches.'},
   {'slug': 'city-election-2027', 'ahead': 6, 'vote': '2027-02-23', 'what': 'Election Day', 'mon': 'FEB', 'd': '23', 'checked': 'Dec. 26, 2026',
@@ -1116,7 +1122,7 @@ DECISIONS = [
    'weigh': [('Email your alderperson', '/wards/', 'Find your ward and how to reach its office'), ('What rents are doing', '/progress/rents/', 'Asking rents, by month and by ZIP code'), ('Help for renters', '/grants/?for=rent', 'Programs open to tenants now')],
    'sources': [src('City of Chicago: Protecting Renters Ordinance', 'https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2026/may/protecting-renters-ordinance.html'), src('Axios Chicago, Sept. 23, 2026', 'https://www.axios.com/local/chicago/2026/09/23/chicago-rental-rules-pro-fair-ordinance-landlords-tenants'), src('HousingWire, Sept. 2026', 'https://www.housingwire.com/articles/chicago-pro-fair-rental-ordinances/'), src('CBS Chicago, June 29, 2026', 'https://www.cbsnews.com/chicago/news/chicago-mayor-brandon-johnson-introduces-protect-renters-ordinance/'), src('A side-by-side reading of both texts (SO2026-0026554 and SO2026-0027202)', 'https://keepchicagolandmoving.com/chicago-renter-protections-pro-vs-fair-2026/')],
    'note': 'Neither version the Council has now requires a “just cause” to end a lease; the Mayor’s first draft did. Either plan can still change.'},
-  {'slug': 'divvy-contract', 'meet': 'Traffic Committee', 'vote': None, 'what': 'Council vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
+  {'slug': 'divvy-contract', 'meet': 'Traffic Safety Committee', 'vote': None, 'what': 'Council vote', 'mon': 'DATE', 'd': 'TBD', 'checked': 'Dec. 25, 2026',
    'name': 'Who runs Divvy', 'card': 'A five-year deal with Lyft, back in committee',
    'h1': 'A deal would keep Lyft running Divvy until January 2033 and add thousands of bikes and scooters. The Council sent it back to committee on Dec. 16.',
    'who': 'The Council’s traffic and transportation committees meet on it together, then the full City Council votes.',
@@ -1177,7 +1183,7 @@ def decision(D):
             + f'<details class="how"><summary>Who decides, and sources</summary><p class="fine note">{D["who"]} {D["note"]}</p><p class="fine src"><b>Sources:</b> {" · ".join(D["sources"])}</p></details>')
     return page('decisions/' + D['slug'], D['name'], D['h1'], body)
 MEETS = {'City Council': ('The full City Council', 'Final votes'), 'Committee on Zoning, Landmarks and Building Standards': ('Zoning Committee', 'Zoning changes and landmarks'), 'Committee on Housing and Real Estate': ('Housing Committee', 'City land sales and housing rules'),
-         'Committee on Finance': ('Finance Committee', 'Borrowing, tax breaks and settlements'), 'Committee on Budget and Government Operations': ('Budget Committee', 'City spending'), 'Committee on Pedestrian and Traffic Safety': ('Traffic Committee', 'Street safety, bikes and scooters'), 'Committee on Transportation and Public Way': ('Transportation Committee', 'Streets, sidewalks and transit')}
+         'Committee on Finance': ('Finance Committee', 'Borrowing, tax breaks and settlements'), 'Committee on Budget and Government Operations': ('Budget Committee', 'City spending'), 'Committee on Pedestrian and Traffic Safety': ('Traffic Safety Committee', 'Street safety, bikes and scooters'), 'Committee on Transportation and Public Way': ('Transportation Committee', 'Streets, sidewalks and transit')}
 def due(c):      # 'January 15, 2027, 8:00 AM' -> 'Jan. 15 at 8 a.m.'
     m = re.match(r'(\w+) (\d+), \d{4}, (\d+):(\d\d) ([AP])M', c or ''); 
     return f'{hubs.MON[hubs.FULL.index(m[1])]} {m[2]} at {m[3]}{"" if m[4] == "00" else ":" + m[4]} {m[5].lower()}.m' if m and m[1] in hubs.FULL else ''
@@ -1356,7 +1362,7 @@ body.emb .embf{margin:0;padding:10px 24px 14px;border-top:1px solid var(--sc-lin
 .pg .zipr label{font-weight:600;font-size:15px}
 .pg .hb > div[data-w]{cursor:pointer;border-radius:6px;padding:2px 4px;margin:-2px -4px}.pg .hb > div.on{background:#eef3fb}
 .pg details.all{border-top:1px solid var(--sc-line);padding-top:12px}.pg details.prow{border-bottom:1px solid #f1f2f4}.pg details.prow summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 150px;gap:0 12px;align-items:center;padding:12px 0;cursor:pointer;font-size:15px}.pg details.prow .due{font-size:13.5px;color:var(--sc-mute);text-align:right}.pg details.prow p{padding:0 0 14px 20px}
-@media (max-width:640px){ .pg details.prow summary{grid-template-columns:auto minmax(0,1fr) auto}.pg details.prow .due{grid-column:2/-1;text-align:left} }
+@media (max-width:1000px){ .pg details.prow summary{grid-template-columns:auto minmax(0,1fr) auto}.pg details.prow .due{grid-column:2/-1;text-align:left} }
 .pg .mega{scroll-margin-top:calc(var(--sc-head) + 16px)}
 .pg .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:18px}.pg .mega{overflow:hidden;display:flex;flex-direction:column}
 @media(min-width:960px){.pg .mega:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.pg .mega:last-child:nth-child(odd) .mtx{align-self:center}}
@@ -1490,7 +1496,7 @@ def write_embeds(pages):
 <body class="pg emb">
 <main>
 {html}
-<p class="embf"><a href="/progress/{sec}/#{eid}">Shape Chicago · Progress › {name}</a> · {esc(thru)}<br>Sources: {re.sub('<[^>]+>', '', src)} Not affiliated with the City of Chicago.</p>
+<p class="embf"><a href="/progress/{sec}/#{eid}">Shape Chicago · City data › {name}</a> · {esc(thru)}<br>Sources: {re.sub('<[^>]+>', '', src)} Not affiliated with the City of Chicago.</p>
 </main>
 {script}
 <script>/* tell the page holding this iframe how tall it is (optional resize script on /press/) */
@@ -1500,7 +1506,7 @@ def write_embeds(pages):
 '''
         os.makedirs(os.path.join(E, eid), exist_ok=True); open(os.path.join(E, eid, 'index.html'), 'w').write(doc)
         code = esc(f'<iframe src="{SITE}/embed/{eid}/" title="{re.sub("<[^>]+>", "", title)} (Shape Chicago)" width="100%" height="520" style="border:0;max-width:820px" loading="lazy"></iframe>')
-        rows += (f'<li>{thumb(html)}<b>{title}</b><span>Progress › {name}</span><span class="acts"><a class="sc-btn" href="/embed/{eid}/" target="_blank" rel="noopener">See it</a>'
+        rows += (f'<li>{thumb(html)}<b>{title}</b><span>City data › {name}</span><span class="acts"><a class="sc-btn" href="/embed/{eid}/" target="_blank" rel="noopener">See it</a>'
                  f'<button type="button" class="sc-btn primary" data-code="{code}">Copy code</button></span></li>')
     return rows
 
@@ -1540,7 +1546,7 @@ def press(rows):
 <section class="card pad" id="credit"><div class="hd"><h2>Using our charts and numbers</h2></div>
 <p class="sub">Free to use, quote and embed. Credit <b>Shape Chicago</b> and link to the page. Each chart names its data source and updates itself.</p>
 <p class="sub">To report an error: <a href="#feedback" onclick="event.preventDefault(); window.scFeedback && window.scFeedback()">Send a correction</a>. We correct errors and record each change.</p></section>
-<section class="card pad" id="charts"><div class="hd"><h2>Charts you can embed</h2><p class="cap">Paste the code into your story. Charts across Progress have an Embed button too.</p></div><ul>{rows}</ul></section>
+<section class="card pad" id="charts"><div class="hd"><h2>Charts you can embed</h2><p class="cap">Paste the code into your story. Charts in City data have an Embed button too.</p></div><ul>{rows}</ul></section>
 <section class="card pad" id="height"><details class="srcf"><summary>Automatic chart height</summary><p class="cap">Add this once to the page, after the iframes, if your site allows scripts.</p>
 <pre>&lt;script&gt;addEventListener("message", e =&gt; {{ if (!e.data || !e.data.scEmbed) return; document.querySelectorAll('iframe[src*="/embed/' + e.data.scEmbed + '/"]').forEach(f =&gt; f.style.height = e.data.h + "px"); }});&lt;/script&gt;</pre></details>
 <details class="srcf"><summary>How the simulators work</summary>

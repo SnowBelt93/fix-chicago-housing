@@ -28,7 +28,7 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:
 .search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink)}
 .search input:focus{outline:2px solid var(--sc-navy);outline-offset:-1px;border-color:var(--sc-navy)}
 .search .sc-btn{min-height:44px;border-radius:12px;padding:0 12px}
-.sugg{position:absolute;left:0;right:0;top:48px;background:#fff;border:1px solid var(--sc-line2);border-radius:12px;box-shadow:var(--sc-shadow2);z-index:4;overflow:hidden;display:none}
+.sugg{position:absolute;left:0;right:0;top:48px;background:#fff;border:1px solid var(--sc-line2);border-radius:12px;box-shadow:var(--sc-shadow2);z-index:4;overflow:hidden}
 .sugg button{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;padding:10px 14px;border:0;background:#fff;color:var(--sc-ink);cursor:pointer}
 .sugg button:hover,.sugg button[aria-selected="true"]{background:var(--sc-seg)}
 .hint{font-size:13px;color:var(--sc-mute);margin:8px 0 0}
@@ -97,8 +97,8 @@ table.nd th{font-size:12px;color:var(--sc-mute);font-weight:600}
 .verdict.room{background:#eaf2fb;color:#163a66}
 .verdict b{font-weight:600}.verdict a{color:inherit;text-underline-offset:2px}
 svg.mass{width:100%;height:auto;display:block;margin:0 0 4px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:var(--sc-line);border:1px solid var(--sc-line);border-radius:14px;overflow:hidden;margin:0 0 14px}
-.facts div{background:#fff;padding:10px 12px}
+.facts{display:flex;flex-wrap:wrap;gap:1px;background:var(--sc-line);border:1px solid var(--sc-line);border-radius:14px;overflow:hidden;margin:0 0 14px}
+.facts div{background:#fff;padding:10px 12px;flex:1 1 118px;box-sizing:border-box}.facts:has(> :nth-child(4):last-child) div{flex-basis:calc(50% - 1px)}@media (min-width:641px) and (max-width:980px){.facts:has(> :nth-child(4):last-child) div{flex-basis:0}}
 .facts b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .facts span{font-size:12px;color:var(--sc-mute);line-height:1.35;display:block}
 h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
@@ -158,9 +158,9 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
     <h1>What can I build on my lot?</h1>
     <p class="lede">Type an address or tap a lot. See how many homes the rules allow, in 3D.</p>
     <div class="search">
-      <input id="q" type="search" placeholder="2150 N Milwaukee Ave" autocomplete="off" aria-label="Chicago address" role="combobox" aria-expanded="false" aria-controls="sugg">
+      <input id="q" type="search" placeholder="2300 N Milwaukee Ave" autocomplete="off" aria-label="Chicago address" role="combobox" aria-expanded="false" aria-controls="sugg">
       <button class="sc-btn" id="loc" title="Use my location" aria-label="Use my location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-      <div class="sugg" id="sugg" role="listbox"></div>
+      <div class="sugg" id="sugg" role="listbox" hidden></div>
     </div>
     <p class="hint" id="hint"></p>
   </div>
@@ -174,6 +174,7 @@ h2{font-size:16px;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
 <dialog class="sc-info" id="infoDlg"></dialog>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="/lot/rules.js"></script>
+<script src="/shape/addr.js"></script>
 <script>
 "use strict";
 /* ---------- data: 0.01° tiles (tools/prep_lots.py) ---------- */
@@ -582,67 +583,14 @@ function draw3d(T, B, stories, I, lot, lon, lat){
   map.getSource("nowB").setData(B ? {type:"FeatureCollection", features:[feat(ringLL(T, B[4]), {h: Math.max(1, stories || 1) * 3.4})]} : empty);
   const plain = !(I.pd || I.nohomes || I.unknown); HAS = {line:plain, env:plain, now:!!B}; lotKey();
 }
-/* ---------- address search: street names, then house numbers (tools/prep_lots.py) ---------- */
-let STREETS = null, SHARDS = new Map();
-const ABBR = {AVENUE:"AVE", AV:"AVE", STREET:"ST", BOULEVARD:"BLVD", ROAD:"RD", PLACE:"PL", DRIVE:"DR", COURT:"CT", PARKWAY:"PKWY", TERRACE:"TER", LANE:"LN", HIGHWAY:"HWY", SQUARE:"SQ", NORTH:"N", SOUTH:"S", EAST:"E", WEST:"W", SAINT:"ST", CIRCLE:"CIR", PLAZA:"PLZ", EXPRESSWAY:"EXPY", WAY:"WAY"};
-function norm(s){ return s.toUpperCase().replace(/[.,#]/g, " ").replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1").replace(/\s+/g, " ").trim().split(" ").map(w => ABBR[w] || w).join(" "); }
-function streetNorm(s){ return s.replace(/\b(\d+)(ST|ND|RD|TH)\b/g, "$1"); }
-async function loadStreets(){
-  if (STREETS) return STREETS;
-  STREETS = fetch("data/streets.json").then(r => r.ok ? r.json() : []).catch(() => []).then(L => L.map(([s, c]) => ({s, c, n:streetNorm(s)})));
-  return STREETS;
-}
-function shardOf(name){ return (name.replace(/^[NSEW] /, "").replace(/[^A-Z0-9]/g, "").slice(0, 2)) || "_"; }
-async function suggest(){
-  const raw = $("q").value, q = norm(raw), m = q.match(/^(\d+)\s+(.+)$/), box = $("sugg");
-  const L = await loadStreets();
-  if (!L.length){ box.style.display = "none"; return; }
-  const words = (m ? m[2] : q).split(" ").filter(Boolean);
-  if (!words.length || q.length < 2){ box.style.display = "none"; $("q").setAttribute("aria-expanded", "false"); return; }
-  const scored = [];
-  for (const st of L){
-    const parts = st.n.split(" "); let ok = true, sc = 0;
-    for (const w of words){ const i = parts.findIndex(p => p.startsWith(w)); if (i < 0){ ok = false; break; } sc += parts[i] === w ? 2 : 1; }
-    if (ok) scored.push([sc + Math.log10(st.c + 1) - st.n.length / 100, st.s]);
-  }
-  scored.sort((a, b) => b[0] - a[0]);
-  const top = scored.slice(0, 6).map(x => x[1]);
-  box.innerHTML = top.map((s, i) => `<button role="option" data-s="${esc(s)}" aria-selected="${i === 0}">${m ? m[1] + " " : ""}${esc(title(s))}</button>`).join("");
-  box.style.display = top.length ? "block" : "none"; $("q").setAttribute("aria-expanded", top.length ? "true" : "false");
-  box.querySelectorAll("button").forEach(b => b.onclick = () => go(m ? +m[1] : null, b.dataset.s));
-}
-async function go(num, street){
-  $("sugg").style.display = "none";
-  const sh = shardOf(street);
-  if (!SHARDS.has(sh)) SHARDS.set(sh, fetch("data/a/" + sh + ".json").then(r => r.ok ? r.json() : {}).catch(() => ({})));
-  const L = (await SHARDS.get(sh))[street];
-  if (!L || !L.length){ $("hint").innerHTML = '<span class="err">Couldn\'t find that street.</span>'; return; }
-  let best = L[0];
-  if (num != null){ let bd = 1e9; for (const r of L){ const d = Math.abs(r[0] - num) + ((r[0] - num) % 2 ? 0.5 : 0); if (d < bd){ bd = d; best = r; } } }
-  const T = await getTile(best[1], best[2]);
-  if (!T){ $("hint").innerHTML = '<span class="err">Couldn\'t load that lot.</span>'; return; }
-  $("q").value = title((num != null ? best[0] + " " : "") + street);
-  show(T, best[3], true);
-  if (num != null && best[0] !== num) $("hint").textContent = `No record for ${num}; showing ${best[0]}, the closest number on that street.`;
-}
-function enterPick(){
-  const q = norm($("q").value), m = q.match(/^(\d+)\s+(.+)$/), b = $("sugg").querySelector('[aria-selected="true"]');
-  if (b) go(m ? +m[1] : null, b.dataset.s);
-}
+/* ---------- address search: shape/addr.js, the same one every page uses ---------- */
+let BOX = null;
+async function onAddr(P){ const T = await getTile(P.tile.ix, P.tile.iy); if (!T){ $("hint").innerHTML = '<span class="err">Couldn\'t load that lot.</span>'; return; } const h = $("hint").textContent; $("q").value = P.label; show(T, P.k, true); $("hint").textContent = h; }
 
 /* ---------- start ---------- */
 (async function(){
   await initMap();
-  let tm = 0;
-  $("q").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(suggest, 120); });
-  $("q").addEventListener("focus", loadStreets, {once:true});
-  $("q").addEventListener("keydown", e => {
-    const bs = [...$("sugg").querySelectorAll("button")], i = bs.findIndex(b => b.getAttribute("aria-selected") === "true");
-    if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); if (!bs.length) return; const j = (i + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, k) => b.setAttribute("aria-selected", k === j)); }
-    if (e.key === "Enter"){ e.preventDefault(); enterPick(); }
-    if (e.key === "Escape") $("sugg").style.display = "none";
-  });
-  document.addEventListener("click", e => { if (!e.target.closest(".search")) $("sugg").style.display = "none"; });
+  BOX = SCAddr.attach($("q"), $("sugg"), onAddr, t => { $("hint").textContent = t; });
   $("loc").onclick = () => {
     if (!navigator.geolocation){ $("hint").textContent = "Your browser can’t share a location."; return; }
     $("hint").textContent = "Finding you…";
@@ -650,12 +598,11 @@ function enterPick(){
   };
   $("out").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) example(+b.dataset.ex); });
   $("grab").onclick = () => $("panel").classList.toggle("min");
-  loadStreets().then(L => { if (!L.length){ $("q").placeholder = "Address search is coming; tap the map"; } });
   const h = location.hash.match(/^#(-?\d+\.\d+),(-?\d+\.\d+)/);
   if (h) pickAt(+h[1], +h[2], false);
-  const q0 = new URLSearchParams(location.search).get("q");   // from the home page's address box: /lot/?q=2150 N Milwaukee
+  const q0 = new URLSearchParams(location.search).get("q");   // from the home page's address box: /lot/?q=2300 N Milwaukee
   let qa = q0; if (!qa && !h) try { qa = localStorage.getItem("sc-addr"); } catch(e){}
-  if (qa && !h){ $("q").value = qa; await suggest(); enterPick(); }
+  if (qa && !h){ $("q").value = qa; await BOX.pickText(); if (!$("out").childElementCount){ const t = $("hint").textContent; await example(0); $("hint").textContent = t; } }
   if (!qa && !h) await example(0);
 })();
 </script>

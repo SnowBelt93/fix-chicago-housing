@@ -69,7 +69,7 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:
   .panel.min{height:auto}.panel.min #tabs,.panel.min .lede{display:none}
   .pin{padding:6px 16px 10px}.scroll{padding:0 16px 16px}.foot{padding:9px 16px calc(9px + env(safe-area-inset-bottom))}.panel.min .foot,.panel.min .scroll{display:none}
   h1{font-size:21px}.lede{font-size:14px;margin:0 0 10px}
-  .grab{display:block;width:100%;height:20px;background:none;border:0;padding:0;cursor:pointer}.grab::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--sc-line2);margin:7px auto 0}
+  .grab{display:block;width:100%;height:32px;margin:0 0 -8px;position:relative;z-index:1;background:none;border:0;padding:0;cursor:pointer}.grab::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--sc-line2);margin:7px auto 0}
   #key{top:calc(var(--sc-head) + 10px);right:auto;left:10px}
   .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:58vh}.panelmin :is(.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left){bottom:116px}
 }
@@ -91,7 +91,7 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:
     <h1>What’s being built near you?</h1>
     <p class="lede" id="lede">Loading the city’s permits…</p>
     <div class="search">
-      <input id="q" type="search" placeholder="2150 N Milwaukee Ave" autocomplete="off" aria-label="An address or a street in Chicago" aria-controls="sugg">
+      <input id="q" type="search" placeholder="2300 N Milwaukee Ave" autocomplete="off" aria-label="An address or a street in Chicago" aria-controls="sugg">
       <button class="sc-btn" id="loc" type="button" title="Use my location" aria-label="Use my location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
       <div class="sugg" id="sugg" hidden></div>
     </div>

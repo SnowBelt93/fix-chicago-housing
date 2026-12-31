@@ -6,7 +6,7 @@ T = {
  'Walk your block': ('Camina por tu cuadra', '走走你的街区', 'Przejdź się po swojej ulicy'),
  'Walk your block in 2041': ('Camina por tu cuadra en 2041', '走走 2041 年的街区', 'Przejdź się po swojej ulicy w 2041'),
  'Stand on a real Chicago street, then switch between today and 2041 with your plan built.': ('Párate en una calle real de Chicago y cambia entre hoy y 2041 con tu plan construido.', '站在真实的芝加哥街道上，在今天和按你的方案建成的 2041 年之间切换。', 'Stań na prawdziwej ulicy Chicago i przełączaj się między dziś a 2041 z twoim planem.'),
- 'An address, like 2150 N Milwaukee': ('Una dirección, como 2150 N Milwaukee', '地址，例如 2150 N Milwaukee', 'Adres, np. 2150 N Milwaukee'),
+ 'An address, like 2300 N Milwaukee': ('Una dirección, como 2300 N Milwaukee', '地址，例如 2300 N Milwaukee', 'Adres, np. 2300 N Milwaukee'),
  'The block my plan changes most': ('La cuadra que más cambia mi plan', '我的方案改变最多的街区', 'Ulica, którą mój plan zmienia najbardziej'),
  'Where the map is centered': ('Donde está centrado el mapa', '地图中心所在位置', 'Miejsce w środku mapy'),
  'Use my location': ('Usar mi ubicación', '使用我的位置', 'Użyj mojej lokalizacji'),

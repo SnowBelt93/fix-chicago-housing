@@ -30,7 +30,7 @@ T = {
     'Find out what’s happening near you': ('Entérate de lo que pasa cerca de ti', '看看你身边正在发生什么', 'Zobacz, co dzieje się w okolicy'),
     'Look up your address': ('Busca tu dirección', '查询你的地址', 'Sprawdź swój adres'),
     'What the zoning allows, permits nearby and who your alderperson is.': ('Lo que permite la zonificación, los permisos cercanos y quién es tu concejal.', '分区允许建什么、附近的许可证，以及你的市议员是谁。', 'Na co pozwala strefa, pozwolenia w okolicy i kto jest twoim radnym.'),
-    'Like 2150 N Milwaukee': ('Como 2150 N Milwaukee', '例如 2150 N Milwaukee', 'Np. 2150 N Milwaukee'),
+    'Like 2300 N Milwaukee': ('Como 2300 N Milwaukee', '例如 2300 N Milwaukee', 'Np. 2300 N Milwaukee'),
     'How your alderperson votes, and what is getting built': ('Cómo vota tu concejal y qué se está construyendo', '你的市议员如何投票，以及正在建什么', 'Jak głosuje twój radny i co się buduje'),
     'Every new story on how the city is changing': ('Cada noticia nueva sobre cómo cambia la ciudad', '关于城市变化的每一条新报道', 'Każda nowa wiadomość o zmianach w mieście'),
     'Homes, rents, transit and streets, counted from public records': ('Viviendas, rentas, transporte y calles, contados de registros públicos', '住房、房租、公共交通和街道，来自公共记录的统计', 'Mieszkania, czynsze, transport i ulice, policzone z publicznych rejestrów'),

@@ -34,7 +34,7 @@ window.Towers = (() => {
       T.push({it, ih2, lev: null}); x += w; });
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Instrument Sans,system-ui,sans-serif">${g}</svg>`;
     const q = c => [...el.querySelectorAll(c)]; return {W, H, T, nm: name(F), wa: q(".wa"), pc: q(".pc"), ow: q(".ow"), st: q(".st")}; }
-  function draw(el, F){ if (!el.clientWidth) return; let S = el._S; if (!S || S.W !== el.clientWidth || S.H !== el.clientHeight || S.nm !== name(F)) S = el._S = stage(el, F);
+  function draw(el, F){ if (el.clientWidth < 200) return; let S = el._S; if (!S || S.W !== el.clientWidth || S.H !== el.clientHeight || S.nm !== name(F)) S = el._S = stage(el, F);
     const mp = Math.max(...F.map(f => f.pay)); F.forEach((f, i) => { const t = S.T[i], lev = Math.max(0, Math.min(1.02, f.full)); S.wa[i].style.transform = `translateY(${n1(t.it + t.ih2 * (1 - lev))}px)`; S.pc[i].textContent = Math.round(f.full * 100) + "%"; S.ow[i].textContent = f.short; S.st[i].style.strokeWidth = n1(1.5 + 8 * f.pay / mp); }); }
   return {draw};
 })();

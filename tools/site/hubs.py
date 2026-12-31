@@ -155,7 +155,7 @@ def simulators():
     return doc('/simulators/', 'Tools', 'Simulators for Chicago housing, transit, the city budget, pensions and the Bears stadium, plus short lessons and plans people have shared.', b, 'simulators')
 def address():
     b = (top('Your address', 'One address, everything we have on it.', '/shape/art/wards.webp').replace('class="top sc-pghead"', 'class="top sc-pghead" id="ph"')
-         + '<section class="h-card"><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form>'
+         + '<section class="h-card"><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2300 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form>'
            '<button type="button" class="h-loc" id="aloc">Use my location</button><p class="h-msg" id="amsg" aria-live="polite"></p></section>'
          + '<div id="aout"></div>'
          + '<div id="amore">' + qg(('b_civic', 'Ward records', 'Votes, rezonings and street projects in all 50 wards.', '/wards/'), ('m_vote', 'Your ballot', 'Every race and question on Feb. 23.', '/ballot/'), ('coach_house', 'Zoning and rules', 'What can be built on a lot, in 3D.', '/lot/'), ('b_property', 'Grants and assistance', 'Programs for buyers, owners, renters and businesses.', '/grants/')) + '</div>')
@@ -314,7 +314,7 @@ def home():
   <script src="/shape/today.js"></script><script src="/shape/live.js"></script><script src="/shape/home.js"></script>
   <section class="t-s"><div class="h-hd"><h2>Follow the city</h2><a href="/progress/">All city data</a></div><div class="f-g" id="fol"><!--fo--><!--/fo--></div></section>
   <section class="t-s"><div class="h-hd"><h2>Our analysis</h2><a href="/stories/">All stories</a></div><div class="an-g" id="ana"><!--an--><!--/an--></div></section>
-  <section class="h-card n-adr" id="secA"><div><h2>Look up your address</h2><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form><p class="h-msg" id="amsg" aria-live="polite"></p></div>
+  <section class="h-card n-adr" id="secA"><div><h2>Look up your address</h2><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2300 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form><p class="h-msg" id="amsg" aria-live="polite"></p></div>
     <div class="h-ask"><a href="/wards/">Your alderperson</a><a href="/ballot/">Your ballot</a><a href="/lot/">Zoning and new buildings</a><a href="/grants/">Grants</a></div></section>
   <section class="t-s"><div class="h-hd"><h2>Tools</h2><a href="/simulators/">All tools</a></div>{tools}</section>
   <div data-ad="home"></div>

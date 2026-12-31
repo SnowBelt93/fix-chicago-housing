@@ -219,7 +219,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
 .tw.xt{display:none}.tws.all .tw.xt{display:grid}
 .stp{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 4.6em;gap:4px 12px;align-items:center;padding:7px 0;font-size:15px}.stp>div{height:18px}.stp i{display:block;height:100%;border-radius:4px;background:#a9c3e6;min-width:3px}.stp.dn i{background:var(--sc-navy)}.stp.up i{background:#c8354a}.stp em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.stp.tot{border-top:1px solid var(--sc-line);margin-top:4px;padding-top:11px;font-weight:600}.stp.tot i{background:#1a1d21}@media(max-width:560px){.stp{grid-template-columns:minmax(0,1fr) auto}.stp>div{grid-row:2;grid-column:1/-1;height:14px}}
 #startCard .sub a{color:var(--sc-navy);font-weight:600}
-@media(min-width:981px){#gMean #misCard{grid-column:auto}#gMean #misCard .missions{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
+@media(min-width:981px){#gMean #misCard{grid-column:auto}body.blank #gMean #misCard{grid-column:1 / -1}#gMean #misCard .missions{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
 .nexty.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 <link rel="stylesheet" href="/shape/tool.css">
@@ -290,7 +290,7 @@ details.hy{display:block !important;padding:0 !important}details.hy > summary{di
       </table>
     </section>
     <section class="card" id="misCard">
-      <h2>Goals</h2>
+      <h2 class="sc-vh">Goals</h2>
       <div class="missions" id="misBody"></div>
       <p class="missay" id="misSay" aria-live="polite"></p>
     </section>
@@ -604,8 +604,9 @@ function renderTabs(){
 const ib = (kind, id, label) => `<button class="ib" data-${kind}="${id}" aria-label="About ${label}">i</button>`;
 function amtHtml(a, cost, off = ""){ const v = cost ? -a : a; return `<div class="amt ${v < -0.05 ? "neg" : v > 0.05 ? "pos" : "z"}">${Math.abs(v) > .05 ? signed(v) : off}</div>`; }
 /* what an option is worth before you pick it: one amount, or the smallest and largest choice */
-function worth(l){ if (l.type === "sw") return signed(l.kind === "cost" ? -l.amt : l.amt); if (l.type === "range") return `${signed(l.min)} to ${signed(l.max)}`; if (l.type !== "opts") return "";
-  const v = l.opts.map(o => l.kind === "cost" ? -o[1] : o[1]).filter(x => Math.abs(x) > .05).sort((a, b) => a - b); if (!v.length) return ""; const lo = v[0], hi = v[v.length - 1]; return lo === hi ? signed(lo) : lo < 0 && hi < 0 ? `${signed(hi)} to ${signed(lo)}` : `${signed(lo)} to ${signed(hi)}`; }
+const tight = x => signed(x).replace(".0M", "M").replace(/^([+−])/, "$1\u2060");   // the sign stays with its number at the end of a line
+function worth(l){ if (l.type === "sw") return signed(l.kind === "cost" ? -l.amt : l.amt); if (l.type === "range") return `${tight(l.min)} to ${tight(l.max)}`; if (l.type !== "opts") return "";
+  const v = l.opts.map(o => l.kind === "cost" ? -o[1] : o[1]).filter(x => Math.abs(x) > .05).sort((a, b) => a - b); if (!v.length) return ""; const lo = v[0], hi = v[v.length - 1]; return lo === hi ? signed(lo) : lo < 0 && hi < 0 ? `${tight(hi)} to ${tight(lo)}` : `${tight(lo)} to ${tight(hi)}`; }
 function leverHtml(l){
   const a = amt(l), cost = l.kind === "cost", on = !!a;
   let ctl = "";
@@ -1130,7 +1131,7 @@ function drawPicture(c){
   x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
   star(84, 92, 22, "#e4002b"); say("Shape Chicago", 120, 102, 700, 30, "#1a1d21"); say(tx("Chicago’s 2028 budget"), W - 64, 102, 500, 28, "#5a6069", "right");
   say(bal ? tx("Balanced") : m(T.left) + " " + tx("short"), 60, 226, 700, 108, bal ? "#2b5da0" : "#b3001e");
-  const M = moves(), n = M.length; say(bal ? (E.x >= 1 ? tx(`${m(E.x)} left over`) : tx(`${m(T.need)} found in ${n} ${n === 1 ? "move" : "moves"}`)) : tx(`${m(T.need - T.left)} found so far, in ${n} ${n === 1 ? "move" : "moves"}`), 64, 276, 500, 32, "#3d434b");
+  const M = moves(), n = M.length; say(bal ? (E.x >= 1 ? tx(`${m(E.x)} left over`) : tx(`${m(T.need)} found in ${n} ${n === 1 ? "move" : "moves"}`)) : n ? tx(`${m(T.need - T.left)} found so far, in ${n} ${n === 1 ? "move" : "moves"}`) : tx(T.cost > .05 ? `${m(T.cost)} added to the gap` : "Nothing picked yet"), 64, 276, 500, 32, "#3d434b");
   /* the stack: every move is a slab, as tall as its dollars */
   const X0 = 64, CW = 250, DX = 62, DY = 34, top = 372, bot = 930, tot = Math.max(T.need, T.rec + T.one), px = (bot - top) / tot, show = M.slice(0, 7), rest = M.slice(7), items = show.map(r => ({t: tx(r[0]), v: r[1], c: WHO[r[2]][1]}));
   if (rest.length) items.push({t: tx(`${rest.length} smaller ${rest.length === 1 ? "move" : "moves"}`), v: rest.reduce((t, r) => t + r[1], 0), c: "#8a9099"});
@@ -1143,7 +1144,7 @@ function drawPicture(c){
   /* labels beside the stack, nudged apart so none touch */
   const LX = X0 + CW + DX + 56, rows = lab.map(([it, cy]) => ({it, cy, l: fit(it.t, W - 64 - LX - 150, 500, 26)})), need = r => r.l.length * 31 + 16; rows.reverse(); let t0 = top - DY - 6; rows.forEach(r => { r.y = Math.max(t0, r.cy - need(r) / 2); t0 = r.y + need(r); }); let b0 = bot + 14; [...rows].reverse().forEach(r => { r.y = Math.min(r.y, b0 - need(r)); b0 = r.y; });
   for (const r of rows){ const my = r.y + need(r) / 2; x.strokeStyle = "#c3cad3"; x.lineWidth = 2; x.beginPath(); x.moveTo(X0 + CW + DX + 8, r.cy); x.lineTo(LX - 24, my); x.lineTo(LX - 8, my); x.stroke(); say(m(r.it.v), LX, my + 10, 700, 30, "#1a1d21"); r.l.forEach((t, i) => say(t, LX + 146, my + 9 - (r.l.length - 1) * 15.5 + i * 31, 500, 26, "#3d434b")); }
-  if (!n) say(tx("Nothing picked yet"), LX, (top + bot) / 2, 500, 32, "#5a6069");
+  if (!n) say(tx("No savings or revenue yet"), LX, (top + bot) / 2, 500, 32, "#5a6069");
   /* what it means */
   x.fillStyle = "#f1f4f8"; x.beginPath(); x.roundRect(48, 986, W - 96, 272, 28); x.fill();
   const g29 = next29(T, E);

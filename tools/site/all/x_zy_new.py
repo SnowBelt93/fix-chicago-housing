@@ -1,6 +1,10 @@
 """Dec. 30, 2026: the home page that leads with what's new, and our own number beside a story (tools/news/tryit.py)."""
 from i18n_re import rows, P, Q
 T = rows("""
+Building and repairs | Obras y reparaciones | 建设维修 | Budowa i naprawy
+Building and repairs › | Obras y reparaciones › | 建设维修 › | Budowa i naprawy ›
+‹ Building and repairs | ‹ Obras y reparaciones | ‹ 建设维修 | ‹ Budowa i naprawy
+Paste the code into your story. Charts in City data have an Embed button too. | Pega el código en tu nota. Las gráficas de Datos de la ciudad también tienen un botón Insertar. | 将代码粘贴到你的报道中。“城市数据”里的图表也有嵌入按钮。 | Wklej kod do swojego tekstu. Wykresy w dziale Dane o mieście też mają przycisk Osadź.
 by then last year. | a esa fecha del año pasado. | 人。 | rok temu do tego dnia.
 by then in 2025. | a esa fecha de 2025. | 人（2025年）。 | do tego dnia w 2025 r.
 by then in 2026. | a esa fecha de 2026. | 人（2026年）。 | do tego dnia w 2026 r.
@@ -113,6 +117,10 @@ of the lots where one was torn down are still empty. | de los lotes donde se dem
 Takes effect | Entra en vigor | 生效 | Wchodzi w życie
 Projects | Proyectos | 项目 | Inwestycje
 Follow the city | Sigue a la ciudad | 关注城市动态 | Śledź sprawy miasta
+No savings or revenue yet | Todavía sin ahorros ni ingresos | 还没有节省或收入 | Jeszcze bez oszczędności i dochodów
+More years for Chicago and downstate TIF districts | Más años para distritos TIF de Chicago y del sur del estado | 延长芝加哥及州内其他地区TIF区的期限 | Więcej lat dla okręgów TIF w Chicago i na południu stanu
+More years for Chicago and suburban TIF districts | Más años para distritos TIF de Chicago y los suburbios | 延长芝加哥及郊区TIF区的期限 | Więcej lat dla okręgów TIF w Chicago i na przedmieściach
+Cook County’s 2023 tax sale moves to December 2026 | La venta de impuestos de 2023 del condado de Cook pasa a diciembre de 2026 | 库克县2023年度税务拍卖推迟至2026年12月 | Sprzedaż zaległych podatków za 2023 r. w hrabstwie Cook przesunięta na grudzień 2026 r.
 """)
 R = [
  Q('{} {#}%, {} {#}%, {} {#}%. Another {#}% aren’t sure.', '{1} {2}%, {3} {4}%, {5} {6}%. Otro {7}% no está seguro.', '{1} {2}%，{3} {4}%，{5} {6}%。另有{7}%尚未决定。', '{1} {2}%, {3} {4}%, {5} {6}%. Kolejne {7}% nie wie.'),
@@ -143,4 +151,7 @@ R = [
  Q('{#} had the fewest traffic deaths since at least {#}. {#} was running lower', '{1} tuvo la menor cifra de muertes de tránsito desde al menos {2}. {3} iba más bajo', '{1}年交通死亡人数为至少{2}年以来最低，{3}年同期更低', 'W {1} roku zginęło najmniej osób od co najmniej {2}. W {3} było ich dotąd mniej'),
  Q('{#} against {#}', '{1} frente a {2}', '{1}年与{2}年对比', '{1} wobec {2}'), Q('for streets in {#}', 'para calles en {1}', '用于{1}年街道', 'na ulice w {1} r.'), Q('The biggest projects permitted in {#}', 'Los proyectos más grandes autorizados en {1}', '{1}年批准的最大项目', 'Największe projekty z pozwoleniem w {1} r.'),
  Q('More people biking were seriously hurt in {#} than in any year since at least {#}', 'En {1} resultaron gravemente heridas más personas en bicicleta que en cualquier año desde al menos {2}', '{1}年骑车受重伤的人数是至少{2}年以来最多的', 'W {1} r. ciężko rannych zostało więcej rowerzystów niż w którymkolwiek roku co najmniej od {2}'),
+ Q('No address near {#} on {}.', 'No hay ninguna dirección cerca del {1} en {2}.', '{2} 上 {1} 号附近没有地址。', 'Brak adresu w pobliżu numeru {1} przy {2}.'),
+ Q('{#} added to the gap', '{1} más de déficit', '缺口增加 {1}', 'Luka większa o {1}'),
+ Q('City data › {}', 'Datos de la ciudad › {1}', '城市数据 › {1}', 'Dane o mieście › {1}'),
 ]

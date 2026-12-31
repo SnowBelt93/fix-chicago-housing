@@ -113,7 +113,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 /* Dec. 23, 2026: one white card per question, in the same boxes as Budget; a card opens in place, full width */
 .lhead{margin:8px 0 26px}.lhead h1{font-size:var(--sc-h1,40px);letter-spacing:-.03em;font-weight:600;line-height:1.05;margin:0}
 .ln{margin:0 0 34px}.lnh{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px}
-.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:14px}.tr .stops{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stp{position:relative;min-width:0;box-sizing:border-box;background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);scroll-margin-top:12px !important}
 .stp .topen{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.stp .topen::after{content:"";position:absolute;inset:0;border-radius:18px}.stp .topen:focus-visible::after{outline:3px solid #41b6e6;outline-offset:2px}
 .stp.shut{display:flex;flex-direction:column;padding:18px 18px 20px;transition:transform .15s,box-shadow .15s}.stp.shut .art{margin:0;background:none;border-radius:0;aspect-ratio:1.95;object-fit:contain;object-position:50% 100%}
@@ -129,6 +129,7 @@ footer nav a:hover{color:var(--sc-navy);text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.stp.shut{transition:none}.stp.shut:hover{transform:none}}
 .tried{display:grid;gap:7px;margin:0 0 16px;font-size:16px;font-weight:600;max-width:420px}.tried[hidden]{display:none}.tried > i{display:block;height:8px;border-radius:9px;background:#fff;overflow:hidden}.tried i i{display:block;height:100%;border-radius:9px;background:var(--sc-navy);transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .stp{position:relative}.stp.did.shut::after{content:"✓";position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sc-navy);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--sc-font);z-index:3;pointer-events:none}
+#modes :is(img,canvas).art{-webkit-mask:linear-gradient(90deg,transparent,#000 5%);mask:linear-gradient(90deg,transparent,#000 5%)}
 </style>
 </head>
 <body>

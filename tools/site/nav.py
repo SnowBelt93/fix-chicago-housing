@@ -17,13 +17,13 @@ TOP = [('/2027-budget/', '2027 budget', 'What passed, and what changes'),
 RACE_OFF = '2027-04-06'      # after the runoff shape.js takes the race out of the bar; the footer keeps it
 
 # pages that sit under another item light up that item (longest match wins)
-UNDER = {'/progress/decisions/city-budget-2027/': '/2027-budget/', '/ballot/': '/mayor/', '/lot/': '/address/', '/grants/': '/address/', '/wards/': '/address/',
+UNDER = {'/progress/decisions/city-budget-2027/': '/2027-budget/', '/progress/decisions/city-election-2027/': '/mayor/', '/ballot/': '/mayor/', '/lot/': '/address/', '/grants/': '/address/', '/wards/': '/address/',
          '/tracker/': '/progress/', '/housing/': '/simulators/', '/transit/': '/simulators/', '/budget/': '/simulators/', '/pensions/': '/simulators/', '/bears/': '/simulators/',
          '/learn/': '/simulators/', '/plans/': '/simulators/', '/history/': '/simulators/'}
 ALONE = ('/progress/decisions/',)     # What's next covers every subject, so no tab lights up
 
 def current(path):
-    if path in ALONE: return None
+    if path.startswith(ALONE) and path not in UNDER: return None
     best = max((k for k in [*UNDER, *(t[0] for t in TOP)] if path.startswith(k)), key=len, default=None)
     return UNDER.get(best, best)
 

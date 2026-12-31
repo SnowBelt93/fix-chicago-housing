@@ -27,7 +27,6 @@ The full City Council | El Concejo Municipal en pleno | 市议会全体会议 | 
 Final votes | Votos finales | 最终表决 | Głosowania końcowe
 City spending | Gasto de la ciudad | 市政支出 | Wydatki miasta
 City land sales and housing rules | Venta de terrenos de la ciudad y reglas de vivienda | 市有土地出售和住房规定 | Sprzedaż miejskich działek i zasady mieszkaniowe
-Traffic Committee | Comité de Tránsito | 交通委员会 | Komisja ds. Ruchu
 Street safety, bikes and scooters | Seguridad vial, bicicletas y patinetas | 道路安全、自行车和滑板车 | Bezpieczeństwo ulic, rowery i hulajnogi
 Zoning changes and landmarks | Cambios de zonificación y edificios históricos | 分区变更和地标 | Zmiany przeznaczenia i zabytki
 Find your alderperson › | Encuentra a tu concejal › | 查找你的市议员 › | Znajdź swojego radnego ›

@@ -129,10 +129,10 @@ addEventListener("DOMContentLoaded", () => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); })();
 /* keep the current page's tab visible when the tab bar scrolls (phones) */
 (function(){
-  function edges(){ const n = document.querySelector(".sc-nav"); if (!n) return; const over = n.scrollWidth > n.clientWidth + 2;
-    n.classList.toggle("more-r", over && n.scrollLeft + n.clientWidth < n.scrollWidth - 4); n.classList.toggle("more-l", over && n.scrollLeft > 4); }
+  function edges(){ const n = document.querySelector(".sc-nav"); if (!n) return; const T = [...n.querySelectorAll(":scope > a")].filter(x => x.offsetWidth), end = T.length ? T[T.length - 1].getBoundingClientRect().right - n.getBoundingClientRect().left + n.scrollLeft : 0;   // where the last tab ends: the sliding pill can stick out for a moment and doesn’t count
+    const over = end > n.clientWidth + 2; n.classList.toggle("more-r", over && n.scrollLeft + n.clientWidth < end - 4); n.classList.toggle("more-l", over && n.scrollLeft > 4); }
   function f(){ const n = document.querySelector(".sc-nav"), a = n && n.querySelector('[aria-current="page"]'); if (!n) return;
-    n.addEventListener("scroll", edges, {passive:true}); addEventListener("resize", edges); if (window.ResizeObserver) new ResizeObserver(edges).observe(n);
+    n.addEventListener("scroll", edges, {passive:true}); addEventListener("resize", edges); if (window.ResizeObserver){ const o = new ResizeObserver(edges); o.observe(n); n.querySelectorAll(":scope > a").forEach(x => o.observe(x)); }
     // only scroll when the current tab would be cut off, and then just enough to show it (so "Simulators" stays in view when it can)
     if (a && n.scrollWidth > n.clientWidth){ const L = a.offsetLeft - n.offsetLeft, R = L + a.offsetWidth; if (R > n.clientWidth - 8) n.scrollLeft = R - n.clientWidth + 16; } edges(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); })();
@@ -355,7 +355,7 @@ window.scMap = {
   if (!LANGS[lang]) lang = "en";
   window.scLang = lang;
   window.scSetLang = l => { try { localStorage.setItem(KEY, l); } catch (e) {} const u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); };
-  const norm = s => s.replace(/\s+/g, " ").replace(/'/g, "’").replace(/[“”]/g, '"').trim();   // keys and patterns are stored with curly apostrophes (es_build.py)
+  const norm = s => s.replace(/\u2060/g, "").replace(/\s+/g, " ").replace(/'/g, "’").replace(/[“”]/g, '"').trim();   // keys and patterns are stored with curly apostrophes (es_build.py)
   function button(){
     const r = document.querySelector(".sc-head .sc-r"); if (!r || r.querySelector(".sc-lang")) return;
     const w = document.createElement("div"); w.className = "sc-langw"; w.setAttribute("translate", "no");
@@ -688,4 +688,10 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
   const go = () => { glue(document.body); let q = new Set(), busy = false;
     new MutationObserver(ms => { ms.forEach(m => m.addedNodes.forEach(n => q.add(n))); if (!busy && q.size){ busy = true; requestAnimationFrame(() => { busy = false; const L = [...q]; q = new Set(); L.forEach(n => n.isConnected && glue(n)); }); } }).observe(document.body, {childList: true, subtree: true}); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+
+/* The arrow at the end of a link never sits on a line by itself: "See the route ›" keeps its last word with it. */
+(() => {
+  const tie = () => document.querySelectorAll("a,button,b").forEach(e => { const n = e.lastChild; if (n && n.nodeType === 3 && /\S[ \n]+›\s*$/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/[ \n]+›\s*$/, "\u00a0›"); });
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", tie) : tie(); addEventListener("sc-tr", tie);
 })();

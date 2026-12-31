@@ -65,7 +65,7 @@ open(P('ballot', 'index.html'), 'w').write(f'''<!doctype html>
 <main class="sc-main">
 <div class="sc-pghead"><div><p class="sc-trail"><a href="/">Home</a> › <a href="/mayor/">Race for mayor</a> › Your ballot</p><h1>{T}</h1><p class="sc-lede">Chicago votes on Tuesday, Feb. 23. Enter your address to see every race and question on your ballot.</p></div><img class="sc-pgart" src="/shape/art/ballot.webp" alt="A paper ballot and a pencil"></div>
 <div class="bg2">
-<aside class="ba"><form id="bf"><label for="va">Type your address</label><div class="br"><div class="bi"><input id="va" type="text" placeholder="2150 N Milwaukee Ave" autocomplete="off"><div id="vs"></div></div><button class="sc-btn primary" type="submit">Show my ballot</button></div><button type="button" class="tx" id="vg">Use my location</button><p class="hint" id="vh" role="status"></p><p class="or"><span>or</span></p><label for="vw">Choose your ward</label><select id="vw"><option value="">Pick a ward</option>{opt}</select></form>
+<aside class="ba"><form id="bf"><label for="va">Type your address</label><div class="br"><div class="bi"><input id="va" type="text" placeholder="2300 N Milwaukee Ave" autocomplete="off"><div id="vs"></div></div><button class="sc-btn primary" type="submit">Show my ballot</button></div><button type="button" class="tx" id="vg">Use my location</button><p class="hint" id="vh" role="status"></p><p class="or"><span>or</span></p><label for="vw">Choose your ward</label><select id="vw"><option value="">Pick a ward</option>{opt}</select></form>
 <div class="me" id="me" hidden></div>
 </aside>
 <div class="sc-rows">

@@ -7,7 +7,7 @@ T = {
          'Codzienne wiadomości o mieszkaniach, transporcie i budżecie. Głosowania, zmiany strefowania i pozwolenia w twoim okręgu. Proste wyjaśnienia. I symulatory, które pokazują, co naprawdę dałaby zmiana, z podanym źródłem każdej liczby.'),
     'What can you build at your address?': ('你的地址上可以建什么？', 'Co możesz zbudować pod swoim adresem?'),
     'Look it up': ('查询', 'Sprawdź'),
-    'Your address, like 2150 N Milwaukee': ('你的地址，例如 2150 N Milwaukee', 'Twój adres, np. 2150 N Milwaukee'),
+    'Your address, like 2300 N Milwaukee': ('你的地址，例如 2300 N Milwaukee', 'Twój adres, np. 2300 N Milwaukee'),
     'Zoning, how many homes the rules allow, permits nearby and your alderperson. Free.': ('分区、规定允许建几套住房、附近的建筑许可和你的市议员。免费。', 'Strefowanie, ile mieszkań pozwalają przepisy, pozwolenia w pobliżu i twój radny. Za darmo.'),
     'In the news': ('新闻', 'W wiadomościach'), 'Chicago planning news': ('芝加哥规划新闻', 'Wiadomości o planowaniu w Chicago'),
     'The newest stories on housing, transit and the budget, in one list.': ('关于住房、交通和预算的最新报道，汇总在一起。', 'Najnowsze artykuły o mieszkaniach, transporcie i budżecie w jednym miejscu.'),
@@ -86,7 +86,7 @@ T = {
     "Couldn't get your location. Type your address instead.": ('无法获取你的位置。请输入地址。', 'Nie udało się ustalić lokalizacji. Wpisz adres.'),
     "Couldn't look that up right now.": ('现在无法查询。', 'Nie możemy tego teraz sprawdzić.'), "Couldn't place that address in a ward.": ('无法确定这个地址属于哪个选区。', 'Nie udało się przypisać tego adresu do okręgu.'),
     "That spot isn't inside a Chicago ward. Type your address instead.": ('这个位置不在芝加哥的任何选区内。请输入地址。', 'To miejsce nie leży w żadnym okręgu Chicago. Wpisz adres.'),
-    'Type a house number and street, like 2200 N Milwaukee.': ('请输入门牌号和街道，例如 2200 N Milwaukee。', 'Wpisz numer domu i ulicę, np. 2200 N Milwaukee.'),
+    'Type a house number and street, like 2300 N Milwaukee Ave.': ('请输入门牌号和街道，例如 2300 N Milwaukee Ave。', 'Wpisz numer domu i ulicę, np. 2300 N Milwaukee Ave.'),
     "Your browser can't share a location. Type your address instead.": ('你的浏览器无法共享位置。请输入地址。', 'Twoja przeglądarka nie może udostępnić lokalizacji. Wpisz adres.'),
     'Loading…': ('加载中…', 'Ładowanie…'), 'No stories yet.': ('还没有报道。', 'Na razie brak artykułów.'),
 }

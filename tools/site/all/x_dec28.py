@@ -30,7 +30,7 @@ Goals | ¿Quieres una meta? Prueba una misión | 想要目标？试试任务 | C
 Short lessons on housing, transit and city money, each with an interactive example. | Abre una pregunta y pruébalo tú. | 打开一个问题，亲自试试。 | Otwórz pytanie i sprawdź samodzielnie.
 Switch on the megaprojects | Activa los megaproyectos | 打开大型项目 | Włącz megaprojekty
 Find a street | Busca una calle | 查找街道 | Znajdź ulicę
-Milwaukee, or 2150 N Milwaukee Ave | Milwaukee, o 2150 N Milwaukee Ave | Milwaukee，或 2150 N Milwaukee Ave | Milwaukee lub 2150 N Milwaukee Ave
+Milwaukee, or 2300 N Milwaukee Ave | Milwaukee, o 2300 N Milwaukee Ave | Milwaukee，或 2300 N Milwaukee Ave | Milwaukee lub 2300 N Milwaukee Ave
 For example: the rent number on the housing page doesn’t match the source it links to. | Por ejemplo: el alquiler en la página de vivienda no coincide con la fuente que enlaza. | 例如：住房页面上的租金和所链接的来源不一致。 | Na przykład: czynsz na stronie o mieszkaniach nie zgadza się ze źródłem, do którego prowadzi link.
 More charts, and how to cite them | Más gráficos y cómo citarlos | 更多图表及引用方式 | Więcej wykresów i jak je cytować
 See what the budget would do | Ver qué haría el presupuesto | 看看预算会带来什么 | Zobacz, co zmieni budżet

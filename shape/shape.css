@@ -432,7 +432,7 @@ html body #layers{gap:4px !important}
 html body :is(.chips,.opts,.tryrow,.chiprow,.vote,#layers,.bfilt:not(.seg)) > button:not(.sc-switch),html body button.chip{min-height:34px;padding:0 14px !important;border:1px solid var(--sc-line2) !important;border-radius:999px !important;background:#fff !important;color:var(--sc-ink2) !important;font:600 14px/1.2 var(--sc-font) !important;box-sizing:border-box;cursor:pointer;box-shadow:none !important}
 html body :is(.chips,.opts,.tryrow,.chiprow,.vote,#layers,.bfilt:not(.seg)) > button:not(.sc-switch):is([aria-pressed="true"],[aria-checked="true"],.on),html body button.chip[aria-pressed="true"]{background:var(--sc-navy) !important;border-color:var(--sc-navy) !important;color:#fff !important}
 html body :is(.chips,.opts,.tryrow,.chiprow,.vote,#layers,.bfilt:not(.seg)) > button:not(.sc-switch):not([aria-pressed="true"]):not([aria-checked="true"]):not(.on):hover,html body button.chip:not([aria-pressed="true"]):hover{border-color:var(--sc-navy) !important;color:var(--sc-ink) !important}
-html body :is(.chips,.opts,.tryrow,.chiprow,.bfilt:not(.seg)) > button span{font-weight:400;opacity:.75}
+html body :is(.chips,.opts,.tryrow,.chiprow,.bfilt:not(.seg)) > button span{font-weight:400;opacity:.9}html body .bfilt > button span{opacity:1}
 html body .bfilt.seg > button{border:0 !important}
 
 html body :is(select,input[type=text],input[type=search],input[type=number],input[type=email],input[type=url],input:not([type]),textarea):not(.sc-head *):not(.maplibregl-ctrl *):not(.incbox input):not(dialog.sc-menu *){min-height:40px;box-sizing:border-box;border:1px solid var(--sc-line2);border-radius:10px;background-color:#fff;color:var(--sc-ink);font:400 15px/1.3 var(--sc-font);padding:0 12px}
@@ -798,3 +798,22 @@ html body a.sc-try{display:grid;grid-template-columns:auto minmax(0,1fr) auto;ga
 a.sc-try b{font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}a.sc-try span{color:var(--sc-ink2);font-weight:400;text-wrap:pretty}a.sc-try em{font-style:normal;font-weight:600;color:#1d4580;white-space:nowrap}
 @media (hover:hover){a.sc-try:hover em{text-decoration:underline;text-underline-offset:3px}}
 @media (max-width:560px){html body a.sc-try{grid-template-columns:auto minmax(0,1fr)}a.sc-try em{grid-column:1/-1}}
+
+/* CHECKED AT EVERY SIZE (Dec. 31, 2026) */
+/* fingers: the fold headings, the name in the header and the small links keep their look but answer a taller tap */
+@media (pointer:coarse){
+  :is(.srcf,.h-src,.mf > details,details.all,details.how,details.howc,details.gsrc) > summary{padding-block:12px;margin-block:-12px}
+  .sc-head a.sc-brand,html body footer.sc-foot a.sc-brand{padding-block:11px !important;margin-block:-11px !important}
+  .bacts > a,.bacts > button,.iss h3 a{position:relative}.bacts > a::after,.bacts > button::after,.iss h3 a::after{content:"";position:absolute;inset:-9px -6px}
+  input[type=range]:not(.yrrange){min-height:32px}
+  #goalBtn{position:relative}table.cmp button.nm{position:relative}#goalBtn::after,table.cmp button.nm::after{content:"";position:absolute;inset:-13px -8px}
+  .sc-switch::before{content:"";position:absolute;inset:-9px -6px}
+  .h-hd > a,button.also,button#how,.my a.nmk{position:relative}.h-hd > a::after,button.also::after,button#how::after,.my a.nmk::after{content:"";position:absolute;inset:-10px -6px}
+}
+/* a phone's footer: every link in one flow, so none is left on a line by itself */
+@media (max-width:640px){
+  html body footer.sc-foot nav{display:flex !important;flex-wrap:wrap !important;gap:0 17px !important}
+  html body footer.sc-foot .sc-fcol:is(:last-child,.sc-fph){display:contents !important}
+}
+/* headlines in a page's news list look the same on every page */
+html body .h-nw a:not(.sc-try){color:var(--sc-ink)}
