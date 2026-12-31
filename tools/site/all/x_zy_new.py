@@ -76,7 +76,19 @@ Previous story | Noticia anterior | 上一条 | Poprzednia wiadomość
 Next story | Siguiente noticia | 下一条 | Następna wiadomość
 Pause | Pausa | 暂停 | Wstrzymaj
 Play | Reproducir | 播放 | Odtwórz
-Every subject | Todos los temas | 所有主题 | Wszystkie tematy
+Change the zoning | Cambia la zonificación | 修改区划 | Zmień plan zabudowy
+Draw a new line | Traza una línea nueva | 画一条新线路 | Narysuj nową linię
+Close the gap | Cierra el déficit | 填补缺口 | Zamknij lukę
+Pay down the debt | Reduce la deuda | 减少欠款 | Spłać dług
+Compare the sites | Compara los sitios | 比较选址 | Porównaj lokalizacje
+See what’s being built | Mira qué se construye | 看看在建什么 | Zobacz, co się buduje
+Who’s running | Quiénes se postulan | 谁在参选 | Kto kandyduje
+What passed | Qué se aprobó | 通过了什么 | Co uchwalono
+Housing, transit and money | Vivienda, transporte y dinero | 住房、交通与财政 | Mieszkania, transport i finanse
+Two-flats and empty shops | Edificios de dos pisos y locales vacíos | 两层公寓与空置店铺 | Dwupiętrowce i puste lokale
+Votes and meetings | Votaciones y reuniones | 投票与会议 | Głosowania i posiedzenia
+Short lessons | Lecciones breves | 简短课程 | Krótkie lekcje
+Follow the city | Sigue a la ciudad | 关注城市动态 | Śledź sprawy miasta
 """)
 R = [
  Q('{} {#}%, {} {#}%, {} {#}%. Another {#}% aren’t sure.', '{1} {2}%, {3} {4}%, {5} {6}%. Otro {7}% no está seguro.', '{1} {2}%，{3} {4}%，{5} {6}%。另有{7}%尚未决定。', '{1} {2}%, {3} {4}%, {5} {6}%. Kolejne {7}% nie wie.'),
@@ -86,6 +98,7 @@ R = [
  Q('homes permitted in {#}. The city needs {#} a year.', 'viviendas con permiso en {1}. La ciudad necesita {2} al año.', '套住房在{1}年获批。全市每年需要{2}套。', 'mieszkań z pozwoleniem w {1} r. Miasto potrzebuje {2} rocznie.'),
  Q('homes permitted in Ward {#} in the past year', 'viviendas con permiso en el Distrito {1} en el último año', '套住房过去一年在第{1}选区获批', 'mieszkań z pozwoleniem w okręgu {1} w ostatnim roku'),
  Q('home permitted in Ward {#} in the past year', 'vivienda con permiso en el Distrito {1} en el último año', '套住房过去一年在第{1}选区获批', 'mieszkanie z pozwoleniem w okręgu {1} w ostatnim roku'),
+ Q('Story {#} of {#}', 'Noticia {1} de {2}', '第{1}条，共{2}条', 'Wiadomość {1} z {2}'),
  Q('{#} bills', '{1} proyectos', '{1}项法案', '{1} projektów'), Q('{#} sites', '{1} sitios', '{1}个选址', 'Lokalizacje: {1}'), Q('{#} days', '{1} días', '{1}天', 'Dni: {1}'), Q('{#} day', '{1} día', '{1}天', '{1} dzień'),
  P('to Election Day, Feb. 23', 'para el día de la elección, @1', '距选举日@1', 'do dnia wyborów, @1'),
 ]

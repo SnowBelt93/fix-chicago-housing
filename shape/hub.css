@@ -87,15 +87,15 @@ dialog.h-pic{border:0;border-radius:18px;padding:16px;max-width:min(480px,calc(1
 @media (min-width:700px){ .h-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.h-cols.h-one{grid-template-columns:minmax(0,1fr)}.h-cols.h-one > div:not(:has(> :not([hidden]))){display:none}.h-cols > div{display:grid;gap:14px;align-content:start}
   main > .h-card > .h-nw,#aout > .h-card > .h-nw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px} main > .h-card > .h-nw li:nth-child(2),#aout > .h-card > .h-nw li:nth-child(2){border-top:0;padding-top:0} }
 .h-rows li > span:last-child{flex:0 0 auto;max-width:62%}
-/* Home page: one line a subject, under the picture (shape/today.js) */
-.r-l{list-style:none;padding:4px 18px !important}.r{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 0;border-top:1px solid var(--h-line)}.r:first-child{border-top:0}
-.r a{color:var(--sc-ink);text-decoration:none}.r-s{display:flex;align-items:center;gap:10px;min-height:34px}.r-s :is(img,canvas){width:42px;height:32px;object-fit:contain;flex:none}.r-s b{font-weight:600;font-size:15px;color:var(--sc-navy2,#1d4580)}
-.r-n > a{display:block;font-weight:600;font-size:16.5px;line-height:1.32;text-wrap:pretty;padding:3px 0}.r-n p{margin:1px 0 0;font-size:14px;line-height:1.4;color:var(--sc-mute);display:flex;flex-wrap:wrap;gap:0 10px;align-items:center}
+/* Home page: every tool in view at once */
+.t-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:9px}
+.t-g a{background:#fff;border:1px solid #e2ebf1;border-radius:16px;padding:11px 10px 12px;text-decoration:none;color:var(--sc-ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.t-g :is(img,canvas){display:block;width:100%;height:46px;object-fit:contain;object-position:0 50%;margin-bottom:8px}.t-g b{display:block;font-weight:600;font-size:15px;line-height:1.25;letter-spacing:-.005em}.t-g span{display:block;font-size:13.5px;line-height:1.3;color:var(--sc-ink2);margin-top:2px}
+@media (max-width:699px){.t-g a{padding:9px 8px 10px 9px}.t-g :is(img,canvas){height:40px;margin-bottom:6px}.t-g b{font-size:14.5px;letter-spacing:-.015em}}
+.t-s{margin:13px 0 0}.t-s + .t-s,.n-adr + .t-s{margin-top:24px}.t-s h2,.n-adr h2{font:600 20px/1.22 var(--sc-font);letter-spacing:-.015em;margin:0}.n-adr h2{margin-bottom:12px}.n-adr{margin-top:20px !important}
+@media (min-width:700px){.t-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.t-s{margin-top:20px}.n-adr{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:end}.n-adr .h-ask{margin:0}}
+@media (min-width:1000px){.t-g a{padding:15px 15px 16px;border-radius:18px}.t-g :is(img,canvas){height:64px;margin-bottom:10px}.t-g b{font-size:17px}.t-g span{font-size:15px;line-height:1.35}.t-s h2,.n-adr h2{font-size:22px}}
+@media (min-width:1000px){.n-adr .h-ask{grid-template-columns:repeat(4,auto)}.n-adr{grid-template-columns:1fr 1.45fr}}
+@media (hover:hover){.t-g a:hover{transform:translateY(-2px);border-color:var(--sc-navy);box-shadow:0 6px 16px rgba(43,93,160,.14)}}
+@media (prefers-reduced-motion:reduce){.t-g a{transition:none}.t-g a:hover{transform:none}}
 .n-d{white-space:nowrap}.n-new{font-style:normal;font-weight:600;font-size:12.5px;line-height:1.5;color:#fff;background:var(--sc-navy);border-radius:999px;padding:0 8px}
-.r-e{font-size:14.5px;line-height:1.4;display:flex;gap:8px;padding:6px 0 2px}.r-e b{font-weight:600;white-space:nowrap;flex:none}.r-e span{color:var(--sc-ink2)}.r-e:empty{display:none}
-@media (hover:hover){.r-n > a:hover,.r-s:hover b,.r-e:hover span{text-decoration:underline;text-underline-offset:3px}}
-@media (min-width:700px){.r-l{padding:6px 22px !important}.r{grid-template-columns:170px minmax(0,1fr) 190px;gap:0 22px;align-items:center;padding:13px 0}.r-e{display:block;padding:0}.r-e b,.r-e span{display:block}.r-e:empty{display:block}.r-s :is(img,canvas){width:50px;height:38px}}
-@media (min-width:1000px){.r{grid-template-columns:200px minmax(0,1fr) 250px}}
-.n-go{margin:16px 0 0;justify-content:center}
-@media (min-width:700px){.n-adr{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:end}.n-adr .h-ask{margin:0}}
-.n-adr h2{font:600 22px/1.22 var(--sc-font);letter-spacing:-.015em;margin:0 0 12px}

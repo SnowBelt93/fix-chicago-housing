@@ -1,9 +1,9 @@
 /* The living city on the home page: a sharp picture of downtown in the season and hour it is right now (when.js picks it), with the traffic, trains, boats and everything else that moves
-   drawn on top (shape/live.js). The day's stories play across it: the words slide sideways and the camera goes to that story's place, eight seconds each, once around.
-   Swiping, tapping a bar or a link stops it. A few things answer a tap. Art: tools/art/real -> shape/art/home/. Nothing moves by itself for people who turn motion off. */
+   drawn on top (shape/live.js). The news plays across it (shape/today.js): the words slide sideways and the camera goes to that story's place, six seconds each, round and round.
+   Swiping, tapping a bar or an arrow stops it; the round button starts it again. A few things answer a tap. Art: tools/art/real -> shape/art/home/. Nothing moves by itself for people who turn motion off. */
 (function(){
   const $ = i => document.getElementById(i), city = $("city"), pic = $("pic"), fit = $("fit"), pins = $("pins"), still = $("still"), dim = $("dim"), hl = $("hl"), trk = $("trk"), bars = $("bars"), play = $("play"), cap = $("cap");
-  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, DIR = "/shape/art/home/", ASPECT = 3040 / 1600, clamp = (a, v, b) => Math.max(a, Math.min(b, v)), STAY = 8000;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, DIR = "/shape/art/home/", ASPECT = 3040 / 1600, clamp = (a, v, b) => Math.max(a, Math.min(b, v)), STAY = 6000;
   let seen = true, W = 1, H = 1, w = 1, h = 1, pan = .3, drift = !RM, live = null, frame = 0, t0 = 0, t1 = 0, egAt = 0;
   const look = () => city.dataset.look, part = i => look().split("-")[i], phone = () => W < 700;
 
@@ -14,7 +14,7 @@
   const room = () => { const st = trk.children[i] && trk.children[i].firstElementChild; return st ? st.getBoundingClientRect().top - city.getBoundingClientRect().top : H * .5; };      // where the words start
   function goal(){
     if (!at) return {x: -(w - W) * pan, y: -Math.max(0, h - H) * (phone() ? .1 : .34), z: 1};
-    const [sx, sy, z0, z1] = VIEW[at], z = phone() ? z1 : z0, tx = phone() ? .5 : .7, ty = phone() ? clamp(.2, (24 + room()) / 2 / H, .5) : at === "bears" ? .3 : .44;
+    const [sx, sy, z0, z1] = VIEW[at], z = phone() ? z1 : z0, tx = phone() ? .5 : .7, ty = phone() ? clamp(.2, (30 + room()) / 2 / H, .5) : at === "bears" ? .34 : .46;
     return {x: clamp(W - w * z, W * tx - sx * w * z, 0), y: clamp(H - h * z, H * ty - sy * h * z, 0), z};
   }
   function put(){ const t = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`; fit.style.transform = t; pins.style.transform = t; pins.style.setProperty("--iz", 1 / cam.z); }
@@ -64,8 +64,8 @@
   let i = 0, el = 0, going = false, held = 0, lock = 0, opened = false;
   const key = j => trk.children[j].dataset.k, n = () => trk.children.length;
   function mark(){ [...trk.children].forEach((e, j) => e.toggleAttribute("inert", j !== i)); [...bars.children].forEach((b, j) => { b.setAttribute("aria-current", j === i); b.firstElementChild.firstElementChild.style.transform = `scaleX(${j < i ? 1 : j > i ? 0 : going ? el / STAY : 1})`; }); play.setAttribute("aria-label", going ? "Pause" : "Play"); play.classList.toggle("on", going); if (window.scWalk) scWalk(play.parentNode); }
-  function to(j, keep){ if (!n()) return; const from = i; i = (j + n()) % n(); el = 0; const far = Math.abs(i - from) > 1; if (!keep) going = false; lock = performance.now() + 900; trk.scrollTo({left: i * W, behavior: RM || !opened || far ? "auto" : "smooth"}); if (far && !RM && opened) trk.children[i].firstElementChild.animate([{opacity: 0, transform: `translateX(${i > from ? 60 : -60}px)`}, {opacity: 1, transform: "none"}], {duration: 480, easing: "cubic-bezier(.2,.8,.2,1)"}); mark(); look_(key(i)); const nx = trk.children[(i + 1) % n()]; if (nx && live && live.D.zooms[nx.dataset.k] && going) setTimeout(() => files(nx.dataset.k).forEach(f => img(f).catch(() => {})), 2500); }
-  function count(dt){ if (!going || held || fly) return; el += dt; if (el >= STAY){ if (i === n() - 1){ going = false; to(0); return; } return to(i + 1, true); } const b = bars.children[i]; if (b) b.firstElementChild.firstElementChild.style.transform = `scaleX(${el / STAY})`; }
+  function to(j, keep){ if (!n()) return; const on = j > i; i = (j + n()) % n(); const from = Math.round(trk.scrollLeft / W); el = 0; const far = Math.abs(i - from) > 1; if (!keep) going = false; lock = performance.now() + 900; trk.scrollTo({left: i * W, behavior: RM || !opened || far ? "auto" : "smooth"}); if (far && !RM && opened) trk.children[i].firstElementChild.animate([{opacity: 0, transform: `translateX(${on ? 60 : -60}px)`}, {opacity: 1, transform: "none"}], {duration: 480, easing: "cubic-bezier(.2,.8,.2,1)"}); mark(); look_(key(i)); const nx = trk.children[(i + 1) % n()]; if (nx && live && live.D.zooms[nx.dataset.k] && going) setTimeout(() => files(nx.dataset.k).forEach(f => img(f).catch(() => {})), 2500); }
+  function count(dt){ if (!going || held || fly) return; el += dt; if (el >= STAY) return to(i + 1, true); const b = bars.children[i]; if (b) b.firstElementChild.firstElementChild.style.transform = `scaleX(${el / STAY})`; }
   let hand = -1e9; ["pointerdown", "touchmove", "wheel"].forEach(e => trk.addEventListener(e, () => { hand = performance.now(); }, {passive: true}));      // only a hand on it counts as a swipe
   trk.addEventListener("scroll", () => { const t = performance.now(); if (t < lock || trk.clientWidth !== W) return; if (t - hand > 3000){ if (Math.abs(trk.scrollLeft - i * W) > 2) trk.scrollLeft = i * W; return; } const j = clamp(0, Math.round(trk.scrollLeft / W), n() - 1); if (j !== i){ i = j; el = 0; going = false; mark(); look_(key(i)); } }, {passive: true});
   city.addEventListener("pointerdown", () => { held |= 1; lock = 0; }); ["pointerup", "pointercancel"].forEach(e => addEventListener(e, () => { held &= ~1; }));
