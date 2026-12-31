@@ -1202,6 +1202,8 @@ def home_next(E):
     L = sorted([dict(d=D['vote'], n=D['name'], c=D['card'], u=D.get('go') or f'/progress/decisions/{D["slug"]}/', p=f'/progress/decisions/{D["slug"]}/') for D in DECISIONS if not D.get('done') and D['vote']], key=lambda x: x['d'])
     with open(os.path.join(ROOT, 'progress', 'data', 'dates.json'), 'w', encoding='utf-8') as fh: json.dump(L, fh, ensure_ascii=False, separators=(',', ':'))
 
+# CTA rides a year in millions, counted the old way through 2025 (the new count reads 338.0 for 2025), so every year compares with 2019. Add 2026 when an old-count figure exists
+CTA_RIDES = [[2019, 455.7], [2020, 197.5], [2021, 196.0], [2022, 243.5], [2023, 279.1], [2024, 309.2], [2025, 319.2]]
 def home_data(E, A):
     """progress/data/home.json: each subject's number, the newest thing in our own records and its coming dates, for the cards on the home page (shape/today.js). The news side is news/data/top.json."""
     import datetime as dt, polls
@@ -1218,7 +1220,9 @@ def home_data(E, A):
          dict(k='bears', t='Bears stadium', u='/progress/decisions/bears-stadium/', i='icons/stadium', y=y(f'{len(json.load(open(os.path.join(ROOT, "bears", "data", "sites.json"), encoding="utf-8"))["sites"])} sites', 'compared on trains, traffic, parking and hotels', 'Compare the sites', '/bears/'), next=nx(r'bears|stadium')),
          dict(k='race', t='Race for mayor', u='/mayor/', i='icons/m_vote', y=None, own=[[pd, 'New poll of the race for mayor', P0['by'].split(',')[0], '/mayor/#polls', ', '.join(f'{k.title()} {v:.0f}%' for k, v in sorted(P0['r'].items(), key=lambda x: -x[1])[:3]) + f'. Another {P0["un"]:.0f}% aren’t sure.']], next=nx(r'voting|debate|forum|election day|runoff|voter registration')),
          dict(k='state', t='Springfield', u='/progress/springfield/', i='progress/springfield', y=y(f'{spr_card()[0]} bills', 'on Chicago housing, transit, taxes and pensions', 'See the bills', '/progress/springfield/'), next=[[x['d'], x['n'], x['u'], x.get('t') or 0] for x in E if x['k'] == 's'][:4])]
-    with open(os.path.join(ROOT, 'progress', 'data', 'home.json'), 'w', encoding='utf-8') as fh: json.dump(dict(subjects=S), fh, ensure_ascii=False, separators=(',', ':'))
+    BL = [b['st'] for b in json.load(open(os.path.join(ROOT, 'tracker', 'bills.json'), encoding='utf-8'))['bills']]
+    FO = dict(vote=['2026-12-29', 27, 23], bills=[sum(b == 6 for b in BL), sum(1 < b < 6 for b in BL), len(BL)], homes=[l12['homes'], goal_['close'], [[r['year'], r['homes']] for r in T['years'] if r['year'] >= 2019]], cta=[int(re.search(r'(\d+)%', A['transit'][2])[1]), CTA_RIDES, round(LIVE.get('transit', (0,))[0], 1)])      # what Follow the city draws
+    with open(os.path.join(ROOT, 'progress', 'data', 'home.json'), 'w', encoding='utf-8') as fh: json.dump(dict(subjects=S, fol=FO, st=json.load(open(os.path.join(ROOT, 'stories', 'list.json'), encoding='utf-8'))), fh, ensure_ascii=False, separators=(',', ':'))
     if not os.environ.get('GITHUB_ACTIONS'): hubs.home_cards()
 
 # ---------------------------------------------------------------- overview

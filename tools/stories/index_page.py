@@ -7,6 +7,12 @@ S = [('/mayor/#flow', 'Who’s paying for the race for mayor?', 'Fourteen people
      ('/stories/shops/', 'Why is the shop downstairs empty?', '350 new buildings, 78 shops with no business. More traffic doesn’t help.', '/shape/art/stories/shops_now.webp', 'Which building would you pick?'),
      ('/stories/approved/', 'The City Council said yes. Then what?', '398 housing plans passed. 111 have nothing to show for it.', '/shape/art/progress/zoning.webp', 'Follow them down the page'),
      ('/stories/two-flats/', 'What happened to Chicago’s two-flats?', f'{TF:,} small apartment buildings came down in ten years. We checked every lot.', '/shape/art/stories/tf_before.webp', 'See your neighborhood')]
+# the home page's version of each: the finding in a number, and a second picture when there is a before and an after (shape/today.js)
+O = json.load(open(P('stories', 'two-flats', 'data.json')))['city']['out']
+FIND = {'/mayor/#flow': ('14', 'people are running. See who paid for each campaign.'), '/stories/shops/': ('78 of 350', 'new buildings have no business downstairs.'), '/stories/approved/': ('111 of 398', 'approved housing plans have nothing to show for it.'),
+        '/stories/two-flats/': (f'{100 * O[0] / TF:.0f}%', 'of the lots where one was torn down are still empty.')}
+PAIR = {'/stories/two-flats/': ['/shape/art/stories/block-wilcox-then.webp', '/shape/art/stories/block-wilcox-now.webp']}
+json.dump([dict(u=u, t=t, i=PAIR.get(u) or [i], n=FIND[u][0], l=FIND[u][1]) for u, t, d, i, c in S], open(P('stories', 'list.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 hd = open(P('press', 'index.html')).read(); header = re.sub(r'<nav class="sc-nav".*?</nav>', lambda m: nav_for('/stories/'), re.search(r'<header class="sc-head">.*?</header>', hd, re.S).group(0), flags=re.S)
 rows = ''.join(f'<a class="si{" top1" if i == 0 else ""}" href="{h}"><span class="sip"><img src="{img}" alt=""{"" if i == 0 else " loading=lazy"}></span><span class="sit"><b>{t}</b><span>{d}</span><i>{c}</i></span></a>' for i, (h, t, d, img, c) in enumerate(S))
 D = 'Stories Shape Chicago reported from the city’s own records: what we counted, what we found, and every row to check.'

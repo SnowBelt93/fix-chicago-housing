@@ -237,7 +237,7 @@ def home_cards():
     js = 'require(process.argv[1]);const f=globalThis.scToday,R=f=>JSON.parse(require("fs").readFileSync(f,"utf8"));process.stdout.write(JSON.stringify(f(R(process.argv[2]),R(process.argv[3]),new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date()),{plain:1})))'
     out = json.loads(subprocess.run(['node', '-e', js, P('shape', 'today.js'), H, T], capture_output=True, text=True, check=True).stdout)
     p = P('index.html'); h = open(p, encoding='utf-8').read()
-    for k in ('st', 'bars', 'fo'): a, b = f'<!--{k}-->', f'<!--/{k}-->'; h = h[:h.index(a) + len(a)] + out[k] + h[h.index(b):]
+    for k in ('st', 'bars', 'fo', 'an'): a, b = f'<!--{k}-->', f'<!--/{k}-->'; h = h if a not in h else h[:h.index(a) + len(a)] + out[k] + h[h.index(b):]
     open(p, 'w', encoding='utf-8').write(h)
 def home():
     eg = ''.join(f'<button type="button" class="eg" data-e="{k}"{" id=egT" if k == "train" else ""} aria-label="{n}" style="left:{x}%;top:{y}%"></button>' for k, n, x, y in EGGS)
@@ -312,10 +312,11 @@ def home():
   </section>
   <main class="hub" role="presentation">
   <script src="/shape/today.js"></script><script src="/shape/live.js"></script><script src="/shape/home.js"></script>
-  <section class="t-s"><div class="h-hd"><h2>Tools</h2><a href="/simulators/">All tools</a></div>{tools}</section>
+  <section class="t-s"><div class="h-hd"><h2>Follow the city</h2><a href="/progress/">All city data</a></div><div class="f-g" id="fol"><!--fo--><!--/fo--></div></section>
+  <section class="t-s"><div class="h-hd"><h2>Our analysis</h2><a href="/stories/">All stories</a></div><div class="an-g" id="ana"><!--an--><!--/an--></div></section>
   <section class="h-card n-adr" id="secA"><div><h2>Look up your address</h2><form class="h-addr" id="af"><div class="h-in"><input type="text" id="ain" aria-label="A Chicago address" placeholder="2150 N Milwaukee Ave" autocomplete="street-address" autocapitalize="words" enterkeyhint="search"><div class="sugg" id="asg" hidden></div></div><button class="sc-btn primary">Search</button></form><p class="h-msg" id="amsg" aria-live="polite"></p></div>
     <div class="h-ask"><a href="/wards/">Your alderperson</a><a href="/ballot/">Your ballot</a><a href="/lot/">Zoning and new buildings</a><a href="/grants/">Grants</a></div></section>
-  <section class="h-card f-c"><h2>Follow the city</h2><ul class="f-l" id="fol"><!--fo--><!--/fo--></ul></section>
+  <section class="t-s"><div class="h-hd"><h2>Tools</h2><a href="/simulators/">All tools</a></div>{tools}</section>
   <div data-ad="home"></div>
   </main>
 </main>
