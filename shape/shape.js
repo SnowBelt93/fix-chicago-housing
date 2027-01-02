@@ -529,6 +529,11 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
 })();
 
 
+/* The River star's three sides: north, south, west (tools/art/riverstar.py). scSides("w") draws it with one side lit;
+   SIDE = which side of the river each ward is on, from its land (a side counts from a fifth of the ward). */
+window.scStar3 = ["M12 0L14.57 7.55L22.39 6L18.09 10.92L12.45 10.92L12.21 10.86L11.99 10.66L9.67 6.83Z", "M22.39 18L14.57 16.45L12 24L9.83 17.62L11.16 15.56L11.78 14.39L12.21 13.38L12.43 13.15L12.68 13.08L18.09 13.08Z", "M1.61 18L6.86 12L1.61 6L7.36 7.14L8.62 9.3L10.27 12.01L10.3 12.25L10.19 12.59L9.97 13.15L9.61 13.9L8.81 15.26L7.78 16.78Z"];
+window.scSides = lit => `<svg class="sc-sides" viewBox="0 0 24 24" aria-hidden="true">${window.scStar3.map((d, i) => `<path${lit.includes("nsw"[i]) ? ' class="on"' : ""} d="${d}"/>`).join("")}</svg>`;
+window.scWardSide = w => "w n s s s s s s s s s s s s s s s s s s s ws s w w w w w w w w nw w ws w w w w w n w ns n n w n n n n n".split(" ")[w - 1] || "";
 /* Clay motion on every page (Nov. 12, 2026; samples at /preview/motion/). Off for people who turn motion off.
    - Waiting: any text that reads "Loading…" becomes the turning star (inline) or, for a page-sized wait (.empty, a hero),
      the mid-rise going up floor by floor. scLoading(text, "rise"|"train"|"star") returns the same markup for scripts.
@@ -537,7 +542,7 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
    Housing keeps its own loader and confetti. */
 (function(){
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, A = "/shape/art/motion/";
-  const STAR3 = ["M12 0L14.57 7.55L22.39 6L18.09 10.92L12.45 10.92L12.21 10.86L11.99 10.66L9.67 6.83Z", "M22.39 18L14.57 16.45L12 24L9.83 17.62L11.16 15.56L11.78 14.39L12.21 13.38L12.43 13.15L12.68 13.08L18.09 13.08Z", "M1.61 18L6.86 12L1.61 6L7.36 7.14L8.62 9.3L10.27 12.01L10.3 12.25L10.19 12.59L9.97 13.15L9.61 13.9L8.81 15.26L7.78 16.78Z"];   // the River star: north, south, west
+  const STAR3 = window.scStar3;
   const SZ = {rise: [192, 142], train: [280, 130], star: [56, 53]};
   window.scLoading = (t, k) => { k = k || "star"; const [w, h] = SZ[k];
     const src = RM ? A + (k === "star" ? "star_still.png" : k + "_still.png") : A + k + ".webp";

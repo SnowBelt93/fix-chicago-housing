@@ -80,6 +80,7 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
 .wtop .sc-trail{font:500 13.5px/1.4 var(--sc-font);color:var(--sc-mute);margin:0 0 12px}.wtop .sc-trail a{color:var(--sc-mute)}
 .wl{background:#fff;border-radius:18px;box-shadow:var(--sc-shadow2);padding:20px 22px 22px;box-sizing:border-box;min-width:0}.wtop h1 .ib{vertical-align:middle;letter-spacing:0}.wtop h1{font-size:40px;letter-spacing:-.035em;font-weight:600;line-height:1;margin:0 0 10px}
 .find{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}body:not(.noward) .find:not(.on),.noward #chgBtn,.find.on ~ .wact #chgBtn{display:none}.find select,.find input{flex:1 1 100%;min-width:0;box-sizing:border-box}.hint:empty{display:none}.hint{margin-top:8px}
+.wside svg{width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.24em}.wsl{margin:2px 0 12px;color:var(--sc-mute);font-size:15px}
 .ald{display:flex;gap:14px;align-items:flex-start;margin:0}.ald img{width:64px;height:80px;object-fit:cover;object-position:50% 15%;flex:none;background:var(--sc-seg)}
 .to{margin:0 0 4px;font-size:17px;font-weight:600;line-height:1.3}.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.contact a{text-decoration:none}@media (max-width:800px){.contact .ph{display:none}}
 #facts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#facts li{background:#eef5f9;border-radius:14px;padding:12px 14px 13px}
@@ -119,7 +120,8 @@ dialog.sc-info .src{font-size:12.5px;color:var(--sc-mute)}
   <section class="wtop">
     <div class="wl">
       <p class="sc-trail"><a href="/">Home</a> › <a href="/address/">Your address</a> › Ward records</p>
-      <h1><span id="hTitle">Your ward</span> <button class="ib" data-i="nums" aria-label="About these numbers">i</button></h1>
+      <h1><span id="hSide" class="wside" hidden></span><span id="hTitle">Your ward</span> <button class="ib" data-i="nums" aria-label="About these numbers">i</button></h1>
+      <p class="wsl wardonly" id="hSideT"></p>
       <div class="ald wardonly"><img id="hPhoto" alt="" hidden referrerpolicy="no-referrer" onerror="this.hidden=true"><div><p class="to" id="hAld"></p><div class="contact" id="contact"></div></div></div>
       <ul id="facts"></ul>
       <div class="find">
@@ -301,10 +303,12 @@ function render(){
   const nm = w => w.ald.name.replace(/^(.*?), (.*)$/, "$2 $1"), ph = $("hPhoto"); 
   facts();
   if (!W){   /* nobody picked a ward yet: the whole city, instead of showing Ward 1 to everyone */
-    $("hTitle").textContent = "Your ward"; ph.hidden = true; wmap(); renderAll(); return;
+    $("hTitle").textContent = "Your ward"; $("hSide").hidden = true; ph.hidden = true; wmap(); renderAll(); return;
   }
   const w = D.wards[W - 1];
-  $("hTitle").textContent = `Ward ${W}`; $("hAld").textContent = `Alderperson ${nm(w)}`;
+  $("hTitle").textContent = `Ward ${W}`;
+  const sd = window.scWardSide ? scWardSide(W) : ""; $("hSide").hidden = !sd; if (sd){ $("hSide").innerHTML = scSides(sd); $("hSideT").textContent = {n: "North of the river", w: "West of the river", s: "South of the river", ws: "West and south of the river", nw: "North and west of the river", ns: "North and south of the river"}[sd]; }
+  $("hAld").textContent = `Alderperson ${nm(w)}`;
   if (w.ald.photo){ ph.src = w.ald.photo; ph.alt = "Alderperson " + nm(w); ph.hidden = false; } else ph.hidden = true;
   $("contact").innerHTML = [w.ald.phone && `<a class="sc-btn" href="tel:${w.ald.phone.replace(/[^\d+]/g, "")}" title="${w.ald.phone}">Call<span class="ph" translate="no">&nbsp;${w.ald.phone}</span></a>`, w.ald.email && `<a class="sc-btn" href="mailto:${w.ald.email}" title="${w.ald.email}">Email</a>`, w.ald.web && `<a class="sc-btn" href="${w.ald.web}" target="_blank" rel="noopener">Website</a>`].filter(Boolean).join("");
   $("votes").innerHTML = D.votes.map((v, i) => { const x = w.votes[i][1];
