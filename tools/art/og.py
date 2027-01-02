@@ -9,8 +9,8 @@ R, FD = sys.argv[1], sys.argv[2]
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "shape", "art")
 font = lambda w, s: ImageFont.truetype(os.path.join(FD, f"instrument-sans-latin-{w}-normal.woff"), s)
 INK, INK2, MUTE, FLAG, STAR = (26, 29, 33), (61, 67, 75), (90, 96, 105), (65, 182, 230), (228, 0, 43)
-_f = TTFont(os.path.join(OUT, "..", "fonts", "shape-serif.woff2")); _f.flavor = None; _f.save("/tmp/shape-serif.ttf")
-serif = lambda s: ImageFont.truetype("/tmp/shape-serif.ttf", s)
+_f = TTFont(os.path.join(OUT, "..", "fonts", "fair.woff2")); _f.flavor = None; _f.save("/tmp/fair.ttf")
+serif = lambda s: ImageFont.truetype("/tmp/fair.ttf", s)
 def logo(px, fill=STAR):       # drawn four times too big, then shrunk, so the edges are clean
     m = Image.new("L", (px * 4, px * 4), 0); q = ImageDraw.Draw(m)
     for p in riverstar.pieces(9): q.polygon([(x * px * .04, (100 - y) * px * .04) for x, y in p.exterior.coords], fill=255)

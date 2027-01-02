@@ -797,7 +797,7 @@ function renderBar(){
   const T = totals(), need = Math.max(1, T.need), left = T.left, closed = left <= 0.05;
   for (const id of ["gapN", "gapN2"]){ $(id).textContent = left > 0.05 ? m(left) : left < -0.05 ? m(-left) : "$0"; $(id).className = closed ? "ok" : "bad"; }
   $("gapL").textContent = left > 0.05 ? "still to close in 2028" : left < -0.05 ? "extra: a surplus" : "balanced";
-  if (closed && window.__gapOpen === true && window.scBurst && !CAMP) scBurst($("gapN")); window.__gapOpen = !closed;   // clay stars when the gap closes
+  if (closed && window.__gapOpen === true && window.scLock && !CAMP) scLock($("scene")); window.__gapOpen = !closed;   // the star locks together when the gap closes
   $("tRec").style.width = Math.min(100, 100 * T.rec / need) + "%";
   $("tOne").style.width = Math.max(0, Math.min(100 - 100 * T.rec / need, 100 * T.one / need)) + "%";
   document.querySelectorAll(".nowb").forEach(b => b.hidden = !closed); document.body.classList.toggle("bal", closed);

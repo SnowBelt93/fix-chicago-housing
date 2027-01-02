@@ -534,6 +534,29 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
 window.scStar3 = ["M12 0L14.57 7.55L22.39 6L18.09 10.92L12.45 10.92L12.21 10.86L11.99 10.66L9.67 6.83Z", "M22.39 18L14.57 16.45L12 24L9.83 17.62L11.16 15.56L11.78 14.39L12.21 13.38L12.43 13.15L12.68 13.08L18.09 13.08Z", "M1.61 18L6.86 12L1.61 6L7.36 7.14L8.62 9.3L10.27 12.01L10.3 12.25L10.19 12.59L9.97 13.15L9.61 13.9L8.81 15.26L7.78 16.78Z"];
 window.scSides = lit => `<svg class="sc-sides" viewBox="0 0 24 24" aria-hidden="true">${window.scStar3.map((d, i) => `<path${lit.includes("nsw"[i]) ? ' class="on"' : ""} d="${d}"/>`).join("")}</svg>`;
 window.scWardSide = w => "w n s s s s s s s s s s s s s s s s s s s ws s w w w w w w w w nw w ws w w w w w n w ns n n w n n n n n".split(" ")[w - 1] || "";
+/* The three sides fly in and lock together over an element: a balanced budget. Nothing moves for people who turn motion off. */
+window.scLock = el => {
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect(), d = document.createElement("div"); d.className = "sc-lock"; d.setAttribute("aria-hidden", "true");
+  d.style.left = Math.min(innerWidth - 80, Math.max(80, r.left + r.width / 2)) + "px"; d.style.top = Math.min(innerHeight - 90, Math.max(150, r.top + r.height * .46)) + "px";
+  d.innerHTML = `<svg viewBox="0 0 24 24">${window.scStar3.map(p => `<path d="${p}"/>`).join("")}</svg>`; document.body.appendChild(d); setTimeout(() => d.remove(), 2600);
+};
+/* Reading star: on a story, the logo in the header fills in one side at a time as you scroll, and is whole at the end. */
+(function(){
+  if (!/^\/stories\/[^/]+\/?(index\.html)?$/.test(location.pathname)) return;
+  const go = () => {
+    const a = document.querySelector(".sc-head .sc-brand svg"), m = document.querySelector("main"); if (!a || !m) return;
+    const t = document.createElement("template"); t.innerHTML = window.scSides(""); const s = t.content.firstChild; s.classList.add("sc-read");
+    s.insertAdjacentHTML("beforeend", window.scStar3.map(p => `<path class="f" d="${p}"/>`).join("")); a.replaceWith(s);
+    const [n, so, w] = s.querySelectorAll(".f"); let done = false, tick = 0;
+    const put = () => { tick = 0; const end = m.getBoundingClientRect().bottom + scrollY - innerHeight, p = end <= 0 ? 1 : Math.min(1, Math.max(0, scrollY / end));
+      n.style.opacity = 1; w.style.opacity = Math.min(1, Math.max(0, (p - .08) / .42)); so.style.opacity = Math.min(1, Math.max(0, (p - .5) / .48));
+      if (p > .985 && !done){ done = true; s.classList.add("sc-done"); } };
+    const ask = () => { if (!tick) tick = requestAnimationFrame(put); };
+    addEventListener("scroll", ask, {passive: true}); addEventListener("resize", ask); put();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
 /* Clay motion on every page (Nov. 12, 2026; samples at /preview/motion/). Off for people who turn motion off.
    - Waiting: any text that reads "Loading…" becomes the turning star (inline) or, for a page-sized wait (.empty, a hero),
      the mid-rise going up floor by floor. scLoading(text, "rise"|"train"|"star") returns the same markup for scripts.

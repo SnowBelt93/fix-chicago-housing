@@ -1,4 +1,4 @@
-"""The Shape Chicago headline face: Newsreader Display (OFL), heavy, with every flat serif end drawn out to a point like the star's.
+"""Saved for later (owner, Jan. 1, 2027: "It’s not bad so we may come back to it"): Newsreader Display (OFL), heavy, with every flat serif end drawn out to a point like the star’s.
 Works on the letters' own curves, so nothing is redrawn that doesn't change."""
 import math, sys, os
 from fontTools.ttLib import TTFont
