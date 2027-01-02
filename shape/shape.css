@@ -489,7 +489,9 @@ html body .sc-pghead.noart{grid-template-columns:minmax(0,1fr) !important}
 .sc-loading{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 12px;text-align:center;font:600 15px/1.4 var(--sc-font);color:var(--sc-ink2)}
 .sc-loading :is(img,canvas){width:192px;height:auto;max-width:70%}
 .sc-spinrow{display:inline-flex;align-items:center;gap:10px;font:inherit;color:var(--sc-ink2)}
-.sc-spin{width:28px;height:auto;flex:none}
+.sc-spin{width:26px;height:26px;flex:none;overflow:visible}.sc-spin path{fill:#e4002b;opacity:.22;animation:sc-sides 1.5s ease-in-out infinite}.sc-spin path:nth-child(2){animation-delay:.5s}.sc-spin path:nth-child(3){animation-delay:1s}
+@keyframes sc-sides{0%,70%,100%{opacity:.22}18%,38%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sc-spin path{animation:none;opacity:1}}
 [data-popin].sc-popready :is(img,canvas,svg.picon){opacity:0;transform:scale(.6) translateY(8px)}
 [data-popin].sc-popgo :is(img,canvas,svg.picon){animation:sc-pop .5s cubic-bezier(.3,1.6,.5,1) forwards}
 [data-popin].sc-popgo > :nth-child(2) :is(img,canvas,svg.picon),[data-popin].sc-popgo > :nth-child(2):is(img,canvas){animation-delay:.06s}
@@ -818,3 +820,15 @@ a.sc-try b{font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowr
 }
 /* headlines in a page's news list look the same on every page */
 html body .h-nw a:not(.sc-try){color:var(--sc-ink)}
+
+/* THE RIVER STAR AND THE HEADLINE LETTERS (owner, Jan. 1, 2027). The logo is the flag's star split by the river
+   (tools/art/riverstar.py). Headlines use Shape Serif: Newsreader Display with every serif drawn out to a star's point
+   (tools/art/serif.py, OFL). It is for page titles, section headings and story names; buttons, menus, card labels,
+   numbers and body text stay in Instrument Sans. Chinese has no matching serif yet, so it keeps the system face. */
+@font-face{font-family:"Shape Serif";src:url(/shape/fonts/shape-serif.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Shape Serif";src:url(/shape/fonts/shape-serif-ext.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2113}
+:root{--sc-display:"Shape Serif",Georgia,serif}
+html:lang(zh){--sc-display:var(--sc-font)}
+html:not(#_) body .sc-brand span{font-family:"Shape Serif",Georgia,serif;font-weight:700;letter-spacing:-.008em}
+html:not(#_) body .sc-head .sc-brand{gap:9px;font-size:20px}html:not(#_) body .sc-head .sc-brand svg{width:26px;height:26px}
+html:not(#_) body :is(h1,main h2,aside h2,.city h2,.below h2,.an-t strong,.an-s strong,.sis .sit b,.h-adr h2):not(.sr,.paper *,dialog *,footer *,.sc-foot *){font-family:var(--sc-display) !important;font-weight:700 !important;letter-spacing:-.01em !important}

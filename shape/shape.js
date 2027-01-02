@@ -183,7 +183,7 @@ addEventListener("DOMContentLoaded", () => {
        four columns of page links, and a bottom row (feedback, languages, support) that later scripts fill (.sc-fextra) */
     document.querySelectorAll("footer[data-sc-foot]").forEach(el => {
       const line = el.textContent.trim() || "Not affiliated with the City of Chicago.";
-      el.innerHTML = `<div class="sc-foot-in"><div class="sc-fbrand"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 1 L14.4 7.84 L21.53 6.5 L16.8 12 L21.53 17.5 L14.4 16.16 L12 23 L9.6 16.16 L2.47 17.5 L7.2 12 L2.47 6.5 L9.6 7.84 Z"/></svg><span>Shape Chicago</span></a><p>${esc(line)}</p></div><nav aria-label="All pages"><div class="sc-fcol sc-fph"><a href="/progress/decisions/">What’s next</a><a href="/news/">News</a><a href="/stories/">Our analysis</a></div>${FOOT.map(([h, L]) => `<div class="sc-fcol"><h2>${esc(h)}</h2>${L.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join("")}</div>`).join("")}</nav><div class="sc-fextra"></div></div>`;
+      el.innerHTML = `<div class="sc-foot-in"><div class="sc-fbrand"><a class="sc-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4002b" d="M12 0L14.57 7.55L22.39 6L18.09 10.92L12.45 10.92L12.21 10.86L11.99 10.66L9.67 6.83ZM1.61 18L6.86 12L1.61 6L7.36 7.14L8.62 9.3L10.27 12.01L10.3 12.25L10.19 12.59L9.97 13.15L9.61 13.9L8.81 15.26L7.78 16.78ZM22.39 18L14.57 16.45L12 24L9.83 17.62L11.16 15.56L11.78 14.39L12.21 13.38L12.43 13.15L12.68 13.08L18.09 13.08Z"/></svg><span>Shape Chicago</span></a><p>${esc(line)}</p></div><nav aria-label="All pages"><div class="sc-fcol sc-fph"><a href="/progress/decisions/">What’s next</a><a href="/news/">News</a><a href="/stories/">Our analysis</a></div>${FOOT.map(([h, L]) => `<div class="sc-fcol"><h2>${esc(h)}</h2>${L.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join("")}</div>`).join("")}</nav><div class="sc-fextra"></div></div>`;
       el.removeAttribute("data-sc-foot");
     });
     const f = document.querySelector("footer");
@@ -537,10 +537,11 @@ document.querySelectorAll(".sc-head .sc-brand").forEach(a => a.setAttribute("ari
    Housing keeps its own loader and confetti. */
 (function(){
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, A = "/shape/art/motion/";
+  const STAR3 = ["M12 0L14.57 7.55L22.39 6L18.09 10.92L12.45 10.92L12.21 10.86L11.99 10.66L9.67 6.83Z", "M22.39 18L14.57 16.45L12 24L9.83 17.62L11.16 15.56L11.78 14.39L12.21 13.38L12.43 13.15L12.68 13.08L18.09 13.08Z", "M1.61 18L6.86 12L1.61 6L7.36 7.14L8.62 9.3L10.27 12.01L10.3 12.25L10.19 12.59L9.97 13.15L9.61 13.9L8.81 15.26L7.78 16.78Z"];   // the River star: north, south, west
   const SZ = {rise: [192, 142], train: [280, 130], star: [56, 53]};
   window.scLoading = (t, k) => { k = k || "star"; const [w, h] = SZ[k];
     const src = RM ? A + (k === "star" ? "star_still.png" : k + "_still.png") : A + k + ".webp";
-    return k === "star" ? `<span class="sc-spinrow" role="status"><img class="sc-spin" src="${src}" alt="" width="28" height="27">${t}</span>`
+    return k === "star" ? `<span class="sc-spinrow" role="status"><svg class="sc-spin" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">${STAR3.map(d => `<path d="${d}"/>`).join("")}</svg>${t}</span>`
       : `<div class="sc-loading" role="status"><img src="${src}" alt="" width="${w}" height="${h}"><span>${t}</span></div>`; };
   const RX = /^(Loading|Checking|Cargando|Comprobando|Wczytywanie|Ładowanie|Sprawdzanie|正在加载|加载中|正在检查).*(…|\.\.\.)$/;
   function up(root){
