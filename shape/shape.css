@@ -824,15 +824,30 @@ html body .h-nw a:not(.sc-try){color:var(--sc-ink)}
 /* THE RIVER STAR AND THE HEADLINE LETTERS (owner, Jan. 1, 2027). The logo is the flag's star split by the river
    (tools/art/riverstar.py). Headlines use the World's Fair letters: round 1930s letters for the 1933 fair, one of the
    flag's four stars, with that star for the dot on every i and j (tools/art/fair.py: Josefin Sans Bold, OFL, renamed).
-   They are for page titles, section headings and story names; buttons, menus, card labels, numbers and body text stay in
-   Instrument Sans. Chinese keeps the system face. */
+   They are for titles (page, section, story, card and pop-up) of 16px and up, and for numbers of 18px and up that stand
+   on their own. Body text, buttons, menus, option rows, table and chart figures, other outlets' headlines and numbers
+   that count while something plays (the simulators' bars) stay in Instrument Sans: the new letters are 20% shorter in
+   lowercase and their figures have different widths. Chinese keeps the system face. */
 @font-face{font-family:"Shape Fair";src:url(/shape/fonts/fair.woff2) format("woff2");font-weight:400 800;font-display:swap;size-adjust:108%;ascent-override:86%;descent-override:24%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Shape Fair";src:url(/shape/fonts/fair-ext.woff2) format("woff2");font-weight:400 800;font-display:swap;size-adjust:108%;ascent-override:86%;descent-override:24%;line-gap-override:0%;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2113}
 :root{--sc-display:"Shape Fair",var(--sc-font)}
 html:lang(zh){--sc-display:var(--sc-font)}
 html:not(#_) body .sc-brand span{font-family:"Shape Fair",var(--sc-font);font-weight:700;letter-spacing:-.012em;word-spacing:-.06em}
 html:not(#_) body .sc-head .sc-brand{gap:9px;font-size:20px}html:not(#_) body .sc-head .sc-brand svg{width:26px;height:26px}
-html:not(#_) body :is(h1,main h2,aside h2,.city h2,.below h2,.an-t strong,.an-s strong,.sis .sit b,.h-adr h2,.ns b):not(.sr,.paper *,dialog *,footer *,.sc-foot *){font-family:var(--sc-display) !important;font-weight:700 !important;letter-spacing:-.014em !important;word-spacing:-.05em}
+html:not(#_) body :is(h1,main h2,aside h2,.city h2,.below h2,.an-t strong,.an-s strong,.sis .sit b,.h-adr h2,.ns b):not(.sr,.paper *,footer *,.sc-foot *){font-family:var(--sc-display) !important;font-weight:700 !important;letter-spacing:-.014em !important;word-spacing:-.05em}
+html:not(#_) body :is(
+ h3:not(.mathsub,.h-mon,.lv h3,.policy h3,.prog h3,.hardmode h3,.fpan h3,.sec > h3,.ibd h3,.pmeta h3),
+ #rest h2,.dockh,#pane-math h2,#introTitle,#introRent b,.res .sec > h2,dialog h2,.h4t,h4.subh,
+ .f-g .fc > strong,.t-g a > b,.h-q b,.qs li > b,.own > b,.myth q,.rverdict,.hy > b,.hy > summary b,.chain b,.seenext b,
+ .wt > b,.wn li a > b,.wi b,.rt > b,.dd > b,.dd + details summary b,.bd > b,summary > span > strong,
+ .h-im b,.h-tl b,.gb button > b,.bkc > b,#fs,
+ .start > b,.tt > b:not(.typerow *),.gt > b,.addr,.ans b,.pcard h3,
+ .fc .n,.dts b,#gapN,#gapN2,#stats b,#meTotal,.nexty b,#kFr,#intStats b,.fact > b,.hnum b,.gp .n,.goalmath b,
+ .out .big,.opt .oh,a.sc-try b,.card.tile > b,.h-nums b,.d > b,.mh > b,.wy p > b,.qts b,.zl b,.fd dt,.cn dt,.exb b,.nn,.bn,p.big,
+ #facts b,.drawstat b,li > button > .h,nav.nx > a > span,#nowr b
+ ):not(.sr,.sc-nav *,.sc-menu *,.paper *,footer *,.sc-foot *){font-family:var(--sc-display) !important;font-weight:700 !important;letter-spacing:-.014em !important;word-spacing:-.05em}
+html:not(#_) body :is(.opt .oh,li > button > .h) small{font-family:var(--sc-font) !important;letter-spacing:0;word-spacing:0}
+html:not(#_) body .res .sec > h2{font-size:18px}html:not(#_) body .gp .n{font-size:20px !important}@media (max-width:420px){html:not(#_) body .gp .n{font-size:17.5px !important}}
 .sc-sides path{fill:#f0b4bd;transition:fill .4s}.sc-sides path.on{fill:#e4002b}
 html:not(#_) body :is(main,.city) h1:not(.sr){line-height:1.1 !important}
 @media (max-width:760px){html:not(#_) body .sc-pghead:has(> .sc-pgart) > div > h1{font-size:25px !important;line-height:1.14 !important}}
