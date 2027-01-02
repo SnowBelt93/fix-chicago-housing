@@ -215,7 +215,7 @@ let wasmReady = null;
 // Instrument Sans (SIL Open Font License), converted to TrueType for resvg, bundled with the Worker
 const FONTS = [new Uint8Array(FONT_400), new Uint8Array(FONT_600), new Uint8Array(FONT_700)];
 async function cardImage(id, url, env, ctx){
-  const cache = caches.default, key = new Request(url.origin + "/api/card/" + id + ".png?r=2");
+  const cache = caches.default, key = new Request(url.origin + "/api/card/" + id + ".png?r=3");
   const hit = await cache.match(key); if (hit) return hit;
   const c = await card(id, env);
   if (!c) return env.ASSETS.fetch(new Request(url.origin + "/shape/art/og-housing.jpg"));
